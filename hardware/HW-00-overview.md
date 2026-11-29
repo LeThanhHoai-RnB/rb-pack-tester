@@ -17,6 +17,12 @@
 | B9 | **HMI** | màn cảm ứng | DWIN-class UART / SBC HDMI | 12V | UART/HDMI |
 | B10 | **PSU phụ (housekeeping)** | tạo 24/12/5/3.3V + aux cách ly | AC/DC + DC/DC module | lưới aux | — |
 | B11 | **Backplane/Distribution** | nối SPI/CAN/nguồn giữa board | — | — | bus |
+| **B12** | **Đo lường V/I/P** | đo điện áp/dòng/công suất mỗi kênh (metering) | ADC cách ly + MCU/DSP | iso | SPI/CAN→controller |
+| **B13** | **IMD card / kênh** | giám sát cách điện **TỪNG kênh riêng** (dạng card) | IMD IC (IR155-class) + iso | iso HV | tiếp điểm/analog→controller |
+| **B14** | **Precharge AC/DC bus** | nạp tụ bus **4× AC/DC** qua **điện trở + contactor recharge** | contactor + R công suất | iso | lệnh từ controller (GPIO/485) |
+| **B15** | **Fan/cooling control** | điều khiển quạt làm mát tủ (PWM/on-off + đọc tốc độ/nhiệt) | MCU/driver + MOSFET | 24V/12V | từ controller |
+| **B16** | **E-STOP / Start-Stop panel** | nút E-STOP (2 đường), Start/Stop, đèn báo | tiếp điểm + opto | 24V | →safety(B7)+controller |
+| **B10b** | **Cấp nguồn điều khiển/aux** (mở rộng B10) | nguồn **relay trung gian, cuộn DC contactor, quạt, cuộn AC contactor**, logic | AC/DC + DC/DC module + driver | lưới aux | — |
 
 ## 2. Sơ đồ khối ĐIỆN tủ (1 kênh minh hoạ; nhân ×4)
 ```
