@@ -37,6 +37,11 @@ Lưới 3 pha ─► [AC/DC: PFC HAI CHIỀU] ─► BUS DC (vd 750–1000V) ─
 - Sạc: CC đến khi áp chạm `v_set` → CV tự tiếp quản (dòng giảm). CP giới hạn công suất khi cần.
 - Xả: cấu trúc đối xứng (đảo dấu/hướng van) — map ở lớp PWM theo topo (TODO).
 
+## 3b. HAL glue MCU (ĐÃ hiện thực) — xem `cubemx-power.md`
+- **`dcdc-fw/src/hal_glue_dcdc.c`**: vòng DC/DC chạy trong **ngắt ADC** (F_SW) → `dcdc_ctl_step` → ghi compare HRTIM; FDCAN nhận lệnh (`comm_proto`) + gửi đo về.
+- **`acdc-fw/src/hal_glue_pfc.c`**: ngắt ADC 7 kênh (ea/eb/ec/ia/ib/ic/vbus) → `pfc_step` → 3 compare HRTIM; trình tự precharge→đóng relay lưới.
+- Nối `main.c`: `*_glue_start()` trước `while(1)`, `*_glue_service()` trong vòng. Chi tiết CubeMX (HRTIM/ADC đồng bộ/dead-time/fault input) trong `cubemx-power.md`.
+
 ## 4. Bảo vệ (phần cứng + firmware)
 - **Phần cứng (ưu tiên):** OV/OC/OT bằng comparator → chặn PWM (HRTIM fault input) **không qua CPU**; desat van; cách ly HV.
 - **Firmware:** giới hạn `v_limit/i_limit` trong `dcdc_ctl_step`, giám sát, báo lỗi về controller; soft‑start; precharge bus.
