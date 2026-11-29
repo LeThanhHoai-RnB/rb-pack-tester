@@ -17,6 +17,8 @@ rb-pack-tester/
 │  └─ test/test_step.c     # unit-test 3 kịch bản (BMS timeout/happy/EPO)
 ├─ host/                   # TẦNG 3: app HOST (PC, Python) — xem host/README.md
 │  └─ rb_host/{proto,db,host,dashboard}.py   # nạp profile+start, log SQLite, dashboard web
+├─ power-module/           # MODULE NGUỒN R&B TỰ LÀM — xem power-module/README.md
+│  └─ dcdc-fw/             # firmware DC/DC: control_loop (CC/CV/CP min-select) + comm CAN
 └─ tools/
    └─ bms_sim.py           # mô phỏng BMS pack trên CAN-FD (python-can)
 ```
