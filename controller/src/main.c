@@ -130,6 +130,14 @@ int main(int argc, char **argv) {
                                    ? g_hal.relay->main_feedback(k) : SIN.contactor_cmd[k];
         }
         safety_io_read(&SIN);            /* door/fuse/imd (+ov/oc/ot nếu nối) */
+        /* IMD: ưu tiên điện trở cách điện BMS báo (lấy min các kênh) nếu có */
+        {
+            float iso_min = -1.0f;
+            for (int k=0;k<NUM_CHAN;k++)
+                if (APP.bms[k].iso_kohm > 0.0f)
+                    iso_min = (iso_min<0.0f || APP.bms[k].iso_kohm<iso_min) ? APP.bms[k].iso_kohm : iso_min;
+            if (iso_min > 0.0f) SIN.imd_kohm = iso_min;
+        }
         safety_sup_eval(&SUP, &SIN, &SACT, now);
 
         if (safety_ok_to_run(&SUP)){

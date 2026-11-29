@@ -30,21 +30,25 @@ bool bms_update_from_frame(const spi_status_frame_t *f, bms_state_t bms[NUM_CHAN
         bms_state_t *b = &bms[s->ch];
         bool valid = (s->flags & DBC_FLAG_VALID) && !(s->flags & DBC_FLAG_STALE);
         switch (s->sig_id) {
-            case SIG_PACK_V:      b->pack_v = s->value; break;
-            case SIG_PACK_I:      b->pack_i = s->value; break;
-            case SIG_SOC:         b->soc = s->value; break;
-            case SIG_MAX_TEMP:    b->max_temp = s->value; break;
-            case SIG_MIN_CELL_MV: b->min_cell_mv = s->value; break;
-            case SIG_FAULT_FLAGS: b->fault_flags = (uint16_t)s->value; break;
-            case SIG_HV_STATUS:   b->hv_status = (uint8_t)s->value; break;
-            case SIG_HEARTBEAT: {
+            case PS_PACK_V:    b->pack_v = s->value; break;
+            case PS_PACK_I:    b->pack_i = s->value; break;
+            case PS_SOC:       b->soc = s->value; break;
+            case PS_TMAX:      b->max_temp = s->value; break;
+            case PS_CCL:       b->ccl = s->value; break;
+            case PS_DCL:       b->dcl = s->value; break;
+            case PS_ISO_KOHM:  b->iso_kohm = s->value; break;
+            case PS_CHG_ALLOW: b->charge_allowed = (s->value != 0.0f); break;
+            case PS_DIS_ALLOW: b->discharge_allowed = (s->value != 0.0f); break;
+            case PS_FAULT_FLAGS: b->fault_flags = (uint16_t)s->value; break;
+            case PS_HV_STATUS: b->hv_status = (uint8_t)s->value; break;
+            case PS_HEARTBEAT: {
                 uint8_t hb = (uint8_t)s->value;
                 if (hb != b->last_hb) { b->last_hb = hb; b->heartbeat = hb; b->last_update_ms = now_ms; }
             } break;
             default: break;
         }
         /* valid tổng hợp: cập nhật theo các signal tới hạn */
-        if (s->sig_id == SIG_PACK_V || s->sig_id == SIG_PACK_I)
+        if (s->sig_id == PS_PACK_V || s->sig_id == PS_PACK_I)
             b->valid = valid;
     }
     for (int ch = 0; ch < NUM_CHAN; ch++)

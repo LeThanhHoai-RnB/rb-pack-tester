@@ -48,11 +48,21 @@ void step_engine_abort(chan_ctx_t *c, const ctl_hal_t *hal) {
     enter(c, CS_IDLE, hal);
 }
 
-static void apply_step_setpoint(chan_ctx_t *c, const test_step_t *s, const ctl_hal_t *hal) {
+static void apply_step_setpoint(chan_ctx_t *c, const test_step_t *s,
+                                const bms_state_t *b, const ctl_hal_t *hal) {
     if (!hal->power || !hal->power->set_setpoint) return;
     switch (s->type) {
-        case STEP_CC: hal->power->set_setpoint(c->ch, 'I', s->target, s->v_cutoff, s->i_cutoff); break;
-        case STEP_CV: hal->power->set_setpoint(c->ch, 'V', s->target, s->v_cutoff, s->i_cutoff); break;
+        case STEP_CC: {
+            /* kẹp dòng theo giới hạn BMS (charge->CCL, discharge->DCL) */
+            bool charge = (s->target >= 0.0f);
+            float mag = bms_clamp_current(b, charge ? s->target : -s->target, charge);
+            float tgt = charge ? mag : -mag;
+            hal->power->set_setpoint(c->ch, 'I', tgt, s->v_cutoff, s->i_cutoff);
+        } break;
+        case STEP_CV: {
+            float ilim = bms_clamp_current(b, s->i_cutoff, true); /* CV sạc: kẹp trần dòng theo CCL */
+            hal->power->set_setpoint(c->ch, 'V', s->target, s->v_cutoff, ilim);
+        } break;
         case STEP_CP: hal->power->set_setpoint(c->ch, 'P', s->target, s->v_cutoff, s->i_cutoff); break;
         default: break;
     }
@@ -115,7 +125,7 @@ void step_engine_tick(chan_ctx_t *c, const bms_state_t *b, const ctl_hal_t *hal)
         /* vào step hiện tại */
         {
             const test_step_t *s = &c->prof->steps[c->step_idx];
-            apply_step_setpoint(c, s, hal);
+            apply_step_setpoint(c, s, b, hal);
             if (hal->power && hal->power->output_enable && s->type != STEP_REST)
                 hal->power->output_enable(c->ch, true);
         }
@@ -165,7 +175,7 @@ void step_engine_tick(chan_ctx_t *c, const bms_state_t *b, const ctl_hal_t *hal)
         /* vào step kế: contactor đã đóng, chỉ đổi setpoint */
         {
             const test_step_t *ns = &c->prof->steps[c->step_idx];
-            apply_step_setpoint(c, ns, hal);
+            apply_step_setpoint(c, ns, b, hal);
             if (hal->power && hal->power->output_enable &&
                 ns->type != STEP_REST && ns->type != STEP_LOOP)
                 hal->power->output_enable(c->ch, true);

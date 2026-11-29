@@ -1,40 +1,44 @@
 /*
- * bms_model.h — Mô hình trạng thái BMS pack (per kênh) trên CONTROLLER (Linux)
- * CLEAN-ROOM (Red-Blue). Cập nhật từ khung SPI của module cầu (spi_proto.h).
+ * bms_model.h — Mô hình trạng thái BMS pack (per kênh) trên CONTROLLER. CLEAN-ROOM (Red-Blue).
+ * Dùng chỉ số signal PS_* của DBC pack đầy đủ (firmware build dbc_pack_sample.c).
  */
 #ifndef RB_BMS_MODEL_H
 #define RB_BMS_MODEL_H
 #include <stdint.h>
 #include <stdbool.h>
-
-/* index signal — PHẢI khớp thứ tự trong dbc_table_example.c của module cầu */
-enum {
-    SIG_PACK_V = 0, SIG_PACK_I, SIG_SOC, SIG_MAX_TEMP, SIG_MIN_CELL_MV,
-    /* message 0x101 */
-    SIG_FAULT_FLAGS, SIG_HV_STATUS, SIG_HEARTBEAT
-};
+#include "../../firmware-bridge/inc/pack_sig.h"   /* PS_* */
 
 typedef struct {
     float    pack_v;        /* V  */
-    float    pack_i;        /* A (xả âm hay dương tùy quy ước) */
+    float    pack_i;        /* A (dương = sạc) */
     float    soc;           /* %  */
     float    max_temp;      /* degC */
-    float    min_cell_mv;   /* mV */
+    uint8_t  hv_status;     /* 0=off 1=ready 2=precharge 3=fault */
+    uint8_t  heartbeat, last_hb;
+    /* --- từ DBC đầy đủ --- */
+    float    ccl;           /* Charge Current Limit (A) */
+    float    dcl;           /* Discharge Current Limit (A) */
+    float    iso_kohm;      /* điện trở cách điện BMS báo (kΩ); <=0 = không báo */
+    bool     charge_allowed, discharge_allowed;
     uint16_t fault_flags;
-    uint8_t  hv_status;     /* 0=off 1=ready ... */
-    uint8_t  heartbeat;
-    uint8_t  last_hb;
+    /* --- trạng thái --- */
     uint32_t last_update_ms;
     bool     online;        /* heartbeat đổi trong HB_TIMEOUT */
-    bool     valid;         /* các signal tới hạn hợp lệ (cờ VALID, không STALE) */
+    bool     valid;         /* signal tới hạn hợp lệ */
 } bms_state_t;
 
-/* ngưỡng (có thể cấu hình) */
 #define BMS_HB_TIMEOUT_MS   300
 
-/* Điều kiện CHO PHÉP VÀO BƯỚC (bài học E52): */
-static inline bool bms_ready_for_step(const bms_state_t *b) {
+/* Điều kiện CHO PHÉP VÀO BƯỚC (bài học E52): BMS online + hợp lệ + HV ready. */
+static inline bool bms_ready_for_step(const bms_state_t *b){
     return b->online && b->valid && (b->hv_status == 1);
+}
+
+/* Kẹp dòng theo giới hạn BMS: charge->CCL, discharge->DCL (trả độ lớn đã kẹp). */
+static inline float bms_clamp_current(const bms_state_t *b, float i_mag, bool charge){
+    float lim = charge ? b->ccl : b->dcl;
+    if (lim > 0.0f && i_mag > lim) return lim;
+    return i_mag;
 }
 
 #endif /* RB_BMS_MODEL_H */

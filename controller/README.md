@@ -25,9 +25,15 @@ Mọi lỗi → **fail-safe**: tắt nguồn + mở contactor + raise alarm có 
 - ⚠️ Đây là lớp phần mềm; **E‑STOP còn 1 đường CẮT NGUỒN CỨNG độc lập phần mềm** (phần cứng).
 - Đọc tín hiệu: `safety_io.c` (GPIO door/fuse/IMD; OV/OC/OT + IMD analog/Modbus = TODO theo mạch).
 
+## Tích hợp DBC pack đầy đủ (CCL/DCL + Isolation)
+Controller đọc **signal đầy đủ** theo `pack_sig.h` (firmware phải build `dbc_pack_sample.c`):
+- **CCL/DCL → kẹp dòng:** `step_engine` kẹp setpoint dòng theo giới hạn BMS (`bms_clamp_current`): sạc ≤ CCL, xả ≤ DCL; CV kẹp trần dòng theo CCL. (Cross‑check dotnet 6/6 PASS.)
+- **IsolationResistance → safety:** `main.c` đưa điện trở cách điện BMS (min các kênh) vào `safety_sup` thay IMD GPIO → trip khi cách điện tụt.
+- **ChargeAllowed/DischargeAllowed:** đã đọc vào `bms_state` (sẵn để thêm vào cổng vào bước theo hướng test).
+
 ## File
 ```
-inc/bms_model.h     # trạng thái BMS + điều kiện bms_ready_for_step()
+inc/bms_model.h     # trạng thái BMS (+ccl/dcl/iso/allow) + bms_clamp_current()
 inc/safety_supervisor.h # fault SM + interlock + weld detect | inc/safety_io.h
 inc/control_hal.h   # giao diện relay/power/safety (tách để test)
 inc/step_engine.h   # state machine + mã lỗi
