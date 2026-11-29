@@ -7,6 +7,8 @@
 #include "host_proto.h"
 #include "host_server.h"
 #include "hal_drivers.h"
+#include "safety_supervisor.h"
+#include "safety_io.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -37,6 +39,25 @@ static const ctl_hal_t    HAL = { &RLY, &PWR, &SAF };   /* stub fallback */
 
 /* HAL đang dùng (trỏ stub hoặc driver thật) */
 static ctl_hal_t g_hal = { &RLY, &PWR, &SAF };
+
+/* ---- safety supervisor (ưu tiên cao nhất) ---- */
+static safety_sup_t   SUP;
+static safety_input_t SIN;
+static void sup_force_safe(void *u){
+    (void)u;
+    for (int k=0;k<NUM_CHAN;k++){
+        if (g_hal.power && g_hal.power->output_enable) g_hal.power->output_enable(k, false);
+        if (g_hal.relay){
+            if (g_hal.relay->set_main)      g_hal.relay->set_main(k, false);
+            if (g_hal.relay->set_precharge) g_hal.relay->set_precharge(k, false);
+        }
+    }
+}
+static void sup_on_fault(int code, int ch, safety_sev_t sev, void *u){
+    (void)ch;(void)u;
+    fprintf(stderr, "[SUPERVISOR] %s (code %d, sev %d)\n", safety_code_name(code), code, sev);
+}
+static const safety_action_t SACT = { sup_force_safe, sup_on_fault, NULL };
 
 /* ---- trạng thái chạy ---- */
 typedef struct {
@@ -72,6 +93,7 @@ int main(int argc, char **argv) {
     memset(&APP, 0, sizeof(APP));
     step_cfg_default(&APP.cfg);
     for (int k=0;k<NUM_CHAN;k++) APP.ch[k].state = CS_IDLE;
+    { safety_cfg_t sc; safety_cfg_default(&sc); safety_sup_init(&SUP, &sc); }
 
 #ifdef __linux__
     /* Dùng driver phần cứng thật; nếu init trả NULL thì giữ stub. */
@@ -85,6 +107,7 @@ int main(int argc, char **argv) {
     }
     int fd = spi_bridge_open(spidev, 4000000);
     if (fd < 0) fprintf(stderr, "mo SPI loi (%s) — chay khong SPI\n", spidev);
+    safety_io_init();
     int srv = host_server_init(HOST_PORT_CMD);
     host_cmd_cb_t cb = { on_load, on_start, on_stop, NULL };
     spi_status_frame_t frame;
@@ -96,8 +119,28 @@ int main(int argc, char **argv) {
             bms_update_from_frame(&frame, APP.bms, now);
         if (srv >= 0) host_server_poll(srv, &cb);
 
-        for (int k=0;k<NUM_CHAN;k++)
-            step_engine_tick(&APP.ch[k], &APP.bms[k], &g_hal);
+        /* ===== AN TOÀN trước step engine (ưu tiên cao nhất) ===== */
+        memset(&SIN, 0, sizeof(SIN));
+        SIN.wd_ok = true;
+        if (g_hal.safety && g_hal.safety->epo_active) SIN.epo = g_hal.safety->epo_active();
+        for (int k=0;k<NUM_CHAN;k++){
+            ctl_state_t st = APP.ch[k].state;
+            SIN.contactor_cmd[k] = (st==CS_CLOSE_MAIN || st==CS_RUN || st==CS_STEP_DONE);
+            SIN.contactor_fb[k]  = (g_hal.relay && g_hal.relay->main_feedback)
+                                   ? g_hal.relay->main_feedback(k) : SIN.contactor_cmd[k];
+        }
+        safety_io_read(&SIN);            /* door/fuse/imd (+ov/oc/ot nếu nối) */
+        safety_sup_eval(&SUP, &SIN, &SACT, now);
+
+        if (safety_ok_to_run(&SUP)){
+            for (int k=0;k<NUM_CHAN;k++)
+                step_engine_tick(&APP.ch[k], &APP.bms[k], &g_hal);
+        } else {
+            /* không NORMAL: supervisor đã cưỡng bức an toàn; dừng mọi kênh đang chạy */
+            for (int k=0;k<NUM_CHAN;k++)
+                if (APP.ch[k].state!=CS_IDLE && APP.ch[k].state!=CS_DONE && APP.ch[k].state!=CS_ERROR)
+                    step_engine_abort(&APP.ch[k], &g_hal);
+        }
 
         /* telemetry 10Hz */
         if ((uint32_t)(now - last_tele) >= 100) {

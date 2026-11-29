@@ -26,9 +26,17 @@ static const chan_gpio_t HW_CHAN_GPIO[HW_NUM_CHAN] = {
 };
 #define HW_GPIO_ACTIVE_HIGH 1   /* relay đóng khi mức cao? */
 
-/* ---- EPO input ---- */
-static const gpio_pin_t HW_EPO_PIN = { 0, 24 };
+/* ---- EPO + interlock input ---- */
+static const gpio_pin_t HW_EPO_PIN  = { 0, 24 };
 #define HW_EPO_ACTIVE_LOW 1     /* EPO kích = mức thấp (thường đóng, hở khi nhấn) */
+static const gpio_pin_t HW_DOOR_PIN = { 0, 25 };   /* interlock cửa tủ */
+#define HW_DOOR_OPEN_LOW  1     /* cửa mở = mức thấp (công tắc thường đóng) */
+static const gpio_pin_t HW_FUSE_PIN = { 0, 26 };   /* trạng thái cầu chì (OK=cao) */
+#define HW_FUSE_OK_HIGH   1
+/* IMD (giám sát cách điện): nhiều cách đọc (analog/Modbus/tần số). Điền nguồn ở safety_io.c.
+   Dưới đây là chân "IMD fault" dạng tiếp điểm (tuỳ IMD có xuất). <0 = không dùng. */
+static const gpio_pin_t HW_IMD_FAULT_PIN = { 0, 27 };
+#define HW_IMD_FAULT_HIGH 1     /* mức báo cách điện kém */
 
 /* ---- AC/DC: RS485 Modbus-RTU ---- */
 #define HW_ACDC_SERIAL   "/dev/ttyS1"

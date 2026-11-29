@@ -16,9 +16,19 @@ RUN        : chạy step + bảo vệ (OV/OT/mất BMS)
 ```
 Mọi lỗi → **fail-safe**: tắt nguồn + mở contactor + raise alarm có mã.
 
+## An toàn — safety supervisor (ƯU TIÊN CAO NHẤT)
+`safety_supervisor.c` chạy **mỗi tick TRƯỚC step engine**, giám sát độc lập:
+- **E‑STOP, cửa tủ (interlock), cầu chì, IMD cách điện** (warn<500kΩ / trip<100kΩ), **OV/OC/OT phần cứng/kênh**, và **phát hiện contactor dính/hàn** (lệnh mở nhưng aux còn đóng > 500ms).
+- Phân mức **NORMAL / WARNING / TRIPPED**; khi **TRIP → cưỡng bức mọi kênh về an toàn** (mở contactor + tắt nguồn) + **latch** + yêu cầu **ack** (một số lỗi cần reset tay: EPO/weld/IMD/watchdog).
+- `main.c` chỉ cho step engine chạy khi `safety_ok_to_run()` = NORMAL; không thì abort mọi kênh.
+- Unit‑test `test/test_safety.c` (7 nhóm) + **cross‑check dotnet 19/19 PASS**.
+- ⚠️ Đây là lớp phần mềm; **E‑STOP còn 1 đường CẮT NGUỒN CỨNG độc lập phần mềm** (phần cứng).
+- Đọc tín hiệu: `safety_io.c` (GPIO door/fuse/IMD; OV/OC/OT + IMD analog/Modbus = TODO theo mạch).
+
 ## File
 ```
 inc/bms_model.h     # trạng thái BMS + điều kiện bms_ready_for_step()
+inc/safety_supervisor.h # fault SM + interlock + weld detect | inc/safety_io.h
 inc/control_hal.h   # giao diện relay/power/safety (tách để test)
 inc/step_engine.h   # state machine + mã lỗi
 inc/spi_bridge.h    # đọc khung SPI từ module cầu

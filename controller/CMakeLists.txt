@@ -15,7 +15,13 @@ add_executable(rb_controller
     src/gpio_util.c
     src/relay_ctrl.c
     src/power_ctrl.c
-    src/safety.c)
+    src/safety.c
+    src/safety_supervisor.c
+    src/safety_io.c)
+
+# Unit-test safety supervisor (OS-free)
+add_executable(test_safety test/test_safety.c src/safety_supervisor.c)
+add_test(NAME safety COMMAND test_safety)
 
 # Unit-test parser wire profile (OS-free)
 add_executable(test_wire
