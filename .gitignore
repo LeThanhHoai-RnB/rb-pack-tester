@@ -1,0 +1,35 @@
+# build outputs
+build/
+cmake-build-*/
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+*.map
+test_dbc
+test_step
+test_wire
+*.exe
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# data / local
+*.db
+rb_tester.db
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# STM32CubeIDE project artifacts (giữ .ioc nếu muốn)
+Debug/
+Release/
+.settings/

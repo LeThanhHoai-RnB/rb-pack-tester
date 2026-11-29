@@ -1,0 +1,5 @@
+# Chuẩn hoá line ending = LF (firmware/Linux/Python)
+* text=auto eol=lf
+*.png binary
+*.bin binary
+*.hex binary
