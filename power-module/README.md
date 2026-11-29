@@ -18,6 +18,16 @@ Lưới 3 pha ─► [AC/DC: PFC HAI CHIỀU] ─► BUS DC (vd 750–1000V) ─
 - **`comm_proto.c`** — CAN slave khớp `controller/power_ctrl.c` (nhận lệnh mode/setpoint/limit, gửi đo về).
 - **TODO HAL (CubeMX G4):** HRTIM sinh PWM theo `duty`, ADC đồng bộ đo V/I (nhanh), gọi `dcdc_ctl_step()` trong **ngắt điều khiển** (vd 20–100kHz), OV/OC/OT phần cứng (comparator → ngắt PWM), CAN.
 
+## 2b. Firmware AC/DC PFC (thư mục `acdc-fw/`) — điều khiển định hướng vector (VOC)
+- **`pfc_control.c`** 🫀 — `pfc_step()` chạy ở ngắt (10–20kHz):
+  - **Clarke/Park** (abc→αβ→dq) theo góc lưới.
+  - **SRF‑PLL** đồng bộ lưới (khoá `eq→0`), **chuẩn hoá sai số theo biên áp** (gain độc lập mức áp).
+  - **Vòng dòng dq** (PI) + **decoupling ωL** + **feedforward áp lưới** → điện áp converter dq.
+  - **Vòng áp bus ngoài** → `id_ref` (bus cao → `id_ref` âm → **trả năng lượng về lưới** = hai chiều tự nhiên). `iq_ref=0` (PF~1).
+  - Inverse Park/Clarke → điều chế SVPWM 3 pha (duty_a/b/c).
+- **✅ Đã kiểm:** mô phỏng lưới 3 pha (C `test_pfc.c` + cross‑check C#/dotnet) → **PLL khoá (cos θ=1.000), bus ổn ~750V dưới tải + regen, PF~1 (iq~0), id âm khi xả (trả lưới)** → `PASS`. *(Quá trình cross‑check đã bắt + sửa bug quên chuẩn hoá PLL.)*
+- **TODO HAL (CubeMX G4):** HRTIM/TIM1 3 pha + dead‑time, ADC đồng bộ đo e_abc/i_abc/vbus, PLL/loop trong ISR, OV/OC bằng comparator → PWM fault, precharge bus, relay lưới, chống đảo pha/mất pha.
+
 ## 3. Vòng điều khiển — nguyên lý (quan trọng)
 ```
 đo V,I ─► [CC: PI(i_set-i)]─┐
