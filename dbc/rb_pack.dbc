@@ -1,0 +1,72 @@
+VERSION "RB_PACK_1.0 (CLEAN-ROOM, Red-Blue) — DBC MẪU BMS pack test. Tự định nghĩa, không chép bên thứ ba."
+
+NS_ :
+	BA_
+	CM_
+	BA_DEF_
+	BA_DEF_DEF_
+	VAL_
+	VAL_TABLE_
+
+BS_:
+
+BU_ BMS Tester
+
+VAL_TABLE_ HVState 0 "Off" 1 "Ready" 2 "Precharge" 3 "Fault" ;
+VAL_TABLE_ Allow 0 "No" 1 "Yes" ;
+
+BO_ 2147483904 BMS_PackState: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|1000] "V" Tester
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-500|500] "A" Tester
+ SG_ SOC : 32|16@1+ (0.01,0) [0|100] "%" Tester
+ SG_ SOH : 48|8@1+ (1,0) [0|100] "%" Tester
+
+BO_ 2147483905 BMS_Limits: 8 BMS
+ SG_ ChargeCurrentLimit : 0|16@1+ (0.1,0) [0|500] "A" Tester
+ SG_ DischargeCurrentLimit : 16|16@1+ (0.1,0) [0|500] "A" Tester
+ SG_ MaxChargeVoltage : 32|16@1+ (0.1,0) [0|1000] "V" Tester
+ SG_ MinDischargeVoltage : 48|16@1+ (0.1,0) [0|1000] "V" Tester
+
+BO_ 2147483906 BMS_Cells: 8 BMS
+ SG_ MaxCellVoltage : 0|16@1+ (0.001,0) [0|5] "V" Tester
+ SG_ MinCellVoltage : 16|16@1+ (0.001,0) [0|5] "V" Tester
+ SG_ MaxCellIndex : 32|8@1+ (1,0) [0|255] "" Tester
+ SG_ MinCellIndex : 40|8@1+ (1,0) [0|255] "" Tester
+ SG_ CellCount : 48|16@1+ (1,0) [0|1000] "" Tester
+
+BO_ 2147483907 BMS_Temps: 8 BMS
+ SG_ MaxCellTemp : 0|8@1- (1,0) [-40|125] "degC" Tester
+ SG_ MinCellTemp : 8|8@1- (1,0) [-40|125] "degC" Tester
+ SG_ MaxTempIndex : 16|8@1+ (1,0) [0|255] "" Tester
+ SG_ MinTempIndex : 24|8@1+ (1,0) [0|255] "" Tester
+ SG_ AvgTemp : 32|8@1- (1,0) [-40|125] "degC" Tester
+ SG_ TempSensorCount : 40|8@1+ (1,0) [0|255] "" Tester
+
+BO_ 2147483908 BMS_Status: 8 BMS
+ SG_ HV_Status : 0|2@1+ (1,0) [0|3] "" Tester
+ SG_ ContactorPos : 2|1@1+ (1,0) [0|1] "" Tester
+ SG_ ContactorNeg : 3|1@1+ (1,0) [0|1] "" Tester
+ SG_ PrechargeRelay : 4|1@1+ (1,0) [0|1] "" Tester
+ SG_ BalancingActive : 5|1@1+ (1,0) [0|1] "" Tester
+ SG_ ChargeAllowed : 6|1@1+ (1,0) [0|1] "" Tester
+ SG_ DischargeAllowed : 7|1@1+ (1,0) [0|1] "" Tester
+ SG_ FaultFlags : 8|16@1+ (1,0) [0|65535] "" Tester
+ SG_ IsolationResistance : 24|16@1+ (1,0) [0|65535] "kOhm" Tester
+ SG_ Heartbeat : 40|8@1+ (1,0) [0|255] "" Tester
+ SG_ LifeCounter : 48|8@1+ (1,0) [0|255] "" Tester
+
+BO_ 2147483909 BMS_Energy: 8 BMS
+ SG_ RemainingCapacity : 0|16@1+ (0.1,0) [0|6000] "Ah" Tester
+ SG_ FullCapacity : 16|16@1+ (0.1,0) [0|6000] "Ah" Tester
+ SG_ RemainingEnergy : 32|16@1+ (0.1,0) [0|6000] "kWh" Tester
+ SG_ CycleCount : 48|16@1+ (1,0) [0|65535] "" Tester
+
+CM_ BO_ 2147483904 "Trạng thái pack tổng (áp/dòng/SOC/SOH). ID 0x100 (29-bit ext).";
+CM_ BO_ 2147483905 "Giới hạn sạc/xả (CCL/DCL) + cửa sổ áp. ID 0x101.";
+CM_ BO_ 2147483908 "Trạng thái HV + contactor + fault + cách điện + heartbeat. ID 0x104.";
+CM_ SG_ 2147483904 PackCurrent "Quy ước: dương = sạc (vào pack), âm = xả.";
+CM_ SG_ 2147483908 Heartbeat "Đổi mỗi chu kỳ; dùng phát hiện BMS online/stale.";
+
+VAL_ 2147483908 HV_Status 0 "Off" 1 "Ready" 2 "Precharge" 3 "Fault" ;
+VAL_ 2147483908 ChargeAllowed 0 "No" 1 "Yes" ;
+VAL_ 2147483908 DischargeAllowed 0 "No" 1 "Yes" ;
