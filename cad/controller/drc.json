@@ -1,0 +1,1458 @@
+** Drc report for controller.kicad_pcb **
+** Created on 2026-11-29T19:01:11 **
+** Report includes: Errors **
+
+** Found 272 DRC violations **
+[shorting_items]: Items shorting two nets (nets UART_TX and AIN4)
+    Local override; error
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P2
+[shorting_items]: Items shorting two nets (nets UART_TX and AIN4)
+    Local override; error
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets +3V3 and AIN3)
+    Local override; error
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets GND and AIN3)
+    Local override; error
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(84.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(84.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(84.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P1
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(84.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P1
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+[shorting_items]: Items shorting two nets (nets GND and +3V3)
+    Local override; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[shorting_items]: Items shorting two nets (nets GND and CAN_TX)
+    Local override; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets GND and +3V3)
+    Local override; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets GND and CAN_TX)
+    Local override; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets GND and +3V3)
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+[shorting_items]: Items shorting two nets (nets GND and CAN_RX)
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+[shorting_items]: Items shorting two nets (nets GND and CAN_RX)
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[shorting_items]: Items shorting two nets (nets GND and +3V3)
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(113.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(113.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(113.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(113.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.0000 mm)
+    Local override; error
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(124.0000 mm, 52.0000 mm): Footprint J3
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(124.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P2
+    @(124.0000 mm, 52.0000 mm): Footprint J3
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+    @(124.0000 mm, 52.0000 mm): Footprint J3
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+    @(99.2750 mm, 57.6482 mm): Footprint C4
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(99.2750 mm, 57.6482 mm): Footprint C4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+    @(102.0000 mm, 52.0000 mm): Footprint U4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(113.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(113.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P2
+    @(64.0000 mm, 58.0000 mm): Footprint P1
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(84.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(84.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(116.0000 mm, 66.0000 mm): Footprint J9
+    @(124.0000 mm, 66.0000 mm): Footprint J4
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+    @(116.0000 mm, 66.0000 mm): Footprint J9
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+    @(124.0000 mm, 66.0000 mm): Footprint J4
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(126.1600 mm, 66.0000 mm): PTH pad 5 [<no net>] of J9
+    @(124.0000 mm, 66.0000 mm): Footprint J4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(99.2750 mm, 57.6482 mm): Footprint C4
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[pth_inside_courtyard]: PTH inside courtyard
+    Local override; error
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+    @(99.2750 mm, 57.6482 mm): Footprint C4
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(102.0000 mm, 52.0000 mm): Footprint U4
+    @(86.0000 mm, 58.0000 mm): Footprint P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(84.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(84.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(124.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(106.3200 mm, 55.4600 mm): PTH pad 18 [<no net>] of P2
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 58.0000 mm): PTH pad 29 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(84.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P1
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(99.5600 mm, 55.4600 mm): PTH pad 30 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P1
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(107.1800 mm, 55.4600 mm): PTH pad 36 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(89.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P1
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(101.2400 mm, 58.0000 mm): PTH pad 13 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 58.0000 mm): PTH pad 31 [<no net>] of P1
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(109.7200 mm, 58.0000 mm): PTH pad 37 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 58.0000 mm): PTH pad 21 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(91.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(101.2400 mm, 55.4600 mm): PTH pad 14 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(109.7200 mm, 55.4600 mm): PTH pad 38 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(102.1000 mm, 55.4600 mm): PTH pad 32 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(111.4000 mm, 55.4600 mm): PTH pad 22 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 58.0000 mm): PTH pad 25 [<no net>] of P1
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(113.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(113.9400 mm, 58.0000 mm): PTH pad 23 [<no net>] of P2
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+    @(103.7800 mm, 58.0000 mm): PTH pad 15 [<no net>] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(94.4800 mm, 55.4600 mm): PTH pad 26 [<no net>] of P1
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(113.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 58.0000 mm): PTH pad 33 [<no net>] of P1
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(113.9400 mm, 55.4600 mm): PTH pad 24 [<no net>] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(97.0200 mm, 58.0000 mm): PTH pad 27 [<no net>] of P1
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(104.6400 mm, 55.4600 mm): PTH pad 34 [<no net>] of P1
+    @(103.7800 mm, 55.4600 mm): PTH pad 16 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(97.0200 mm, 55.4600 mm): PTH pad 28 [<no net>] of P1
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+[solder_mask_bridge]: Front solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+[solder_mask_bridge]: Rear solder mask aperture bridges items with different nets
+    Rule: board setup solder mask min width; error
+    @(107.1800 mm, 58.0000 mm): PTH pad 35 [<no net>] of P1
+    @(106.3200 mm, 58.0000 mm): PTH pad 17 [<no net>] of P2
+
+** Found 88 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.8500 mm, 13.7000 mm): Pad 1 [+5V] of U5 on F.Cu
+    @(31.2140 mm, 22.7482 mm): Pad 1 [+5V] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.8500 mm, 13.7000 mm): Pad 1 [+5V] of U5 on F.Cu
+    @(16.0000 mm, 16.0000 mm): PTH pad 1 [+5V] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.2140 mm, 22.7482 mm): Pad 1 [+5V] of C2 on F.Cu
+    @(64.0000 mm, 55.4600 mm): PTH pad 2 [+5V] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(64.0000 mm, 55.4600 mm): PTH pad 2 [+5V] of P1
+    @(64.0000 mm, 58.0000 mm): PTH pad 1 [+5V] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(64.0000 mm, 58.0000 mm): PTH pad 1 [+5V] of P1
+    @(26.0000 mm, 92.1600 mm): PTH pad 9 [+5V] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(64.0000 mm, 58.0000 mm): PTH pad 1 [+5V] of P1
+    @(84.0000 mm, 112.0000 mm): PTH pad 1 [+5V] of J7
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(84.0000 mm, 112.0000 mm): PTH pad 1 [+5V] of J7
+    @(124.0000 mm, 71.0800 mm): PTH pad 3 [+5V] of J4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.5400 mm, 82.0000 mm): PTH pad 2 [GND] of J10
+    @(28.5400 mm, 92.1600 mm): PTH pad 10 [GND] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(29.9740 mm, 22.7482 mm): Pad 2 [GND] of C1 on F.Cu
+    @(32.1740 mm, 22.7482 mm): Pad 2 [GND] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(29.9740 mm, 22.7482 mm): Pad 2 [GND] of C1 on F.Cu
+    @(16.0000 mm, 18.5400 mm): PTH pad 2 [GND] of J11
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.8500 mm, 16.0000 mm): Pad 2 [GND] of U5 on F.Cu
+    @(29.9740 mm, 22.7482 mm): Pad 2 [GND] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(32.1740 mm, 22.7482 mm): Pad 2 [GND] of C2 on F.Cu
+    @(33.7800 mm, 48.0000 mm): PTH pad 8 [GND] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(33.7800 mm, 48.0000 mm): PTH pad 8 [GND] of J1
+    @(28.5400 mm, 82.0000 mm): PTH pad 2 [GND] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P1
+    @(33.7800 mm, 48.0000 mm): PTH pad 8 [GND] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0000 mm, 112.0000 mm): PTH pad 4 [GND] of J7
+    @(100.3050 mm, 94.0982 mm): Pad 2 [GND] of C5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.5250 mm, 29.3650 mm): Pad 2 [GND] of U3 on F.Cu
+    @(99.7550 mm, 35.6482 mm): Pad 2 [GND] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.7550 mm, 35.6482 mm): Pad 2 [GND] of C3 on F.Cu
+    @(104.4750 mm, 53.9050 mm): Pad 5 [GND] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+    @(104.4750 mm, 53.9050 mm): Pad 5 [GND] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.7550 mm, 57.6482 mm): Pad 2 [GND] of C4 on F.Cu
+    @(86.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(100.3050 mm, 94.0982 mm): Pad 2 [GND] of C5 on F.Cu
+    @(102.5050 mm, 94.0982 mm): Pad 2 [GND] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.5050 mm, 94.0982 mm): Pad 2 [GND] of C6 on F.Cu
+    @(106.7500 mm, 90.1625 mm): Pad 24 [GND] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.4750 mm, 53.9050 mm): Pad 5 [GND] of U4 on F.Cu
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(106.7500 mm, 90.1625 mm): Pad 24 [GND] of U2 on F.Cu
+    @(108.1625 mm, 83.2500 mm): Pad 36 [GND] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(108.8600 mm, 58.0000 mm): PTH pad 19 [GND] of P2
+    @(108.8600 mm, 55.4600 mm): PTH pad 20 [GND] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+    @(112.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.0000 mm, 35.0800 mm): PTH pad 3 [GND] of J2
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+    @(112.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.5400 mm, 86.0000 mm): PTH pad 2 [GND] of J8
+    @(124.0000 mm, 73.6200 mm): PTH pad 4 [GND] of J4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.5400 mm, 86.0000 mm): PTH pad 2 [GND] of J8
+    @(108.1625 mm, 83.2500 mm): Pad 36 [GND] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.5400 mm, 88.5400 mm): PTH pad 4 [GND] of J8
+    @(124.5400 mm, 86.0000 mm): PTH pad 2 [GND] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.5400 mm, 91.0800 mm): PTH pad 6 [GND] of J8
+    @(124.5400 mm, 88.5400 mm): PTH pad 4 [GND] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.5400 mm, 93.6200 mm): PTH pad 8 [GND] of J8
+    @(124.5400 mm, 91.0800 mm): PTH pad 6 [GND] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(128.7000 mm, 66.0000 mm): PTH pad 6 [GND] of J9
+    @(124.0000 mm, 73.6200 mm): PTH pad 4 [GND] of J4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(128.7000 mm, 66.0000 mm): PTH pad 6 [GND] of J9
+    @(124.0000 mm, 57.0800 mm): PTH pad 3 [GND] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P2
+    @(134.2600 mm, 55.4600 mm): PTH pad 40 [GND] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(134.2600 mm, 58.0000 mm): PTH pad 39 [GND] of P2
+    @(128.7000 mm, 66.0000 mm): PTH pad 6 [GND] of J9
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(26.0000 mm, 82.0000 mm): PTH pad 1 [+3V3] of J10
+    @(31.2400 mm, 48.0000 mm): PTH pad 7 [+3V3] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(30.8500 mm, 18.3000 mm): Pad 3 [+3V3] of U5 on F.Cu
+    @(29.0140 mm, 22.7482 mm): Pad 1 [+3V3] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.2400 mm, 48.0000 mm): PTH pad 7 [+3V3] of J1
+    @(29.0140 mm, 22.7482 mm): Pad 1 [+3V3] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(31.2400 mm, 48.0000 mm): PTH pad 7 [+3V3] of J1
+    @(66.5400 mm, 55.4600 mm): PTH pad 4 [+3V3] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(66.5400 mm, 55.4600 mm): PTH pad 4 [+3V3] of P1
+    @(66.5400 mm, 58.0000 mm): PTH pad 3 [+3V3] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+    @(66.5400 mm, 55.4600 mm): PTH pad 4 [+3V3] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+    @(86.0000 mm, 55.4600 mm): PTH pad 2 [+3V3] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(86.0000 mm, 58.0000 mm): PTH pad 1 [+3V3] of P2
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+    @(104.4750 mm, 50.0950 mm): Pad 8 [+3V3] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.3450 mm, 94.0982 mm): Pad 1 [+3V3] of C5 on F.Cu
+    @(101.5450 mm, 94.0982 mm): Pad 1 [+3V3] of C6 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.5250 mm, 30.6350 mm): Pad 3 [+3V3] of U3 on F.Cu
+    @(98.7950 mm, 35.6482 mm): Pad 1 [+3V3] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.8375 mm, 83.2500 mm): Pad 1 [+3V3] of U2 on F.Cu
+    @(99.3450 mm, 94.0982 mm): Pad 1 [+3V3] of C5 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(99.8375 mm, 83.2500 mm): Pad 1 [+3V3] of U2 on F.Cu
+    @(98.7950 mm, 57.6482 mm): Pad 1 [+3V3] of C4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.4750 mm, 50.0950 mm): Pad 8 [+3V3] of U4 on F.Cu
+    @(98.7950 mm, 35.6482 mm): Pad 1 [+3V3] of C3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.4750 mm, 52.6350 mm): Pad 6 [RS485_A] of U4 on F.Cu
+    @(124.0000 mm, 52.0000 mm): PTH pad 1 [RS485_A] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.4750 mm, 51.3650 mm): Pad 7 [RS485_B] of U4 on F.Cu
+    @(124.0000 mm, 54.5400 mm): PTH pad 2 [RS485_B] of J3
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(16.0000 mm, 48.0000 mm): PTH pad 1 [SPI_SCK] of J1
+    @(26.0000 mm, 84.5400 mm): PTH pad 3 [SPI_SCK] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(26.0000 mm, 84.5400 mm): PTH pad 3 [SPI_SCK] of J10
+    @(69.0800 mm, 58.0000 mm): PTH pad 5 [SPI_SCK] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(18.5400 mm, 48.0000 mm): PTH pad 2 [SPI_MISO] of J1
+    @(28.5400 mm, 84.5400 mm): PTH pad 4 [SPI_MISO] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.5400 mm, 84.5400 mm): PTH pad 4 [SPI_MISO] of J10
+    @(69.0800 mm, 55.4600 mm): PTH pad 6 [SPI_MISO] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(21.0800 mm, 48.0000 mm): PTH pad 3 [SPI_MOSI] of J1
+    @(26.0000 mm, 87.0800 mm): PTH pad 5 [SPI_MOSI] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.6200 mm, 58.0000 mm): PTH pad 7 [SPI_MOSI] of P1
+    @(21.0800 mm, 48.0000 mm): PTH pad 3 [SPI_MOSI] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(23.6200 mm, 48.0000 mm): PTH pad 4 [SPI_CS] of J1
+    @(28.5400 mm, 87.0800 mm): PTH pad 6 [SPI_CS] of J10
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(71.6200 mm, 55.4600 mm): PTH pad 8 [SPI_CS] of P1
+    @(23.6200 mm, 48.0000 mm): PTH pad 4 [SPI_CS] of J1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(26.1600 mm, 48.0000 mm): PTH pad 5 [STRAP0] of J1
+    @(74.1600 mm, 58.0000 mm): PTH pad 9 [STRAP0] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.7000 mm, 48.0000 mm): PTH pad 6 [STRAP1] of J1
+    @(74.1600 mm, 55.4600 mm): PTH pad 10 [STRAP1] of P1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.7000 mm, 58.0000 mm): PTH pad 11 [EPO_IN] of P1
+    @(101.2500 mm, 90.1625 mm): Pad 13 [EPO_IN] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(101.2500 mm, 90.1625 mm): Pad 13 [EPO_IN] of U2 on F.Cu
+    @(122.0000 mm, 86.0000 mm): PTH pad 1 [EPO_IN] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.7000 mm, 55.4600 mm): PTH pad 12 [ILOCK_IN] of P1
+    @(122.0000 mm, 88.5400 mm): PTH pad 3 [ILOCK_IN] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.2400 mm, 58.0000 mm): PTH pad 13 [LAMP_OUT] of P1
+    @(102.2500 mm, 90.1625 mm): Pad 15 [LAMP_OUT] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(102.2500 mm, 90.1625 mm): Pad 15 [LAMP_OUT] of U2 on F.Cu
+    @(122.0000 mm, 91.0800 mm): PTH pad 5 [LAMP_OUT] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(79.2400 mm, 55.4600 mm): PTH pad 14 [RELAY_CMD] of P1
+    @(101.7500 mm, 90.1625 mm): Pad 14 [RELAY_CMD] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(101.7500 mm, 90.1625 mm): Pad 14 [RELAY_CMD] of U2 on F.Cu
+    @(122.0000 mm, 93.6200 mm): PTH pad 7 [RELAY_CMD] of J8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(81.7800 mm, 58.0000 mm): PTH pad 15 [WDOG] of P1
+    @(99.8375 mm, 88.7500 mm): Pad 12 [WDOG] of U2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.1600 mm, 58.0000 mm): PTH pad 9 [AIN1] of P2
+    @(116.0000 mm, 66.0000 mm): PTH pad 1 [AIN1] of J9
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(96.1600 mm, 55.4600 mm): PTH pad 10 [AIN2] of P2
+    @(118.5400 mm, 66.0000 mm): PTH pad 2 [AIN2] of J9
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.7000 mm, 58.0000 mm): PTH pad 11 [AIN3] of P2
+    @(121.0800 mm, 66.0000 mm): PTH pad 3 [AIN3] of J9
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(98.7000 mm, 55.4600 mm): PTH pad 12 [AIN4] of P2
+    @(123.6200 mm, 66.0000 mm): PTH pad 4 [AIN4] of J9
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0800 mm, 58.0000 mm): PTH pad 5 [RS485_RO] of P2
+    @(99.5250 mm, 50.0950 mm): Pad 1 [RS485_RO] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(91.0800 mm, 55.4600 mm): PTH pad 6 [RS485_DI] of P2
+    @(99.5250 mm, 53.9050 mm): Pad 4 [RS485_DI] of U4 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(104.4750 mm, 29.3650 mm): Pad 7 [CAN_H] of U3 on F.Cu
+    @(111.0875 mm, 30.0000 mm): Pad 1 [CAN_H] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(111.0875 mm, 30.0000 mm): Pad 1 [CAN_H] of R1 on F.Cu
+    @(124.0000 mm, 30.0000 mm): PTH pad 1 [CAN_H] of J2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(112.9125 mm, 30.0000 mm): Pad 2 [CAN_L] of R1 on F.Cu
+    @(104.4750 mm, 30.6350 mm): Pad 6 [CAN_L] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(124.0000 mm, 32.5400 mm): PTH pad 2 [CAN_L] of J2
+    @(112.9125 mm, 30.0000 mm): Pad 2 [CAN_L] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(26.0000 mm, 89.6200 mm): PTH pad 7 [CAN_TX] of J10
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.5400 mm, 58.0000 mm): PTH pad 3 [CAN_TX] of P2
+    @(99.5250 mm, 28.0950 mm): Pad 1 [CAN_TX] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(28.5400 mm, 89.6200 mm): PTH pad 8 [CAN_RX] of J10
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(88.5400 mm, 55.4600 mm): PTH pad 4 [CAN_RX] of P2
+    @(99.5250 mm, 31.9050 mm): Pad 4 [CAN_RX] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(93.6200 mm, 58.0000 mm): PTH pad 7 [UART_TX] of P2
+    @(124.0000 mm, 66.0000 mm): PTH pad 1 [UART_TX] of J4
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(93.6200 mm, 55.4600 mm): PTH pad 8 [UART_RX] of P2
+    @(124.0000 mm, 68.5400 mm): PTH pad 2 [UART_RX] of J4
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
