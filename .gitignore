@@ -40,3 +40,4 @@ cad/**/*.dsn
 cad/**/*.ses
 cad/**/gerbers/
 cad/**/prog.txt
+cad/**/*.log
