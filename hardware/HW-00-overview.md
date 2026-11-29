@@ -7,7 +7,7 @@
 | # | Board | Chức năng | MCU/IC chính | Nguồn | Giao tiếp |
 |---|---|---|---|---|---|
 | B1 | **Controller (SBC)** | não: step engine, an toàn, host | SBC Linux Cortex-A (MYIR/i.MX/RK) | 5V/3.3V | Eth, SPI, UART, RS485 |
-| B2 | **Bridge CAN-FD** | cầu 3×FDCAN↔SPI, giải DBC | STM32G474 | 3.3V | SPI(slave), 3×CAN-FD |
+| B2 | **Bridge (base board + module STACK)** | base/carrier gắn controller SPI; **module CAN/RS485 xếp chồng (mezzanine)** mỗi module 1 VXL G4 giải DBC | STM32G474/module | 3.3V | SPI(slave) từ base; mỗi module 3×CAN-FD **hoặc** 3×RS485 |
 | B3 | **AC/DC PFC** (hai chiều) | lưới↔bus DC, PF~1, regen | STM32G474 + gate driver | 3.3V + aux | CAN, HRTIM |
 | B4 | **DC/DC** (hai chiều, ×kênh) | CC/CV/CP sạc/xả | STM32G474 + gate driver | 3.3V + aux | CAN, HRTIM |
 | B5 | **Relay/Contactor driver** | C1/R1/BMS+/KL15 + aux fb | driver + opto | 24V/12V | từ controller (GPIO/485) |
@@ -68,7 +68,7 @@
 ## 7. Tài liệu phần cứng tiếp theo (sẽ viết)
 - `HW-01-acdc-pfc.md` — thiết kế chi tiết AC/DC PFC (topo, tính toán, van, từ, điều khiển, bảo vệ, connector).
 - `HW-02-dcdc.md` — thiết kế chi tiết DC/DC hai chiều.
-- `HW-03-controller.md`, `HW-04-bridge.md`, `HW-05-relay-io.md`, `HW-06-sensing.md`, `HW-07-safety-imd.md`, `HW-08-bms-iface.md`, `HW-09-psu-aux.md`.
+- `HW-03-controller.md`, `HW-04-bridge.md` (**base board + module CAN/RS485 XẾP CHỒNG mezzanine, nối board-to-board connector — mỗi module 1 VXL G4, firmware chung chọn D1/D2 bằng strap**, như kiến trúc A9), `HW-05-relay-io.md`, `HW-06-sensing.md`, `HW-07-safety-imd.md`, `HW-08-bms-iface.md`, `HW-09-psu-aux.md`.
 - `HW-10-cabinet.md` — bố trí tủ, phân phối điện, đi dây/harness, nối đất, nhiệt, danh mục thiết bị đóng cắt.
 
 > ⚠️ Mọi phần HV: khung tính toán ở đây là điểm khởi đầu kỹ thuật, **không thay cho review của kỹ sư ĐTCS và thử nghiệm trên thiết bị thật**.

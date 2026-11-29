@@ -34,3 +34,9 @@ Thumbs.db
 Debug/
 Release/
 .settings/
+
+# CAD trung gian (tái sinh bằng cad/scripts)
+cad/**/*.dsn
+cad/**/*.ses
+cad/**/gerbers/
+cad/**/prog.txt
