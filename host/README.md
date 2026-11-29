@@ -10,6 +10,19 @@ rb_host/host.py       # client: nạp profile, start, nhận telemetry -> log + 
 rb_host/dashboard.py  # dashboard web (stdlib http.server): bảng run + đường cong V/I
 ```
 
+## GUI soạn step (web, stdlib)
+```bash
+cd host
+python -m rb_host.gui                     # DEMO: không cần controller
+python -m rb_host.gui --controller <IP>   # nối controller thật
+# mở http://localhost:8090
+```
+- **Soạn profile** trực quan: thêm/xoá/sửa bước (CC/CV/CP/REST/LOOP/END), target/cutoff/thời lượng/loop.
+- **Lưu/Nạp** profile (JSON trong `profiles/`).
+- Chọn kênh → **Gửi + Start** / **Stop** (qua `proto` tới controller).
+- **Theo dõi trực tiếp**: trạng thái/err/V/I/SOC mỗi kênh + báo nối controller.
+- `ControllerLink` (thread nền) giữ kết nối, nhận telemetry → cache + log DB; chế độ DEMO sinh telemetry giả phản ứng với Start/Stop để thử GUI standalone.
+
 ## Thử NGAY không cần controller (demo sinh telemetry giả)
 ```bash
 cd host

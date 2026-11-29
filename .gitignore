@@ -21,6 +21,7 @@ venv/
 # data / local
 *.db
 rb_tester.db
+profiles/
 
 # IDE / OS
 .vscode/
