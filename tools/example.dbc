@@ -1,0 +1,73 @@
+VERSION ""
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+
+BS_:
+
+BU_: RB_BMS
+
+BO_ 256 RB_BmsStatus: 8 RB_BMS
+ SG_ heartbeat : 0|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ status : 8|8@1+ (1,0) [0|255] "" Vector__XXX
+ SG_ soc : 16|16@1+ (0.1,0) [0|100] "%" Vector__XXX
+
+BO_ 257 RB_PackVoltCurr: 8 RB_BMS
+ SG_ pack_voltage : 7|16@0+ (0.001,0) [0|1000] "V" Vector__XXX
+ SG_ pack_current : 23|16@0- (0.1,0) [-1500|1500] "A" Vector__XXX
+
+BO_ 258 RB_PackTemp: 8 RB_BMS
+ SG_ pack_temp : 0|8@1- (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ temp_min : 8|8@1- (1,-40) [-40|215] "degC" Vector__XXX
+ SG_ temp_max : 16|8@1- (1,-40) [-40|215] "degC" Vector__XXX
+
+BO_ 272 RB_CellVolt0: 8 RB_BMS
+ SG_ cell_00 : 0|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_01 : 16|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_02 : 32|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_03 : 48|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+
+BO_ 273 RB_CellVolt1: 8 RB_BMS
+ SG_ cell_04 : 0|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_05 : 16|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_06 : 32|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_07 : 48|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+
+BO_ 274 RB_CellVolt2: 8 RB_BMS
+ SG_ cell_08 : 0|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_09 : 16|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_10 : 32|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_11 : 48|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+
+BO_ 275 RB_CellVolt3: 8 RB_BMS
+ SG_ cell_12 : 0|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_13 : 16|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_14 : 32|16@1+ (0.0001,0) [0|5] "V" Vector__XXX
+ SG_ cell_15 : 48|16@1+ (0.0001,0) [0|5] "V" Vector__XXX

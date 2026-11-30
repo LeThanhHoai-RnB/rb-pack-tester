@@ -1,0 +1,15 @@
+# Build artifacts
+build/
+*.elf
+*.bin
+*.hex
+*.map
+*.o
+*.d
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
