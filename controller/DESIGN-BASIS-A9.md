@@ -35,7 +35,8 @@
 - Compile-verify ARM (`arm-none-eabi-gcc -c`) toàn bộ controller: **PASS**.
 - Cross-check logic bằng C# (port độc lập, 6 kịch bản): **PASS** (`scratchpad/xcheck`), gồm gate mới + CCCV + đấu ngược cực.
 - `test_safety` thêm kịch bản [流程告警] (mất nguồn=HARD reset tay; mạng đứt=comms tự phục hồi) — compile-verify ARM PASS.
-- Chạy `test_step`/`test_safety` native (gcc PC) để xác nhận cuối — theo `BUILD-TEST.md` (máy khảo sát không có gcc native).
+- `bms_gbt` (GB/T FSM): compile-verify ARM PASS; **cross-check C# 3 kịch bản PASS** (handshake đủ→DONE, handshake timeout, charging rx timeout) — cross-check đã bắt+sửa 1 bug (tick đầu không phát khung).
+- Chạy `test_step`/`test_safety`/`test_gbt` native (gcc PC) để xác nhận cuối — theo `BUILD-TEST.md` (máy khảo sát không có gcc native).
 
 ## 3b. Gate trong `libmodbus.so` — ĐÃ DỊCH NGƯỢC (30/11, từ dump DeepSeek)
 `modbus::BtProcess` / `BtProcessHandler` trong `libmodbus.so`:
@@ -53,9 +54,17 @@
 - **Red-Blue:** dùng **bộ giải mã DBC generic** (`firmware-bridge/dbc_decode.c`) cho VF3 — đúng hướng. Đường GB/T (handshake BRM/BCP) chỉ cần nếu test pack chuẩn GB/T; để **tùy chọn sau**.
 - `btstep00X.dat` = **config PER-TEST** (không phải hằng số firmware): mỗi STEP mang bộ tham số theo bảng `[DCDC步骤量]`=115 (0 V上限,1 V下限,2 I上限,3 I下限,4 P上限,5 P下限,…). Red-Blue nạp các ngưỡng này vào `test_step_t` theo từng profile, không cần "giải mã số cố định".
 
-## 4. Còn mở (nhỏ)
-1. Parse `btstep00X.dat` thành `test_profile_t` (import công thức A9 → định dạng R&B) nếu muốn tái dùng công thức test có sẵn.
-2. Đường BMS GB/T 27930 (handshake BRM/BCP) — thêm khi cần test pack chuẩn GB/T.
+## 3d. btstep00X.dat — ĐÃ KHẢO SÁT FORMAT + tool trích
+- **Là RAW DUMP đối tượng C++** (không phải format trao đổi): record **~2120 byte** (×5/kênh, header 16B magic `56 55 AB AA`), chứa **con trỏ sống** `0xB4B1xxxx` + `std::container` bookkeeping + **IEEE754 double** = setpoint thật (thấy **52.0 / 40.0 / −52.0** = áp đồ gá 52V) + int (duration, sentinel `0x7FFFFFFF`="không giới hạn").
+- Parser ngữ nghĩa đầy đủ cần layout struct chính xác (fragile, pointer vô nghĩa khi nạp lại) ⇒ **không nên phụ thuộc**. Tool `tools/btstep_extract.py` **trích thô** (double/int per-record) để NGƯỜI đối chiếu; **giá trị = quy trình VinFast, giữ nội bộ, nhập tay vào profile R&B** (không nhúng làm mặc định sản phẩm).
+
+## 4. GB/T 27930 (tùy chọn) — ĐÃ THÊM
+- `controller/bms_gbt.{h,c}`: **FSM handshake GB/T 27930 phía sạc** (viết từ chuẩn công khai): Handshake(CHM↔BHM) → Nhận dạng(CRM↔BRM) → Cấu hình(CML/CTS↔BCP, CRO↔BRO) → Sạc(CCS↔BCL/BCS) → Dừng(CST/BST) → Thống kê(CSD↔BSD); timeout theo giai đoạn (5s). `gbt_ready_to_charge()` ~ "BMS online, cho vào bước".
+- Dùng khi `bmsType=GBT`; VF3 (matrix custom) **không cần**. Lớp CAN/PGN điền theo bảng GB/T khi tích hợp driver.
+
+## 5. Còn mở (rất nhỏ)
+1. Điền CAN-ID/PGN + encode payload GB/T vào driver (hiện FSM dùng ký hiệu khung).
+2. (Tùy) parser ngữ nghĩa btstep nếu cần import hàng loạt công thức A9.
 
 ## 5. Ranh giới (tuyệt đối)
 - Không chép verbatim code/DBC/binary Sinexcel/Haosen/VinFast vào repo/sản phẩm. Bản dump chỉ là tài liệu học, ngoài repo.
