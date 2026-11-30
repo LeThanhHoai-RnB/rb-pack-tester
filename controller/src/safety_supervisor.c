@@ -14,6 +14,8 @@
 #define LB_OT (1u<<6)
 #define LB_WELD (1u<<7)
 #define LB_WD (1u<<8)
+#define LB_PROC (1u<<9)   /* [流程告警] HARD: mất nguồn / drycontact / E-STOP áp */
+#define LB_COMM (1u<<10)  /* [流程告警] comms: mạng đứt / tuần tra offline (tự phục hồi) */
 
 void safety_cfg_default(safety_cfg_t *c){
     c->imd_warn_kohm = 500.0f;
@@ -48,6 +50,13 @@ sys_state_t safety_sup_eval(safety_sup_t *s, const safety_input_t *in,
     if (!in->wd_ok)     { trip_bits|=LB_WD;   note(s,SF_WATCHDOG,SEV_TRIP,&first_trip); }
     if (!in->fuse_ok)   { trip_bits|=LB_FUSE; note(s,SF_FUSE,SEV_TRIP,&first_trip); }
 
+    /* [流程告警] mức-quy-trình (A9): HARD = cần reset tay; comms = tự phục hồi */
+    if (in->sys_power_loss)    { trip_bits|=LB_PROC; note(s,SF_SYS_POWER_LOSS,SEV_TRIP,&first_trip); }
+    if (in->drycontact_open)   { trip_bits|=LB_PROC; note(s,SF_DRYCONTACT,SEV_TRIP,&first_trip); }
+    if (in->estop_voltage)     { trip_bits|=LB_PROC; note(s,SF_ESTOP_VOLT,SEV_TRIP,&first_trip); }
+    if (in->network_down)      { trip_bits|=LB_COMM; note(s,SF_NETWORK_DOWN,SEV_TRIP,&first_trip); }
+    if (in->inspection_offline){ trip_bits|=LB_COMM; note(s,SF_INSPECT_OFFLINE,SEV_TRIP,&first_trip); }
+
     if (in->door_open){
         if (s->cfg.door_is_trip){ trip_bits|=LB_DOOR; note(s,SF_DOOR,SEV_TRIP,&first_trip); }
         else { warn=true; note(s,SF_DOOR,SEV_WARN,&first_trip); }
@@ -77,8 +86,8 @@ sys_state_t safety_sup_eval(safety_sup_t *s, const safety_input_t *in,
         act->on_fault(first_trip, -1, SEV_TRIP, act->user);
     s->trip_latched |= trip_bits;
 
-    /* lỗi cần reset tay: EPO, WELD, IMD_TRIP, WD (nguy hiểm/khó tự phục hồi) */
-    if (trip_bits & (LB_EPO|LB_WELD|LB_IMD|LB_WD)) s->need_manual_reset = true;
+    /* lỗi cần reset tay: EPO, WELD, IMD_TRIP, WD + [流程告警] HARD (nguy hiểm/khó tự phục hồi) */
+    if (trip_bits & (LB_EPO|LB_WELD|LB_IMD|LB_WD|LB_PROC)) s->need_manual_reset = true;
 
     /* ===== quyết trạng thái ===== */
     if (s->trip_latched){
@@ -99,6 +108,8 @@ bool safety_sup_ack(safety_sup_t *s, const safety_input_t *in){
     /* chỉ clear khi tín hiệu lỗi TRIP đã hết thật */
     bool still =
         in->epo || !in->wd_ok || !in->fuse_ok ||
+        in->sys_power_loss || in->drycontact_open || in->estop_voltage ||
+        in->network_down || in->inspection_offline ||
         (s->cfg.door_is_trip && in->door_open) ||
         (in->imd_kohm >= 0.0f && in->imd_kohm < s->cfg.imd_trip_kohm);
     for (int ch=0; ch<SAFE_NUM_CHAN && !still; ch++)

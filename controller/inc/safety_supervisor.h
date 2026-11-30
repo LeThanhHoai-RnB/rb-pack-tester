@@ -51,6 +51,12 @@ typedef struct {
     bool  contactor_cmd[SAFE_NUM_CHAN]; /* controller đã lệnh đóng? */
     bool  contactor_fb[SAFE_NUM_CHAN];  /* phản hồi aux thực tế */
     bool  wd_ok;                    /* nhịp giám sát còn sống */
+    /* --- alarm mức-quy-trình [流程告警] (A9): tín hiệu hệ thống, do safety_io đọc --- */
+    bool  sys_power_loss;           /* mất nguồn hệ thống (đường E-STOP cắt cứng) — HARD */
+    bool  drycontact_open;          /* chuỗi an toàn/干接点 hở — HARD */
+    bool  estop_voltage;            /* 急停电压保护 — HARD */
+    bool  network_down;             /* mạng/giám sát đứt — comms (tự phục hồi) */
+    bool  inspection_offline;       /* tuần tra module mất kết nối — comms (tự phục hồi) */
 } safety_input_t;
 
 /* ngưỡng cấu hình */

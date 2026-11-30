@@ -73,6 +73,26 @@ int main(void){
     safety_sup_eval(&s,&in,&ACT,3000);
     CHK(!safety_sup_ack(&s,&in));                     /* EPO còn -> ack fail */
 
+    /* 8. [流程告警] HARD: mất nguồn hệ thống -> TRIPPED + manual reset */
+    safety_sup_init(&s,&cfg);
+    in = clear_in(); in.sys_power_loss = true;
+    CHK(safety_sup_eval(&s,&in,&ACT,4000) == SYS_TRIPPED);
+    CHK(last_fault == SF_SYS_POWER_LOSS);
+    CHK(s.need_manual_reset);
+    in = clear_in();                                  /* nguồn hồi */
+    CHK(safety_sup_ack(&s,&in));
+    CHK(safety_sup_eval(&s,&in,&ACT,4100) == SYS_NORMAL);
+
+    /* 9. [流程告警] comms: mạng đứt -> TRIPPED nhưng KHÔNG cần manual reset */
+    safety_sup_init(&s,&cfg);
+    in = clear_in(); in.network_down = true;
+    CHK(safety_sup_eval(&s,&in,&ACT,5000) == SYS_TRIPPED);
+    CHK(last_fault == SF_NETWORK_DOWN);
+    CHK(!s.need_manual_reset);                         /* comms tự phục hồi */
+    in = clear_in();                                  /* mạng hồi */
+    CHK(safety_sup_ack(&s,&in));
+    CHK(safety_sup_eval(&s,&in,&ACT,5100) == SYS_NORMAL);
+
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;
 }

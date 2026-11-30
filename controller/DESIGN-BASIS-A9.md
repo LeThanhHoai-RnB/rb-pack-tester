@@ -25,7 +25,7 @@
 | `inc/step_engine.h` | thêm chế độ `STEP_CR/STEP_CCCV/STEP_CPCV`; lỗi `ERR_DBC_NOT_READY/ERR_BMS_WINDOW/ERR_BUS_NOT_READY`; cfg `bms_frame_timeout_ms/require_dbc_ready/start_v_min/max/start_t_max/bus_ready_ms`; ctx `cv_phase` | tập 工作模式 + gate + cửa sổ Start + bus-ready |
 | `src/step_engine.c` | `CS_WAIT_BMS` = AND(ready, fresh, complete, dbc, cửa sổ áp/nhiệt) với **phân loại lỗi rõ**; `CS_CLOSE_MAIN` thêm tiền-đk **bus_ready** (母线启动电压); setpoint + done-logic cho CR/CCCV/CPCV (chuyển pha CV) | gate đầy đủ + bus-ready + CCCV |
 | `inc/control_hal.h` | `power_hal_t` thêm `bus_ready(ch)` (tùy chọn) + mode `'R'` | 母线启动电压, hằng trở |
-| `inc/safety_supervisor.h` + `.c` | thêm mã **mức-quy-trình**: `SF_SYS_POWER_LOSS/SF_DRYCONTACT/SF_ESTOP_VOLT/SF_NETWORK_DOWN/SF_INSPECT_OFFLINE` + tên | taxonomy [流程告警] |
+| `inc/safety_supervisor.h` + `.c` | thêm mã **mức-quy-trình** + **WIRING đánh giá**: input `sys_power_loss/drycontact_open/estop_voltage/network_down/inspection_offline` → TRIP; HARD cần reset tay, comms tự phục hồi | taxonomy [流程告警] |
 | `src/step_engine.c` (CS_PRECHARGE) | **check ĐẤU NGƯỢC CỰC**: nếu `|Vpack|` và `|Vout|` ≥ `rev_v_min` mà trái dấu → `ERR_REVERSE_POLARITY`; cfg `rev_v_min=10V` | A9 `checkCrossedProtect` |
 | `test/test_step.c` | cập nhật gate mới + kịch bản: **S4 DBC-not-ready**, **S5 CCCV→DONE**, **S6 ngược cực→ERR_REVERSE_POLARITY** | — |
 
@@ -34,7 +34,8 @@
 ## 3. Xác minh
 - Compile-verify ARM (`arm-none-eabi-gcc -c`) toàn bộ controller: **PASS**.
 - Cross-check logic bằng C# (port độc lập, 6 kịch bản): **PASS** (`scratchpad/xcheck`), gồm gate mới + CCCV + đấu ngược cực.
-- Chạy `test_step` native (gcc PC) để xác nhận cuối — theo `BUILD-TEST.md` (máy khảo sát không có gcc native).
+- `test_safety` thêm kịch bản [流程告警] (mất nguồn=HARD reset tay; mạng đứt=comms tự phục hồi) — compile-verify ARM PASS.
+- Chạy `test_step`/`test_safety` native (gcc PC) để xác nhận cuối — theo `BUILD-TEST.md` (máy khảo sát không có gcc native).
 
 ## 3b. Gate trong `libmodbus.so` — ĐÃ DỊCH NGƯỢC (30/11, từ dump DeepSeek)
 `modbus::BtProcess` / `BtProcessHandler` trong `libmodbus.so`:
@@ -45,10 +46,16 @@
 - Alarm qua `BtProcessAlarm::setProcessAlarm(ch, idx)` (idx 8=đấu chéo, 1=流程保护…). → khớp taxonomy `[流程告警]`.
 → **Kết luận:** không có hằng "timeout bước" riêng trong libmodbus; E52 = tổ hợp (BMS offline theo timeout khung 5s ở firmware/battery_detect) + handshake lệnh CAN chưa xong. Gate áp = **đấu-ngược/đấu-chéo** (config), không phải ngưỡng áp tối thiểu cứng.
 
-## 4. Còn mở (đào tiếp khi có file)
-1. Ngưỡng áp/OCV/nhiệt Start mặc định theo kênh: trong `btstep00X.dat` (mã hoá) + `BtsdaConfig.db` phía PC.
-3. Wiring tín hiệu [流程告警] vào `safety_input_t` (hiện mới thêm mã + tên).
-4. Chọn chuẩn BMS cho pack đích (BmsPt/BmsGb/BmsFms) → lớp giải mã tương ứng.
+## 3c. Chuẩn BMS cho VF3 — ĐÃ CHỐT (từ `battery_detect`)
+- `CanHandler::open(port, configFile, bmsType)` — **`bmsType` chọn chuẩn BMS per-kênh** (nạp file cấu hình theo bmsType).
+- **`bmsType==1` = GB/T 27930 handshake** (`BmsGb::waitBrm`, chờ BRM/BCP, timeout ~3000ms). `bmsType==2` = chuẩn khác (scale tín hiệu khác). `else` = mặc định.
+- **VF3 dùng ma trận CAN-FD 11-bit CUSTOM** (28 ID: 0x125/126/205/209/245/174…, DBC `FY2025_CANCMX…`) — **KHÔNG phải GB/T handshake** ⇒ **bmsType ≠ 1**, đi đường **giải mã theo DBC-matrix** (không state-machine handshake).
+- **Red-Blue:** dùng **bộ giải mã DBC generic** (`firmware-bridge/dbc_decode.c`) cho VF3 — đúng hướng. Đường GB/T (handshake BRM/BCP) chỉ cần nếu test pack chuẩn GB/T; để **tùy chọn sau**.
+- `btstep00X.dat` = **config PER-TEST** (không phải hằng số firmware): mỗi STEP mang bộ tham số theo bảng `[DCDC步骤量]`=115 (0 V上限,1 V下限,2 I上限,3 I下限,4 P上限,5 P下限,…). Red-Blue nạp các ngưỡng này vào `test_step_t` theo từng profile, không cần "giải mã số cố định".
+
+## 4. Còn mở (nhỏ)
+1. Parse `btstep00X.dat` thành `test_profile_t` (import công thức A9 → định dạng R&B) nếu muốn tái dùng công thức test có sẵn.
+2. Đường BMS GB/T 27930 (handshake BRM/BCP) — thêm khi cần test pack chuẩn GB/T.
 
 ## 5. Ranh giới (tuyệt đối)
 - Không chép verbatim code/DBC/binary Sinexcel/Haosen/VinFast vào repo/sản phẩm. Bản dump chỉ là tài liệu học, ngoài repo.
