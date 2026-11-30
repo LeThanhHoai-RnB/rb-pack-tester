@@ -5,6 +5,7 @@
 #include "bms_gbt.h"
 #include "bms_gbt_can.h"
 #include "bms_gbt_codec.h"
+#include "bms_gbt_tp.h"
 #include <stdio.h>
 
 #define APPROX(a,b) ( (a)-(b) < 0.01 && (b)-(a) < 0.01 )
@@ -95,6 +96,30 @@ int main(void){
       CHK(gbt_get_u16(b+0)==4200 && APPROX(gbt_dec_i(gbt_get_u16(b+2)),-45.0)
           && gbt_get_u16(b+4)==5 && (b[6]&0x03)==0x01); }
     printf("  -> codec OK\n");
+
+    /* ===== S6: transport-protocol (BAM) round-trip — gói BCP 13B rồi gom lại + decode ===== */
+    printf("S6: TP BAM round-trip (BCP)\n");
+    {
+        uint8_t bcp[13] = {0xA1,0x01, 0xDE,0x0D, 0xE8,0x03, 0x68,0x10, 0x5F, 0xB0,0x00, 0x68,0x10};
+        gbt_canframe_t fr[4];
+        int nf = gbt_tp_tx_build(0x0600, GBT_ADDR_BMS, bcp, 13, fr, 4);
+        CHK(nf == 3);                                 /* 1 TP.CM + 2 TP.DT */
+        CHK(gbt_pf(fr[0].id) == GBT_TP_PF_CM && fr[0].data[0] == GBT_TP_CTRL_BAM);
+        gbt_tp_rx_t rx; gbt_tp_rx_init(&rx);
+        gbt_tp_status_t st = GBT_TP_IGNORED; uint32_t t = 0;
+        for (int i = 0; i < nf; i++){ st = gbt_tp_rx_feed(&rx, fr[i].id, fr[i].data, fr[i].dlc, t); t += 50; }
+        CHK(st == GBT_TP_COMPLETE);
+        CHK(rx.total_size == 13 && rx.pgn == 0x0600);
+        CHK(gbt_pgn_to_msg(rx.pgn) == GBT_BCP);
+        gbt_bcp_t o;
+        CHK(gbt_dec_bcp(rx.buf, rx.total_size, &o) && APPROX(o.cell_max_v,4.17)
+            && APPROX(o.max_total_v,420.0) && o.max_cell_temp==45 && APPROX(o.soc,17.6));
+        /* timeout: BAM rồi DT đến muộn > 750ms -> ABORT */
+        gbt_tp_rx_init(&rx);
+        gbt_tp_rx_feed(&rx, fr[0].id, fr[0].data, 8, 0);
+        CHK(gbt_tp_rx_feed(&rx, fr[1].id, fr[1].data, 8, 800) == GBT_TP_ABORT);
+    }
+    printf("  -> TP OK\n");
 
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;

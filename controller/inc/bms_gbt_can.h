@@ -37,5 +37,7 @@ const gbt_frame_def_t *gbt_frame_def(gbt_msg_t msg);
 gbt_msg_t gbt_can_classify(uint32_t can_id);
 /* CAN-ID để PHÁT 1 khung charger (0 nếu không có). */
 uint32_t  gbt_can_tx_id(gbt_msg_t msg);
+/* Map PGN (dạng PF<<8, vd 0x0200=BRM) -> gbt_msg_t; dùng sau khi gom TP xong. */
+gbt_msg_t gbt_pgn_to_msg(uint32_t pgn);
 
 #endif /* RB_BMS_GBT_CAN_H */

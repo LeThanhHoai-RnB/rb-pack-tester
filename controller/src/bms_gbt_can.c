@@ -45,3 +45,11 @@ uint32_t gbt_can_tx_id(gbt_msg_t msg){
     const gbt_frame_def_t *d = gbt_frame_def(msg);
     return d ? d->can_id : 0u;
 }
+
+gbt_msg_t gbt_pgn_to_msg(uint32_t pgn){
+    for (size_t i = 0; i < NFRAMES; i++){
+        uint16_t p = (uint16_t)((((FRAMES[i].can_id >> 16) & 0xFFu)) << 8);
+        if (p == (uint16_t)(pgn & 0xFFFF)) return FRAMES[i].msg;
+    }
+    return GBT_MSG_NONE;
+}
