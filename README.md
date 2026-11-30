@@ -32,6 +32,11 @@ test/
 ├── db_test_vectors.h                    # test vector dùng chung (C firmware + host)
 └── db_self_test_host.c                  # self-test chạy trên PC (so C vs Python)
 
+controller/                              # app điều khiển SBC Linux (bước D1)
+├── Makefile                             # cross-compile arm-none-linux-gnueabihf
+├── src/ (main, state, safety, spi, log)
+└── README.md
+
 tools/
 ├── dbc.py          # parser .dbc + encode/decode (khớp dbc_engine.c)
 ├── dbc_tool.py     # CLI: list / decode / encode / gen-c / gen-py

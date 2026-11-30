@@ -6,6 +6,7 @@ build/
 *.map
 *.o
 *.d
+rb-pack-controller
 
 # Python bytecode
 __pycache__/
