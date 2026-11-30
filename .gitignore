@@ -6,6 +6,7 @@ build/
 *.map
 *.o
 *.d
+*.exe
 rb-pack-controller
 
 # Python bytecode

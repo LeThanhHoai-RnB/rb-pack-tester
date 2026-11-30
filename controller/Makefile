@@ -3,7 +3,7 @@ CROSS ?= arm-none-linux-gnueabihf-
 CC    = $(CROSS)gcc
 CFLAGS = -Wall -Wextra -O2 -I src
 
-SRC = src/main.c src/state.c src/safety.c src/spi.c
+SRC = src/main.c src/state.c src/safety.c src/spi.c src/protocol.c src/server.c
 BIN = rb-pack-controller
 
 all: $(BIN)
