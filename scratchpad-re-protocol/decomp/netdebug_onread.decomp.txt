@@ -1,0 +1,218 @@
+﻿====================================================================== (GhidraScript)  
+### FUNCTION: onRead @ 00043324 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: void onRead(NetDebug * this, Socket * socket) */
+
+void __thiscall net::NetDebug::onRead(NetDebug *this,Socket *socket)
+
+{
+  short sVar1;
+  uchar *puVar2;
+  intptr_t iVar3;
+  char *pcVar4;
+  intptr_t iVar5;
+  undefined4 uVar6;
+  int iVar7;
+  NetFrame *this_00;
+  char *format;
+  double dVar8;
+  
+                    /* Unresolved local var: intptr_t result@[???]
+                       Unresolved local var: intptr_t rest@[???] */
+  this_00 = this->dataFrame;
+  puVar2 = (uchar *)Socket::getAsynBuffer(socket);
+  iVar3 = Socket::getAsynLength(socket);
+  iVar3 = NetFrame::parse(this_00,puVar2,iVar3);
+  if (iVar3 != 0) {
+    format = (char *)(DAT_000437f0 + 0x43354);
+                    /* Unresolved local var: intptr_t i@[???] */
+    for (iVar7 = 0; iVar5 = Socket::getAsynLength(socket), iVar7 < iVar5; iVar7 = iVar7 + 1) {
+      pcVar4 = Socket::getAsynBuffer(socket);
+      SystemLog::print(format,(int)pcVar4[iVar7]);
+    }
+    SystemLog::print((char *)(DAT_000437f4 + 0x4337c));
+    if (this->debug != false) {
+      iVar5 = Socket::getLeaveLength(socket);
+      SystemLog::print((char *)(DAT_00043800 + 0x4343e),DAT_000437fc + 0x43438,iVar3,iVar5);
+    }
+    (*(code *)PTR_asynClose_0006773c)(socket);
+    return;
+  }
+  iVar3 = NetFrame::getLenFlag(this->dataFrame);
+  iVar5 = Socket::getAsynLength(socket);
+  iVar7 = (iVar3 + 10) - iVar5;
+  if (iVar7 < 1) {
+    iVar3 = NetFrame::getVersion(this->dataFrame);
+    this->version = iVar3;
+    iVar3 = NetFrame::getSequence(this->dataFrame);
+    this->sequence = iVar3;
+    iVar3 = NetFrame::getPacks(this->dataFrame);
+    this->packs = iVar3;
+    iVar3 = NetFrame::getPackNo(this->dataFrame);
+    this->packNo = iVar3;
+    iVar3 = NetFrame::getLenFlag(this->dataFrame);
+    this->lengthFlag = iVar3;
+    if (this->packNo == 1) {
+      sVar1 = NetFrame::getCommand(this->dataFrame);
+      this->command = sVar1;
+      if (this->packNo == 1) {
+        clearMultiPacks(this);
+      }
+    }
+    iVar3 = unpackFrame(this,socket);
+    if (iVar3 != 0) {
+      if (this->debug != false) {
+        SystemLog::print((char *)(DAT_00043804 + 0x43668),iVar3);
+      }
+      Socket::asynRead(socket,0x10,false);
+      (*(code *)PTR_print_0006748c)(DAT_000437f8 + 0x4341c);
+      return;
+    }
+    dVar8 = Method::getCurrentTimeMillis(true);
+    sVar1 = this->command;
+    iVar7 = (int)sVar1;
+    this->connectMils = dVar8;
+    if (iVar7 == 0x3001) {
+      dcCtrlHandler(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3002) {
+      acCtrlHandler(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3010) {
+      sendSummaryInfo(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3011) {
+      sendDcModuleInfo(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3012) {
+      sendDcChannelInfo(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3013) {
+      if (this->acMode == 0) {
+        sendAcModuleInfo(this,socket,sVar1);
+      }
+      else {
+        sendPvModuleInfo(this,socket,sVar1);
+      }
+    }
+    else if (iVar7 == 0x3014) {
+      sendDcChannelPara(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3015) {
+      sendDcModulePara(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3016) {
+      sendAcSystemPara(this,socket,0x3016);
+    }
+    else if (iVar7 == 0x3017) {
+      sendAcModulePara(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3018) {
+      sendChannelCfg(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3019) {
+      sendDeviceCfg(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3020) {
+      sendVersionInfo(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3021) {
+      sendParallelCh(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3022) {
+      sendSharedGroup(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3030) {
+      setDeviceCfg(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3031) {
+      setChannelCfg(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3032) {
+      setLicense(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3033) {
+      setServerAdress(this,socket,0x3033);
+    }
+    else if (iVar7 == 0x101) {
+      setNetwork(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x801) {
+      sendDeviceInfo(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3101) {
+      sendHistoryState(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3102) {
+      sendOperateRecord(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3104) {
+      sendNetLog(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3105) {
+      downloadFile(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3201) {
+      sendAcFault(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3202) {
+      sendDcFault(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3203) {
+      sendConfigFile(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3301) {
+      setAuxBoardAdr(this,socket,0x3301);
+    }
+    else if (iVar7 == 0x3302) {
+      setCalibrationMode(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3303) {
+      setRtTableName(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3304) {
+      setSharedGroup(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3305) {
+      setAuxTransfer(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3306) {
+      setSnCode(this,socket,sVar1);
+    }
+    else if ((iVar7 + 0xcbffU & 0xffff) < 4) {
+      updateCtrl(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3411) {
+      sendUpdateState(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3501) {
+      downloadLargeFileStart(this,socket,sVar1);
+    }
+    else if (iVar7 == 0x3502) {
+      downloadLargeFileTrans(this,socket,sVar1);
+    }
+    else {
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      NetFrame::setRes(this->dataFrame,this->command,0x12,0);
+      puVar2 = NetFrame::getBuffer(this->dataFrame);
+      iVar3 = NetFrame::bufferLength(this->dataFrame);
+      Socket::syncWrite(socket,(char *)puVar2,iVar3);
+    }
+    uVar6 = 0;
+    iVar7 = 0x10;
+  }
+  else {
+    uVar6 = 1;
+  }
+  (*(code *)PTR_asynRead_000671e8)(socket,iVar7,uVar6);
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libnet.so (HeadlessAnalyzer)  
+

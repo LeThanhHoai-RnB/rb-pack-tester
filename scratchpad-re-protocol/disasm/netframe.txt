@@ -1,0 +1,424 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libnet.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00024bc8 <net::NetFrame::~NetFrame()>:
+   24bc8:	b510      	push	{r4, lr}
+   24bca:	4604      	mov	r4, r0
+   24bcc:	f7ee ea52 	blx	13074 <net::NetFrame::~NetFrame()@plt>
+   24bd0:	4620      	mov	r0, r4
+   24bd2:	f7ed e936 	blx	11e40 <operator delete(void*)@plt+0x4>
+   24bd6:	4620      	mov	r0, r4
+   24bd8:	bd10      	pop	{r4, pc}
+   24bda:	bf00      	nop
+
+00024bdc <net::NetFrame::NetFrame()>:
+   24bdc:	b538      	push	{r3, r4, r5, lr}
+   24bde:	f44f 5280 	mov.w	r2, #4096	@ 0x1000
+   24be2:	4b1f      	ldr	r3, [pc, #124]	@ (24c60 <net::NetFrame::NetFrame()+0x84>)
+   24be4:	4604      	mov	r4, r0
+   24be6:	4d1f      	ldr	r5, [pc, #124]	@ (24c64 <net::NetFrame::NetFrame()+0x88>)
+   24be8:	2100      	movs	r1, #0
+   24bea:	447b      	add	r3, pc
+   24bec:	595b      	ldr	r3, [r3, r5]
+   24bee:	f504 5581 	add.w	r5, r4, #4128	@ 0x1020
+   24bf2:	3308      	adds	r3, #8
+   24bf4:	f840 3b04 	str.w	r3, [r0], #4
+   24bf8:	f7ed e92a 	blx	11e50 <memset@plt+0x4>
+   24bfc:	f241 0004 	movw	r0, #4100	@ 0x1004
+   24c00:	f241 0208 	movw	r2, #4104	@ 0x1008
+   24c04:	2300      	movs	r3, #0
+   24c06:	5023      	str	r3, [r4, r0]
+   24c08:	f44f 60fa 	mov.w	r0, #2000	@ 0x7d0
+   24c0c:	50a0      	str	r0, [r4, r2]
+   24c0e:	f241 0214 	movw	r2, #4116	@ 0x1014
+   24c12:	50a3      	str	r3, [r4, r2]
+   24c14:	f241 0018 	movw	r0, #4120	@ 0x1018
+   24c18:	f241 021c 	movw	r2, #4124	@ 0x101c
+   24c1c:	5023      	str	r3, [r4, r0]
+   24c1e:	50a3      	str	r3, [r4, r2]
+   24c20:	f241 0024 	movw	r0, #4132	@ 0x1024
+   24c24:	602b      	str	r3, [r5, #0]
+   24c26:	f241 0228 	movw	r2, #4136	@ 0x1028
+   24c2a:	f241 052c 	movw	r5, #4140	@ 0x102c
+   24c2e:	5023      	str	r3, [r4, r0]
+   24c30:	f504 5182 	add.w	r1, r4, #4160	@ 0x1040
+   24c34:	5163      	str	r3, [r4, r5]
+   24c36:	f64f 70ff 	movw	r0, #65535	@ 0xffff
+   24c3a:	f241 0530 	movw	r5, #4144	@ 0x1030
+   24c3e:	52a0      	strh	r0, [r4, r2]
+   24c40:	f241 0234 	movw	r2, #4148	@ 0x1034
+   24c44:	5163      	str	r3, [r4, r5]
+   24c46:	f241 0038 	movw	r0, #4152	@ 0x1038
+   24c4a:	50a3      	str	r3, [r4, r2]
+   24c4c:	f241 053c 	movw	r5, #4156	@ 0x103c
+   24c50:	f241 0244 	movw	r2, #4164	@ 0x1044
+   24c54:	5023      	str	r3, [r4, r0]
+   24c56:	5163      	str	r3, [r4, r5]
+   24c58:	4620      	mov	r0, r4
+   24c5a:	600b      	str	r3, [r1, #0]
+   24c5c:	50a3      	str	r3, [r4, r2]
+   24c5e:	bd38      	pop	{r3, r4, r5, pc}
+   24c60:	00032412 	.word	0x00032412
+   24c64:	00000a34 	.word	0x00000a34
+
+00024c68 <net::NetFrame::getLenFlag()>:
+   24c68:	f241 0314 	movw	r3, #4116	@ 0x1014
+   24c6c:	58c0      	ldr	r0, [r0, r3]
+   24c6e:	4770      	bx	lr
+
+00024c70 <net::NetFrame::setLenFlag(int)>:
+   24c70:	f241 0314 	movw	r3, #4116	@ 0x1014
+   24c74:	50c1      	str	r1, [r0, r3]
+   24c76:	4770      	bx	lr
+
+00024c78 <net::NetFrame::getVersion()>:
+   24c78:	2008      	movs	r0, #8
+   24c7a:	4770      	bx	lr
+
+00024c7c <net::NetFrame::setVersion(int)>:
+   24c7c:	f241 0318 	movw	r3, #4120	@ 0x1018
+   24c80:	50c1      	str	r1, [r0, r3]
+   24c82:	4770      	bx	lr
+
+00024c84 <net::NetFrame::getSequence()>:
+   24c84:	f241 031c 	movw	r3, #4124	@ 0x101c
+   24c88:	58c0      	ldr	r0, [r0, r3]
+   24c8a:	4770      	bx	lr
+
+00024c8c <net::NetFrame::setSequence(int)>:
+   24c8c:	f241 031c 	movw	r3, #4124	@ 0x101c
+   24c90:	50c1      	str	r1, [r0, r3]
+   24c92:	4770      	bx	lr
+
+00024c94 <net::NetFrame::getPacks()>:
+   24c94:	f500 5081 	add.w	r0, r0, #4128	@ 0x1020
+   24c98:	6800      	ldr	r0, [r0, #0]
+   24c9a:	4770      	bx	lr
+
+00024c9c <net::NetFrame::setPacks(int)>:
+   24c9c:	f500 5081 	add.w	r0, r0, #4128	@ 0x1020
+   24ca0:	6001      	str	r1, [r0, #0]
+   24ca2:	4770      	bx	lr
+
+00024ca4 <net::NetFrame::getPackNo()>:
+   24ca4:	f241 0324 	movw	r3, #4132	@ 0x1024
+   24ca8:	58c0      	ldr	r0, [r0, r3]
+   24caa:	4770      	bx	lr
+
+00024cac <net::NetFrame::setPackNo(int)>:
+   24cac:	f241 0324 	movw	r3, #4132	@ 0x1024
+   24cb0:	50c1      	str	r1, [r0, r3]
+   24cb2:	4770      	bx	lr
+
+00024cb4 <net::NetFrame::getCommand()>:
+   24cb4:	f241 0328 	movw	r3, #4136	@ 0x1028
+   24cb8:	5ec0      	ldrsh	r0, [r0, r3]
+   24cba:	4770      	bx	lr
+
+00024cbc <net::NetFrame::getData()>:
+   24cbc:	3012      	adds	r0, #18
+   24cbe:	4770      	bx	lr
+
+00024cc0 <net::NetFrame::addString(char const*, int)>:
+   24cc0:	b1f9      	cbz	r1, 24d02 <net::NetFrame::addString(char const*, int)+0x42>
+   24cc2:	2a00      	cmp	r2, #0
+   24cc4:	dd1d      	ble.n	24d02 <net::NetFrame::addString(char const*, int)+0x42>
+   24cc6:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   24cca:	f241 0308 	movw	r3, #4104	@ 0x1008
+   24cce:	f8df 8034 	ldr.w	r8, [pc, #52]	@ 24d04 <net::NetFrame::addString(char const*, int)+0x44>
+   24cd2:	4607      	mov	r7, r0
+   24cd4:	3a01      	subs	r2, #1
+   24cd6:	f507 5580 	add.w	r5, r7, #4096	@ 0x1000
+   24cda:	58c0      	ldr	r0, [r0, r3]
+   24cdc:	44f8      	add	r8, pc
+   24cde:	188e      	adds	r6, r1, r2
+   24ce0:	1e4c      	subs	r4, r1, #1
+   24ce2:	3508      	adds	r5, #8
+   24ce4:	3704      	adds	r7, #4
+   24ce6:	f814 2f01 	ldrb.w	r2, [r4, #1]!
+   24cea:	4438      	add	r0, r7
+   24cec:	4641      	mov	r1, r8
+   24cee:	f7ee ebb6 	blx	1345c <sprintf@plt>
+   24cf2:	6828      	ldr	r0, [r5, #0]
+   24cf4:	42a6      	cmp	r6, r4
+   24cf6:	f100 0001 	add.w	r0, r0, #1
+   24cfa:	6028      	str	r0, [r5, #0]
+   24cfc:	d1f3      	bne.n	24ce6 <net::NetFrame::addString(char const*, int)+0x26>
+   24cfe:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   24d02:	4770      	bx	lr
+   24d04:	0001b0f0 	.word	0x0001b0f0
+
+00024d08 <net::NetFrame::addData(void*, int)>:
+   24d08:	2900      	cmp	r1, #0
+   24d0a:	bf18      	it	ne
+   24d0c:	2a00      	cmpne	r2, #0
+   24d0e:	dc00      	bgt.n	24d12 <net::NetFrame::addData(void*, int)+0xa>
+   24d10:	4770      	bx	lr
+   24d12:	b570      	push	{r4, r5, r6, lr}
+   24d14:	4604      	mov	r4, r0
+   24d16:	f241 0608 	movw	r6, #4104	@ 0x1008
+   24d1a:	3004      	adds	r0, #4
+   24d1c:	59a3      	ldr	r3, [r4, r6]
+   24d1e:	4615      	mov	r5, r2
+   24d20:	4418      	add	r0, r3
+   24d22:	f7ed ec04 	blx	1252c <memcpy@plt+0x4>
+   24d26:	59a2      	ldr	r2, [r4, r6]
+   24d28:	442a      	add	r2, r5
+   24d2a:	51a2      	str	r2, [r4, r6]
+   24d2c:	bd70      	pop	{r4, r5, r6, pc}
+   24d2e:	bf00      	nop
+
+00024d30 <net::NetFrame::addData(void*, int, int)>:
+   24d30:	2b00      	cmp	r3, #0
+   24d32:	b430      	push	{r4, r5}
+   24d34:	bfcc      	ite	gt
+   24d36:	2400      	movgt	r4, #0
+   24d38:	2401      	movle	r4, #1
+   24d3a:	ea44 74d2 	orr.w	r4, r4, r2, lsr #31
+   24d3e:	2900      	cmp	r1, #0
+   24d40:	bf08      	it	eq
+   24d42:	2401      	moveq	r4, #1
+   24d44:	b10c      	cbz	r4, 24d4a <net::NetFrame::addData(void*, int, int)+0x1a>
+   24d46:	bc30      	pop	{r4, r5}
+   24d48:	4770      	bx	lr
+   24d4a:	3004      	adds	r0, #4
+   24d4c:	4615      	mov	r5, r2
+   24d4e:	461a      	mov	r2, r3
+   24d50:	4428      	add	r0, r5
+   24d52:	bc30      	pop	{r4, r5}
+   24d54:	f7ed bbe8 	b.w	12528 <memcpy@plt>
+
+00024d58 <net::NetFrame::getDataIndex()>:
+   24d58:	f241 0308 	movw	r3, #4104	@ 0x1008
+   24d5c:	58c0      	ldr	r0, [r0, r3]
+   24d5e:	4770      	bx	lr
+
+00024d60 <net::NetFrame::setRes(short, int, short)>:
+   24d60:	b4f0      	push	{r4, r5, r6, r7}
+   24d62:	f241 0408 	movw	r4, #4104	@ 0x1008
+   24d66:	5905      	ldr	r5, [r0, r4]
+   24d68:	1d06      	adds	r6, r0, #4
+   24d6a:	f240 3701 	movw	r7, #769	@ 0x301
+   24d6e:	5371      	strh	r1, [r6, r5]
+   24d70:	1bc9      	subs	r1, r1, r7
+   24d72:	5905      	ldr	r5, [r0, r4]
+   24d74:	fab1 f181 	clz	r1, r1
+   24d78:	3502      	adds	r5, #2
+   24d7a:	0949      	lsrs	r1, r1, #5
+   24d7c:	5105      	str	r5, [r0, r4]
+   24d7e:	2a00      	cmp	r2, #0
+   24d80:	bf08      	it	eq
+   24d82:	2100      	moveq	r1, #0
+   24d84:	5172      	str	r2, [r6, r5]
+   24d86:	5902      	ldr	r2, [r0, r4]
+   24d88:	3204      	adds	r2, #4
+   24d8a:	5102      	str	r2, [r0, r4]
+   24d8c:	b909      	cbnz	r1, 24d92 <net::NetFrame::setRes(short, int, short)+0x32>
+   24d8e:	bcf0      	pop	{r4, r5, r6, r7}
+   24d90:	4770      	bx	lr
+   24d92:	f04f 0101 	mov.w	r1, #1
+   24d96:	52b1      	strh	r1, [r6, r2]
+   24d98:	5902      	ldr	r2, [r0, r4]
+   24d9a:	3202      	adds	r2, #2
+   24d9c:	5102      	str	r2, [r0, r4]
+   24d9e:	52b3      	strh	r3, [r6, r2]
+   24da0:	5903      	ldr	r3, [r0, r4]
+   24da2:	3302      	adds	r3, #2
+   24da4:	5103      	str	r3, [r0, r4]
+   24da6:	52f7      	strh	r7, [r6, r3]
+   24da8:	5903      	ldr	r3, [r0, r4]
+   24daa:	3302      	adds	r3, #2
+   24dac:	5103      	str	r3, [r0, r4]
+   24dae:	bcf0      	pop	{r4, r5, r6, r7}
+   24db0:	4770      	bx	lr
+   24db2:	bf00      	nop
+
+00024db4 <net::NetFrame::clearBuffer()>:
+   24db4:	f44f 5280 	mov.w	r2, #4096	@ 0x1000
+   24db8:	2100      	movs	r1, #0
+   24dba:	b510      	push	{r4, lr}
+   24dbc:	4604      	mov	r4, r0
+   24dbe:	3004      	adds	r0, #4
+   24dc0:	f7ed e846 	blx	11e50 <memset@plt+0x4>
+   24dc4:	f241 0104 	movw	r1, #4100	@ 0x1004
+   24dc8:	f241 0308 	movw	r3, #4104	@ 0x1008
+   24dcc:	2000      	movs	r0, #0
+   24dce:	f44f 62fa 	mov.w	r2, #2000	@ 0x7d0
+   24dd2:	5060      	str	r0, [r4, r1]
+   24dd4:	50e2      	str	r2, [r4, r3]
+   24dd6:	bd10      	pop	{r4, pc}
+
+00024dd8 <net::NetFrame::parse(unsigned char const*, int)>:
+   24dd8:	f1a2 0310 	sub.w	r3, r2, #16
+   24ddc:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   24de0:	f5b3 6faf 	cmp.w	r3, #1400	@ 0x578
+   24de4:	f8df 8084 	ldr.w	r8, [pc, #132]	@ 24e6c <net::NetFrame::parse(unsigned char const*, int)+0x94>
+   24de8:	b082      	sub	sp, #8
+   24dea:	44f8      	add	r8, pc
+   24dec:	d837      	bhi.n	24e5e <net::NetFrame::parse(unsigned char const*, int)+0x86>
+   24dee:	1d06      	adds	r6, r0, #4
+   24df0:	4604      	mov	r4, r0
+   24df2:	4615      	mov	r5, r2
+   24df4:	460f      	mov	r7, r1
+   24df6:	f7ee e974 	blx	130e0 <net::NetFrame::clearBuffer()@plt>
+   24dfa:	f241 0204 	movw	r2, #4100	@ 0x1004
+   24dfe:	50a5      	str	r5, [r4, r2]
+   24e00:	4639      	mov	r1, r7
+   24e02:	462a      	mov	r2, r5
+   24e04:	4630      	mov	r0, r6
+   24e06:	f7ed eb92 	blx	1252c <memcpy@plt+0x4>
+   24e0a:	68a1      	ldr	r1, [r4, #8]
+   24e0c:	6865      	ldr	r5, [r4, #4]
+   24e0e:	f241 020c 	movw	r2, #4108	@ 0x100c
+   24e12:	4b17      	ldr	r3, [pc, #92]	@ (24e70 <net::NetFrame::parse(unsigned char const*, int)+0x98>)
+   24e14:	18a0      	adds	r0, r4, r2
+   24e16:	50a5      	str	r5, [r4, r2]
+   24e18:	2208      	movs	r2, #8
+   24e1a:	6041      	str	r1, [r0, #4]
+   24e1c:	f858 1003 	ldr.w	r1, [r8, r3]
+   24e20:	f7ec ed24 	blx	1186c <memcmp@plt>
+   24e24:	b9f0      	cbnz	r0, 24e64 <net::NetFrame::parse(unsigned char const*, int)+0x8c>
+   24e26:	f9b4 100c 	ldrsh.w	r1, [r4, #12]
+   24e2a:	f241 0214 	movw	r2, #4116	@ 0x1014
+   24e2e:	7ba6      	ldrb	r6, [r4, #14]
+   24e30:	f504 5381 	add.w	r3, r4, #4128	@ 0x1020
+   24e34:	7be5      	ldrb	r5, [r4, #15]
+   24e36:	50a1      	str	r1, [r4, r2]
+   24e38:	f241 0118 	movw	r1, #4120	@ 0x1018
+   24e3c:	7c22      	ldrb	r2, [r4, #16]
+   24e3e:	5066      	str	r6, [r4, r1]
+   24e40:	f241 011c 	movw	r1, #4124	@ 0x101c
+   24e44:	5065      	str	r5, [r4, r1]
+   24e46:	f241 0124 	movw	r1, #4132	@ 0x1024
+   24e4a:	601a      	str	r2, [r3, #0]
+   24e4c:	f241 0328 	movw	r3, #4136	@ 0x1028
+   24e50:	7c65      	ldrb	r5, [r4, #17]
+   24e52:	8a62      	ldrh	r2, [r4, #18]
+   24e54:	5065      	str	r5, [r4, r1]
+   24e56:	52e2      	strh	r2, [r4, r3]
+   24e58:	b002      	add	sp, #8
+   24e5a:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   24e5e:	f04f 30ff 	mov.w	r0, #4294967295
+   24e62:	e7f9      	b.n	24e58 <net::NetFrame::parse(unsigned char const*, int)+0x80>
+   24e64:	f06f 0001 	mvn.w	r0, #1
+   24e68:	e7f6      	b.n	24e58 <net::NetFrame::parse(unsigned char const*, int)+0x80>
+   24e6a:	bf00      	nop
+   24e6c:	00032212 	.word	0x00032212
+   24e70:	00000a58 	.word	0x00000a58
+
+00024e74 <net::NetFrame::parseHeader(unsigned char const*, int)>:
+   24e74:	e7b0      	b.n	24dd8 <net::NetFrame::parse(unsigned char const*, int)>
+   24e76:	bf00      	nop
+
+00024e78 <net::NetFrame::getBuffer()>:
+   24e78:	4b26      	ldr	r3, [pc, #152]	@ (24f14 <net::NetFrame::getBuffer()+0x9c>)
+   24e7a:	f241 0208 	movw	r2, #4104	@ 0x1008
+   24e7e:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   24e82:	447b      	add	r3, pc
+   24e84:	4e24      	ldr	r6, [pc, #144]	@ (24f18 <net::NetFrame::getBuffer()+0xa0>)
+   24e86:	4604      	mov	r4, r0
+   24e88:	5885      	ldr	r5, [r0, r2]
+   24e8a:	f241 0704 	movw	r7, #4100	@ 0x1004
+   24e8e:	cb03      	ldmia	r3!, {r0, r1}
+   24e90:	447e      	add	r6, pc
+   24e92:	f241 0318 	movw	r3, #4120	@ 0x1018
+   24e96:	f2a5 75ca 	subw	r5, r5, #1994	@ 0x7ca
+   24e9a:	2200      	movs	r2, #0
+   24e9c:	81a5      	strh	r5, [r4, #12]
+   24e9e:	6060      	str	r0, [r4, #4]
+   24ea0:	f104 000e 	add.w	r0, r4, #14
+   24ea4:	60a1      	str	r1, [r4, #8]
+   24ea6:	4631      	mov	r1, r6
+   24ea8:	51e2      	str	r2, [r4, r7]
+   24eaa:	b2ad      	uxth	r5, r5
+   24eac:	5ce2      	ldrb	r2, [r4, r3]
+   24eae:	f104 0804 	add.w	r8, r4, #4
+   24eb2:	f7ee ead4 	blx	1345c <sprintf@plt>
+   24eb6:	f241 031c 	movw	r3, #4124	@ 0x101c
+   24eba:	5ce2      	ldrb	r2, [r4, r3]
+   24ebc:	4631      	mov	r1, r6
+   24ebe:	f104 000f 	add.w	r0, r4, #15
+   24ec2:	b22d      	sxth	r5, r5
+   24ec4:	f7ee eaca 	blx	1345c <sprintf@plt>
+   24ec8:	f504 5381 	add.w	r3, r4, #4128	@ 0x1020
+   24ecc:	4631      	mov	r1, r6
+   24ece:	f104 0010 	add.w	r0, r4, #16
+   24ed2:	781a      	ldrb	r2, [r3, #0]
+   24ed4:	f7ee eac2 	blx	1345c <sprintf@plt>
+   24ed8:	f241 0324 	movw	r3, #4132	@ 0x1024
+   24edc:	5ce2      	ldrb	r2, [r4, r3]
+   24ede:	4631      	mov	r1, r6
+   24ee0:	f104 0011 	add.w	r0, r4, #17
+   24ee4:	f7ee eaba 	blx	1345c <sprintf@plt>
+   24ee8:	1faa      	subs	r2, r5, #6
+   24eea:	f204 71d4 	addw	r1, r4, #2004	@ 0x7d4
+   24eee:	f104 0012 	add.w	r0, r4, #18
+   24ef2:	f7ed ef34 	blx	12d5c <memmove@plt>
+   24ef6:	4909      	ldr	r1, [pc, #36]	@ (24f1c <net::NetFrame::getBuffer()+0xa4>)
+   24ef8:	23ee      	movs	r3, #238	@ 0xee
+   24efa:	f105 0008 	add.w	r0, r5, #8
+   24efe:	4440      	add	r0, r8
+   24f00:	4479      	add	r1, pc
+   24f02:	461a      	mov	r2, r3
+   24f04:	350a      	adds	r5, #10
+   24f06:	f7ee eaaa 	blx	1345c <sprintf@plt>
+   24f0a:	4640      	mov	r0, r8
+   24f0c:	51e5      	str	r5, [r4, r7]
+   24f0e:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   24f12:	bf00      	nop
+   24f14:	0001af56 	.word	0x0001af56
+   24f18:	0001af3c 	.word	0x0001af3c
+   24f1c:	0001aed0 	.word	0x0001aed0
+
+00024f20 <net::NetFrame::bufferLength()>:
+   24f20:	f241 0304 	movw	r3, #4100	@ 0x1004
+   24f24:	58c0      	ldr	r0, [r0, r3]
+   24f26:	4770      	bx	lr
+
+00024f28 <net::Method::~Method()>:
+   24f28:	4770      	bx	lr
+   24f2a:	bf00      	nop
+
+00024f2c <net::Method::~Method()>:
+   24f2c:	b510      	push	{r4, lr}
+   24f2e:	4604      	mov	r4, r0
+   24f30:	f7ec eede 	blx	11cf0 <net::Method::~Method()@plt>
+   24f34:	4620      	mov	r0, r4
+   24f36:	f7ec ef84 	blx	11e40 <operator delete(void*)@plt+0x4>
+   24f3a:	4620      	mov	r0, r4
+   24f3c:	bd10      	pop	{r4, pc}
+   24f3e:	bf00      	nop
+
+00024f40 <net::Method::Method()>:
+   24f40:	4b03      	ldr	r3, [pc, #12]	@ (24f50 <net::Method::Method()+0x10>)
+   24f42:	4a04      	ldr	r2, [pc, #16]	@ (24f54 <net::Method::Method()+0x14>)
+   24f44:	447b      	add	r3, pc
+   24f46:	589b      	ldr	r3, [r3, r2]
+   24f48:	3308      	adds	r3, #8
+   24f4a:	6003      	str	r3, [r0, #0]
+   24f4c:	4770      	bx	lr
+   24f4e:	bf00      	nop
+   24f50:	000320b8 	.word	0x000320b8
+   24f54:	00000a70 	.word	0x00000a70
+
+00024f58 <net::Method::getCurrentTimeMillis(bool)>:
+   24f58:	b570      	push	{r4, r5, r6, lr}
+   24f5a:	b082      	sub	sp, #8
+   24f5c:	4605      	mov	r5, r0
+   24f5e:	2403      	movs	r4, #3
+   24f60:	466e      	mov	r6, sp
+   24f62:	4631      	mov	r1, r6
+   24f64:	2001      	movs	r0, #1
+   24f66:	b905      	cbnz	r5, 24f6a <net::Method::getCurrentTimeMillis(bool)+0x12>
+   24f68:	4628      	mov	r0, r5
+   24f6a:	f7ec ed38 	blx	119dc <clock_gettime@plt>
+   24f6e:	b128      	cbz	r0, 24f7c <net::Method::getCurrentTimeMillis(bool)+0x24>
+   24f70:	3c01      	subs	r4, #1
+   24f72:	d1f6      	bne.n	24f62 <net::Method::getCurrentTimeMillis(bool)+0xa>
+   24f74:	ef80 0e30 	vmov.i64	d0, #0x0000000000000000
+   24f78:	b002      	add	sp, #8
+   24f7a:	bd70      	pop	{r4, r5, r6, pc}
+   24f7c:	eddd 7a01 	vldr	s15, [sp, #4]

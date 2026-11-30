@@ -1,0 +1,707 @@
+﻿====================================================================== (GhidraScript)  
+### FUNCTION: onRead @ 0002eee4 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x0002f392 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: void onRead(NetControl * this, Socket * socket) */
+
+void __thiscall net::NetControl::onRead(NetControl *this,Socket *socket)
+
+{
+  short cmd;
+  bool bVar1;
+  short sVar2;
+  uchar *puVar3;
+  intptr_t iVar4;
+  intptr_t iVar5;
+  char *pcVar6;
+  Matrix *pMVar7;
+  int iVar8;
+  int __in_chrg;
+  int __in_chrg_00;
+  undefined1 extraout_r2;
+  undefined1 uVar9;
+  undefined1 extraout_r2_00;
+  undefined1 extraout_r2_01;
+  undefined1 extraout_r2_02;
+  uint uVar10;
+  uint uVar11;
+  int extraout_r3;
+  int extraout_r3_00;
+  int extraout_r3_01;
+  int extraout_r3_02;
+  NetFrame *pNVar12;
+  double dVar13;
+  intptr_t result;
+  
+                    /* Unresolved local var: intptr_t rest@[???]
+                       Unresolved local var: short cmd@[???] */
+  pNVar12 = this->dataFrame;
+  puVar3 = (uchar *)Socket::getAsynBuffer(socket);
+  iVar4 = Socket::getAsynLength(socket);
+  result = NetFrame::parse(pNVar12,puVar3,iVar4);
+  if (result != 0) {
+    if (this->debug != false) {
+      SystemLog::print((char *)(DAT_0002f7f4 + 0x2f250),DAT_0002f7f0 + 0x2f24e,result);
+    }
+    iVar4 = result;
+    pcVar6 = this->netLog;
+    memset(pcVar6,0,0x200);
+    sprintf(pcVar6,(char *)(DAT_0002f7ec + 0x2ef38),iVar4);
+    Method::recordLog(pcVar6);
+    Socket::asynClose(socket);
+    return;
+  }
+  iVar4 = NetFrame::getLenFlag(this->dataFrame);
+  iVar5 = Socket::getAsynLength(socket);
+  iVar8 = (iVar4 + 10) - iVar5;
+  if (0 < iVar8) {
+    Socket::asynRead(socket,iVar8,true);
+    return;
+  }
+  iVar4 = NetFrame::getVersion(this->dataFrame);
+  this->version = iVar4;
+  iVar4 = NetFrame::getSequence(this->dataFrame);
+  this->sequence = iVar4;
+  iVar4 = NetFrame::getPacks(this->dataFrame);
+  this->packs = iVar4;
+  iVar4 = NetFrame::getPackNo(this->dataFrame);
+  this->packNo = iVar4;
+  iVar4 = NetFrame::getLenFlag(this->dataFrame);
+  this->lengthFlag = iVar4;
+  sVar2 = 0;
+  if (this->packNo == 1) {
+    dVar13 = Method::getCurrentTimeMillis(true);
+    this->checkConnectMils = dVar13;
+    sVar2 = NetFrame::getCommand(this->dataFrame);
+    if (sVar2 == 0) {
+      resLifeFrame(this,socket);
+      Socket::asynRead(socket,0x10,false);
+      return;
+    }
+    if (sVar2 == 1) {
+      if (this->debug != false) {
+        SystemLog::print((char *)(DAT_0002f80c + 0x2f43c),1,this->packs,this->packNo,
+                         this->lengthFlag);
+      }
+      setServerTime(this,socket);
+      Socket::asynRead(socket,0x10,false);
+      return;
+    }
+    if (sVar2 == 2) {
+      if (this->debug != false) {
+        pcVar6 = Socket::getPeerAddress(socket);
+        SystemLog::print((char *)(DAT_0002f808 + 0x2f424),2,pcVar6);
+      }
+      NetFrame::setRes(this->dataFrame,2,0,0);
+      puVar3 = NetFrame::getBuffer(this->dataFrame);
+      iVar4 = NetFrame::bufferLength(this->dataFrame);
+      Socket::syncWrite(socket,(char *)puVar3,iVar4);
+      Socket::asynRead(socket,0x10,false);
+      return;
+    }
+    this->command = sVar2;
+    clearMultiPacks(this);
+  }
+  iVar4 = unpackFrame(this,socket);
+  result = iVar4;
+  if (iVar4 != 0) {
+    if (this->debug != false) {
+      SystemLog::print((char *)(DAT_0002f7f8 + 0x2f2f4),iVar4);
+    }
+    Socket::asynRead(socket,0x10,false);
+    return;
+  }
+  cmd = this->command;
+  uVar10 = (uint)cmd;
+  if (uVar10 == 4) {
+    setSystemInfo(this,socket,cmd);
+    goto LAB_0002f214;
+  }
+  if (uVar10 == 5) {
+    synPeripheralInfo(this,socket,cmd);
+    goto LAB_0002f214;
+  }
+  uVar11 = uVar10 & 0xff00;
+  if (uVar11 == 0x800) {
+    queryHandler(this,socket,cmd);
+    goto LAB_0002f214;
+  }
+  if (uVar11 == 0x300) {
+    deviceCtrlHandler(this,socket,cmd);
+    goto LAB_0002f214;
+  }
+  if (uVar10 == 0x101) {
+    setNetwork(this,socket);
+    goto LAB_0002f214;
+  }
+  if (uVar11 == 0x100) {
+    deviceSettingHandler(this,socket,cmd);
+    goto LAB_0002f214;
+  }
+  if ((uVar10 & 0xffffffef) != 0x201) {
+    if (uVar10 == 0x202) {
+      bVar1 = NetStepfile::addStep(this->stepfile,this->requestBuffer);
+      if (!bVar1) {
+        result = 0x150004;
+      }
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = 0x202;
+      iVar4 = result;
+    }
+    else if (uVar10 == 0x203) {
+      result = Simulation::addStep(this->simulation,this->requestBuffer);
+      pNVar12 = this->dataFrame;
+      uVar9 = extraout_r2;
+      iVar8 = extraout_r3;
+      if (result != 0 && result != 0x1a) {
+        iVar8 = 0xced5;
+        uVar9 = 1;
+      }
+      if (result != 0 && result != 0x1a) {
+        *(undefined1 *)((int)(this->deviceCtrl).channel + iVar8 + -0x36) = uVar9;
+      }
+      NetFrame::clearBuffer(pNVar12);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = 0x203;
+      iVar4 = result;
+    }
+    else if (uVar10 == 0x206) {
+                    /* Unresolved local var: Matrix * matrix@[???] */
+      pMVar7 = operator_new(0x30);
+      Matrix::Matrix(pMVar7,true);
+      result = Matrix::setMatrixFile(pMVar7,this->requestBuffer);
+      uVar9 = extraout_r2_00;
+      iVar8 = extraout_r3_00;
+      if (result != 0 && result != 0x1a) {
+        iVar8 = 0xced6;
+        uVar9 = 1;
+      }
+      if (result != 0 && result != 0x1a) {
+        *(undefined1 *)((int)(this->deviceCtrl).channel + iVar8 + -0x36) = uVar9;
+      }
+      Matrix::~Matrix(pMVar7,__in_chrg);
+      operator_delete(pMVar7);
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = 0x206;
+      iVar4 = result;
+    }
+    else if (uVar10 == 0x207) {
+                    /* Unresolved local var: Matrix * matrix@[???] */
+      pMVar7 = operator_new(0x30);
+      Matrix::Matrix(pMVar7,true);
+      result = Matrix::setAdvMatrixFile(pMVar7,this->requestBuffer);
+      uVar9 = extraout_r2_01;
+      iVar8 = extraout_r3_01;
+      if (result != 0 && result != 0x1a) {
+        iVar8 = 0xced6;
+        uVar9 = 1;
+      }
+      if (result != 0 && result != 0x1a) {
+        *(undefined1 *)((int)(this->deviceCtrl).channel + iVar8 + -0x36) = uVar9;
+      }
+      Matrix::~Matrix(pMVar7,__in_chrg_00);
+      operator_delete(pMVar7);
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = 0x207;
+      iVar4 = result;
+    }
+    else if (uVar10 == 0x208) {
+      result = Simulation::addMutiStep(this->simulation,this->requestBuffer);
+      pNVar12 = this->dataFrame;
+      uVar9 = extraout_r2_02;
+      iVar8 = extraout_r3_02;
+      if (result != 0 && result != 0x1a) {
+        iVar8 = 0xced5;
+        uVar9 = 1;
+      }
+      if (result != 0 && result != 0x1a) {
+        *(undefined1 *)((int)(this->deviceCtrl).channel + iVar8 + -0x36) = uVar9;
+      }
+      NetFrame::clearBuffer(pNVar12);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = 0x208;
+      iVar4 = result;
+    }
+    else {
+      if (uVar10 == 0x401) {
+        setBatBarcode(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x402) {
+        setIncubatorConfig(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x501) {
+        setHistoryPeriod(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x502) {
+        setBatteryPolarity(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x503) {
+        setStepFinishedTone(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x504) {
+        setStopVolLimit(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x505) {
+        setCycleMode(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x506) {
+        setVolNegativeIncrement(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x507) {
+        setStepFirstRecordClear(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x508) {
+        setIncubatorRecord(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x509) {
+        setCylinEnable(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50a) {
+        setCylinControl(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50b) {
+        setContControl(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50c) {
+        setCycleSumMode(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50d) {
+        setChargeRatioProtection(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50e) {
+        setCapacityDecayProtection(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x50f) {
+        setPeripheralTimeout(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x510) {
+        setBeepSilence(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x512) {
+        setAutoParalleling(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x511) {
+        readPeripheralAlarm(this,socket);
+        goto LAB_0002f214;
+      }
+      if (sVar2 == 0x513) {
+        setAdvancedCutoffProtectFirst(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x601) {
+        capGradingLightOn(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x701) {
+        setAuxVolProtect(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x702) {
+        QuerySend::sendAuxVolProtect(this->querySend,socket,this->version,this->sequence);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x703) {
+        removeAuxCell(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x704) {
+        setNodeCheckEnable(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x705) {
+        setAuxVolLimitValue(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x706) {
+        sendAuxVolLimitValue(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x1001) {
+        sendMainRealtimeData(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x3503) {
+        readFileStatus(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x3504) {
+        readFileInfo(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x3505) {
+        transFileInfo(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x3506) {
+        setDxPassthrough(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x3507) {
+        sendDxPassthrough(this,socket,cmd);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x4001) {
+        auxCellCalibration(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x4002) {
+        presCellCalibration(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x4003) {
+        rangCellCalibration(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x4004) {
+        exPresCellCalibration(this,socket);
+        goto LAB_0002f214;
+      }
+      if (uVar10 == 0x4005) {
+        exPresCellCalibrationUpload(this,socket);
+        goto LAB_0002f214;
+      }
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,1);
+      NetFrame::setPackNo(this->dataFrame,1);
+      sVar2 = this->command;
+      iVar4 = 0x12;
+    }
+    NetFrame::setRes(this->dataFrame,sVar2,iVar4,0);
+    puVar3 = NetFrame::getBuffer(this->dataFrame);
+    iVar4 = NetFrame::bufferLength(this->dataFrame);
+    Socket::syncWrite(socket,(char *)puVar3,iVar4);
+    goto LAB_0002f214;
+  }
+                    /* Unresolved local var: bool res@[???] */
+  SystemLog::print((char *)(DAT_0002f7fc + 0x2f352),uVar10);
+  if (this->command == 0x201) {
+    result = iVar4;
+    bVar1 = NetStepfile::setStepInfo(this->stepfile,this->requestBuffer);
+    if (bVar1) goto LAB_0002f5ec;
+LAB_0002f5d2:
+    result = 0x140004;
+  }
+  else {
+    result = iVar4;
+    if (this->command == 0x211) {
+      bVar1 = NetStepfile::setStepInfoAd(this->stepfile,this->requestBuffer);
+      if (!bVar1) goto LAB_0002f5d2;
+LAB_0002f5ec:
+      if (result != 0) goto LAB_0002f378;
+    }
+    this->simulationError = false;
+    this->matrixError = false;
+  }
+LAB_0002f378:
+  while (iVar4 = (*this->interface->_vptr_BtInterface[0x3b])(this->interface,0,3,&result),
+        iVar4 != 0) {
+    Method::sleep(1000);
+  }
+  SystemLog::print((char *)(DAT_0002f800 + 0x2f3a4),result);
+  NetFrame::clearBuffer(this->dataFrame);
+  NetFrame::setVersion(this->dataFrame,this->version);
+  NetFrame::setSequence(this->dataFrame,this->sequence);
+  NetFrame::setPacks(this->dataFrame,1);
+  NetFrame::setPackNo(this->dataFrame,1);
+  NetFrame::setRes(this->dataFrame,this->command,result,0);
+  puVar3 = NetFrame::getBuffer(this->dataFrame);
+  iVar4 = NetFrame::bufferLength(this->dataFrame);
+  bVar1 = Socket::syncWrite(socket,(char *)puVar3,iVar4);
+  SystemLog::print((char *)(DAT_0002f804 + 0x2f406),(uint)bVar1);
+LAB_0002f214:
+  Socket::asynRead(socket,0x10,false);
+  dVar13 = Method::getCurrentTimeMillis(true);
+  this->checkConnectMils = dVar13;
+  return;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: sendMainRealtimeData @ 0002c0d4 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x0002c2ac */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: intptr_t sendMainRealtimeData(NetControl * this, Socket * sock, short
+   cmd) */
+
+intptr_t __thiscall net::NetControl::sendMainRealtimeData(NetControl *this,Socket *sock,short cmd)
+
+{
+  short sVar1;
+  uint uVar2;
+  short *psVar3;
+  BtInterface *pBVar4;
+  intptr_t iVar5;
+  uchar *buffer;
+  void *pvVar6;
+  undefined2 *puVar7;
+  char *pcVar8;
+  int iVar9;
+  int size;
+  short *psVar10;
+  short *psVar11;
+  uint uVar12;
+  int packNo;
+  int iVar13;
+  int iVar14;
+  undefined2 *puVar15;
+  CharToShort charToShort;
+  MainRtData mainRtData;
+  short channel [256];
+  
+                    /* Unresolved local var: short channelNum@[???]
+                       Unresolved local var: intptr_t packLength@[???]
+                       Unresolved local var: intptr_t length@[???]
+                       Unresolved local var: intptr_t packs@[???]
+                       Unresolved local var: char * buffer@[???]
+                       Unresolved local var: intptr_t index@[???] */
+  uVar12 = (uint)*(short *)(this->requestBuffer + 2);
+  if (uVar12 == 0) {
+    pvVar6 = memset(&this->deviceInfo,0,0x322);
+    (*this->interface->_vptr_BtInterface[3])(this->interface,pvVar6);
+    uVar12 = (uint)(short)(this->deviceInfo).channelnum;
+                    /* Unresolved local var: short i@[???] */
+    if (0 < (int)uVar12) {
+      iVar14 = 1;
+      do {
+        channel[iVar14 + -1] = (short)iVar14;
+        iVar14 = (int)(short)((short)iVar14 + 1);
+      } while (iVar14 <= (int)uVar12);
+    }
+  }
+  else {
+                    /* Unresolved local var: intptr_t i@[???] */
+    if (0 < (int)uVar12) {
+      puVar7 = (undefined2 *)((int)&mainRtData.cycle[0x1d].count + 3);
+      puVar15 = puVar7 + uVar12;
+      pcVar8 = this->requestBuffer;
+      do {
+        puVar7 = puVar7 + 1;
+        *puVar7 = *(undefined2 *)(pcVar8 + 4);
+        pcVar8 = pcVar8 + 2;
+      } while (puVar15 != puVar7);
+    }
+  }
+  uVar2 = (short)uVar12 * 0x1f1 + 4;
+  iVar14 = (int)uVar2 / 0x578;
+  if (0x2ecfb8 < (uVar2 * 0x1bcb564f + 0xbb3ee0 >> 3 | uVar2 * -0x20000000)) {
+    iVar14 = iVar14 + 1;
+  }
+  psVar3 = operator_new__(uVar2);
+                    /* Unresolved local var: short i@[???] */
+  *psVar3 = cmd;
+  psVar3[1] = (short)uVar12;
+  if ((int)uVar12 < 1) {
+    iVar9 = 4;
+  }
+  else {
+    psVar11 = (short *)((int)&mainRtData.cycle[0x1d].count + 3);
+    psVar10 = psVar3 + 2;
+    do {
+      memset(&mainRtData,0,0x1ef);
+      psVar11 = psVar11 + 1;
+      sVar1 = *psVar11;
+      pBVar4 = this->interface;
+      *psVar10 = sVar1;
+      iVar5 = (*pBVar4->_vptr_BtInterface[10])(pBVar4,&mainRtData,(int)sVar1);
+      if (iVar5 != 0) {
+        if (this->debug != false) {
+          SystemLog::print((char *)(DAT_0002c2e8 + 0x2c2de),DAT_0002c2e4 + 0x2c2dc,iVar5);
+        }
+        operator_delete(psVar3);
+        return -1;
+      }
+                    /* Unresolved local var: intptr_t result@[???] */
+      memcpy(psVar10 + 1,&mainRtData,0x1ef);
+      iVar9 = (0x1f1 - (int)psVar3) + (int)psVar10;
+      psVar10 = (short *)((int)psVar10 + 0x1f1);
+    } while ((short *)((int)psVar3 + ((uVar12 & 0xffff) - 1 & 0xffff) * 0x1f1 + 0x1f5) != psVar10);
+  }
+                    /* Unresolved local var: intptr_t i@[???] */
+  if (0 < iVar14) {
+                    /* Unresolved local var: intptr_t dataLen@[???] */
+    psVar11 = psVar3;
+    packNo = 1;
+    do {
+      size = iVar9 + (iVar14 + -1) * -0x578;
+      if (iVar14 != packNo) {
+        size = 0x578;
+      }
+      NetFrame::clearBuffer(this->dataFrame);
+      NetFrame::setVersion(this->dataFrame,this->version);
+      NetFrame::setSequence(this->dataFrame,this->sequence);
+      NetFrame::setPacks(this->dataFrame,iVar14);
+      iVar13 = packNo + 1;
+      NetFrame::setPackNo(this->dataFrame,packNo);
+      NetFrame::addData(this->dataFrame,psVar11,size);
+      buffer = NetFrame::getBuffer(this->dataFrame);
+      psVar11 = psVar11 + 700;
+      iVar5 = NetFrame::bufferLength(this->dataFrame);
+      Socket::syncWrite(sock,(char *)buffer,iVar5);
+      packNo = iVar13;
+    } while (iVar13 != iVar14 + 1);
+  }
+  operator_delete(psVar3);
+  return 0;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: resLifeFrame @ 0002ad44 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: void resLifeFrame(NetControl * this, Socket * socket) */
+
+void __thiscall net::NetControl::resLifeFrame(NetControl *this,Socket *socket)
+
+{
+  uchar *puVar1;
+  intptr_t iVar2;
+  
+                    /* Unresolved local var: intptr_t nSyncCode@[???]
+                       Unresolved local var: char * buffer@[???] */
+  puVar1 = NetFrame::getData(this->dataFrame);
+  iVar2 = *(intptr_t *)(puVar1 + 2);
+  NetFrame::clearBuffer(this->dataFrame);
+  NetFrame::setVersion(this->dataFrame,this->version);
+  NetFrame::setSequence(this->dataFrame,this->sequence);
+  NetFrame::setPacks(this->dataFrame,1);
+  NetFrame::setPackNo(this->dataFrame,1);
+  NetFrame::setRes(this->dataFrame,0,iVar2,0);
+  puVar1 = NetFrame::getBuffer(this->dataFrame);
+  iVar2 = NetFrame::bufferLength(this->dataFrame);
+  (*(code *)PTR_syncWrite_000676f4)(socket,puVar1,iVar2);
+  return;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: packSystemInfo @ 0002b460 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: void packSystemInfo(NetControl * this) */
+
+void __thiscall net::NetControl::packSystemInfo(NetControl *this)
+
+{
+  short sVar1;
+  void *__s;
+  int iVar2;
+  short *psVar3;
+  int iVar4;
+  short *psVar5;
+  short *psVar6;
+  int iVar7;
+  short *psVar8;
+  int iVar9;
+  
+  (this->transFile).dwnStatus = 3;
+  (this->transFile).dwnModule = 0;
+  psVar5 = &(this->transFile).dwnModule;
+  system((char *)(DAT_0002b5a0 + 0x2b484));
+  system((char *)(DAT_0002b5a4 + 0x2b48c));
+  system((char *)(DAT_0002b5a8 + 0x2b494));
+  (this->transFile).dwnStatus = 1;
+  iVar7 = 1;
+  do {
+                    /* Unresolved local var: short i@[???] */
+    *psVar5 = (short)iVar7;
+    iVar4 = iVar7 + 1;
+    readAcFault(this,iVar7);
+    iVar7 = iVar4;
+  } while (iVar4 != 0x15);
+  psVar3 = &(this->transFile).channelNumber;
+  if (0 < (this->transFile).channelNumber) {
+                    /* Unresolved local var: ChannelCfg_tag * channelCfg@[???] */
+    (this->transFile).dwnStatus = 2;
+    __s = operator_new(0x20206);
+    memset(__s,0,0x20206);
+    cantomodule::DcdcData::getChannelCfg((ChannelCfg_tag *)this->dcDeviceData);
+                    /* Unresolved local var: intptr_t i@[???] */
+    if (0 < (this->transFile).channelNumber) {
+      iVar7 = 0;
+      psVar8 = psVar3;
+LAB_0002b526:
+      do {
+        psVar8 = psVar8 + 1;
+                    /* Unresolved local var: intptr_t ch@[???] */
+        iVar4 = (int)*psVar8;
+        if ((0 < iVar4) && (iVar4 <= *(short *)((int)__s + 4))) {
+                    /* Unresolved local var: intptr_t k@[???] */
+          psVar6 = (short *)((int)__s + iVar4 * 0x202 + -0x1fc);
+          if (0 < *psVar6) {
+                    /* Unresolved local var: short module@[???] */
+            iVar9 = 0;
+            do {
+              iVar2 = (iVar4 + -1) * 0x101 + iVar9;
+              iVar9 = iVar9 + 1;
+              sVar1 = *(short *)((int)__s + iVar2 * 2 + 8);
+              *psVar5 = sVar1;
+              readDcFault(this,(int)sVar1);
+            } while (iVar9 < *psVar6);
+            iVar7 = iVar7 + 1;
+            if (*psVar3 <= iVar7) break;
+            goto LAB_0002b526;
+          }
+        }
+        iVar7 = iVar7 + 1;
+      } while (iVar7 < *psVar3);
+    }
+    operator_delete(__s);
+    if (0 < (this->transFile).channelNumber) {
+      system((char *)(DAT_0002b5b4 + 0x2b59a));
+    }
+  }
+  system((char *)(DAT_0002b5ac + 0x2b4c0));
+  system((char *)(DAT_0002b5b0 + 0x2b4c8));
+  (this->transFile).status = 2;
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libnet.so (HeadlessAnalyzer)  
+

@@ -1,0 +1,51 @@
+[CONFIG_INFO]
+//Name			Version		Date		Engineer				Description
+cdc_sinexcel	1.10		2013-9-23	sumengping				MODBUS	Config	file
+
+
+[SUMMARY_VERSION]
+M2587KDp241Up4.60-C8-S
+
+[DEVICE_INFO]
+//Type			Name		Manufacturer
+5				CDC			Sinexcel
+
+[EPO_CHECK]
+//中位机EPO告警按钮检测使能
+FALSE
+
+//DeviceType		0-ac		1-dc		2-bms
+//DataType			0-状态量	1-告警量	2-模拟量	3-参数、控制量
+//ModuleType		0-系统		1-模块		2-全部
+
+
+[STATUS_NUM]
+0
+
+[STATUS_DATA]
+//ModbusAddr(hex)		LocaleName				DeviceType		Data(Index/Scale/Type)		ModuleType
+
+
+[ANALOG_NUM]
+0
+
+[ANALOG_DATA]
+//ModbusAddr(hex)		LocaleName				DeviceType		Data(Index/Scale/Type)		ModuleType
+
+
+[SETTING_NUM]
+0
+
+[SETTING_DATA]
+//ModbusAddr(hex)		LocaleName				DeviceType		Data(Index/Scale/Type)		ModuleType		Low		High
+
+
+[CONTROL_NUM]
+0
+
+[CONTROL_DATA]
+//ModbusAddr(hex)		LocaleName				DeviceType		Data(Index/Scale/Type)		ModuleType		Low		High
+
+
+[CHECK_SUCCESS]
+

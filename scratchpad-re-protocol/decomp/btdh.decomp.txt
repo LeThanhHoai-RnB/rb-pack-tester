@@ -1,0 +1,476 @@
+﻿====================================================================== (GhidraScript)  
+### FUNCTION: sendRealtimeData @ 00033e04 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x00033e22 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: intptr_t sendRealtimeData(BtDataHandler * this) */
+
+intptr_t __thiscall net::BtDataHandler::sendRealtimeData(BtDataHandler *this)
+
+{
+  void *pvVar1;
+  intptr_t iVar2;
+  intptr_t iVar3;
+  
+                    /* Unresolved local var: intptr_t result@[???] */
+  pvVar1 = memset(&this->deviceInfo,0,0x322);
+  iVar2 = (*this->interface->_vptr_BtInterface[3])(this->interface,pvVar1);
+  if (iVar2 == 0) {
+    sendMainRealtimeData(this);
+    if (this->batteryData != (BatteryData *)0x0) {
+      sendAuxRealtimeData(this);
+    }
+    sendExDeviceRealtimeData(this);
+    iVar3 = 0;
+  }
+  else if (this->debug == false) {
+    iVar3 = -1;
+  }
+  else {
+    iVar3 = -1;
+    SystemLog::print((char *)(DAT_00033e68 + 0x33e5e),DAT_00033e64 + 0x33e5c,iVar2);
+  }
+  return iVar3;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: sendMainRealtimeData @ 0003361c (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x00033730 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: intptr_t sendMainRealtimeData(BtDataHandler * this) */
+
+intptr_t __thiscall net::BtDataHandler::sendMainRealtimeData(BtDataHandler *this)
+
+{
+  intptr_t iVar1;
+  uint uVar2;
+  undefined2 *puVar3;
+  __pid_t __pgrp;
+  intptr_t version;
+  uchar *buffer;
+  int iVar4;
+  short *psVar5;
+  char (*nameArry) [32];
+  MainRtData *__s;
+  int iVar6;
+  char *param1;
+  char *format;
+  int iVar7;
+  NetFrame *this_00;
+  Socket *this_01;
+  undefined2 *local_a80;
+  int local_a7c;
+  intptr_t tnum;
+  char namet [40] [32];
+  char line [1340];
+  
+                    /* Unresolved local var: intptr_t channelNum@[???]
+                       Unresolved local var: intptr_t packLength@[???]
+                       Unresolved local var: intptr_t length@[???]
+                       Unresolved local var: intptr_t packs@[???]
+                       Unresolved local var: char * buffer@[???]
+                       Unresolved local var: intptr_t index@[???]
+                       Unresolved local var: short shData@[???] */
+  if ((this->realtimeDataSocket == (Socket *)0x0) || (this->ServerAddress[0] == '\0')) {
+    return -1;
+  }
+  nameArry = namet;
+  memset(nameArry,0,0x500);
+  tnum = 0;
+  iVar1 = ThConditionMonitor::checkThreadStatus(*nameArry,0x20,&tnum);
+  if (iVar1 == 0) {
+    if (0 < tnum) {
+      SystemLog::print((char *)(DAT_000338cc + 0x33778));
+                    /* Unresolved local var: intptr_t i@[???] */
+      if (0 < tnum) {
+        format = (char *)(DAT_000338d0 + 0x33792);
+        param1 = (char *)(DAT_000338d4 + 0x33794);
+        iVar7 = 0;
+        do {
+          iVar4 = iVar7 + 1;
+          SystemLog::print(format,iVar7,nameArry);
+          sprintf(line,param1,*nameArry);
+          system(line);
+          nameArry = nameArry + 1;
+          iVar7 = iVar4;
+        } while (iVar4 < tnum);
+      }
+      __pgrp = getpid();
+      killpg(__pgrp,3);
+    }
+  }
+  else {
+    SystemLog::print((char *)(DAT_000338d8 + 0x338b0));
+  }
+  iVar7 = (this->deviceInfo).channelnum;
+  uVar2 = iVar7 * 0x1f1 + 4;
+  if ((uVar2 * 0x1bcb564f + 0xbb3ee0 >> 3 | uVar2 * -0x20000000) < 0x2ecfb9) {
+    local_a7c = (int)uVar2 / 0x578;
+  }
+  else {
+    local_a7c = (int)uVar2 / 0x578 + 1;
+  }
+  puVar3 = operator_new__(uVar2);
+                    /* Unresolved local var: short i@[???] */
+  puVar3[1] = (short)iVar7;
+  *puVar3 = 0x1001;
+  if (iVar7 < 1) {
+    iVar4 = 4;
+  }
+  else {
+    __s = &this->mainRtData;
+    iVar6 = 1;
+    psVar5 = puVar3 + 2;
+    do {
+      *psVar5 = (short)iVar6;
+      memset(__s,0,0x1ef);
+      iVar1 = (*this->interface->_vptr_BtInterface[10])(this->interface,__s,iVar6);
+      if (iVar1 != 0) {
+        if (this->debug != false) {
+          SystemLog::print((char *)(DAT_000338e0 + 0x338c0),DAT_000338dc + 0x338be,iVar1);
+        }
+        operator_delete(puVar3);
+        return -2;
+      }
+                    /* Unresolved local var: intptr_t result@[???] */
+      if (0 < tnum) {
+        uVar2 = *(uint *)((int)&(this->mainRtData).dcalarm + 4);
+        *(int *)&(this->mainRtData).dcalarm = (int)(this->mainRtData).dcalarm;
+        *(uint *)((int)&(this->mainRtData).dcalarm + 4) = uVar2 | 0x8000;
+      }
+      memcpy(psVar5 + 1,__s,0x1ef);
+      iVar6 = (int)(short)((short)iVar6 + 1);
+      iVar4 = (0x1f1 - (int)puVar3) + (int)psVar5;
+      psVar5 = (short *)((int)psVar5 + 0x1f1);
+    } while (iVar6 <= iVar7);
+  }
+                    /* Unresolved local var: intptr_t i@[???] */
+  if (0 < local_a7c) {
+                    /* Unresolved local var: intptr_t dataLen@[???] */
+    iVar7 = 1;
+    local_a80 = puVar3;
+    do {
+      iVar1 = iVar4 + (local_a7c + -1) * -0x578;
+      if (local_a7c != iVar7) {
+        iVar1 = 0x578;
+      }
+      NetFrame::clearBuffer(this->realtimeFrame);
+      this_00 = this->realtimeFrame;
+      version = NetControl::getVersion(this->control);
+      NetFrame::setVersion(this_00,version);
+      NetFrame::setSequence(this->realtimeFrame,(uint)this->realtimeDataSequence);
+      NetFrame::setPacks(this->realtimeFrame,local_a7c);
+      iVar6 = iVar7 + 1;
+      NetFrame::setPackNo(this->realtimeFrame,iVar7);
+      NetFrame::addData(this->realtimeFrame,local_a80,iVar1);
+      this_01 = this->realtimeDataSocket;
+      buffer = NetFrame::getBuffer(this->realtimeFrame);
+      iVar1 = NetFrame::bufferLength(this->realtimeFrame);
+      local_a80 = local_a80 + 700;
+      Socket::sendTo(this_01,(char *)buffer,iVar1,this->ServerAddress,this->realtimeDataPort);
+      Method::sleep(0x32);
+      iVar7 = iVar6;
+    } while (iVar6 != local_a7c + 1);
+  }
+  this->realtimeDataSequence = this->realtimeDataSequence + '\x01';
+  operator_delete(puVar3);
+  return 0;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: resLifeFrame @ 00033470 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: void resLifeFrame(BtDataHandler * this, intptr_t sync) */
+
+void __thiscall net::BtDataHandler::resLifeFrame(BtDataHandler *this,intptr_t sync)
+
+{
+  intptr_t iVar1;
+  intptr_t sequence;
+  uchar *puVar2;
+  undefined4 in_r3;
+  Socket *pSVar3;
+  
+                    /* Unresolved local var: intptr_t version@[???]
+                       Unresolved local var: intptr_t sequence@[???] */
+  iVar1 = NetFrame::getVersion(this->historyFrame);
+  sequence = NetFrame::getSequence(this->historyFrame);
+  NetFrame::clearBuffer(this->historyFrame);
+  NetFrame::setVersion(this->historyFrame,iVar1);
+  NetFrame::setSequence(this->historyFrame,sequence);
+  NetFrame::setPacks(this->historyFrame,1);
+  NetFrame::setPackNo(this->historyFrame,1);
+  NetFrame::setRes(this->historyFrame,0,sync,0);
+  pSVar3 = this->historicalDataSocket;
+  puVar2 = NetFrame::getBuffer(this->historyFrame);
+  iVar1 = NetFrame::bufferLength(this->historyFrame);
+  (*(code *)PTR_syncWrite_000676f4)(pSVar3,puVar2,iVar1,in_r3);
+  return;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: sendChannelInfo @ 00032e38 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x00032e88 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: intptr_t sendChannelInfo(BtDataHandler * this) */
+
+intptr_t __thiscall net::BtDataHandler::sendChannelInfo(BtDataHandler *this)
+
+{
+  uchar uVar1;
+  intptr_t iVar2;
+  undefined4 uVar3;
+  NetFrame *pNVar4;
+  uchar *buffer;
+  undefined4 uVar5;
+  char *pcVar6;
+  char *pcVar7;
+  char *pcVar8;
+  int iVar9;
+  int iVar10;
+  uintptr_t uVar11;
+  short *psVar12;
+  char *pcVar13;
+  intptr_t iVar14;
+  HisChannelInfo *__s;
+  undefined4 uVar15;
+  int iVar16;
+  char *pcVar17;
+  Socket *socket;
+  intptr_t iVar18;
+  char *__s_00;
+  char *pcVar19;
+  int local_44;
+  
+                    /* Unresolved local var: intptr_t lenInfo@[???]
+                       Unresolved local var: intptr_t lenHeader@[???]
+                       Unresolved local var: intptr_t packLength@[???]
+                       Unresolved local var: intptr_t maxItems@[???]
+                       Unresolved local var: intptr_t channelNumber@[???]
+                       Unresolved local var: intptr_t index@[???]
+                       Unresolved local var: intptr_t nData@[???]
+                       Unresolved local var: short shData@[???] */
+  __s_00 = this->historicalDataBuffer;
+  __s = &this->hisChannelInfo;
+                    /* Unresolved local var: intptr_t aux@[???] */
+  memset(__s_00,0,0x57288);
+  iVar18 = 8;
+  memset(__s,0,0x203);
+  local_44 = 0;
+  do {
+    iVar2 = (*this->interface->_vptr_BtInterface[0x1a])(this->interface,__s);
+    if (iVar2 != 0) {
+      if (local_44 == 0) {
+        return 0x190064;
+      }
+LAB_00033194:
+      uVar1 = this->historicalDataSequence;
+      uVar11 = this->historicalIndex;
+      (this->historicalInfo).length = iVar18;
+      (this->historicalInfo).sequence = uVar1;
+      (this->historicalInfo).index = uVar11;
+      pNVar4 = this->historyFrame;
+      (this->historicalInfo).cmd = 0x2005;
+      NetFrame::clearBuffer(pNVar4);
+      uVar11 = this->historicalIndex;
+      iVar18 = (this->historicalInfo).length;
+      this->historicalDataBuffer[0] = '\x05';
+      this->historicalDataBuffer[1] = ' ';
+      *(uintptr_t *)(this->historicalDataBuffer + 2) = uVar11;
+      *(undefined2 *)(this->historicalDataBuffer + 6) = (undefined2)local_44;
+      NetFrame::addData(this->historyFrame,__s_00,iVar18);
+      pNVar4 = this->historyFrame;
+      iVar18 = NetControl::getVersion(this->control);
+      NetFrame::setVersion(pNVar4,iVar18);
+      NetFrame::setSequence(this->historyFrame,(uint)this->historicalDataSequence);
+      NetFrame::setPacks(this->historyFrame,1);
+      NetFrame::setPackNo(this->historyFrame,1);
+      socket = this->historicalDataSocket;
+      buffer = NetFrame::getBuffer(this->historyFrame);
+      iVar18 = NetFrame::bufferLength(this->historyFrame);
+      Socket::syncWrite(socket,(char *)buffer,iVar18);
+      this->sendReady = 0;
+      this->historicalDataSequence = this->historicalDataSequence + '\x01';
+      this->historicalIndex = this->historicalIndex + 1;
+      return 0;
+    }
+    pcVar19 = (this->hisChannelInfo).historydb;
+    *(short *)(__s_00 + iVar18) = __s->channelNumber;
+    pcVar7 = pcVar19;
+    pcVar8 = __s_00 + iVar18 + 2;
+    do {
+      pcVar13 = pcVar8;
+      pcVar6 = pcVar7;
+      pcVar7 = pcVar6 + 0x10;
+      uVar15 = *(undefined4 *)(pcVar6 + 4);
+      uVar3 = *(undefined4 *)(pcVar6 + 8);
+      uVar5 = *(undefined4 *)(pcVar6 + 0xc);
+      *(undefined4 *)pcVar13 = *(undefined4 *)pcVar6;
+      *(undefined4 *)(pcVar13 + 4) = uVar15;
+      *(undefined4 *)(pcVar13 + 8) = uVar3;
+      *(undefined4 *)(pcVar13 + 0xc) = uVar5;
+      pcVar8 = pcVar13 + 0x10;
+    } while (pcVar7 != (this->hisChannelInfo).historydb + 0x20);
+    uVar3 = *(undefined4 *)(pcVar6 + 0x14);
+    pcVar8 = (this->hisChannelInfo).ip;
+    *(undefined4 *)(pcVar13 + 0x10) = *(undefined4 *)pcVar7;
+    *(undefined4 *)(pcVar13 + 0x14) = uVar3;
+    iVar16 = iVar18 + 0x118;
+    *(intptr_t *)(__s_00 + iVar18 + 0x2a) = (this->hisChannelInfo).executetimes;
+    *(intptr_t *)(__s_00 + iVar18 + 0x2e) = (this->hisChannelInfo).id;
+    *(short *)(__s_00 + iVar18 + 0x32) = (short)(this->hisChannelInfo).unitnum;
+    *(short *)(__s_00 + iVar18 + 0x34) = (this->hisChannelInfo).parallelNumber;
+    memcpy(__s_00 + iVar18 + 0x36,pcVar8,0x80);
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 4);
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 8);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 0xc);
+    *(undefined4 *)(__s_00 + iVar18 + 0xb6) = *(undefined4 *)(this->hisChannelInfo).deviceinfo;
+    *(undefined4 *)(__s_00 + iVar18 + 0xba) = uVar15;
+    *(undefined4 *)(__s_00 + iVar18 + 0xbe) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0xc2) = uVar5;
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 0x14);
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 0x18);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).deviceinfo + 0x1c);
+    *(undefined4 *)(__s_00 + iVar18 + 0xc6) =
+         *(undefined4 *)((this->hisChannelInfo).deviceinfo + 0x10);
+    *(undefined4 *)(__s_00 + iVar18 + 0xca) = uVar15;
+    *(undefined4 *)(__s_00 + iVar18 + 0xce) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0xd2) = uVar5;
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).midversion + 4);
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).midversion + 8);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).midversion + 0xc);
+    *(undefined4 *)(__s_00 + iVar18 + 0xd6) = *(undefined4 *)(this->hisChannelInfo).midversion;
+    *(undefined4 *)(__s_00 + iVar18 + 0xda) = uVar15;
+    *(undefined4 *)(__s_00 + iVar18 + 0xde) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0xe2) = uVar5;
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).midversion + 0x18);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).midversion + 0x1c);
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).midversion + 0x14);
+    *(undefined4 *)(__s_00 + iVar18 + 0xe6) =
+         *(undefined4 *)((this->hisChannelInfo).midversion + 0x10);
+    *(undefined4 *)(__s_00 + iVar18 + 0xee) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0xf2) = uVar5;
+    *(undefined4 *)(__s_00 + iVar18 + 0xea) = uVar15;
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).downversion + 4);
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).downversion + 8);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).downversion + 0xc);
+    *(undefined4 *)(__s_00 + iVar18 + 0xf6) = *(undefined4 *)(this->hisChannelInfo).downversion;
+    *(undefined4 *)(__s_00 + iVar18 + 0xfa) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0xfe) = uVar15;
+    *(undefined4 *)(__s_00 + iVar18 + 0x102) = uVar5;
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).downversion + 0x10);
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).downversion + 0x14);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).downversion + 0x1c);
+    *(undefined4 *)(__s_00 + iVar18 + 0x10e) =
+         *(undefined4 *)((this->hisChannelInfo).downversion + 0x18);
+    psVar12 = &(this->hisChannelInfo).auxnum;
+    *(undefined4 *)(__s_00 + iVar18 + 0x106) = uVar15;
+    *(undefined4 *)(__s_00 + iVar18 + 0x10a) = uVar3;
+    *(undefined4 *)(__s_00 + iVar18 + 0x112) = uVar5;
+    *(short *)(__s_00 + iVar18 + 0x116) = (this->hisChannelInfo).auxnum;
+                    /* Unresolved local var: intptr_t aux@[???] */
+    if (0 < (this->hisChannelInfo).auxnum) {
+      iVar9 = 0;
+      do {
+        iVar9 = iVar9 + 1;
+        *(undefined2 *)(__s_00 + iVar16) = *(undefined2 *)(pcVar19 + (iVar16 - iVar18));
+        iVar16 = iVar16 + 2;
+      } while (iVar9 < *psVar12);
+      if (0 < *psVar12) {
+        iVar10 = 0;
+        iVar9 = 0x8b29c - iVar16;
+        do {
+          iVar10 = iVar10 + 1;
+          *(undefined2 *)(__s_00 + iVar16) = *(undefined2 *)((int)this + iVar16 + iVar9);
+          iVar16 = iVar16 + 2;
+        } while (iVar10 < *psVar12);
+                    /* Unresolved local var: intptr_t aux@[???] */
+        if (0 < *psVar12) {
+          iVar10 = 0x8b2a0 - iVar16;
+          iVar9 = 0;
+          do {
+            iVar9 = iVar9 + 1;
+            *(undefined2 *)(__s_00 + iVar16) = *(undefined2 *)((int)this + iVar16 + iVar10);
+            iVar16 = iVar16 + 2;
+          } while (iVar9 < *psVar12);
+        }
+      }
+    }
+    pcVar7 = (this->hisChannelInfo).stepguid;
+    pcVar6 = __s_00 + iVar16;
+    do {
+      pcVar17 = pcVar6;
+      pcVar13 = pcVar7;
+      pcVar7 = pcVar13 + 0x10;
+      uVar3 = *(undefined4 *)(pcVar13 + 4);
+      uVar5 = *(undefined4 *)(pcVar13 + 8);
+      uVar15 = *(undefined4 *)(pcVar13 + 0xc);
+      *(undefined4 *)pcVar17 = *(undefined4 *)pcVar13;
+      *(undefined4 *)(pcVar17 + 4) = uVar3;
+      *(undefined4 *)(pcVar17 + 8) = uVar5;
+      *(undefined4 *)(pcVar17 + 0xc) = uVar15;
+      pcVar6 = pcVar17 + 0x10;
+    } while (pcVar7 != (this->hisChannelInfo).stepguid + 0x20);
+    uVar3 = *(undefined4 *)(pcVar13 + 0x14);
+    local_44 = local_44 + 1;
+    *(undefined4 *)(pcVar17 + 0x10) = *(undefined4 *)pcVar7;
+    *(undefined4 *)(pcVar17 + 0x14) = uVar3;
+    memcpy(__s_00 + iVar16 + 0x28,(this->hisChannelInfo).batbarcode,0x80);
+    uVar3 = *(undefined4 *)((int)&(this->hisChannelInfo).starttime + 4);
+    *(undefined4 *)(__s_00 + iVar16 + 0xa8) = *(undefined4 *)&(this->hisChannelInfo).starttime;
+    *(undefined4 *)(__s_00 + iVar16 + 0xac) = uVar3;
+    (__s_00 + iVar16)[0xb0] = (this->hisChannelInfo).cycleSumMode;
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).snCode + 4);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).snCode + 8);
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).snCode + 0xc);
+    *(undefined4 *)(__s_00 + iVar16 + 0xb1) = *(undefined4 *)(this->hisChannelInfo).snCode;
+    *(undefined4 *)(__s_00 + iVar16 + 0xb5) = uVar3;
+    *(undefined4 *)(__s_00 + iVar16 + 0xb9) = uVar5;
+    *(undefined4 *)(__s_00 + iVar16 + 0xbd) = uVar15;
+    uVar3 = *(undefined4 *)((this->hisChannelInfo).snCode + 0x14);
+    uVar5 = *(undefined4 *)((this->hisChannelInfo).snCode + 0x18);
+    uVar15 = *(undefined4 *)((this->hisChannelInfo).snCode + 0x1c);
+    *(undefined4 *)(__s_00 + iVar16 + 0xc1) = *(undefined4 *)((this->hisChannelInfo).snCode + 0x10);
+    iVar18 = iVar16 + 0xdd;
+    *(undefined4 *)(__s_00 + iVar16 + 0xc9) = uVar5;
+    *(undefined4 *)(__s_00 + iVar16 + 0xc5) = uVar3;
+    *(undefined4 *)(__s_00 + iVar16 + 0xcd) = uVar15;
+    iVar2 = (this->hisChannelInfo).equipmentType[1];
+    iVar14 = (this->hisChannelInfo).equipmentType[2];
+    *(intptr_t *)(__s_00 + iVar16 + 0xd1) = (this->hisChannelInfo).equipmentType[0];
+    *(intptr_t *)(__s_00 + iVar16 + 0xd5) = iVar2;
+    iVar9 = DAT_00033268;
+    *(intptr_t *)(__s_00 + iVar16 + 0xd9) = iVar14;
+    SystemLog::print((char *)(iVar9 + 0x3311a),(int)__s->channelNumber);
+    SystemLog::print((char *)(DAT_0003326c + 0x33128),pcVar19);
+    SystemLog::print((char *)(DAT_00033270 + 0x33134),(this->hisChannelInfo).id);
+    SystemLog::print((char *)(DAT_00033274 + 0x33140),(this->hisChannelInfo).unitnum);
+    SystemLog::print((char *)(DAT_00033278 + 0x3314a),pcVar8);
+    SystemLog::print((char *)(DAT_0003327c + 0x3315a));
+    SystemLog::print((char *)(DAT_00033280 + 0x33164),(this->hisChannelInfo).snCode);
+    SystemLog::print((char *)(DAT_00033284 + 0x33174),(this->hisChannelInfo).equipmentType[0],
+                     (this->hisChannelInfo).equipmentType[1],(this->hisChannelInfo).equipmentType[2]
+                    );
+    if (local_44 == 3) {
+      local_44._0_2_ = 3;
+      goto LAB_00033194;
+    }
+    memset(__s,0,0x203);
+  } while( true );
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libnet.so (HeadlessAnalyzer)  
+

@@ -1,0 +1,32 @@
+#!/bin/sh
+
+set_eth0() {
+    TTY0="/dev/ttySTM0"
+    ENV_FILE="/etc/eth0-setting"
+    IP=192.168.1.230
+    Mask=255.255.255.0
+    DNS=8.8.8.8
+    Gateway=192.168.1.1
+
+    echo Try to bring eth0 interface up......>$TTY0
+
+    #update IP MASK ....
+    if [ -f "$ENV_FILE" ]; then
+        source /etc/eth0-setting
+    fi
+
+    if [ `grep -q "^/dev/root / nfs"  /etc/mtab` ]; then
+        echo  "NFS root ..."  > $TTY0
+        exit 0
+    fi
+
+    ifconfig eth0 down
+    ifconfig eth0 hw ether $MAC
+    ifconfig eth0 $IP netmask $Mask up
+    route add default gw $Gateway
+    echo nameserver $DNS > /etc/resolv.conf
+
+    echo Done > $TTY0
+} 
+ 
+set_eth0

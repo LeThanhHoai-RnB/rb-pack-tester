@@ -1,0 +1,261 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libmodbus.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0004d85c <modbus::BtProcess::setStepStartInfo()>:
+   4d85c:	f649 53ca 	movw	r3, #40394	@ 0x9dca
+   4d860:	5cc3      	ldrb	r3, [r0, r3]
+   4d862:	2b01      	cmp	r3, #1
+   4d864:	f000 81a0 	beq.w	4dba8 <modbus::BtProcess::setStepStartInfo()+0x34c>
+   4d868:	f649 53ad 	movw	r3, #40365	@ 0x9dad
+   4d86c:	5cc3      	ldrb	r3, [r0, r3]
+   4d86e:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   4d872:	4680      	mov	r8, r0
+   4d874:	b08d      	sub	sp, #52	@ 0x34
+   4d876:	b913      	cbnz	r3, 4d87e <modbus::BtProcess::setStepStartInfo()+0x22>
+   4d878:	b00d      	add	sp, #52	@ 0x34
+   4d87a:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   4d87e:	f500 263d 	add.w	r6, r0, #774144	@ 0xbd000
+   4d882:	f640 520c 	movw	r2, #3340	@ 0xd0c
+   4d886:	f506 6060 	add.w	r0, r6, #3584	@ 0xe00
+   4d88a:	2100      	movs	r1, #0
+   4d88c:	f508 2443 	add.w	r4, r8, #798720	@ 0xc3000
+   4d890:	9608      	str	r6, [sp, #32]
+   4d892:	940b      	str	r4, [sp, #44]	@ 0x2c
+   4d894:	f508 2742 	add.w	r7, r8, #794624	@ 0xc2000
+   4d898:	9009      	str	r0, [sp, #36]	@ 0x24
+   4d89a:	f7da ee14 	blx	284c4 <memset@plt+0x4>
+   4d89e:	f508 233f 	add.w	r3, r8, #782336	@ 0xbf000
+   4d8a2:	f642 02a8 	movw	r2, #10408	@ 0x28a8
+   4d8a6:	f858 0002 	ldr.w	r0, [r8, r2]
+   4d8aa:	f642 01a4 	movw	r1, #10404	@ 0x28a4
+   4d8ae:	f8b3 2340 	ldrh.w	r2, [r3, #832]	@ 0x340
+   4d8b2:	f508 2540 	add.w	r5, r8, #786432	@ 0xc0000
+   4d8b6:	eddf 2bbe 	vldr	d18, [pc, #760]	@ 4dbb0 <modbus::BtProcess::setStepStartInfo()+0x354>
+   4d8ba:	f508 2c3e 	add.w	ip, r8, #778240	@ 0xbe000
+   4d8be:	f8c6 0e00 	str.w	r0, [r6, #3584]	@ 0xe00
+   4d8c2:	f606 7a94 	addw	sl, r6, #3988	@ 0xf94
+   4d8c6:	f858 3001 	ldr.w	r3, [r8, r1]
+   4d8ca:	f508 4020 	add.w	r0, r8, #40960	@ 0xa000
+   4d8ce:	f8a6 2e9e 	strh.w	r2, [r6, #3742]	@ 0xe9e
+   4d8d2:	f605 2578 	addw	r5, r5, #2680	@ 0xa78
+   4d8d6:	f8b8 1154 	ldrh.w	r1, [r8, #340]	@ 0x154
+   4d8da:	f506 626a 	add.w	r2, r6, #3744	@ 0xea0
+   4d8de:	f604 5438 	addw	r4, r4, #3384	@ 0xd38
+   4d8e2:	9205      	str	r2, [sp, #20]
+   4d8e4:	f20c 7cd4 	addw	ip, ip, #2004	@ 0x7d4
+   4d8e8:	f606 62a4 	addw	r2, r6, #3748	@ 0xea4
+   4d8ec:	9207      	str	r2, [sp, #28]
+   4d8ee:	f507 6246 	add.w	r2, r7, #3168	@ 0xc60
+   4d8f2:	3044      	adds	r0, #68	@ 0x44
+   4d8f4:	f04f 0e46 	mov.w	lr, #70	@ 0x46
+   4d8f8:	9006      	str	r0, [sp, #24]
+   4d8fa:	2000      	movs	r0, #0
+   4d8fc:	970a      	str	r7, [sp, #40]	@ 0x28
+   4d8fe:	f8c6 3e04 	str.w	r3, [r6, #3588]	@ 0xe04
+   4d902:	f8c6 1e08 	str.w	r1, [r6, #3592]	@ 0xe08
+   4d906:	211c      	movs	r1, #28
+   4d908:	782e      	ldrb	r6, [r5, #0]
+   4d90a:	fb0e 8300 	mla	r3, lr, r0, r8
+   4d90e:	fb01 8700 	mla	r7, r1, r0, r8
+   4d912:	f503 233d 	add.w	r3, r3, #774144	@ 0xbd000
+   4d916:	f507 273e 	add.w	r7, r7, #778240	@ 0xbe000
+   4d91a:	4699      	mov	r9, r3
+   4d91c:	f507 61f8 	add.w	r1, r7, #1984	@ 0x7c0
+   4d920:	f507 67f9 	add.w	r7, r7, #1992	@ 0x7c8
+   4d924:	9103      	str	r1, [sp, #12]
+   4d926:	f04f 0100 	mov.w	r1, #0
+   4d92a:	f8a3 1f90 	strh.w	r1, [r3, #3984]	@ 0xf90
+   4d92e:	f8a3 1f92 	strh.w	r1, [r3, #3986]	@ 0xf92
+   4d932:	b13e      	cbz	r6, 4d944 <modbus::BtProcess::setStepStartInfo()+0xe8>
+   4d934:	f04f 0101 	mov.w	r1, #1
+   4d938:	f88a 1000 	strb.w	r1, [sl]
+   4d93c:	6d6e      	ldr	r6, [r5, #84]	@ 0x54
+   4d93e:	3601      	adds	r6, #1
+   4d940:	f8c3 6f90 	str.w	r6, [r3, #3984]	@ 0xf90
+   4d944:	7816      	ldrb	r6, [r2, #0]
+   4d946:	b1ae      	cbz	r6, 4d974 <modbus::BtProcess::setStepStartInfo()+0x118>
+   4d948:	9905      	ldr	r1, [sp, #20]
+   4d94a:	6896      	ldr	r6, [r2, #8]
+   4d94c:	3601      	adds	r6, #1
+   4d94e:	f841 6030 	str.w	r6, [r1, r0, lsl #3]
+   4d952:	9906      	ldr	r1, [sp, #24]
+   4d954:	468b      	mov	fp, r1
+   4d956:	0101      	lsls	r1, r0, #4
+   4d958:	f85b 1001 	ldr.w	r1, [fp, r1]
+   4d95c:	9104      	str	r1, [sp, #16]
+   4d95e:	9907      	ldr	r1, [sp, #28]
+   4d960:	468b      	mov	fp, r1
+   4d962:	9904      	ldr	r1, [sp, #16]
+   4d964:	f84b 1030 	str.w	r1, [fp, r0, lsl #3]
+   4d968:	f04f 0101 	mov.w	r1, #1
+   4d96c:	f88a 1011 	strb.w	r1, [sl, #17]
+   4d970:	f8c9 6f90 	str.w	r6, [r9, #3984]	@ 0xf90
+   4d974:	6aee      	ldr	r6, [r5, #44]	@ 0x2c
+   4d976:	3001      	adds	r0, #1
+   4d978:	6aa9      	ldr	r1, [r5, #40]	@ 0x28
+   4d97a:	281e      	cmp	r0, #30
+   4d97c:	f10a 0a46 	add.w	sl, sl, #70	@ 0x46
+   4d980:	f8c3 6f99 	str.w	r6, [r3, #3993]	@ 0xf99
+   4d984:	f8c3 1f95 	str.w	r1, [r3, #3989]	@ 0xf95
+   4d988:	e9d5 9610 	ldrd	r9, r6, [r5, #64]	@ 0x40
+   4d98c:	f505 758c 	add.w	r5, r5, #280	@ 0x118
+   4d990:	f8c3 9f9d 	str.w	r9, [r3, #3997]	@ 0xf9d
+   4d994:	f8c3 6fa1 	str.w	r6, [r3, #4001]	@ 0xfa1
+   4d998:	e9d2 1604 	ldrd	r1, r6, [r2, #16]
+   4d99c:	f8c3 1fa6 	str.w	r1, [r3, #4006]	@ 0xfa6
+   4d9a0:	f8c3 6faa 	str.w	r6, [r3, #4010]	@ 0xfaa
+   4d9a4:	e9d2 1606 	ldrd	r1, r6, [r2, #24]
+   4d9a8:	f8c3 1fae 	str.w	r1, [r3, #4014]	@ 0xfae
+   4d9ac:	f8c3 6fb2 	str.w	r6, [r3, #4018]	@ 0xfb2
+   4d9b0:	e9d2 1608 	ldrd	r1, r6, [r2, #32]
+   4d9b4:	f8c3 1fb6 	str.w	r1, [r3, #4022]	@ 0xfb6
+   4d9b8:	f8c3 6fba 	str.w	r6, [r3, #4026]	@ 0xfba
+   4d9bc:	e9d2 160a 	ldrd	r1, r6, [r2, #40]	@ 0x28
+   4d9c0:	f8c3 1fbe 	str.w	r1, [r3, #4030]	@ 0xfbe
+   4d9c4:	f8c3 6fc2 	str.w	r6, [r3, #4034]	@ 0xfc2
+   4d9c8:	e9d2 160c 	ldrd	r1, r6, [r2, #48]	@ 0x30
+   4d9cc:	f8c3 1fc6 	str.w	r1, [r3, #4038]	@ 0xfc6
+   4d9d0:	f8c3 6fca 	str.w	r6, [r3, #4042]	@ 0xfca
+   4d9d4:	e9d2 960e 	ldrd	r9, r6, [r2, #56]	@ 0x38
+   4d9d8:	f102 0240 	add.w	r2, r2, #64	@ 0x40
+   4d9dc:	f8c3 9fce 	str.w	r9, [r3, #4046]	@ 0xfce
+   4d9e0:	f8c3 6fd2 	str.w	r6, [r3, #4050]	@ 0xfd2
+   4d9e4:	e9d4 3900 	ldrd	r3, r9, [r4]
+   4d9e8:	edd4 1b06 	vldr	d17, [r4, #24]
+   4d9ec:	9903      	ldr	r1, [sp, #12]
+   4d9ee:	edd4 0b08 	vldr	d16, [r4, #32]
+   4d9f2:	604b      	str	r3, [r1, #4]
+   4d9f4:	f8c1 9008 	str.w	r9, [r1, #8]
+   4d9f8:	ee61 1ba2 	vmul.f64	d17, d17, d18
+   4d9fc:	e9d4 3102 	ldrd	r3, r1, [r4, #8]
+   4da00:	f104 0438 	add.w	r4, r4, #56	@ 0x38
+   4da04:	e9c7 3101 	strd	r3, r1, [r7, #4]
+   4da08:	ee60 0ba2 	vmul.f64	d16, d16, d18
+   4da0c:	eefd 7be1 	vcvt.s32.f64	s15, d17
+   4da10:	ee17 1a90 	vmov	r1, s15
+   4da14:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   4da18:	ee17 3a90 	vmov	r3, s15
+   4da1c:	e9cc 1300 	strd	r1, r3, [ip]
+   4da20:	f10c 0c1c 	add.w	ip, ip, #28
+   4da24:	f854 3c28 	ldr.w	r3, [r4, #-40]
+   4da28:	f84c 3c14 	str.w	r3, [ip, #-20]
+   4da2c:	f47f af6b 	bne.w	4d906 <modbus::BtProcess::setStepStartInfo()+0xaa>
+   4da30:	f24a 032a 	movw	r3, #41002	@ 0xa02a
+   4da34:	9d0a      	ldr	r5, [sp, #40]	@ 0x28
+   4da36:	f818 3003 	ldrb.w	r3, [r8, r3]
+   4da3a:	9f08      	ldr	r7, [sp, #32]
+   4da3c:	3b01      	subs	r3, #1
+   4da3e:	9e0b      	ldr	r6, [sp, #44]	@ 0x2c
+   4da40:	2b01      	cmp	r3, #1
+   4da42:	485d      	ldr	r0, [pc, #372]	@ (4dbb8 <modbus::BtProcess::setStepStartInfo()+0x35c>)
+   4da44:	bf9c      	itt	ls
+   4da46:	9a08      	ldrls	r2, [sp, #32]
+   4da48:	2301      	movls	r3, #1
+   4da4a:	4478      	add	r0, pc
+   4da4c:	bf98      	it	ls
+   4da4e:	f882 3e35 	strbls.w	r3, [r2, #3637]	@ 0xe35
+   4da52:	f642 02ac 	movw	r2, #10412	@ 0x28ac
+   4da56:	f8d5 3b70 	ldr.w	r3, [r5, #2928]	@ 0xb70
+   4da5a:	f858 2002 	ldr.w	r2, [r8, r2]
+   4da5e:	f8c7 3e25 	str.w	r3, [r7, #3621]	@ 0xe25
+   4da62:	f8d5 3b74 	ldr.w	r3, [r5, #2932]	@ 0xb74
+   4da66:	f8c7 2e1c 	str.w	r2, [r7, #3612]	@ 0xe1c
+   4da6a:	f8c7 3e29 	str.w	r3, [r7, #3625]	@ 0xe29
+   4da6e:	f8d5 3b88 	ldr.w	r3, [r5, #2952]	@ 0xb88
+   4da72:	f8c7 3e2d 	str.w	r3, [r7, #3629]	@ 0xe2d
+   4da76:	f8d5 3b8c 	ldr.w	r3, [r5, #2956]	@ 0xb8c
+   4da7a:	f8c7 3e31 	str.w	r3, [r7, #3633]	@ 0xe31
+   4da7e:	f8d6 33f0 	ldr.w	r3, [r6, #1008]	@ 0x3f0
+   4da82:	f8c7 3e36 	str.w	r3, [r7, #3638]	@ 0xe36
+   4da86:	f8d6 33f4 	ldr.w	r3, [r6, #1012]	@ 0x3f4
+   4da8a:	f8c7 3e3a 	str.w	r3, [r7, #3642]	@ 0xe3a
+   4da8e:	f8d6 33f8 	ldr.w	r3, [r6, #1016]	@ 0x3f8
+   4da92:	f8c7 3e3e 	str.w	r3, [r7, #3646]	@ 0xe3e
+   4da96:	f8d6 33fc 	ldr.w	r3, [r6, #1020]	@ 0x3fc
+   4da9a:	f8c7 3e42 	str.w	r3, [r7, #3650]	@ 0xe42
+   4da9e:	f8d6 3400 	ldr.w	r3, [r6, #1024]	@ 0x400
+   4daa2:	f8c7 3e46 	str.w	r3, [r7, #3654]	@ 0xe46
+   4daa6:	f8d6 3404 	ldr.w	r3, [r6, #1028]	@ 0x404
+   4daaa:	f8c7 3e4a 	str.w	r3, [r7, #3658]	@ 0xe4a
+   4daae:	f8d6 3408 	ldr.w	r3, [r6, #1032]	@ 0x408
+   4dab2:	f8c7 3e4e 	str.w	r3, [r7, #3662]	@ 0xe4e
+   4dab6:	f8d6 340c 	ldr.w	r3, [r6, #1036]	@ 0x40c
+   4daba:	f8c7 3e52 	str.w	r3, [r7, #3666]	@ 0xe52
+   4dabe:	f8d6 3410 	ldr.w	r3, [r6, #1040]	@ 0x410
+   4dac2:	f8c7 3e56 	str.w	r3, [r7, #3670]	@ 0xe56
+   4dac6:	f8d6 3414 	ldr.w	r3, [r6, #1044]	@ 0x414
+   4daca:	f8c7 3e5a 	str.w	r3, [r7, #3674]	@ 0xe5a
+   4dace:	f8d6 3418 	ldr.w	r3, [r6, #1048]	@ 0x418
+   4dad2:	f8c7 3e5e 	str.w	r3, [r7, #3678]	@ 0xe5e
+   4dad6:	f8d6 3738 	ldr.w	r3, [r6, #1848]	@ 0x738
+   4dada:	f8d6 241c 	ldr.w	r2, [r6, #1052]	@ 0x41c
+   4dade:	f8c7 3e0c 	str.w	r3, [r7, #3596]	@ 0xe0c
+   4dae2:	f8c7 2e62 	str.w	r2, [r7, #3682]	@ 0xe62
+   4dae6:	f8d6 273c 	ldr.w	r2, [r6, #1852]	@ 0x73c
+   4daea:	f8d6 3740 	ldr.w	r3, [r6, #1856]	@ 0x740
+   4daee:	f8c7 2e66 	str.w	r2, [r7, #3686]	@ 0xe66
+   4daf2:	ec43 2b30 	vmov	d16, r2, r3
+   4daf6:	f8c7 3e6a 	str.w	r3, [r7, #3690]	@ 0xe6a
+   4dafa:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   4dafe:	ee17 1a90 	vmov	r1, s15
+   4db02:	f8c7 1e10 	str.w	r1, [r7, #3600]	@ 0xe10
+   4db06:	f7d9 efc0 	blx	27a88 <modbus::SystemLog::print(char const*, ...)@plt+0x4>
+   4db0a:	f8d6 3744 	ldr.w	r3, [r6, #1860]	@ 0x744
+   4db0e:	f8d8 4210 	ldr.w	r4, [r8, #528]	@ 0x210
+   4db12:	f508 2144 	add.w	r1, r8, #802816	@ 0xc4000
+   4db16:	f508 2c1d 	add.w	ip, r8, #643072	@ 0x9d000
+   4db1a:	9a09      	ldr	r2, [sp, #36]	@ 0x24
+   4db1c:	f8c7 3e14 	str.w	r3, [r7, #3604]	@ 0xe14
+   4db20:	f649 53c8 	movw	r3, #40392	@ 0x9dc8
+   4db24:	f8d6 5748 	ldr.w	r5, [r6, #1864]	@ 0x748
+   4db28:	f838 3003 	ldrh.w	r3, [r8, r3]
+   4db2c:	f8c7 5e18 	str.w	r5, [r7, #3608]	@ 0xe18
+   4db30:	f8d1 6af9 	ldr.w	r6, [r1, #2809]	@ 0xaf9
+   4db34:	f8d1 5afd 	ldr.w	r5, [r1, #2813]	@ 0xafd
+   4db38:	f8c7 6e6e 	str.w	r6, [r7, #3694]	@ 0xe6e
+   4db3c:	f24a 0608 	movw	r6, #40968	@ 0xa008
+   4db40:	f8c7 5e72 	str.w	r5, [r7, #3698]	@ 0xe72
+   4db44:	f8d1 5b01 	ldr.w	r5, [r1, #2817]	@ 0xb01
+   4db48:	f8d1 1b05 	ldr.w	r1, [r1, #2821]	@ 0xb05
+   4db4c:	f8c7 4e7e 	str.w	r4, [r7, #3710]	@ 0xe7e
+   4db50:	f8d8 4214 	ldr.w	r4, [r8, #532]	@ 0x214
+   4db54:	f858 0006 	ldr.w	r0, [r8, r6]
+   4db58:	f8c7 5e76 	str.w	r5, [r7, #3702]	@ 0xe76
+   4db5c:	f8c7 4e82 	str.w	r4, [r7, #3714]	@ 0xe82
+   4db60:	f8d8 4220 	ldr.w	r4, [r8, #544]	@ 0x220
+   4db64:	f8dc 5768 	ldr.w	r5, [ip, #1896]	@ 0x768
+   4db68:	f8c7 1e7a 	str.w	r1, [r7, #3706]	@ 0xe7a
+   4db6c:	f50c 61d8 	add.w	r1, ip, #1728	@ 0x6c0
+   4db70:	f8c7 4e8e 	str.w	r4, [r7, #3726]	@ 0xe8e
+   4db74:	f8d8 4224 	ldr.w	r4, [r8, #548]	@ 0x224
+   4db78:	9500      	str	r5, [sp, #0]
+   4db7a:	f8c7 4e92 	str.w	r4, [r7, #3730]	@ 0xe92
+   4db7e:	f8d8 4218 	ldr.w	r4, [r8, #536]	@ 0x218
+   4db82:	f8c7 4e86 	str.w	r4, [r7, #3718]	@ 0xe86
+   4db86:	f8d8 421c 	ldr.w	r4, [r8, #540]	@ 0x21c
+   4db8a:	f8c7 4e8a 	str.w	r4, [r7, #3722]	@ 0xe8a
+   4db8e:	f8d8 4228 	ldr.w	r4, [r8, #552]	@ 0x228
+   4db92:	f8c7 4e96 	str.w	r4, [r7, #3734]	@ 0xe96
+   4db96:	f8d8 422c 	ldr.w	r4, [r8, #556]	@ 0x22c
+   4db9a:	f8c7 4e9a 	str.w	r4, [r7, #3738]	@ 0xe9a
+   4db9e:	f7dc ec9e 	blx	2a4dc <modbus::BtRealtimeHandler::setStepStartInfo(char*, modbus::StepStartInfo*, int, int)@plt>
+   4dba2:	b00d      	add	sp, #52	@ 0x34
+   4dba4:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   4dba8:	4770      	bx	lr
+   4dbaa:	bf00      	nop
+   4dbac:	f3af 8000 	nop.w
+   4dbb0:	00000000 	.word	0x00000000
+   4dbb4:	408f4000 	.word	0x408f4000
+   4dbb8:	0004f53a 	.word	0x0004f53a
+
+0004dbbc <modbus::BtProcess::setStepEndInfo()>:
+   4dbbc:	f500 223e 	add.w	r2, r0, #778240	@ 0xbe000
+   4dbc0:	f500 2343 	add.w	r3, r0, #798720	@ 0xc3000
+   4dbc4:	b430      	push	{r4, r5}
+   4dbc6:	f500 201b 	add.w	r0, r0, #634880	@ 0x9b000
+   4dbca:	f892 1b18 	ldrb.w	r1, [r2, #2840]	@ 0xb18
+   4dbce:	Address 0x4dbce is out of bounds.
+

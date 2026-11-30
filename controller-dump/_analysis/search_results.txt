@@ -1,0 +1,417 @@
+======================================================================
+SEARCH: EPO / E-STOP / emergency
+patterns: ['EPO', 'E-STOP', 'ESTOP', 'Emergency', 'emergency', '急停', 'Estop', 'EStop', 'Epo']
+======================================================================
+
+--- battery_detect (3 hits) ---
+   BEEPON
+   BEEPOFF
+   INPUT_EPO
+
+======================================================================
+SEARCH: state machine states
+patterns: ['Disconnect', 'Discharge', 'Charge', 'Complete', 'ErrRestart', 'Idle', 'Running', 'Ready']
+======================================================================
+
+--- battery_detect (348 hits) ---
+   _ZN10aiocharger16ChargerFaultFile3getEiPNS_12ChargerFaultE
+   _ZN10aiocharger6BmsFms25writeProcessChargerRecordEv
+   _ZTIN10aiocharger16ChargerFaultFileE
+   _ZN10aiocharger5BmsGb15startChargeInitEv
+   _ZN10aiocharger16ChargerFaultFileC2EPKcb
+   _ZN10aiocharger17ProcessRecordFile3setEPNS_17ChargerProcRecordE
+   _ZN8sinexcel16ChargerFaultFile5writeEv
+   _ZN10aiocharger16ChargerFaultFileD1Ev
+   _ZN10aiocharger7FileGms26setChargerRecordUploadFlagEii
+   _ZN10aiocharger7FileGms16addChargerRecordEPNS_14ChargingRecordE
+   _ZN10aiocharger7FileGms28getChargerRecordSizeByCardSnEPc
+   _ZN8sinexcel16ChargerFaultFileD0Ev
+   _ZTSN10aiocharger16ChargerFaultFileE
+   _ZN10aiocharger7FileGms8getFaultEiPNS_12ChargerFaultE
+   _ZN10aiocharger16ChargerFaultFile3setEPKNS_12ChargerFaultE
+   _ZN8sinexcel16ChargerFaultFileD2Ev
+   _ZN10aiocharger16ChargerFaultFileD0Ev
+   _ZN10aiocharger7FileGms24getChargerRecordByCardSnEiPcPNS_14ChargingRecordE
+   _ZN8sinexcel16ChargerFaultFile4readEv
+   _ZN10aiocharger7FileGms14getFaultByTimeEiiPcS1_PNS_12ChargerFaultE
+   _ZTSN8sinexcel16ChargerFaultFileE
+   _ZTVN8sinexcel16ChargerFaultFileE
+   _ZN10aiocharger5BmsPt15startChargeInitEv
+   _ZN10aiocharger16ChargerFaultFileC1EPKcb
+   _ZN10aiocharger7FileGms23getProcessChargerRecordEiPNS_17ChargerProcRecordE
+   _ZN8sinexcel16ChargerFaultFile4sizeEv
+   _ZN8sinexcel16ChargerFaultFileC1EPKcb
+   _ZN8sinexcel16ChargerFaultFile3setEPKNS_12ChargerFaultE
+   _ZN10aiocharger16ChargerFaultFileD2Ev
+   _ZN10aiocharger7FileGms23addProcessChargerRecordEPNS_17ChargerProcRecordE
+   _ZTVN10aiocharger16ChargerFaultFileE
+   _ZN10aiocharger7FileGms16getProcessRecordEPcS1_PNS_17ChargerProcRecordEi
+   _ZN10aiocharger7FileGms27getProcessChargerRecordSizeEv
+   _ZN8sinexcel16ChargerFaultFileC2EPKcb
+   _ZN8sinexcel16ChargerFaultFile3getEiPNS_12ChargerFaultE
+   _ZN10aiocharger7FileGms20getChargerRecordSizeEv
+   _ZTIN8sinexcel16ChargerFaultFileE
+   _ZN10aiocharger7FileGms24getRealTimeChargerRecordEiPNS_14ChargingRecordE
+   _ZN10aiocharger7FileGms8addFaultEPNS_12ChargerFaultE
+   _ZN10aiocharger7FileGms24addRealTimeChargerRecordEPNS_14ChargingRecordE
+   _ZN10aiocharger6BmsFms18writeChargerRecordEv
+   _ZN10aiocharger17ProcessRecordFile3getEiPNS_17ChargerProcRecordE
+   _ZN10aiocharger16ChargerFaultFile4readEv
+   _ZN10aiocharger6BmsFms19createChargerRecordEv
+   _ZN10aiocharger16ChargerFaultFile5writeEv
+   _ZN10aiocharger16ChargerFaultFile4sizeEv
+   _ZN8sinexcel16ChargerFaultFileD1Ev
+   _ZN10aiocharger7FileGms16getChargerRecordEiPNS_14ChargingRecordE
+   N8sinexcel16ChargerFaultFileE
+   --------------------------Charge--------------------------
+   --------------------------Charge ok--------------------------
+   --------------------------Complete--------------------------
+   N10aiocharger16ChargerFaultFileE
+   void aiocharger::BmsPt::startChargeInit()
+   void aiocharger::BmsGb::startChargeInit()
+   ChargerFaultFile.cpp
+   ChargerFaultFile.h
+   BMSChargerFaultFile.cpp
+   BMSChargerFaultFile.h
+   ChargerFault
+   _ZN8sinexcel16ChargerFaultFileC4ERKS0_
+   _vptr.ChargerFaultFile
+   _ZN8sinexcel16ChargerFaultFileD4Ev
+   _ZN8sinexcel16ChargerFaultFileC4EPKcb
+   _GLOBAL__sub_I_ChargerFaultFile.cpp
+   ~ChargerFaultFile
+   _ZN8sinexcel16ChargerFaultFileaSERKS0_
+   DeviceInfo_IdleFaultRecord
+   _ZN6modbus11BtInterface16isDbcConfigReadyEi
+   enableIdleRecord
+   cumulativeDischargeEnergy
+   stepChargeEnergy
+   expandCircleDischargeEnergy
+   circleDischargeEnergy
+   expandCircleDischargeCapacity
+   stepChargeCapacity
+   isDbcConfigReady
+   stepChargeEnergyHP
+   exCycleConsChargeTime
+   circleDischargeCap
+   Cycle_ConstChargeratio
+   expandCircleChargeEnergy
+   netDisconnectTime
+   circleChargeCapacity
+   constCurrentCharge
+   cumulativeChargeEnergy
+   stepDischargeCapacity
+   cumulativeChargeCap
+   DeviceInfo_ChargeRatioProtect
+   _ZN10MainWindow18print_state_recordEN8sinexcel12ChargerFaultE
+   circleChargeTime
+   circleDischargetime
+   expandCircleChargeTime
+   stepChargeCapacityHP
+   loopDischargeCapacity
+   startChargeTotalCap
+   exCycleConsChargeRatio
+   stepDischargeEnergyHP
+   exCycleConsChargeEnergy
+   circleChargeCap
+   constChargeEnergy
+   exCycleConsChargeCapacity
+   cumulativeDischargeCap
+   stepDischargeCapacityHP
+   loopChargeCapacity
+   expandCircleChargeCapacity
+   stepDischargeEnergy
+   loopChargeEnergy
+   startDischargeTotalCap
+   N6modbus22Cycle_ConstChargeratioE
+   expandCircleDischargetime
+   circleDischargeCapacity
+   loopDischargeEnergy
+   circleChargeEnergy
+   GB_BMS_LIB/BMSChargerFaultFile.cpp
+   _ZN10aiocharger16ChargerFaultFileC4ERKS0_
+   N10aiocharger12ChargerFaultE
+   _ZN10aiocharger16ChargerFaultFileC4EPKcb
+   _ZN10aiocharger16ChargerFaultFileD4Ev
+   _ZN10aiocharger16ChargerFaultFileaSERKS0_
+
+--- libcmlcom.so (1 hits) ---
+   lastRunningTime
+
+======================================================================
+SEARCH: Relay / Drycontact / 0x050B
+patterns: ['Relay', 'relay', 'Dry', 'drycontact', 'DryContact', '050B']
+======================================================================
+
+--- battery_detect (19 hits) ---
+   _ZN6modbus15ModbustcpDevice12setRelayDataEPN3aux9RelayDataE
+   _ZN6modbus15ModbustcpDevice8setRelayEPN3rly5RelayE
+   _ZN3aux9RelayData12setCanHandleEPv
+   _ZN3aux9RelayDataC1Ev
+   _ZN3aux9RelayData12getCanHandleEv
+   _ZN3aux10AuxHandler12setRelayDataEPNS_9RelayDataE
+   _ZN3rly5RelayC1Ev
+   _ZN3rly5Relay4openEv
+   _ZN10MainWindow9init_pageEP10DeviceDataPN11cantomodule8DcdcDataEPN4tt3018Tt30CanCommunitionEPN6modbus15ModbustcpDeviceEPN3net10NetManagerEP11MonitorDataP13ModbusRtuHostPN3ext9ExtensionEPN3rly5RelayEiP
+   _ZN10MainWindow20controlOutDrycontactEv
+   New relay lib
+   New aux relay lib
+   relaydata.h
+   relay.h
+   controlOutDrycontact
+   relayData
+   setRelayData
+   setRelay
+   _relay
+
+======================================================================
+SEARCH: versions
+patterns: ['M2587', 'M107', 'M347', 'M1402', 'M114', 'BG M', 'TCP M', '4.60', 'V10431', '10431', 'M258', 'DP241']
+======================================================================
+   (no hits)
+
+======================================================================
+SEARCH: Chinese terms
+patterns: ['工步', '超时', '启动', '离线', '母线', '断电', '通信故障', '掉电', '电流', '电压', '温度', '急停', '继电器', '干接点']
+======================================================================
+   (no hits)
+
+======================================================================
+SEARCH: alarm / bit / 0033 / bus
+patterns: ['alarm', 'Alarm', 'ALARM', 'bit', 'Bit', '0033', 'BusStart', 'busStart', 'bus_voltage', 'BusVoltage']
+======================================================================
+
+--- battery_detect (250 hits) ---
+   _ZN6modbus15ModbustcpDevice15getProcessAlarmEii
+   _ZN10aiocharger13SysDataHandle18getSysDataBitValueEiii
+   _ZN11DwinDisplay15getPreAlarmpageEv
+   _ZN11DwinDisplay12setAlarmlineEPh
+   _ZN11DwinDisplay18setPreAlarmMaxpageEj
+   _ZN11DwinDisplay23dw_record_alarms_statesEi
+   _ZN10MainWindow20record_alarms_statesEv
+   _ZN11DwinDisplay22dw_record_alarm_changeEiPh
+   _ZN10MainWindow15is_alarm_activeEv
+   _ZNSt6vectorIbSaIbEE13_M_insert_auxESt13_Bit_iteratorb
+   _ZN11DwinDisplay21clearAlarmHistoryPageEv
+   alarm = 0, %d %d %s
+   alarm = 1 %d %d %s
+   alarm = 0 %d %d %s
+   void MainWindow::record_alarms_states():get channel num failed!
+   recordAlarms
+   DCDC Alarm Num is %d
+   read DCDC_alarms
+   Process Alarm Num is %d
+   read Process_alarms
+   Get DCAC alarms
+   ../log/history_alarm_status.txt
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/include/c++/9.2.1/bits
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/include/c++/9.2.1/arm-none-linux-gnueabihf/bits
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/libc/usr/include/bits/types
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/libc/usr/include/bits
+   ../posix/bits
+   ../time/bits/types
+   ../sysdeps/arm/nptl/bits
+   ../sysdeps/nptl/bits
+   ../bits
+   ../bits/types
+   ../sysdeps/arm/bits
+   ../sysdeps/unix/sysv/linux/bits
+   ../resolv/bits/types
+   _S_badbit
+   _S_failbit
+   _S_eofbit
+   _S_goodbit
+   _ZSt7signbitd
+   _ZSt7signbitf
+   _ZSt7signbite
+   signbit
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorEdeEv
+   dw_record_alarms_states
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorEixEi
+   _ZNSt16reverse_iteratorISt19_Bit_const_iteratorEC4Ev
+   arbitratSeg1
+   _ZNKSt19_Bit_const_iterator13_M_const_castEv
+   _ZNSt19_Bit_const_iteratormIEi
+   N6modbus16Peripheral_alarmE
+   _ZN6modbus11BtInterface23transmitPeripheralAlarmENS_16Peripheral_alarmESt6vectorIsSaIsEE
+   _ZNKSt16reverse_iteratorISt19_Bit_const_iteratorEplEi
+   _ZNSt16reverse_iteratorISt19_Bit_const_iteratorEmIEi
+   dcdc_alarm_num
+   _ZNSt6vectorIbSaIbEE14_M_fill_insertESt13_Bit_iteratorjb
+   dcalarm
+   is_alarm_light_on
+   __iterator_traits<std::_Bit_const_iterator, void>
+   _ZNSt13_Bit_iteratorC4Ev
+   _ZNKSt16reverse_iteratorISt19_Bit_const_iteratorEmiEi
+   _ZNKSt13_Bvector_baseISaIbEE20_M_get_Bit_allocatorEv
+   _ZNSt19_Bit_const_iteratorC4Ev
+   pre_alarm_page
+   arbitratSjw
+   _Bit_alloc_type
+   _ZNSt19_Bit_const_iteratorC4EPmj
+   _ZNSt16reverse_iteratorISt19_Bit_const_iteratorEC4ERKS1_
+   _ZNSt13_Bit_iteratorppEi
+   _ZNSt13_Bit_iteratorppEv
+   _ZNSt16reverse_iteratorISt13_Bit_iteratorEC4ES0_
+   channelPauseAlarm
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorE4baseEv
+   arbitratSeg2
+   _ZNSt6vectorIbSaIbEE15_M_erase_at_endESt13_Bit_iterator
+   _ZNSt6vectorIbSaIbEE5eraseESt19_Bit_const_iteratorS2_
+   _ZNKSt18_Bit_iterator_baseltERKS_
+   _ZNKSt18_Bit_iterator_basegeERKS_
+   alarmTrigger
+   _ZNKSt16reverse_iteratorISt19_Bit_const_iteratorEptEv
+   _ZNSt6vectorIbSaIbEE6insertESt19_Bit_const_iteratorRKb
+   _ZNSt18_Bit_iterator_base12_M_bump_downEv
+   _ZNSt6vectorIbSaIbEE4swapESt14_Bit_referenceS2_
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorEplEi
+   _ZNSt13_Bit_iteratormmEi
+   _ZNSt13_Bit_iteratormmEv
+   dcdc_alarms_vector
+   alarmStateChangeFlag
+   _ZNSt13_Bit_iteratorpLEi
+   _ZNKSt18_Bit_iterator_baseneERKS_
+   _ZNSt18_Bit_iterator_base10_M_bump_upEv
+   _ZNSt14_Bit_reference4flipEv
+   process_alarm_num
+   _ZNSt14_Bit_referenceaSERKS_
+   _ZNSt13_Bvector_baseISaIbEE20_M_get_Bit_allocatorEv
+   _M_get_Bit_allocator
+   _ZNKSt19_Bit_const_iteratordeEv
+   _ZNSt14_Bit_referenceC4ERKS_
+   _ZNKSt19_Bit_const_iteratorixEi
+   _ZNSt14_Bit_referenceC4EPmm
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorEmiEi
+   arbitratBaudRate
+   _ZNKSt14_Bit_referenceltERKS_
+   _ZNKSt16reverse_iteratorISt19_Bit_const_iteratorE4baseEv
+   dcac_alarm_num
+   _ZNSt13_Bit_iteratormIEi
+   isNeedBuzzAlarm
+   _Bit_reference
+   _ZNSt6vectorIbSaIbEE5eraseESt19_Bit_const_iterator
+   _ZNSt18_Bit_iterator_baseC4EPmj
+   setAlarmline
+   _ZNKSt18_Bit_iterator_baseleERKS_
+   _ZNKSt16reverse_iteratorISt13_Bit_iteratorEptEv
+   _ZNKSt16reverse_iteratorISt19_Bit_const_iteratorEdeEv
+   _ZNSt16reverse_iteratorISt13_Bit_iteratorEC4ERKS1_
+   _ZNSt6vectorIbSaIbEE6insertESt19_Bit_const_iteratorSt16initializer_listIbE
+   _ZNSt16reverse_iteratorISt13_Bit_iteratorEppEi
+   _ZNSt16reverse_iteratorISt13_Bit_iteratorEppEv
+   arbitratBrp
+   _ZNSt14_Bit_referenceC4Ev
+
+--- libcmlcom.so (33 hits) ---
+   _ZN10aiocharger13SysDataHandle18getSysDataBitValueEiii
+   [ALARM_NUM]
+   ALARM_NUM is error in %s
+   [ALARM_DATA]
+   ALARM_DATA %d line read error in %s
+   ip link set can%d up type can bitrate %d
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/libc/usr/include/bits
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/libc/usr/include/bits/types
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/include/c++/9.2.1/bits
+   /opt/gcc-arm-A72/arm-none-linux-gnueabihf/include/c++/9.2.1/arm-none-linux-gnueabihf/bits
+   _ZSt7signbitd
+   _ZSt7signbitf
+   signbit
+   _ZSt7signbite
+   bitLen
+   getSysDataBitValue
+   bitValue
+   bitIndex
+   _S_badbit
+   _S_failbit
+   _S_eofbit
+   _S_goodbit
+   frmBit
+   alarmCnt
+   fds_bits
+   szDatabits
+   databitsArray
+   databits
+   szStopbits
+   stopbits
+   bitRate
+   _ZZN2cp6Serial11setInternalEvE13databitsArray
+   Ybit
+
+======================================================================
+SEARCH: admi / alarm identifiers
+patterns: ['admi_', 'Admi', 'ADMI', 'AdmiAlarm', 'alarm_', 'Alarm_']
+======================================================================
+
+--- battery_detect (71 hits) ---
+   _ZN11DwinDisplay18Admi_PassPara_ReadEi
+   _ZN11DwinDisplay13Admi_DCDataGoEiPh
+   _ZN11DwinDisplay17dw_admi_pass_hideEj
+   _ZN11DwinDisplay21Admi_PassData_DisplayEj
+   _ZN11DwinDisplay15Admi_PassDataGoEiPh
+   _ZN11DwinDisplay19admi_passpageChangeEiPh
+   _ZN11DwinDisplay12Admi_ACSetGoEiPh
+   _ZN11DwinDisplay22dw_record_alarm_changeEiPh
+   _ZN11DwinDisplay12is_Goto_AdmiEiPh
+   _ZN11DwinDisplay13Admi_ACDataGoEiPh
+   _ZN10MainWindow15is_alarm_activeEv
+   _ZN11DwinDisplay25Admi_PassDataMore_DisplayEj
+   _ZN11DwinDisplay19Admi_PassState_ReadEv
+   _ZN11DwinDisplay14Admi_DCACSetGoEiPh
+   _ZN11DwinDisplay17Admi_PassPara_SetEiPhi
+   _ZN11DwinDisplay17Admi_DCPageChangeEiPh
+   _ZN11DwinDisplay17Admi_ACPageChangeEiPh
+   ../log/history_alarm_status.txt
+   dcdc_alarm_num
+   is_alarm_light_on
+   Admi_DCACSetGo
+   admi_pass_enable_num
+   pre_alarm_page
+   admi_pre_dcdc
+   admi_dc_offline
+   Admi_ACSetGo
+   admi_pre_ac_page
+   is_Goto_Admi
+   Admi_PassPara_Read
+   admi_pre_pass_page
+   process_alarm_num
+   dcac_alarm_num
+   Admi_DCPageChange
+   admi_pre_dc_page
+   dw_admi_pass_hide
+   admi_ac_offline
+   Admi_DCDataGo
+   Admi_PassDataGo
+   admi_pre_ac
+   Admi_PassPara_Set
+   dw_alarm_line
+   Admi_PassDataMore_Display
+   alarm_state
+   Admi_PassState_Read
+   Admi_PassData_Display
+   admi_pre_dc
+   pre_alarm_max_page
+   Admi_ACPageChange
+   admi_passpageChange
+   history_alarm_status_file
+   is_alarm_active
+   dw_record_alarm_change
+   Admi_ACDataGo
+   admi_pre_pass
+   alarm_time
+   check_alarm_on
+   active_alarm_num
+   is_alarm_on
+   old_alarm_max_page
+   goto_admi_key_value
+   _ZZN10MainWindow15handleLedBuzzerEvE10alarm_time
+   _ZZN11DwinDisplay17dw_admi_pass_hideEjE16PassData_Display
+   _ZZN11DwinDisplay22dw_record_alarm_changeEiPhE18old_alarm_max_page
+   _ZZN11DwinDisplay19Admi_PassState_ReadEvE7address
+   _ZZN11DwinDisplay19Admi_PassState_ReadEvE13read_pass_num
+   _ZZN11DwinDisplay19Admi_PassState_ReadEvE8DC_State
+   _ZZN11DwinDisplay19Admi_PassState_ReadEvE8AC_State
+   _ZZN11DwinDisplay19Admi_PassState_ReadEvE5state
+   _ZZN11DwinDisplay12is_Goto_AdmiEiPhE19goto_admi_key_value
+   _ZZN11DwinDisplay12is_Goto_AdmiEiPhE19goto_user_key_value
+   _ZZN11DwinDisplay21Admi_PassData_DisplayEjE3num

@@ -1,0 +1,348 @@
+﻿====================================================================== (GhidraScript)  
+### FUNCTION: getSysDataBitValue @ 00025244 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: intptr_t getSysDataBitValue(SysDataHandle * this, intptr_t index,
+   intptr_t bitIndex, intptr_t bitLen) */
+
+intptr_t __thiscall
+aiocharger::SysDataHandle::getSysDataBitValue
+          (SysDataHandle *this,intptr_t index,intptr_t bitIndex,intptr_t bitLen)
+
+{
+  intptr_t iVar1;
+  int iVar2;
+  uint uVar3;
+  
+                    /* Unresolved local var: intptr_t data@[???]
+                       Unresolved local var: intptr_t bitValue@[???] */
+  iVar1 = getSysData(this,index);
+                    /* Unresolved local var: intptr_t i@[???] */
+  if (bitLen < 1) {
+    return 0;
+  }
+  iVar2 = 0;
+  uVar3 = 0;
+  do {
+    iVar2 = iVar2 + 1;
+    uVar3 = uVar3 << 1 | 1;
+  } while (bitLen != iVar2);
+  return iVar1 >> (bitIndex & 0x1fU) & uVar3;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: SysDataHandle @ 000251c0 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: SysDataHandle * SysDataHandle(SysDataHandle * this) */
+
+SysDataHandle * __thiscall aiocharger::SysDataHandle::SysDataHandle(SysDataHandle *this)
+
+{
+  SysData *pSVar1;
+  
+  this->_vptr_SysDataHandle =
+       (_func_intptr_t_varargs **)(*(int *)(DAT_000251e8 + 0x251c8 + DAT_000251ec) + 8);
+  pSVar1 = SysData::getSysDataHandle();
+  this->sysData = pSVar1;
+  if (pSVar1 == (SysData *)0x0) {
+    puts((char *)(DAT_000251f0 + 0x251e2));
+    return this;
+  }
+  return this;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: getSysData @ 000251f4 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: intptr_t getSysData(SysDataHandle * this, intptr_t index) */
+
+intptr_t __thiscall aiocharger::SysDataHandle::getSysData(SysDataHandle *this,intptr_t index)
+
+{
+  intptr_t iVar1;
+  
+  if (this->sysData != (SysData *)0x0) {
+    if ((index < **(int **)(DAT_00025230 + 0x25200 + DAT_00025234)) ||
+       (**(int **)(DAT_00025230 + 0x25200 + DAT_00025238) < index)) {
+      iVar1 = (*(code *)PTR_getData_0004c474)(this->sysData,index);
+      return iVar1;
+    }
+    printf((char *)(DAT_00025240 + 0x2522a),index,(char *)(DAT_0002523c + 0x25228),0x38);
+  }
+  return 0;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: init @ 000291bc (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x0002925e */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: bool init(CTConnection * this, ParamRecordList * paramList) */
+
+bool __thiscall cp::CTConnection::init(CTConnection *this,ParamRecordList *paramList)
+
+{
+  intptr_t iVar1;
+  _Rb_tree_node_base *p_Var2;
+  _Rb_tree_node_base *p_Var3;
+  _Rb_tree_color _Var4;
+  _Base_ptr p_Var5;
+  _Rb_tree_node_base *p_Var6;
+  _Rb_tree_node_base *p_Var7;
+  _Rb_tree_header *p_Var8;
+  _Rb_tree_header *p_Var9;
+  char *pcVar10;
+  char *pcVar11;
+  _Rb_tree_node_base *p_Var12;
+  _Rb_tree_node_base *local_80;
+  pair<std::_Rb_tree_node_base*,_std::_Rb_tree_node_base*> local_64;
+  char batch [49];
+  
+  if (paramList != (ParamRecordList *)0x0) {
+    local_80 = (_Rb_tree_node_base *)(uint)this->initFlag;
+    if (local_80 == (_Rb_tree_node_base *)0x0) {
+      return true;
+    }
+                    /* Unresolved local var: iterator i@[???] */
+    p_Var6 = (this->settingSignals)._M_t._M_impl.super__Rb_tree_header._M_header._M_left;
+    p_Var9 = &(this->settingSignals)._M_t._M_impl.super__Rb_tree_header;
+    if (p_Var9 != (_Rb_tree_header *)p_Var6) {
+                    /* Unresolved local var: N2cp12CTConnection13SettingSignalE *
+                       settingSignal@[???]
+                       Unresolved local var: iterator j@[???]
+                       Unresolved local var: ParamRecord * param@[???]
+                       Unresolved local var: iterator __j@[???] */
+      p_Var8 = &(paramList->_M_t)._M_impl.super__Rb_tree_header;
+      do {
+        if (((p_Var6[1]._M_parent)->_M_parent != (_Base_ptr)0x0) &&
+           (p_Var12 = (paramList->_M_t)._M_impl.super__Rb_tree_header._M_header._M_parent,
+           p_Var12 != (_Rb_tree_node_base *)0x0)) {
+          _Var4 = p_Var6[1]._M_color;
+          p_Var2 = p_Var12;
+          p_Var7 = &p_Var8->_M_header;
+          do {
+            if ((int)p_Var2[1]._M_color < (int)_Var4) {
+              p_Var5 = p_Var2->_M_right;
+            }
+            else {
+              p_Var5 = p_Var2->_M_left;
+              p_Var7 = p_Var2;
+            }
+            p_Var2 = p_Var5;
+          } while (p_Var5 != (_Base_ptr)0x0);
+          if ((p_Var8 != (_Rb_tree_header *)p_Var7) && ((int)p_Var7[1]._M_color <= (int)_Var4)) {
+            if ((p_Var6[1]._M_parent)->_M_color == _S_black) {
+              batch._4_4_ = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x4);
+              batch._8_4_ = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0x8);
+              batch._12_4_ = *(undefined4 *)((undefined1  [16])0x0 + (undefined1  [16])0xc);
+                    /* Unresolved local var: intptr_t k@[???]
+                       Unresolved local var: ParamRecord * param1@[???]
+                       Unresolved local var: iterator __i@[???]
+                       Unresolved local var: _Link_type __z@[???]
+                       Unresolved local var: _Link_type __tmp@[???] */
+              pcVar10 = (char *)((int)&local_64.second + 3);
+              batch[0] = '\0';
+              batch[1] = '\0';
+              batch[2] = '\0';
+              batch[3] = '\0';
+                    /* Unresolved local var:
+                       pair<std::_Rb_tree_node_base*,_std::_Rb_tree_node_base*> __res@[???]
+                       Unresolved local var: iterator __pos@[???]
+                       Unresolved local var: iterator __after@[???] */
+              batch[0x10] = '\0';
+              batch[0x11] = '\0';
+              batch[0x12] = '\0';
+              batch[0x13] = '\0';
+              batch[0x18] = '\0';
+              batch[0x19] = '\0';
+              batch[0x1a] = '\0';
+              batch[0x1b] = '\0';
+              batch[0x20] = '\0';
+              batch[0x21] = '\0';
+              batch[0x22] = '\0';
+              batch[0x23] = '\0';
+              batch[0x28] = '\0';
+              batch[0x29] = '\0';
+              batch[0x2a] = '\0';
+              batch[0x2b] = '\0';
+              batch._44_4_ = batch._4_4_ << 8;
+              batch[0x30] = (char)((uint)batch._4_4_ >> 0x18);
+              batch._20_4_ = batch._4_4_;
+              batch._28_4_ = batch._4_4_;
+              batch._36_4_ = batch._4_4_;
+              goto LAB_000292be;
+            }
+            iVar1 = (*(this->super_Connection)._vptr_Connection[0xf])
+                              ((p_Var7[1]._M_parent)->_M_parent,p_Var7[1]._M_parent,_Var4,0);
+            if (iVar1 == 0) goto LAB_0002923c;
+          }
+        }
+        p_Var6 = (_Rb_tree_node_base *)std::_Rb_tree_increment(p_Var6);
+      } while (p_Var9 != (_Rb_tree_header *)p_Var6);
+    }
+    goto LAB_00029266;
+  }
+LAB_0002923c:
+  local_80 = (_Rb_tree_node_base *)0x0;
+  goto LAB_00029240;
+LAB_000292be:
+  pcVar11 = pcVar10 + p_Var6[1]._M_color + (1 - (int)batch);
+  p_Var7 = &p_Var8->_M_header;
+  if (p_Var12 == (_Rb_tree_node_base *)0x0) {
+LAB_000292e6:
+    p_Var2 = operator_new(0x18);
+    p_Var2[1]._M_color = (_Rb_tree_color)pcVar11;
+    p_Var2[1]._M_parent = (_Base_ptr)0x0;
+    if (p_Var8 == (_Rb_tree_header *)p_Var7) {
+      p_Var3 = (_Rb_tree_node_base *)0x0;
+      if ((paramList->_M_t)._M_impl.super__Rb_tree_header._M_node_count != 0) {
+        p_Var7 = (paramList->_M_t)._M_impl.super__Rb_tree_header._M_header._M_right;
+        p_Var3 = (_Rb_tree_node_base *)p_Var7[1]._M_color;
+        if ((int)p_Var3 < (int)pcVar11) {
+LAB_000293b6:
+          p_Var12 = (_Rb_tree_node_base *)0x0;
+          p_Var3 = p_Var7;
+          goto LAB_0002932a;
+        }
+      }
+LAB_00029390:
+      std::
+      _Rb_tree<int,_std::pair<int_const,_ParamRecord*>,_std::_Select1st<std::pair<int_const,_ParamRecord*>_>,_std::less<int>,_std::allocator<std::pair<int_const,_ParamRecord*>_>_>
+      ::_M_get_insert_unique_pos(&local_64,&paramList->_M_t,(key_type *)(p_Var2 + 1));
+      p_Var7 = local_64.first;
+      p_Var12 = p_Var3;
+      if (local_64.second == (_Rb_tree_node_base *)0x0) {
+LAB_000293ba:
+        operator_delete(p_Var2);
+        goto LAB_0002934a;
+      }
+      p_Var12 = (_Rb_tree_node_base *)(uint)(local_64.first != (_Rb_tree_node_base *)0x0);
+      p_Var3 = local_64.second;
+    }
+    else {
+      p_Var12 = (_Rb_tree_node_base *)p_Var7[1]._M_color;
+      if ((int)pcVar11 < (int)p_Var12) {
+                    /* Unresolved local var: iterator __before@[???] */
+        if ((paramList->_M_t)._M_impl.super__Rb_tree_header._M_header._M_left == p_Var7) {
+          p_Var12 = local_80;
+          p_Var3 = p_Var7;
+        }
+        else {
+          p_Var3 = (_Rb_tree_node_base *)std::_Rb_tree_decrement(p_Var7);
+          if ((int)pcVar11 <= (int)p_Var3[1]._M_color) goto LAB_00029390;
+          if (p_Var3->_M_right == (_Base_ptr)0x0) {
+            p_Var12 = (_Rb_tree_node_base *)0x0;
+          }
+          else {
+            p_Var12 = local_80;
+            p_Var3 = p_Var7;
+          }
+        }
+      }
+      else {
+        if ((int)pcVar11 <= (int)p_Var12) goto LAB_000293ba;
+        if ((paramList->_M_t)._M_impl.super__Rb_tree_header._M_header._M_right == p_Var7)
+        goto LAB_000293b6;
+        p_Var3 = (_Rb_tree_node_base *)std::_Rb_tree_increment(p_Var7);
+        if ((int)p_Var3[1]._M_color <= (int)pcVar11) goto LAB_00029390;
+        if (p_Var7->_M_right == (_Base_ptr)0x0) {
+          p_Var12 = (_Rb_tree_node_base *)0x0;
+          p_Var3 = p_Var7;
+        }
+        else {
+          p_Var12 = local_80;
+        }
+      }
+    }
+LAB_0002932a:
+    if (p_Var8 == (_Rb_tree_header *)p_Var3) {
+      p_Var12 = (_Rb_tree_node_base *)((uint)p_Var12 | _S_black);
+    }
+                    /* Unresolved local var: bool __insert_left@[???] */
+    if (p_Var12 == (_Rb_tree_node_base *)0x0) {
+      p_Var12 = (_Rb_tree_node_base *)p_Var2[1]._M_color;
+    }
+    std::_Rb_tree_insert_and_rebalance(SUB41(p_Var12,0),p_Var2,p_Var3,&p_Var8->_M_header);
+    (paramList->_M_t)._M_impl.super__Rb_tree_header._M_node_count =
+         (paramList->_M_t)._M_impl.super__Rb_tree_header._M_node_count + 1;
+    p_Var7 = p_Var2;
+  }
+  else {
+    do {
+      if ((int)p_Var12[1]._M_color < (int)pcVar11) {
+        p_Var5 = p_Var12->_M_right;
+      }
+      else {
+        p_Var5 = p_Var12->_M_left;
+        p_Var7 = p_Var12;
+      }
+      p_Var12 = p_Var5;
+    } while (p_Var5 != (_Base_ptr)0x0);
+    if ((p_Var8 == (_Rb_tree_header *)p_Var7) ||
+       (p_Var12 = (_Rb_tree_node_base *)0x0, (int)pcVar11 < (int)p_Var7[1]._M_color))
+    goto LAB_000292e6;
+  }
+LAB_0002934a:
+  pcVar10 = pcVar10 + 1;
+  *pcVar10 = (char)(int)(float)(p_Var7[1]._M_parent)->_M_parent;
+  if (batch + 0x30 == pcVar10) goto LAB_00029248;
+  p_Var12 = (paramList->_M_t)._M_impl.super__Rb_tree_header._M_header._M_parent;
+  goto LAB_000292be;
+LAB_00029248:
+  local_80 = (_Rb_tree_node_base *)
+             (*(this->super_Connection)._vptr_Connection[0xf])
+                       (DAT_000293d8,p_Var12,p_Var6[1]._M_color,batch,0x31);
+  if (local_80 != (_Rb_tree_node_base *)0x0) {
+LAB_00029266:
+    this->initFlag = false;
+    return SUB41(local_80,0);
+  }
+LAB_00029240:
+  return SUB41(local_80,0);
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: getCheckSum @ 0002b95c (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+int cp::CTConstants::getCheckSum(uchar *buffer,int start,int end)
+
+{
+  byte *pbVar1;
+  byte *pbVar2;
+  uint uVar3;
+  int iVar4;
+  
+                    /* Unresolved local var: int checkSum@[???] */
+  uVar3 = (uint)(end <= start) | (uint)start >> 0x1f;
+  if (buffer == (uchar *)0x0) {
+    uVar3 = 1;
+  }
+  if (uVar3 == 0) {
+    pbVar1 = buffer + start + -1;
+    iVar4 = 0;
+    do {
+                    /* Unresolved local var: int i@[???] */
+      pbVar2 = pbVar1 + (2 - (int)buffer);
+      pbVar1 = pbVar1 + 1;
+      iVar4 = iVar4 + (uint)*pbVar1;
+    } while ((int)pbVar2 < end);
+    uVar3 = -iVar4 & 0xffff;
+  }
+  else {
+    uVar3 = 0xffffffff;
+  }
+  return uVar3;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libcmlcom.so (HeadlessAnalyzer)  
+

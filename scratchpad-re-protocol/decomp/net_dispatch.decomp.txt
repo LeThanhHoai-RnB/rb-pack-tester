@@ -1,0 +1,1664 @@
+﻿====================================================================== (GhidraScript)  
+### FUNCTION: unpackFrame @ 0002c9b8 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Type propagation algorithm not settling */
+/* DWARF original prototype: intptr_t unpackFrame(NetControl * this, Socket * socket) */
+
+intptr_t __thiscall net::NetControl::unpackFrame(NetControl *this,Socket *socket)
+
+{
+  _Base_ptr p_Var1;
+  NetFrame *this_00;
+  uchar *__src;
+  uint uVar2;
+  iterator iVar3;
+  char *pcVar4;
+  _Rb_tree_color _Var5;
+  int iVar6;
+  iterator iVar7;
+  iterator iVar8;
+  iterator iVar9;
+  iterator iVar10;
+  _Base_ptr p_Var11;
+  _Base_ptr p_Var12;
+  _Base_ptr p_Var13;
+  _Rb_tree_header *p_Var14;
+  int unaff_r8;
+  _Base_ptr *unaff_r9;
+  char **ppcVar15;
+  
+                    /* Unresolved local var: intptr_t ret@[???]
+                       Unresolved local var: iterator it@[???]
+                       Unresolved local var: intptr_t discontinuous@[???] */
+                    /* Unresolved local var: iterator __j@[???] */
+  iVar9._M_node = (this->packItemMap)._M_t._M_impl.super__Rb_tree_header._M_header._M_parent;
+  p_Var14 = &(this->packItemMap)._M_t._M_impl.super__Rb_tree_header;
+  iVar3._M_node = &p_Var14->_M_header;
+  if (iVar9._M_node == (_Base_ptr)0x0) {
+LAB_0002cb00:
+    iVar3 = std::
+            _Rb_tree<int,_std::pair<int_const,_net::PackItem*>,_std::_Select1st<std::pair<int_const,_net::PackItem*>_>,_std::less<int>,_std::allocator<std::pair<int_const,_net::PackItem*>_>_>
+            ::
+            _M_emplace_hint_unique<const_std::piecewise_construct_t&,_std::tuple<int_const&>,_std::tuple<>_>
+                      (&(this->packItemMap)._M_t,(const_iterator)iVar3._M_node);
+  }
+  else {
+    iVar7._M_node = iVar9._M_node;
+    iVar10._M_node = &p_Var14->_M_header;
+    do {
+      if ((int)iVar7._M_node[1]._M_color < this->packNo) {
+        iVar8._M_node = (iVar7._M_node)->_M_right;
+      }
+      else {
+        iVar8._M_node = (iVar7._M_node)->_M_left;
+        iVar10._M_node = iVar7._M_node;
+      }
+      iVar7._M_node = iVar8._M_node;
+    } while (iVar8._M_node != (_Base_ptr)0x0);
+    if ((p_Var14 != (_Rb_tree_header *)iVar10._M_node) &&
+       ((int)iVar10._M_node[1]._M_color <= this->packNo)) {
+      return -1;
+    }
+                    /* Unresolved local var: iterator __i@[???] */
+    do {
+      if ((int)iVar9._M_node[1]._M_color < this->packNo) {
+        iVar10._M_node = (iVar9._M_node)->_M_right;
+      }
+      else {
+        iVar10._M_node = (iVar9._M_node)->_M_left;
+        iVar3._M_node = iVar9._M_node;
+      }
+      iVar9._M_node = iVar10._M_node;
+    } while (iVar10._M_node != (_Base_ptr)0x0);
+    if ((p_Var14 == (_Rb_tree_header *)iVar3._M_node) ||
+       (this->packNo < (int)iVar3._M_node[1]._M_color)) goto LAB_0002cb00;
+  }
+  p_Var1 = operator_new(0x590);
+                    /* Unresolved local var: iterator __j@[???] */
+  p_Var11 = (this->packItemMap)._M_t._M_impl.super__Rb_tree_header._M_header._M_parent;
+  iVar3._M_node[1]._M_parent = p_Var1;
+  if (p_Var11 == (_Base_ptr)0x0) {
+LAB_0002cc0a:
+    if (this->debug == false) {
+      return 0x90011;
+    }
+    SystemLog::print((char *)(DAT_0002cc98 + 0x2cc64),DAT_0002cc94 + 0x2cc62,this->packNo);
+    return 0x90011;
+  }
+  _Var5 = this->packNo;
+  p_Var1 = &p_Var14->_M_header;
+  do {
+    if ((int)p_Var11[1]._M_color < (int)_Var5) {
+      p_Var12 = p_Var11->_M_right;
+    }
+    else {
+      p_Var12 = p_Var11->_M_left;
+      p_Var1 = p_Var11;
+    }
+    p_Var11 = p_Var12;
+  } while (p_Var12 != (_Base_ptr)0x0);
+  if ((p_Var14 == (_Rb_tree_header *)p_Var1) || ((int)_Var5 < (int)p_Var1[1]._M_color))
+  goto LAB_0002cc0a;
+  p_Var11 = p_Var1[1]._M_parent;
+  this_00 = this->dataFrame;
+  p_Var11->_M_color = _Var5;
+  p_Var11->_M_parent = (_Base_ptr)(this->lengthFlag + -6);
+  __src = NetFrame::getData(this_00);
+  memcpy(&p_Var11->_M_left,__src,this->lengthFlag - 6);
+                    /* Unresolved local var: iterator __j@[???] */
+  p_Var11 = (this->packItemMap)._M_t._M_impl.super__Rb_tree_header._M_header._M_parent;
+  if (p_Var11 != (_Base_ptr)0x0) {
+    p_Var1 = &p_Var14->_M_header;
+    p_Var12 = p_Var11;
+    do {
+      if ((int)p_Var12[1]._M_color < 1) {
+        p_Var13 = p_Var12->_M_right;
+      }
+      else {
+        p_Var13 = p_Var12->_M_left;
+        p_Var1 = p_Var12;
+      }
+      p_Var12 = p_Var13;
+    } while (p_Var13 != (_Base_ptr)0x0);
+    if ((p_Var14 != (_Rb_tree_header *)p_Var1) && ((int)p_Var1[1]._M_color < 2)) {
+      iVar6 = this->packNo;
+      if (1 < iVar6) {
+                    /* Unresolved local var: iterator __j@[???] */
+        p_Var1 = p_Var11;
+        do {
+          if ((int)p_Var1[1]._M_color < iVar6 + -1) {
+            p_Var1 = p_Var1->_M_right;
+          }
+          else {
+            p_Var1 = p_Var1->_M_left;
+          }
+        } while (p_Var1 != (_Base_ptr)0x0);
+      }
+      goto LAB_0002caa6;
+    }
+  }
+  iVar6 = this->packNo;
+LAB_0002caa6:
+  if (this->packs != iVar6) {
+    return 0x20014;
+  }
+                    /* Unresolved local var: intptr_t index@[???]
+                       Unresolved local var: intptr_t i@[???] */
+  if (iVar6 < 1) {
+    uVar2 = 0;
+  }
+  else {
+    iVar6 = 1;
+    uVar2 = 0;
+    do {
+                    /* Unresolved local var: iterator __j@[???] */
+      if (p_Var11 == (_Base_ptr)0x0) {
+LAB_0002cadc:
+        if (this->debug == false) {
+          return 0x10014;
+        }
+        SystemLog::print((char *)(DAT_0002cc7c + 0x2caf4),DAT_0002cc78 + 0x2caf2);
+        return 0x10014;
+      }
+      p_Var12 = p_Var11;
+      p_Var1 = &p_Var14->_M_header;
+      do {
+        if ((int)p_Var12[1]._M_color < iVar6) {
+          p_Var13 = p_Var12->_M_right;
+        }
+        else {
+          p_Var13 = p_Var12->_M_left;
+          p_Var1 = p_Var12;
+        }
+        p_Var12 = p_Var13;
+      } while (p_Var13 != (_Base_ptr)0x0);
+      if ((p_Var14 == (_Rb_tree_header *)p_Var1) || (iVar6 < (int)p_Var1[1]._M_color))
+      goto LAB_0002cadc;
+      iVar6 = iVar6 + 1;
+      uVar2 = (int)&(p_Var1[1]._M_parent)->_M_parent->_M_color + uVar2;
+    } while (iVar6 <= this->packs);
+  }
+  if ((this->mallocRequestBuffer != false) && (this->requestBuffer != (char *)0x0)) {
+    operator_delete(this->requestBuffer);
+  }
+  ppcVar15 = (char **)0xcf3c;
+  pcVar4 = operator_new__(uVar2);
+                    /* Unresolved local var: intptr_t i@[???] */
+  iVar6 = this->packs;
+  _Var5 = _S_black;
+  if (0 < iVar6) {
+    unaff_r9 = &(this->packItemMap)._M_t._M_impl.super__Rb_tree_header._M_header._M_parent;
+    unaff_r8 = 0;
+  }
+  this->requestBuffer = pcVar4;
+  if (0 < iVar6) {
+    ppcVar15 = &this->requestBuffer;
+  }
+  this->mallocRequestBuffer = true;
+  if (0 < iVar6) {
+    do {
+                    /* Unresolved local var: iterator __j@[???] */
+      if (*unaff_r9 == (_Base_ptr)0x0) {
+LAB_0002cbb6:
+        if (this->debug == false) {
+          return 0xb0011;
+        }
+        SystemLog::print((char *)(DAT_0002cc88 + 0x2cbd2),DAT_0002cc84 + 0x2cbd0,_Var5);
+        return 0xb0011;
+      }
+      p_Var1 = *unaff_r9;
+      p_Var11 = &p_Var14->_M_header;
+      do {
+        if ((int)p_Var1[1]._M_color < (int)_Var5) {
+          p_Var12 = p_Var1->_M_right;
+        }
+        else {
+          p_Var12 = p_Var1->_M_left;
+          p_Var11 = p_Var1;
+        }
+        p_Var1 = p_Var12;
+      } while (p_Var12 != (_Base_ptr)0x0);
+      if ((p_Var14 == (_Rb_tree_header *)p_Var11) || ((int)_Var5 < (int)p_Var11[1]._M_color))
+      goto LAB_0002cbb6;
+      p_Var1 = p_Var11[1]._M_parent;
+      if (p_Var1->_M_color != _Var5) {
+        if (this->debug == false) {
+          return 0xa0011;
+        }
+        SystemLog::print((char *)(DAT_0002cc90 + 0x2cc4a),DAT_0002cc8c + 0x2cc48,_Var5);
+        return 0xa0011;
+      }
+      _Var5 = _Var5 + _S_black;
+      memcpy(*ppcVar15 + unaff_r8,&p_Var1->_M_left,(size_t)p_Var1->_M_parent);
+      unaff_r8 = (int)&(p_Var11[1]._M_parent)->_M_parent->_M_color + unaff_r8;
+    } while ((int)_Var5 <= this->packs);
+  }
+  return 0;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: queryHandler @ 000257d0 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* DWARF original prototype: void queryHandler(NetControl * this, Socket * socket, short cmd) */
+
+void __thiscall net::NetControl::queryHandler(NetControl *this,Socket *socket,short cmd)
+
+{
+  int iVar1;
+  short sVar2;
+  char acVar3 [2];
+  char (*pacVar4) [2];
+  QuerySend *pQVar5;
+  uchar *buffer;
+  intptr_t length;
+  char *pcVar6;
+  int iVar7;
+  intptr_t iStack_28;
+  char acStack_22 [2];
+  short asStack_20 [2];
+  CharToShort charToShort;
+  
+  switch(cmd) {
+  case 0x801:
+    QuerySend::sendDeviceInfo(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x802:
+    QuerySend::sendParallelCh(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x803:
+    QuerySend::sendAuxMap(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x804:
+                    /* Unresolved local var: short length@[???]
+                       Unresolved local var: short[0] shData@[???] */
+    sVar2 = *(short *)(this->requestBuffer + 2);
+    charToShort._short = sVar2;
+    iVar7 = (int)sVar2;
+                    /* Unresolved local var: intptr_t i@[???] */
+    iVar1 = -(iVar7 * 2 + 7U & 0xfffffff8);
+    if (0 < iVar7) {
+      pacVar4 = (char (*) [2])(acStack_22 + iVar1);
+      pcVar6 = this->requestBuffer;
+      do {
+        acVar3 = *(char (*) [2])(pcVar6 + 4);
+        charToShort._char[0] = acVar3[0];
+        charToShort._char[1] = acVar3[1];
+        pacVar4 = pacVar4 + 1;
+        *pacVar4 = acVar3;
+        pcVar6 = pcVar6 + 2;
+      } while ((char (*) [2])((short *)((int)asStack_20 + iVar1) + iVar7 + -1) != pacVar4);
+    }
+    pQVar5 = this->querySend;
+    *(intptr_t *)(acStack_22 + iVar1 + -2) = this->sequence;
+    *(intptr_t *)(acStack_22 + iVar1 + -6) = this->version;
+    QuerySend::sendChannelInfo
+              (pQVar5,socket,(short *)((int)asStack_20 + iVar1),sVar2,
+               *(intptr_t *)(acStack_22 + iVar1 + -6),*(intptr_t *)(acStack_22 + iVar1 + -2));
+    break;
+  case 0x805:
+    QuerySend::getIncubatorConfig(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x806:
+    QuerySend::sendAcGradeSwitchState(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x807:
+                    /* Unresolved local var: short length@[???]
+                       Unresolved local var: short[0] shData@[???] */
+    sVar2 = *(short *)(this->requestBuffer + 2);
+    charToShort._short = sVar2;
+    iVar7 = (int)sVar2;
+                    /* Unresolved local var: intptr_t i@[???] */
+    iVar1 = -(iVar7 * 2 + 7U & 0xfffffff8);
+    if (0 < iVar7) {
+      pacVar4 = (char (*) [2])(acStack_22 + iVar1);
+      pcVar6 = this->requestBuffer;
+      do {
+        acVar3 = *(char (*) [2])(pcVar6 + 4);
+        charToShort._char[0] = acVar3[0];
+        charToShort._char[1] = acVar3[1];
+        pacVar4 = pacVar4 + 1;
+        *pacVar4 = acVar3;
+        pcVar6 = pcVar6 + 2;
+      } while ((char (*) [2])((short *)((int)asStack_20 + iVar1) + iVar7 + -1) != pacVar4);
+    }
+    pQVar5 = this->querySend;
+    *(intptr_t *)(acStack_22 + iVar1 + -2) = this->sequence;
+    *(intptr_t *)(acStack_22 + iVar1 + -6) = this->version;
+    QuerySend::sendAuxComprehensive
+              (pQVar5,socket,(short *)((int)asStack_20 + iVar1),sVar2,
+               *(intptr_t *)(acStack_22 + iVar1 + -6),*(intptr_t *)(acStack_22 + iVar1 + -2));
+    break;
+  case 0x808:
+    QuerySend::sendPresMap(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x809:
+                    /* Unresolved local var: short length@[???]
+                       Unresolved local var: short[0] shData@[???] */
+    sVar2 = *(short *)(this->requestBuffer + 2);
+    charToShort._short = sVar2;
+    iVar7 = (int)sVar2;
+                    /* Unresolved local var: intptr_t i@[???] */
+    iVar1 = -(iVar7 * 2 + 7U & 0xfffffff8);
+    if (0 < iVar7) {
+      pacVar4 = (char (*) [2])(acStack_22 + iVar1);
+      pcVar6 = this->requestBuffer;
+      do {
+        acVar3 = *(char (*) [2])(pcVar6 + 4);
+        charToShort._char[0] = acVar3[0];
+        charToShort._char[1] = acVar3[1];
+        pacVar4 = pacVar4 + 1;
+        *pacVar4 = acVar3;
+        pcVar6 = pcVar6 + 2;
+      } while (pacVar4 != (char (*) [2])((short *)((int)asStack_20 + iVar1) + iVar7 + -1));
+    }
+    pQVar5 = this->querySend;
+    *(intptr_t *)(acStack_22 + iVar1 + -2) = this->sequence;
+    *(intptr_t *)(acStack_22 + iVar1 + -6) = this->version;
+    QuerySend::sendAppointmentPause
+              (pQVar5,socket,(short *)((int)asStack_20 + iVar1),sVar2,
+               *(intptr_t *)(acStack_22 + iVar1 + -6),*(intptr_t *)(acStack_22 + iVar1 + -2));
+    break;
+  case 0x80a:
+    QuerySend::sendRangMap(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x80b:
+    QuerySend::sendBatchSets(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x80c:
+    QuerySend::sendIdleFaultRecord(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x80d:
+                    /* Unresolved local var: short length@[???]
+                       Unresolved local var: short[0] shData@[???] */
+    sVar2 = *(short *)(this->requestBuffer + 2);
+    charToShort._short = sVar2;
+    iVar7 = (int)sVar2;
+                    /* Unresolved local var: intptr_t i@[???] */
+    iVar1 = -(iVar7 * 2 + 7U & 0xfffffff8);
+    if (0 < iVar7) {
+      pacVar4 = (char (*) [2])(acStack_22 + iVar1);
+      pcVar6 = this->requestBuffer;
+      do {
+        acVar3 = *(char (*) [2])(pcVar6 + 4);
+        charToShort._char[0] = acVar3[0];
+        charToShort._char[1] = acVar3[1];
+        pacVar4 = pacVar4 + 1;
+        *pacVar4 = acVar3;
+        pcVar6 = pcVar6 + 2;
+      } while ((char (*) [2])((short *)((int)asStack_20 + iVar1) + iVar7 + -1) != pacVar4);
+    }
+    pQVar5 = this->querySend;
+    *(intptr_t *)(acStack_22 + iVar1 + -2) = this->sequence;
+    *(intptr_t *)(acStack_22 + iVar1 + -6) = this->version;
+    QuerySend::sendChannelLimit
+              (pQVar5,socket,(short *)((int)asStack_20 + iVar1),sVar2,
+               *(intptr_t *)(acStack_22 + iVar1 + -6),*(intptr_t *)(acStack_22 + iVar1 + -2));
+    break;
+  case 0x80e:
+    QuerySend::sendContMap(this->querySend,socket,this->version,this->sequence);
+    break;
+  case 0x80f:
+    QuerySend::sendCylinMap(this->querySend,socket,this->version,this->sequence);
+    break;
+  default:
+    NetFrame::setRes(this->dataFrame,cmd,0x12,0);
+    buffer = NetFrame::getBuffer(this->dataFrame);
+    length = NetFrame::bufferLength(this->dataFrame);
+    Socket::syncWrite(socket,(char *)buffer,length);
+  }
+  return;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: deviceCtrlHandler @ 00025ad0 (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x00025c70 */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: void deviceCtrlHandler(NetControl * this, Socket * socket, short cmd)
+    */
+
+void __thiscall net::NetControl::deviceCtrlHandler(NetControl *this,Socket *socket,short cmd)
+
+{
+  short *psVar1;
+  bool bVar2;
+  undefined4 uVar3;
+  short *psVar4;
+  uchar *puVar5;
+  int iVar6;
+  void *__dest;
+  BtInterface *pBVar7;
+  N6modbus8StepInfoE *pNVar8;
+  StepInfo_Ad_conflict *pSVar9;
+  UserVar_Ad *pUVar10;
+  WritableVar_Ad *pWVar11;
+  WritableTempVarData_Ad *pWVar12;
+  DbcVar_Ad *pDVar13;
+  ConsVar_Ad *pCVar14;
+  WritableVarData_Ad *pWVar15;
+  WritableVarInitAddData_Ad *pWVar16;
+  N6modbus4StepE_conflict *pNVar17;
+  undefined4 uVar18;
+  char *pcVar19;
+  int iVar20;
+  char *pcVar21;
+  int iVar22;
+  int iVar23;
+  intptr_t iVar24;
+  short sVar25;
+  char *pcVar26;
+  short *psVar27;
+  uint uVar28;
+  char *pcVar29;
+  DeviceCtrl *__s;
+  undefined4 uVar30;
+  char *pcVar31;
+  NetFrame *this_00;
+  int iVar32;
+  char *pcVar33;
+  char *pcVar34;
+  size_t __n;
+  _func_intptr_t_varargs *p_Var35;
+  int iVar36;
+  longlong lVar37;
+  int local_38;
+  intptr_t fileFlag;
+  
+                    /* Unresolved local var: intptr_t result@[???]
+                       Unresolved local var: intptr_t index@[???]
+                       Unresolved local var: bool ret@[???] */
+  iVar23 = (int)cmd;
+  __s = &this->deviceCtrl;
+  SystemLog::print((char *)(DAT_000268f8 + 0x25ae6),iVar23);
+  memset(__s,0,0x25e);
+  bVar2 = iVar23 == 0x307 || iVar23 == 0x301;
+  if ((bVar2) || ((iVar23 - 0x308U & 0xffff) < 2)) {
+    pcVar33 = (this->deviceCtrl).stepguid;
+    pcVar34 = this->requestBuffer;
+    pcVar29 = pcVar33;
+    pcVar26 = pcVar34 + 2;
+    do {
+      pcVar19 = pcVar26;
+      pcVar21 = pcVar29;
+      pcVar26 = pcVar19 + 0x10;
+      uVar30 = *(undefined4 *)(pcVar19 + 4);
+      uVar3 = *(undefined4 *)(pcVar19 + 8);
+      uVar18 = *(undefined4 *)(pcVar19 + 0xc);
+      *(undefined4 *)pcVar21 = *(undefined4 *)pcVar19;
+      *(undefined4 *)(pcVar21 + 4) = uVar30;
+      *(undefined4 *)(pcVar21 + 8) = uVar3;
+      *(undefined4 *)(pcVar21 + 0xc) = uVar18;
+      pcVar29 = pcVar21 + 0x10;
+    } while (pcVar26 != pcVar34 + 0x22);
+    pcVar31 = (this->deviceCtrl).historydb;
+    uVar3 = *(undefined4 *)(pcVar19 + 0x14);
+    *(undefined4 *)(pcVar21 + 0x10) = *(undefined4 *)pcVar26;
+    *(undefined4 *)(pcVar21 + 0x14) = uVar3;
+    (this->deviceCtrl).stepnum = *(intptr_t *)(pcVar34 + 0x2a);
+    pcVar29 = pcVar31;
+    pcVar26 = pcVar34 + 0x2e;
+    do {
+      pcVar19 = pcVar26;
+      pcVar21 = pcVar29;
+      pcVar26 = pcVar19 + 0x10;
+      uVar30 = *(undefined4 *)(pcVar19 + 4);
+      uVar3 = *(undefined4 *)(pcVar19 + 8);
+      uVar18 = *(undefined4 *)(pcVar19 + 0xc);
+      *(undefined4 *)pcVar21 = *(undefined4 *)pcVar19;
+      *(undefined4 *)(pcVar21 + 4) = uVar30;
+      *(undefined4 *)(pcVar21 + 8) = uVar3;
+      *(undefined4 *)(pcVar21 + 0xc) = uVar18;
+      pcVar29 = pcVar21 + 0x10;
+    } while (pcVar26 != pcVar34 + 0x4e);
+    uVar3 = *(undefined4 *)(pcVar19 + 0x14);
+    *(undefined4 *)(pcVar21 + 0x10) = *(undefined4 *)pcVar26;
+    *(undefined4 *)(pcVar21 + 0x14) = uVar3;
+    sVar25 = *(short *)(pcVar34 + 0x56);
+    (this->deviceCtrl).channelnumber = sVar25;
+    __n = sVar25 * 2;
+    memcpy((this->deviceCtrl).channel,pcVar34 + 0x58,__n);
+    memset(&this->deviceInfo,0,0x322);
+    (*this->interface->_vptr_BtInterface[3])(this->interface,&this->deviceInfo);
+    if ((this->deviceInfo).autoParallelEnable != '\0') {
+                    /* Unresolved local var: SharedGroup_tag * sharedGroup@[???] */
+      psVar4 = (short *)(*this->interface->_vptr_BtInterface[0x44])();
+                    /* Unresolved local var: intptr_t i@[???] */
+      if (*psVar4 < 1) goto LAB_00025d5e;
+                    /* Unresolved local var: intptr_t id@[???]
+                       Unresolved local var: intptr_t k@[???] */
+      iVar22 = 0;
+      psVar1 = &(this->deviceCtrl).channelnumber;
+      iVar6 = 0;
+      do {
+        if (0 < *psVar1) {
+          psVar27 = psVar1;
+          do {
+            psVar27 = psVar27 + 1;
+            if (*psVar27 == psVar4[iVar22 * 0x101 + (int)psVar4[iVar22 * 0x101 + 2] + 2]) {
+              iVar6 = 0x170012;
+              break;
+            }
+          } while (psVar1 + *psVar1 != psVar27);
+        }
+        iVar22 = iVar22 + 1;
+      } while (*psVar4 != iVar22);
+      if (iVar6 == 0) goto LAB_00025d5e;
+      goto LAB_00025ce6;
+    }
+LAB_00025d5e:
+    if (iVar23 == 0x309) {
+      iVar6 = 0;
+      iVar24 = (*this->interface->_vptr_BtInterface[0x40])();
+      if (iVar24 == 0) {
+        iVar6 = 0x23;
+        SystemLog::print((char *)(DAT_00026ac8 + 0x268a2),DAT_00026ac4 + 0x268a0);
+      }
+      if (this->debug != false) {
+        iVar22 = DAT_00026914 + 0x25ecc;
+        SystemLog::print((char *)(DAT_00026918 + 0x25ed0),iVar22,pcVar33);
+        SystemLog::print((char *)(DAT_0002691c + 0x25ee0),iVar22,pcVar31);
+        SystemLog::print((char *)(DAT_00026920 + 0x25ef0),iVar22,(this->deviceCtrl).stepnum);
+        SystemLog::print((char *)(DAT_00026924 + 0x25f00),iVar22,
+                         (int)(this->deviceCtrl).channelnumber);
+                    /* Unresolved local var: intptr_t k@[???] */
+        if (0 < (this->deviceCtrl).channelnumber) goto LAB_00025f0c;
+        SystemLog::print((char *)(DAT_00027440 + 0x26df4));
+      }
+LAB_00025f5e:
+                    /* Unresolved local var: intptr_t size@[???] */
+      (this->deviceCtrl).command = 10;
+      __dest = memset(&this->breakpointInfo,0,0xf22);
+      iVar20 = DAT_00026934;
+      iVar22 = DAT_00026930;
+                    /* Unresolved local var: intptr_t i@[???] */
+      memcpy(__dest,this->requestBuffer + __n + 0x58,0xf22);
+      SystemLog::print((char *)(DAT_00026938 + 0x25f9e),(int)(this->breakpointInfo).channel);
+      SystemLog::print((char *)(DAT_0002693c + 0x25fb6),(this->breakpointInfo).status);
+      SystemLog::print((char *)(DAT_00026940 + 0x25fc6),(uint)(this->breakpointInfo).action);
+      SystemLog::print((char *)(DAT_00026944 + 0x25fd4),(this->breakpointInfo).cycleid);
+      iVar32 = 0;
+      do {
+        SystemLog::print((char *)(iVar22 + 0x25f9c),iVar32,
+                         (this->breakpointInfo).cycle[iVar32].number);
+        iVar36 = iVar32 + 1;
+        SystemLog::print((char *)(iVar20 + 0x25fa0),iVar32,
+                         (this->breakpointInfo).cycle[iVar32].count);
+        iVar32 = iVar36;
+      } while (iVar36 != 0x1e);
+                    /* Unresolved local var: intptr_t i@[???] */
+      pcVar26 = (char *)(DAT_0002694c + 0x2601e);
+      SystemLog::print((char *)(DAT_00026948 + 0x2601a));
+      SystemLog::print((char *)(DAT_00026950 + 0x26034));
+      SystemLog::print((char *)(DAT_00026954 + 0x2604c));
+      SystemLog::print((char *)(DAT_00026958 + 0x26064));
+      SystemLog::print((char *)(DAT_0002695c + 0x2607c));
+      SystemLog::print((char *)(DAT_00026960 + 0x26094));
+      SystemLog::print((char *)(DAT_00026964 + 0x260ac));
+      SystemLog::print((char *)(DAT_00026968 + 0x260c4));
+      SystemLog::print((char *)(DAT_0002696c + 0x260dc));
+      SystemLog::print((char *)(DAT_00026970 + 0x260f4));
+      iVar22 = DAT_00026978;
+      SystemLog::print((char *)(DAT_00026974 + 0x2610a),(this->breakpointInfo).totalCapStepType);
+      SystemLog::print((char *)(DAT_0002697c + 0x26124));
+      SystemLog::print((char *)(DAT_00026980 + 0x2613c));
+      SystemLog::print((char *)(DAT_00026984 + 0x26152),(this->breakpointInfo).stepid);
+      SystemLog::print((char *)(DAT_00026988 + 0x26164),(this->breakpointInfo).stepnum);
+      SystemLog::print((char *)(DAT_0002698c + 0x26178));
+      SystemLog::print((char *)(DAT_00026990 + 0x26190));
+      SystemLog::print((char *)(DAT_00026994 + 0x261a6),(this->breakpointInfo).stepCapacity);
+      SystemLog::print((char *)(DAT_00026998 + 0x261b8),(this->breakpointInfo).stepEnergy);
+      SystemLog::print((char *)(DAT_0002699c + 0x261ca),(this->breakpointInfo).stepChargeCapacity);
+      SystemLog::print((char *)(DAT_000269a0 + 0x261dc),(this->breakpointInfo).stepDischargeCapacity
+                      );
+      SystemLog::print((char *)(DAT_000269a4 + 0x261ee),(this->breakpointInfo).stepChargeEnergy);
+      SystemLog::print((char *)(DAT_000269a8 + 0x26200),(this->breakpointInfo).stepDischargeEnergy);
+      SystemLog::print((char *)(DAT_000269ac + 0x26212),(this->breakpointInfo).stepStartVoltage);
+      SystemLog::print((char *)(DAT_000269b0 + 0x26228),0xbbb0,
+                       *(undefined4 *)&(this->breakpointInfo).DBLstepStartVoltage,
+                       *(undefined4 *)((int)&(this->breakpointInfo).DBLstepStartVoltage + 4));
+      SystemLog::print((char *)(DAT_000269b4 + 0x2623a),(int)(this->breakpointInfo).stepStartTemp);
+      SystemLog::print((char *)(DAT_000269b8 + 0x2624c),
+                       (this->breakpointInfo).stepOpenCircuitVoltage);
+      SystemLog::print((char *)(DAT_000269bc + 0x26262),0xbbb8,
+                       *(undefined4 *)&(this->breakpointInfo).DBLstepOpenCircuitVoltage,
+                       *(undefined4 *)((int)&(this->breakpointInfo).DBLstepOpenCircuitVoltage + 4));
+      SystemLog::print((char *)(DAT_000269c0 + 0x26274),(this->breakpointInfo).mainId);
+      SystemLog::print((char *)(DAT_000269c4 + 0x26286),(this->breakpointInfo).recordId);
+      SystemLog::print((char *)(DAT_000269c8 + 0x26298),(this->breakpointInfo).channelInfoId);
+      SystemLog::print((char *)(DAT_000269cc + 0x262a8),(this->breakpointInfo).batbarcode);
+      SystemLog::print((char *)(DAT_000269d0 + 0x262ba),(this->breakpointInfo).lastWorkMode);
+      SystemLog::print((char *)(DAT_000269d4 + 0x262cc),(this->breakpointInfo).lastVoltage);
+      SystemLog::print((char *)(DAT_000269d8 + 0x262e2),0xbbd8,
+                       *(undefined4 *)&(this->breakpointInfo).DBLlastVoltage,
+                       *(undefined4 *)((int)&(this->breakpointInfo).DBLlastVoltage + 4));
+      SystemLog::print((char *)(DAT_000269dc + 0x262f4),(this->breakpointInfo).lastConvertflag);
+      SystemLog::print((char *)(DAT_000269e0 + 0x26306),(this->breakpointInfo).lastConverttype);
+      SystemLog::print((char *)(DAT_000269e4 + 0x26318),(this->breakpointInfo).faultMainId);
+      SystemLog::print((char *)(DAT_000269e8 + 0x2632a),(this->breakpointInfo).faultRecordId);
+      SystemLog::print((char *)(DAT_000269ec + 0x2633e));
+      SystemLog::print((char *)(DAT_000269f0 + 0x26356));
+      SystemLog::print((char *)(DAT_000269f4 + 0x2636e));
+      SystemLog::print((char *)(DAT_000269f8 + 0x26386));
+      SystemLog::print((char *)(DAT_000269fc + 0x2639e));
+      SystemLog::print((char *)(DAT_00026a00 + 0x263b6));
+      SystemLog::print((char *)(DAT_00026a04 + 0x263ce));
+      pcVar29 = (char *)(DAT_00026a08 + 0x263de);
+      iVar20 = 0;
+      do {
+        SystemLog::print(pcVar26,iVar20,(this->breakpointInfo).platformInfo[iVar20].voltage);
+        SystemLog::print((char *)(iVar22 + 0x2611c),iVar20,
+                         (this->breakpointInfo).platformInfo[iVar20].capacity);
+        SystemLog::print(pcVar29,iVar20,(int)(this->breakpointInfo).platformInfo[iVar20].time,
+                         *(undefined4 *)((int)&(this->breakpointInfo).platformInfo[iVar20].time + 4)
+                        );
+        lVar37 = (this->breakpointInfo).platformCapacityHP[iVar20];
+        SystemLog::print((char *)(DAT_00026a0c + 0x26430),iVar20,(int)lVar37,
+                         (int)((ulonglong)lVar37 >> 0x20));
+        iVar32 = iVar20 + 1;
+        SystemLog::print((char *)(DAT_00026a10 + 0x2644c),iVar20,
+                         *(undefined4 *)((this->breakpointInfo).DBLplatformVoltage + iVar20),
+                         *(undefined4 *)
+                          ((int)(this->breakpointInfo).DBLplatformVoltage + iVar20 * 8 + 4));
+        iVar20 = iVar32;
+      } while (iVar32 != 3);
+                    /* Unresolved local var: intptr_t i@[???] */
+      pcVar26 = (char *)(DAT_00026a14 + 0x2646a);
+      pcVar29 = (char *)(DAT_00026a18 + 0x2646c);
+      pcVar34 = (char *)(DAT_00026a1c + 0x26472);
+      iVar22 = 0;
+      puVar5 = &(this->breakpointInfo).cycleStatistical[0].cumulativeEnable;
+      do {
+        SystemLog::print(pcVar26,iVar22,(this->breakpointInfo).cycleStatistical[iVar22].stepNum);
+        SystemLog::print(pcVar34,iVar22,(uint)*puVar5);
+        SystemLog::print(pcVar29,iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].cumulativeCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].cumulativeCapacity
+                          + 4));
+        SystemLog::print((char *)(DAT_00026a20 + 0x264c4),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].cumulativeEnergy,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].cumulativeEnergy +
+                          4));
+        SystemLog::print((char *)(DAT_00026a24 + 0x264d4),iVar22,(uint)puVar5[0x11]);
+        SystemLog::print((char *)(DAT_00026a28 + 0x264ea),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].loopCapacity + 4));
+        SystemLog::print((char *)(DAT_00026a2c + 0x26500),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopChargeCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].loopChargeCapacity
+                          + 4));
+        SystemLog::print((char *)(DAT_00026a30 + 0x26512),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopDischargeCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].
+                                 loopDischargeCapacity + 4));
+        SystemLog::print((char *)(DAT_00026a34 + 0x2652a),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopEnergy,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].loopEnergy + 4));
+        SystemLog::print((char *)(DAT_00026a38 + 0x26544),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopChargeEnergy,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].loopChargeEnergy +
+                          4));
+        SystemLog::print((char *)(DAT_00026a3c + 0x2655a),iVar22,
+                         (int)(this->breakpointInfo).cycleStatistical[iVar22].loopDischargeEnergy,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleStatistical[iVar22].loopDischargeEnergy
+                          + 4));
+        SystemLog::print((char *)(DAT_00026a40 + 0x26572),iVar22,
+                         (int)(this->breakpointInfo).cycleDecayInfo[iVar22].dischargeCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleDecayInfo[iVar22].dischargeCapacity + 4
+                          ));
+        SystemLog::print((char *)(DAT_00026a44 + 0x26592),iVar22,
+                         (int)(this->breakpointInfo).cycleDecayInfo[iVar22].basicCapacity,
+                         *(undefined4 *)
+                          ((int)&(this->breakpointInfo).cycleDecayInfo[iVar22].basicCapacity + 4));
+        SystemLog::print((char *)(DAT_00026a48 + 0x265a2),iVar22,
+                         (this->breakpointInfo).cycleDecayInfo[iVar22].keepRate);
+        SystemLog::print((char *)(DAT_00026a4c + 0x265b2),iVar22,
+                         (this->breakpointInfo).cycleDecayInfo[iVar22].lastKeepRate);
+        iVar20 = iVar22 + 1;
+        SystemLog::print((char *)(DAT_00026a50 + 0x265c2),iVar22,
+                         (this->breakpointInfo).cycleDecayInfo[iVar22].continuousTimes);
+        iVar22 = iVar20;
+        puVar5 = puVar5 + 0x46;
+      } while (iVar20 != 0x1e);
+      SystemLog::print((char *)(DAT_00026a54 + 0x265da),(int)(this->breakpointInfo).cycleSumMode);
+      SystemLog::print((char *)(DAT_00026a58 + 0x265f2),(this->breakpointInfo).expandCycleid);
+      SystemLog::print((char *)(DAT_00026a5c + 0x26606));
+      SystemLog::print((char *)(DAT_00026a60 + 0x2661e));
+      SystemLog::print((char *)(DAT_00026a64 + 0x26636));
+      SystemLog::print((char *)(DAT_00026a68 + 0x2664e));
+      SystemLog::print((char *)(DAT_00026a6c + 0x26666));
+      SystemLog::print((char *)(DAT_00026a70 + 0x2667c));
+      SystemLog::print((char *)(DAT_00026a74 + 0x26690),
+                       (this->breakpointInfo).expand_cycleStatistical.stepNum);
+      SystemLog::print((char *)(DAT_00026a78 + 0x2669e),
+                       (uint)(this->breakpointInfo).expand_cycleStatistical.cumulativeEnable);
+      SystemLog::print((char *)(DAT_00026a7c + 0x266b0));
+      SystemLog::print((char *)(DAT_00026a80 + 0x266c6));
+      SystemLog::print((char *)(DAT_00026a84 + 0x266d8),
+                       (uint)(this->breakpointInfo).expand_cycleStatistical.loopEnable);
+      SystemLog::print((char *)(DAT_00026a88 + 0x266e6));
+      SystemLog::print((char *)(DAT_00026a8c + 0x266f8));
+      SystemLog::print((char *)(DAT_00026a90 + 0x2670a));
+      SystemLog::print((char *)(DAT_00026a94 + 0x2671c));
+      SystemLog::print((char *)(DAT_00026a98 + 0x2672e));
+      SystemLog::print((char *)(DAT_00026a9c + 0x26740));
+      SystemLog::print((char *)(DAT_00026aa0 + 0x26752));
+      SystemLog::print((char *)(DAT_00026aa4 + 0x26764),
+                       (this->breakpointInfo).expand_cycleDecayInfo.keepRate);
+      SystemLog::print((char *)(DAT_00026aa8 + 0x26772),
+                       (this->breakpointInfo).expand_cycleDecayInfo.lastKeepRate);
+      SystemLog::print((char *)(DAT_00026aac + 0x26780),
+                       (this->breakpointInfo).expand_cycleDecayInfo.continuousTimes);
+      SystemLog::print((char *)(DAT_00026ab0 + 0x26792));
+      SystemLog::print((char *)(DAT_00026ab4 + 0x267a6));
+LAB_00026818:
+      uVar28 = (this->deviceCtrl).command;
+      if (uVar28 == 1 || (uVar28 & 0xfffffffd) == 8) goto LAB_00025e62;
+      if (iVar6 != 0) goto LAB_00025ce6;
+LAB_00025da2:
+      iVar6 = (*this->interface->_vptr_BtInterface[7])(this->interface,__s);
+      if (this->debug != false) {
+        SystemLog::print((char *)(DAT_00026900 + 0x25dc8),DAT_000268fc + 0x25dc6,iVar6);
+      }
+    }
+    else {
+      if (this->debug != false) {
+        iVar6 = 0;
+        iVar22 = DAT_00027424 + 0x26ae2;
+        SystemLog::print((char *)(DAT_00027428 + 0x26ae6),iVar22,pcVar33);
+        SystemLog::print((char *)(DAT_0002742c + 0x26af6),iVar22,pcVar31);
+        SystemLog::print((char *)(DAT_00027430 + 0x26b06),iVar22,(this->deviceCtrl).stepnum);
+        SystemLog::print((char *)(DAT_00027434 + 0x26b16),iVar22,
+                         (int)(this->deviceCtrl).channelnumber);
+        if (0 < (this->deviceCtrl).channelnumber) {
+LAB_00025f0c:
+          psVar4 = &(this->deviceCtrl).channelnumber;
+          iVar22 = 0;
+          pcVar29 = (char *)(DAT_00026928 + 0x25f1a);
+          do {
+            psVar4 = psVar4 + 1;
+            SystemLog::print(pcVar29,(int)*psVar4);
+            iVar22 = iVar22 + 1;
+          } while (iVar22 < (this->deviceCtrl).channelnumber);
+        }
+        SystemLog::print((char *)(DAT_0002692c + 0x25f34));
+        if (iVar23 == 0x301) goto LAB_0002680c;
+        if (bVar2) goto LAB_00025e5e;
+        if (iVar23 == 0x308) {
+          (this->deviceCtrl).command = 9;
+LAB_000267d2:
+          if (iVar6 == 0) goto LAB_00025da2;
+          goto LAB_00025ce6;
+        }
+        if (iVar23 == 0x309) goto LAB_00025f5e;
+        goto LAB_00026818;
+      }
+      iVar6 = 0;
+      if (iVar23 == 0x301) {
+LAB_0002680c:
+        iVar22 = DAT_00026ac0;
+        (this->deviceCtrl).command = 1;
+        SystemLog::print((char *)(iVar22 + 0x26816));
+        goto LAB_00026818;
+      }
+      iVar6 = 0;
+      if (iVar23 != 0x307 && iVar23 != 0x301) {
+        if (iVar23 == 0x308) {
+          (this->deviceCtrl).command = 9;
+        }
+        else {
+          uVar28 = (this->deviceCtrl).command;
+          if (uVar28 == 1 || (uVar28 & 0xfffffffd) == 8) {
+            iVar6 = 0;
+            goto LAB_00025e62;
+          }
+        }
+        goto LAB_00025da2;
+      }
+LAB_00025e5e:
+      (this->deviceCtrl).command = 8;
+LAB_00025e62:
+                    /* Unresolved local var: N6modbus8StepInfoE * _info@[???]
+                       Unresolved local var: StepInfo_Ad.conflict * _infoAd@[???] */
+      pNVar8 = NetStepfile::getStepInfo(this->stepfile);
+      pSVar9 = NetStepfile::getStepInfoAd(this->stepfile);
+      if (pNVar8 == (N6modbus8StepInfoE *)0x0 && pSVar9 == (StepInfo_Ad_conflict *)0x0) {
+        iVar6 = 0x60004;
+        if (this->debug != false) {
+          iVar6 = 0x60004;
+          SystemLog::print((char *)(DAT_00026910 + 0x25ea0),DAT_0002690c + 0x25e9e);
+        }
+      }
+      else if (this->simulationError == false) {
+        if (this->matrixError == false) {
+          if (pNVar8 == (N6modbus8StepInfoE *)0x0) {
+            if (pSVar9 != (StepInfo_Ad_conflict *)0x0) {
+              iVar22 = strcmp(pcVar33,pSVar9->guid);
+              goto joined_r0x00026b32;
+            }
+          }
+          else {
+            iVar22 = strcmp(pcVar33,pNVar8->guid);
+joined_r0x00026b32:
+            if (iVar22 != 0) {
+              iVar6 = 0x90004;
+              goto LAB_00025ce6;
+            }
+          }
+          if (iVar6 == 0) {
+            if (0 < (this->deviceCtrl).channelnumber) {
+              psVar4 = &(this->deviceCtrl).channelnumber;
+              iVar22 = 0;
+              do {
+                psVar4 = psVar4 + 1;
+                iVar20 = (int)*psVar4;
+                fileFlag = 1;
+                (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar20,2,&fileFlag);
+                if (pNVar8 == (N6modbus8StepInfoE *)0x0) {
+                  if ((pSVar9 == (StepInfo_Ad_conflict *)0x0) ||
+                     (iVar6 = (*this->interface->_vptr_BtInterface[6])
+                                        (this->interface,pSVar9,(int)*psVar4,0), iVar6 == 0))
+                  goto LAB_00026b96;
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_00027474 + 0x270fe),DAT_00027470 + 0x270fc,iVar6);
+                  }
+LAB_000267be:
+                  fileFlag = 2;
+                  (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar20,2,&fileFlag);
+                  goto LAB_000267d2;
+                }
+                iVar6 = (*this->interface->_vptr_BtInterface[5])
+                                  (this->interface,pNVar8,(int)*psVar4,0);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_0002749c + 0x271f8),DAT_00027498 + 0x271f6,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+LAB_00026b96:
+                p_Var35 = this->interface->_vptr_BtInterface[0x2b];
+                pUVar10 = NetUserVar::getUserVar(this->userVar,pcVar33);
+                iVar6 = (*p_Var35)(pUVar10,pUVar10,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_000274e4 + 0x27308),DAT_000274e0 + 0x27306,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x2d];
+                pCVar14 = NetConsVar::getConsVar(this->consVar,pcVar33);
+                iVar6 = (*p_Var35)(pCVar14,pCVar14,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_000274dc + 0x272e6),DAT_000274d8 + 0x272e4,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x2c];
+                pWVar11 = NetWritableVar::getWritableVar(this->writableVar,pcVar33);
+                iVar6 = (*p_Var35)(pWVar11,pWVar11,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_00027524 + 0x2741e),DAT_00027520 + 0x2741c,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x2e];
+                pWVar15 = NetWritableVar::getWritableVarData(this->writableVar,pcVar33);
+                iVar6 = (*p_Var35)(pWVar15,pWVar15,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_0002751c + 0x273fc),DAT_00027518 + 0x273fa,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x2f];
+                pWVar16 = NetWritableVar::getWritableVarInitAddData(this->writableVar,pcVar33);
+                iVar6 = (*p_Var35)(pWVar16,pWVar16,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_00027514 + 0x273da),DAT_00027510 + 0x273d8,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x30];
+                pWVar12 = NetWritableVar::getWritableTempVarData(this->writableVar,pcVar33);
+                iVar6 = (*p_Var35)(pWVar12,pWVar12,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_0002750c + 0x273b8),DAT_00027508 + 0x273b6,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                p_Var35 = this->interface->_vptr_BtInterface[0x31];
+                pDVar13 = NetDbcVar::getDbcVar(this->dbcVar,pcVar33);
+                iVar6 = (*p_Var35)(pDVar13,pDVar13,(int)*psVar4);
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_000274fc + 0x27380),DAT_000274f8 + 0x2737e,iVar6);
+                  }
+                  goto LAB_000267be;
+                }
+                iVar24 = NetStepfile::getStepSize(this->stepfile);
+                if (iVar24 < 1) {
+                  if (this->debug == false) {
+                    iVar6 = 0xa0004;
+                  }
+                  else {
+                    iVar6 = 0xa0004;
+                    SystemLog::print((char *)(DAT_00027504 + 0x27396),DAT_00027500 + 0x27394,iVar24)
+                    ;
+                  }
+                  goto LAB_000267be;
+                }
+                iVar32 = 0;
+                do {
+                  iVar32 = iVar32 + 1;
+                  pNVar17 = NetStepfile::getStep(this->stepfile,iVar32);
+                  if (pNVar17 == (N6modbus4StepE_conflict *)0x0) {
+                    if (this->debug == false) {
+                      iVar6 = 0x160004;
+                    }
+                    else {
+                      iVar6 = 0x160004;
+                      SystemLog::print((char *)(DAT_00027484 + 0x27190),DAT_00027480 + 0x2718a,
+                                       iVar32);
+                    }
+                    goto LAB_000267be;
+                  }
+                  iVar6 = (*this->interface->_vptr_BtInterface[4])
+                                    (this->interface,pNVar17,(int)*psVar4,0);
+                  if (iVar6 != 0) {
+                    /* Unresolved local var: intptr_t channelTemp@[???]
+                       Unresolved local var: intptr_t i@[???]
+                       Unresolved local var: intptr_t size@[???]
+                       Unresolved local var: intptr_t k@[???]
+                       Unresolved local var: N6modbus4StepE.conflict * step@[???] */
+                    if (this->debug != false) {
+                      SystemLog::print((char *)(DAT_0002747c + 0x27114),DAT_00027478 + 0x27112,iVar6
+                                       ,iVar32);
+                    }
+                    goto LAB_000267be;
+                  }
+                } while (iVar32 != iVar24);
+                if (((this->deviceCtrl).command == 10) &&
+                   (iVar6 = (*this->interface->_vptr_BtInterface[0x35])
+                                      (this->interface,&this->breakpointInfo,(int)*psVar4),
+                   iVar6 != 0)) goto LAB_000267be;
+                iVar22 = iVar22 + 1;
+                fileFlag = 2;
+                (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar20,2,&fileFlag);
+              } while (iVar22 < (this->deviceCtrl).channelnumber);
+            }
+            goto LAB_00025da2;
+          }
+        }
+        else {
+          iVar6 = 0x80004;
+          if (this->debug != false) {
+            iVar6 = 0x80004;
+            SystemLog::print((char *)(DAT_00026ad0 + 0x268ca),DAT_00026acc + 0x268c8);
+          }
+        }
+      }
+      else {
+        iVar6 = 0x70004;
+        if (this->debug != false) {
+          iVar6 = 0x70004;
+          SystemLog::print((char *)(DAT_00026abc + 0x26806),DAT_00026ab8 + 0x26804);
+        }
+      }
+    }
+LAB_00025ce6:
+    NetFrame::clearBuffer(this->dataFrame);
+    NetFrame::setVersion(this->dataFrame,this->version);
+    NetFrame::setSequence(this->dataFrame,this->sequence);
+    NetFrame::setPacks(this->dataFrame,1);
+    NetFrame::setPackNo(this->dataFrame,1);
+    if (iVar23 == 0x301) {
+      this_00 = this->dataFrame;
+      iVar24 = (*this->interface->_vptr_BtInterface[8])(this->interface,1);
+      NetFrame::setRes(this_00,0x301,iVar6,(short)iVar24);
+      goto LAB_00025d36;
+    }
+  }
+  else {
+    if (iVar23 == 0x30d || iVar23 == 0x302) {
+      (this->deviceCtrl).command = 2;
+      if (iVar23 == 0x30d) {
+        *(undefined2 *)((int)&(this->deviceCtrl).action + 2) = 0;
+        *(undefined2 *)&(this->deviceCtrl).action = 1;
+      }
+      pcVar29 = this->requestBuffer;
+LAB_00025dee:
+      pcVar19 = pcVar29 + 4;
+      sVar25 = *(short *)(pcVar29 + 2);
+LAB_00025df0:
+      (this->deviceCtrl).channelnumber = sVar25;
+      memcpy((this->deviceCtrl).channel,pcVar19,(int)sVar25 << 1);
+      iVar6 = (*this->interface->_vptr_BtInterface[7])(this->interface,__s);
+    }
+    else {
+      if (iVar23 == 0x303) {
+        iVar24 = 3;
+LAB_0002688a:
+        pcVar29 = this->requestBuffer;
+        (this->deviceCtrl).command = iVar24;
+        goto LAB_00025dee;
+      }
+      if (iVar23 == 0x304) {
+        pcVar29 = this->requestBuffer;
+        (this->deviceCtrl).command = 4;
+        goto LAB_00025dee;
+      }
+      if (iVar23 == 0x30b || iVar23 == 0x305) {
+        if (iVar23 == 0x305) {
+          iVar24 = 6;
+        }
+        else {
+          iVar24 = 0xc;
+        }
+        pcVar33 = this->requestBuffer;
+        (this->deviceCtrl).command = iVar24;
+        pcVar29 = (this->deviceCtrl).stepguid;
+        pcVar26 = pcVar33 + 2;
+        do {
+          pcVar21 = pcVar26;
+          pcVar34 = pcVar29;
+          pcVar26 = pcVar21 + 0x10;
+          uVar30 = *(undefined4 *)(pcVar21 + 4);
+          uVar3 = *(undefined4 *)(pcVar21 + 8);
+          uVar18 = *(undefined4 *)(pcVar21 + 0xc);
+          *(undefined4 *)pcVar34 = *(undefined4 *)pcVar21;
+          *(undefined4 *)(pcVar34 + 4) = uVar30;
+          *(undefined4 *)(pcVar34 + 8) = uVar3;
+          *(undefined4 *)(pcVar34 + 0xc) = uVar18;
+          pcVar29 = pcVar34 + 0x10;
+        } while (pcVar26 != pcVar33 + 0x22);
+        pcVar19 = pcVar33 + 0x30;
+        uVar3 = *(undefined4 *)(pcVar21 + 0x14);
+        *(undefined4 *)(pcVar34 + 0x10) = *(undefined4 *)pcVar26;
+        *(undefined4 *)(pcVar34 + 0x14) = uVar3;
+        (this->deviceCtrl).stepnum = *(intptr_t *)(pcVar33 + 0x2a);
+        sVar25 = *(short *)(pcVar33 + 0x2e);
+        goto LAB_00025df0;
+      }
+      if (iVar23 == 0x306) {
+                    /* Unresolved local var: N6modbus8StepInfoE * _info@[???]
+                       Unresolved local var: StepInfo_Ad.conflict * _infoAd@[???] */
+        pcVar34 = (this->deviceCtrl).stepguid;
+        pcVar33 = this->requestBuffer;
+        (this->deviceCtrl).command = 7;
+        pcVar29 = pcVar34;
+        pcVar26 = pcVar33 + 2;
+        do {
+          pcVar19 = pcVar26;
+          pcVar21 = pcVar29;
+          pcVar26 = pcVar19 + 0x10;
+          uVar30 = *(undefined4 *)(pcVar19 + 4);
+          uVar18 = *(undefined4 *)(pcVar19 + 8);
+          uVar3 = *(undefined4 *)(pcVar19 + 0xc);
+          *(undefined4 *)pcVar21 = *(undefined4 *)pcVar19;
+          *(undefined4 *)(pcVar21 + 4) = uVar30;
+          *(undefined4 *)(pcVar21 + 8) = uVar18;
+          *(undefined4 *)(pcVar21 + 0xc) = uVar3;
+          pcVar29 = pcVar21 + 0x10;
+        } while (pcVar26 != pcVar33 + 0x22);
+        pcVar31 = (this->deviceCtrl).historydb;
+        uVar3 = *(undefined4 *)(pcVar19 + 0x14);
+        *(undefined4 *)(pcVar21 + 0x10) = *(undefined4 *)pcVar26;
+        *(undefined4 *)(pcVar21 + 0x14) = uVar3;
+        (this->deviceCtrl).stepnum = *(intptr_t *)(pcVar33 + 0x2a);
+        (this->deviceCtrl).action = (int)pcVar33[0x2e];
+        pcVar29 = pcVar33 + 0x2f;
+        pcVar26 = pcVar31;
+        do {
+          pcVar19 = pcVar26;
+          pcVar21 = pcVar29;
+          pcVar29 = pcVar21 + 0x10;
+          uVar30 = *(undefined4 *)(pcVar21 + 4);
+          uVar3 = *(undefined4 *)(pcVar21 + 8);
+          uVar18 = *(undefined4 *)(pcVar21 + 0xc);
+          *(undefined4 *)pcVar19 = *(undefined4 *)pcVar21;
+          *(undefined4 *)(pcVar19 + 4) = uVar30;
+          *(undefined4 *)(pcVar19 + 8) = uVar3;
+          *(undefined4 *)(pcVar19 + 0xc) = uVar18;
+          pcVar26 = pcVar19 + 0x10;
+        } while (pcVar29 != pcVar33 + 0x4f);
+        uVar3 = *(undefined4 *)(pcVar21 + 0x14);
+        *(undefined4 *)(pcVar19 + 0x10) = *(undefined4 *)pcVar29;
+        *(undefined4 *)(pcVar19 + 0x14) = uVar3;
+        sVar25 = *(short *)(pcVar33 + 0x57);
+        (this->deviceCtrl).channelnumber = sVar25;
+        memcpy((this->deviceCtrl).channel,pcVar33 + 0x59,(int)sVar25 << 1);
+        if (this->debug != false) {
+          iVar6 = DAT_00027444 + 0x26e4c;
+          SystemLog::print((char *)(DAT_00027448 + 0x26e4e),iVar6,7);
+          SystemLog::print((char *)(DAT_0002744c + 0x26e5e),iVar6,pcVar34);
+          SystemLog::print((char *)(DAT_00027450 + 0x26e6c),iVar6,pcVar31);
+          SystemLog::print((char *)(DAT_00027454 + 0x26e7c),iVar6,(this->deviceCtrl).stepnum);
+          SystemLog::print((char *)(DAT_00027458 + 0x26e8c),iVar6,(this->deviceCtrl).action);
+          SystemLog::print((char *)(DAT_0002745c + 0x26e9c),iVar6,
+                           (int)(this->deviceCtrl).channelnumber);
+                    /* Unresolved local var: intptr_t k@[???] */
+          if (0 < (this->deviceCtrl).channelnumber) {
+            psVar4 = &(this->deviceCtrl).channelnumber;
+            iVar6 = 0;
+            pcVar29 = (char *)(DAT_00027460 + 0x26eb4);
+            do {
+              psVar4 = psVar4 + 1;
+              SystemLog::print(pcVar29,(int)*psVar4);
+              iVar6 = iVar6 + 1;
+            } while (iVar6 < (this->deviceCtrl).channelnumber);
+          }
+          SystemLog::print((char *)(DAT_00027464 + 0x26ece));
+        }
+        pNVar8 = NetStepfile::getStepInfo(this->stepfile);
+        pSVar9 = NetStepfile::getStepInfoAd(this->stepfile);
+        if (pNVar8 == (N6modbus8StepInfoE *)0x0 && pSVar9 == (StepInfo_Ad_conflict *)0x0) {
+          iVar6 = 0x170004;
+          if (this->debug != false) {
+            iVar6 = 0x170004;
+            SystemLog::print((char *)(DAT_0002743c + 0x26de6),DAT_00027438 + 0x26de4);
+          }
+        }
+        else {
+          if (pNVar8 == (N6modbus8StepInfoE *)0x0) {
+            if (pSVar9 != (StepInfo_Ad_conflict *)0x0) {
+              iVar6 = strcmp(pcVar34,pSVar9->guid);
+              goto joined_r0x00026ede;
+            }
+          }
+          else {
+            iVar6 = strcmp(pcVar34,pNVar8->guid);
+joined_r0x00026ede:
+            if (iVar6 != 0) {
+              iVar6 = 0x90004;
+              goto LAB_00025e06;
+            }
+          }
+                    /* Unresolved local var: intptr_t channelTemp@[???]
+                       Unresolved local var: intptr_t i@[???] */
+          if (0 < (this->deviceCtrl).channelnumber) {
+            psVar4 = &(this->deviceCtrl).channelnumber;
+                    /* Unresolved local var: intptr_t size@[???] */
+            local_38 = 0;
+            do {
+              psVar4 = psVar4 + 1;
+              iVar22 = (int)*psVar4;
+              fileFlag = 1;
+              (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar22,2,&fileFlag);
+              if (pNVar8 == (N6modbus8StepInfoE *)0x0) {
+                if ((pSVar9 == (StepInfo_Ad_conflict *)0x0) ||
+                   (iVar6 = (*this->interface->_vptr_BtInterface[6])
+                                      (this->interface,pSVar9,(int)*psVar4,1), iVar6 == 0))
+                goto LAB_00026f32;
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274a4 + 0x2720a),DAT_000274a0 + 0x27208,iVar6);
+                }
+LAB_00027148:
+                fileFlag = 2;
+                (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar22,2,&fileFlag);
+                goto LAB_00025e06;
+              }
+              iVar6 = (*this->interface->_vptr_BtInterface[5])
+                                (this->interface,pNVar8,(int)*psVar4,1);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274d4 + 0x272c6),DAT_000274d0 + 0x272c4,iVar6);
+                }
+                goto LAB_00027148;
+              }
+LAB_00026f32:
+              p_Var35 = this->interface->_vptr_BtInterface[0x2b];
+              pUVar10 = NetUserVar::getUserVar(this->userVar,pcVar34);
+              iVar6 = (*p_Var35)(pUVar10,pUVar10,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274cc + 0x272a6),DAT_000274c8 + 0x272a4,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x2c];
+              pWVar11 = NetWritableVar::getWritableVar(this->writableVar,pcVar34);
+              iVar6 = (*p_Var35)(pWVar11,pWVar11,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274c4 + 0x27286),DAT_000274c0 + 0x27284,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x30];
+              pWVar12 = NetWritableVar::getWritableTempVarData(this->writableVar,pcVar34);
+              iVar6 = (*p_Var35)(pWVar12,pWVar12,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274bc + 0x27266),DAT_000274b8 + 0x27264,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x31];
+              pDVar13 = NetDbcVar::getDbcVar(this->dbcVar,pcVar34);
+              iVar6 = (*p_Var35)(pDVar13,pDVar13,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274b4 + 0x27246),DAT_000274b0 + 0x27244,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x2d];
+              pCVar14 = NetConsVar::getConsVar(this->consVar,pcVar34);
+              iVar6 = (*p_Var35)(pCVar14,pCVar14,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274ac + 0x27228),DAT_000274a8 + 0x27226,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x2e];
+              pWVar15 = NetWritableVar::getWritableVarData(this->writableVar,pcVar34);
+              iVar6 = (*p_Var35)(pWVar15,pWVar15,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274f4 + 0x2734a),DAT_000274f0 + 0x27348,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              p_Var35 = this->interface->_vptr_BtInterface[0x2f];
+              pWVar16 = NetWritableVar::getWritableVarInitAddData(this->writableVar,pcVar34);
+              iVar6 = (*p_Var35)(pWVar16,pWVar16,(int)*psVar4);
+              if (iVar6 != 0) {
+                if (this->debug != false) {
+                  SystemLog::print((char *)(DAT_000274ec + 0x2732a),DAT_000274e8 + 0x27328,iVar6);
+                }
+                goto LAB_00027148;
+              }
+              iVar24 = NetStepfile::getStepSize(this->stepfile);
+              iVar20 = 0;
+              while (iVar20 < iVar24) {
+                    /* Unresolved local var: intptr_t k@[???]
+                       Unresolved local var: N6modbus4StepE.conflict * step@[???] */
+                pNVar17 = NetStepfile::getStep(this->stepfile,iVar20 + 1);
+                if (pNVar17 == (N6modbus4StepE_conflict *)0x0) {
+                  iVar6 = 0x160004;
+                  if (this->debug != false) {
+                    iVar6 = 0x160004;
+                    SystemLog::print((char *)(DAT_00027494 + 0x271d8),DAT_00027490 + 0x271d6);
+                  }
+                  goto LAB_00027148;
+                }
+                iVar6 = (*this->interface->_vptr_BtInterface[4])
+                                  (this->interface,pNVar17,(int)*psVar4,1);
+                iVar20 = iVar20 + 1;
+                if (iVar6 != 0) {
+                  if (this->debug != false) {
+                    SystemLog::print((char *)(DAT_0002748c + 0x271b0),DAT_00027488 + 0x271ae,iVar6);
+                  }
+                  goto LAB_00027148;
+                }
+              }
+              fileFlag = 2;
+              local_38 = local_38 + 1;
+              (*this->interface->_vptr_BtInterface[0x3b])(this->interface,iVar22,2,&fileFlag);
+            } while (local_38 < (this->deviceCtrl).channelnumber);
+          }
+          iVar6 = (*this->interface->_vptr_BtInterface[7])(this->interface,__s);
+          if (this->debug != false) {
+            SystemLog::print((char *)(DAT_0002746c + 0x270a4),DAT_00027468 + 0x270a2,iVar6);
+          }
+        }
+      }
+      else if (iVar23 == 0x30a) {
+        pBVar7 = this->interface;
+        (this->deviceCtrl).command = 0xb;
+        iVar6 = (*pBVar7->_vptr_BtInterface[7])(pBVar7,__s);
+      }
+      else {
+        if (iVar23 == 0x30c) {
+          pcVar29 = this->requestBuffer;
+          (this->deviceCtrl).command = 0xd;
+          pcVar19 = pcVar29 + 0xc;
+          (this->deviceCtrl).stepnum = *(intptr_t *)(pcVar29 + 2);
+          (this->deviceCtrl).action = *(intptr_t *)(pcVar29 + 6);
+          sVar25 = *(short *)(pcVar29 + 10);
+          goto LAB_00025df0;
+        }
+        if (iVar23 == 0x310) {
+          iVar24 = 5;
+          goto LAB_0002688a;
+        }
+        iVar6 = 0xa0012;
+      }
+    }
+LAB_00025e06:
+    NetFrame::clearBuffer(this->dataFrame);
+    NetFrame::setVersion(this->dataFrame,this->version);
+    NetFrame::setSequence(this->dataFrame,this->sequence);
+    NetFrame::setPacks(this->dataFrame,1);
+    NetFrame::setPackNo(this->dataFrame,1);
+  }
+  NetFrame::setRes(this->dataFrame,cmd,iVar6,0);
+LAB_00025d36:
+  puVar5 = NetFrame::getBuffer(this->dataFrame);
+  iVar24 = NetFrame::bufferLength(this->dataFrame);
+  bVar2 = Socket::syncWrite(socket,(char *)puVar5,iVar24);
+  if (this->debug == false) {
+    return;
+  }
+  SystemLog::print((char *)(DAT_00026908 + 0x25e56),DAT_00026904 + 0x25e54,iVar23,iVar6,(uint)bVar2)
+  ;
+  return;
+}
+
+ (GhidraScript)  
+====================================================================== (GhidraScript)  
+### FUNCTION: deviceSettingHandler @ 0002dc0c (GhidraScript)  
+====================================================================== (GhidraScript)  
+
+/* WARNING: Heritage AFTER dead removal. Example location: r0 : 0x0002e0be */
+/* WARNING: Restarted to delay deadcode elimination for space: register */
+/* WARNING: Exceeded maximum restarts with more pending */
+/* DWARF original prototype: void deviceSettingHandler(NetControl * this, Socket * socket, short
+   cmd) */
+
+void __thiscall net::NetControl::deviceSettingHandler(NetControl *this,Socket *socket,short cmd)
+
+{
+  short sVar1;
+  short sVar2;
+  short sVar3;
+  short sVar4;
+  short sVar5;
+  short sVar6;
+  char cVar7;
+  bool bVar8;
+  uchar *buffer;
+  intptr_t length;
+  char *pcVar9;
+  int iVar10;
+  ParallelCh *__s;
+  int iVar11;
+  short *psVar12;
+  int iVar13;
+  intptr_t res;
+  short *psVar14;
+  int iVar15;
+  int iVar16;
+  char *format;
+  int iVar17;
+  int iVar18;
+  int iVar19;
+  char **ppcVar20;
+  int local_44;
+  int local_38;
+  int local_34;
+  
+                    /* Unresolved local var: intptr_t result@[???]
+                       Unresolved local var: intptr_t index@[???]
+                       Unresolved local var: bool ret@[???] */
+  iVar10 = (int)cmd;
+  if ((iVar10 - 0x102U & 0xfffd) == 0) {
+    __s = &this->parallelCh;
+    memset(__s,0,0x602);
+    sVar1 = *(short *)(this->requestBuffer + 2);
+    pcVar9 = (char *)(DAT_0002e190 + 0x2dda2);
+    (this->parallelCh).numbers = sVar1;
+    SystemLog::print(pcVar9,(int)sVar1);
+    if ((this->parallelCh).numbers < 1) {
+      res = 0x480002;
+    }
+    else {
+                    /* Unresolved local var: intptr_t offset@[???]
+                       Unresolved local var: intptr_t i@[???] */
+      psVar14 = (this->parallelCh).index[0] + 1;
+      ppcVar20 = &this->requestBuffer;
+      pcVar9 = (char *)(DAT_0002e194 + 0x2ddcc);
+      iVar15 = 0;
+      psVar12 = psVar14;
+      iVar11 = 4;
+      do {
+        iVar15 = iVar15 + 1;
+        (*(short (*) [2])(psVar12 + -1))[0] = *(short *)(*ppcVar20 + iVar11);
+        sVar2 = (*(short (*) [2])(psVar12 + -1))[0];
+        iVar19 = iVar11 + 4;
+        sVar1 = *(short *)(*ppcVar20 + iVar11 + 2);
+        *psVar12 = sVar1;
+        SystemLog::print(pcVar9,iVar15,(int)sVar2,(int)sVar1);
+        psVar12 = psVar12 + 2;
+        iVar11 = iVar19;
+      } while (iVar15 < __s->numbers);
+                    /* Unresolved local var: intptr_t i@[???] */
+      if (0 < __s->numbers) {
+                    /* Unresolved local var: intptr_t k@[???] */
+        iVar15 = 0;
+        iVar11 = 0;
+        format = (char *)(DAT_0002e198 + 0x2de1c);
+        pcVar9 = (char *)(DAT_0002e19c + 0x2de20);
+        do {
+          psVar12 = (this->parallelCh).channel + iVar11;
+          memcpy(psVar12,*ppcVar20 + iVar19,(int)psVar14[iVar15 * 2] << 1);
+          SystemLog::print(pcVar9,iVar11,iVar19);
+          iVar13 = (int)psVar14[iVar15 * 2];
+          if (0 < iVar13) {
+            psVar12 = psVar12 + -1;
+            iVar16 = 0;
+            do {
+              iVar16 = iVar16 + 1;
+              psVar12 = psVar12 + 1;
+              SystemLog::print(format,iVar16,(int)*psVar12);
+              iVar13 = (int)psVar14[iVar15 * 2];
+            } while (iVar16 < iVar13);
+          }
+          iVar15 = iVar15 + 1;
+          iVar19 = iVar19 + iVar13 * 2;
+          iVar11 = iVar11 + iVar13;
+        } while (iVar15 < __s->numbers);
+      }
+      if (iVar10 == 0x102) {
+        res = (*this->interface->_vptr_BtInterface[0x23])(this->interface,__s);
+      }
+      else {
+        res = (*this->interface->_vptr_BtInterface[0x24])(this->interface,__s);
+      }
+    }
+  }
+  else if (iVar10 == 0x103) {
+                    /* Unresolved local var: intptr_t number@[???] */
+    memset(&this->auxMap,0,0x2a0c);
+    pcVar9 = this->requestBuffer;
+    bVar8 = this->debug;
+    sVar1 = *(short *)(pcVar9 + 2);
+    (this->auxMap).auxvoltagenum = sVar1;
+    sVar2 = *(short *)(pcVar9 + 4);
+    (this->auxMap).auxtempnum = sVar2;
+    sVar3 = *(short *)(pcVar9 + 6);
+    (this->auxMap).auxpresnum = sVar3;
+    sVar4 = *(short *)(pcVar9 + 8);
+    (this->auxMap).volchnum = sVar4;
+    sVar5 = *(short *)(pcVar9 + 10);
+    (this->auxMap).tempchnum = sVar5;
+    sVar6 = *(short *)(pcVar9 + 0xc);
+    (this->auxMap).preschnum = sVar6;
+    if (bVar8 != false) {
+      SystemLog::print((char *)(DAT_0002e1a8 + 0x2e0f0),(int)sVar1,(int)sVar2,(int)sVar3,(int)sVar4,
+                       (int)sVar5,(int)sVar6);
+    }
+    iVar15 = (int)(this->auxMap).volchnum + (int)(this->auxMap).tempchnum +
+             (int)(this->auxMap).preschnum;
+    if (iVar15 < 1) {
+      res = 0x490002;
+    }
+    else {
+                    /* Unresolved local var: intptr_t volchnum@[???]
+                       Unresolved local var: intptr_t tempchnum@[???]
+                       Unresolved local var: intptr_t Preschnum@[???]
+                       Unresolved local var: short channel@[???]
+                       Unresolved local var: uchar type@[???]
+                       Unresolved local var: intptr_t indexVolMap@[???]
+                       Unresolved local var: intptr_t indexTempMap@[???]
+                       Unresolved local var: intptr_t indexPresMap@[???]
+                       Unresolved local var: intptr_t offset@[???] */
+      iVar16 = iVar15 * 5 + 0xe;
+                    /* Unresolved local var: intptr_t i@[???] */
+      ppcVar20 = &this->requestBuffer;
+      iVar18 = 0;
+      iVar19 = 0;
+      iVar13 = 0xe;
+      local_34 = 0;
+      local_38 = 0;
+      local_44 = 0;
+      iVar15 = iVar16;
+      iVar11 = 0;
+      do {
+        pcVar9 = *ppcVar20;
+        cVar7 = pcVar9[iVar13 + 2];
+        sVar1 = *(short *)(pcVar9 + iVar13);
+        if (cVar7 == '\0') {
+          if ((this->auxMap).volchnum < sVar1) {
+            res = 0x19000f;
+            goto LAB_0002dd1c;
+          }
+          (this->auxMap).indexvol[iVar11][0] = sVar1;
+          sVar1 = *(short *)(pcVar9 + iVar13 + 3);
+          (this->auxMap).indexvol[iVar11][1] = sVar1;
+          memcpy((this->auxMap).auxvoltagemap + iVar18,*ppcVar20 + iVar15,(int)sVar1 << 1);
+          iVar17 = iVar11 + 1;
+          iVar11 = (int)(this->auxMap).indexvol[iVar11][1];
+          iVar18 = iVar18 + iVar11;
+          iVar15 = iVar15 + iVar11 * 2;
+        }
+        else {
+          iVar17 = iVar11;
+          if (cVar7 == '\x01') {
+            if ((this->auxMap).tempchnum < sVar1) {
+LAB_0002e13a:
+              res = 0x1a000f;
+              goto LAB_0002dd1c;
+            }
+            (this->auxMap).indextemp[local_38][0] = sVar1;
+            sVar1 = *(short *)(pcVar9 + iVar13 + 3);
+            (this->auxMap).indextemp[local_38][1] = sVar1;
+            memcpy((this->auxMap).auxtempmap + local_34,*ppcVar20 + iVar15,(int)sVar1 << 1);
+            iVar11 = (int)(this->auxMap).indextemp[local_38][1];
+            local_38 = local_38 + 1;
+            local_34 = local_34 + iVar11;
+            iVar15 = iVar15 + iVar11 * 2;
+          }
+          else {
+            if (cVar7 != '\x02') {
+              res = 0x4a0002;
+              goto LAB_0002dd1c;
+            }
+            if ((this->auxMap).preschnum < sVar1) goto LAB_0002e13a;
+            (this->auxMap).indexpres[iVar19][0] = sVar1;
+            sVar1 = *(short *)(pcVar9 + iVar13 + 3);
+            (this->auxMap).indexpres[iVar19][1] = sVar1;
+            memcpy((this->auxMap).auxpresmap + local_44,*ppcVar20 + iVar15,(int)sVar1 << 1);
+            iVar11 = (int)(this->auxMap).indexpres[iVar19][1];
+            iVar15 = iVar15 + iVar11 * 2;
+            local_44 = local_44 + iVar11;
+            iVar19 = iVar19 + 1;
+          }
+        }
+        iVar13 = iVar13 + 5;
+        iVar11 = iVar17;
+      } while (iVar16 != iVar13);
+      res = (*this->interface->_vptr_BtInterface[0x26])(this->interface,&this->auxMap);
+    }
+  }
+  else if (iVar10 == 0x105) {
+    res = writeDbcConfig(this);
+  }
+  else if (iVar10 == 0x106) {
+    res = bindCanToChannel(this);
+  }
+  else if (iVar10 == 0x107) {
+    res = setUserVar(this);
+  }
+  else if (iVar10 == 0x108) {
+    res = setAcGradeSwitch(this);
+  }
+  else if (iVar10 == 0x109) {
+    res = setWritableVar(this);
+  }
+  else if (iVar10 == 0x10a) {
+    res = setConsVar(this);
+  }
+  else if (iVar10 == 0x10b) {
+    puts((char *)(DAT_0002e1ac + 0x2e116));
+    res = setWritableVarData(this);
+  }
+  else if (iVar10 == 0x10c) {
+    res = setPresMap(this);
+  }
+  else if (iVar10 == 0x10d) {
+    res = setAppointmentPause(this);
+  }
+  else if (iVar10 == 0x10e) {
+    res = setRangMap(this);
+  }
+  else if (iVar10 == 0x10f) {
+    res = setBatchSets(this);
+  }
+  else if (iVar10 == 0x110) {
+    res = ctrlBatchSets(this);
+  }
+  else if (iVar10 == 0x111) {
+    res = setIdleFaultRecord(this);
+  }
+  else if (iVar10 == 0x112) {
+    res = setContMap(this);
+  }
+  else if (iVar10 == 0x113) {
+    res = setCylinMap(this);
+  }
+  else if (iVar10 == 0x114) {
+    res = setDbcDataMap(this);
+  }
+  else if (iVar10 == 0x118) {
+    res = setDbcInfoMap(this);
+  }
+  else if (iVar10 == 0x116) {
+    res = setWritableVarInitAddData(this);
+  }
+  else if (iVar10 == 0x117) {
+    puts((char *)(DAT_0002e18c + 0x2dd12));
+    res = setPeripherConfigInfo(this);
+  }
+  else {
+    res = 0xa0012;
+  }
+LAB_0002dd1c:
+  NetFrame::clearBuffer(this->dataFrame);
+  NetFrame::setVersion(this->dataFrame,this->version);
+  NetFrame::setSequence(this->dataFrame,this->sequence);
+  NetFrame::setPacks(this->dataFrame,1);
+  NetFrame::setPackNo(this->dataFrame,1);
+  NetFrame::setRes(this->dataFrame,cmd,res,0);
+  buffer = NetFrame::getBuffer(this->dataFrame);
+  length = NetFrame::bufferLength(this->dataFrame);
+  bVar8 = Socket::syncWrite(socket,(char *)buffer,length);
+  if (this->debug == false) {
+    return;
+  }
+  SystemLog::print((char *)(DAT_0002e1a4 + 0x2deaa),DAT_0002e1a0 + 0x2dea8,iVar10,res,(uint)bVar8);
+  return;
+}
+
+ (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libnet.so (HeadlessAnalyzer)  
+

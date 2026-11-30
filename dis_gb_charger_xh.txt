@@ -1,0 +1,164 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\opt\BatteryDetect\bin\battery_detect:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00052ed4 <GB_CHARGER_XH::start_Flag()>:
+   52ed4:	2201      	movs	r2, #1
+   52ed6:	f240 112d 	movw	r1, #301	@ 0x12d
+   52eda:	b570      	push	{r4, r5, r6, lr}
+   52edc:	4604      	mov	r4, r0
+   52ede:	4615      	mov	r5, r2
+   52ee0:	2600      	movs	r6, #0
+   52ee2:	f7d1 efdc 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52ee6:	462a      	mov	r2, r5
+   52ee8:	4620      	mov	r0, r4
+   52eea:	f44f 71c9 	mov.w	r1, #402	@ 0x192
+   52eee:	7625      	strb	r5, [r4, #24]
+   52ef0:	6366      	str	r6, [r4, #52]	@ 0x34
+   52ef2:	f884 6038 	strb.w	r6, [r4, #56]	@ 0x38
+   52ef6:	f7d1 efd2 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52efa:	462a      	mov	r2, r5
+   52efc:	4620      	mov	r0, r4
+   52efe:	f640 1166 	movw	r1, #2406	@ 0x966
+   52f02:	f7d1 efcc 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52f06:	4620      	mov	r0, r4
+   52f08:	2250      	movs	r2, #80	@ 0x50
+   52f0a:	210e      	movs	r1, #14
+   52f0c:	f7d1 efc6 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52f10:	4620      	mov	r0, r4
+   52f12:	f240 22ee 	movw	r2, #750	@ 0x2ee
+   52f16:	210d      	movs	r1, #13
+   52f18:	f7d1 efc0 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52f1c:	4620      	mov	r0, r4
+   52f1e:	f641 723f 	movw	r2, #7999	@ 0x1f3f
+   52f22:	f641 3158 	movw	r1, #7000	@ 0x1b58
+   52f26:	f7d2 e820 	blx	24f68 <aiocharger::SysDataHandle::setSysFloatDataIndexRange(int, int)@plt>
+   52f2a:	462a      	mov	r2, r5
+   52f2c:	4620      	mov	r0, r4
+   52f2e:	2144      	movs	r1, #68	@ 0x44
+   52f30:	f7d1 efb4 	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   52f34:	4630      	mov	r0, r6
+   52f36:	bd70      	pop	{r4, r5, r6, pc}
+
+00052f38 <GB_CHARGER_XH::set_start_busy(int)>:
+   52f38:	6141      	str	r1, [r0, #20]
+   52f3a:	4770      	bx	lr
+
+00052f3c <GB_CHARGER_XH::get_start_busy()>:
+   52f3c:	6940      	ldr	r0, [r0, #20]
+   52f3e:	4770      	bx	lr
+
+00052f40 <GB_CHARGER_XH::Process()>:
+   52f40:	6943      	ldr	r3, [r0, #20]
+   52f42:	b570      	push	{r4, r5, r6, lr}
+   52f44:	2b01      	cmp	r3, #1
+   52f46:	4604      	mov	r4, r0
+   52f48:	d00e      	beq.n	52f68 <GB_CHARGER_XH::Process()+0x28>
+   52f4a:	2b02      	cmp	r3, #2
+   52f4c:	d031      	beq.n	52fb2 <GB_CHARGER_XH::Process()+0x72>
+   52f4e:	2b03      	cmp	r3, #3
+   52f50:	d010      	beq.n	52f74 <GB_CHARGER_XH::Process()+0x34>
+   52f52:	b123      	cbz	r3, 52f5e <GB_CHARGER_XH::Process()+0x1e>
+   52f54:	e8bd 4070 	ldmia.w	sp!, {r4, r5, r6, lr}
+   52f58:	2005      	movs	r0, #5
+   52f5a:	f7d2 b95d 	b.w	25218 <aiocharger::Timer::msleep(int)@plt>
+   52f5e:	e8bd 4070 	ldmia.w	sp!, {r4, r5, r6, lr}
+   52f62:	2032      	movs	r0, #50	@ 0x32
+   52f64:	f7d2 b958 	b.w	25218 <aiocharger::Timer::msleep(int)@plt>
+   52f68:	f7ff ffb4 	bl	52ed4 <GB_CHARGER_XH::start_Flag()>
+   52f6c:	4605      	mov	r5, r0
+   52f6e:	b140      	cbz	r0, 52f82 <GB_CHARGER_XH::Process()+0x42>
+   52f70:	6963      	ldr	r3, [r4, #20]
+   52f72:	e7ee      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   52f74:	2300      	movs	r3, #0
+   52f76:	6143      	str	r3, [r0, #20]
+   52f78:	7603      	strb	r3, [r0, #24]
+   52f7a:	f7ff fedf 	bl	52d3c <GB_CHARGER_XH::stop_DCDC()>
+   52f7e:	6963      	ldr	r3, [r4, #20]
+   52f80:	e7e7      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   52f82:	4e32      	ldr	r6, [pc, #200]	@ (5304c <GB_CHARGER_XH::Process()+0x10c>)
+   52f84:	6961      	ldr	r1, [r4, #20]
+   52f86:	447e      	add	r6, pc
+   52f88:	4630      	mov	r0, r6
+   52f8a:	f7d1 ee28 	blx	24bdc <printf@plt+0x4>
+   52f8e:	2302      	movs	r3, #2
+   52f90:	4620      	mov	r0, r4
+   52f92:	6163      	str	r3, [r4, #20]
+   52f94:	f7ff fd7e 	bl	52a94 <GB_CHARGER_XH::set_CRM()>
+   52f98:	4620      	mov	r0, r4
+   52f9a:	f7ff fd7f 	bl	52a9c <GB_CHARGER_XH::set_CML()>
+   52f9e:	2300      	movs	r3, #0
+   52fa0:	6961      	ldr	r1, [r4, #20]
+   52fa2:	4630      	mov	r0, r6
+   52fa4:	6263      	str	r3, [r4, #36]	@ 0x24
+   52fa6:	62a3      	str	r3, [r4, #40]	@ 0x28
+   52fa8:	62e5      	str	r5, [r4, #44]	@ 0x2c
+   52faa:	f7d1 ee18 	blx	24bdc <printf@plt+0x4>
+   52fae:	6963      	ldr	r3, [r4, #20]
+   52fb0:	e7cf      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   52fb2:	f240 112f 	movw	r1, #303	@ 0x12f
+   52fb6:	f7d1 edda 	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   52fba:	f44f 7198 	mov.w	r1, #304	@ 0x130
+   52fbe:	60e0      	str	r0, [r4, #12]
+   52fc0:	4620      	mov	r0, r4
+   52fc2:	f7d1 edd4 	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   52fc6:	68e3      	ldr	r3, [r4, #12]
+   52fc8:	2b04      	cmp	r3, #4
+   52fca:	6120      	str	r0, [r4, #16]
+   52fcc:	d014      	beq.n	52ff8 <GB_CHARGER_XH::Process()+0xb8>
+   52fce:	2b05      	cmp	r3, #5
+   52fd0:	d029      	beq.n	53026 <GB_CHARGER_XH::Process()+0xe6>
+   52fd2:	2b01      	cmp	r3, #1
+   52fd4:	d1cc      	bne.n	52f70 <GB_CHARGER_XH::Process()+0x30>
+   52fd6:	f894 3038 	ldrb.w	r3, [r4, #56]	@ 0x38
+   52fda:	b933      	cbnz	r3, 52fea <GB_CHARGER_XH::Process()+0xaa>
+   52fdc:	481c      	ldr	r0, [pc, #112]	@ (53050 <GB_CHARGER_XH::Process()+0x110>)
+   52fde:	6961      	ldr	r1, [r4, #20]
+   52fe0:	4478      	add	r0, pc
+   52fe2:	f7d1 edfc 	blx	24bdc <printf@plt+0x4>
+   52fe6:	6963      	ldr	r3, [r4, #20]
+   52fe8:	e7b3      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   52fea:	4620      	mov	r0, r4
+   52fec:	f7ff fea6 	bl	52d3c <GB_CHARGER_XH::stop_DCDC()>
+   52ff0:	2300      	movs	r3, #0
+   52ff2:	f884 3038 	strb.w	r3, [r4, #56]	@ 0x38
+   52ff6:	e7f1      	b.n	52fdc <GB_CHARGER_XH::Process()+0x9c>
+   52ff8:	4620      	mov	r0, r4
+   52ffa:	f7ff fda1 	bl	52b40 <GB_CHARGER_XH::set_DCDC()>
+   52ffe:	4620      	mov	r0, r4
+   53000:	f7ff fe66 	bl	52cd0 <GB_CHARGER_XH::get_DCDC_outstate()>
+   53004:	6b63      	ldr	r3, [r4, #52]	@ 0x34
+   53006:	2b64      	cmp	r3, #100	@ 0x64
+   53008:	ddb2      	ble.n	52f70 <GB_CHARGER_XH::Process()+0x30>
+   5300a:	f894 3038 	ldrb.w	r3, [r4, #56]	@ 0x38
+   5300e:	b113      	cbz	r3, 53016 <GB_CHARGER_XH::Process()+0xd6>
+   53010:	2300      	movs	r3, #0
+   53012:	f884 3038 	strb.w	r3, [r4, #56]	@ 0x38
+   53016:	2500      	movs	r5, #0
+   53018:	4620      	mov	r0, r4
+   5301a:	7625      	strb	r5, [r4, #24]
+   5301c:	f7ff fe8e 	bl	52d3c <GB_CHARGER_XH::stop_DCDC()>
+   53020:	6963      	ldr	r3, [r4, #20]
+   53022:	6365      	str	r5, [r4, #52]	@ 0x34
+   53024:	e795      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   53026:	7e21      	ldrb	r1, [r4, #24]
+   53028:	2300      	movs	r3, #0
+   5302a:	6163      	str	r3, [r4, #20]
+   5302c:	b941      	cbnz	r1, 53040 <GB_CHARGER_XH::Process()+0x100>
+   5302e:	4809      	ldr	r0, [pc, #36]	@ (53054 <GB_CHARGER_XH::Process()+0x114>)
+   53030:	4478      	add	r0, pc
+   53032:	f7d1 edd4 	blx	24bdc <printf@plt+0x4>
+   53036:	4620      	mov	r0, r4
+   53038:	f7ff ff4a 	bl	52ed0 <GB_CHARGER_XH::set_CSD()>
+   5303c:	6963      	ldr	r3, [r4, #20]
+   5303e:	e788      	b.n	52f52 <GB_CHARGER_XH::Process()+0x12>
+   53040:	4620      	mov	r0, r4
+   53042:	f7ff fe7b 	bl	52d3c <GB_CHARGER_XH::stop_DCDC()>
+   53046:	6961      	ldr	r1, [r4, #20]
+   53048:	e7f1      	b.n	5302e <GB_CHARGER_XH::Process()+0xee>
+   5304a:	bf00      	nop
+   5304c:	00005eda 	.word	0x00005eda
+   53050:	00005e90 	.word	0x00005e90
+   53054:	00005e5c 	.word	0x00005e5c

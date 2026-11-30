@@ -1,0 +1,633 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\opt\BatteryDetect\bin\battery_detect:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0002b53c <MainWindow::record_alarms_states()>:
+   2b53c:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   2b540:	4604      	mov	r4, r0
+   2b542:	ed2d 8b02 	vpush	{d8}
+   2b546:	2000      	movs	r0, #0
+   2b548:	f8df a6a4 	ldr.w	sl, [pc, #1700]	@ 2bbf0 <MainWindow::record_alarms_states()+0x6b4>
+   2b54c:	2701      	movs	r7, #1
+   2b54e:	44fa      	add	sl, pc
+   2b550:	b0ad      	sub	sp, #180	@ 0xb4
+   2b552:	f7f9 efbc 	blx	254cc <time@plt>
+   2b556:	f10d 0b38 	add.w	fp, sp, #56	@ 0x38
+   2b55a:	4659      	mov	r1, fp
+   2b55c:	4603      	mov	r3, r0
+   2b55e:	a806      	add	r0, sp, #24
+   2b560:	9306      	str	r3, [sp, #24]
+   2b562:	f7f9 e9bc 	blx	248dc <localtime_r@plt>
+   2b566:	f8df 368c 	ldr.w	r3, [pc, #1676]	@ 2bbf4 <MainWindow::record_alarms_states()+0x6b8>
+   2b56a:	447b      	add	r3, pc
+   2b56c:	9305      	str	r3, [sp, #20]
+   2b56e:	2300      	movs	r3, #0
+   2b570:	9302      	str	r3, [sp, #8]
+   2b572:	461a      	mov	r2, r3
+   2b574:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2b578:	4690      	mov	r8, r2
+   2b57a:	f8df 267c 	ldr.w	r2, [pc, #1660]	@ 2bbf8 <MainWindow::record_alarms_states()+0x6bc>
+   2b57e:	447a      	add	r2, pc
+   2b580:	9203      	str	r2, [sp, #12]
+   2b582:	f8df 2678 	ldr.w	r2, [pc, #1656]	@ 2bbfc <MainWindow::record_alarms_states()+0x6c0>
+   2b586:	447a      	add	r2, pc
+   2b588:	9204      	str	r2, [sp, #16]
+   2b58a:	2b00      	cmp	r3, #0
+   2b58c:	dd53      	ble.n	2b636 <MainWindow::record_alarms_states()+0xfa>
+   2b58e:	2500      	movs	r5, #0
+   2b590:	e004      	b.n	2b59c <MainWindow::record_alarms_states()+0x60>
+   2b592:	f300 8226 	bgt.w	2b9e2 <MainWindow::record_alarms_states()+0x4a6>
+   2b596:	3501      	adds	r5, #1
+   2b598:	429d      	cmp	r5, r3
+   2b59a:	da4c      	bge.n	2b636 <MainWindow::record_alarms_states()+0xfa>
+   2b59c:	f8d4 00fc 	ldr.w	r0, [r4, #252]	@ 0xfc
+   2b5a0:	462a      	mov	r2, r5
+   2b5a2:	4639      	mov	r1, r7
+   2b5a4:	6803      	ldr	r3, [r0, #0]
+   2b5a6:	699b      	ldr	r3, [r3, #24]
+   2b5a8:	4798      	blx	r3
+   2b5aa:	1e03      	subs	r3, r0, #0
+   2b5ac:	9301      	str	r3, [sp, #4]
+   2b5ae:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2b5b2:	dbf0      	blt.n	2b596 <MainWindow::record_alarms_states()+0x5a>
+   2b5b4:	f8d4 20b4 	ldr.w	r2, [r4, #180]	@ 0xb4
+   2b5b8:	9901      	ldr	r1, [sp, #4]
+   2b5ba:	fb07 2203 	mla	r2, r7, r3, r2
+   2b5be:	5d52      	ldrb	r2, [r2, r5]
+   2b5c0:	428a      	cmp	r2, r1
+   2b5c2:	dae6      	bge.n	2b592 <MainWindow::record_alarms_states()+0x56>
+   2b5c4:	f10d 096c 	add.w	r9, sp, #108	@ 0x6c
+   2b5c8:	9e02      	ldr	r6, [sp, #8]
+   2b5ca:	9a03      	ldr	r2, [sp, #12]
+   2b5cc:	fa1f fc85 	uxth.w	ip, r5
+   2b5d0:	465b      	mov	r3, fp
+   2b5d2:	2120      	movs	r1, #32
+   2b5d4:	4648      	mov	r0, r9
+   2b5d6:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2b5da:	f04f 0801 	mov.w	r8, #1
+   2b5de:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2b5e2:	4446      	add	r6, r8
+   2b5e4:	f447 3c80 	orr.w	ip, r7, #65536	@ 0x10000
+   2b5e8:	f88d 80ac 	strb.w	r8, [sp, #172]	@ 0xac
+   2b5ec:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2b5f0:	9602      	str	r6, [sp, #8]
+   2b5f2:	f7f9 eb82 	blx	24cf8 <strftime@plt>
+   2b5f6:	4629      	mov	r1, r5
+   2b5f8:	ab23      	add	r3, sp, #140	@ 0x8c
+   2b5fa:	463a      	mov	r2, r7
+   2b5fc:	9804      	ldr	r0, [sp, #16]
+   2b5fe:	f7f9 eaee 	blx	24bdc <printf@plt+0x4>
+   2b602:	f8d4 20b4 	ldr.w	r2, [r4, #180]	@ 0xb4
+   2b606:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2b60a:	a919      	add	r1, sp, #100	@ 0x64
+   2b60c:	fb03 2307 	mla	r3, r3, r7, r2
+   2b610:	9a01      	ldr	r2, [sp, #4]
+   2b612:	555a      	strb	r2, [r3, r5]
+   2b614:	6860      	ldr	r0, [r4, #4]
+   2b616:	6803      	ldr	r3, [r0, #0]
+   2b618:	699b      	ldr	r3, [r3, #24]
+   2b61a:	4798      	blx	r3
+   2b61c:	f8df 05e0 	ldr.w	r0, [pc, #1504]	@ 2bc00 <MainWindow::record_alarms_states()+0x6c4>
+   2b620:	464b      	mov	r3, r9
+   2b622:	4629      	mov	r1, r5
+   2b624:	4478      	add	r0, pc
+   2b626:	463a      	mov	r2, r7
+   2b628:	f7f9 ead8 	blx	24bdc <printf@plt+0x4>
+   2b62c:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2b630:	3501      	adds	r5, #1
+   2b632:	429d      	cmp	r5, r3
+   2b634:	dbb2      	blt.n	2b59c <MainWindow::record_alarms_states()+0x60>
+   2b636:	3701      	adds	r7, #1
+   2b638:	f240 1201 	movw	r2, #257	@ 0x101
+   2b63c:	4297      	cmp	r7, r2
+   2b63e:	d1a4      	bne.n	2b58a <MainWindow::record_alarms_states()+0x4e>
+   2b640:	f8d4 00fc 	ldr.w	r0, [r4, #252]	@ 0xfc
+   2b644:	ab07      	add	r3, sp, #28
+   2b646:	2600      	movs	r6, #0
+   2b648:	f240 1299 	movw	r2, #409	@ 0x199
+   2b64c:	2100      	movs	r1, #0
+   2b64e:	6805      	ldr	r5, [r0, #0]
+   2b650:	9607      	str	r6, [sp, #28]
+   2b652:	69ed      	ldr	r5, [r5, #28]
+   2b654:	47a8      	blx	r5
+   2b656:	4607      	mov	r7, r0
+   2b658:	2800      	cmp	r0, #0
+   2b65a:	f040 82ab 	bne.w	2bbb4 <MainWindow::record_alarms_states()+0x678>
+   2b65e:	eddd 7a07 	vldr	s15, [sp, #28]
+   2b662:	eeb6 8b00 	vmov.f64	d8, #96	@ 0x3f000000  0.5
+   2b666:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   2b66a:	ee70 0b88 	vadd.f64	d16, d16, d8
+   2b66e:	eebd 7be0 	vcvt.s32.f64	s14, d16
+   2b672:	ee17 3a10 	vmov	r3, s14
+   2b676:	2b00      	cmp	r3, #0
+   2b678:	db62      	blt.n	2b740 <MainWindow::record_alarms_states()+0x204>
+   2b67a:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2b67e:	f8df 2584 	ldr.w	r2, [pc, #1412]	@ 2bc04 <MainWindow::record_alarms_states()+0x6c8>
+   2b682:	447a      	add	r2, pc
+   2b684:	9201      	str	r2, [sp, #4]
+   2b686:	2b00      	cmp	r3, #0
+   2b688:	dd4f      	ble.n	2b72a <MainWindow::record_alarms_states()+0x1ee>
+   2b68a:	fa1f fa87 	uxth.w	sl, r7
+   2b68e:	2500      	movs	r5, #0
+   2b690:	f44a 2aa0 	orr.w	sl, sl, #327680	@ 0x50000
+   2b694:	e004      	b.n	2b6a0 <MainWindow::record_alarms_states()+0x164>
+   2b696:	f300 81d8 	bgt.w	2ba4a <MainWindow::record_alarms_states()+0x50e>
+   2b69a:	3501      	adds	r5, #1
+   2b69c:	42ab      	cmp	r3, r5
+   2b69e:	dd42      	ble.n	2b726 <MainWindow::record_alarms_states()+0x1ea>
+   2b6a0:	f8d4 0104 	ldr.w	r0, [r4, #260]	@ 0x104
+   2b6a4:	462a      	mov	r2, r5
+   2b6a6:	4639      	mov	r1, r7
+   2b6a8:	f7f9 ed68 	blx	2517c <modbus::ModbustcpDevice::getProcessAlarm(int, int)@plt>
+   2b6ac:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2b6b0:	1e06      	subs	r6, r0, #0
+   2b6b2:	dbf2      	blt.n	2b69a <MainWindow::record_alarms_states()+0x15e>
+   2b6b4:	f8d4 20b0 	ldr.w	r2, [r4, #176]	@ 0xb0
+   2b6b8:	fb07 2203 	mla	r2, r7, r3, r2
+   2b6bc:	5d52      	ldrb	r2, [r2, r5]
+   2b6be:	42b2      	cmp	r2, r6
+   2b6c0:	dae9      	bge.n	2b696 <MainWindow::record_alarms_states()+0x15a>
+   2b6c2:	f10d 096c 	add.w	r9, sp, #108	@ 0x6c
+   2b6c6:	f8df 2540 	ldr.w	r2, [pc, #1344]	@ 2bc08 <MainWindow::record_alarms_states()+0x6cc>
+   2b6ca:	fa1f fc85 	uxth.w	ip, r5
+   2b6ce:	465b      	mov	r3, fp
+   2b6d0:	447a      	add	r2, pc
+   2b6d2:	2120      	movs	r1, #32
+   2b6d4:	4648      	mov	r0, r9
+   2b6d6:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2b6da:	f04f 0801 	mov.w	r8, #1
+   2b6de:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2b6e2:	f8cd a064 	str.w	sl, [sp, #100]	@ 0x64
+   2b6e6:	f88d 80ac 	strb.w	r8, [sp, #172]	@ 0xac
+   2b6ea:	f7f9 eb06 	blx	24cf8 <strftime@plt>
+   2b6ee:	f8d4 20b0 	ldr.w	r2, [r4, #176]	@ 0xb0
+   2b6f2:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2b6f6:	9902      	ldr	r1, [sp, #8]
+   2b6f8:	fb03 2307 	mla	r3, r3, r7, r2
+   2b6fc:	4441      	add	r1, r8
+   2b6fe:	9102      	str	r1, [sp, #8]
+   2b700:	a919      	add	r1, sp, #100	@ 0x64
+   2b702:	555e      	strb	r6, [r3, r5]
+   2b704:	6860      	ldr	r0, [r4, #4]
+   2b706:	6803      	ldr	r3, [r0, #0]
+   2b708:	699b      	ldr	r3, [r3, #24]
+   2b70a:	4798      	blx	r3
+   2b70c:	f8df 04fc 	ldr.w	r0, [pc, #1276]	@ 2bc0c <MainWindow::record_alarms_states()+0x6d0>
+   2b710:	464b      	mov	r3, r9
+   2b712:	4629      	mov	r1, r5
+   2b714:	4478      	add	r0, pc
+   2b716:	463a      	mov	r2, r7
+   2b718:	f7f9 ea60 	blx	24bdc <printf@plt+0x4>
+   2b71c:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2b720:	3501      	adds	r5, #1
+   2b722:	42ab      	cmp	r3, r5
+   2b724:	dcbc      	bgt.n	2b6a0 <MainWindow::record_alarms_states()+0x164>
+   2b726:	eddd 7a07 	vldr	s15, [sp, #28]
+   2b72a:	3701      	adds	r7, #1
+   2b72c:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   2b730:	ee70 0b88 	vadd.f64	d16, d16, d8
+   2b734:	eebd 7be0 	vcvt.s32.f64	s14, d16
+   2b738:	ee17 2a10 	vmov	r2, s14
+   2b73c:	42ba      	cmp	r2, r7
+   2b73e:	daa2      	bge.n	2b686 <MainWindow::record_alarms_states()+0x14a>
+   2b740:	eeb6 8b00 	vmov.f64	d8, #96	@ 0x3f000000  0.5
+   2b744:	f8df 24c8 	ldr.w	r2, [pc, #1224]	@ 2bc10 <MainWindow::record_alarms_states()+0x6d4>
+   2b748:	f8d4 30cc 	ldr.w	r3, [r4, #204]	@ 0xcc
+   2b74c:	f04f 0a01 	mov.w	sl, #1
+   2b750:	447a      	add	r2, pc
+   2b752:	9204      	str	r2, [sp, #16]
+   2b754:	f8df 24bc 	ldr.w	r2, [pc, #1212]	@ 2bc14 <MainWindow::record_alarms_states()+0x6d8>
+   2b758:	f8cd b00c 	str.w	fp, [sp, #12]
+   2b75c:	46c3      	mov	fp, r8
+   2b75e:	447a      	add	r2, pc
+   2b760:	9201      	str	r2, [sp, #4]
+   2b762:	f8df 24b4 	ldr.w	r2, [pc, #1204]	@ 2bc18 <MainWindow::record_alarms_states()+0x6dc>
+   2b766:	447a      	add	r2, pc
+   2b768:	9205      	str	r2, [sp, #20]
+   2b76a:	2b00      	cmp	r3, #0
+   2b76c:	f50a 7980 	add.w	r9, sl, #256	@ 0x100
+   2b770:	f340 80a8 	ble.w	2b8c4 <MainWindow::record_alarms_states()+0x388>
+   2b774:	2500      	movs	r5, #0
+   2b776:	e02b      	b.n	2b7d0 <MainWindow::record_alarms_states()+0x294>
+   2b778:	fb09 5102 	mla	r1, r9, r2, r5
+   2b77c:	f8d4 00b8 	ldr.w	r0, [r4, #184]	@ 0xb8
+   2b780:	1843      	adds	r3, r0, r1
+   2b782:	f810 c001 	ldrb.w	ip, [r0, r1]
+   2b786:	45b4      	cmp	ip, r6
+   2b788:	bf08      	it	eq
+   2b78a:	1c6f      	addeq	r7, r5, #1
+   2b78c:	d01a      	beq.n	2b7c4 <MainWindow::record_alarms_states()+0x288>
+   2b78e:	3a01      	subs	r2, #1
+   2b790:	1c6f      	adds	r7, r5, #1
+   2b792:	42aa      	cmp	r2, r5
+   2b794:	f8d4 20bc 	ldr.w	r2, [r4, #188]	@ 0xbc
+   2b798:	bfc9      	itett	gt
+   2b79a:	eb02 0087 	addgt.w	r0, r2, r7, lsl #2
+   2b79e:	f8d4 10c0 	ldrle.w	r1, [r4, #192]	@ 0xc0
+   2b7a2:	f852 1027 	ldrgt.w	r1, [r2, r7, lsl #2]
+   2b7a6:	f850 0c04 	ldrgt.w	r0, [r0, #-4]
+   2b7aa:	bfd8      	it	le
+   2b7ac:	f852 0025 	ldrle.w	r0, [r2, r5, lsl #2]
+   2b7b0:	eba1 0800 	sub.w	r8, r1, r0
+   2b7b4:	45c4      	cmp	ip, r8
+   2b7b6:	f2c0 8174 	blt.w	2baa2 <MainWindow::record_alarms_states()+0x566>
+   2b7ba:	45b0      	cmp	r8, r6
+   2b7bc:	bfc8      	it	gt
+   2b7be:	ea4f 0b85 	movgt.w	fp, r5, lsl #2
+   2b7c2:	dc4f      	bgt.n	2b864 <MainWindow::record_alarms_states()+0x328>
+   2b7c4:	701e      	strb	r6, [r3, #0]
+   2b7c6:	f8d4 30cc 	ldr.w	r3, [r4, #204]	@ 0xcc
+   2b7ca:	42bb      	cmp	r3, r7
+   2b7cc:	463d      	mov	r5, r7
+   2b7ce:	dd79      	ble.n	2b8c4 <MainWindow::record_alarms_states()+0x388>
+   2b7d0:	2d01      	cmp	r5, #1
+   2b7d2:	bfc8      	it	gt
+   2b7d4:	1c6f      	addgt	r7, r5, #1
+   2b7d6:	dcf8      	bgt.n	2b7ca <MainWindow::record_alarms_states()+0x28e>
+   2b7d8:	f8d4 00fc 	ldr.w	r0, [r4, #252]	@ 0xfc
+   2b7dc:	462a      	mov	r2, r5
+   2b7de:	4649      	mov	r1, r9
+   2b7e0:	6803      	ldr	r3, [r0, #0]
+   2b7e2:	695b      	ldr	r3, [r3, #20]
+   2b7e4:	4798      	blx	r3
+   2b7e6:	1e06      	subs	r6, r0, #0
+   2b7e8:	bfbc      	itt	lt
+   2b7ea:	1c6f      	addlt	r7, r5, #1
+   2b7ec:	f8d4 30cc 	ldrlt.w	r3, [r4, #204]	@ 0xcc
+   2b7f0:	dbeb      	blt.n	2b7ca <MainWindow::record_alarms_states()+0x28e>
+   2b7f2:	eddd 7a07 	vldr	s15, [sp, #28]
+   2b7f6:	f8d4 20cc 	ldr.w	r2, [r4, #204]	@ 0xcc
+   2b7fa:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   2b7fe:	ee70 0b88 	vadd.f64	d16, d16, d8
+   2b802:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   2b806:	ee17 3a90 	vmov	r3, s15
+   2b80a:	4553      	cmp	r3, sl
+   2b80c:	dab4      	bge.n	2b778 <MainWindow::record_alarms_states()+0x23c>
+   2b80e:	fb02 5209 	mla	r2, r2, r9, r5
+   2b812:	f8d4 10b8 	ldr.w	r1, [r4, #184]	@ 0xb8
+   2b816:	188b      	adds	r3, r1, r2
+   2b818:	5c8a      	ldrb	r2, [r1, r2]
+   2b81a:	2aff      	cmp	r2, #255	@ 0xff
+   2b81c:	bf08      	it	eq
+   2b81e:	1c6f      	addeq	r7, r5, #1
+   2b820:	d049      	beq.n	2b8b6 <MainWindow::record_alarms_states()+0x37a>
+   2b822:	f8d4 20bc 	ldr.w	r2, [r4, #188]	@ 0xbc
+   2b826:	1c6f      	adds	r7, r5, #1
+   2b828:	f04f 0800 	mov.w	r8, #0
+   2b82c:	f852 2025 	ldr.w	r2, [r2, r5, lsl #2]
+   2b830:	2100      	movs	r1, #0
+   2b832:	f88d 10ac 	strb.w	r1, [sp, #172]	@ 0xac
+   2b836:	ea4f 0b85 	mov.w	fp, r5, lsl #2
+   2b83a:	7819      	ldrb	r1, [r3, #0]
+   2b83c:	f8d4 30c0 	ldr.w	r3, [r4, #192]	@ 0xc0
+   2b840:	4411      	add	r1, r2
+   2b842:	428b      	cmp	r3, r1
+   2b844:	bfac      	ite	ge
+   2b846:	2300      	movge	r3, #0
+   2b848:	2301      	movlt	r3, #1
+   2b84a:	ea53 73d1 	orrs.w	r3, r3, r1, lsr #31
+   2b84e:	f000 812f 	beq.w	2bab0 <MainWindow::record_alarms_states()+0x574>
+   2b852:	9801      	ldr	r0, [sp, #4]
+   2b854:	f7f9 e9c2 	blx	24bdc <printf@plt+0x4>
+   2b858:	f1b8 0f00 	cmp.w	r8, #0
+   2b85c:	f000 81af 	beq.w	2bbbe <MainWindow::record_alarms_states()+0x682>
+   2b860:	f8d4 20bc 	ldr.w	r2, [r4, #188]	@ 0xbc
+   2b864:	f852 100b 	ldr.w	r1, [r2, fp]
+   2b868:	2201      	movs	r2, #1
+   2b86a:	f8d4 30c0 	ldr.w	r3, [r4, #192]	@ 0xc0
+   2b86e:	4431      	add	r1, r6
+   2b870:	f88d 20ac 	strb.w	r2, [sp, #172]	@ 0xac
+   2b874:	428b      	cmp	r3, r1
+   2b876:	bfac      	ite	ge
+   2b878:	2300      	movge	r3, #0
+   2b87a:	2301      	movlt	r3, #1
+   2b87c:	ea53 73d1 	orrs.w	r3, r3, r1, lsr #31
+   2b880:	f000 812c 	beq.w	2badc <MainWindow::record_alarms_states()+0x5a0>
+   2b884:	48e5      	ldr	r0, [pc, #916]	@ (2bc1c <MainWindow::record_alarms_states()+0x6e0>)
+   2b886:	4478      	add	r0, pc
+   2b888:	f7f9 e9a8 	blx	24bdc <printf@plt+0x4>
+   2b88c:	eddd 7a07 	vldr	s15, [sp, #28]
+   2b890:	f8d4 20cc 	ldr.w	r2, [r4, #204]	@ 0xcc
+   2b894:	f8d4 30b8 	ldr.w	r3, [r4, #184]	@ 0xb8
+   2b898:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   2b89c:	fb02 5509 	mla	r5, r2, r9, r5
+   2b8a0:	442b      	add	r3, r5
+   2b8a2:	ee70 0b88 	vadd.f64	d16, d16, d8
+   2b8a6:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   2b8aa:	ee17 2a90 	vmov	r2, s15
+   2b8ae:	f04f 0b01 	mov.w	fp, #1
+   2b8b2:	4592      	cmp	sl, r2
+   2b8b4:	dd86      	ble.n	2b7c4 <MainWindow::record_alarms_states()+0x288>
+   2b8b6:	22ff      	movs	r2, #255	@ 0xff
+   2b8b8:	701a      	strb	r2, [r3, #0]
+   2b8ba:	f8d4 30cc 	ldr.w	r3, [r4, #204]	@ 0xcc
+   2b8be:	463d      	mov	r5, r7
+   2b8c0:	42bb      	cmp	r3, r7
+   2b8c2:	dc85      	bgt.n	2b7d0 <MainWindow::record_alarms_states()+0x294>
+   2b8c4:	f10a 0a01 	add.w	sl, sl, #1
+   2b8c8:	f240 1201 	movw	r2, #257	@ 0x101
+   2b8cc:	4592      	cmp	sl, r2
+   2b8ce:	f47f af4c 	bne.w	2b76a <MainWindow::record_alarms_states()+0x22e>
+   2b8d2:	46d8      	mov	r8, fp
+   2b8d4:	f8dd b00c 	ldr.w	fp, [sp, #12]
+   2b8d8:	ab0a      	add	r3, sp, #40	@ 0x28
+   2b8da:	f8d4 0108 	ldr.w	r0, [r4, #264]	@ 0x108
+   2b8de:	aa08      	add	r2, sp, #32
+   2b8e0:	2109      	movs	r1, #9
+   2b8e2:	461d      	mov	r5, r3
+   2b8e4:	9303      	str	r3, [sp, #12]
+   2b8e6:	2300      	movs	r3, #0
+   2b8e8:	e9cd 5308 	strd	r5, r3, [sp, #32]
+   2b8ec:	f88d 3028 	strb.w	r3, [sp, #40]	@ 0x28
+   2b8f0:	f004 fb7e 	bl	2fff0 <MonitorData::get(int, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >*)>
+   2b8f4:	4bca      	ldr	r3, [pc, #808]	@ (2bc20 <MainWindow::record_alarms_states()+0x6e4>)
+   2b8f6:	2100      	movs	r1, #0
+   2b8f8:	9808      	ldr	r0, [sp, #32]
+   2b8fa:	220a      	movs	r2, #10
+   2b8fc:	447b      	add	r3, pc
+   2b8fe:	460f      	mov	r7, r1
+   2b900:	9301      	str	r3, [sp, #4]
+   2b902:	f7f9 e89e 	blx	24a40 <strtol@plt>
+   2b906:	f8df 931c 	ldr.w	r9, [pc, #796]	@ 2bc24 <MainWindow::record_alarms_states()+0x6e8>
+   2b90a:	44f9      	add	r9, pc
+   2b90c:	4682      	mov	sl, r0
+   2b90e:	b94f      	cbnz	r7, 2b924 <MainWindow::record_alarms_states()+0x3e8>
+   2b910:	f1ba 0f00 	cmp.w	sl, #0
+   2b914:	bf18      	it	ne
+   2b916:	f1ba 0f03 	cmpne.w	sl, #3
+   2b91a:	f000 810e 	beq.w	2bb3a <MainWindow::record_alarms_states()+0x5fe>
+   2b91e:	3701      	adds	r7, #1
+   2b920:	2f00      	cmp	r7, #0
+   2b922:	d0f5      	beq.n	2b910 <MainWindow::record_alarms_states()+0x3d4>
+   2b924:	f8d4 30e4 	ldr.w	r3, [r4, #228]	@ 0xe4
+   2b928:	2b00      	cmp	r3, #0
+   2b92a:	dd42      	ble.n	2b9b2 <MainWindow::record_alarms_states()+0x476>
+   2b92c:	2500      	movs	r5, #0
+   2b92e:	e004      	b.n	2b93a <MainWindow::record_alarms_states()+0x3fe>
+   2b930:	f300 80ea 	bgt.w	2bb08 <MainWindow::record_alarms_states()+0x5cc>
+   2b934:	3501      	adds	r5, #1
+   2b936:	429d      	cmp	r5, r3
+   2b938:	da3b      	bge.n	2b9b2 <MainWindow::record_alarms_states()+0x476>
+   2b93a:	f8d4 00f8 	ldr.w	r0, [r4, #248]	@ 0xf8
+   2b93e:	462a      	mov	r2, r5
+   2b940:	4639      	mov	r1, r7
+   2b942:	6803      	ldr	r3, [r0, #0]
+   2b944:	699b      	ldr	r3, [r3, #24]
+   2b946:	4798      	blx	r3
+   2b948:	1e06      	subs	r6, r0, #0
+   2b94a:	f8d4 30e4 	ldr.w	r3, [r4, #228]	@ 0xe4
+   2b94e:	dbf1      	blt.n	2b934 <MainWindow::record_alarms_states()+0x3f8>
+   2b950:	f8d4 20d4 	ldr.w	r2, [r4, #212]	@ 0xd4
+   2b954:	fb07 2203 	mla	r2, r7, r3, r2
+   2b958:	5d52      	ldrb	r2, [r2, r5]
+   2b95a:	42b2      	cmp	r2, r6
+   2b95c:	dae8      	bge.n	2b930 <MainWindow::record_alarms_states()+0x3f4>
+   2b95e:	465b      	mov	r3, fp
+   2b960:	464a      	mov	r2, r9
+   2b962:	2120      	movs	r1, #32
+   2b964:	fa1f fc85 	uxth.w	ip, r5
+   2b968:	a81b      	add	r0, sp, #108	@ 0x6c
+   2b96a:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2b96e:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2b972:	f04f 0c01 	mov.w	ip, #1
+   2b976:	f88d c0ac 	strb.w	ip, [sp, #172]	@ 0xac
+   2b97a:	f447 3c00 	orr.w	ip, r7, #131072	@ 0x20000
+   2b97e:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2b982:	f7f9 e9ba 	blx	24cf8 <strftime@plt>
+   2b986:	f8d4 30e4 	ldr.w	r3, [r4, #228]	@ 0xe4
+   2b98a:	f8d4 20d4 	ldr.w	r2, [r4, #212]	@ 0xd4
+   2b98e:	9902      	ldr	r1, [sp, #8]
+   2b990:	3101      	adds	r1, #1
+   2b992:	9102      	str	r1, [sp, #8]
+   2b994:	fb03 2307 	mla	r3, r3, r7, r2
+   2b998:	a919      	add	r1, sp, #100	@ 0x64
+   2b99a:	555e      	strb	r6, [r3, r5]
+   2b99c:	6860      	ldr	r0, [r4, #4]
+   2b99e:	6803      	ldr	r3, [r0, #0]
+   2b9a0:	699b      	ldr	r3, [r3, #24]
+   2b9a2:	4798      	blx	r3
+   2b9a4:	f8d4 30e4 	ldr.w	r3, [r4, #228]	@ 0xe4
+   2b9a8:	3501      	adds	r5, #1
+   2b9aa:	f04f 0801 	mov.w	r8, #1
+   2b9ae:	429d      	cmp	r5, r3
+   2b9b0:	dbc3      	blt.n	2b93a <MainWindow::record_alarms_states()+0x3fe>
+   2b9b2:	2f14      	cmp	r7, #20
+   2b9b4:	d1b3      	bne.n	2b91e <MainWindow::record_alarms_states()+0x3e2>
+   2b9b6:	f1b8 0f00 	cmp.w	r8, #0
+   2b9ba:	d003      	beq.n	2b9c4 <MainWindow::record_alarms_states()+0x488>
+   2b9bc:	6860      	ldr	r0, [r4, #4]
+   2b9be:	6803      	ldr	r3, [r0, #0]
+   2b9c0:	68db      	ldr	r3, [r3, #12]
+   2b9c2:	4798      	blx	r3
+   2b9c4:	9b02      	ldr	r3, [sp, #8]
+   2b9c6:	2b00      	cmp	r3, #0
+   2b9c8:	f040 80e6 	bne.w	2bb98 <MainWindow::record_alarms_states()+0x65c>
+   2b9cc:	9808      	ldr	r0, [sp, #32]
+   2b9ce:	9b03      	ldr	r3, [sp, #12]
+   2b9d0:	4298      	cmp	r0, r3
+   2b9d2:	d001      	beq.n	2b9d8 <MainWindow::record_alarms_states()+0x49c>
+   2b9d4:	f7f9 e984 	blx	24ce0 <operator delete(void*)@plt>
+   2b9d8:	b02d      	add	sp, #180	@ 0xb4
+   2b9da:	ecbd 8b02 	vpop	{d8}
+   2b9de:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   2b9e2:	f10d 098c 	add.w	r9, sp, #140	@ 0x8c
+   2b9e6:	9a05      	ldr	r2, [sp, #20]
+   2b9e8:	465b      	mov	r3, fp
+   2b9ea:	2120      	movs	r1, #32
+   2b9ec:	fa1f fc85 	uxth.w	ip, r5
+   2b9f0:	4648      	mov	r0, r9
+   2b9f2:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2b9f6:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2b9fa:	f04f 0c00 	mov.w	ip, #0
+   2b9fe:	f88d c0ac 	strb.w	ip, [sp, #172]	@ 0xac
+   2ba02:	f447 3c80 	orr.w	ip, r7, #65536	@ 0x10000
+   2ba06:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2ba0a:	f7f9 e976 	blx	24cf8 <strftime@plt>
+   2ba0e:	464b      	mov	r3, r9
+   2ba10:	463a      	mov	r2, r7
+   2ba12:	4629      	mov	r1, r5
+   2ba14:	4650      	mov	r0, sl
+   2ba16:	f04f 0801 	mov.w	r8, #1
+   2ba1a:	f7f9 e8e0 	blx	24bdc <printf@plt+0x4>
+   2ba1e:	f8d4 20b4 	ldr.w	r2, [r4, #180]	@ 0xb4
+   2ba22:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2ba26:	a919      	add	r1, sp, #100	@ 0x64
+   2ba28:	fb03 2307 	mla	r3, r3, r7, r2
+   2ba2c:	9a01      	ldr	r2, [sp, #4]
+   2ba2e:	555a      	strb	r2, [r3, r5]
+   2ba30:	6860      	ldr	r0, [r4, #4]
+   2ba32:	6803      	ldr	r3, [r0, #0]
+   2ba34:	699b      	ldr	r3, [r3, #24]
+   2ba36:	4798      	blx	r3
+   2ba38:	464b      	mov	r3, r9
+   2ba3a:	463a      	mov	r2, r7
+   2ba3c:	4629      	mov	r1, r5
+   2ba3e:	4650      	mov	r0, sl
+   2ba40:	f7f9 e8cc 	blx	24bdc <printf@plt+0x4>
+   2ba44:	f8d4 30c8 	ldr.w	r3, [r4, #200]	@ 0xc8
+   2ba48:	e5a5      	b.n	2b596 <MainWindow::record_alarms_states()+0x5a>
+   2ba4a:	f10d 098c 	add.w	r9, sp, #140	@ 0x8c
+   2ba4e:	9a01      	ldr	r2, [sp, #4]
+   2ba50:	465b      	mov	r3, fp
+   2ba52:	2120      	movs	r1, #32
+   2ba54:	fa1f fc85 	uxth.w	ip, r5
+   2ba58:	4648      	mov	r0, r9
+   2ba5a:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2ba5e:	f8cd a064 	str.w	sl, [sp, #100]	@ 0x64
+   2ba62:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2ba66:	f04f 0c00 	mov.w	ip, #0
+   2ba6a:	f88d c0ac 	strb.w	ip, [sp, #172]	@ 0xac
+   2ba6e:	f7f9 e944 	blx	24cf8 <strftime@plt>
+   2ba72:	f8d4 20b0 	ldr.w	r2, [r4, #176]	@ 0xb0
+   2ba76:	a919      	add	r1, sp, #100	@ 0x64
+   2ba78:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2ba7c:	f04f 0801 	mov.w	r8, #1
+   2ba80:	fb03 2307 	mla	r3, r3, r7, r2
+   2ba84:	555e      	strb	r6, [r3, r5]
+   2ba86:	6860      	ldr	r0, [r4, #4]
+   2ba88:	6803      	ldr	r3, [r0, #0]
+   2ba8a:	699b      	ldr	r3, [r3, #24]
+   2ba8c:	4798      	blx	r3
+   2ba8e:	4866      	ldr	r0, [pc, #408]	@ (2bc28 <MainWindow::record_alarms_states()+0x6ec>)
+   2ba90:	464b      	mov	r3, r9
+   2ba92:	463a      	mov	r2, r7
+   2ba94:	4478      	add	r0, pc
+   2ba96:	4629      	mov	r1, r5
+   2ba98:	f7f9 e8a0 	blx	24bdc <printf@plt+0x4>
+   2ba9c:	f8d4 30c4 	ldr.w	r3, [r4, #196]	@ 0xc4
+   2baa0:	e5fb      	b.n	2b69a <MainWindow::record_alarms_states()+0x15e>
+   2baa2:	45b0      	cmp	r8, r6
+   2baa4:	bfd4      	ite	le
+   2baa6:	f04f 0800 	movle.w	r8, #0
+   2baaa:	f04f 0801 	movgt.w	r8, #1
+   2baae:	e6bd      	b.n	2b82c <MainWindow::record_alarms_states()+0x2f0>
+   2bab0:	e9dd 3203 	ldrd	r3, r2, [sp, #12]
+   2bab4:	fa1f fc81 	uxth.w	ip, r1
+   2bab8:	a823      	add	r0, sp, #140	@ 0x8c
+   2baba:	2120      	movs	r1, #32
+   2babc:	f44c 3c00 	orr.w	ip, ip, #131072	@ 0x20000
+   2bac0:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2bac4:	f449 3c80 	orr.w	ip, r9, #65536	@ 0x10000
+   2bac8:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2bacc:	f7f9 e914 	blx	24cf8 <strftime@plt>
+   2bad0:	6860      	ldr	r0, [r4, #4]
+   2bad2:	a919      	add	r1, sp, #100	@ 0x64
+   2bad4:	6803      	ldr	r3, [r0, #0]
+   2bad6:	699b      	ldr	r3, [r3, #24]
+   2bad8:	4798      	blx	r3
+   2bada:	e6bd      	b.n	2b858 <MainWindow::record_alarms_states()+0x31c>
+   2badc:	9b03      	ldr	r3, [sp, #12]
+   2bade:	fa1f fc81 	uxth.w	ip, r1
+   2bae2:	9a05      	ldr	r2, [sp, #20]
+   2bae4:	a81b      	add	r0, sp, #108	@ 0x6c
+   2bae6:	2120      	movs	r1, #32
+   2bae8:	f44c 3c00 	orr.w	ip, ip, #131072	@ 0x20000
+   2baec:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2baf0:	f449 3c80 	orr.w	ip, r9, #65536	@ 0x10000
+   2baf4:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2baf8:	f7f9 e8fe 	blx	24cf8 <strftime@plt>
+   2bafc:	6860      	ldr	r0, [r4, #4]
+   2bafe:	a919      	add	r1, sp, #100	@ 0x64
+   2bb00:	6803      	ldr	r3, [r0, #0]
+   2bb02:	699b      	ldr	r3, [r3, #24]
+   2bb04:	4798      	blx	r3
+   2bb06:	e6c1      	b.n	2b88c <MainWindow::record_alarms_states()+0x350>
+   2bb08:	9a01      	ldr	r2, [sp, #4]
+   2bb0a:	465b      	mov	r3, fp
+   2bb0c:	fa1f fc85 	uxth.w	ip, r5
+   2bb10:	a823      	add	r0, sp, #140	@ 0x8c
+   2bb12:	2120      	movs	r1, #32
+   2bb14:	f44c 3c80 	orr.w	ip, ip, #65536	@ 0x10000
+   2bb18:	f04f 0e00 	mov.w	lr, #0
+   2bb1c:	f8cd c068 	str.w	ip, [sp, #104]	@ 0x68
+   2bb20:	f88d e0ac 	strb.w	lr, [sp, #172]	@ 0xac
+   2bb24:	f447 3c00 	orr.w	ip, r7, #131072	@ 0x20000
+   2bb28:	f8cd c064 	str.w	ip, [sp, #100]	@ 0x64
+   2bb2c:	f7f9 e8e4 	blx	24cf8 <strftime@plt>
+   2bb30:	f8d4 30e4 	ldr.w	r3, [r4, #228]	@ 0xe4
+   2bb34:	f8d4 20d4 	ldr.w	r2, [r4, #212]	@ 0xd4
+   2bb38:	e72c      	b.n	2b994 <MainWindow::record_alarms_states()+0x458>
+   2bb3a:	f004 fafd 	bl	30138 <MonitorData::getAcLib()>
+   2bb3e:	2801      	cmp	r0, #1
+   2bb40:	4605      	mov	r5, r0
+   2bb42:	d021      	beq.n	2bb88 <MainWindow::record_alarms_states()+0x64c>
+   2bb44:	b9d8      	cbnz	r0, 2bb7e <MainWindow::record_alarms_states()+0x642>
+   2bb46:	f8d4 00f8 	ldr.w	r0, [r4, #248]	@ 0xf8
+   2bb4a:	2205      	movs	r2, #5
+   2bb4c:	4629      	mov	r1, r5
+   2bb4e:	6803      	ldr	r3, [r0, #0]
+   2bb50:	695b      	ldr	r3, [r3, #20]
+   2bb52:	4798      	blx	r3
+   2bb54:	4601      	mov	r1, r0
+   2bb56:	b190      	cbz	r0, 2bb7e <MainWindow::record_alarms_states()+0x642>
+   2bb58:	2801      	cmp	r0, #1
+   2bb5a:	f47f aee0 	bne.w	2b91e <MainWindow::record_alarms_states()+0x3e2>
+   2bb5e:	200a      	movs	r0, #10
+   2bb60:	f027 fd92 	bl	53688 <Gpio::ioctl(int, bool)>
+   2bb64:	2d01      	cmp	r5, #1
+   2bb66:	f47f aeda 	bne.w	2b91e <MainWindow::record_alarms_states()+0x3e2>
+   2bb6a:	f8d4 00f8 	ldr.w	r0, [r4, #248]	@ 0xf8
+   2bb6e:	2200      	movs	r2, #0
+   2bb70:	4611      	mov	r1, r2
+   2bb72:	6803      	ldr	r3, [r0, #0]
+   2bb74:	695b      	ldr	r3, [r3, #20]
+   2bb76:	4798      	blx	r3
+   2bb78:	2801      	cmp	r0, #1
+   2bb7a:	f47f aed0 	bne.w	2b91e <MainWindow::record_alarms_states()+0x3e2>
+   2bb7e:	2100      	movs	r1, #0
+   2bb80:	200a      	movs	r0, #10
+   2bb82:	f027 fd81 	bl	53688 <Gpio::ioctl(int, bool)>
+   2bb86:	e6ca      	b.n	2b91e <MainWindow::record_alarms_states()+0x3e2>
+   2bb88:	f8d4 00f8 	ldr.w	r0, [r4, #248]	@ 0xf8
+   2bb8c:	2206      	movs	r2, #6
+   2bb8e:	2100      	movs	r1, #0
+   2bb90:	6803      	ldr	r3, [r0, #0]
+   2bb92:	695b      	ldr	r3, [r3, #20]
+   2bb94:	4798      	blx	r3
+   2bb96:	e7dd      	b.n	2bb54 <MainWindow::record_alarms_states()+0x618>
+   2bb98:	2301      	movs	r3, #1
+   2bb9a:	f8d4 0c00 	ldr.w	r0, [r4, #3072]	@ 0xc00
+   2bb9e:	f884 3115 	strb.w	r3, [r4, #277]	@ 0x115
+   2bba2:	f884 3116 	strb.w	r3, [r4, #278]	@ 0x116
+   2bba6:	f007 fd65 	bl	33674 <DwinDisplay::clearBuzzClearFlag()>
+   2bbaa:	f8d4 0158 	ldr.w	r0, [r4, #344]	@ 0x158
+   2bbae:	f7f9 ebac 	blx	25308 <net::NetManager::clearBeepSilenceFlag()@plt>
+   2bbb2:	e70b      	b.n	2b9cc <MainWindow::record_alarms_states()+0x490>
+   2bbb4:	481d      	ldr	r0, [pc, #116]	@ (2bc2c <MainWindow::record_alarms_states()+0x6f0>)
+   2bbb6:	4478      	add	r0, pc
+   2bbb8:	f7f9 e842 	blx	24c40 <puts@plt>
+   2bbbc:	e68c      	b.n	2b8d8 <MainWindow::record_alarms_states()+0x39c>
+   2bbbe:	eddd 7a07 	vldr	s15, [sp, #28]
+   2bbc2:	f8d4 20cc 	ldr.w	r2, [r4, #204]	@ 0xcc
+   2bbc6:	f8d4 30b8 	ldr.w	r3, [r4, #184]	@ 0xb8
+   2bbca:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   2bbce:	fb02 5209 	mla	r2, r2, r9, r5
+   2bbd2:	4413      	add	r3, r2
+   2bbd4:	ee70 0b88 	vadd.f64	d16, d16, d8
+   2bbd8:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   2bbdc:	e665      	b.n	2b8aa <MainWindow::record_alarms_states()+0x36e>
+   2bbde:	9808      	ldr	r0, [sp, #32]
+   2bbe0:	9b03      	ldr	r3, [sp, #12]
+   2bbe2:	4298      	cmp	r0, r3
+   2bbe4:	d001      	beq.n	2bbea <MainWindow::record_alarms_states()+0x6ae>
+   2bbe6:	f7f9 e87c 	blx	24ce0 <operator delete(void*)@plt>
+   2bbea:	f7f9 ecf4 	blx	255d4 <__cxa_end_cleanup@plt>
+   2bbee:	bf00      	nop
+   2bbf0:	00029136 	.word	0x00029136
+   2bbf4:	00029106 	.word	0x00029106
+   2bbf8:	000290f2 	.word	0x000290f2
+   2bbfc:	000290fe 	.word	0x000290fe
+   2bc00:	00029078 	.word	0x00029078
+   2bc04:	00028fee 	.word	0x00028fee
+   2bc08:	00028fa0 	.word	0x00028fa0
+   2bc0c:	00028f9c 	.word	0x00028f9c
+   2bc10:	00028f20 	.word	0x00028f20
+   2bc14:	00028f7a 	.word	0x00028f7a
+   2bc18:	00028f0a 	.word	0x00028f0a
+   2bc1c:	00028e82 	.word	0x00028e82
+   2bc20:	00028d74 	.word	0x00028d74
+   2bc24:	00028d66 	.word	0x00028d66
+   2bc28:	00028c30 	.word	0x00028c30
+   2bc2c:	00028b82 	.word	0x00028b82

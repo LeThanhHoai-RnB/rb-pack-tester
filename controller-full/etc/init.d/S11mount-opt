@@ -1,0 +1,62 @@
+#!/bin/sh
+#
+# mount /dev/mtdblock6 of nandflash in /opt directory
+# 
+
+start() {
+     echo -n "Start mount /opt: "
+     #ubiattach /dev/ubi_ctrl -m 6 -d 1 &&
+     #mount -t ubifs ubi1_0 /opt
+     mount -o loop /dev/mmcblk1p5 /opt
+
+     if [ $? == 0 ]; then
+         echo "Mount /opt ok"
+     else
+         #echo "flash_erase /dev/mtd6"
+         #ubidetach -p /dev/mtd6 
+         #flash_erase /dev/mtd6 0 0
+         #ubiformat /dev/mtd6
+         #ubiattach /dev/ubi_ctrl -m 6 -d 1 
+         #ubimkvol /dev/ubi1 -N opt -m
+         #mount -t ubifs ubi1_0 /opt
+	echo "flash_erase /dev/mmcblk1p5"
+	mkfs.ext4 /dev/mmcblk1p5
+	e2fsck -f /dev/mmcblk1p5
+	resize2fs /dev/mmcblk1p5
+	mount -o loop /dev/mmcblk1p5 /opt
+     fi    
+
+
+    if [ ! -d "/opt/corefile" ]; then 
+       mkdir /opt/corefile
+       echo "create /opt/corefile"
+    fi
+
+}
+stop() {
+     echo -n "Unmount /opt: "
+     umount /opt
+     #ubidetach -p /dev/mtd6
+     echo "Unmount /opt OK"
+}
+restart() {
+     stop
+     start
+}
+
+case "$1" in
+  start)
+     start
+     ;;
+  stop)
+     stop
+     ;;
+  restart|reload)
+     restart
+     ;;
+  *)
+     echo "Usage: $0 {start|stop|restart}"
+     exit 1
+esac
+
+exit $?

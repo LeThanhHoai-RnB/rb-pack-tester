@@ -1,0 +1,57 @@
+﻿��INFO  Using log config file: jar:file:/C:/Users/h/Desktop/A9-KHAO-SAT-TONG-HOP/tools/ghidra/Ghidra/Framework/Generic/lib/Generic.jar!/generic.log4j.xml (LoggingInitialization)  
+INFO  Using log file: C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-home\settings\ghidra\ghidra_12.2_PUBLIC\application.log (LoggingInitialization)  
+INFO  Loading user preferences: C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-home\settings\ghidra\ghidra_12.2_PUBLIC\preferences (Preferences)  
+INFO  Searching for classes... (ClassSearcher)  
+INFO  Class search complete (1324 ms) (ClassSearcher)  
+INFO  Initializing SSL Context (DefaultSSLContextInitializer)  
+INFO  Initializing Random Number Generator... (SecureRandomFactory)  
+INFO  Random Number Generator initialization complete: SHA1PRNG (SecureRandomFactory)  
+WARN  OS Truststore load failed: java.security.KeyStoreException: error 5, Access is denied.
+ (DefaultTrustManagerFactory)  
+INFO  Loaded 117 trusted CA certificates from the Java default trust store. (DefaultTrustManagerFactory)  
+INFO  Headless startup complete (3175 ms) (AnalyzeHeadless)  
+INFO  Class searcher loaded 60 extension points (19 false positives) (ClassSearcher)  
+INFO  HEADLESS Script Paths:
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\GnuDemangler\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Processors\Atmel\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\Swift\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Processors\DATA\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\Decompiler\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\BytePatterns\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\FunctionID\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Debug\Debugger-rmi-trace\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Debug\Debugger\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\Base\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\PyGhidra\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\VersionTracking\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\FileFormats\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Processors\JVM\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\MicrosoftCodeAnalyzer\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\WildcardAssembler\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\SystemEmulation\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Processors\PIC\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\PDB\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\BSim\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Processors\8051\ghidra_scripts
+    C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\tools\ghidra\Ghidra\Features\DecompilerDependent\ghidra_scripts (HeadlessAnalyzer)  
+INFO  HEADLESS: execution starts (HeadlessAnalyzer)  
+INFO  Opening existing project: C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-project\sinexcel (HeadlessAnalyzer)  
+INFO  Opening project: C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-project\sinexcel (HeadlessProject)  
+INFO  REPORT: Processing project file: /libnet.so (HeadlessAnalyzer)  
+INFO  REPORT: Execute script: DumpDecompAddr.java '1c9b8' '157d0' '15ad0' '1dc0c' '1c0d4' '1ad44' '1b460' '1b7bc' '1b9cc' '1b328' '1b3a4' '1c350'  (HeadlessAnalyzer)  
+INFO  SCRIPT: C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\scratchpad-re-protocol\ghidra-scripts\DumpDecompAddr.java (HeadlessAnalyzer)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c9b8 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 157d0 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 15ad0 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1dc0c (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c0d4 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1ad44 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b460 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b7bc (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b9cc (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b328 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b3a4 (GhidraScript)  
+INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c350 (GhidraScript)  
+INFO  REPORT: Save succeeded for processed file: /libnet.so (HeadlessAnalyzer)  
+

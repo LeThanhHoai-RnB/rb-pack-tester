@@ -1,0 +1,85 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libmodbus.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0004a484 <modbus::BtProcess::startPreparation(bool)>:
+   4a484:	b901      	cbnz	r1, 4a488 <modbus::BtProcess::startPreparation(bool)+0x4>
+   4a486:	4770      	bx	lr
+   4a488:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+   4a48c:	f500 231b 	add.w	r3, r0, #634880	@ 0x9b000
+   4a490:	f603 22b8 	addw	r2, r3, #2744	@ 0xab8
+   4a494:	4605      	mov	r5, r0
+   4a496:	f500 2740 	add.w	r7, r0, #786432	@ 0xc0000
+   4a49a:	f503 632b 	add.w	r3, r3, #2736	@ 0xab0
+   4a49e:	e9d2 0100 	ldrd	r0, r1, [r2]
+   4a4a2:	f607 2238 	addw	r2, r7, #2616	@ 0xa38
+   4a4a6:	f642 0ca8 	movw	ip, #10408	@ 0x28a8
+   4a4aa:	2400      	movs	r4, #0
+   4a4ac:	f04f 0800 	mov.w	r8, #0
+   4a4b0:	f04f 0900 	mov.w	r9, #0
+   4a4b4:	e9c3 0100 	strd	r0, r1, [r3]
+   4a4b8:	f505 211c 	add.w	r1, r5, #638976	@ 0x9c000
+   4a4bc:	e9d5 035b 	ldrd	r0, r3, [r5, #364]	@ 0x16c
+   4a4c0:	efc0 0010 	vmov.i32	d16, #0	@ 0x00000000
+   4a4c4:	f8c5 4180 	str.w	r4, [r5, #384]	@ 0x180
+   4a4c8:	f24a 0608 	movw	r6, #40968	@ 0xa008
+   4a4cc:	e9c5 035d 	strd	r0, r3, [r5, #372]	@ 0x174
+   4a4d0:	f505 233f 	add.w	r3, r5, #782336	@ 0xbf000
+   4a4d4:	e9c2 8900 	strd	r8, r9, [r2]
+   4a4d8:	2201      	movs	r2, #1
+   4a4da:	f8c3 432c 	str.w	r4, [r3, #812]	@ 0x32c
+   4a4de:	f8c3 4330 	str.w	r4, [r3, #816]	@ 0x330
+   4a4e2:	f8c3 4334 	str.w	r4, [r3, #820]	@ 0x334
+   4a4e6:	f845 200c 	str.w	r2, [r5, ip]
+   4a4ea:	f642 0ca4 	movw	ip, #10404	@ 0x28a4
+   4a4ee:	f845 200c 	str.w	r2, [r5, ip]
+   4a4f2:	f642 0cac 	movw	ip, #10412	@ 0x28ac
+   4a4f6:	f845 200c 	str.w	r2, [r5, ip]
+   4a4fa:	f8c3 2384 	str.w	r2, [r3, #900]	@ 0x384
+   4a4fe:	f8c7 22c0 	str.w	r2, [r7, #704]	@ 0x2c0
+   4a502:	f8c7 22d0 	str.w	r2, [r7, #720]	@ 0x2d0
+   4a506:	f649 57c8 	movw	r7, #40392	@ 0x9dc8
+   4a50a:	f881 2427 	strb.w	r2, [r1, #1063]	@ 0x427
+   4a50e:	f881 4428 	strb.w	r4, [r1, #1064]	@ 0x428
+   4a512:	f881 4429 	strb.w	r4, [r1, #1065]	@ 0x429
+   4a516:	f881 442a 	strb.w	r4, [r1, #1066]	@ 0x42a
+   4a51a:	f881 242b 	strb.w	r2, [r1, #1067]	@ 0x42b
+   4a51e:	f881 442c 	strb.w	r4, [r1, #1068]	@ 0x42c
+   4a522:	f881 442d 	strb.w	r4, [r1, #1069]	@ 0x42d
+   4a526:	f881 442e 	strb.w	r4, [r1, #1070]	@ 0x42e
+   4a52a:	f893 2342 	ldrb.w	r2, [r3, #834]	@ 0x342
+   4a52e:	edc3 0be2 	vstr	d16, [r3, #904]	@ 0x388
+   4a532:	3201      	adds	r2, #1
+   4a534:	f883 2342 	strb.w	r2, [r3, #834]	@ 0x342
+   4a538:	5be9      	ldrh	r1, [r5, r7]
+   4a53a:	edc3 0be4 	vstr	d16, [r3, #912]	@ 0x390
+   4a53e:	edc3 0be8 	vstr	d16, [r3, #928]	@ 0x3a0
+   4a542:	59a8      	ldr	r0, [r5, r6]
+   4a544:	f7e0 e968 	blx	2a818 <modbus::BtRealtimeHandler::clearChannelRecord(int)@plt>
+   4a548:	f505 2144 	add.w	r1, r5, #802816	@ 0xc4000
+   4a54c:	f881 4af9 	strb.w	r4, [r1, #2809]	@ 0xaf9
+   4a550:	f881 4afa 	strb.w	r4, [r1, #2810]	@ 0xafa
+   4a554:	f881 4afb 	strb.w	r4, [r1, #2811]	@ 0xafb
+   4a558:	f881 4afc 	strb.w	r4, [r1, #2812]	@ 0xafc
+   4a55c:	f881 4afd 	strb.w	r4, [r1, #2813]	@ 0xafd
+   4a560:	f881 4afe 	strb.w	r4, [r1, #2814]	@ 0xafe
+   4a564:	f881 4aff 	strb.w	r4, [r1, #2815]	@ 0xaff
+   4a568:	f881 4b00 	strb.w	r4, [r1, #2816]	@ 0xb00
+   4a56c:	f881 4b01 	strb.w	r4, [r1, #2817]	@ 0xb01
+   4a570:	f881 4b02 	strb.w	r4, [r1, #2818]	@ 0xb02
+   4a574:	f881 4b03 	strb.w	r4, [r1, #2819]	@ 0xb03
+   4a578:	f881 4b04 	strb.w	r4, [r1, #2820]	@ 0xb04
+   4a57c:	f881 4b05 	strb.w	r4, [r1, #2821]	@ 0xb05
+   4a580:	f881 4b06 	strb.w	r4, [r1, #2822]	@ 0xb06
+   4a584:	f881 4b07 	strb.w	r4, [r1, #2823]	@ 0xb07
+   4a588:	f881 4b08 	strb.w	r4, [r1, #2824]	@ 0xb08
+   4a58c:	f8c5 4250 	str.w	r4, [r5, #592]	@ 0x250
+   4a590:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+
+0004a594 <modbus::BtProcess::clearCircleCumulative(int)>:
+   4a594:	b538      	push	{r3, r4, r5, lr}
+   4a596:	f64a 3220 	movw	r2, #43808	@ 0xab20
+   4a59a:	f64a 3324 	movw	r3, #43812	@ 0xab24
+   4a59e:	5882      	ldr	r2, [r0, r2]

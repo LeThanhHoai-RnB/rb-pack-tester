@@ -1,0 +1,14 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Created-By: 25.0.5.1 (Eclipse Adoptium)
+Tool: Bnd-7.0.0.202310060912
+Bnd-LastModified: 1796018263574
+Import-Package: ghidra.app.script,ghidra.program.model.address,ghidra.pr
+ ogram.model.listing,java.lang,java.lang.invoke,ghidra.app.plugin.core.o
+ sgi
+Require-Capability: osgi.ee;filter:="(&(osgi.ee=JavaSE)(version>=25))"
+Bundle-SymbolicName: 81cdca43
+Bundle-Version: 1.0
+Bundle-Name: 81cdca43
+Bundle-Activator: GeneratedActivator
+

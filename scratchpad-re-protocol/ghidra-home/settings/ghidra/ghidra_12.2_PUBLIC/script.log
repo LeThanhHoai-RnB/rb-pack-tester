@@ -1,0 +1,110 @@
+2026-11-30 11:40:14 INFO  DumpDecomp.java> ### NOT FOUND: net::NetControl::unpackFrame  
+2026-11-30 11:40:14 INFO  DumpDecomp.java> ### NOT FOUND: net::NetControl::queryHandler  
+2026-11-30 11:40:14 INFO  DumpDecomp.java> ### NOT FOUND: net::NetControl::deviceCtrlHandler  
+2026-11-30 11:40:14 INFO  DumpDecomp.java> ### NOT FOUND: net::NetControl::deviceSettingHandler  
+2026-11-30 11:40:14 INFO  DumpDecomp.java> ### NOT FOUND: net::NetControl::sendMainRealtimeData  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c9b8  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 157d0  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 15ad0  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1dc0c  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c0d4  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1ad44  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b460  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b7bc  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b9cc  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b328  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1b3a4  
+2026-11-30 11:40:58 INFO  DumpDecompAddr.java> ### NO FUNCTION AT 1c350  
+2026-11-30 11:41:36 INFO  ListFuncs.java> IMAGE BASE = 00010000  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 00021dc0  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 000223ac  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 00022d1c  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 0002c9b8  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 00043038  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> 0004a1cc  unpackFrame  
+2026-11-30 11:41:36 INFO  ListFuncs.java> TOTAL MATCHED = 6  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ### FUNCTION: unpackFrame @ 0002c9b8  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ### FUNCTION: queryHandler @ 000257d0  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ### FUNCTION: deviceCtrlHandler @ 00025ad0  
+2026-11-30 11:42:08 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:15 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:42:15 INFO  DumpDecompAddr.java> ### FUNCTION: deviceSettingHandler @ 0002dc0c  
+2026-11-30 11:42:15 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:11 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:11 INFO  DumpDecompAddr.java> ### FUNCTION: onRead @ 0002eee4  
+2026-11-30 11:43:11 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ### FUNCTION: sendMainRealtimeData @ 0002c0d4  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ### FUNCTION: resLifeFrame @ 0002ad44  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ### FUNCTION: packSystemInfo @ 0002b460  
+2026-11-30 11:43:12 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:43:20 INFO  ListFuncs.java> IMAGE BASE = 00010000  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 00023900  getSysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 00024028  ~SysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 00024f1c  getSysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 000251a8  ~SysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 000251ac  ~SysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> 000251c0  SysDataHandle  
+2026-11-30 11:43:20 INFO  ListFuncs.java> TOTAL MATCHED = 6  
+2026-11-30 11:45:57 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:57 INFO  DumpDecompAddr.java> ### FUNCTION: sendRealtimeData @ 00033e04  
+2026-11-30 11:45:57 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ### FUNCTION: sendMainRealtimeData @ 0003361c  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ### FUNCTION: resLifeFrame @ 00033470  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ### FUNCTION: sendChannelInfo @ 00032e38  
+2026-11-30 11:45:58 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ### FUNCTION: getSysDataBitValue @ 00025244  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ### FUNCTION: SysDataHandle @ 000251c0  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ### FUNCTION: getSysData @ 000251f4  
+2026-11-30 11:46:46 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ### FUNCTION: init @ 000291bc  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ### FUNCTION: getCheckSum @ 0002b95c  
+2026-11-30 11:46:47 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ### FUNCTION: unpackFrame @ 00043038  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ### FUNCTION: dcCtrlHandler @ 0003b040  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ### FUNCTION: acCtrlHandler @ 0003b428  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ### FUNCTION: sendDcChannelPara @ 0003e980  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ### FUNCTION: sendDcChannelInfo @ 0003dcbc  
+2026-11-30 11:47:24 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:48:20 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 11:48:20 INFO  DumpDecompAddr.java> ### FUNCTION: onRead @ 00043324  
+2026-11-30 11:48:20 INFO  DumpDecompAddr.java> ======================================================================  
+2026-11-30 12:57:44 INFO  Report.java> image_base  = 0x0  
+2026-11-30 12:57:44 INFO  Report.java> image_min   = 0x8008000  
+2026-11-30 12:57:44 INFO  Report.java> image_max   = 0x801df5f  
+2026-11-30 12:57:44 INFO  Report.java> image_size  = 89952 bytes  
+2026-11-30 12:57:44 INFO  Report.java> functions   = 205  
+2026-11-30 12:57:44 INFO  Report.java> probe 0x801d9cd -> (no function)  
+2026-11-30 12:57:44 INFO  Report.java> probe 0x801d0c9 -> (no function)  
+2026-11-30 12:57:44 INFO  Report.java> probe 0x801da1d -> (no function)  

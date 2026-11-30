@@ -1,0 +1,112 @@
+//[通信设置]中的序号和位置顺序、存储顺序及代码中宏定义的顺序需一致；
+//存储位置需预留足够的位置，以防参数值的改变影响下一条记录。设置值的字节数不得超过该预留的位置;
+[通信设置量]
+12
+[通信设置]
+//序号	控件类型	名称   			位置			最小值		最大值		属性		英语名称		    	
+//序号：用于判断当前是哪个控件
+//控件类型：0，Edit；1，按键
+//属性：输入属性为多个选项时，该项目用于决定各个选项的值及显示的方式。	
+1		0		IP  设置/IP address/Nastawy IP					-20,50,180,30		-			-			-	
+2		0		MAC 设置/MAC address/NastawyMAC					350,50,180,30		-			-			-
+3		0		网关设置/Gateway/Ust bramki						-20,100,180,30		-			-			-
+4		0		子网掩码/Subnet mask/Podsiec					350,100,180,30		-			-			-
+5		0		背光灯(S)/Screen saver time/Osw tla s			-20,150,180,30		0			600			-
+6		0		本 机 号/Device NO./Nr lokalny					350,150,180,30		1			255			-
+7		1		时间设置/Time/Czas								210,270,140,50		-			-			-
+8		1		屏幕校准/Touch calibration/Touch calibration	370,270,160,50		-			-			-
+9		1		注册码/Registered code/Rejestracyjnego			540,270,160,50		-			-			-
+10		1		辅助通道配置/Import AUX/Import AUX				30,270,160,50		-			-			-
+11		0		服务器IP/Server IP/IP serwera					-20,200,180,30		-			-			-
+12		0		显示语言/Language/Jezyk 						350,200,180,30		-			-			0:中文|1:English|2:Polski
+
+[IP地址]
+192.168.1.20
+
+    
+[MAC地址]
+18:9D:A2:2D:9A:20
+[网关]
+192.168.1.1
+        
+[子网掩码]
+255.255.248.0
+    
+[背光灯]
+35         
+[本机号]
+20              
+[ServerIP]
+192.168.1.50                       
+[Language]
+0                          
+
+
+
+[MonitorParaNum]
+22                           
+//AC Direct current control mode :0 manual; 1 auto
+<1>
+0                                                              
+//local_remote:0 local; 1 remote; 2 lock
+<2>
+1                                                                  
+//present channel:0 channel 1; 1 channel 2
+<3>
+0                                                                 
+//voltage
+<4>
+1000.000                                                            
+//Current
+<5>
+150.000                                                             
+//Power
+<6>
+300.000                                                             
+//Ratio                                
+<7>
+0.727                                                                
+//back_ground version 0:标准后台 1:辅助通道 2:预留 3:一体机 4:国际CAN 
+<8>
+0                                                                 
+//Device type;0:600V|1:65V|2:5V|3:
+<9>
+0.000                                                             
+//root password
+<10>
+666666                                                             
+//0:泰坦数码管 1:盛弘数码管 2:辅助通道 3:BMS 4:DBC
+<11>
+4                                                                  
+//AC lib communicate way   0:CAN   1:485
+<12>
+1                                                                  
+//Follows are remained location
+<13>
+0                                                                  
+//INFO_SEND_PERIOD
+<14>
+0                                                                   
+//数据溢出处理
+<15>
+0                                                                  
+//锁密码
+<16>
+0                                                                  
+//保护续接方式
+<17>
+1                                                                  
+//时区设置                                                                 
+<18>
+21                                    
+//掉电续接模式:0-自动;1-手动                                                                  
+<19>
+0                                                             
+//工况文件路径:0-FLASH;1-SD                                                                
+<20>
+0                                                    
+//中位机地址:用于机柜内灯板通讯                                                                 
+<21>
+1                                                                  
+<22>
+0                                                                  

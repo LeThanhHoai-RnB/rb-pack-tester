@@ -1,0 +1,95 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libmodbus.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00041b1c <modbus::BtProcess::checkStartCmdState()>:
+   41b1c:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   41b20:	f642 1b60 	movw	fp, #10592	@ 0x2960
+   41b24:	f850 300b 	ldr.w	r3, [r0, fp]
+   41b28:	b087      	sub	sp, #28
+   41b2a:	9004      	str	r0, [sp, #16]
+   41b2c:	2b00      	cmp	r3, #0
+   41b2e:	d05d      	beq.n	41bec <modbus::BtProcess::checkStartCmdState()+0xd0>
+   41b30:	f500 4322 	add.w	r3, r0, #41472	@ 0xa200
+   41b34:	4602      	mov	r2, r0
+   41b36:	3359      	adds	r3, #89	@ 0x59
+   41b38:	f04f 30ff 	mov.w	r0, #4294967295
+   41b3c:	681b      	ldr	r3, [r3, #0]
+   41b3e:	2b00      	cmp	r3, #0
+   41b40:	d151      	bne.n	41be6 <modbus::BtProcess::checkStartCmdState()+0xca>
+   41b42:	4613      	mov	r3, r2
+   41b44:	f502 4427 	add.w	r4, r2, #42752	@ 0xa700
+   41b48:	4a2a      	ldr	r2, [pc, #168]	@ (41bf4 <modbus::BtProcess::checkStartCmdState()+0xd8>)
+   41b4a:	f645 0969 	movw	r9, #22633	@ 0x5869
+   41b4e:	f645 0868 	movw	r8, #22632	@ 0x5868
+   41b52:	f6cf 79ff 	movt	r9, #65535	@ 0xffff
+   41b56:	f6cf 78ff 	movt	r8, #65535	@ 0xffff
+   41b5a:	447a      	add	r2, pc
+   41b5c:	46a2      	mov	sl, r4
+   41b5e:	9205      	str	r2, [sp, #20]
+   41b60:	eba9 0903 	sub.w	r9, r9, r3
+   41b64:	461a      	mov	r2, r3
+   41b66:	eba8 0803 	sub.w	r8, r8, r3
+   41b6a:	445a      	add	r2, fp
+   41b6c:	3498      	adds	r4, #152	@ 0x98
+   41b6e:	f10a 0ad8 	add.w	sl, sl, #216	@ 0xd8
+   41b72:	9202      	str	r2, [sp, #8]
+   41b74:	e001      	b.n	41b7a <modbus::BtProcess::checkStartCmdState()+0x5e>
+   41b76:	4554      	cmp	r4, sl
+   41b78:	d038      	beq.n	41bec <modbus::BtProcess::checkStartCmdState()+0xd0>
+   41b7a:	eb09 0b04 	add.w	fp, r9, r4
+   41b7e:	eb08 0504 	add.w	r5, r8, r4
+   41b82:	f914 6f01 	ldrsb.w	r6, [r4, #1]!
+   41b86:	2e01      	cmp	r6, #1
+   41b88:	d1f5      	bne.n	41b76 <modbus::BtProcess::checkStartCmdState()+0x5a>
+   41b8a:	9f02      	ldr	r7, [sp, #8]
+   41b8c:	2200      	movs	r2, #0
+   41b8e:	9b04      	ldr	r3, [sp, #16]
+   41b90:	4659      	mov	r1, fp
+   41b92:	6838      	ldr	r0, [r7, #0]
+   41b94:	eb03 0585 	add.w	r5, r3, r5, lsl #2
+   41b98:	f7e6 e93c 	blx	27e14 <dbc::DbcHandler::getSendCanCmdState(int, int)@plt>
+   41b9c:	f24a 4361 	movw	r3, #42081	@ 0xa461
+   41ba0:	4632      	mov	r2, r6
+   41ba2:	4659      	mov	r1, fp
+   41ba4:	9702      	str	r7, [sp, #8]
+   41ba6:	50e8      	str	r0, [r5, r3]
+   41ba8:	442b      	add	r3, r5
+   41baa:	6838      	ldr	r0, [r7, #0]
+   41bac:	f24a 5761 	movw	r7, #42337	@ 0xa561
+   41bb0:	9303      	str	r3, [sp, #12]
+   41bb2:	f7e6 e930 	blx	27e14 <dbc::DbcHandler::getSendCanCmdState(int, int)@plt>
+   41bb6:	2202      	movs	r2, #2
+   41bb8:	4659      	mov	r1, fp
+   41bba:	51e8      	str	r0, [r5, r7]
+   41bbc:	442f      	add	r7, r5
+   41bbe:	9802      	ldr	r0, [sp, #8]
+   41bc0:	6800      	ldr	r0, [r0, #0]
+   41bc2:	f7e6 e928 	blx	27e14 <dbc::DbcHandler::getSendCanCmdState(int, int)@plt>
+   41bc6:	9b03      	ldr	r3, [sp, #12]
+   41bc8:	f24a 6261 	movw	r2, #42593	@ 0xa661
+   41bcc:	4659      	mov	r1, fp
+   41bce:	9000      	str	r0, [sp, #0]
+   41bd0:	50a8      	str	r0, [r5, r2]
+   41bd2:	9805      	ldr	r0, [sp, #20]
+   41bd4:	681a      	ldr	r2, [r3, #0]
+   41bd6:	683b      	ldr	r3, [r7, #0]
+   41bd8:	f7e5 ef56 	blx	27a88 <modbus::SystemLog::print(char const*, ...)@plt+0x4>
+   41bdc:	683b      	ldr	r3, [r7, #0]
+   41bde:	3b01      	subs	r3, #1
+   41be0:	2b01      	cmp	r3, #1
+   41be2:	d8c8      	bhi.n	41b76 <modbus::BtProcess::checkStartCmdState()+0x5a>
+   41be4:	4630      	mov	r0, r6
+   41be6:	b007      	add	sp, #28
+   41be8:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   41bec:	2000      	movs	r0, #0
+   41bee:	b007      	add	sp, #28
+   41bf0:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   41bf4:	00059a16 	.word	0x00059a16
+
+00041bf8 <modbus::BtProcess::setPeripherCfgInfo(modbus::PeripherCfgInfo*)>:
+   41bf8:	2900      	cmp	r1, #0
+   41bfa:	d071      	beq.n	41ce0 <modbus::BtProcess::setPeripherCfgInfo(modbus::PeripherCfgInfo*)+0xe8>
+   41bfc:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
