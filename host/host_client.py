@@ -5,8 +5,9 @@ host_client.py — host PC -> controller (TCP, giao thức nhị phân R&B).
 Khung khớp với controller/src/protocol.c (magic 0xA5 0x5A + CRC16-CCITT).
 
 Dùng:
-  python host_client.py <host> --port 5000 status
+  python host_client.py <host> status
   python host_client.py <host> start | stop | clear
+  python host_client.py <host> setpoint --voltage 52.0 --current 10.0
 """
 import argparse
 import socket
@@ -22,6 +23,7 @@ CMD_START      = 0x10
 CMD_STOP       = 0x11
 CMD_CLEAR      = 0x12
 CMD_ACK        = 0x13
+CMD_SETPOINT   = 0x14
 
 STATE_NAMES = {0: "BOOT", 1: "IDLE", 2: "READY", 3: "RUNNING", 4: "FAULT"}
 
@@ -57,15 +59,39 @@ def parse(buf: bytes):
     return cmd, seq, buf[HDR_LEN:HDR_LEN + ln]
 
 
+def pack_status(payload: bytes):
+    """Giải payload STATUS_RSP (9 byte) -> dict."""
+    if len(payload) < 9:
+        return None
+    st, epo, bms, fault = payload[0], payload[1], payload[2], payload[3]
+    volt = struct.unpack("<H", payload[4:6])[0] / 10.0
+    curr = struct.unpack("<h", payload[6:8])[0] / 10.0
+    soc = payload[8]
+    return {"state": st, "epo": epo, "bms": bms, "fault": fault,
+            "voltage": volt, "current": curr, "soc": soc}
+
+
+def pack_setpoint(voltage: float, current: float) -> bytes:
+    v = int(round(voltage * 10)) & 0xFFFF
+    c = int(round(current * 10)) & 0xFFFF
+    return struct.pack("<Hh", v, c)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="host -> controller (TCP, R&B protocol)")
     ap.add_argument("host")
-    ap.add_argument("command", choices=["start", "stop", "clear", "status"])
+    ap.add_argument("command", choices=["start", "stop", "clear", "status", "setpoint"])
     ap.add_argument("--port", type=int, default=5000)
+    ap.add_argument("--voltage", type=float, default=52.0)
+    ap.add_argument("--current", type=float, default=10.0)
     args = ap.parse_args()
 
-    cmdmap = {"start": CMD_START, "stop": CMD_STOP,
-              "clear": CMD_CLEAR, "status": CMD_STATUS_REQ}
+    if args.command == "setpoint":
+        cmd, payload = CMD_SETPOINT, pack_setpoint(args.voltage, args.current)
+    else:
+        cmdmap = {"start": CMD_START, "stop": CMD_STOP,
+                  "clear": CMD_CLEAR, "status": CMD_STATUS_REQ}
+        cmd, payload = cmdmap[args.command], b""
 
     try:
         s = socket.create_connection((args.host, args.port), timeout=3)
@@ -74,22 +100,25 @@ def main() -> int:
         return 1
 
     with s:
-        s.sendall(build(cmdmap[args.command], 0))
+        s.sendall(build(cmd, 0, payload))
         data = s.recv(256)
         r = parse(data)
         if r is None:
             print("no/invalid response", file=sys.stderr)
             return 1
-        cmd, _seq, payload = r
+        rcmd, _seq, rpayload = r
 
-        if args.command == "status" and cmd == CMD_STATUS_RSP and len(payload) >= 4:
-            state = STATE_NAMES.get(payload[0], "?")
-            print("state=%s epo_ok=%d bms_online=%d fault=%d"
-                  % (state, payload[1], payload[2], payload[3]))
-        elif cmd == CMD_ACK:
+        if args.command == "status" and rcmd == CMD_STATUS_RSP:
+            st = pack_status(rpayload)
+            if st:
+                print("state=%s epo_ok=%d bms_online=%d fault=%d  "
+                      "V=%.1fV I=%.1fA SOC=%d%%"
+                      % (STATE_NAMES.get(st["state"], "?"), st["epo"], st["bms"],
+                         st["fault"], st["voltage"], st["current"], st["soc"]))
+        elif rcmd == CMD_ACK:
             print("ACK")
         else:
-            print("response cmd=0x%02X payload=%s" % (cmd, payload.hex()))
+            print("response cmd=0x%02X payload=%s" % (rcmd, rpayload.hex()))
     return 0
 
 

@@ -66,3 +66,49 @@ int rb_proto_parse(const uint8_t *buf, uint16_t len, rb_proto_frame_t *frame)
     }
     return 0;
 }
+
+int rb_status_pack(const rb_status_t *s, uint8_t *payload, uint16_t cap)
+{
+    if (!s || !payload || cap < 9) return -1;
+    payload[0] = s->state;
+    payload[1] = s->epo_ok;
+    payload[2] = s->bms_online;
+    payload[3] = s->fault;
+    payload[4] = (uint8_t)(s->pack_voltage & 0xFFu);
+    payload[5] = (uint8_t)(s->pack_voltage >> 8);
+    payload[6] = (uint8_t)((uint16_t)s->pack_current & 0xFFu);
+    payload[7] = (uint8_t)((uint16_t)s->pack_current >> 8);
+    payload[8] = s->soc;
+    return 9;
+}
+
+int rb_status_unpack(const uint8_t *payload, uint16_t len, rb_status_t *s)
+{
+    if (!payload || !s || len < 9) return -1;
+    s->state        = payload[0];
+    s->epo_ok       = payload[1];
+    s->bms_online   = payload[2];
+    s->fault        = payload[3];
+    s->pack_voltage = (uint16_t)(payload[4] | (uint16_t)(payload[5] << 8));
+    s->pack_current = (int16_t)(payload[6] | (uint16_t)(payload[7] << 8));
+    s->soc          = payload[8];
+    return 0;
+}
+
+int rb_setpoint_pack(const rb_setpoint_t *sp, uint8_t *payload, uint16_t cap)
+{
+    if (!sp || !payload || cap < 4) return -1;
+    payload[0] = (uint8_t)(sp->voltage & 0xFFu);
+    payload[1] = (uint8_t)(sp->voltage >> 8);
+    payload[2] = (uint8_t)((uint16_t)sp->current & 0xFFu);
+    payload[3] = (uint8_t)((uint16_t)sp->current >> 8);
+    return 4;
+}
+
+int rb_setpoint_unpack(const uint8_t *payload, uint16_t len, rb_setpoint_t *sp)
+{
+    if (!payload || !sp || len < 4) return -1;
+    sp->voltage = (uint16_t)(payload[0] | (uint16_t)(payload[1] << 8));
+    sp->current = (int16_t)(payload[2] | (uint16_t)(payload[3] << 8));
+    return 0;
+}
