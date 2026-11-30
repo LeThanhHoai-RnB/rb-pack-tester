@@ -63,9 +63,12 @@
 - Dùng khi `bmsType=GBT`; VF3 (matrix custom) **không cần**.
 - `controller/bms_gbt_can.{h,c}`: **lớp CAN** — dựng/giải **CAN-ID 29-bit** (`prio<<26|PF<<16|DA<<8|SA`; charger 0x56, BMS 0xF4) + **bảng PGN/ID/DLC/chu-kỳ 19 khung** từ **chuẩn công khai GB/T 27930-2015/2023** (CHM 0x1826F456, BHM 0x182756F4, CRM 0x1801F456, BRM 0x1C0256F4(TP)…). `gbt_can_classify(id)`/`gbt_can_tx_id(msg)` nối FSM↔CAN. Verify: CAN-ID khớp công thức + compile ARM PASS; test_gbt S4 kiểm map.
 
+- `controller/bms_gbt_codec.{h,c}`: **encode/decode PAYLOAD** theo byte-field chuẩn (LE; áp 0.1V, dòng 0.1A **offset −400A**=âm-sạc, cell 0.01V, nhiệt 1°C offset −50, SOC, năng lượng 0.1kWh). TX: CRM/CML/CCS/CRO/CST; RX: BHM/BCP/BCL/BCS/BST/BRO. Verify bằng **ví dụ đã kiểm của chuẩn** (BHM 365.1V, BCL 420V/−45A/CC, BCP 4.17/100kWh/420V/45°C/17.6%) — test_gbt S5 + cross-check C# PASS.
+
 ## 5. Còn mở (rất nhỏ)
-1. **Encode/decode PAYLOAD** từng khung GB/T (byte-field: áp/dòng/SOC…) + transport-protocol đa khung cho BRM/BCP/BCS — khi dựng driver CAN thật. (ID/PGN/chu-kỳ đã có.)
-2. (Tùy) parser ngữ nghĩa btstep nếu cần import hàng loạt công thức A9.
+1. **Transport-protocol đa khung (TP.CM/TP.DT)** cho khung dài BRM/BCP/BCS — chuẩn 2023 chưa trích được PGN TP; điền khi dựng driver. (Khung ≤8B đã đủ codec.)
+2. Vài trường chuẩn chưa cho layout (BCS cell SPN3077, CST B3) — giữ RAW, chốt khi có bản chuẩn đầy đủ.
+3. (Tùy) parser ngữ nghĩa btstep nếu cần import hàng loạt công thức A9.
 
 ## 5. Ranh giới (tuyệt đối)
 - Không chép verbatim code/DBC/binary Sinexcel/Haosen/VinFast vào repo/sản phẩm. Bản dump chỉ là tài liệu học, ngoài repo.

@@ -4,7 +4,10 @@
  */
 #include "bms_gbt.h"
 #include "bms_gbt_can.h"
+#include "bms_gbt_codec.h"
 #include <stdio.h>
+
+#define APPROX(a,b) ( (a)-(b) < 0.01 && (b)-(a) < 0.01 )
 
 static int fails = 0;
 #define CHK(c) do{ if(!(c)){ printf("  FAIL %s (line %d)\n",#c,__LINE__); fails++; } }while(0)
@@ -65,6 +68,33 @@ int main(void){
     CHK(gbt_can_classify(0x12345678u) == GBT_MSG_NONE);
     { const gbt_frame_def_t *d = gbt_frame_def(GBT_BCP); CHK(d && d->tp && d->period_ms==500); }
     printf("  -> CAN map OK\n");
+
+    /* ===== S5: codec payload — dùng VÍ DỤ ĐÃ KIỂM của chuẩn GB/T ===== */
+    printf("S5: codec payload GB/T\n");
+    /* BHM: 43 0E = 365.1 V */
+    { uint8_t d[2]={0x43,0x0E}; gbt_bhm_t o; CHK(gbt_dec_bhm(d,2,&o) && APPROX(o.max_v,365.1)); }
+    /* BCL: 68 10 DE 0D 02 = 420.0 V, -45.0 A, mode CC(2) */
+    { uint8_t d[5]={0x68,0x10,0xDE,0x0D,0x02}; gbt_bcl_t o;
+      CHK(gbt_dec_bcl(d,5,&o) && APPROX(o.demand_v,420.0) && APPROX(o.demand_i,-45.0) && o.mode==2); }
+    /* BCP 13B: cell A1 01=4.17V; maxI DE 0D=-45A; rated E8 03=100.0kWh; maxTotV 68 10=420V;
+       temp 5F=95-50=45C; SOC B0 00=17.6%; iface 68 10=420V */
+    { uint8_t d[13]={0xA1,0x01, 0xDE,0x0D, 0xE8,0x03, 0x68,0x10, 0x5F, 0xB0,0x00, 0x68,0x10}; gbt_bcp_t o;
+      CHK(gbt_dec_bcp(d,13,&o) && APPROX(o.cell_max_v,4.17) && APPROX(o.max_i,-45.0)
+          && APPROX(o.rated_kwh,100.0) && APPROX(o.max_total_v,420.0)
+          && o.max_cell_temp==45 && APPROX(o.soc,17.6) && APPROX(o.iface_v,420.0)); }
+    /* BCS 9B: V 68 10=420V; I DE 0D=-45A; cell raw; SOC 50=80%; remain 1E 00=30min */
+    { uint8_t d[9]={0x68,0x10,0xDE,0x0D,0x00,0x00,0x50,0x1E,0x00}; gbt_bcs_t o;
+      CHK(gbt_dec_bcs(d,9,&o) && APPROX(o.meas_v,420.0) && APPROX(o.meas_i,-45.0)
+          && o.soc==0x50 && o.remain_min==30); }
+    /* encode CML rồi đọc lại raw: maxV 500V -> raw 5000 */
+    { uint8_t b[8]; gbt_enc_cml(b,500.0,300.0,-150.0,0.0);
+      CHK(gbt_get_u16(b+0)==5000 && gbt_get_u16(b+2)==3000);
+      CHK(APPROX(gbt_dec_i(gbt_get_u16(b+4)),-150.0) && APPROX(gbt_dec_i(gbt_get_u16(b+6)),0.0)); }
+    /* encode CCS: 420V, -45A, 5min, allow */
+    { uint8_t b[7]; gbt_enc_ccs(b,420.0,-45.0,5,true);
+      CHK(gbt_get_u16(b+0)==4200 && APPROX(gbt_dec_i(gbt_get_u16(b+2)),-45.0)
+          && gbt_get_u16(b+4)==5 && (b[6]&0x03)==0x01); }
+    printf("  -> codec OK\n");
 
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;
