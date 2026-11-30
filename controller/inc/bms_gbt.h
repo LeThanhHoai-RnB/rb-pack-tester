@@ -17,8 +17,8 @@
 /* Loại khung GB/T 27930 (ký hiệu; PGN/CAN-ID thực điền ở bms_gbt.c theo bảng chuẩn). */
 typedef enum {
     GBT_MSG_NONE = 0,
-    /* charger -> BMS */   GBT_CHM, GBT_CRM, GBT_CTS, GBT_CML, GBT_CRO, GBT_CCS, GBT_CST, GBT_CSD,
-    /* BMS -> charger */   GBT_BHM, GBT_BRM, GBT_BCP, GBT_BRO, GBT_BCL, GBT_BCS, GBT_BSM, GBT_BST, GBT_BSD
+    /* charger -> BMS */   GBT_CHM, GBT_CRM, GBT_CTS, GBT_CML, GBT_CRO, GBT_CCS, GBT_CST, GBT_CSD, GBT_CEM,
+    /* BMS -> charger */   GBT_BHM, GBT_BRM, GBT_BCP, GBT_BRO, GBT_BCL, GBT_BCS, GBT_BSM, GBT_BST, GBT_BSD, GBT_BEM
 } gbt_msg_t;
 
 /* Giai đoạn (phía sạc). */

@@ -60,10 +60,11 @@
 
 ## 4. GB/T 27930 (tùy chọn) — ĐÃ THÊM
 - `controller/bms_gbt.{h,c}`: **FSM handshake GB/T 27930 phía sạc** (viết từ chuẩn công khai): Handshake(CHM↔BHM) → Nhận dạng(CRM↔BRM) → Cấu hình(CML/CTS↔BCP, CRO↔BRO) → Sạc(CCS↔BCL/BCS) → Dừng(CST/BST) → Thống kê(CSD↔BSD); timeout theo giai đoạn (5s). `gbt_ready_to_charge()` ~ "BMS online, cho vào bước".
-- Dùng khi `bmsType=GBT`; VF3 (matrix custom) **không cần**. Lớp CAN/PGN điền theo bảng GB/T khi tích hợp driver.
+- Dùng khi `bmsType=GBT`; VF3 (matrix custom) **không cần**.
+- `controller/bms_gbt_can.{h,c}`: **lớp CAN** — dựng/giải **CAN-ID 29-bit** (`prio<<26|PF<<16|DA<<8|SA`; charger 0x56, BMS 0xF4) + **bảng PGN/ID/DLC/chu-kỳ 19 khung** từ **chuẩn công khai GB/T 27930-2015/2023** (CHM 0x1826F456, BHM 0x182756F4, CRM 0x1801F456, BRM 0x1C0256F4(TP)…). `gbt_can_classify(id)`/`gbt_can_tx_id(msg)` nối FSM↔CAN. Verify: CAN-ID khớp công thức + compile ARM PASS; test_gbt S4 kiểm map.
 
 ## 5. Còn mở (rất nhỏ)
-1. Điền CAN-ID/PGN + encode payload GB/T vào driver (hiện FSM dùng ký hiệu khung).
+1. **Encode/decode PAYLOAD** từng khung GB/T (byte-field: áp/dòng/SOC…) + transport-protocol đa khung cho BRM/BCP/BCS — khi dựng driver CAN thật. (ID/PGN/chu-kỳ đã có.)
 2. (Tùy) parser ngữ nghĩa btstep nếu cần import hàng loạt công thức A9.
 
 ## 5. Ranh giới (tuyệt đối)
