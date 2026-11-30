@@ -120,6 +120,9 @@ const char *safety_code_name(int code){
         case SF_NONE: return "none"; case SF_EPO: return "E-STOP";
         case SF_DOOR: return "door interlock"; case SF_IMD_WARN: return "insulation low (warn)";
         case SF_IMD_TRIP: return "insulation critical"; case SF_FUSE: return "fuse";
+        case SF_SYS_POWER_LOSS: return "system power loss"; case SF_DRYCONTACT: return "dry-contact open";
+        case SF_ESTOP_VOLT: return "E-STOP voltage"; case SF_NETWORK_DOWN: return "network down";
+        case SF_INSPECT_OFFLINE: return "module inspection offline";
         case SF_WATCHDOG: return "watchdog"; default: return "?";
     }
 }

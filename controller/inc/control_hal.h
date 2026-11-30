@@ -18,10 +18,13 @@ typedef struct {
 
 /* --- Bộ nguồn AC/DC + DC/DC --- */
 typedef struct {
-    void (*set_setpoint)(int ch, char mode /*'I','V','P'*/, float value,
+    void (*set_setpoint)(int ch, char mode /*'I','V','P','R'*/, float value,
                          float v_limit, float i_limit);
     void (*output_enable)(int ch, bool on);
     bool (*read_meas)(int ch, float *v, float *i);  /* đo thực tế */
+    /* TÙY CHỌN (có thể NULL): bus DC module đã đạt 母线启动电压 chưa (A9: mã 0033 ~500V)
+     * — điều kiện tiền-đóng-contactor để module sẵn sàng cấp dòng. */
+    bool (*bus_ready)(int ch);
 } power_hal_t;
 
 /* --- An toàn --- */

@@ -41,6 +41,12 @@ static const test_step_t steps1[] = {
 };
 static const test_profile_t prof1 = { steps1, 2 };
 
+static const test_step_t steps2[] = {
+    { STEP_CCCV, 10.0f, 750.0f, 1.0f, 0, 0, 0 },   /* CC 10A -> 750V -> CV giữ 750V tới |i|<=1A */
+    { STEP_END, 0,0,0,0,0,0 },
+};
+static const test_profile_t prof2 = { steps2, 2 };
+
 static int fails = 0;
 #define CHK(c) do{ if(!(c)){ printf("  FAIL: %s (line %d)\n", #c, __LINE__); fails++; } }while(0)
 
@@ -62,6 +68,7 @@ int main(void) {
     g_now = 0;
     chan_ctx_t c1; step_engine_start(&c1, 0, &prof1, &cfg);
     b.online = false; b.valid = false; b.hv_status = 0;
+    b.dbc_ready = true; b.last_frame_ms = 0;   /* DBC sẵn sàng -> cô lập đúng lỗi BMS offline */
     step_engine_tick(&c1, &b, &HAL);   /* WAKE_BMS -> đóng BMS+/KL15 */
     CHK(H.bms_power == true);           /* ĐÃ đóng BMS+ (bước A9 hay thiếu) */
     CHK(H.kl15 == true);                /* ĐÃ đóng KL15 */
@@ -78,6 +85,7 @@ int main(void) {
     H.main_fb = true; H.meas_v = 700.0f; H.meas_i = 10.0f;
     chan_ctx_t c2; step_engine_start(&c2, 0, &prof1, &cfg);
     b.online = true; b.valid = true; b.hv_status = 1; b.pack_v = 700.0f; b.max_temp = 25.0f;
+    b.dbc_ready = true; b.last_frame_ms = g_now;   /* khung BMS tươi + DBC sẵn sàng */
     /* chạy: WAIT_BMS(pass ngay) -> PRECHARGE(dv=0) -> CLOSE_MAIN -> RUN */
     for (int t = 0; t < 50 && c2.state != CS_RUN; t++){ step_engine_tick(&c2,&b,&HAL); g_now+=10; }
     CHK(c2.state == CS_RUN);
@@ -96,12 +104,43 @@ int main(void) {
     g_now = 0; H.main_fb = true; H.meas_v = 700.0f;
     chan_ctx_t c3; step_engine_start(&c3, 0, &prof1, &cfg);
     b.online=true; b.valid=true; b.hv_status=1; b.pack_v=700.0f; b.max_temp=25.0f;
+    b.dbc_ready = true; b.last_frame_ms = g_now;
     for (int t=0;t<30 && c3.state!=CS_RUN;t++){ step_engine_tick(&c3,&b,&HAL); g_now+=10; }
     H.epo = true;
     step_engine_tick(&c3, &b, &HAL);
     CHK(c3.state == CS_ERROR);
     CHK(c3.err == ERR_EPO);
     printf("  -> state=%s err=%s\n", step_state_name(c3.state), step_err_name(c3.err));
+
+    /* ===== Scenario 4: DBC chưa map -> ERR_DBC_NOT_READY (gate mới từ A9) ===== */
+    printf("Scenario 4: DBC chua san sang\n");
+    memset(&H,0,sizeof(H)); g_now=0;
+    chan_ctx_t c4; step_engine_start(&c4, 0, &prof1, &cfg);
+    b.online=true; b.valid=true; b.hv_status=1; b.pack_v=700.0f; b.max_temp=25.0f;
+    b.dbc_ready=false; b.last_frame_ms=0;           /* mọi thứ khác OK, chỉ thiếu DBC */
+    run_until(&c4, &b, 1000);
+    CHK(c4.state == CS_ERROR);
+    CHK(c4.err == ERR_DBC_NOT_READY);
+    printf("  -> state=%s err=%s\n", step_state_name(c4.state), step_err_name(c4.err));
+
+    /* ===== Scenario 5: CCCV (CC -> CV) — chế độ mới học từ A9 ===== */
+    printf("Scenario 5: CCCV\n");
+    memset(&H,0,sizeof(H)); g_now=0;
+    H.main_fb=true; H.meas_v=700.0f; H.meas_i=10.0f;
+    chan_ctx_t c5; step_engine_start(&c5, 0, &prof2, &cfg);
+    b.online=true; b.valid=true; b.hv_status=1; b.pack_v=700.0f; b.max_temp=25.0f;
+    b.dbc_ready=true; b.last_frame_ms=g_now; b.ccl=20.0f;
+    for (int t=0;t<50 && c5.state!=CS_RUN;t++){ step_engine_tick(&c5,&b,&HAL); g_now+=10; }
+    CHK(c5.state == CS_RUN);
+    CHK(c5.cv_phase == false);                      /* đang pha CC */
+    H.meas_v = 751.0f;                              /* đạt v_cutoff -> chuyển pha CV */
+    step_engine_tick(&c5, &b, &HAL); g_now+=10;
+    CHK(c5.cv_phase == true);
+    H.meas_i = 0.5f;                                /* dòng tụt <= i_cutoff(1A) -> xong */
+    run_until(&c5, &b, 50);
+    CHK(c5.state == CS_DONE);
+    CHK(c5.err == ERR_NONE);
+    printf("  -> state=%s err=%s\n", step_state_name(c5.state), step_err_name(c5.err));
 
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;
