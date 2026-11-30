@@ -1,0 +1,11 @@
+#!/bin/sh
+# Pre-push hook (CI đơn giản): chạy check.ps1 (gen -> build -> self-test) trước khi push.
+# Nếu check fail -> chặn push.
+echo "[pre-push] running check.ps1 ..."
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File ./check.ps1
+if [ $? -ne 0 ]; then
+    echo "[pre-push] CHECK FAILED - push blocked" >&2
+    exit 1
+fi
+echo "[pre-push] OK"
+exit 0
