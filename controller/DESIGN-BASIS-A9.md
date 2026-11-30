@@ -26,18 +26,27 @@
 | `src/step_engine.c` | `CS_WAIT_BMS` = AND(ready, fresh, complete, dbc, cửa sổ áp/nhiệt) với **phân loại lỗi rõ**; `CS_CLOSE_MAIN` thêm tiền-đk **bus_ready** (母线启动电压); setpoint + done-logic cho CR/CCCV/CPCV (chuyển pha CV) | gate đầy đủ + bus-ready + CCCV |
 | `inc/control_hal.h` | `power_hal_t` thêm `bus_ready(ch)` (tùy chọn) + mode `'R'` | 母线启动电压, hằng trở |
 | `inc/safety_supervisor.h` + `.c` | thêm mã **mức-quy-trình**: `SF_SYS_POWER_LOSS/SF_DRYCONTACT/SF_ESTOP_VOLT/SF_NETWORK_DOWN/SF_INSPECT_OFFLINE` + tên | taxonomy [流程告警] |
-| `test/test_step.c` | cập nhật gate mới + 2 kịch bản: **S4 DBC-not-ready→ERR_DBC_NOT_READY**, **S5 CCCV→DONE** | — |
+| `src/step_engine.c` (CS_PRECHARGE) | **check ĐẤU NGƯỢC CỰC**: nếu `|Vpack|` và `|Vout|` ≥ `rev_v_min` mà trái dấu → `ERR_REVERSE_POLARITY`; cfg `rev_v_min=10V` | A9 `checkCrossedProtect` |
+| `test/test_step.c` | cập nhật gate mới + kịch bản: **S4 DBC-not-ready**, **S5 CCCV→DONE**, **S6 ngược cực→ERR_REVERSE_POLARITY** | — |
 
 **Khác biệt chủ đích với A9:** Red-Blue chọn `BMS_FRAME_TIMEOUT_MS = 2000ms` (A9 ~4999ms) — chặt hơn; và **mã lỗi phân loại RÕ** thay cho một nhãn "E52/工步启动超时" mờ (BMS_TIMEOUT / DBC_NOT_READY / HV_NOT_READY / BMS_WINDOW / BUS_NOT_READY).
 
 ## 3. Xác minh
 - Compile-verify ARM (`arm-none-eabi-gcc -c`) toàn bộ controller: **PASS**.
-- Cross-check logic bằng C# (port độc lập, 5 kịch bản): **PASS** (`scratchpad/xcheck`), gồm gate mới + CCCV.
+- Cross-check logic bằng C# (port độc lập, 6 kịch bản): **PASS** (`scratchpad/xcheck`), gồm gate mới + CCCV + đấu ngược cực.
 - Chạy `test_step` native (gcc PC) để xác nhận cuối — theo `BUILD-TEST.md` (máy khảo sát không có gcc native).
 
+## 3b. Gate trong `libmodbus.so` — ĐÃ DỊCH NGƯỢC (30/11, từ dump DeepSeek)
+`modbus::BtProcess` / `BtProcessHandler` trong `libmodbus.so`:
+- **`checkBmsConnect()`** (0x53d88): trả **false nếu BẤT KỲ kênh CAN bound nào có `DbcHandler::getStatus()==1`** (= offline). → gate BMS/DBC-online **per-kênh**. `getStatus==1` do firmware set sau timeout khung ~5s (khớp `bmsTimeout` ở §1). Red-Blue mô hình bằng `bms_frames_complete` (`msg_required_mask`) + `bms_fresh`.
+- **`isDbcConfigReady(can)`** (0x84340): trả **false nếu `can` đang bị 1 BtProcess ở state==1 (đang chạy) chiếm** → kiểm **tài nguyên kênh rảnh**, không phải timeout. (Red-Blue: step_engine chỉ chạy 1 process/kênh nên tương đương.)
+- **`checkCrossedProtect()`** (0x5a9b0): **bảo vệ đấu CHÉO/NGƯỢC CỰC** lúc start (processState!=1): nếu `|Vout| ≥ deviceInfo.crossedVolLower` và lệch baseline > `deviceInfo.crossedProtectVol` → `crossedProtect=true` + **process alarm #8**. Ngưỡng là **config thiết bị**, không hardcode. → Red-Blue thêm `ERR_REVERSE_POLARITY` + `rev_v_min` (xem bảng §2).
+- **`startPreparation(first)`** (0x5a484): init mốc thời gian + `stepStartVoltage = batteryVoltage` (chốt OCV đầu bước). Không có timeout số ở đây.
+- Alarm qua `BtProcessAlarm::setProcessAlarm(ch, idx)` (idx 8=đấu chéo, 1=流程保护…). → khớp taxonomy `[流程告警]`.
+→ **Kết luận:** không có hằng "timeout bước" riêng trong libmodbus; E52 = tổ hợp (BMS offline theo timeout khung 5s ở firmware/battery_detect) + handshake lệnh CAN chưa xong. Gate áp = **đấu-ngược/đấu-chéo** (config), không phải ngưỡng áp tối thiểu cứng.
+
 ## 4. Còn mở (đào tiếp khi có file)
-1. **Biểu thức AND + timeout watchdog bước** chính xác (`isDbcConfigReady`, step_start) nằm trong **`libmodbus.so`** (chưa dump) — khi có sẽ tinh chỉnh gate/ngưỡng. (đang chờ — xem `tai-lieu/A9-E52-reverse-timeout-R01.md` §6.)
-2. Ngưỡng áp/OCV/nhiệt Start mặc định theo kênh: trong `btstep00X.dat` (mã hoá) + `BtsdaConfig.db` phía PC.
+1. Ngưỡng áp/OCV/nhiệt Start mặc định theo kênh: trong `btstep00X.dat` (mã hoá) + `BtsdaConfig.db` phía PC.
 3. Wiring tín hiệu [流程告警] vào `safety_input_t` (hiện mới thêm mã + tên).
 4. Chọn chuẩn BMS cho pack đích (BmsPt/BmsGb/BmsFms) → lớp giải mã tương ứng.
 

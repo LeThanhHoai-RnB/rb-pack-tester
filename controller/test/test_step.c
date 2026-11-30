@@ -142,6 +142,19 @@ int main(void) {
     CHK(c5.err == ERR_NONE);
     printf("  -> state=%s err=%s\n", step_state_name(c5.state), step_err_name(c5.err));
 
+    /* ===== Scenario 6: đấu NGƯỢC CỰC -> ERR_REVERSE_POLARITY (A9 checkCrossedProtect) ===== */
+    printf("Scenario 6: nguoc cuc\n");
+    memset(&H,0,sizeof(H)); g_now=0;
+    H.main_fb=true; H.meas_v=-700.0f;        /* đo đầu cực -700V trong khi pack +700V -> ngược */
+    chan_ctx_t c6; step_engine_start(&c6, 0, &prof1, &cfg);
+    b.online=true; b.valid=true; b.hv_status=1; b.pack_v=700.0f; b.max_temp=25.0f;
+    b.dbc_ready=true; b.last_frame_ms=g_now;
+    run_until(&c6, &b, 50);
+    CHK(c6.state == CS_ERROR);
+    CHK(c6.err == ERR_REVERSE_POLARITY);
+    CHK(H.main_on == false);
+    printf("  -> state=%s err=%s\n", step_state_name(c6.state), step_err_name(c6.err));
+
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;
 }

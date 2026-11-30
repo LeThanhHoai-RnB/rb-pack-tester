@@ -17,6 +17,7 @@ void step_cfg_default(step_cfg_t *c) {
     c->start_v_max = 0.0f;   /* 0 => tắt kiểm cửa sổ áp Start */
     c->start_t_max = 0.0f;   /* 0 => tắt kiểm nhiệt Start */
     c->bus_ready_ms = 1500;
+    c->rev_v_min = 10.0f;    /* |V| >= 10 ở cả 2 phía mà trái dấu => nghi ngược cực */
 }
 
 static void enter(chan_ctx_t *c, ctl_state_t s, const ctl_hal_t *hal) {
@@ -156,6 +157,15 @@ void step_engine_tick(chan_ctx_t *c, const bms_state_t *b, const ctl_hal_t *hal)
         float vout = 0, iout = 0;
         bool ok = hal->power && hal->power->read_meas && hal->power->read_meas(c->ch, &vout, &iout);
         if (!ok) { fail(c, ERR_MEAS_FAIL, hal); return; }
+        /* Bảo vệ đấu NGƯỢC CỰC/đấu chéo (analog A9 checkCrossedProtect): nếu áp pack và áp
+           đầu cực đủ lớn mà TRÁI DẤU -> đấu ngược -> chặn trước khi đóng C1. */
+        if (c->cfg.rev_v_min > 0.0f) {
+            float apv = b->pack_v < 0 ? -b->pack_v : b->pack_v;
+            float aov = vout < 0 ? -vout : vout;
+            if (apv >= c->cfg.rev_v_min && aov >= c->cfg.rev_v_min && (b->pack_v * vout) < 0.0f) {
+                fail(c, ERR_REVERSE_POLARITY, hal); return;
+            }
+        }
         float dv = b->pack_v - vout; if (dv < 0) dv = -dv;
         if (dv <= c->cfg.precharge_dv) { enter(c, CS_CLOSE_MAIN, hal); return; }
         if ((uint32_t)(now - c->t_enter) > c->cfg.precharge_ms) fail(c, ERR_PRECHARGE_FAIL, hal);
@@ -273,7 +283,7 @@ const char *step_err_name(int err) {
         case ERR_OVERV: return "over voltage"; case ERR_OVERI: return "over current";
         case ERR_OVERTEMP: return "over temp"; case ERR_MEAS_FAIL: return "meas fail";
         case ERR_DBC_NOT_READY: return "DBC not ready"; case ERR_BMS_WINDOW: return "BMS start window";
-        case ERR_BUS_NOT_READY: return "bus not ready";
+        case ERR_BUS_NOT_READY: return "bus not ready"; case ERR_REVERSE_POLARITY: return "reverse polarity";
         default: return "?";
     }
 }

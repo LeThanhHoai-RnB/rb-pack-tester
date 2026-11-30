@@ -62,7 +62,8 @@ enum {
     /* --- gate vào bước chi tiết hơn (học từ A9: DBC-ready, tuổi-khung, cửa sổ áp/nhiệt, bus) --- */
     ERR_DBC_NOT_READY  = 110, /* DBC chưa map/sẵn sàng (analog isDbcConfigReady) */
     ERR_BMS_WINDOW     = 111, /* áp/nhiệt pack ngoài cửa sổ Start (BMSSTARTVOLTAGES/TEMPS) */
-    ERR_BUS_NOT_READY  = 112  /* bus DC module chưa đạt 母线启动电压 */
+    ERR_BUS_NOT_READY  = 112, /* bus DC module chưa đạt 母线启动电压 */
+    ERR_REVERSE_POLARITY = 113 /* đấu ngược cực/đấu chéo (analog A9 checkCrossedProtect) */
 };
 
 /* timeout/ngưỡng cấu hình được */
@@ -78,6 +79,7 @@ typedef struct {
     float    start_v_max;
     float    start_t_max;          /* nhiệt tối đa cho phép Start (degC); <=0 => tắt kiểm */
     uint32_t bus_ready_ms;         /* chờ bus DC module sẵn sàng (0 = không ép); mặc định 1500 */
+    float    rev_v_min;            /* ngưỡng |V| để xét ngược cực (V); <=0 => tắt; mặc định 10 */
 } step_cfg_t;
 
 typedef struct {
