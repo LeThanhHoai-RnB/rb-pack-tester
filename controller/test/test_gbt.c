@@ -6,7 +6,9 @@
 #include "bms_gbt_can.h"
 #include "bms_gbt_codec.h"
 #include "bms_gbt_tp.h"
+#include "bms_gbt_adapter.h"
 #include <stdio.h>
+#include <string.h>
 
 #define APPROX(a,b) ( (a)-(b) < 0.01 && (b)-(a) < 0.01 )
 
@@ -120,6 +122,44 @@ int main(void){
         CHK(gbt_tp_rx_feed(&rx, fr[1].id, fr[1].data, 8, 800) == GBT_TP_ABORT);
     }
     printf("  -> TP OK\n");
+
+    /* ===== S7: tích hợp adapter GB/T -> bms_state_t (step_engine dùng được) ===== */
+    printf("S7: GB/T -> bms_state_t\n");
+    {
+        gbt_bms_t ad; gbt_cfg_t gc; gbt_cfg_default(&gc); gbt_bms_init(&ad, &gc);
+        bms_state_t bs; memset(&bs, 0, sizeof(bs));
+        uint32_t t = 0;
+        gbt_canframe_t fr[12]; int nfr;
+        gbt_bms_update(&ad, t, &bs);                               /* -> HANDSHAKE, phát CHM */
+        /* BHM (áp 365.1V) */
+        { uint8_t d[2]={0x43,0x0E}; gbt_bms_on_can(&ad, gbt_can_tx_id(GBT_BHM), d, 2, t); }
+        t+=10; gbt_bms_update(&ad, t, &bs);                       /* -> RECOGNITION */
+        /* BRM (49B qua TP) */
+        { uint8_t brm[49]; memset(brm,0,sizeof(brm));
+          nfr=gbt_tp_tx_build(0x0200, GBT_ADDR_BMS, brm, 49, fr, 12);
+          for(int i=0;i<nfr;i++) gbt_bms_on_can(&ad, fr[i].id, fr[i].data, fr[i].dlc, t); }
+        t+=10; gbt_bms_update(&ad, t, &bs);                       /* -> CONFIG */
+        /* BCP (13B qua TP): cell 4.17, maxI -45, rated 100, maxTotV 420, 45C, SOC 17.6, iface 420 */
+        { uint8_t bcp[13]={0xA1,0x01,0xDE,0x0D,0xE8,0x03,0x68,0x10,0x5F,0xB0,0x00,0x68,0x10};
+          nfr=gbt_tp_tx_build(0x0600, GBT_ADDR_BMS, bcp, 13, fr, 12);
+          for(int i=0;i<nfr;i++) gbt_bms_on_can(&ad, fr[i].id, fr[i].data, fr[i].dlc, t); }
+        /* BRO ready */
+        { uint8_t d[1]={0xAA}; gbt_bms_on_can(&ad, gbt_can_tx_id(GBT_BRO), d, 1, t); }
+        t+=10; gbt_bms_update(&ad, t, &bs);                       /* -> CHARGING */
+        CHK(bs.online && bs.hv_status==1);                        /* step_engine: BMS "online" */
+        CHK(APPROX(bs.ccl,45.0) && bs.max_temp==45);              /* từ BCP */
+        /* BCS (9B qua TP): V 420, I -45, cell, SOC 0x50=80, remain 30min */
+        { uint8_t bcs[9]={0x68,0x10,0xDE,0x0D,0x00,0x00,0x50,0x1E,0x00};
+          nfr=gbt_tp_tx_build(0x1100, GBT_ADDR_BMS, bcs, 9, fr, 12);
+          for(int i=0;i<nfr;i++) gbt_bms_on_can(&ad, fr[i].id, fr[i].data, fr[i].dlc, t); }
+        t+=10; gbt_bms_update(&ad, t, &bs);
+        CHK(APPROX(bs.pack_v,420.0));
+        CHK(APPROX(bs.pack_i,45.0));                              /* GB/T -45(sạc) -> R&B +45 */
+        CHK(bs.soc==80);
+        CHK(bms_ready_for_step(&bs));                             /* đủ điều kiện vào bước */
+        printf("  -> online=%d V=%.1f I=%.1f SOC=%.0f ccl=%.0f T=%.0f\n",
+               bs.online, bs.pack_v, bs.pack_i, bs.soc, bs.ccl, bs.max_temp);
+    }
 
     printf(fails ? "\n== CO LOI ==\n" : "\n== PASS ==\n");
     return fails ? 1 : 0;

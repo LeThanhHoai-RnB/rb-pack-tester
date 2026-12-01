@@ -65,11 +65,26 @@
 
 - `controller/bms_gbt_codec.{h,c}`: **encode/decode PAYLOAD** theo byte-field chuẩn (LE; áp 0.1V, dòng 0.1A **offset −400A**=âm-sạc, cell 0.01V, nhiệt 1°C offset −50, SOC, năng lượng 0.1kWh). TX: CRM/CML/CCS/CRO/CST; RX: BHM/BCP/BCL/BCS/BST/BRO. Verify bằng **ví dụ đã kiểm của chuẩn** (BHM 365.1V, BCL 420V/−45A/CC, BCP 4.17/100kWh/420V/45°C/17.6%).
 - `controller/bms_gbt_tp.{h,c}`: **transport-protocol đa khung (J1939 BAM)** cho khung dài BRM(49B)/BCP(13B)/BCS(9B): TP.CM `PF=0xEC` (control `0x20`, size+numPkt+PGN), TP.DT `PF=0xEB` (seq+7B), timeout 750ms. `gbt_tp_rx_feed` gom → `gbt_pgn_to_msg(pgn)` → decode. `gbt_tp_tx_build` phát BAM. **Round-trip test_gbt S6 + cross-check C# PASS** (BCP 13B: dựng→gom→decode khớp).
+- `controller/bms_gbt_adapter.{h,c}`: **NỐI GB/T vào `bms_state_t`** (bms_model.h thêm `bms_source_t` DBC/GBT). `gbt_bms_on_can()` nhận khung (tự TP) + `gbt_bms_update()` tiến FSM và ĐỔ pack_v/pack_i(đổi dấu: GB/T âm=sạc→R&B dương=sạc)/soc/ccl/max_temp/online vào `bms_state_t` — **step_engine dùng pack GB/T Y HỆT pack DBC (VF3)**. test_gbt S7: full handshake→CHARGING→nạp BCS→`bms_ready_for_step` PASS.
 
 ## 5. Còn mở (rất nhỏ)
 1. Vài trường chuẩn chưa cho layout (BCS cell SPN3077, CST B3) — giữ RAW, chốt khi có bản GB/T 27930-2023 đầy đủ.
 2. (Tùy) parser ngữ nghĩa btstep nếu cần import hàng loạt công thức A9.
-> Stack GB/T 27930 đã đủ 4 lớp: FSM handshake → CAN-ID/PGN → codec payload → TP đa khung. Đều verify (compile ARM + cross-check C#).
+> Stack GB/T 27930 đã đủ 5 lớp: FSM handshake → CAN-ID/PGN → codec payload → TP đa khung → **adapter vào bms_state_t**. Đều verify (compile ARM + cross-check C#).
+
+## 6. HIỆN TRẠNG HOÀN THIỆN chương trình sạc (audit 01/12/2026)
+**Phần LOGIC phần mềm (OS-free, test được): ĐỦ & verify.**
+- Controller: step_engine (gate + CC/CV/CP/CR/CCCV/CPCV + ngược cực), safety_supervisor (EPO/IMD/weld/[流程告警]), 2 nguồn BMS: **DBC-matrix (VF3)** `bms_update_from_frame` + **GB/T 27930** `gbt_bms_update` → cùng `bms_state_t`.
+- host_server (TCP telemetry), spi_bridge, HAL interface. firmware-bridge: dbc_decode. host (Python): proto/db/dashboard.
+- Kiểm thử: test_step (6), test_safety (9), test_gbt (7), test_dbc/wire — compile ARM PASS; logic lõi cross-check C# PASS.
+
+**Phần CÒN LẠI = TÍCH HỢP PHẦN CỨNG (bắt buộc có board/bench, không làm bằng phần mềm thuần):**
+- firmware module cầu G4: HAL CubeMX FDCAN/SPI/USART/strap/IWDG (`bridge_main.c`).
+- power-module G4: HRTIM PWM + ADC đồng bộ + comparator OV/OC/OT + precharge bus (`hal_glue_*`, `cubemx-power.md`).
+- controller HAL thật: relay GPIO, power Modbus/SocketCAN, safety_io (IMD analog/Modbus, OV/OC/OT chân) — hiện có stub + fallback.
+- Hiệu chuẩn hệ số ADC raw→V/A theo mạch sensing thật.
+- Điền `hw_config.h`: thanh ghi/CAN-ID module nguồn OEM đã chọn; cho GB/T: 2 trường chuẩn chưa cho layout (BCS cell, CST B3).
+→ Các mục này cần **phần cứng + datasheet module + bench** (và kỹ sư ĐTCS cho phần HV). Không thể "hoàn thiện" chỉ bằng code trước khi có board.
 
 ## 5. Ranh giới (tuyệt đối)
 - Không chép verbatim code/DBC/binary Sinexcel/Haosen/VinFast vào repo/sản phẩm. Bản dump chỉ là tài liệu học, ngoài repo.

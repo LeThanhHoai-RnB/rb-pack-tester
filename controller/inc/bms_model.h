@@ -39,6 +39,11 @@ typedef struct {
 /* R&B chọn 2000ms (A9 dùng ~4999ms). Cấu hình thực tế ở step_cfg_t.bms_frame_timeout_ms. */
 #define BMS_FRAME_TIMEOUT_MS   2000
 
+/* Nguồn dữ liệu BMS cho 1 kênh (chọn theo loại pack):
+ *   DBC  = ma trận CAN-FD custom (vd VF3) -> bms_update_from_frame (spi_bridge)
+ *   GBT  = GB/T 27930 handshake            -> gbt_bms_update (bms_gbt_adapter) */
+typedef enum { BMS_SRC_DBC = 0, BMS_SRC_GBT = 1 } bms_source_t;
+
 /* Điều kiện CHO PHÉP VÀO BƯỚC (bài học E52): BMS online + hợp lệ + HV ready. */
 static inline bool bms_ready_for_step(const bms_state_t *b){
     return b->online && b->valid && (b->hv_status == 1);
