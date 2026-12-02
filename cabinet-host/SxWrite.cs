@@ -106,7 +106,7 @@ public static class SxWrite
     {
         CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3,
         CutoffType.Capacity => 4, CutoffType.CellVMax or CutoffType.CellVMin => 10,
-        CutoffType.Soc => 0x00040000,     // *** CHỜ R05 ***: SOC = nhóm Cell high16=4 (tạm)
+        CutoffType.Soc => 0x00040001,     // SOC = Cell/DBC cutoff high16=4, sub=1 (XÁC MINH test.flow: tín hiệu BMS_SocActual_EST msg 0x215). dbc/box/index điền từ DBC lúc chạy (chờ chốt wire-layout).
         CutoffType.Temp => 12, _ => 1,
     };
     private static double CutoffWire(Cutoff c) => c.Type == CutoffType.Time ? c.Value * 1000.0 : c.Value;   // Time: s->ms
