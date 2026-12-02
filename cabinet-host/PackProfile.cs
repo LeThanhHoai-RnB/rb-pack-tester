@@ -12,6 +12,7 @@ public sealed class PumpEntry
     public string? Msg { get; set; }        // tên message trong DBC (ưu tiên)
     public int? Id { get; set; }            // hoặc CAN id (nếu không có tên)
     public int CycleMs { get; set; }
+    public string? Raw { get; set; }        // khuôn byte cố định, hex cách nhau bằng dấu cách (vd "00 00 8C A0 00 00 00 00"); RC/CRC do guard tự ghi
 }
 
 public sealed class SignalEntry
@@ -66,6 +67,17 @@ public sealed class PackProfile
     public PackLimits? Limits { get; set; }
     public List<PumpEntry> Pump { get; set; } = new();
     public List<SignalEntry> Signals { get; set; } = new();
+    /// <summary>"restbus" = khung PC phát thay VCU/XGW tới BMS THẬT · "bms-sim" = giả pack (phát ID của BMS, chỉ khi KHÔNG có BMS thật).</summary>
+    public string Role { get; set; } = "bms-sim";
+    public List<SignalEntry> HvReq { get; set; } = new();            // tín hiệu yêu cầu HV On (giá trị On); Off = 0
+    public List<SignalEntry> InsulationReq { get; set; } = new();    // tín hiệu yêu cầu đo cách điện
+
+    /// <summary>Nạp tín hiệu điều khiển (HV, cách điện) của hồ sơ vào StartConfig.</summary>
+    public void ApplyControl(StartConfig c)
+    {
+        foreach (var s in HvReq) c.HvReqSignals.Add((s.Msg, s.Sig, s.Value));
+        foreach (var s in InsulationReq) c.InsulationReqSignals.Add((s.Msg, s.Sig, s.Value));
+    }
 
     /// <summary>Nạp giới hạn OCV vào StartConfig (dùng OcvBefore). Trả về có áp được không.</summary>
     public bool ApplyLimits(StartConfig c)
@@ -97,6 +109,11 @@ public sealed class PackProfile
         {
             var m = p.Msg != null ? dbc.ByName(p.Msg) : (p.Id.HasValue ? dbc.ById((uint)p.Id.Value) : null);
             if (m == null) { r.Misses.Add($"pump {p.Msg ?? ("0x" + p.Id?.ToString("X"))}"); continue; }
+            if (!string.IsNullOrWhiteSpace(p.Raw))
+            {
+                try { sim.SetTemplate(m.Id, p.Raw.Split(new[] { ' ', ',' }, StringSplitOptions.RemoveEmptyEntries).Select(h => Convert.ToByte(h, 16)).ToArray()); }
+                catch { r.Misses.Add($"raw {m.Name}"); }
+            }
             frames.Add((m.Name, p.CycleMs)); r.PumpOk++;
         }
         sim.Register(frames);

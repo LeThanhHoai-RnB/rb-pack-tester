@@ -23,6 +23,7 @@ public sealed class DbcMessage
     public bool Extended;
     public string Name = "";
     public int Dlc = 8;
+    public string Transmitter = "";         // nút phát khai trong BO_ (vd VCU / XGW / BMS)
     public int CycleMs;           // từ BA_ GenMsgCycleTime nếu có
     public readonly List<DbcSignal> Signals = new();
     public DbcSignal? Sig(string n) => Signals.FirstOrDefault(s => s.Name == n);
@@ -34,7 +35,24 @@ public sealed class Dbc
     public DbcMessage? ById(uint id) => Messages.FirstOrDefault(m => m.Id == (id & 0x1FFFFFFF));
     public DbcMessage? ByName(string n) => Messages.FirstOrDefault(m => m.Name == n);
 
-    static readonly Regex RxBo = new(@"^BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)", RegexOptions.Compiled);
+    /// <summary>Gộp DBC khác: chỉ thêm message có ID CHƯA có (file nạp trước thắng). Trả số message thêm.</summary>
+    public int Merge(Dbc other)
+    {
+        int n = 0;
+        foreach (var m in other.Messages) if (ById(m.Id) == null) { Messages.Add(m); n++; }
+        return n;
+    }
+
+    /// <summary>Nạp 1 hoặc nhiều file DBC, ngăn bằng ';' (vd ma trận Power + ma trận có khung VCU còn thiếu).</summary>
+    public static Dbc LoadFiles(string paths)
+    {
+        Dbc? d = null;
+        foreach (var p in paths.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        { var x = Parse(File.ReadAllText(p)); if (d == null) d = x; else d.Merge(x); }
+        return d ?? new Dbc();
+    }
+
+    static readonly Regex RxBo = new(@"^BO_\s+(\d+)\s+(\w+)\s*:\s*(\d+)\s*(\w+)?", RegexOptions.Compiled);
     static readonly Regex RxSg = new(
         @"^\s*SG_\s+(\w+)\s*:\s*(\d+)\|(\d+)@([01])([+-])\s*\(([^,]+),([^)]+)\)\s*\[([^|]*)\|([^\]]*)\]\s*""([^""]*)""",
         RegexOptions.Compiled);
@@ -53,7 +71,7 @@ public sealed class Dbc
             {
                 uint rawId = uint.Parse(mbo.Groups[1].Value, inv);
                 cur = new DbcMessage { Id = rawId & 0x1FFFFFFF, Extended = (rawId & 0x80000000) != 0,
-                                       Name = mbo.Groups[2].Value, Dlc = int.Parse(mbo.Groups[3].Value, inv) };
+                                       Name = mbo.Groups[2].Value, Dlc = int.Parse(mbo.Groups[3].Value, inv), Transmitter = mbo.Groups[4].Value };
                 dbc.Messages.Add(cur); continue;
             }
             var msg = RxSg.Match(line);

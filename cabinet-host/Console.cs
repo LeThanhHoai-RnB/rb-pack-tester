@@ -17,6 +17,7 @@ public sealed class SimChannel
     public string Status = "Idle";          // Idle / Running / Pass / Fail / Stopped
     public double V, I, T = 25, Soc;
     public string Step = "—", Flow = "", Model = "", BarCode = "", RunId = "", Note = "";
+    public int StepIdx, StepCount; public double ElapsedS, Ah;   // tiến độ (thời gian = giây MÔ PHỎNG)
     public List<double> VHist = new(), SocHist = new();
     [JsonIgnore] public CancellationTokenSource? Cts;
 }
@@ -31,59 +32,228 @@ public sealed class RbConsole
     private readonly SimChannel[] _ch = Enumerable.Range(1, 4).Select(i => new SimChannel { Ch = i }).ToArray();
     private readonly object _lock = new();
     private string _devCache = ""; private long _devCacheAt;
+    // Đăng nhập: users.json chỉ chứa salt+hash. requireAuth=false (selftest / --no-auth) -> mọi request là Admin "local".
+    private readonly bool _requireAuth;
+    private readonly string _usersPath;
+    private readonly AuthService _auth;
+    private readonly AuditLog _audit;
+    private readonly Dictionary<string, (int n, long until)> _fails = new(StringComparer.OrdinalIgnoreCase);
 
-    public RbConsole(string dir)
+    public RbConsole(string dir, bool requireAuth = false)
     {
         _dir = dir; Directory.CreateDirectory(dir);
         _his = new FileHisStore(Path.Combine(dir, "his"));
         _flows = new FlowEditor(Path.Combine(dir, "flows"));
         _wizard = new Wizard(Path.Combine(dir, "wizard"));
+        _requireAuth = requireAuth;
+        _usersPath = Path.Combine(dir, "users.json");
+        _auth = AuthService.Load(_usersPath);
+        _audit = new AuditLog(Path.Combine(dir, "audit.csv"));
     }
 
     public sealed class SimReq { public int Channel { get; set; } = 1; public string Flow { get; set; } = ""; public string Model { get; set; } = "VF3 CKD"; public string BarCode { get; set; } = ""; }
+    public sealed class AuthReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; public string Old { get; set; } = ""; public string Role { get; set; } = ""; }
+
+    private static (int, string, string) Err(int status, string code) => (status, "application/json", "{\"error\":\"" + code + "\"}");
+    private static bool NameOk(string n) => n.Length is >= 1 and <= 32 && n.All(ch => char.IsLetterOrDigit(ch) || ch is '.' or '_' or '-');
+    private const int MinPass = 8;
+
+    private void SaveUsers() => AuthService.Save(_usersPath, _auth.Users);
+    private int Admins() => _auth.Users.Count(u => u.Role == Role.Admin);
+
+    /// <summary>Các route không cần token: trạng thái đăng nhập, tạo admin đầu tiên, đăng nhập, đăng xuất.</summary>
+    private (int, string, string)? AuthRoutes(string method, string path, string body, string? token)
+    {
+        if (method == "GET" && path == "/api/me")
+        {
+            if (!_requireAuth) return Json(new { auth = false, setup = false, user = "local", role = "Admin" });
+            var u = _auth.Validate(token);
+            return Json(new { auth = true, setup = _auth.Count == 0, user = u?.Name, role = u?.Role.ToString() });
+        }
+        if (!_requireAuth || method != "POST") return null;
+        if (path == "/api/setup")
+        {   // chỉ khi CHƯA có user nào: người đứng máy tự đặt tài khoản quản trị đầu tiên (không có mật khẩu mặc định)
+            var r = JsonSerializer.Deserialize<AuthReq>(body, J) ?? new();
+            lock (_lock)
+            {
+                if (_auth.Count != 0) return Err(409, "setup_done");
+                if (!NameOk(r.User)) return Err(400, "bad_user");
+                if (r.Pass.Length < MinPass) return Err(400, "weak_pass");
+                var (salt, hash) = PassHash.Create(r.Pass);
+                _auth.Set(new AuthUser { Name = r.User, Role = Role.Admin, Salt = salt, Hash = hash }); SaveUsers();
+            }
+            _audit.Record(r.User, "setup", "tạo admin đầu tiên");
+            return Json(new { ok = true, token = _auth.Login(r.User, r.Pass), user = r.User, role = "Admin" });
+        }
+        if (path == "/api/login")
+        {
+            var r = JsonSerializer.Deserialize<AuthReq>(body, J) ?? new();
+            long now = Environment.TickCount64;
+            lock (_lock) if (_fails.TryGetValue(r.User, out var f) && f.until > now) return Err(429, "locked");
+            if (_auth.Find(r.User) == null) PassHash.Create(r.Pass);      // tốn thời gian như nhau dù user có hay không
+            var tok = _auth.Login(r.User, r.Pass);
+            if (tok == null)
+            {
+                lock (_lock)
+                {
+                    int n = (_fails.TryGetValue(r.User, out var f) ? f.n : 0) + 1;
+                    _fails[r.User] = n >= 5 ? (0, now + 60_000) : (n, 0);   // sai 5 lần -> khoá 60 s
+                    if (_fails.Count > 500) _fails.Clear();
+                }
+                _audit.Record(NameOk(r.User) ? r.User : "?", "login-fail");
+                return Err(401, "bad_login");
+            }
+            lock (_lock) _fails.Remove(r.User);
+            var u = _auth.Validate(tok)!;
+            _audit.Record(u.Name, "login");
+            return Json(new { ok = true, token = tok, user = u.Name, role = u.Role.ToString() });
+        }
+        if (path == "/api/logout")
+        {
+            var u = _auth.Validate(token);
+            if (u != null) { _auth.Logout(token!); _audit.Record(u.Name, "logout"); }
+            return Json(new { ok = true });
+        }
+        return null;
+    }
+
+    /// <summary>Quyền tối thiểu của 1 route. Đọc = Viewer; chạy mô phỏng / lưu = Operator; người dùng + nhật ký = Admin.</summary>
+    private static Role Need(string method, string path) =>
+        path.StartsWith("/api/users") || path == "/api/audit" ? Role.Admin
+        : method == "GET" || path is "/api/validate" or "/api/password" ? Role.Viewer
+        : Role.Operator;
+
+    private (int, string, string) UserRoutes(string method, string path, string body, AuthUser me, string? token)
+    {
+        if (method == "GET" && path == "/api/users") return Json(_auth.Users.Select(u => new { name = u.Name, role = u.Role.ToString() }));
+        if (method == "GET" && path == "/api/audit") return Json(_audit.Tail(201).Reverse().Where(l => !l.StartsWith("time,")).Take(200));
+        var r = JsonSerializer.Deserialize<AuthReq>(body, J) ?? new();
+        if (path == "/api/password")
+        {
+            if (!_requireAuth) return Err(400, "auth_off");
+            if (!PassHash.Verify(r.Old, me.Salt, me.Hash)) return Err(403, "bad_old_pass");
+            if (r.Pass.Length < MinPass) return Err(400, "weak_pass");
+            var (salt, hash) = PassHash.Create(r.Pass);
+            lock (_lock) { _auth.Set(new AuthUser { Name = me.Name, Role = me.Role, Salt = salt, Hash = hash }); SaveUsers(); }
+            _auth.DropSessions(me.Name, keep: token);
+            _audit.Record(me.Name, "password");
+            return Json(new { ok = true });
+        }
+        if (path == "/api/users")
+        {   // thêm mới (cần mật khẩu) hoặc sửa vai trò / đặt lại mật khẩu của user có sẵn
+            if (!NameOk(r.User)) return Err(400, "bad_user");
+            if (!Enum.TryParse<Role>(r.Role, true, out var role) || !Enum.IsDefined(role)) return Err(400, "bad_role");
+            lock (_lock)
+            {
+                var old = _auth.Find(r.User);
+                if (old == null && r.Pass.Length < MinPass) return Err(400, "weak_pass");
+                if (r.Pass.Length is > 0 and < MinPass) return Err(400, "weak_pass");
+                if (old != null && old.Role == Role.Admin && role != Role.Admin && Admins() <= 1) return Err(409, "last_admin");
+                var (salt, hash) = r.Pass.Length > 0 ? PassHash.Create(r.Pass) : (old!.Salt, old.Hash);
+                _auth.Set(new AuthUser { Name = old?.Name ?? r.User, Role = role, Salt = salt, Hash = hash }); SaveUsers();
+                if (old != null) _auth.DropSessions(old.Name, keep: token);
+                _audit.Record(me.Name, old == null ? "user-add" : "user-edit", $"{r.User} {role}{(old != null && r.Pass.Length > 0 ? " +đặt lại mật khẩu" : "")}");
+            }
+            return Json(new { ok = true });
+        }
+        if (path == "/api/users/delete")
+        {
+            lock (_lock)
+            {
+                var old = _auth.Find(r.User); if (old == null) return Err(404, "no_user");
+                if (string.Equals(old.Name, me.Name, StringComparison.OrdinalIgnoreCase)) return Err(409, "self_delete");
+                if (old.Role == Role.Admin && Admins() <= 1) return Err(409, "last_admin");
+                _auth.Remove(old.Name); SaveUsers();
+            }
+            _audit.Record(me.Name, "user-delete", r.User);
+            return Json(new { ok = true });
+        }
+        return Err(404, "no_route");
+    }
 
     /// <summary>Quy trình mặc định khi chưa soạn: sạc CC tới SOC 31 % → nghỉ 5 phút (giá trị minh hoạ cho mô phỏng).</summary>
     public static TestFlow DefaultFlow() => TestFlow.Parse(
         "{\"name\":\"mac-dinh\",\"steps\":[{\"name\":\"Charge\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":31,\"action\":\"Next\"}]}," +
         "{\"name\":\"Rest\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":300,\"action\":\"Stop\"}]}]}");
 
-    public (int status, string ctype, string body) Handle(string method, string path, string? query, string reqBody)
+    public (int status, string ctype, string body) Handle(string method, string path, string? query, string reqBody, string? token = null)
     {
         try
         {
             if (method == "GET" && path == "/") return (200, "text/html; charset=utf-8", ConsoleHtml.Page);
+            if (AuthRoutes(method, path, reqBody, token) is { } ar) return ar;
+
+            var me = _requireAuth ? _auth.Validate(token) : new AuthUser { Name = "local", Role = Role.Admin };
+            if (me == null) return Err(401, "login_required");
+            if (me.Role < Need(method, path)) return Err(403, "forbidden");
+            string who = me.Name;
+
+            if (path.StartsWith("/api/users") || path is "/api/audit" or "/api/password") return UserRoutes(method, path, reqBody, me, token);
             if (method == "GET" && path == "/api/channels") { lock (_lock) return Json(new { mode = "SIM", channels = _ch }); }
-            if (method == "POST" && path == "/api/sim/start") return SimStart(JsonSerializer.Deserialize<SimReq>(reqBody, J) ?? new());
+            if (method == "POST" && path == "/api/sim/start")
+            {
+                var r = JsonSerializer.Deserialize<SimReq>(reqBody, J) ?? new();
+                var res = SimStart(r);
+                if (res.Item1 == 200) _audit.Record(who, "sim-start", $"kênh {r.Channel} · {(r.Flow == "" ? "mac-dinh" : r.Flow)} · {r.Model}");
+                return res;
+            }
             if (method == "POST" && path == "/api/sim/stop")
             {
                 var r = JsonSerializer.Deserialize<SimReq>(reqBody, J) ?? new();
                 var c = _ch.FirstOrDefault(x => x.Ch == r.Channel); c?.Cts?.Cancel();
+                if (c != null) _audit.Record(who, "sim-stop", $"kênh {r.Channel}");
                 return Json(new { ok = c != null });
             }
             if (method == "GET" && path == "/api/runs")
                 return Json(_his.ListRuns().Take(200).Select(r => new { r.Id, r.Model, r.Flow, r.BarCode, r.Channel, r.StartIso, r.EndIso, r.Result, samples = _his.SampleCount(r.Id) }));
             if (method == "GET" && path == "/api/run") return RunDetail(Q(query, "id") ?? "");
-            if (method == "GET" && path == "/api/devices") return (200, "application/json", Devices());
+            if (method == "GET" && path == "/api/run.csv")
+            {
+                var id = SafeId(Q(query, "id") ?? ""); var p = _his.SamplesCsvPath(id);
+                return _his.GetRun(id) != null && File.Exists(p) ? (200, "text/csv; charset=utf-8", File.ReadAllText(p)) : Err(404, "no_run");
+            }
+            if (method == "GET" && path == "/api/devices") return (200, "application/json", Devices(probe: false));
+            if (method == "POST" && path == "/api/devices/probe") { _audit.Record(who, "device-probe"); return (200, "application/json", Devices(probe: true)); }
             if (method == "GET" && path == "/api/status") return Json(SoftwareStatus.Items);
-            if (path is "/api/flows" or "/api/flow" or "/api/validate") return _flows.Handle(method, path, query, reqBody);
-            if (path is "/api/selftest" or "/api/wizard-save" or "/api/wizard-load") return _wizard.Handle(method, path, query, reqBody);
-            return (404, "application/json", "{\"error\":\"no route\"}");
+            if (method == "POST" && path == "/api/flow/delete")
+            {
+                var name = new string((Q(query, "name") ?? "").Where(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_').ToArray());
+                var p = Path.Combine(_dir, "flows", name + ".json");
+                if (name == "" || !File.Exists(p)) return Err(404, "no_flow");
+                File.Delete(p); _audit.Record(who, "flow-delete", name);
+                return Json(new { ok = true });
+            }
+            if (path is "/api/flows" or "/api/flow" or "/api/validate")
+            {
+                var res = _flows.Handle(method, path, query, reqBody);
+                if (method == "POST" && path == "/api/flow" && res.status == 200) _audit.Record(who, "flow-save", Q(query, "name") ?? "");
+                return res;
+            }
+            if (path is "/api/selftest" or "/api/wizard-save" or "/api/wizard-load")
+            {
+                var res = _wizard.Handle(method, path, query, reqBody);
+                if (path == "/api/wizard-save" && res.status == 200) _audit.Record(who, "wizard-save");
+                return res;
+            }
+            return Err(404, "no_route");
         }
         catch (Exception e) { return (400, "application/json", JsonSerializer.Serialize(new { error = e.Message })); }
     }
+
+    private static string SafeId(string id) => new(id.Where(ch => char.IsLetterOrDigit(ch) || ch == '-').ToArray());
 
     // ── Mô phỏng 1 kênh (PC-only) ──────────────────────────────────────────────
     private (int, string, string) SimStart(SimReq r)
     {
         var c = _ch.FirstOrDefault(x => x.Ch == r.Channel);
-        if (c == null) return (400, "application/json", "{\"error\":\"kênh 1..4\"}");
-        lock (_lock) if (c.Status == "Running") return (409, "application/json", "{\"error\":\"kênh đang chạy\"}");
+        if (c == null) return Err(400, "bad_channel");
+        lock (_lock) if (c.Status == "Running") return Err(409, "channel_busy");
         TestFlow flow;
         var fp = Path.Combine(_dir, "flows", new string(r.Flow.Where(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_').ToArray()) + ".json");
         flow = !string.IsNullOrWhiteSpace(r.Flow) && File.Exists(fp) ? TestFlow.Load(fp) : DefaultFlow();
         if (string.IsNullOrEmpty(flow.Name)) flow.Name = string.IsNullOrWhiteSpace(r.Flow) ? "mac-dinh" : r.Flow;
         var cts = new CancellationTokenSource();
-        lock (_lock) { c.Cts = cts; c.Status = "Running"; c.Flow = flow.Name; c.Model = r.Model; c.BarCode = r.BarCode; c.VHist.Clear(); c.SocHist.Clear(); c.Note = ""; }
+        lock (_lock) { c.Cts = cts; c.Status = "Running"; c.Flow = flow.Name; c.Model = r.Model; c.BarCode = r.BarCode; c.VHist.Clear(); c.SocHist.Clear(); c.Note = ""; c.StepIdx = 0; c.StepCount = flow.Steps.Count; c.ElapsedS = 0; c.Ah = 0; }
         _ = Task.Run(() => SimRun(c, flow, r.Model, r.BarCode, cts.Token));
         return Json(new { ok = true, flow = flow.Name, steps = flow.Steps.Count });
     }
@@ -106,6 +276,7 @@ public sealed class RbConsole
             lock (_lock)
             {
                 c.V = v; c.I = cur; c.T = temp; c.Soc = soc; c.Step = fr.Current?.Name ?? "—"; c.Note = fr.Note;
+                c.StepIdx = fr.StepIndex + 1; c.StepCount = flow.Steps.Count; c.ElapsedS = t / 1000.0 + dtS; c.Ah = ah;
                 c.VHist.Add(v); c.SocHist.Add(soc); if (c.VHist.Count > 120) { c.VHist.RemoveAt(0); c.SocHist.RemoveAt(0); }
             }
             t += (long)(dtS * 1000); fr.Tick(new StepMeas { Soc = soc, V = v, I = cur, T = temp, CapacityAh = ah }, t);
@@ -125,8 +296,8 @@ public sealed class RbConsole
     // ── Lịch sử ───────────────────────────────────────────────────────────────
     private (int, string, string) RunDetail(string id)
     {
-        id = new string(id.Where(ch => char.IsLetterOrDigit(ch) || ch == '-').ToArray());
-        var run = _his.GetRun(id); if (run == null) return (404, "application/json", "{\"error\":\"không có run\"}");
+        id = SafeId(id);
+        var run = _his.GetRun(id); if (run == null) return Err(404, "no_run");
         var recs = new List<SampleRecord>();
         var p = _his.SamplesCsvPath(id);
         if (File.Exists(p))
@@ -141,34 +312,62 @@ public sealed class RbConsole
         var pts = recs.Where((_, k) => k % stride == 0).Select(s => new { step = s.StepName, v = s.V, i = s.I, t = s.T, soc = s.Soc, ah = s.CapacityAh });
         var anomalies = Anomaly.Check(recs);
         var pf = new PassFailResult { Pass = run.Result == "Pass", Reasons = { run.Result } };
-        return Json(new { run, count = recs.Count, points = pts, anomalies, report = Report.Acceptance(run, pf, recs.Count), csv = p });
+        // tóm tắt theo từng bước (gộp các mẫu liên tiếp cùng StepIndex) + số liệu chung, tính trên TOÀN BỘ mẫu
+        var steps = new List<object>();
+        for (int a = 0; a < recs.Count;)
+        {
+            int b = a; while (b + 1 < recs.Count && recs[b + 1].StepIndex == recs[a].StepIndex) b++;
+            var seg = recs.GetRange(a, b - a + 1);
+            steps.Add(new { index = recs[a].StepIndex + 1, name = recs[a].StepName, samples = seg.Count, socFrom = seg[0].Soc, socTo = seg[^1].Soc,
+                vFrom = seg[0].V, vTo = seg[^1].V, iAvg = seg.Average(x => x.I), tMax = seg.Max(x => x.T), ah = seg[^1].CapacityAh - (a > 0 ? recs[a - 1].CapacityAh : 0) });
+            a = b + 1;
+        }
+        object? kpi = recs.Count == 0 ? null : new { socFrom = recs[0].Soc, socTo = recs[^1].Soc, vMin = recs.Min(x => x.V), vMax = recs.Max(x => x.V),
+            iMin = recs.Min(x => x.I), iMax = recs.Max(x => x.I), tMax = recs.Max(x => x.T), ah = recs[^1].CapacityAh };
+        return Json(new { run, count = recs.Count, points = pts, steps, kpi, anomalies, report = Report.Acceptance(run, pf, recs.Count), csv = p });
     }
 
-    // ── Thiết bị (CHỈ ĐỌC: thử kết nối TCP + *IDN?; KHÔNG mở card DO, KHÔNG phát CAN) ────────────
-    private string Devices()
+    // ── Thiết bị (CHỈ ĐỌC: thử kết nối TCP + truy vấn *IDN?; KHÔNG mở card DO, KHÔNG phát CAN) ────────────
+    // Chỉ kiểm khi người dùng BẤM (POST /api/devices/probe, quyền Operator): mở TCP tới CANET có thể chiếm chỗ
+    // của một phiên phần cứng đang chạy (--rig-*), nên console KHÔNG tự kiểm khi mở trang. GET chỉ trả kết quả lần kiểm gần nhất.
+    // Chữ hiển thị do giao diện dịch: rk = khoá vai trò, nk = khoá ghi chú, arg = dữ liệu kèm.
+    private sealed record Dev(string name, string addr, string rk, bool ok, string nk, string arg, string check);
+    private static readonly (string name, string addr, string rk, string check)[] DevList =
     {
-        lock (_lock) if (_devCache != "" && Environment.TickCount64 - _devCacheAt < 5000) return _devCache;
+        ("CANET A", "10.227.234.5:4001/4003", "canet12", "tcp"), ("CANET B", "10.227.234.6:4001/4003", "canet34", "tcp"),
+        ("Victor A", "10.227.234.3:8010", "crash", "tcp"), ("Victor B", "10.227.234.4:8010", "crash", "tcp"),
+        ("AC→DC", "192.168.1.20:10001", "cab", "tcp"), ("E-STOP", "COM5", "estop", "port"), ("DWST5", "COM6", "th", "port"),
+        ("PCI-1734", "DO ×32", "do", "none"),
+    };
+
+    private string Devices(bool probe)
+    {
+        lock (_lock) if (!probe || (_devCache != "" && Environment.TickCount64 - _devCacheAt < 5000))
+            return _devCache != "" ? _devCache : JsonSerializer.Serialize(new { at = "", devices = DevList.Select(d => new Dev(d.name, d.addr, d.rk, false, d.check == "none" ? "do_skip" : "unchecked", "", "none")) });
         static bool Tcp(string ip, int port, int ms = 1200)
         { try { using var c = new TcpClient(); return c.ConnectAsync(ip, port).Wait(ms) && c.Connected; } catch { return false; } }
         static string Idn(string ip)
         { try { using var v = new VictorScpi(ip, 8010); return v.Connect(1200) ? v.Idn().Trim() : ""; } catch { return ""; } }
-        var jobs = new (string name, string addr, string role, Func<(bool ok, string note)> f)[]
-        {
-            ("CANET A", "10.227.234.5:4001/4003", "CAN tới BMS kênh 1–2", () => { bool a = Tcp("10.227.234.5", 4001), b = Tcp("10.227.234.5", 4003, 3000); return (a && b, $"4001 {(a ? "OK" : "lỗi")}, 4003 {(b ? "OK" : "lỗi")}"); }),
-            ("CANET B", "10.227.234.6:4001/4003", "CAN tới BMS kênh 3–4", () => { bool a = Tcp("10.227.234.6", 4001), b = Tcp("10.227.234.6", 4003, 3000); return (a && b, $"4001 {(a ? "OK" : "lỗi")}, 4003 {(b ? "OK" : "lỗi")}"); }),
-            ("Victor A", "10.227.234.3:8010", "tín hiệu crash (4,17 Hz)", () => { var s = Idn("10.227.234.3"); return (s != "", s == "" ? "không đáp *IDN?" : s); }),
-            ("Victor B", "10.227.234.4:8010", "tín hiệu crash (4,17 Hz)", () => { var s = Idn("10.227.234.4"); return (s != "", s == "" ? "không đáp *IDN?" : s); }),
-            ("Tủ AC→DC", "192.168.1.20:10001", "nguồn HV + realtime", () => { bool a = Tcp("192.168.1.20", 10001); return (a, a ? "nối được cổng lệnh" : "không nối được (tủ tắt hoặc rớt cáp Ethernet 2)"); }),
-        };
-        var res = jobs.AsParallel().AsOrdered().Select(j => { var (ok, note) = j.f(); return new { j.name, j.addr, j.role, ok, note, check = "tcp" }; }).ToList<object>();
+        static (bool, string, string) Canet(string ip) { bool a = Tcp(ip, 4001), b = Tcp(ip, 4003, 3000); return (a && b, "ports", $"4001 {(a ? "OK" : "✘")} · 4003 {(b ? "OK" : "✘")}"); }
+        static (bool, string, string) Victor(string ip) { var s = Idn(ip); return (s != "", s == "" ? "noidn" : "idn", s); }
 #if RB_SERIAL
         string[] ports; try { ports = System.IO.Ports.SerialPort.GetPortNames(); } catch { ports = Array.Empty<string>(); }
-        res.Add(new { name = "E-STOP", addr = "COM5", role = "dừng khẩn (echo TX-RX)", ok = ports.Contains("COM5"), note = ports.Contains("COM5") ? "có cổng — trạng thái nút đọc bằng --estop-check" : "không thấy COM5", check = "port" });
-        res.Add(new { name = "DWST5", addr = "COM6", role = "nhiệt ẩm môi trường", ok = ports.Contains("COM6"), note = ports.Contains("COM6") ? "có cổng" : "không thấy COM6", check = "port" });
+        (bool, string, string) Com(string n, string okKey) => ports.Contains(n) ? (true, okKey, n) : (false, "com_missing", n);
 #else
-        res.Add(new { name = "E-STOP / DWST5", addr = "COM5 / COM6", role = "dừng khẩn · nhiệt ẩm", ok = false, note = "bản build này không có hỗ trợ serial (-p:RbSerial=true)", check = "none" });
+        static (bool, string, string) Com(string n, string okKey) => (false, "no_serial", n);
 #endif
-        res.Add(new { name = "PCI-1734", addr = "card DO 32 kênh", role = "relay C1/R1/BMS+/KL15", ok = false, note = "không kiểm ở đây: mở card sẽ ghi DO. Dùng --rig-io (ghi 0 toàn bộ).", check = "none" });
+        var jobs = new Func<(bool ok, string nk, string arg)>[]
+        {
+            () => Canet("10.227.234.5"), () => Canet("10.227.234.6"), () => Victor("10.227.234.3"), () => Victor("10.227.234.4"),
+            () => { bool a = Tcp("192.168.1.20", 10001); return (a, a ? "cab_ok" : "cab_fail", ""); },
+            () => Com("COM5", "com_estop"), () => Com("COM6", "com_ok"),
+            () => (false, "do_skip", ""),
+        };
+        var res = jobs.AsParallel().AsOrdered().Select((f, k) =>
+        {
+            var d = DevList[k]; var (ok, nk, arg) = f();
+            return new Dev(d.name, d.addr, d.rk, ok, nk, arg, nk is "no_serial" or "do_skip" ? "none" : d.check);
+        }).ToList();
         var json = JsonSerializer.Serialize(new { at = DateTime.Now.ToString("HH:mm:ss"), devices = res });
         lock (_lock) { _devCache = json; _devCacheAt = Environment.TickCount64; }
         return json;
@@ -191,8 +390,11 @@ public sealed class RbConsole
                 try
                 {
                     string b = ""; using (var sr = new StreamReader(cx.Request.InputStream, Encoding.UTF8)) b = await sr.ReadToEndAsync();
-                    var (st, ctype, body) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", cx.Request.Url?.Query, b);
+                    var hdr = cx.Request.Headers["Authorization"];       // token chỉ đi qua header (không cookie -> không dính CSRF)
+                    var tok = hdr != null && hdr.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? hdr[7..].Trim() : null;
+                    var (st, ctype, body) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", cx.Request.Url?.Query, b, tok);
                     var buf = Encoding.UTF8.GetBytes(body);
+                    cx.Response.Headers["Cache-Control"] = "no-store"; cx.Response.Headers["X-Content-Type-Options"] = "nosniff";
                     cx.Response.StatusCode = st; cx.Response.ContentType = ctype; cx.Response.ContentLength64 = buf.Length;
                     await cx.Response.OutputStream.WriteAsync(buf);
                 }
@@ -207,32 +409,64 @@ public sealed class RbConsole
 /// level: hw = đã chạy trên phần cứng thật · sim = mới kiểm bằng selftest/mô phỏng · wait = chờ đặc tả/thiết bị · todo = chưa làm.</summary>
 public static class SoftwareStatus
 {
-    public sealed record Item(string Area, string Name, string Level, string Note);
+    public sealed record Item(string Area, string Name, string Level, string Note, string AreaEn, string NameEn, string NoteEn);
+    private const string Dv = "Thiết bị", DvE = "Devices", Pr = "Giao thức tủ", PrE = "Cabinet protocol", St = "Trình tự Start", StE = "Start sequence",
+        Fl = "Quy trình", FlE = "Test flow", Da = "Dữ liệu", DaE = "Data", In = "Tích hợp", InE = "Integration", Ui = "Giao diện", UiE = "User interface";
     public static readonly Item[] Items =
     {
-        new("Thiết bị", "Card DO PCI-1734 (relay C1/R1/BMS+/KL15)", "hw", "Đã đóng/mở thật qua --rig-wake; 12 V đo được tại BMS kênh 1."),
-        new("Thiết bị", "E-STOP qua COM5 (echo TX-RX)", "hw", "Đã kiểm nhấn/nhả thật; mất echo = không an toàn."),
-        new("Thiết bị", "Victor 2015H — tín hiệu crash", "hw", "OUTP đọc lại = ON. Dạng sóng (4,17 Hz/12 V/87 %) chưa soi scope."),
-        new("Thiết bị", "CANET — phát rest-bus", "hw", "Phát được (socket nhận). Chưa xác nhận khung lên bus: định dạng 13 byte chưa có khung thật đối chiếu."),
-        new("Thiết bị", "CANET — nhận khung BMS", "wait", "Chưa nhận được khung nào từ BMS (pack không cell). Chờ bắt gói Haosen / ZCANPRO."),
-        new("Thiết bị", "DWST5 nhiệt ẩm COM6", "hw", "Đáp Modbus ở slave 1; bảng thanh ghi chưa chốt (đọc ra 0)."),
-        new("Thiết bị", "Tủ AC→DC — đọc realtime/DevGdb", "hw", "Bộ giải mã khớp dữ liệu thật. Hiện tủ đang tắt."),
-        new("Giao thức tủ", "Đọc 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "hw", "Đối chiếu byte với capture thật."),
-        new("Giao thức tủ", "Nạp recipe 0x0202 (header, bodyLen, 4 tham số, mã bước, mã cắt)", "sim", "Theo decompile Haosen. Chưa gửi tới tủ thật."),
-        new("Giao thức tủ", "Chuỗi lệnh trước khi start (so với Haosen)", "wait", "Haosen gửi 0x0211 → bảng tham số → 0x0118 (tín hiệu DBC) → 0x0202 → 0x0203 → 0x0301, không gửi 0x0201. RB đang gửi 0x0201 → 0x0202 → 0x0301. Chờ đặc tả 0x0211/0x0118."),
-        new("Giao thức tủ", "Lệnh khởi động quy trình", "sim", "0x0301 = start mới (đúng như StartAction của Haosen). 0x0309 là chạy tiếp từ file lịch sử — RB chưa làm."),
-        new("Giao thức tủ", "Tham số bước (type/radio/value)", "sim", "type=0, radio=1.0, f64 — khớp file quy trình thật (CC 52 A). Áp CV của CCCV chưa có mẫu."),
-        new("Giao thức tủ", "Cắt theo SOC", "sim", "cutType = khoá tín hiệu DBC (file thật: 135173), optType 0x13/0x14. Chưa có khoá thì RB tự cắt trên PC."),
-        new("Giao thức tủ", "Stop / Pause / Jump / Barcode / Drycontact", "sim", "Layout theo bộ đóng gói Haosen (barcode 128 byte, drycontact 10 byte). Chưa gửi tới tủ thật."),
-        new("Trình tự Start", "FSM theo scheme VF3 (crash → BMS+ → KL15 → 0x217 → R1 → C1 → HV → recipe → start)", "sim", "Selftest đủ thứ tự. Chưa chạy trên phần cứng."),
-        new("Trình tự Start", "Phản hồi thật từ tủ/BMS (LiveFeedback)", "sim", "Có bộ giải mã; chưa có vòng chạy thật vì BMS chưa phát CAN."),
-        new("Trình tự Start", "Chờ BMS ngủ (Sys_STS=6) trước khi cắt BMS+", "sim", "BeginStop: HV tắt → mở KL15 → chờ Sys_STS=6 → cắt BMS+ (có hạn chờ). Selftest; WMS Stop vẫn dùng dừng ngay."),
-        new("Quy trình", "Flow engine (CC/CV/CP/CR/CCCV/Rest/Loop/Pulse/DCIR) + cutoff", "sim", "Chạy mô phỏng trên PC."),
-        new("Quy trình", "Trần thời gian bước/tổng (chặn sạc vô hạn)", "sim", "Áp trong mô phỏng của console; chưa nối giá trị từ từng hồ sơ pack."),
-        new("Quy trình", "PASS/FAIL theo giới hạn model", "sim", "Console gọi PassFail.Evaluate cuối mỗi run mô phỏng."),
-        new("Dữ liệu", "Kho lịch sử (file/CSV), báo cáo nghiệm thu, phát hiện bất thường", "sim", "Dùng trong console. Chưa có dữ liệu chạy thật."),
-        new("Tích hợp", "WMS REST (/api/run/…), phân quyền, license", "sim", "Có API + selftest. Chưa nối WMS-2 thật; executor vẫn là mock."),
-        new("Giao diện", "Console web thống nhất (7 trang, VI/EN)", "sim", "Kênh trong console là MÔ PHỎNG, không điều khiển phần cứng."),
-        new("Giao diện", "Điều khiển phần cứng từ giao diện", "todo", "Cố ý chưa làm: lệnh năng lượng chỉ qua --rig-* có E-STOP."),
+        new(Dv, "Card DO PCI-1734 (relay C1/R1/BMS+/KL15)", "hw", "Đã đóng/mở thật qua --rig-wake; 12 V đo được tại BMS kênh 1.",
+            DvE, "PCI-1734 DO card (relays C1/R1/BMS+/KL15)", "Switched for real via --rig-wake; 12 V measured at the channel-1 BMS."),
+        new(Dv, "E-STOP qua COM5 (echo TX-RX)", "hw", "Đã kiểm nhấn/nhả thật; mất echo = không an toàn.",
+            DvE, "E-STOP on COM5 (TX-RX echo)", "Press/release checked for real; lost echo = unsafe."),
+        new(Dv, "Victor 2015H — tín hiệu crash", "hw", "OUTP đọc lại = ON. Dạng sóng (4,17 Hz/12 V/87 %) chưa soi scope.",
+            DvE, "Victor 2015H — crash signal", "OUTP reads back ON. Waveform (4.17 Hz/12 V/87 %) not yet checked on a scope."),
+        new(Dv, "CANET — phát rest-bus", "hw", "Phát được (socket nhận). Chưa xác nhận khung lên bus: định dạng 13 byte chưa có byte TCP thật đối chiếu.",
+            DvE, "CANET — rest-bus transmit", "Sends (socket accepts). Not confirmed on the bus: the 13-byte format has no real TCP capture to compare against."),
+        new(Dv, "CANET — nhận khung BMS", "wait", "Chưa nhận được khung nào từ BMS (pack không cell). Đã đối chiếu log CAN thật của Haosen: 16 khung rest-bus của RB khớp byte; sửa bộ đếm RC 0..14 → 0..15 và RC riêng từng ID. CHƯA thử lại trên rig sau khi sửa.",
+            DvE, "CANET — receive BMS frames", "No frame received from the BMS yet (pack has no cells). Checked against Haosen's real CAN logs: RB's 16 rest-bus frames match byte-for-byte; rolling counter fixed from 0..14 to 0..15 and made per-ID. NOT retested on the rig since the fix."),
+        new(Dv, "DWST5 nhiệt ẩm COM6", "hw", "Đáp Modbus ở slave 1; bảng thanh ghi chưa chốt (đọc ra 0).",
+            DvE, "DWST5 temperature/humidity on COM6", "Answers Modbus at slave 1; register map not settled (reads 0)."),
+        new(Dv, "Tủ AC→DC — đọc realtime/DevGdb", "hw", "Bộ giải mã khớp dữ liệu thật. Hiện tủ đang tắt.",
+            DvE, "AC→DC cabinet — realtime/DevGdb read", "Decoders match real data. The cabinet is currently off."),
+        new(Pr, "Đọc 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "hw", "Đối chiếu byte với capture thật.",
+            PrE, "Read 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "Compared byte-for-byte with real captures."),
+        new(Pr, "Nạp recipe 0x0202 (header, bodyLen, 4 tham số, mã bước, mã cắt)", "sim", "Theo decompile Haosen. Chưa gửi tới tủ thật.",
+            PrE, "Recipe load 0x0202 (header, bodyLen, 4 parameters, step code, cutoff code)", "Per the Haosen decompile. Never sent to a real cabinet."),
+        new(Pr, "Chuỗi lệnh trước khi start (so với Haosen)", "wait", "Haosen gửi 0x0211 → bảng tham số → 0x0118 (tín hiệu DBC) → 0x0202 → 0x0203 → 0x0301, không gửi 0x0201. RB đang gửi 0x0201 → 0x0202 → 0x0301. Chờ đặc tả 0x0211/0x0118.",
+            PrE, "Command chain before start (vs Haosen)", "Haosen sends 0x0211 → parameter tables → 0x0118 (DBC signals) → 0x0202 → 0x0203 → 0x0301 and no 0x0201. RB sends 0x0201 → 0x0202 → 0x0301. Waiting for the 0x0211/0x0118 layouts."),
+        new(Pr, "Lệnh khởi động quy trình", "sim", "0x0301 = start mới (đúng như StartAction của Haosen). 0x0309 là chạy tiếp từ file lịch sử — RB chưa làm.",
+            PrE, "Flow start command", "0x0301 = fresh start (as in Haosen's StartAction). 0x0309 resumes from a history file — not implemented in RB."),
+        new(Pr, "Tham số bước (type/radio/value)", "sim", "type=0, radio=1.0, f64 — khớp file quy trình thật (CC 52 A). Áp CV của CCCV chưa có mẫu.",
+            PrE, "Step parameters (type/radio/value)", "type=0, radio=1.0, f64 — matches a real flow file (CC 52 A). No sample yet for the CCCV voltage slot."),
+        new(Pr, "Cắt theo SOC", "sim", "cutType = khoá tín hiệu DBC (file thật: 135173), optType 0x13/0x14. Chưa có khoá thì RB tự cắt trên PC.",
+            PrE, "SOC cutoff", "cutType = DBC signal key (real file: 135173), optType 0x13/0x14. Without a key RB cuts off on the PC."),
+        new(Pr, "Stop / Pause / Jump / Barcode / Drycontact", "sim", "Layout theo bộ đóng gói Haosen (barcode 128 byte, drycontact 10 byte). Chưa gửi tới tủ thật.",
+            PrE, "Stop / Pause / Jump / Barcode / Drycontact", "Layouts follow Haosen's packers (128-byte barcode, 10-byte drycontact). Never sent to a real cabinet."),
+        new(Pr, "Alarm của tủ (64 bit DC) — giải mã", "sim", "Có bảng bit → tên. Console CHƯA có trang hiển thị/lịch sử alarm vì chưa có vòng chạy thật.",
+            PrE, "Cabinet alarms (64 DC bits) — decoding", "Bit → name table exists. The console has NO alarm view/history page yet because there is no real run loop."),
+        new(Pr, "Bảng tín hiệu DBC nạp xuống tủ (0x0118)", "wait", "Chưa làm: chờ layout. Thiếu nó thì tủ không tự cắt theo tín hiệu BMS.",
+            PrE, "DBC signal table loaded to the cabinet (0x0118)", "Not done: waiting for the layout. Without it the cabinet cannot cut off on BMS signals itself."),
+        new(St, "FSM theo scheme VF3 (crash → BMS+ → KL15 → 0x217 → R1 → C1 → HV → recipe → start)", "sim", "Selftest đủ thứ tự. Chưa chạy trên phần cứng.",
+            StE, "FSM per the VF3 scheme (crash → BMS+ → KL15 → 0x217 → R1 → C1 → HV → recipe → start)", "Order covered by self-test. Not run on hardware."),
+        new(St, "Phản hồi thật từ tủ/BMS (LiveFeedback)", "sim", "Có bộ giải mã; chưa có vòng chạy thật vì BMS chưa phát CAN.",
+            StE, "Real feedback from cabinet/BMS (LiveFeedback)", "Decoders exist; no real loop yet because the BMS sends no CAN."),
+        new(St, "Chờ BMS ngủ (Sys_STS=6) trước khi cắt BMS+", "sim", "BeginStop: HV tắt → mở KL15 → chờ Sys_STS=6 → cắt BMS+ (có hạn chờ). Selftest; WMS Stop vẫn dùng dừng ngay.",
+            StE, "Wait for BMS sleep (Sys_STS=6) before cutting BMS+", "BeginStop: HV off → open KL15 → wait Sys_STS=6 → cut BMS+ (with timeout). Self-test only; WMS Stop still stops immediately."),
+        new(Fl, "Flow engine (CC/CV/CP/CR/CCCV/Rest/Loop/Pulse/DCIR) + cutoff", "sim", "Chạy mô phỏng trên PC.",
+            FlE, "Flow engine (CC/CV/CP/CR/CCCV/Rest/Loop/Pulse/DCIR) + cutoffs", "Runs as a PC simulation."),
+        new(Fl, "Trần thời gian bước/tổng (chặn sạc vô hạn)", "sim", "Áp trong mô phỏng của console; chưa nối giá trị từ từng hồ sơ pack.",
+            FlE, "Step/total time ceilings (stops endless charging)", "Applied in the console simulation; values not yet taken from each pack profile."),
+        new(Fl, "PASS/FAIL theo giới hạn model", "sim", "Console gọi PassFail.Evaluate cuối mỗi run mô phỏng.",
+            FlE, "PASS/FAIL against model limits", "The console calls PassFail.Evaluate at the end of each simulated run."),
+        new(Da, "Kho lịch sử (file/CSV), báo cáo nghiệm thu, phát hiện bất thường", "sim", "Dùng trong console. Chưa có dữ liệu chạy thật.",
+            DaE, "History store (file/CSV), acceptance report, anomaly detection", "Used by the console. No real-run data yet."),
+        new(In, "WMS REST (/api/run/…), license", "sim", "Có API + selftest. Chưa nối WMS-2 thật; executor vẫn là mock.",
+            InE, "WMS REST (/api/run/…), licence", "API + self-test exist. Not connected to the real WMS-2; the executor is still a mock."),
+        new(Ui, "Console web thống nhất (8 trang, VI/EN)", "sim", "Kênh trong console là MÔ PHỎNG, không điều khiển phần cứng.",
+            UiE, "Unified web console (8 pages, VI/EN)", "Channels in the console are a SIMULATION; they do not drive hardware."),
+        new(Ui, "Đăng nhập, 3 vai trò, nhật ký thao tác", "sim", "Viewer chỉ xem · Operator chạy mô phỏng, lưu quy trình · Admin quản lý người dùng. Mật khẩu chỉ lưu dạng băm. Chỉ nghe trên localhost, HTTP không mã hoá.",
+            UiE, "Sign-in, 3 roles, audit log", "Viewer reads · Operator runs simulations and saves flows · Admin manages users. Passwords stored as hashes only. Listens on localhost only, plain HTTP."),
+        new(Ui, "Điều khiển phần cứng từ giao diện", "todo", "Cố ý chưa làm: lệnh năng lượng chỉ qua --rig-* có E-STOP.",
+            UiE, "Hardware control from the UI", "Deliberately not done: energy commands only go through --rig-* with E-STOP."),
     };
 }

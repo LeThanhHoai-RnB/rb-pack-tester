@@ -28,13 +28,30 @@ public sealed class BmsSim
     private readonly CanetPump _pump;
     // giá trị vật lý theo (msgId -> sigName -> phys). Thiếu = 0 (an toàn).
     private readonly Dictionary<uint, Dictionary<string, double>> _vals = new();
+    private readonly Dictionary<uint, byte> _rc = new();          // bộ đếm RC RIÊNG từng ID
+    private readonly Dictionary<uint, byte[]> _tpl = new();       // khuôn byte cố định theo ID (từ hồ sơ pack LOCAL)
 
-    /// <summary>Khung VF3 (FACT R06): Byte1[3:0]=Rolling Counter (nibble THẤP), Byte0=CRC-8/J1850-xorout trên Byte1..7.</summary>
+    /// <summary>Khung VF3: Byte1[3:0] = Rolling Counter, Byte0 = CRC-8/J1850-xorout trên Byte1..7.
+    /// *** ĐO TRÊN LOG CAN THẬT (D:\SystemPlatform\CanDebug, 03/12/2026) ***
+    ///   · RC đếm 0..15 RIÊNG TỪNG ID (khung kế cùng ID = +1: 100 %; so với khung ID khác: ~3 %).
+    ///   · Khung KHÔNG khai tín hiệu checksum + counter trong DBC thì KHÔNG có CRC/RC (byte 0/1 là dữ liệu).
+    /// Vì vậy guard chỉ áp cho message mà DBC khai cả hai tín hiệu đó (xem HasGuard).</summary>
     public bool Vf3FrameGuard = true;
-    public byte Rolling;                    // tăng mỗi chu kỳ bơm (0..15)
-    public void AdvanceRolling() => Rolling = (byte)((Rolling + 1) & 0x0F);
+    /// <summary>Giá trị RC khởi đầu cho ID chưa phát lần nào (mặc định 0, như log thật).</summary>
+    public byte Rolling;
 
     public BmsSim(Dbc dbc, CanetPump pump) { _dbc = dbc; _pump = pump; }
+
+    /// <summary>Message có khai checksum 8 bit ở byte 0 VÀ counter 4 bit ở nibble thấp byte 1 (theo vị trí, không theo tên/ID).</summary>
+    public static bool HasGuard(DbcMessage m)
+    {
+        if (m.Dlc < 2) return false;
+        bool crc = m.Signals.Any(s => s.Length == 8 && ((!s.LittleEndian && s.StartBit == 7) || (s.LittleEndian && s.StartBit == 0)) && IsChk(s.Name));
+        bool rc = m.Signals.Any(s => s.Length == 4 && ((!s.LittleEndian && s.StartBit == 11) || (s.LittleEndian && s.StartBit == 8)) && IsCnt(s.Name));
+        return crc && rc;
+    }
+    private static bool IsChk(string n) { n = n.ToLowerInvariant(); return n.Contains("check") || n.Contains("chk") || n.Contains("chsk") || n.Contains("crc"); }
+    private static bool IsCnt(string n) { n = n.ToLowerInvariant(); return n.Contains("roll") || n.Contains("count") || n.Contains("aliv") || n.Contains("alv"); }
 
     /// <summary>Đặt giá trị vật lý 1 tín hiệu (theo tên message + tên signal trong DBC khách).</summary>
     public bool Set(string msgName, string sigName, double phys)
@@ -44,21 +61,27 @@ public sealed class BmsSim
         d[sigName] = phys; return true;
     }
 
-    /// <summary>Mã hoá 1 message thành payload theo giá trị hiện tại (thiếu=0).</summary>
+    /// <summary>Khuôn byte cố định cho 1 ID (đủ Dlc byte). Khi có khuôn: chỉ tín hiệu đã Set mới ghi đè lên khuôn.</summary>
+    public void SetTemplate(uint id, byte[] bytes) => _tpl[id] = (byte[])bytes.Clone();
+
+    /// <summary>Mã hoá 1 message thành payload theo giá trị hiện tại (thiếu=0, hoặc theo khuôn nếu có).</summary>
     public byte[] Encode(DbcMessage m)
     {
         var data = new byte[m.Dlc];
         _vals.TryGetValue(m.Id, out var d);
+        bool tpl = _tpl.TryGetValue(m.Id, out var t);
+        if (tpl) Array.Copy(t!, data, Math.Min(t!.Length, data.Length));
         foreach (var s in m.Signals)
         {
-            double v = (d != null && d.TryGetValue(s.Name, out var x)) ? x : 0;
-            SignalCodec.PackPhys(s, v, data);
+            if (d != null && d.TryGetValue(s.Name, out var x)) SignalCodec.PackPhys(s, x, data);
+            else if (!tpl) SignalCodec.PackPhys(s, 0, data);
         }
-        if (Vf3FrameGuard && data.Length >= 2)   // RC @Byte1[3:0] (nibble THẤP) rồi CRC @Byte0 (trên Byte1..7)
+        if (Vf3FrameGuard && HasGuard(m))   // RC @Byte1[3:0] rồi CRC @Byte0 (trên Byte1..7)
         {
-            data[1] = (byte)((data[1] & 0xF0) | (Rolling & 0x0F));
-            data[0] = Crc8.J1850Xor(data.AsSpan(1));     // FACT R06: CRC-8/SAE-J1850 có xorout (check 0x4B)
-            AdvanceRolling();                            // M1: RC tăng mỗi khung phát (BMS thật yêu cầu, nếu không -> loại khung)
+            byte rc = _rc.TryGetValue(m.Id, out var r) ? r : (byte)(Rolling & 0x0F);
+            data[1] = (byte)((data[1] & 0xF0) | rc);
+            data[0] = Crc8.J1850Xor(data.AsSpan(1));
+            _rc[m.Id] = (byte)((rc + 1) & 0x0F);         // mỗi ID tự đếm
         }
         return data;
     }
@@ -77,7 +100,12 @@ public sealed class BmsSim
         return n;
     }
 
-    /// <summary>Đăng ký mọi message có chu kỳ (GenMsgCycleTime) trong DBC.</summary>
+    /// <summary>Đăng ký MỌI message có chu kỳ trong DBC — kể cả ID do chính BMS phát. Chỉ dùng khi GIẢ pack (không có BMS thật trên bus).</summary>
     public int RegisterAllCyclic()
         => Register(_dbc.Messages.Where(m => m.CycleMs > 0).Select(m => (m.Name, m.CycleMs)));
+
+    /// <summary>Rest-bus cho BMS THẬT: mọi message có chu kỳ, TRỪ message do nút <paramref name="rxNode"/> phát
+    /// (không được phát đè ID của chính BMS lên bus).</summary>
+    public int RegisterRestBus(string rxNode = "BMS")
+        => Register(_dbc.Messages.Where(m => m.CycleMs > 0 && !m.Transmitter.Contains(rxNode, StringComparison.OrdinalIgnoreCase)).Select(m => (m.Name, m.CycleMs)));
 }

@@ -77,6 +77,28 @@ public sealed class AuthService
     public bool Require(string? token, Role min) { var u = Validate(token); return u != null && u.Role >= min; }
     public void Logout(string token) { lock (_lock) _sess.Remove(token); }
 
+    // ---- Quản lý người dùng (console) ----
+    public int Count { get { lock (_lock) return _users.Count; } }
+    public List<AuthUser> Users { get { lock (_lock) return _users.Values.OrderBy(u => u.Name, StringComparer.OrdinalIgnoreCase).ToList(); } }
+    public AuthUser? Find(string name) { lock (_lock) return _users.TryGetValue(name, out var u) ? u : null; }
+    public void Set(AuthUser u) { lock (_lock) _users[u.Name] = u; }
+    /// <summary>Xoá user + huỷ mọi session của user đó.</summary>
+    public bool Remove(string name)
+    {
+        lock (_lock)
+        {
+            if (!_users.Remove(name)) return false;
+            foreach (var k in _sess.Where(s => string.Equals(s.Value.user, name, StringComparison.OrdinalIgnoreCase)).Select(s => s.Key).ToList()) _sess.Remove(k);
+            return true;
+        }
+    }
+    /// <summary>Huỷ mọi session của 1 user (sau khi đổi mật khẩu/vai trò), trừ token đang dùng.</summary>
+    public void DropSessions(string name, string? keep = null)
+    {
+        lock (_lock)
+            foreach (var k in _sess.Where(s => s.Key != keep && string.Equals(s.Value.user, name, StringComparison.OrdinalIgnoreCase)).Select(s => s.Key).ToList()) _sess.Remove(k);
+    }
+
     // ---- Store file (users.json) ----
     private static readonly JsonSerializerOptions J = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     public static AuthService Load(string path)

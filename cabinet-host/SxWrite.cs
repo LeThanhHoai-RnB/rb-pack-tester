@@ -53,9 +53,10 @@ public static class SxWrite
 
     // ── 0x0301 FileStart (command=1) — FACT (net_dispatch.decomp): ─────────────────────────
     //   stepguid char[40]@0 · stepnum int@40 · historydb char[40]@44 · channelnumber short@84 · channel[] @86.
+    //   Tổng = 86 + 2N byte (đối chiếu bộ đóng gói Haosen StartCmd.pack: StartCmdData Pack=1 = 86 byte, rồi chMap). Trước đây RB dư 2 byte 0.
     public static byte[] FileStart(string stepGuid, int stepNum, string historyDb, params short[] channels)
     {
-        var p = new byte[88 + 2 * channels.Length];
+        var p = new byte[86 + 2 * channels.Length];
         Ascii(stepGuid, p, 0, 40);
         BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(40, 4), stepNum);
         Ascii(historyDb, p, 44, 40);

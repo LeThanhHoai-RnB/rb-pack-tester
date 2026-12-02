@@ -163,7 +163,7 @@ static int SelfTest(bool verbose = false)
     // Frame thật từ trace .asc: Byte0 = CRC trên Byte1..7 (14/14 khớp). 0x215: 53 00 00 00 00 36 36 00
     CHK(Crc8.J1850Xor(new byte[] { 0x00,0x00,0x00,0x00,0x36,0x36,0x00 }) == 0x53, "CRC8 khớp frame thật 0x215 (Byte0=0x53)");
     CHK(Crc8.J1850Xor(new byte[] { 0xF0,0x00,0x00,0x00,0x00,0xFF,0xFF }) == 0x26, "CRC8 khớp frame thật 0x125 (Byte0=0x26)");
-    var vdbc = Dbc.Parse("BO_ 374 Msg176: 8 BMS\n SG_ HVPackVol : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n SG_ HVLinkVol : 39|16@0+ (0.1,0) [0|1000] \"V\" T\n");
+    var vdbc = Dbc.Parse("BO_ 374 Msg176: 8 BMS\n SG_ Checksum_x : 7|8@0+ (1,0) [0|255] \"\" T\n SG_ Rolling_Counter_x : 11|4@0+ (1,0) [0|15] \"\" T\n SG_ HVPackVol : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n SG_ HVLinkVol : 39|16@0+ (0.1,0) [0|1000] \"V\" T\n");
     var ve = new MockCanPort(); var vg = new SafetyGuard(new MockEstop(true)); vg.Arm();
     var vsim = new BmsSim(vdbc, new CanetPump(ve, vg)) { Rolling = 5 };   // Vf3FrameGuard mặc định bật
     vsim.Set("Msg176", "HVPackVol", 345.0); vsim.Set("Msg176", "HVLinkVol", 345.0);
@@ -187,8 +187,8 @@ static int SelfTest(bool verbose = false)
 
     // 19. SxWrite FileStart byte-exact (FACT) + BuildWrite khung + orchestrator chuỗi Start
     var fs = SxWrite.FileStart("abc", 5, "db", 1, 2);
-    CHK(fs.Length == 88 + 4 && fs[0] == (byte)'a' && fs[40] == 5 && fs[44] == (byte)'d'
-        && fs[84] == 2 && fs[86] == 1 && fs[88] == 2, "SxWrite.FileStart layout @0/40/44/84/86");
+    CHK(fs.Length == 86 + 4 && fs[0] == (byte)'a' && fs[40] == 5 && fs[44] == (byte)'d'
+        && fs[84] == 2 && fs[86] == 1 && fs[88] == 2, "SxWrite.FileStart layout @0/40/44/84/86, dài 86+2N (khớp StartCmd.pack của Haosen)");
     var wf = SxWrite.BuildWrite((ushort)SxCmd.FileStart, fs, 0x11);
     CHK(wf[0] == 0xEF && wf[8 + 2 + 4] == 0x01 && wf[8 + 2 + 5] == 0x03 && wf[^1] == 0xEE, "BuildWrite khung 0x0301 (cmd @body+4)");
     bool wblk = false; var gw0 = new SafetyGuard(new MockEstop(false));
@@ -358,11 +358,31 @@ static int SelfTest(bool verbose = false)
         "H1: phase chờ BMS quá hạn -> ABORT tắt DO");
 
     // === M1: Rolling Counter tăng mỗi khung (BMS thật loại khung nếu RC đứng) ===
-    var m1dbc = Dbc.Parse("BO_ 374 M176: 8 B\n SG_ V : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n");
+    var m1dbc = Dbc.Parse("BO_ 374 M176: 8 B\n SG_ Checksum_x : 7|8@0+ (1,0) [0|255] \"\" T\n SG_ Rolling_Counter_x : 11|4@0+ (1,0) [0|15] \"\" T\n SG_ V : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n");
     var m1g = new SafetyGuard(new MockEstop(true)); m1g.Arm();
     var m1sim = new BmsSim(m1dbc, new CanetPump(new MockCanPort(), m1g)) { Rolling = 0 };
     var m1a = m1sim.Encode(m1dbc.ById(0x176)!); var m1b = m1sim.Encode(m1dbc.ById(0x176)!); var m1c = m1sim.Encode(m1dbc.ById(0x176)!);
     CHK((m1a[1] & 0x0F) == 0 && (m1b[1] & 0x0F) == 1 && (m1c[1] & 0x0F) == 2, "M1: Rolling Counter tăng 0→1→2 giữa các khung");
+
+    // === M1b (đo trên log CAN thật 03/12/2026): RC RIÊNG từng ID, đếm 0..15; khung không khai checksum/counter thì KHÔNG bị ghi đè; rest-bus không gồm ID của BMS ===
+    var rbDbc = Dbc.Parse("BO_ 133 A: 8 XGW\n SG_ Checksum_x : 7|8@0+ (1,0) [0|255] \"\" T\n SG_ Rolling_Counter_x : 11|4@0+ (1,0) [0|15] \"\" T\n SG_ S : 18|2@0+ (1,0) [0|3] \"\" T\n"
+        + "BO_ 409 B: 8 VCU\n SG_ Checksum_x : 7|8@0+ (1,0) [0|255] \"\" T\n SG_ Rolling_Counter_x : 11|4@0+ (1,0) [0|15] \"\" T\n SG_ Hv : 19|2@0+ (1,0) [0|3] \"\" T\n"
+        + "BO_ 425 C: 8 VCU\n SG_ X : 15|8@0+ (1,0) [0|255] \"\" T\n"
+        + "BO_ 533 D: 8 BMS\n SG_ Checksum_x : 7|8@0+ (1,0) [0|255] \"\" T\n SG_ Rolling_Counter_x : 11|4@0+ (1,0) [0|15] \"\" T\n"
+        + "BA_ \"GenMsgCycleTime\" BO_ 133 20;\nBA_ \"GenMsgCycleTime\" BO_ 409 50;\nBA_ \"GenMsgCycleTime\" BO_ 425 20;\nBA_ \"GenMsgCycleTime\" BO_ 533 50;\n");
+    var rbCan = new MockCanPort(); var rbSim = new BmsSim(rbDbc, new CanetPump(rbCan, m1g));
+    var rA0 = rbSim.Encode(rbDbc.ById(133)!); var rB0 = rbSim.Encode(rbDbc.ById(409)!); var rA1 = rbSim.Encode(rbDbc.ById(133)!); var rB1 = rbSim.Encode(rbDbc.ById(409)!);
+    CHK((rA0[1] & 15) == 0 && (rB0[1] & 15) == 0 && (rA1[1] & 15) == 1 && (rB1[1] & 15) == 1, "M1b: RC riêng từng ID (hai ID cùng đếm 0,1 — không dùng chung)");
+    CHK(BitConverter.ToString(rA0) == "0A-00-00-00-00-00-00-00" && BitConverter.ToString(rA1) == "57-01-00-00-00-00-00-00", "M1b: khung 0x085 RC 0,1 khớp log thật (0A 00… / 57 01…)");
+    for (int k = 2; k < 16; k++) rbSim.Encode(rbDbc.ById(133)!);
+    CHK((rbSim.Encode(rbDbc.ById(133)!)[1] & 15) == 0, "M1b: RC đếm đủ 0..15 rồi quay về 0");
+    rbSim.SetTemplate(425, new byte[] { 0xF8, 0x01, 0xFF, 0x0C, 0x1E, 0xFC, 0x58, 0x31 });
+    CHK(BitConverter.ToString(rbSim.Encode(rbDbc.ById(425)!)) == "F8-01-FF-0C-1E-FC-58-31" && !BmsSim.HasGuard(rbDbc.ById(425)!), "M1b: khung không khai checksum/counter giữ nguyên khuôn (không CRC/RC)");
+    rbSim.SetTemplate(409, new byte[8]); rbSim.Set("B", "Hv", 1);
+    CHK(rbSim.Encode(rbDbc.ById(409)!)[2] == 0x04, "M1b: tín hiệu đã Set ghi đè lên khuôn (HvReq -> Byte2 = 0x04)");
+    CHK(rbDbc.ById(133)!.Transmitter == "XGW" && rbSim.RegisterRestBus() == 3, "M1b: rest-bus = 3 khung, KHÔNG phát ID do BMS phát");
+    var mg2 = Dbc.Parse("BO_ 535 E: 8 VCU_BA\n SG_ Q : 14|1@0+ (1,0) [0|1] \"\" T\nBO_ 133 Dup: 8 X\n");
+    CHK(rbDbc.Merge(mg2) == 1 && rbDbc.ById(535) != null && rbDbc.ById(133)!.Name == "A", "M1b: gộp DBC chỉ thêm ID chưa có");
 
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
@@ -837,6 +857,39 @@ static int SelfTest(bool verbose = false)
         CHK(conRd.status == 200 && conRd.body.Contains("\"points\""), "Console: chi tiết run có điểm đồ thị");
         var conSv = rbCon.Handle("POST", "/api/flow", "?name=t1", "{\"name\":\"t1\",\"steps\":[{\"name\":\"R\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":10,\"action\":\"Stop\"}]}]}");
         CHK(conSv.status == 200 && rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: lưu + liệt kê flow");
+        CHK(rbCon.Handle("GET", "/api/run.csv", "?id=" + conCh.RunId, "").ctype.StartsWith("text/csv"), "Console: tải CSV của run");
+        CHK(conRd.body.Contains("\"kpi\"") && conRd.body.Contains("\"steps\""), "Console: chi tiết run có KPI + tóm tắt bước");
+        CHK(rbCon.Handle("POST", "/api/flow/delete", "?name=t1", "").status == 200 && !rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: xoá flow");
+        CHK(rbCon.Handle("GET", "/api/devices", null, "").body.Contains("unchecked"), "Console: GET /api/devices KHÔNG tự dò thiết bị");
+        CHK(rbCon.Handle("GET", "/api/status", null, "").body.Contains("NoteEn"), "Console: bảng trạng thái có bản EN");
+
+        // 55. Console có đăng nhập: tạo admin lần đầu, phân quyền 3 vai trò, khoá khi sai nhiều lần (mật khẩu = giá trị test ngẫu nhiên)
+        var ac = new RbConsole(Path.Combine(cdir, "auth"), requireAuth: true);
+        string pA = "a-" + Guid.NewGuid().ToString("N"), pV = "v-" + Guid.NewGuid().ToString("N"), pO = "o-" + Guid.NewGuid().ToString("N");
+        string TokOf(string body) => System.Text.Json.JsonDocument.Parse(body).RootElement.TryGetProperty("token", out var tk) ? tk.GetString() ?? "" : "";
+        string Jb(object o) => System.Text.Json.JsonSerializer.Serialize(o);
+        CHK(ac.Handle("GET", "/api/channels", null, "").status == 401, "Auth: chưa đăng nhập -> 401");
+        CHK(ac.Handle("GET", "/api/me", null, "").body.Contains("\"setup\":true"), "Auth: chưa có user -> báo cần setup");
+        CHK(ac.Handle("POST", "/api/setup", null, Jb(new { user = "admin", pass = "short" })).status == 400, "Auth: setup từ chối mật khẩu < 8 ký tự");
+        var tA = TokOf(ac.Handle("POST", "/api/setup", null, Jb(new { user = "admin", pass = pA })).body);
+        CHK(tA != "" && ac.Handle("GET", "/api/channels", null, "", tA).status == 200, "Auth: setup tạo admin + token dùng được");
+        CHK(ac.Handle("POST", "/api/setup", null, Jb(new { user = "x", pass = pA })).status == 409, "Auth: setup lần 2 bị từ chối");
+        CHK(!File.ReadAllText(Path.Combine(cdir, "auth", "users.json")).Contains(pA), "Auth: users.json không chứa mật khẩu rõ");
+        CHK(ac.Handle("POST", "/api/users", null, Jb(new { user = "xem", role = "Viewer", pass = pV }), tA).status == 200
+            && ac.Handle("POST", "/api/users", null, Jb(new { user = "vh", role = "Operator", pass = pO }), tA).status == 200, "Auth: admin thêm Viewer + Operator");
+        var tV = TokOf(ac.Handle("POST", "/api/login", null, Jb(new { user = "xem", pass = pV })).body);
+        var tO = TokOf(ac.Handle("POST", "/api/login", null, Jb(new { user = "vh", pass = pO })).body);
+        CHK(ac.Handle("GET", "/api/runs", null, "", tV).status == 200 && ac.Handle("POST", "/api/sim/start", null, "{\"channel\":1}", tV).status == 403, "Auth: Viewer xem được, KHÔNG chạy được");
+        CHK(ac.Handle("POST", "/api/sim/start", null, "{\"channel\":1}", tO).status == 200 && ac.Handle("POST", "/api/sim/stop", null, "{\"channel\":1}", tO).status == 200, "Auth: Operator chạy/dừng mô phỏng");
+        CHK(ac.Handle("GET", "/api/users", null, "", tO).status == 403 && ac.Handle("GET", "/api/audit", null, "", tO).status == 403, "Auth: Operator KHÔNG xem người dùng/nhật ký");
+        CHK(ac.Handle("POST", "/api/users/delete", null, Jb(new { user = "admin" }), tA).status == 409, "Auth: không tự xoá / không xoá admin cuối");
+        CHK(ac.Handle("POST", "/api/users", null, Jb(new { user = "admin", role = "Viewer", pass = "" }), tA).status == 409, "Auth: không hạ quyền admin cuối");
+        var auditBody = ac.Handle("GET", "/api/audit", null, "", tA).body;
+        CHK(auditBody.Contains("sim-start") && auditBody.Contains("user-add") && !auditBody.Contains(pO), "Auth: nhật ký ghi thao tác, không ghi mật khẩu");
+        CHK(ac.Handle("POST", "/api/users/delete", null, Jb(new { user = "xem" }), tA).status == 200 && ac.Handle("GET", "/api/runs", null, "", tV).status == 401, "Auth: xoá user -> token của user đó hết hiệu lực");
+        CHK(ac.Handle("POST", "/api/logout", null, "", tO).status == 200 && ac.Handle("GET", "/api/runs", null, "", tO).status == 401, "Auth: đăng xuất -> token hết hiệu lực");
+        int badSt = 0; for (int k = 0; k < 6; k++) badSt = ac.Handle("POST", "/api/login", null, Jb(new { user = "vh", pass = "sai-" + k })).status;
+        CHK(badSt == 429 && ac.Handle("POST", "/api/login", null, Jb(new { user = "vh", pass = pO })).status == 429, "Auth: sai 5 lần -> khoá tạm (kể cả mật khẩu đúng)");
     }
     finally { try { Directory.Delete(cdir, true); } catch { } }
 
@@ -1073,13 +1126,13 @@ static int RigWakeCan(int channel, int secs, string dbcPath, string canetIp, int
         System.Threading.Thread.Sleep(300);
         Console.WriteLine($"  E-STOP (echo TX-RX) nhả/an toàn = {estop.EstopOk}");
         if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP nhấn/đứt) -> KHÔNG bật relay/bơm. [fail-safe]"); return 2; }
-        Dbc dbc; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
+        Dbc dbc; try { dbc = Dbc.LoadFiles(dbcPath); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
         using var canet = new CanetTcp(canetIp, canetPort, 0);
         if (!canet.Connect()) { Console.WriteLine($"  KHÔNG nối CANET {canetIp}:{canetPort}."); return 1; }
         var pump = new CanetPump(canet, guard);
         var sim = new BmsSim(dbc, pump);
-        int nreg = sim.RegisterAllCyclic();
-        Console.WriteLine($"  đăng ký {nreg} ID BMS (chu kỳ) từ DBC {System.IO.Path.GetFileName(dbcPath)}");
+        int nreg = sim.RegisterRestBus();     // KHÔNG phát ID do chính BMS phát (trước đây phát cả 28 ID của BMS)
+        Console.WriteLine($"  đăng ký {nreg} ID rest-bus (mọi khung chu kỳ trừ khung của BMS) từ DBC {dbcPath}");
         try
         {
             pci.WakeBms(channel);
@@ -1108,7 +1161,7 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
 {
 #if RB_DAQNAVI && RB_SERIAL
     Console.WriteLine($"[rig-bms-scan] kênh {channel}: BMS+/KL15 ON, quét 8 cổng CAN, bơm rest-bus + nghe mỗi cổng {secsPerPort}s. KHÔNG HV. E-STOP bất kỳ lúc nào.");
-    Dbc dbc; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
+    Dbc dbc; try { dbc = Dbc.LoadFiles(dbcPath); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
     Pci1734Daq dio;
     try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message} (SystemPlatform/HSBT còn giữ?)"); return 1; }
     using (dio)
@@ -1135,7 +1188,7 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
                 {
                     using var canet = new CanetTcp(ip, port, 0);
                     if (!canet.Connect(4000)) { Console.WriteLine($"  {ip}:{port} = KHÔNG nối sau 4s (cổng đóng/đã có client)"); continue; }   // 4003 nhận chậm ~2s (thực đo)
-                    var pump = new CanetPump(canet, guard); var sim = new BmsSim(dbc, pump); sim.RegisterAllCyclic();
+                    var pump = new CanetPump(canet, guard); var sim = new BmsSim(dbc, pump); sim.RegisterRestBus();
                     var rxIds = new SortedSet<uint>(); long rx = 0, rxPassive = 0, sent = 0, t0 = Environment.TickCount64;
                     bool listenOnly = port is 4002 or 4004;            // bus 2 mỗi kênh = CHỈ NGHE (khảo sát trạm)
                     while (Environment.TickCount64 - t0 < 2000)         // pha 1: nghe thụ động (BMS tự heartbeat?)
@@ -1197,7 +1250,7 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
     catch (Exception ex) { Console.WriteLine($"  LỖI đọc profile {profilePath}: {ex.Message}"); return 1; }
     int crcOk = frames.Count(f => f.protect && f.init.Length == 8 && f.init[0] == Crc8.J1850Xor(f.init.AsSpan(1)));
     Console.WriteLine($"  rest-bus: {frames.Count} khung; kiểm CRC byte0 của payload mẫu: {crcOk}/{frames.Count(f => f.protect)} khớp J1850-xorout");
-    Dbc? dbc = null; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch { Console.WriteLine("  (không đọc được DBC — chỉ in ID thô)"); }
+    Dbc? dbc = null; try { dbc = Dbc.LoadFiles(dbcPath); } catch { Console.WriteLine("  (không đọc được DBC — chỉ in ID thô)"); }
 
     Pci1734Daq dio;
     try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message}"); return 1; }
@@ -1233,7 +1286,7 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
                 {
                     if (now < due[i]) continue;
                     var f = frames[i]; var d = (byte[])f.init.Clone();
-                    if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (rc[i] & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); rc[i] = (byte)((rc[i] + 1) % 15); }
+                    if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (rc[i] & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); rc[i] = (byte)((rc[i] + 1) & 0x0F); }   // log CAN thật: RC đếm 0..15 (trước đây RB đếm 0..14)
                     bus1.Send(f.id, d, f.id > 0x7FF); due[i] = now + f.period; sent++;
                 }
                 foreach (var fr in bus1.ReadFrames(1)) { seen1[fr.id] = seen1.GetValueOrDefault(fr.id) + 1; if (fr.id == 0x215) last215 = fr.data; }
@@ -1782,8 +1835,11 @@ if (a.Contains("--console"))
 {
     int i = a.IndexOf("--console");
     string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-console");
-    var con = new RbConsole(dir);
+    bool needAuth = !a.Contains("--no-auth");
+    var con = new RbConsole(dir, requireAuth: needAuth);
     Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · MÔ PHỎNG (không điều khiển phần cứng)");
+    Console.WriteLine(needAuth ? "[console] có đăng nhập — lần đầu mở trang sẽ tạo tài khoản quản trị (users.json chỉ lưu hash)."
+                               : "[console] --no-auth: KHÔNG đăng nhập, mọi người dùng trên máy này có quyền Admin.");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
     await con.Serve(IntArg(a, "--port", 8088), cts.Token);
     return 0;
