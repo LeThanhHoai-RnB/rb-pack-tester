@@ -219,6 +219,7 @@ public static class SoftwareStatus
         new("Thiết bị", "Tủ AC→DC — đọc realtime/DevGdb", "hw", "Bộ giải mã khớp dữ liệu thật. Hiện tủ đang tắt."),
         new("Giao thức tủ", "Đọc 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "hw", "Đối chiếu byte với capture thật."),
         new("Giao thức tủ", "Nạp recipe 0x0202 (header, bodyLen, 4 tham số, mã bước, mã cắt)", "sim", "Theo decompile Haosen. Chưa gửi tới tủ thật."),
+        new("Giao thức tủ", "Chuỗi lệnh trước khi start (so với Haosen)", "wait", "Haosen gửi 0x0211 → bảng tham số → 0x0118 (tín hiệu DBC) → 0x0202 → 0x0203 → 0x0301, không gửi 0x0201. RB đang gửi 0x0201 → 0x0202 → 0x0301. Chờ đặc tả 0x0211/0x0118."),
         new("Giao thức tủ", "Lệnh khởi động quy trình", "sim", "0x0301 = start mới (đúng như StartAction của Haosen). 0x0309 là chạy tiếp từ file lịch sử — RB chưa làm."),
         new("Giao thức tủ", "Tham số bước (type/radio/value)", "sim", "type=0, radio=1.0, f64 — khớp file quy trình thật (CC 52 A). Áp CV của CCCV chưa có mẫu."),
         new("Giao thức tủ", "Cắt theo SOC", "sim", "cutType = khoá tín hiệu DBC (file thật: 135173), optType 0x13/0x14. Chưa có khoá thì RB tự cắt trên PC."),
