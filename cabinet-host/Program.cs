@@ -49,6 +49,17 @@ static int SelfTest()
     CHK(m2.Count == 1 && m2[0].Cmd == 0x1001 && m2[0].Data.Length == 6
         && m2[0].Data[4] == 0xCC && m2[0].Data[5] == 0xDD, "ghép 2 mảnh SN=0x30 -> 0x1001");
 
+    // 7. Bóc 0x3014 cửa sổ kênh (verify vs gdb-info.json: CH1=[390,320,53,-53,21000,-21000])
+    var pay = new List<byte> { 0x14, 0x30, 0, 0, 0, 0, 0x01, 0x00 };   // cmd + ret + count=1
+    pay.AddRange(new byte[] { 0x01, 0x00 });                          // Id = 1
+    foreach (var v in new[] { 390.0, 320.0, 53.0, -53.0, 21000.0, -21000.0 })
+        pay.AddRange(BitConverter.GetBytes(v));
+    var win = SxGdb.DecodeChannelWindow(pay.ToArray());
+    CHK(win.Count == 1 && win[0].Id == 1 && win[0].Vhigh == 390 && win[0].Vlow == 320
+        && win[0].Imax == 53 && win[0].Imin == -53 && win[0].Pmax == 21000 && win[0].Pmin == -21000,
+        "0x3014 DecodeChannelWindow CH1 khớp gdb-info.json");
+    CHK(SxGdb.DecodeChannelWindow(pay.ToArray().AsSpan(0, 20).ToArray()).Count == 0, "0x3014 record ngắn -> rỗng");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -77,6 +88,14 @@ static async Task<int> Monitor(string ip, int secs)
             if (body is null) Console.WriteLine("  0x3020: không có đáp (timeout).");
             else { Console.WriteLine($"  0x3020 version ({body.Length}B): {Hex(body)}");
                    var s = Ascii(body); if (s.Length > 0) Console.WriteLine($"    chuỗi: {s}"); }
+            // Cửa sổ áp/dòng/công suất từng kênh (0x3014)
+            var cw = gdb.Read(SxCmd.GdbChannelWin);
+            if (cw != null)
+            {
+                var wins = SxGdb.DecodeChannelWindow(SxGdb.PayloadFromBody(cw));
+                if (wins.Count > 0) { Console.WriteLine("  0x3014 cửa sổ kênh:"); foreach (var w in wins) Console.WriteLine($"    {w}"); }
+                else Console.WriteLine($"  0x3014 ({cw.Length}B): chưa bóc được (kiểm offset thật).");
+            }
         }
     }
     // 2) LifeSync (10001) + nghe realtime UDP 10000

@@ -28,8 +28,14 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify**: `--parse A9-cabinet-probe/estop2-*/udp-raw-*.bin` cho ra **KHỚP** `realtime-*.csv` đã giải mã sẵn (CH1/2/4 Complete 5/5, CH3 ErrRestart 1/0, BMS no-pack). Dashboard real-mode bóc kênh V/I/status live.
 - Dùng: `dotnet run --parse <udp-raw.bin>` (offline, verify) · `--monitor <ip>` · `--dashboard --monitor <ip>`.
 
+## DevGdb 0x3014 (`SxGdb.cs`) — cửa sổ kênh, TÁI DÙNG gdb-info.json (không re-derive)
+- Record 1202B: `[Id u16]` rồi **mảng double @ offset 2+k·8**. Values[0..5] = Vcao/Vthap/I+/I-/P+/P-.
+- **Verify** (selftest #7): CH1 bóc ra `[390,320,53,−53,21000,−21000]` **khớp** `A9-cabinet-probe/A1-100802/gdb-info-*.json`.
+- `0x3011/3013` (DC/AC module) = struct **kiểu hỗn hợp + vài trường INFERENCE** (JSON tự ghi chú) → **tham chiếu JSON**, không re-implement (tránh làm lại rnbc).
+- Monitor đọc 0x3014 sau version và in giới hạn mỗi kênh.
+
 ## P0 còn lại → rồi P1
-- **Giải mã field analog** bản ghi `0x1001` (status/V/I/nhiệt/SOC/alarm per kênh) + cell `0x1004` — có capture local rồi, map offset cẩn thận (đừng đoán).
-- Giải mã đáp `0x3011/13/14/3101/3102` (module/cửa sổ/lịch sử). Version `0x3020` đã parse (chuỗi ASCII).
+- **Giải mã field analog** bản ghi `0x1001` — ĐÃ port từ parse-rt.ps1 (xong). Cell `0x1004` no-pack detect (xong).
+- `0x3014` cửa sổ kênh (xong, verify). Version `0x3020` (xong). Còn: `0x3101/3102` (lịch sử/oplog) nếu cần.
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
 - **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.
