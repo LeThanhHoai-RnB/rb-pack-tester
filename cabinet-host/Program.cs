@@ -226,6 +226,30 @@ static int SelfTest()
     var pres = prof.Apply(pdbc, psim);
     CHK(pres.PumpOk == 1 && pres.SignalOk == 1 && !psim.Vf3FrameGuard, "PackProfile.Apply pump+signal+frameGuard=none");
 
+    // 21. FlowRunner: CC→Rest→CC + LOOP ×1 (2 chu kỳ), cutoff SOC/Time, chạy tới Complete
+    var flowJson = "{\"name\":\"t\",\"steps\":["
+        + "{\"name\":\"Charge\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":40,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Rest\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":5,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Discharge\",\"mode\":\"CC\",\"current\":-52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Le\",\"value\":38,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Loop\",\"mode\":\"Loop\",\"loopStart\":1,\"loopCount\":1}]}";
+    var flow = TestFlow.Parse(flowJson);
+    CHK(flow.Steps.Count == 4 && flow.Steps[0].Mode == StepMode.CC && flow.Steps[0].Cutoffs[0].Type == CutoffType.Soc, "TestFlow.Parse bước+cutoff");
+    var fr = new FlowRunner(flow); long ft = 0; fr.Start(ft);
+    double soc = 35; int charges = 0, prev = -1;
+    for (int k = 0; k < 3000 && fr.State == FlowState.Running; k++)
+    {
+        if (fr.StepIndex != prev) { if (fr.StepIndex == 0) charges++; prev = fr.StepIndex; }
+        var sp = fr.Setpoint();
+        if (sp.mode is StepMode.CC or StepMode.CCCV) soc += sp.value > 0 ? 1.0 : -1.0;
+        ft += 1000; fr.Tick(new StepMeas { Soc = soc, V = 350, I = sp.value, T = 25 }, ft);
+    }
+    CHK(fr.State == FlowState.Complete, "FlowRunner chạy tới Complete");
+    CHK(charges == 2, $"FlowRunner LOOP = 2 chu kỳ (đếm {charges})");
+    // cutoff Stop + JumpTo
+    var f2 = TestFlow.Parse("{\"steps\":[{\"name\":\"a\",\"mode\":\"CC\",\"current\":1,\"cutoffs\":[{\"type\":\"Time\",\"value\":1,\"action\":\"Stop\"}]}]}");
+    var r2 = new FlowRunner(f2); r2.Start(0); r2.Tick(new StepMeas(), 2000);
+    CHK(r2.State == FlowState.Complete, "cutoff Action=Stop -> Complete");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -376,6 +400,30 @@ static int P2Demo()
     return 0;
 }
 
+static int FlowRun(string path)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy flow: {path}"); return 1; }
+    var flow = TestFlow.Load(path);
+    Console.WriteLine($"[flow] {flow.Name} · {flow.Steps.Count} bước");
+    for (int i = 0; i < flow.Steps.Count; i++)
+    {
+        var s = flow.Steps[i];
+        string sp = s.Mode switch { StepMode.CC or StepMode.CCCV => $"{s.Current}A", StepMode.CV => $"{s.Voltage}V", StepMode.CP => $"{s.Power}W", StepMode.Loop => $"→bước{s.LoopStart} ×{s.LoopCount}", _ => "-" };
+        Console.WriteLine($"  {i + 1}. {s.Name,-12} {s.Mode,-5} {sp,-10} cutoff: {string.Join(", ", s.Cutoffs.Select(c => $"{c.Type}{(c.Cmp == Cmp.Ge ? "≥" : "≤")}{c.Value}→{c.Action}"))}");
+    }
+    Console.WriteLine("\n[dry-run] mô phỏng SOC ramp:");
+    var fr = new FlowRunner(flow); long t = 0; fr.Start(t); double soc = 35; int prev = -1;
+    for (int k = 0; k < 5000 && fr.State == FlowState.Running; k++)
+    {
+        if (fr.StepIndex != prev) { Console.WriteLine($"   t={t / 1000}s  → {fr.Note}  SOC={soc:F0}%"); prev = fr.StepIndex; }
+        var s = fr.Setpoint();
+        if (s.mode is StepMode.CC or StepMode.CCCV) soc = Math.Clamp(soc + (s.value > 0 ? 0.5 : -0.5), 0, 100);
+        t += 1000; fr.Tick(new StepMeas { Soc = soc, V = 350, I = s.value, T = 25 }, t);
+    }
+    Console.WriteLine($"   → {fr.State}: {fr.Note}");
+    return 0;
+}
+
 static int ShowProfile(string path, string? dbcPath)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy profile: {path}"); return 1; }
@@ -492,6 +540,12 @@ if (a.Contains("--dashboard"))
 }
 if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--flow"))
+{
+    int i = a.IndexOf("--flow");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --flow <flow.json>"); return 1; }
+    return FlowRun(a[i + 1]);
+}
 if (a.Contains("--bms-profile"))
 {
     int i = a.IndexOf("--bms-profile");
@@ -525,5 +579,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --flow <json> | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

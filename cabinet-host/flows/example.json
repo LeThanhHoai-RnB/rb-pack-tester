@@ -1,0 +1,13 @@
+{
+  "name": "example-charge-rest-discharge",
+  "steps": [
+    { "name": "Charge",    "mode": "CC",   "current": 52,
+      "cutoffs": [ { "type": "Soc", "cmp": "Ge", "value": 40, "action": "Next" },
+                   { "type": "Time", "cmp": "Ge", "value": 3000, "action": "Stop" } ] },
+    { "name": "Rest",      "mode": "Rest",
+      "cutoffs": [ { "type": "Time", "cmp": "Ge", "value": 300, "action": "Next" } ] },
+    { "name": "Discharge", "mode": "CC",   "current": -52,
+      "cutoffs": [ { "type": "Soc", "cmp": "Le", "value": 38, "action": "Next" } ] },
+    { "name": "Loop",      "mode": "Loop", "loopStart": 1, "loopCount": 1 }
+  ]
+}
