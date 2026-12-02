@@ -381,6 +381,7 @@ static int SelfTest(bool verbose = false)
     CHK(BitConverter.ToString(rA0) == "0A-00-00-00-00-00-00-00" && BitConverter.ToString(rA1) == "57-01-00-00-00-00-00-00", "M1b: khung 0x085 RC 0,1 khớp log thật (0A 00… / 57 01…)");
     for (int k = 2; k < 16; k++) rbSim.Encode(rbDbc.ById(133)!);
     CHK((rbSim.Encode(rbDbc.ById(133)!)[1] & 15) == 0, "M1b: RC đếm đủ 0..15 rồi quay về 0");
+    { var pk = new BmsSim(rbDbc, new CanetPump(new MockCanPort(), new SafetyGuard(new MockEstop(true)))) { RcModulo = 15 }; byte lastRc = 0; for (int k = 0; k < 16; k++) lastRc = (byte)(pk.Encode(rbDbc.ById(133)!)[1] & 15); CHK(lastRc == 0, "M1b: giả pack RcModulo=15 -> RC đếm 0..14 rồi quay về 0 (như BMS thật)"); }
     rbSim.SetTemplate(425, new byte[] { 0xF8, 0x01, 0xFF, 0x0C, 0x1E, 0xFC, 0x58, 0x31 });
     CHK(BitConverter.ToString(rbSim.Encode(rbDbc.ById(425)!)) == "F8-01-FF-0C-1E-FC-58-31" && !BmsSim.HasGuard(rbDbc.ById(425)!), "M1b: khung không khai checksum/counter giữ nguyên khuôn (không CRC/RC)");
     rbSim.SetTemplate(409, new byte[8]); rbSim.Set("B", "Hv", 1);

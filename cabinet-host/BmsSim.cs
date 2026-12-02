@@ -78,10 +78,10 @@ public sealed class BmsSim
         }
         if (Vf3FrameGuard && HasGuard(m))   // RC @Byte1[3:0] rồi CRC @Byte0 (trên Byte1..7)
         {
-            byte rc = _rc.TryGetValue(m.Id, out var r) ? r : (byte)(Rolling & 0x0F);
+            byte rc = _rc.TryGetValue(m.Id, out var r) ? r : (byte)((Rolling & 0x0F) % RcModulo);
             data[1] = (byte)((data[1] & 0xF0) | rc);
             data[0] = Crc8.J1850Xor(data.AsSpan(1));
-            _rc[m.Id] = (byte)((rc + 1) & 0x0F);         // mỗi ID tự đếm
+            _rc[m.Id] = (byte)((rc + 1) % RcModulo);     // mỗi ID tự đếm
         }
         return data;
     }
@@ -99,6 +99,10 @@ public sealed class BmsSim
         }
         return n;
     }
+
+    /// <summary>Số giá trị của bộ đếm RC. Đo trên dữ liệu thật: khung phần mềm trạm phát (rest-bus) đếm 0..15 → 16;
+    /// khung do BMS VF3 thật phát đếm 0..14 → đặt 15 khi GIẢ pack.</summary>
+    public int RcModulo { get; set; } = 16;
 
     /// <summary>Đăng ký MỌI message có chu kỳ trong DBC — kể cả ID do chính BMS phát. Chỉ dùng khi GIẢ pack (không có BMS thật trên bus).</summary>
     public int RegisterAllCyclic()
