@@ -71,6 +71,8 @@ public sealed class WmsApi
 
     private static (int, string) Ok(object o) => (200, JsonSerializer.Serialize(o));
 
+    // (CabinetExecutor ở cuối file — cầu API↔orchestrator.)
+
     /// <summary>Phục vụ HTTP tới khi ct hủy.</summary>
     public async Task Serve(int port, CancellationToken ct)
     {
@@ -90,5 +92,23 @@ public sealed class WmsApi
             try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
             cx.Response.Close();
         }
+    }
+}
+
+/// <summary>Cầu API↔thực thi: giữ orchestrator đang chạy theo kênh. WMS /api/run/stop → Stop(ch) →
+/// orchestrator.Stop() (phát 0x0302 êm qua SafetyGuard). API KHÔNG tự phát lệnh tủ — mọi năng lượng qua đây.</summary>
+public sealed class CabinetExecutor
+{
+    private readonly Dictionary<int, StartOrchestrator> _running = new();
+    public void Register(int channel, StartOrchestrator o) { lock (_running) _running[channel] = o; }
+    public void Unregister(int channel) { lock (_running) _running.Remove(channel); }
+    public bool IsRunning(int channel) { lock (_running) return _running.ContainsKey(channel); }
+
+    /// <summary>Dừng êm 1 kênh: có phiên → orchestrator.Stop() + gỡ đăng ký, trả true; không có → false.</summary>
+    public bool Stop(int channel)
+    {
+        StartOrchestrator? o; lock (_running) _running.TryGetValue(channel, out o);
+        if (o is null) return false;
+        o.Stop("WMS /api/run/stop"); Unregister(channel); return true;
     }
 }

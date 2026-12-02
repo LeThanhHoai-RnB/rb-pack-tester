@@ -232,6 +232,16 @@ static int SelfTest(bool verbose = false)
     orch2.Advance(fb, 100);
     CHK(orch2.Phase == StartPhase.Aborted && !odo2.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "orchestrator E-STOP -> ABORT tắt DO");
 
+    // WMS executor: /api/run/stop -> CabinetExecutor.Stop(ch) -> orchestrator.Stop() phát 0x0302
+    var xe = new MockEstop(true); var xg = new SafetyGuard(xe); xg.Arm();
+    var xdo = new MockDigitalOut(); var xpci = new Pci1734Do(xdo, xg); var xwr = new MockWriter();
+    var xorch = new StartOrchestrator(xg, xpci, xdo, new CanetPump(new MockCanPort(), xg), new GuardedWriter(xwr, xg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    for (int k = 0; k < 20 && xorch.Phase != StartPhase.Running; k++) xorch.Advance(fb, 0);
+    var exec = new CabinetExecutor(); exec.Register(1, xorch);
+    CHK(exec.IsRunning(1) && exec.Stop(1) && xorch.Phase == StartPhase.Stopped && xwr.Count((ushort)SxCmd.Stop) == 1,
+        "WMS executor Stop(1) -> orchestrator.Stop phát 0x0302 + gỡ đăng ký");
+    CHK(!exec.IsRunning(1) && !exec.Stop(1) && !exec.Stop(2), "WMS executor Stop kênh không chạy -> false");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
@@ -782,24 +792,41 @@ static async Task<int> FlowEditorServe(string dir, int port, int secs)
 static async Task<int> WmsServe(string dir, int port, string? key, int secs, string? usersFile)
 {
     var his = new FileHisStore(dir);
+    var exec = new CabinetExecutor();     // cầu API↔orchestrator: /stop -> orchestrator.Stop() (0x0302)
     (bool, string) OnStart(StartReq req)
     {
-        // DEMO: ghi 1 run mô phỏng nền. THẬT: đi qua StartOrchestrator + SafetyGuard (chặn nếu không rig).
+        // DEMO: ghi 1 run mô phỏng nền + đăng ký 1 orchestrator mock cho kênh (để /stop phát 0x0302).
+        //       THẬT: executor dựng orchestrator với device rig; mọi năng lượng qua SafetyGuard.
         var id = his.StartRun(new RunRecord { Model = req.Model, Flow = req.Flow, Channel = req.Channel, BarCode = req.BarCode });
+        exec.Register(req.Channel, WmsDemoOrchestrator(req.Channel));
         _ = Task.Run(() =>
         {
-            for (int k = 0; k < 10; k++) his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = 0, StepName = "Charge", V = 350, I = 52, Soc = 20 + k });
-            his.EndRun(id, "Pass", DateTime.Now.ToString("o"));
+            for (int k = 0; k < 10 && exec.IsRunning(req.Channel); k++)
+            { his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = 0, StepName = "Charge", V = 350, I = 52, Soc = 20 + k }); Thread.Sleep(400); }
+            his.EndRun(id, "Pass", DateTime.Now.ToString("o")); exec.Unregister(req.Channel);
         });
         return (true, id);
     }
     var auth = usersFile != null ? AuthService.Load(usersFile) : null;
-    var api = new WmsApi(his, OnStart, ch => true, key, auth);
+    var api = new WmsApi(his, OnStart, ch => exec.Stop(ch), key, auth);   // /stop -> executor.Stop(ch)
     Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · auth={(auth != null ? "BẬT (X-Token)" : "tắt")} · lưu {dir}");
     Console.WriteLine("  GET /api/status · GET /api/runs · GET /api/run/{id} · POST /api/run/start · POST /api/run/stop");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
     await api.Serve(port, cts.Token);
     return 0;
+}
+
+// Orchestrator MOCK cho WMS demo: đã ARM + tiến tới Running, để /stop phát 0x0302 êm. (THẬT: device rig.)
+static StartOrchestrator WmsDemoOrchestrator(int channel)
+{
+    var es = new MockEstop(true); var g = new SafetyGuard(es); g.Arm();
+    var dout = new MockDigitalOut(); var pci = new Pci1734Do(dout, g);
+    var o = new StartOrchestrator(g, pci, dout, new CanetPump(new MockCanPort(), g),
+                                  new GuardedWriter(new MockWriter(), g),
+                                  new StartConfig { Channel = channel, BmsPowerSettleMs = 0, StepGuid = "S", HistoryDb = "H" });
+    var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+    for (int k = 0; k < 20 && o.Phase != StartPhase.Running; k++) o.Advance(fb, 0);
+    return o;
 }
 
 static async Task<int> RunDemo(string dir, bool withDash, int port, int secs)
