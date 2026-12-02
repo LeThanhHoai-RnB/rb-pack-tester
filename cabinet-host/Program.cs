@@ -366,6 +366,32 @@ static int SelfTest()
     var hg24 = msg24 != null ? SxGdb.DecodeHistory(msg24.Data) : null;
     CHK(hg24 != null && hg24.Next == 3 && hg24.Records.Count == 2, "DecodeHistory sau ghép mảnh");
 
+    // 30. PackRouter (B1) PN -> model / từ chối
+    var router = new PackRouter(new[] {
+        new PnRule { Pattern = "BAT69011000AA", Model = "VF3 CKD (cũ)", Reject = true },
+        new PnRule { Pattern = "BAT7000*", Model = "VF6", Profile = "vf6.json" },
+        new PnRule { Pattern = "BAT6901*", Model = "VF3 CKD", Profile = "vf3-ckd.json" } });
+    CHK(!router.Resolve("BAT69011000AA").ok, "router từ chối PN cũ (exact trước prefix)");
+    CHK(router.Resolve("BAT70004000TB") is { ok: true, model: "VF6" }, "router VF6 theo prefix");
+    CHK(router.Resolve("BAT69011111XX") is { ok: true, model: "VF3 CKD" }, "router VF3 CKD prefix");
+    CHK(!router.Resolve("UNKNOWN").ok, "router từ chối PN lạ");
+
+    // 31. PassFail (B4) theo giới hạn model
+    var pflim = new PackLimits { SocAfter = new NumRange { Min = 30, Max = 32 }, CellV = new NumRange { Min = 3.0, Max = 3.6 }, TempC = new NumRange { Min = 16, Max = 36 }, InsulationMinKohm = 50 };
+    CHK(PassFail.Evaluate("Complete", 31, 3.4, 3.2, 30, 100, false, pflim).Pass, "PassFail đạt");
+    CHK(!PassFail.Evaluate("Complete", 25, 3.4, 3.2, 30, 100, false, pflim).Pass, "PassFail SOC ngoài -> FAIL");
+    CHK(!PassFail.Evaluate("Aborted", 31, 3.4, 3.2, 30, 100, false, pflim).Pass, "PassFail aborted -> FAIL");
+    CHK(!PassFail.Evaluate("Complete", 31, 3.4, 3.2, 30, 40, false, pflim).Pass, "PassFail cách điện thấp -> FAIL");
+    CHK(!PassFail.Evaluate("Complete", 31, 3.4, 3.2, 30, 100, true, pflim).Pass, "PassFail có alarm -> FAIL");
+
+    // 32. DynamicPack (B5) coulomb
+    var dp = new DynamicPack(20, 52, 112, 300, 400); double dpv0 = dp.PackV;
+    dp.Tick(52, 3_600_000);
+    CHK(dp.Soc == 100 && dp.PackV > dpv0, "DynamicPack sạc -> SOC+áp tăng");
+    var dp2 = new DynamicPack(50, 52, 112); dp2.Tick(-52, 1_800_000);
+    CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
+    CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }

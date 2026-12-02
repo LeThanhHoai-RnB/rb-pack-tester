@@ -82,6 +82,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **StartOrchestrator** (FSM): mở relay → map DBC(0x0106) → BMS+ → chờ 1,5s → KL15 → bơm BMS → chờ BMS online + HVIL/Sys_STS → cách điện → C1 → HvReq → chờ HV ON → **so OCV [356–380V]** → `FileStart(0x0301)`. **E-STOP trip bất kỳ lúc nào → ABORT: tắt DO trực tiếp** (bypass guard, OFF luôn an toàn) + dừng bơm.
 - **Verify** (selftest #19): FileStart byte-exact; GuardedWriter chặn khi chưa ARM; orchestrator tới Running (phát FileStart+map DBC, bật BMS+/KL15); E-STOP giữa chừng → ABORT tắt DO.
 
+## Pack nâng cao (`PackRouter.cs` · `DynamicPack.cs`) — B1/B4/B5
+- **B1 auto-detect**: `PackRouter` PN(BarCode)→model+hồ sơ theo bảng `pn-map.json` (LOCAL); **từ chối** PN cũ/lạ (vd BAT69011000AA).
+- **B4 PASS/FAIL theo model**: `PassFail.Evaluate` so SOC sau/cell/nhiệt/cách điện/alarm với giới hạn model → PASS/FAIL + lý do.
+- **B5 emulator pack ĐỘNG**: `DynamicPack` coulomb (dòng→SOC→áp), nạp vào BmsSim → test không cần pack thật, SOC phản ứng dòng. Verify selftest #30-32.
+
 ## Hồ sơ pack đa-model (`PackProfile.cs` · `--bms-profile`) — nạp runtime, clean-room
 - **Schema JSON** 1 model: `model`, `frameGuard`, **`limits`** (structure/dbc/status + OCV trước-sau/SOC/cellV/tempC/packV/HVIL + chargeCurrentA/cvVolt/socTargetPct/maxSeconds), `pump[]` (ID bơm), `signals[]` (giá trị online).
 - `Apply(dbc,sim)`: đặt tín hiệu + đăng ký ID bơm; `ApplyLimits(StartConfig)`: nạp cửa sổ OCV vào orchestrator. `--bms-profile <json> [--dbc <f>]` in hồ sơ + áp.
