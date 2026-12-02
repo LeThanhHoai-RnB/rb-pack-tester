@@ -95,6 +95,12 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 
+## Auth / phân quyền (`Auth.cs`) — đăng nhập vận hành/quản trị
+- Mật khẩu **PBKDF2-SHA256 (100k vòng, salt 16B)** — in-box, **KHÔNG lưu/in plaintext**; store `users.json` chỉ salt+hash.
+- Vai trò **Viewer < Operator < Admin**; `AuthService` login→token (hết hạn), `Validate`, `Require(role)`.
+- Wire WmsApi (tùy chọn `--users <file>`): `POST /api/login {user,pass}`→token; `/run/start|stop` cần **Operator** (header `X-Token`), thiếu→403.
+- Tạo user: `--auth-hash <name> <viewer|operator|admin> <pass> [users.json]` (ghi hash, không lưu mật khẩu). Verify selftest #27.
+
 ## Flow editor UI (`FlowEditor.cs` · `--flow-editor`) — thay WorkBuildEdit Haosen
 - Trang web soạn quy trình: thêm/sửa/kéo bước (CC/CV/CP/CR/Rest/Loop) + setpoint + cutoff (mini-syntax `type ≥/≤ value action`), **song ngữ EN/VI**, JSON preview.
 - Backend (in-box): `GET /api/flows` · `GET/POST /api/flow?name=` (nạp/lưu) · `POST /api/validate` (**dry-run** FlowRunner). Lưu ra `<dir>/<name>.json` dùng được với `--flow`.

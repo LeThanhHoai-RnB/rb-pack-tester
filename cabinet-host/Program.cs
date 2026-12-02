@@ -278,6 +278,30 @@ static int SelfTest()
     var fsi = StepInfo.FromStep(fstep, flim);
     CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
 
+    // 27. Auth: PBKDF2 hash + AuthService login/role/token (mật khẩu test = giá trị test)
+    var (asalt, ahash) = PassHash.Create("p@ss1");
+    CHK(PassHash.Verify("p@ss1", asalt, ahash) && !PassHash.Verify("wrong", asalt, ahash), "PassHash verify đúng + từ chối sai");
+    var (osalt, ohash) = PassHash.Create("op1");
+    var auth = new AuthService(new[] {
+        new AuthUser { Name = "admin", Role = Role.Admin, Salt = asalt, Hash = ahash },
+        new AuthUser { Name = "op", Role = Role.Operator, Salt = osalt, Hash = ohash } });
+    CHK(auth.Login("admin", "wrong") == null, "Login sai mật khẩu -> null");
+    var tok = auth.Login("op", "op1");
+    CHK(tok != null && auth.Validate(tok)?.Name == "op", "Login đúng -> token hợp lệ");
+    CHK(auth.Require(tok, Role.Operator) && !auth.Require(tok, Role.Admin), "Require vai trò (Operator ok, Admin chặn)");
+    CHK(!auth.Require("badtoken", Role.Viewer) && !auth.Require(null, Role.Viewer), "token sai/null -> chặn");
+    // WmsApi gate quyền
+    var gtmp = Path.Combine(Path.GetTempPath(), "rbauth-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var ghs = new FileHisStore(gtmp);
+        var gapi = new WmsApi(ghs, req => (true, ghs.StartRun(new RunRecord { Model = req.Model })), ch => true, null, auth);
+        CHK(gapi.Handle("POST", "/api/run/start", "{\"model\":\"X\"}", null, null).status == 403, "WMS start KHÔNG token -> 403");
+        CHK(gapi.Handle("POST", "/api/run/start", "{\"model\":\"X\"}", null, tok).status == 200, "WMS start có token Operator -> 200");
+        CHK(gapi.Handle("POST", "/api/login", "{\"user\":\"op\",\"pass\":\"op1\"}", null, null).json.Contains("token"), "WMS /api/login trả token");
+    }
+    finally { try { Directory.Delete(gtmp, true); } catch { } }
+
     // 26. FlowEditor backend: validate(dry-run) + save + load + serve HTML
     var etmp = Path.Combine(Path.GetTempPath(), "rbed-" + Guid.NewGuid().ToString("N")[..8]);
     try
@@ -476,6 +500,26 @@ static int P2Demo()
     return 0;
 }
 
+static int AuthHash(List<string> a)
+{
+    int i = a.IndexOf("--auth-hash");
+    if (i + 3 >= a.Count) { Console.WriteLine("dùng: --auth-hash <name> <viewer|operator|admin> <password> [users.json]"); return 1; }
+    string name = a[i + 1], roleS = a[i + 2], pass = a[i + 3];
+    if (!Enum.TryParse<Role>(roleS, true, out var role)) { Console.WriteLine($"role không hợp lệ: {roleS}"); return 1; }
+    var (salt, hash) = PassHash.Create(pass);
+    var u = new AuthUser { Name = name, Role = role, Salt = salt, Hash = hash };
+    if (i + 4 < a.Count && !a[i + 4].StartsWith("--"))
+    {
+        string file = a[i + 4];
+        var list = File.Exists(file) ? System.Text.Json.JsonSerializer.Deserialize<List<AuthUser>>(File.ReadAllText(file)) ?? new() : new();
+        list.RemoveAll(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)); list.Add(u);
+        AuthService.Save(file, list);
+        Console.WriteLine($"đã ghi user '{name}' ({role}) vào {file} (mật khẩu KHÔNG lưu — chỉ hash).");
+    }
+    else Console.WriteLine($"  {{ \"name\": \"{name}\", \"role\": \"{role}\", \"salt\": \"{salt}\", \"hash\": \"{hash}\" }}");
+    return 0;
+}
+
 static async Task<int> FlowEditorServe(string dir, int port, int secs)
 {
     var ed = new FlowEditor(dir);
@@ -485,7 +529,7 @@ static async Task<int> FlowEditorServe(string dir, int port, int secs)
     return 0;
 }
 
-static async Task<int> WmsServe(string dir, int port, string? key, int secs)
+static async Task<int> WmsServe(string dir, int port, string? key, int secs, string? usersFile)
 {
     var his = new FileHisStore(dir);
     (bool, string) OnStart(StartReq req)
@@ -499,8 +543,9 @@ static async Task<int> WmsServe(string dir, int port, string? key, int secs)
         });
         return (true, id);
     }
-    var api = new WmsApi(his, OnStart, ch => true, key);
-    Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · lưu {dir}");
+    var auth = usersFile != null ? AuthService.Load(usersFile) : null;
+    var api = new WmsApi(his, OnStart, ch => true, key, auth);
+    Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · auth={(auth != null ? "BẬT (X-Token)" : "tắt")} · lưu {dir}");
     Console.WriteLine("  GET /api/status · GET /api/runs · GET /api/run/{id} · POST /api/run/start · POST /api/run/stop");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
     await api.Serve(port, cts.Token);
@@ -731,6 +776,7 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--auth-hash")) return AuthHash(a);
 if (a.Contains("--flow-editor"))
 {
     int i = a.IndexOf("--flow-editor");
@@ -743,7 +789,9 @@ if (a.Contains("--wms"))
     string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-his");
     int ki = a.IndexOf("--key");
     string? key = ki >= 0 && ki + 1 < a.Count ? a[ki + 1] : null;
-    return await WmsServe(dir, IntArg(a, "--port", 8090), key, IntArg(a, "--secs", 120));
+    int ui = a.IndexOf("--users");
+    string? usersFile = ui >= 0 && ui + 1 < a.Count ? a[ui + 1] : null;
+    return await WmsServe(dir, IntArg(a, "--port", 8090), key, IntArg(a, "--secs", 120), usersFile);
 }
 if (a.Contains("--run-demo"))        // phải kiểm TRƯỚC --dashboard (dùng --dashboard làm cờ con)
 {
@@ -808,5 +856,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

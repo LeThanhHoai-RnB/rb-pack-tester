@@ -11,23 +11,37 @@ namespace RbCabinetHost;
 public sealed class StartReq { public string Model { get; set; } = ""; public string Flow { get; set; } = ""; public int Channel { get; set; } = 1; public string BarCode { get; set; } = ""; }
 public sealed class StopReq { public int Channel { get; set; } = 1; }
 
+public sealed class LoginReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; }
+
 public sealed class WmsApi
 {
     private readonly IHisStore _his;
     private readonly Func<StartReq, (bool ok, string runIdOrErr)> _onStart;
     private readonly Func<int, bool> _onStop;
     private readonly string? _apiKey;
+    private readonly AuthService? _auth;
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
-    public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop, string? apiKey = null)
-    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; }
+    public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop, string? apiKey = null, AuthService? auth = null)
+    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; _auth = auth; }
 
-    /// <summary>Xử lý 1 request (THUẦN — test offline). Trả (httpStatus, jsonBody).</summary>
-    public (int status, string json) Handle(string method, string path, string body, string? apiKey)
+    /// <summary>Xử lý 1 request (THUẦN — test offline). token = header X-Token (khi bật auth).</summary>
+    public (int status, string json) Handle(string method, string path, string body, string? apiKey, string? token = null)
     {
         if (_apiKey != null && apiKey != _apiKey) return (401, "{\"error\":\"unauthorized\"}");
         try
         {
+            // Đăng nhập (khi bật auth) — không cần token
+            if (_auth != null && method == "POST" && path == "/api/login")
+            {
+                var lr = JsonSerializer.Deserialize<LoginReq>(body, J) ?? new();
+                var tk = _auth.Login(lr.User, lr.Pass);
+                return tk != null ? Ok(new { token = tk }) : (401, "{\"error\":\"sai tài khoản/mật khẩu\"}");
+            }
+            // Gate quyền: start/stop cần Operator trở lên
+            if (_auth != null && method == "POST" && (path == "/api/run/start" || path == "/api/run/stop")
+                && !_auth.Require(token, Role.Operator))
+                return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
             if (method == "GET" && path == "/api/status")
                 return Ok(new { app = "rb-cabinet-host", version = "wms-1", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count });
             if (method == "GET" && path == "/api/runs")
@@ -70,7 +84,7 @@ public sealed class WmsApi
             HttpListenerContext cx;
             try { cx = await http.GetContextAsync(); } catch { break; }
             string reqBody = ""; using (var sr = new StreamReader(cx.Request.InputStream, cx.Request.ContentEncoding)) reqBody = await sr.ReadToEndAsync();
-            var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"]);
+            var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"], cx.Request.Headers["X-Token"]);
             var buf = Encoding.UTF8.GetBytes(json);
             cx.Response.StatusCode = st; cx.Response.ContentType = "application/json; charset=utf-8"; cx.Response.ContentLength64 = buf.Length;
             try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
