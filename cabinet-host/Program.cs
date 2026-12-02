@@ -392,6 +392,9 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 47. Gb2312 (F3) — default identity, flagged decode
+    CHK(Gb2312.Decode("ABC") == "ABC", "Gb2312 identity (ASCII, không đổi)");
+
     // 46. Wizard (A2) backend self-test + save/load
     var wztmp = Path.Combine(Path.GetTempPath(), "rbwz-" + Guid.NewGuid().ToString("N")[..8]);
     try
@@ -946,8 +949,8 @@ static int GdbHist(string path)
         else
         {
             var g = SxGdb.DecodeOpLog(pl); if (g == null) { Console.WriteLine("  0x3102: không bóc được"); continue; }
-            Console.WriteLine($"[0x3102 đổi tham số] next={g.Next} size={g.Size} records={g.Records.Count}  (OperateName=GB2312, hiện raw)");
-            foreach (var r in g.Records.Take(3)) Console.WriteLine($"   #{r.Index} {r.Time} type={r.OpType} module={r.ModuleNum} raw={r.RawValue} -> mod={r.ModifiedValue}");
+            Console.WriteLine($"[0x3102 đổi tham số] next={g.Next} size={g.Size} records={g.Records.Count}  (OperateName UTF-8 đã render)");
+            foreach (var r in g.Records.Take(3)) Console.WriteLine($"   #{r.Index} {r.Time} type={r.OpType} name='{Gb2312.Decode(r.OperateName)}' module={r.ModuleNum} raw={r.RawValue} -> mod={r.ModifiedValue}");
         }
     }
     if (hit == 0) Console.WriteLine("  không thấy rx 0x3101/0x3102 trong file.");
@@ -976,6 +979,7 @@ static int IntArg(List<string> a, string flag, int def)
 }
 
 // ---- entry ----
+try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }   // hiện chữ Hán oplog đúng
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
 if (a.Contains("--rig-selftest"))

@@ -17,6 +17,22 @@
     <PackageReference Include="System.IO.Ports" Version="8.0.0" />
   </ItemGroup>
 
+  <!-- F3 render GB2312 (oplog chữ Hán): bật bằng -p:RbCodepages=true. -->
+  <PropertyGroup Condition="'$(RbCodepages)'=='true'">
+    <DefineConstants>$(DefineConstants);RB_CODEPAGES</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RbCodepages)'=='true'">
+    <PackageReference Include="System.Text.Encoding.CodePages" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- D1 backend SQLite: bật bằng -p:RbSqlite=true. -->
+  <PropertyGroup Condition="'$(RbSqlite)'=='true'">
+    <DefineConstants>$(DefineConstants);RB_SQLITE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RbSqlite)'=='true'">
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+  </ItemGroup>
+
   <!-- Driver THẬT PCI-1734 (DAQNavi): bật bằng -p:RbDaqnavi=true + tham chiếu Automation.BDaq.dll (SDK Advantech). -->
   <PropertyGroup Condition="'$(RbDaqnavi)'=='true'">
     <DefineConstants>$(DefineConstants);RB_DAQNAVI</DefineConstants>

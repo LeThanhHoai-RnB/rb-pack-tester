@@ -53,6 +53,8 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **0x3102 nhật ký đổi tham số**: `[NEXT]/[SIZE]` + dòng tiêu đề cột, record `index/OperateTime/OpearateType/OperateName/ModuleNum/RawValue/ModifiedValue` (tên gốc tủ). **OperateName = GB2312** (giữ raw; render tiếng Trung cần CodePages — tuỳ chọn). Verify: file thật **1000 bản ghi**.
 - Verify offline: `--gdbhist <gdb-hex.txt>` (chỉ đọc capture khảo sát). Selftest #16 dùng dữ liệu tổng hợp.
 - **Đọc LIVE** (`SxTcp.ReadLargeGdb`): đáp lớn >64KB **phân mảnh TCP** → đọc tới idle rồi **ghép mảnh bằng `SxRealtime.Scan`** (SN/Idx) → decode. Monitor in `0x3101/3102 LIVE: next/size/records`. Selftest #24 verify ghép 2 mảnh → DecodeHistory.
+- **F3 render OperateName** (`Gb2312.Decode`): oplog thực là **UTF-8** (không phải GB2312) → decode **in-box, không cần gói** (vd `充电容量增量电压变化`). Console UTF-8. Cờ `-p:RbCodepages=true` chỉ thêm fallback GBK.
+- **D1 backend SQLite** (`SqliteHisStore`, cắm `IHisStore`): bật `-p:RbSqlite=true` (gói Microsoft.Data.Sqlite). Default = FileHisStore zero-dep.
 
 ## P1 (nền) — Device I/O + E-STOP guard (lệnh-GHI, FAIL-SAFE) — xong lớp logic
 > **CHƯA chạy tủ thật.** Chỉ validate MOCK offline. Lệnh-ghi tới tủ chỉ bật trên **RIG có E-STOP nối dây**, KHÔNG tủ vận hành.
