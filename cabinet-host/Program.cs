@@ -278,6 +278,29 @@ static int SelfTest()
     var fsi = StepInfo.FromStep(fstep, flim);
     CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
 
+    // 28. License ký số RSA: genkey -> sign -> verify; tamper/expired/wrong-machine -> fail
+    var (lpriv, lpub) = License.GenKey();
+    var li = new LicenseInfo { Licensee = "Red-Blue", MachineId = "*", Features = { "wms", "multipack" } };
+    var ljson = License.Sign(li, lpriv);
+    CHK(License.Verify(ljson, lpub).ok, "License ký+kiểm hợp lệ");
+    CHK(License.HasFeature(License.Verify(ljson, lpub).info, "wms") && !License.HasFeature(License.Verify(ljson, lpub).info, "x"), "License feature gating");
+    CHK(!License.Verify(ljson.Replace("Red-Blue", "Hacker"), lpub).ok, "License sửa nội dung -> chữ ký sai");
+    var (lpriv2, _) = License.GenKey();
+    CHK(!License.Verify(License.Sign(li, lpriv2), lpub).ok, "License ký bằng khoá khác -> từ chối");
+    var exp = License.Sign(new LicenseInfo { Licensee = "X", ExpiryIso = DateTime.Now.AddDays(-1).ToString("o") }, lpriv);
+    CHK(!License.Verify(exp, lpub).ok, "License hết hạn -> từ chối");
+    CHK(!License.Verify(License.Sign(new LicenseInfo { MachineId = "OTHER-MACHINE" }, lpriv), lpub).ok, "License sai máy -> từ chối");
+
+    // 29. AuditLog ghi + đếm
+    var autmp = Path.Combine(Path.GetTempPath(), "rbaud-" + Guid.NewGuid().ToString("N")[..8] + ".csv");
+    try
+    {
+        var al = new AuditLog(autmp);
+        al.Record("op", "start", "VF3 CKD ch1"); al.Record("admin", "login");
+        CHK(al.Count() == 2 && al.Tail(1).First().Contains("login"), "AuditLog ghi+tail");
+    }
+    finally { try { File.Delete(autmp); } catch { } }
+
     // 27. Auth: PBKDF2 hash + AuthService login/role/token (mật khẩu test = giá trị test)
     var (asalt, ahash) = PassHash.Create("p@ss1");
     CHK(PassHash.Verify("p@ss1", asalt, ahash) && !PassHash.Verify("wrong", asalt, ahash), "PassHash verify đúng + từ chối sai");
@@ -498,6 +521,51 @@ static int P2Demo()
     Console.WriteLine($"  giải lại: I={iA:F1}A  U={uV:F1}V  HV={hv}");
     Console.WriteLine("\n== P2 demo xong: DBC khách nạp runtime, pack đúng, bơm qua guard ==");
     return 0;
+}
+
+static int LicenseCli(List<string> a)
+{
+    if (a.Contains("--license-genkey"))
+    {
+        int i = a.IndexOf("--license-genkey");
+        string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : ".";
+        Directory.CreateDirectory(dir);
+        var (priv, pub) = License.GenKey();
+        File.WriteAllText(Path.Combine(dir, "rb-private.pem"), priv);
+        File.WriteAllText(Path.Combine(dir, "rb-public.pem"), pub);
+        Console.WriteLine($"Đã tạo rb-private.pem (GIỮ BÍ MẬT) + rb-public.pem (nhúng vào app) trong {dir}");
+        return 0;
+    }
+    if (a.Contains("--license-sign"))
+    {
+        int i = a.IndexOf("--license-sign");
+        if (i + 4 >= a.Count) { Console.WriteLine("dùng: --license-sign <licensee> <days(0=vô hạn)> <features csv|*> <private.pem> [out.json] [--machine ID|*]"); return 1; }
+        int days = int.TryParse(a[i + 2], out var d) ? d : 0;
+        int mi = a.IndexOf("--machine");
+        var info = new LicenseInfo
+        {
+            Licensee = a[i + 1],
+            ExpiryIso = days > 0 ? DateTime.Now.AddDays(days).ToString("o") : "",
+            Features = a[i + 3].Split(',', StringSplitOptions.RemoveEmptyEntries).ToList(),
+            MachineId = mi >= 0 && mi + 1 < a.Count ? a[mi + 1] : "*",
+        };
+        var json = License.Sign(info, File.ReadAllText(a[i + 4]));
+        string outp = i + 5 < a.Count && !a[i + 5].StartsWith("--") ? a[i + 5] : "license.json";
+        File.WriteAllText(outp, json);
+        Console.WriteLine($"Đã ký license cho '{info.Licensee}' -> {outp} (features: {string.Join(",", info.Features)}, máy: {info.MachineId})");
+        return 0;
+    }
+    if (a.Contains("--license-check"))
+    {
+        int i = a.IndexOf("--license-check");
+        if (i + 2 >= a.Count) { Console.WriteLine("dùng: --license-check <license.json> <public.pem>"); return 1; }
+        var (ok, reason, info) = License.Verify(File.ReadAllText(a[i + 1]), File.ReadAllText(a[i + 2]));
+        Console.WriteLine($"License: {(ok ? "HỢP LỆ" : "KHÔNG HỢP LỆ")} — {reason}");
+        if (info != null) Console.WriteLine($"  licensee={info.Licensee} hạn={(info.ExpiryIso == "" ? "vô hạn" : info.ExpiryIso)} máy={info.MachineId} features={string.Join(",", info.Features)}");
+        Console.WriteLine($"  máy hiện tại: {MachineId.Current()}");
+        return ok ? 0 : 1;
+    }
+    return 1;
 }
 
 static int AuthHash(List<string> a)
@@ -776,6 +844,7 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
 if (a.Contains("--flow-editor"))
 {

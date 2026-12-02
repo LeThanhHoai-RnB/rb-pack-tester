@@ -88,3 +88,20 @@ public sealed class AuthService
     public static void Save(string path, IEnumerable<AuthUser> users) =>
         File.WriteAllText(path, JsonSerializer.Serialize(users, J));
 }
+
+/// <summary>Nhật ký kiểm toán (E1): ai làm gì, lúc nào. Ghi CSV nối tiếp (gắn với Auth).</summary>
+public sealed class AuditLog
+{
+    private readonly string _path;
+    private readonly object _lock = new();
+    public AuditLog(string path)
+    {
+        _path = path; Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path)) ?? ".");
+        if (!File.Exists(_path)) File.WriteAllText(_path, "time,user,action,detail\n");
+    }
+    private static string Q(string s) => s.Contains(',') || s.Contains('"') ? "\"" + s.Replace("\"", "\"\"") + "\"" : s;
+    public void Record(string user, string action, string detail = "")
+    { lock (_lock) File.AppendAllText(_path, $"{DateTime.Now:o},{Q(user)},{Q(action)},{Q(detail)}\n"); }
+    public IEnumerable<string> Tail(int n) => File.Exists(_path) ? File.ReadLines(_path).TakeLast(n) : Enumerable.Empty<string>();
+    public int Count() => File.Exists(_path) ? Math.Max(0, File.ReadLines(_path).Count() - 1) : 0;
+}

@@ -95,6 +95,14 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 
+## License phần mềm (`License.cs`) — ký số RSA + feature gating (C1-C3)
+- **RSA-2048**: RB ký bằng khoá riêng, app kiểm bằng khoá công (nhúng). Node-lock **MachineId** (hash tên máy+MAC) + **hạn dùng** + **gói tính năng**.
+- Từ chối: chữ ký sai (license giả/sửa), hết hạn, sai máy. `License.HasFeature` gate theo gói.
+- CLI: `--license-genkey [dir]` (rb-private/public.pem) · `--license-sign <licensee> <days> <features> <priv.pem> [out] [--machine ID]` · `--license-check <lic.json> <pub.pem>`. Verify selftest #28.
+
+## Audit log (`Auth.cs AuditLog`) — truy vết ai làm gì (E1)
+- Ghi CSV `time,user,action,detail` (gắn Auth). `Record()` / `Tail()`. Verify selftest #29.
+
 ## Auth / phân quyền (`Auth.cs`) — đăng nhập vận hành/quản trị
 - Mật khẩu **PBKDF2-SHA256 (100k vòng, salt 16B)** — in-box, **KHÔNG lưu/in plaintext**; store `users.json` chỉ salt+hash.
 - Vai trò **Viewer < Operator < Admin**; `AuthService` login→token (hết hạn), `Validate`, `Require(role)`.
