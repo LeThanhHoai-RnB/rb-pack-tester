@@ -387,6 +387,11 @@ static int SelfTest(bool verbose = false)
     // === Khung TCP CANET 13 byte: vector vàng lấy từ CANET_TCP.dll của hãng phát vào máy chủ giả trên localhost (03/12/2026) ===
     var zc = new ZlgCanet13();
     string Hx(byte[] b) => BitConverter.ToString(b).Replace("-", " ");
+    {   // crash-PWM: chuỗi SCPI đúng như scheme VF3 của trạm (MongoDB TestDB.Scheme, bước 3)
+        using var vs = new VictorScpi("127.0.0.1", 1); var cs2 = new VictorCrashSignal(vs, 2);
+        CHK(string.Join("|", cs2.SetupCommands()) == "SOURce2:FUNCtion:SQUare:DCYCle 83|SOURce2:VOLTage 9.99|SOURce2:VOLTage:OFFSet 2.5|SOURce2:FREQuency 4.17|SOURce2:FUNCtion:ARBitrary CMOS", "crash-PWM: SCPI khớp scheme VF3 (83%/9,99V/2,5V/4,17Hz/CMOS, theo ngõ ra)");
+        CHK(VictorCrashSignal.ForChannel(1) == ("10.227.234.3", 1) && VictorCrashSignal.ForChannel(2) == ("10.227.234.3", 2) && VictorCrashSignal.ForChannel(3) == ("10.227.234.4", 1) && VictorCrashSignal.ForChannel(4) == ("10.227.234.4", 2), "crash-PWM: kênh -> Victor A/B + SOURce1/2");
+    }
     CHK(Hx(zc.Encode(0x085, new byte[] { 0x0A, 0, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 00 85 0A 00 00 00 00 00 00 00", "CANET13: 0x085 khớp byte DLL hãng");
     CHK(Hx(zc.Encode(0x217, new byte[] { 0xD4, 0x40, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 02 17 D4 40 00 00 00 00 00 00", "CANET13: 0x217 khớp byte DLL hãng");
     CHK(Hx(zc.Encode(0x123, new byte[] { 0x11, 0x22, 0x33 }, false, 0)) == "03 00 00 01 23 11 22 33 00 00 00 00 00", "CANET13: DLC 3 khớp byte DLL hãng");
@@ -1225,12 +1230,13 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
 
 // KẾT NỐI BMS ĐẦY ĐỦ theo trình tự sản xuất Haosen (không HV): mở relay -> crash-PWM (Victor) -> BMS+ -> 1,5s -> KL15
 // -> rest-bus VCU/GW (lấy từ pack-profile lúc chạy, KHÔNG nhúng) -> nghe bus 1 + bus 2 -> giải mã trạng thái BMS -> tắt.
-static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPath, string victorIp, bool scan = false)
+static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPath, string? victorIpArg, bool scan = false)
 {
+    var (vicIpDef, vicSrc) = VictorCrashSignal.ForChannel(channel); string victorIp = victorIpArg ?? vicIpDef;
 #if RB_DAQNAVI && RB_SERIAL
     string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6";
     int p1 = channel % 2 == 1 ? 4001 : 4003, p2 = p1 + 1;      // bus 1 điều khiển, bus 2 chỉ nghe (khảo sát trạm)
-    Console.WriteLine($"[rig-bms-connect] kênh {channel}: crash-PWM {victorIp} -> BMS+ -> 1,5s -> KL15 -> rest-bus {canIp}:{p1} + nghe :{p2}, {secs}s. KHÔNG HV/C1/Start.");
+    Console.WriteLine($"[rig-bms-connect] kênh {channel}: crash-PWM {victorIp} SOURce{vicSrc} -> BMS+ -> 1,5s -> KL15 -> rest-bus {canIp}:{p1} + nghe :{p2}, {secs}s. KHÔNG HV/C1/Start.");
     // rest-bus từ profile (JSON có chú thích)
     var frames = new List<(uint id, int period, byte[] init, bool protect, string name)>();
     try
@@ -1275,7 +1281,7 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
         try
         {
             vic = new VictorScpi(victorIp, 8010);
-            if (vic.Connect()) { crash = new VictorCrashSignal(vic, 4.17, 12.0, 0.0, 87.0); Console.WriteLine($"  B2 crash-PWM 4,17Hz/12V/87%: đọc lại OUTP = {(crash.On() ? "ON" : "KHÔNG xác nhận")}"); }
+            if (vic.Connect()) { crash = new VictorCrashSignal(vic, vicSrc); Console.WriteLine($"  B2 crash-PWM SOURce{vicSrc} 4,17Hz/9,99V/offset 2,5V/83%/CMOS (theo scheme VF3): đọc lại OUTPut{vicSrc}? = {(crash.On() ? "ON" : "KHÔNG xác nhận")}"); }
             else Console.WriteLine("  B2 KHÔNG nối Victor — tiếp tục (crash chỉ ảnh hưởng pha HV)");
             if (scan)
             {   // QUÉT: cấp nguồn BMS 1 lần, mở cả 8 cổng CANET để NGHE, lần lượt PHÁT rest-bus trên từng cổng (secs giây/cổng).
@@ -1374,13 +1380,13 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
 }
 
 // Test Victor AFG trên rig: phát crash-PWM + ĐỌC LẠI (H19). KHÔNG cấp điện pack — chỉ ngõ ra máy phát.
-static int VictorCrash(string ip, int secs)
+static int VictorCrash(string ip, int secs, int src = 1)
 {
-    Console.WriteLine($"[victor-crash] Victor {ip}:8010 — crash-PWM 4,17Hz/12V/~85% duty (=No Crash) + ĐỌC LẠI [H19]. Giữ {secs}s.");
+    Console.WriteLine($"[victor-crash] Victor {ip}:8010 — crash-PWM SOURce{src} 4,17Hz/9,99V/offset 2,5V/83%/CMOS (=No Crash, theo scheme VF3) + ĐỌC LẠI [H19]. Giữ {secs}s.");
     using var v = new VictorScpi(ip, 8010);
     if (!v.Connect()) { Console.WriteLine($"  KHÔNG nối Victor {ip}:8010."); return 1; }
     Console.WriteLine($"  *IDN? -> {v.Idn()}");
-    var crash = new VictorCrashSignal(v);
+    var crash = new VictorCrashSignal(v, src);
     bool ok = crash.On();
     Console.WriteLine($"  On() + đọc lại OUTP? -> {(ok ? "ĐANG PHÁT (xác nhận)" : "KHÔNG xác nhận — máy phát chưa lên / SCPI khác? [ĐỐI CHIẾU RIG]")}");
     try
@@ -1877,7 +1883,7 @@ if (a.Contains("--rig-bms-connect"))
     int i = a.IndexOf("--rig-bms-connect");
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigBmsConnect(ch, IntArg(a, "--secs", 30), ArgVal(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json",
-        ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc", ArgVal(a, "--victor") ?? "10.227.234.3", a.Contains("--scan"));
+        ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc", ArgVal(a, "--victor"), a.Contains("--scan"));
 }
 if (a.Contains("--rig-bms-scan"))
 {
@@ -1885,7 +1891,7 @@ if (a.Contains("--rig-bms-scan"))
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigBmsScan(ch, IntArg(a, "--secs", 3), ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc");
 }
-if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10));
+if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10), IntArg(a, "--source", 1));
 if (a.Contains("--canet-listen")) return CanetListen(ArgVal(a, "--canet-listen") ?? "10.227.234.5", IntArg(a, "--port", 4001), IntArg(a, "--secs", 10));
 if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);

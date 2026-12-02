@@ -143,11 +143,14 @@ public sealed class VictorScpi : IDisposable
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Crash-PWM (chống va chạm) — Victor AFG phát PWM 4,17Hz/12V/~85% duty = "No Crash".
+// Crash-PWM (chống va chạm) — Victor AFG phát xung 4,17 Hz = "No Crash".
 // BMS giám sát BMS_HWCrash_Sts; MẤT tín hiệu -> BMS hiểu CRASH -> CẮT HV.
 // H19 (lỗi Haosen): "bật máy phát nhưng KHÔNG đọc lại" -> mất tín hiệu mà không ai biết.
 //   -> ICrashSignal.On() ĐỌC LẠI xác nhận; orchestrator kiểm IsOn suốt pha HV.
-// Tham số 4,17Hz/12V/85% từ khảo sát trạm; SCPI cụ thể Victor *** ĐỐI CHIẾU RIG ***.
+// Tham số và chuỗi SCPI lấy từ CẤU HÌNH trạm (MongoDB TestDB.Scheme "VF3", bước 3 "Crash signal", đọc 03/12/2026):
+//   duty 83 %, biên độ 9,99 V, offset 2,5 V, 4,17 Hz, dạng sóng ARB "CMOS"; mỗi kênh 1 ngõ ra:
+//   CH1 = Victor A (.3) SOURce1, CH2 = Victor A SOURce2, CH3 = Victor B (.4) SOURce1, CH4 = Victor B SOURce2.
+// Dạng sóng thực tại chân pack CHƯA đo bằng máy hiện sóng.
 // ─────────────────────────────────────────────────────────────────────────
 public interface ICrashSignal
 {
@@ -161,29 +164,41 @@ public interface ICrashSignal
 public sealed class VictorCrashSignal : ICrashSignal, IDisposable
 {
     private readonly VictorScpi _v;
-    private readonly double _freq, _vhi, _vlo, _duty;
+    private readonly int _src; private readonly double _freq, _ampl, _offs, _duty; private readonly string _wave;
     public string Name { get; }
 
-    public VictorCrashSignal(VictorScpi v, double freqHz = 4.17, double vHigh = 12.0, double vLow = 0.0, double dutyPct = 85.0)
-    { _v = v; _freq = freqHz; _vhi = vHigh; _vlo = vLow; _duty = dutyPct; Name = v.Name + " crash-PWM"; }
+    /// <summary>Kênh test -> (IP Victor, ngõ ra) theo scheme VF3 của trạm.</summary>
+    public static (string ip, int source) ForChannel(int channel) => (channel <= 2 ? "10.227.234.3" : "10.227.234.4", channel % 2 == 1 ? 1 : 2);
+
+    public VictorCrashSignal(VictorScpi v, int source = 1, double freqHz = 4.17, double amplV = 9.99, double offsetV = 2.5, double dutyPct = 83.0, string wave = "CMOS")
+    {
+        if (source is not (1 or 2)) throw new ArgumentOutOfRangeException(nameof(source));
+        _v = v; _src = source; _freq = freqHz; _ampl = amplV; _offs = offsetV; _duty = dutyPct; _wave = wave; Name = $"{v.Name} SOURce{source} crash-PWM";
+    }
 
     private static string F(double x) => x.ToString(CultureInfo.InvariantCulture);   // KHÔNG theo locale (tránh dấu phẩy)
 
+    /// <summary>Chuỗi lệnh đặt tham số, đúng thứ tự scheme của trạm (chưa gồm lệnh bật ngõ ra).</summary>
+    public string[] SetupCommands() => new[]
+    {
+        $"SOURce{_src}:FUNCtion:SQUare:DCYCle {F(_duty)}",
+        $"SOURce{_src}:VOLTage {F(_ampl)}",
+        $"SOURce{_src}:VOLTage:OFFSet {F(_offs)}",
+        $"SOURce{_src}:FREQuency {F(_freq)}",
+        $"SOURce{_src}:FUNCtion:ARBitrary {_wave}",
+    };
+
     public bool On()
     {
-        _v.Send("FUNC SQU");                       // dạng vuông  *** ĐỐI CHIẾU RIG ***
-        _v.Send($"FREQ {F(_freq)}");
-        _v.Send($"VOLT:HIGH {F(_vhi)}");
-        _v.Send($"VOLT:LOW {F(_vlo)}");
-        _v.Send($"FUNC:SQU:DCYC {F(_duty)}");      // duty %
-        _v.Send("OUTP ON");
-        // H19: đọc lại — THỰC ĐO Victor 2015H settle ~1-2s, OUTP? ngay sau lệnh còn OFF -> poll tới khi ON.
+        foreach (var c in SetupCommands()) { _v.Send(c); System.Threading.Thread.Sleep(100); }
+        _v.Send($"OUTPut{_src} ON");
+        // H19: đọc lại — THỰC ĐO Victor 2015H settle ~1-2s, truy vấn ngay sau lệnh còn OFF -> poll tới khi ON.
         long end = Environment.TickCount64 + 3000;
         while (Environment.TickCount64 < end) { if (IsOn) return true; System.Threading.Thread.Sleep(200); }
         return IsOn;
     }
-    public void Off() { try { _v.Send("OUTP OFF"); } catch { } }
-    public bool IsOn { get { var r = _v.Query("OUTP?").Trim(); return r is "1" or "ON" or "on"; } }
+    public void Off() { try { _v.Send($"OUTPut{_src} OFF"); } catch { } }
+    public bool IsOn { get { var r = _v.Query($"OUTPut{_src}?").Trim(); return r is "1" or "ON" or "on"; } }
     public void Dispose() => _v.Dispose();
 }
 
