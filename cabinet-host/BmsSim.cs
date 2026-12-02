@@ -8,11 +8,17 @@ namespace RbCabinetHost;
 /// *** ỨNG VIÊN — CHƯA CHỐT *** (DBC không có); chốt bằng gb.bms/pt.bms hoặc trace CAN-FD thật.</summary>
 public static class Crc8
 {
-    public static byte J1850(ReadOnlySpan<byte> d)
+    public static byte J1850(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, false);
+    // B2: biến thể để thử khi chốt checksum model khác (BA/PT…).
+    public static byte J1850Xor(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, true);     // SAE-J1850 đủ
+    public static byte Autosar(ReadOnlySpan<byte> d) => Crc(d, 0x2F, 0xFF, true);       // CRC-8/AUTOSAR
+    public static byte Sum8(ReadOnlySpan<byte> d) { int s = 0; foreach (var b in d) s += b; return (byte)(~s & 0xFF); }
+
+    private static byte Crc(ReadOnlySpan<byte> d, int poly, int init, bool xorout)
     {
-        int crc = 0xFF;
-        foreach (var b in d) { crc ^= b; for (int i = 0; i < 8; i++) crc = (crc & 0x80) != 0 ? ((crc << 1) ^ 0x1D) & 0xFF : (crc << 1) & 0xFF; }
-        return (byte)crc;
+        int crc = init;
+        foreach (var b in d) { crc ^= b; for (int i = 0; i < 8; i++) crc = (crc & 0x80) != 0 ? ((crc << 1) ^ poly) & 0xFF : (crc << 1) & 0xFF; }
+        return (byte)(xorout ? crc ^ 0xFF : crc);
     }
 }
 

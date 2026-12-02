@@ -124,6 +124,14 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - Backend (in-box): `GET /api/flows` · `GET/POST /api/flow?name=` (nạp/lưu) · `POST /api/validate` (**dry-run** FlowRunner). Lưu ra `<dir>/<name>.json` dùng được với `--flow`.
 - Chạy: `--flow-editor [dir] [--port N]`. Verify selftest #26 (validate/save/load/serve) + render thực tế.
 
+## Báo cáo/phân tích + SDK (`Reporting.cs` · `sdk/rb_wms.py`) — A5/B3/D5/B2/F2
+- **A5 phiếu nghiệm thu** (`Report.Acceptance`): Markdown PASS/FAIL cho 1 run.
+- **B3 DBC diff** (`DbcDiff.Compare`): thêm/mất/đổi message giữa 2 DBC (thêm model nhanh).
+- **D5 phát hiện bất thường** (`Anomaly.Check`): SOC đứng khi sạc, nhiệt tăng nhanh, áp tụt → nghi lỗi.
+- **B2 checksum variants** (`Crc8`): J1850/J1850-xorout/AUTOSAR/sum8 để thử chốt model khác (BA/PT).
+- **F2 Python SDK** (`sdk/rb_wms.py`): client urllib cho REST WMS (AGV/PLC). Verify selftest #41-44.
+- *(A2 commissioning wizard, D2 charts dashboard, F1 MES-schema VinFast, F3 render GB2312 (CodePages) — follow-up/cần ngoài.)*
+
 ## Tích hợp ngoài: REST API cho WMS/MES (`WmsApi.cs` · `--wms`) — thay NATS docking Haosen
 - **In-box** (HttpListener + System.Text.Json, không NuGet), **API-key** (`X-API-Key`), `Handle()` thuần → test offline.
 - Endpoint: `GET /api/status` · `GET /api/runs` · `GET /api/run/{id}` · **`POST /api/run/start`** `{model,flow,channel,barCode}` · `POST /api/run/stop` `{channel}`.

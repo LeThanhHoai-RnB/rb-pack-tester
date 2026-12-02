@@ -392,6 +392,18 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
+    var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
+    CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");
+    var da = Dbc.Parse("BO_ 100 A: 8 X\nBO_ 200 B: 8 X\n SG_ s : 0|8@1+ (1,0) [0|1] \"\" X\n");
+    var db = Dbc.Parse("BO_ 200 B: 8 X\nBO_ 300 C: 8 X\n");
+    var (add, rem, chg) = DbcDiff.Compare(da, db);
+    CHK(add.Any(x => x.Contains("C")) && rem.Any(x => x.Contains("A")) && chg.Any(x => x.Contains("B")), "DbcDiff thêm/mất/đổi");
+    var samp = new List<SampleRecord> {
+        new() { I = 52, Soc = 20, V = 350, T = 25 }, new() { I = 52, Soc = 20, V = 350, T = 25 }, new() { I = 52, Soc = 20, V = 350, T = 25 } };
+    CHK(Anomaly.Check(samp).Any(x => x.Contains("SOC đứng")), "Anomaly SOC stall khi sạc");
+    CHK(Crc8.J1850Xor(Encoding.ASCII.GetBytes("123456789")) == 0x4B && Crc8.J1850(Encoding.ASCII.GetBytes("123456789")) == 0xB4, "Crc8 J1850 + xorout vector");
+
     // 38. Watchdog + InterlockMatrix (E2)
     var wd = new Watchdog(1000, 0); wd.Feed(500);
     CHK(wd.Ok(1000) && !wd.Ok(2000), "Watchdog ok trong hạn, treo quá hạn");
