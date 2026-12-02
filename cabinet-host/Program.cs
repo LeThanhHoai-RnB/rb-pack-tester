@@ -629,6 +629,29 @@ static int GdbProbe(string ip)
     return 0;
 }
 
+// Mở card DO THẬT (RB_DAQNAVI) hoặc mock; báo cáo + ghi 0 toàn bộ (OFF fail-safe). KHÔNG xung relay/năng lượng.
+static int RigIo(string device)
+{
+#if RB_DAQNAVI
+    Console.WriteLine($"[rig-io] mở PCI-1734 THẬT: {device}  (chỉ mở + ghi 0 = OFF, KHÔNG đóng relay nào)");
+    try
+    {
+        using var dio = new Pci1734Daq(device);
+        Console.WriteLine($"  Name={dio.Name}  Count={dio.Count} DO");
+        dio.AllZero();     // 32 DO -> 0 = OFF (fail-safe mặc định)
+        Console.WriteLine("  đã ghi 0 toàn bộ (OFF an toàn). Card PCI-1734 nối OK.");
+        Console.WriteLine("  Đánh thức BMS+ (CH1 DO2)/KL15 (CH1 DO3) = lệnh NĂNG LƯỢNG -> chỉ qua orchestrator + E-STOP trên rig.");
+        return 0;
+    }
+    catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message}"); return 1; }
+#else
+    Console.WriteLine("[rig-io] build KHÔNG có RB_DAQNAVI -> mock (build lại với -p:RbDaqnavi=true để lái card thật).");
+    var m = new MockDigitalOut(32);
+    Console.WriteLine($"  Name={m.Name}  Count={m.Count} DO (MOCK, không chạm card)");
+    return 0;
+#endif
+}
+
 static void PrintDecoded(List<SxMessage> msgs)
 {
     foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
@@ -1060,6 +1083,11 @@ if (a.Contains("--rig-selftest"))
     var g = new SafetyGuard(new MockEstop(true));
     foreach (var c in RigSelfTest.Run(new MockEstop(true), new MockDigitalOut(), new MockCanPort(), g)) Console.WriteLine("  " + c);
     return 0;
+}
+if (a.Contains("--rig-io"))
+{
+    int i = a.IndexOf("--rig-io");
+    return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
 }
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);

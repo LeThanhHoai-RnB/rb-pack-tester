@@ -36,6 +36,8 @@
   <!-- Driver THẬT PCI-1734 (DAQNavi): bật bằng -p:RbDaqnavi=true + tham chiếu Automation.BDaq.dll (SDK Advantech). -->
   <PropertyGroup Condition="'$(RbDaqnavi)'=='true'">
     <DefineConstants>$(DefineConstants);RB_DAQNAVI</DefineConstants>
+    <!-- Mặc định trỏ SDK DAQNavi cài sẵn; override bằng env/-p:BDAQ_NET=... nếu khác chỗ. -->
+    <BDAQ_NET Condition="'$(BDAQ_NET)'==''">C:\Advantech\DAQNavi\Automation.BDaq\1.0.0.0</BDAQ_NET>
   </PropertyGroup>
   <ItemGroup Condition="'$(RbDaqnavi)'=='true'">
     <Reference Include="Automation.BDaq">
