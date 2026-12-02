@@ -158,14 +158,17 @@ static int SelfTest(bool verbose = false)
         && op.Records[0].ModifiedValue == "0000000000", "0x3102 oplog decode (type/name/module/value)");
     CHK(SxGdb.DecodeHistory(LogPayload(0x3102, "[NEXT]\n0\n")) == null, "0x3101 từ chối payload sai cmd");
 
-    // 17. CRC8 J1850 (vector thật 0xB4) + BmsSim frame-guard (RC@Byte1 + CRC@Byte0) khớp spec DeepSeek
-    CHK(Crc8.J1850(Encoding.ASCII.GetBytes("123456789")) == 0xB4, "CRC8 J1850 vector 0xB4");
+    // 17. CRC8 (FACT R06: CRC-8/SAE-J1850 có xorout, check 0x4B) + đối chiếu frame thật .asc + BmsSim frame-guard
+    CHK(Crc8.J1850Xor(Encoding.ASCII.GetBytes("123456789")) == 0x4B, "CRC8 J1850-xorout check=0x4B (FACT R06)");
+    // Frame thật từ trace .asc: Byte0 = CRC trên Byte1..7 (14/14 khớp). 0x215: 53 00 00 00 00 36 36 00
+    CHK(Crc8.J1850Xor(new byte[] { 0x00,0x00,0x00,0x00,0x36,0x36,0x00 }) == 0x53, "CRC8 khớp frame thật 0x215 (Byte0=0x53)");
+    CHK(Crc8.J1850Xor(new byte[] { 0xF0,0x00,0x00,0x00,0x00,0xFF,0xFF }) == 0x26, "CRC8 khớp frame thật 0x125 (Byte0=0x26)");
     var vdbc = Dbc.Parse("BO_ 374 Msg176: 8 BMS\n SG_ HVPackVol : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n SG_ HVLinkVol : 39|16@0+ (0.1,0) [0|1000] \"V\" T\n");
     var ve = new MockCanPort(); var vg = new SafetyGuard(new MockEstop(true)); vg.Arm();
     var vsim = new BmsSim(vdbc, new CanetPump(ve, vg)) { Rolling = 5 };   // Vf3FrameGuard mặc định bật
     vsim.Set("Msg176", "HVPackVol", 345.0); vsim.Set("Msg176", "HVLinkVol", 345.0);
     var vp = vsim.Encode(vdbc.ById(0x176)!);
-    CHK(BitConverter.ToString(vp) == "93-05-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 (RC nibble thấp) == 93 05 0D 7A 0D 7A 00 00");
+    CHK(BitConverter.ToString(vp) == "6C-05-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 (RC nibble thấp + CRC xorout) == 6C 05 0D 7A 0D 7A 00 00");
 
     // 18. 0x3011 DC module decode + alarm bit (byte-map SPEC-offset DeepSeek)
     var dcp = new byte[8 + 224];

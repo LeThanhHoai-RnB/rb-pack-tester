@@ -4,13 +4,13 @@
 // Mọi phát khung qua SafetyGuard (CanetPump đã gate).
 namespace RbCabinetHost;
 
-/// <summary>CRC8 cho khung BMS VF3. SAE J1850 (poly 0x1D, init 0xFF, KHÔNG xorout).
-/// *** ỨNG VIÊN — CHƯA CHỐT *** (DBC không có); chốt bằng gb.bms/pt.bms hoặc trace CAN-FD thật.</summary>
+/// <summary>CRC8 khung BMS VF3 = CRC-8/SAE-J1850 (poly 0x1D, init 0xFF, xorout 0xFF, check=0x4B).
+/// *** FACT R06 *** — khớp 14/14 frame thật từ trace .asc (D:\test). Byte0 = CRC trên Byte1..7.
+/// (Ứng viên cũ "KHÔNG xorout" = 0xB4 SAI, khớp 0/14 — đã loại.)</summary>
 public static class Crc8
 {
-    public static byte J1850(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, false);
-    // B2: biến thể để thử khi chốt checksum model khác (BA/PT…).
-    public static byte J1850Xor(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, true);     // SAE-J1850 đủ
+    public static byte J1850(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, false);       // 0xB4 — biến thể no-xorout (đã loại cho VF3)
+    public static byte J1850Xor(ReadOnlySpan<byte> d) => Crc(d, 0x1D, 0xFF, true);     // FACT: khung VF3 (check 0x4B)
     public static byte Autosar(ReadOnlySpan<byte> d) => Crc(d, 0x2F, 0xFF, true);       // CRC-8/AUTOSAR
     public static byte Sum8(ReadOnlySpan<byte> d) { int s = 0; foreach (var b in d) s += b; return (byte)(~s & 0xFF); }
 
@@ -29,7 +29,7 @@ public sealed class BmsSim
     // giá trị vật lý theo (msgId -> sigName -> phys). Thiếu = 0 (an toàn).
     private readonly Dictionary<uint, Dictionary<string, double>> _vals = new();
 
-    /// <summary>Khung VF3: Byte1[3:0]=Rolling Counter (0–14, nibble THẤP — theo DBC gốc), Byte0=CRC8 trên Byte1..7.</summary>
+    /// <summary>Khung VF3 (FACT R06): Byte1[3:0]=Rolling Counter (nibble THẤP), Byte0=CRC-8/J1850-xorout trên Byte1..7.</summary>
     public bool Vf3FrameGuard = true;
     public byte Rolling;                    // tăng mỗi chu kỳ bơm (0..15)
     public void AdvanceRolling() => Rolling = (byte)((Rolling + 1) & 0x0F);
@@ -57,7 +57,7 @@ public sealed class BmsSim
         if (Vf3FrameGuard && data.Length >= 2)   // RC @Byte1[3:0] (nibble THẤP) rồi CRC @Byte0 (trên Byte1..7)
         {
             data[1] = (byte)((data[1] & 0xF0) | (Rolling & 0x0F));
-            data[0] = Crc8.J1850(data.AsSpan(1));
+            data[0] = Crc8.J1850Xor(data.AsSpan(1));     // FACT R06: CRC-8/SAE-J1850 có xorout (check 0x4B)
         }
         return data;
     }
