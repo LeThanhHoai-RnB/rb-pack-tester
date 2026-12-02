@@ -392,6 +392,27 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 36. HisStats (D3) đếm + yield
+    var sstmp = Path.Combine(Path.GetTempPath(), "rbstat-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var shs = new FileHisStore(sstmp);
+        shs.EndRun(shs.StartRun(new RunRecord { Model = "VF3 CKD" }), "Pass", "");
+        shs.EndRun(shs.StartRun(new RunRecord { Model = "VF3 CKD" }), "Fail", "");
+        shs.EndRun(shs.StartRun(new RunRecord { Model = "VF3 CKD" }), "Aborted", "");
+        var st = HisAnalyze.Compute(shs);
+        CHK(st.Total == 3 && st.Pass == 1 && st.Fail == 1 && st.Aborted == 1 && Math.Abs(st.PassRatePct - 33.33) < 0.1, "HisStats đếm+yield");
+    }
+    finally { try { Directory.Delete(sstmp, true); } catch { } }
+
+    // 37. AlertManager (D4)
+    var am = new AlertManager(); var got = new List<Alert>(); am.AddSink(got.Add);
+    am.Raise(AlertLevel.Critical, "ch1", "E52");
+    CHK(got.Count == 1 && got[0].Level == AlertLevel.Critical && am.Recent.Count == 1, "AlertManager raise->sink");
+    int acnt = 0; var am2 = new AlertManager(); am2.AddSink(a => { if (a.Level >= AlertLevel.Warn) acnt++; });
+    am2.Raise(AlertLevel.Info, "x", "i"); am2.Raise(AlertLevel.Warn, "x", "w");
+    CHK(acnt == 1, "AlertManager sink lọc mức");
+
     // 33. RigSelfTest (A1)
     var rst = RigSelfTest.Run(new MockEstop(true), new MockDigitalOut(), new MockCanPort(), new SafetyGuard(new MockEstop(true)));
     CHK(rst.Count == 4 && RigSelfTest.AllOk(rst), "RigSelfTest mock tất cả OK");
@@ -721,7 +742,7 @@ static int HisList(string dir)
 {
     var store = new FileHisStore(dir);
     var runs = store.ListRuns();
-    Console.WriteLine($"[history] {dir}: {runs.Count} run");
+    Console.WriteLine($"[history] {dir}: {runs.Count} run · {HisAnalyze.Compute(store)}");
     foreach (var r in runs)
         Console.WriteLine($"  {r.Id}  {r.Model,-10} ch{r.Channel} flow={r.Flow}  {r.Result,-8} mẫu={store.SampleCount(r.Id)}  {r.StartIso}");
     return 0;

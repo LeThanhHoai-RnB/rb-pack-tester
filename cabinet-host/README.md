@@ -134,6 +134,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **`--run-demo [dir] [--dashboard]`**: nối **orchestrator** (thức BMS → FileStart) → **FlowRunner** (CC sạc→Rest→xả) → **HisData** (ghi mẫu/CSV) → **dashboard** (xem live), tất cả MOCK (không tủ).
 - Verify: orchestrator tới FileStart (BMS+ ON), flow Charge→Rest→Discharge **Pass**, ~39 mẫu ghi, ABORT tắt DO; `--dashboard` hiện kênh live (Demo=False, trạng thái+SOC theo bước).
 
+## Phân tích & cảnh báo (`Data.cs`) — D3/D4
+- **D3 thống kê/yield** (`HisAnalyze.Compute`): tổng run, PASS rate, FAIL/ABORT, thời gian TB — in trong `--his`.
+- **D4 cảnh báo chủ động** (`AlertManager`): raise→sink (Console/File/**Webhook** Slack/email-gateway), lọc theo mức Info/Warn/Critical. Verify selftest #36-37.
+- *(D1 backend SQLite/MySQL: cắm qua `IHisStore` sau cờ build; hiện FileHisStore. D2 biểu đồ: dashboard.)*
+
 ## P3 Dữ liệu/lịch sử (`HisData.cs` · `--his`) — thay HisData/HisRecordServer Haosen
 - **Model**: `RunRecord` (id/model/flow/channel/barcode/start-end/result) · `SampleRecord` (time/step/V/I/T/SOC/cap) · `AlarmRecord`.
 - **`IHisStore`** (lớp DB **thay được** → sau cắm SQLite/MySQL) + **`FileHisStore`** zero-dependency: `<root>/<runId>/{run.json, samples.csv, alarms.csv}`. **Export CSV sẵn** (samples.csv).
