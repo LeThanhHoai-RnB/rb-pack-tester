@@ -65,6 +65,12 @@ public sealed class StartOrchestrator
         // H1: phase CHỜ (BMS online / cách điện / HV) quá hạn -> ABORT, không giữ relay đóng mãi (giống E52 của tủ gốc).
         if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs)
         { Abort($"timeout phase {Phase} (>{_c.PhaseTimeoutMs}ms)"); return Phase; }
+        // A1: BMS cyclic keep-alive — BƠM khung đã đăng ký suốt cửa sổ wake→start (guard-gated; _pump.Reset() ở Kl15On).
+        //   Pump rỗng (chưa register) -> no-op. Có specs + guard ARM -> phát khung BMS qua CANET mỗi nhịp.
+        if (Phase is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation
+            or StartPhase.PrechargeC1 or StartPhase.HvRequested or StartPhase.HvOn
+            or StartPhase.OcvChecked or StartPhase.Started)
+            _pump.Tick(nowMs);
         try
         {
             switch (Phase)

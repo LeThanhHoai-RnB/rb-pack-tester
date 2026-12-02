@@ -81,6 +81,60 @@ public sealed class SxTcp : IDisposable
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
 }
 
+/// <summary>Transport GHI THẬT tới tủ qua TCP 10001 (A2). Hiện thực ISxWriter cho orchestrator/WMS chạy RIG.
+/// NGUY HIỂM: phát lệnh năng lượng/Start. CHỈ dùng trên RIG có E-STOP; mọi phát BỌC qua GuardedWriter.
+/// Mỗi Send = SxWrite.BuildWrite(cmd,payload,sn++) → stream (framing [EF×8][len][00 sn 01 01][cmd][payload][EE×2]).</summary>
+public sealed class SxTcpWriter : ISxWriter, IDisposable
+{
+    private readonly TcpClient _tcp = new();
+    private NetworkStream? _ns;
+    private byte _sn = 1;
+    private readonly string _ip; private readonly int _port;
+    public string Name { get; }
+
+    public SxTcpWriter(string ip, int port = 10001) { _ip = ip; _port = port; Name = $"SX-WRITE {ip}:{port}"; }
+
+    public bool Connect(int timeoutMs = 3000)
+    {
+        var ar = _tcp.BeginConnect(IPAddress.Parse(_ip), _port, null, null);
+        if (!ar.AsyncWaitHandle.WaitOne(timeoutMs)) return false;
+        try { _tcp.EndConnect(ar); } catch { return false; }
+        _tcp.ReceiveTimeout = timeoutMs; _ns = _tcp.GetStream();
+        return true;
+    }
+
+    /// <summary>Phát 1 lệnh GHI. Ném nếu chưa Connect (fail-loud, không âm thầm nuốt lệnh năng lượng).</summary>
+    public void Send(ushort cmd, byte[] payload)
+    {
+        if (_ns is null) throw new InvalidOperationException("SxTcpWriter chưa Connect (TCP 10001)");
+        var frame = SxWrite.BuildWrite(cmd, payload, unchecked(_sn++));
+        _ns.Write(frame, 0, frame.Length);
+    }
+
+    /// <summary>Đọc 1 khung đáp (ACK/return) sau Send nếu tủ trả — tiện log/kiểm; bỏ qua nếu không có.</summary>
+    public byte[]? ReadReturn(int waitMs = 1500)
+    {
+        if (_ns is null) return null;
+        var rx = new List<byte>(); var tmp = new byte[2048];
+        long deadline = Environment.TickCount64 + waitMs; int prev = _tcp.ReceiveTimeout; _tcp.ReceiveTimeout = waitMs;
+        try
+        {
+            while (Environment.TickCount64 < deadline)
+            {
+                int consumed = SxFrame.TryParse(rx.ToArray(), out var body, out _);
+                if (consumed > 0) return body;
+                if (consumed < 0) { if (rx.Count > 0) rx.RemoveAt(0); continue; }
+                try { int n = _ns.Read(tmp, 0, tmp.Length); if (n <= 0) break; rx.AddRange(tmp.AsSpan(0, n).ToArray()); }
+                catch (IOException) { break; }
+            }
+        }
+        finally { _tcp.ReceiveTimeout = prev; }
+        return null;
+    }
+
+    public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
+}
+
 /// <summary>Nghe realtime UDP 10000 tủ đẩy về (sau khi có LifeSync). Chỉ nhận, không gửi lệnh.</summary>
 public sealed class SxLifesync : IDisposable
 {

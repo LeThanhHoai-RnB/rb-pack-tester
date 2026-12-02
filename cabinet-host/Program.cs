@@ -567,6 +567,24 @@ static int SelfTest(bool verbose = false)
     CHK(astep[117] == 1 && BitConverter.ToInt32(astep, 118) == 2 && astep[122] == 0 && BitConverter.ToDouble(astep, 144) == 390,
         "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390");
 
+    // 46. A1: orchestrator BƠM khung BMS qua pump.Tick (register + guard ARM -> MockCanPort nhận khung thật)
+    var a1dbc = Dbc.Parse("BO_ 256 Wake: 8 BMS\n SG_ x : 0|8@1+ (1,0) [0|255] \"\" V\n");
+    var a1can = new MockCanPort();
+    var a1g = new SafetyGuard(new MockEstop(true)); a1g.Arm();
+    var a1pump = new CanetPump(a1can, a1g);
+    var a1sim = new BmsSim(a1dbc, a1pump) { Vf3FrameGuard = false };
+    int a1n = a1sim.Register(new[] { ("Wake", 10) });              // 1 ID chu kỳ 10ms
+    var a1do = new MockDigitalOut(); var a1pci = new Pci1734Do(a1do, a1g);
+    var a1orch = new StartOrchestrator(a1g, a1pci, a1do, a1pump, new GuardedWriter(new MockWriter(), a1g),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    var a1fb = new MockFeedback { BmsOnline = false };            // kẹt ở BmsWaking để bơm nhiều nhịp
+    for (int ti = 0; ti < 12; ti++) a1orch.Advance(a1fb, ti * 20);    // Idle..Kl15On rồi BmsWaking -> Tick bơm
+    CHK(a1n == 1 && a1can.CountId(256) > 0, "A1: orchestrator pump.Tick phát khung BMS 0x100 qua CANET (trước chỉ Reset, 0 khung)");
+
+    // 47. A2: SxTcpWriter là ISxWriter THẬT (TCP 10001) — frame đã test qua BuildWrite; kiểm kiểu+cổng
+    ISxWriter a2w = new SxTcpWriter("10.227.234.1", 10001);
+    CHK(a2w is SxTcpWriter && a2w.Name.Contains("10001"), "A2: SxTcpWriter hiện thực ISxWriter (cổng 10001)");
+
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
     var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
     CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");

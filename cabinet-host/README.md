@@ -76,7 +76,8 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 > Nạp **DBC KHÁCH lúc chạy** (file ngoài) → pack signal → bơm qua CanetPump. **CLEAN-ROOM: KHÔNG nhúng DBC khách** vào source.
 - **Parser DBC chuẩn** (`Dbc.Parse`): BO_/SG_/GenMsgCycleTime; ID 11/29-bit; factor/offset/min/max/unit/signed.
 - **SignalCodec**: pack/unpack **Intel (@1 LSB-first)** + **Motorola (@0 sawtooth, startBit=MSB)** + signed sign-extend. Verify vector tự tính (selftest #13-14).
-- **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard.
+- **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard. **Orchestrator `Advance` gọi `pump.Tick` (A1)** suốt BmsWaking→Started → khung BMS thật sự phát qua CANET (trước chỉ `Reset`, 0 khung).
+- **SxTcpWriter** (A2): `ISxWriter` THẬT qua TCP 10001 (`Connect`/`Send`/`ReadReturn`) cho orchestrator/WMS chạy RIG — thay `MockWriter`. Mọi phát bọc `GuardedWriter`. CHỈ chạy trên RIG có E-STOP.
 - **Verify**: selftest #13-15 (bit-order, factor/offset, parse, bơm). Parser chạy **DBC khách thật: 99 msg / 848 sig**. Xem: `--p2demo` · liệt kê DBC khách: `--dbc <file>` (chỉ đọc).
 
 ## P2 lớp GHI — chuỗi Start (`SxWrite.cs` · `StartOrchestrator.cs`) — xong FSM, chờ rig
