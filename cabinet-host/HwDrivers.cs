@@ -14,7 +14,41 @@ namespace RbCabinetHost;
 // ─────────────────────────────────────────────────────────────────────────
 
 /// <summary>Mã hoá 1 khung CAN -> gói CANET. Tách interface để đổi 1 chỗ nếu model khác.</summary>
-public interface ICanetCodec { byte[] Encode(uint id, byte[] data, bool extended, int channel); }
+public interface ICanetCodec
+{
+    byte[] Encode(uint id, byte[] data, bool extended, int channel);
+    int FrameSize => 14;
+    (uint id, byte[] data) Decode(IReadOnlyList<byte> f)
+    {
+        int dlc = Math.Min(f[0] & 0x0F, 8);
+        uint id = (uint)(f[2] | (f[3] << 8) | (f[4] << 16) | (f[5] << 24));
+        var d = new byte[dlc]; for (int k = 0; k < dlc; k++) d[k] = f[6 + k];
+        return (id, d);
+    }
+}
+
+/// <summary>ZLG CANET-TCP chuẩn 13B (CANET-4E-U của trạm — khảo sát 14-doi-chieu-haosen-r04):
+/// [0]=info(bit7 EFF/29-bit, bit6 RTR, low4 DLC) · [1..4]=ID BIG-endian · [5..12]=data(8). Kênh = cổng TCP.</summary>
+public sealed class ZlgCanet13 : ICanetCodec
+{
+    public int FrameSize => 13;
+    public byte[] Encode(uint id, byte[] data, bool extended, int channel)
+    {
+        int dlc = Math.Min(data.Length, 8);
+        var f = new byte[13];
+        f[0] = (byte)((extended ? 0x80 : 0) | dlc);
+        f[1] = (byte)(id >> 24); f[2] = (byte)(id >> 16); f[3] = (byte)(id >> 8); f[4] = (byte)id;
+        Array.Copy(data, 0, f, 5, dlc);
+        return f;
+    }
+    public (uint id, byte[] data) Decode(IReadOnlyList<byte> f)
+    {
+        int dlc = Math.Min(f[0] & 0x0F, 8);
+        uint id = (uint)((f[1] << 24) | (f[2] << 16) | (f[3] << 8) | f[4]);
+        var d = new byte[dlc]; for (int k = 0; k < dlc; k++) d[k] = f[5 + k];
+        return (id, d);
+    }
+}
 
 /// <summary>ZLG CANET-2E-U (TCP) gói 14B: [0]=info(bit7 EFF/29-bit, bit6 RTR, low4 DLC)
 /// · [1]=channel(0/1) · [2..5]=ID 32-bit LITTLE-endian · [6..13]=data(8).</summary>
@@ -42,7 +76,7 @@ public sealed class CanetTcp : ICanPort, IDisposable
     public string Name { get; }
 
     public CanetTcp(string canetIp, int port, int channel = 0, ICanetCodec? codec = null)
-    { _ip = canetIp; _port = port; _ch = channel; _codec = codec ?? new ZlgCanet2EU(); Name = $"CANET {canetIp}:{port} ch{channel}"; }
+    { _ip = canetIp; _port = port; _ch = channel; _codec = codec ?? new ZlgCanet13(); Name = $"CANET {canetIp}:{port} ch{channel}"; }
 
     public bool Connect(int timeoutMs = 2000)
     { try { if (!_tcp.ConnectAsync(_ip, _port).Wait(timeoutMs)) return false; _ns = _tcp.GetStream(); return true; } catch { return false; } }
@@ -64,14 +98,11 @@ public sealed class CanetTcp : ICanPort, IDisposable
             int n; try { n = _ns.Read(tmp, 0, tmp.Length); } catch { break; }   // timeout
             if (n <= 0) break;
             for (int i = 0; i < n; i++) buf.Add(tmp[i]);
-            while (buf.Count >= 14)
+            int fs = _codec.FrameSize;
+            while (buf.Count >= fs)
             {
-                int dlc = buf[0] & 0x0F;
-                uint id = (uint)(buf[2] | (buf[3] << 8) | (buf[4] << 16) | (buf[5] << 24));
-                var data = new byte[Math.Min(dlc, 8)];
-                for (int k = 0; k < data.Length; k++) data[k] = buf[6 + k];
-                outp.Add((id, data));
-                buf.RemoveRange(0, 14);
+                outp.Add(_codec.Decode(buf));
+                buf.RemoveRange(0, fs);
             }
         }
         return outp;

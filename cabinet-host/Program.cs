@@ -1037,15 +1037,19 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
                     using var canet = new CanetTcp(ip, port, 0);
                     if (!canet.Connect(4000)) { Console.WriteLine($"  {ip}:{port} = KHÔNG nối sau 4s (cổng đóng/đã có client)"); continue; }   // 4003 nhận chậm ~2s (thực đo)
                     var pump = new CanetPump(canet, guard); var sim = new BmsSim(dbc, pump); sim.RegisterAllCyclic();
-                    var rxIds = new SortedSet<uint>(); long rx = 0, sent = 0, t0 = Environment.TickCount64;
-                    while (Environment.TickCount64 - t0 < secsPerPort * 1000L)
+                    var rxIds = new SortedSet<uint>(); long rx = 0, rxPassive = 0, sent = 0, t0 = Environment.TickCount64;
+                    bool listenOnly = port is 4002 or 4004;            // bus 2 mỗi kênh = CHỈ NGHE (khảo sát trạm)
+                    while (Environment.TickCount64 - t0 < 2000)         // pha 1: nghe thụ động (BMS tự heartbeat?)
+                        foreach (var fr in canet.ReadFrames(50)) { rxIds.Add(fr.id); rxPassive++; }
+                    t0 = Environment.TickCount64;
+                    while (Environment.TickCount64 - t0 < secsPerPort * 1000L)   // pha 2: bơm rest-bus + nghe
                     {
                         if (!guard.WriteAllowed()) break;
-                        sent += pump.Tick(Environment.TickCount64 - t0);
+                        if (!listenOnly) sent += pump.Tick(Environment.TickCount64 - t0);
                         foreach (var fr in canet.ReadFrames(50)) { rxIds.Add(fr.id); rx++; }
                     }
-                    if (rx > 0) hit++;
-                    Console.WriteLine($"  {ip}:{port} = bơm {sent}, NHẬN {rx} khung ({rxIds.Count} ID){(rxIds.Count > 0 ? " <<< CÓ BMS: " + string.Join(" ", rxIds.Take(12).Select(x => "0x" + x.ToString("X"))) : "")}");
+                    if (rx + rxPassive > 0) hit++;
+                    Console.WriteLine($"  {ip}:{port}{(listenOnly ? " (chỉ nghe)" : "")} = thụ động {rxPassive} khung; bơm {sent}, nhận {rx} khung ({rxIds.Count} ID){(rxIds.Count > 0 ? " <<< CÓ KHUNG: " + string.Join(" ", rxIds.Take(12).Select(x => "0x" + x.ToString("X"))) : "")}");
                 }
                 catch (Exception ex) { Console.WriteLine($"  {ip}:{port} = LỖI: {ex.GetType().Name} {ex.Message.Split('.')[0]} (CANET reset/mode khác?)"); }
             }
