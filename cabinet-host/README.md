@@ -77,6 +77,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Parser DBC chuẩn** (`Dbc.Parse`): BO_/SG_/GenMsgCycleTime; ID 11/29-bit; factor/offset/min/max/unit/signed.
 - **SignalCodec**: pack/unpack **Intel (@1 LSB-first)** + **Motorola (@0 sawtooth, startBit=MSB)** + signed sign-extend. Verify vector tự tính (selftest #13-14).
 - **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard. **Orchestrator `Advance` gọi `pump.Tick` (A1)** suốt BmsWaking→Started → khung BMS thật sự phát qua CANET (trước chỉ `Reset`, 0 khung).
+- **Orchestrator A3/A4** (`StartConfig.Steps/Limits/HvReqSignals`): tới `OcvChecked` **NẠP RECIPE** `SetStepInfo 0x0201` + `AddStep 0x0202` **TRƯỚC** `FileStart 0x0301` (trước đây FileStart file rỗng bước); `HvRequested` **set tín hiệu VCU HvReq** (tên từ pack-profile) vào khung CAN đang bơm qua `BmsSim.Set` (trước là no-op). Cả hai dep optional (null = giữ hành vi cũ).
 - **SxTcpWriter** (A2): `ISxWriter` THẬT qua TCP 10001 (`Connect`/`Send`/`ReadReturn`) cho orchestrator/WMS chạy RIG — thay `MockWriter`. Mọi phát bọc `GuardedWriter`. CHỈ chạy trên RIG có E-STOP.
 - **VictorCrashSignal** (`ICrashSignal`, sửa H19): Victor AFG phát **crash-PWM 4,17Hz/12V/~85% duty** (=No Crash) qua SCPI; mất tín hiệu → BMS cắt HV. `On()` ĐỌC LẠI `OUTP?` (poll settle ~1-2s — thực đo Victor 2015H) xác nhận đang phát, không "bật rồi thôi" như Haosen. Orchestrator gate pha HV theo crash-PWM: PrechargeC1 bắt buộc `On()` xác nhận mới cấp HV; HvOn kiểm `IsOn` liên tục, mất → Abort; Abort/Stop → `Off()`. CLI `--victor-crash <ip>` test trên rig (đã xác nhận OUTP?=ON trên Victor SN 102139615).
 - **Verify**: selftest #13-15 (bit-order, factor/offset, parse, bơm). Parser chạy **DBC khách thật: 99 msg / 848 sig**. Xem: `--p2demo` · liệt kê DBC khách: `--dbc <file>` (chỉ đọc).
@@ -102,7 +103,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## P3 Flow engine (`Flow.cs` · `--flow`) — executive mỗi kênh
 - **Mô hình recipe** (`TestFlow`/`TestStep`): bước **CC/CV/CP/CR/CCCV/Rest/Loop** + setpoint (dòng/áp/công suất) + danh sách **cutoff**.
 - **Cutoff**: Time/Voltage/Current/Capacity/SOC/Temp/CellVMax-Min, so ≥/≤, hành động **Next/Stop/JumpTo**.
-- **FlowRunner** (FSM 1 kênh): `Tick(StepMeas, nowMs)` đánh giá cutoff theo đo realtime → chuyển/nhảy/**lặp** (Loop N chu kỳ); `Setpoint()` = giá trị tủ cần áp. Dùng cho dry-run PC hoặc theo dõi tiến trình khi tủ chạy (map StepId 0x1001).
+- **FlowRunner** (FSM 1 kênh): `Tick(StepMeas, nowMs)` đánh giá cutoff theo đo realtime → chuyển/nhảy/**lặp** (Loop N chu kỳ); `Setpoint()` = giá trị tủ cần áp. **Trần an toàn C2** (`maxStepSeconds`/`maxTotalSeconds`): bước thiếu cutoff / cutoff không đạt vượt ngưỡng → `Error` (không sạc vô hạn); nạp từ `PackLimits.MaxSeconds`. Dùng cho dry-run PC hoặc theo dõi tiến trình khi tủ chạy (map StepId 0x1001).
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 

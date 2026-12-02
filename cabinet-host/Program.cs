@@ -606,6 +606,39 @@ static int SelfTest(bool verbose = false)
     corchB.Advance(cfbNoHv, 0); corchB.Advance(cfbNoHv, 0);   // HvRequested->HvOn->(mất crash)->Abort
     CHK(reachedHv && corchB.Phase == StartPhase.Aborted, "Victor H19: mất crash-PWM khi chờ HV -> Abort");
 
+    // 49. C2: FlowRunner trần an toàn — bước THIẾU cutoff vượt max -> Error (không sạc vô hạn)
+    var c2flow = TestFlow.Parse("{\"steps\":[{\"name\":\"CC vô hạn\",\"mode\":\"CC\",\"current\":52}]}");   // KHÔNG cutoff
+    var c2r = new FlowRunner(c2flow, maxStepSeconds: 10); c2r.Start(0);
+    c2r.Tick(new StepMeas(), 5000); CHK(c2r.State == FlowState.Running, "C2: bước trong hạn -> vẫn chạy");
+    c2r.Tick(new StepMeas(), 11000); CHK(c2r.State == FlowState.Error, "C2: bước thiếu cutoff vượt 10s -> Error (DỪNG an toàn)");
+
+    // 50. A3: orchestrator NẠP RECIPE (0x0201+0x0202) TRƯỚC FileStart (0x0301)
+    var a3g = new SafetyGuard(new MockEstop(true)); a3g.Arm();
+    var a3do = new MockDigitalOut(); var a3pci = new Pci1734Do(a3do, a3g); var a3mw = new MockWriter();
+    var a3cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, StepGuid = "VF3",
+        Steps = { new TestStep { Name = "CC", Mode = StepMode.CC, Current = 52, Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Value = 390 } } } },
+        Limits = new PackLimits { PackV = new NumRange { Min = 187, Max = 473 }, ChargeCurrentA = 52 } };
+    var a3orch = new StartOrchestrator(a3g, a3pci, a3do, new CanetPump(new MockCanPort(), a3g), new GuardedWriter(a3mw, a3g), a3cfg);
+    var a3fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
+    for (int k = 0; k < 25 && a3orch.Phase is not (StartPhase.Started or StartPhase.Error); k++) a3orch.Advance(a3fb, 0);
+    int iAdd = a3mw.Sent.FindIndex(x => x.Cmd == 0x0202); int iFs = a3mw.Sent.FindIndex(x => x.Cmd == 0x0301);
+    CHK(a3orch.Phase == StartPhase.Started && a3mw.Count(0x0201) == 1 && a3mw.Count(0x0202) == 1 && a3mw.Count(0x0301) == 1 && iAdd >= 0 && iFs > iAdd,
+        "A3: SetStepInfo(0x0201)+AddStep(0x0202) nạp TRƯỚC FileStart(0x0301)");
+
+    // 51. A4: HvRequested SET tín hiệu VCU HvReq=1 vào khung CAN đang bơm
+    var a4dbc = Dbc.Parse("BO_ 512 VcuHv: 8 VCU\n SG_ HvReq : 0|8@1+ (1,0) [0|1] \"\" BMS\n");
+    var a4g = new SafetyGuard(new MockEstop(true)); a4g.Arm();
+    var a4can = new MockCanPort(); var a4pump = new CanetPump(a4can, a4g);
+    var a4sim = new BmsSim(a4dbc, a4pump) { Vf3FrameGuard = false }; a4sim.Register(new[] { ("VcuHv", 10) });
+    var a4do = new MockDigitalOut(); var a4pci = new Pci1734Do(a4do, a4g);
+    var a4cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, HvReqSignals = { ("VcuHv", "HvReq", 1) } };
+    var a4orch = new StartOrchestrator(a4g, a4pci, a4do, a4pump, new GuardedWriter(new MockWriter(), a4g), a4cfg, null, a4sim);
+    var a4fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 0, PackVolt = 368 };
+    for (int k = 0; k < 25 && a4orch.Phase is not (StartPhase.HvOn or StartPhase.Error); k++) a4orch.Advance(a4fb, k * 10);
+    a4orch.Advance(a4fb, 300);   // 1 nhịp bơm sau khi HvReq đã set
+    CHK(a4orch.Phase == StartPhase.HvOn && a4can.Sent.Any(f => f.Id == 512 && f.Data.Length > 0 && f.Data[0] == 1),
+        "A4: HvReq=1 set vào khung VCU (0x200) bơm qua CAN");
+
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
     var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
     CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");

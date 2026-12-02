@@ -32,6 +32,9 @@ public sealed class StartConfig
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
+    public List<TestStep> Steps = new();             // A3: recipe nạp xuống tủ (0x0202) TRƯỚC FileStart
+    public PackLimits? Limits;                       // A3: giới hạn bảo vệ 1 bước (0x0201)
+    public List<(string msg, string sig, double val)> HvReqSignals = new();  // A4: tín hiệu VCU yêu cầu HV (tên lấy từ pack-profile — CLEAN-ROOM, không nhúng)
 }
 
 public sealed class StartOrchestrator
@@ -54,8 +57,10 @@ public sealed class StartOrchestrator
     private static bool IsWaitPhase(StartPhase p) =>
         p is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation or StartPhase.HvOn;
 
-    public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c, ICrashSignal? crash = null)
-    { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; _crash = crash; }
+    private readonly BmsSim? _sim;                     // A4: set tín hiệu VCU (HvReq) vào khung bơm
+
+    public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c, ICrashSignal? crash = null, BmsSim? sim = null)
+    { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; _crash = crash; _sim = sim; }
 
     /// <summary>Tiến 1 bước nếu đủ điều kiện. nowMs = đồng hồ (cho chờ 1,5s). Trả Phase hiện tại.</summary>
     public StartPhase Advance(ICabinetFeedback fb, long nowMs)
@@ -102,7 +107,9 @@ public sealed class StartOrchestrator
                     _pci.SetLine(_c.Channel, ChLine.Contactor, true);
                     Set(_crash != null ? "đóng C1 + crash-PWM ON (đã đọc lại)" : "đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
                 case StartPhase.HvRequested:
-                    Set("HvReq=1 (chờ HV ON)", StartPhase.HvOn); break;     // HvReq thật = frame VCU qua CANET (BmsSim)
+                    // A4: VCU yêu cầu HV THẬT = set tín hiệu vào khung CAN đang bơm (tên tín hiệu từ pack-profile).
+                    foreach (var (mg, sg, vl) in _c.HvReqSignals) _sim?.Set(mg, sg, vl);
+                    Set(_c.HvReqSignals.Count > 0 ? "HvReq=1 (VCU qua CAN) — chờ HV ON" : "HvReq (chưa cấu hình tín hiệu) — chờ HV ON", StartPhase.HvOn); break;
                 case StartPhase.HvOn:
                     if (_crash != null && !_crash.IsOn) { Abort("mất crash-PWM (Victor) khi chờ HV [H19]"); break; }  // đọc lại liên tục
                     if (fb.HvSts >= 2) Set("HV ON", StartPhase.OcvChecked); break;
@@ -111,8 +118,15 @@ public sealed class StartOrchestrator
                     {
                         if (!string.IsNullOrEmpty(_c.BarCode))
                             _w.Send((ushort)SxCmd.SetBarcode, SxWrite.SetBarcode(_c.Channel, _c.BarCode));   // gán mã vạch trước Start
+                        // A3: NẠP RECIPE TRƯỚC FileStart — nếu bỏ qua, tủ khởi động file RỖNG bước.
+                        if (_c.Steps.Count > 0)
+                        {
+                            if (_c.Limits != null)   // giới hạn bảo vệ bước đầu (0x0201)
+                                _w.Send((ushort)SxCmd.SetStepInfo, SxWrite.SetStepInfo(StepInfo.FromStep(_c.Steps[0], _c.Limits, _c.StepGuid)));
+                            _w.Send((ushort)SxCmd.AddStep, SxWrite.AddStep(_c.StepGuid, 1, _c.Steps));         // recipe (0x0202)
+                        }
                         _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel));
-                        Set("FileStart (0x0301) đã phát", StartPhase.Started);
+                        Set(_c.Steps.Count > 0 ? $"recipe {_c.Steps.Count} bước (0x0201/0202) + FileStart(0x0301) đã phát" : "FileStart (0x0301) đã phát", StartPhase.Started);
                     }
                     else Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break;
                 case StartPhase.Started:

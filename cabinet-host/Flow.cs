@@ -90,7 +90,8 @@ public sealed class FlowRunner
 {
     private readonly TestFlow _flow;
     private int _cur = -1;
-    private long _stepStart;
+    private long _stepStart, _runStart;
+    private readonly double _maxStepSec, _maxTotalSec;   // C2: trần an toàn (0 = tắt)
     private readonly Dictionary<int, int> _loopLeft = new();
 
     public FlowState State { get; private set; } = FlowState.Idle;
@@ -99,11 +100,14 @@ public sealed class FlowRunner
     public TestStep? Current => _cur >= 0 && _cur < _flow.Steps.Count ? _flow.Steps[_cur] : null;
     public string Note { get; private set; } = "chưa bắt đầu";
 
-    public FlowRunner(TestFlow flow) => _flow = flow;
+    /// <summary>maxStepSeconds/maxTotalSeconds: trần an toàn C2 — bước/tổng vượt ngưỡng -> Error (0 = tắt).
+    /// Chặn 1 bước thiếu cutoff (hoặc cutoff không bao giờ đạt) sạc vô hạn.</summary>
+    public FlowRunner(TestFlow flow, double maxStepSeconds = 0, double maxTotalSeconds = 0)
+    { _flow = flow; _maxStepSec = maxStepSeconds; _maxTotalSec = maxTotalSeconds; }
 
     public void Start(long nowMs)
     {
-        _cur = 0; _stepStart = nowMs; _loopLeft.Clear();
+        _cur = 0; _stepStart = nowMs; _runStart = nowMs; _loopLeft.Clear();
         State = _flow.Steps.Count > 0 ? FlowState.Running : FlowState.Complete;
         EnterStep();
     }
@@ -114,8 +118,13 @@ public sealed class FlowRunner
     {
         if (State != FlowState.Running) return State;
         m.StepMs = nowMs - _stepStart;
+        // C2: trần an toàn — chặn chạy vô hạn khi bước thiếu cutoff / cutoff không đạt.
+        if (_maxTotalSec > 0 && (nowMs - _runStart) / 1000.0 > _maxTotalSec)
+        { State = FlowState.Error; Note = $"VƯỢT tổng {_maxTotalSec:F0}s — DỪNG an toàn"; return State; }
         var s = _flow.Steps[_cur];
         if (s.Mode == StepMode.Loop) { HandleLoop(s, nowMs); return State; }
+        if (_maxStepSec > 0 && m.StepMs / 1000.0 > _maxStepSec)
+        { State = FlowState.Error; Note = $"bước {_cur + 1} '{s.Name}' VƯỢT {_maxStepSec:F0}s (cutoff không đạt) — DỪNG an toàn"; return State; }
         foreach (var c in s.Cutoffs)
         {
             if (!c.Met(m)) continue;
