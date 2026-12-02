@@ -120,7 +120,7 @@ public static class SxWrite
     // ── 0x0202 addStep — encode bước từ flow. GIAO THỨC HAOSEN (NetConnectHelper.StructToBytes, cmd=514):
     //    gói = guid[40] + StepCount(i4) + startStepId(i4) + StepLen(i4) + [StepUnit…]
     //    StepUnit = stepId(i4) + bodyLen(i4) + body;  body =
-    //      stepName(1) · 3×StepValueUnit{len(i4)+type(i4)+radio(f64)+len×value}
+    //      stepName(1) · 4×StepValueUnit{len(i4)+type(i4)+radio(f64)+len×value}  (SqliteDataServer new[4] + doc-07)
     //      · cond.number(1) + number×{cutType(i4)+optType(1)+jumpTpye(1)+stepId(i4)+value{len+type+radio+values}}
     //      · cycNumber(u4) · records.number(1)[+…] · advCount(i4)[+…]
     //    stepName = WorkTypes (SX_CommonLib): 0 Standby·1 CC+·2 CV+·3 CP+·4 CCCV+·5 CC-·6 CV-·7 CP-·8 CCCV-·9 CR-·10 Pulse·11 Rest·12 Cycle·14 Slope·15 PackCCCV·17 DCIR·18 CR+ (1/5 verify btstep001.dat).
@@ -185,7 +185,7 @@ public static class SxWrite
 
             body.Add(StepNameCode(s));
             var (ptype, pval) = StepParamOf(s);
-            Param(ptype, pval); Param(0, null); Param(0, null);               // ĐÚNG 3 StepValueUnit (slot0 chính + 2 rỗng)
+            Param(ptype, pval); Param(0, null); Param(0, null); Param(0, null);   // ĐÚNG 4 StepValueUnit (slot0 chính + 3 rỗng) — đường gửi dùng new[4]
             var cuts = s.Cutoffs.Where(c => CutoffTypeCode(c.Type) is not null).ToList();   // bỏ cutoff PC-only
             body.Add((byte)cuts.Count);
             foreach (var c in cuts)

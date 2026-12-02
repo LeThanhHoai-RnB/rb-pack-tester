@@ -304,7 +304,7 @@ static int SelfTest(bool verbose = false)
     var p1step = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "Pulse", Mode = StepMode.Pulse, Current = 52,
         Cutoffs = { new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 } } } });
     CHK(p1step[60] == 10 && BitConverter.ToInt32(p1step, 65) == 8 && BitConverter.ToDouble(p1step, 77) == 52, "0x0202 Pulse -> stepname=10 + param type=8 value=52");
-    CHK(p1step[117] == 0, "0x0202 cutoff Power (PC-only) -> KHÔNG nạp tủ (cond.number=0)");
+    CHK(p1step[133] == 0, "0x0202 cutoff Power (PC-only) -> KHÔNG nạp tủ (cond.number=0, sau 4 param)");
 
     // === P1: thiết bị phụ (đo cách điện / buồng nhiệt) + LiveFeedback ===
     CHK(new MockInsulationMeter(75).ReadKohm() == 75, "MockInsulationMeter đọc kΩ");
@@ -560,12 +560,12 @@ static int SelfTest(bool verbose = false)
                 Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Cmp = Cmp.Ge, Value = 390 } } } });
     CHK(astep[0] == (byte)'G' && BitConverter.ToInt32(astep, 40) == 1 && BitConverter.ToInt32(astep, 44) == 1 && BitConverter.ToInt32(astep, 48) == 1,
         "0x0202 header StepCount/startId/StepLen=1");
-    CHK(BitConverter.ToInt32(astep, 52) == 1 && BitConverter.ToInt32(astep, 56) == 101,
-        "0x0202 step: stepId=1 + bodyLen=101");
+    CHK(BitConverter.ToInt32(astep, 52) == 1 && BitConverter.ToInt32(astep, 56) == 117,
+        "0x0202 step: stepId=1 + bodyLen=117 (4 param)");
     CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 65) == 8 && BitConverter.ToDouble(astep, 77) == 52,
         "0x0202 step: stepname=1(CC) + StepParam type=8 value=52");
-    CHK(astep[117] == 1 && BitConverter.ToInt32(astep, 118) == 2 && astep[122] == 0 && BitConverter.ToDouble(astep, 144) == 390,
-        "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390");
+    CHK(astep[133] == 1 && BitConverter.ToInt32(astep, 134) == 2 && astep[138] == 0 && BitConverter.ToDouble(astep, 160) == 390,
+        "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390 (sau 4 param)");
 
     // 46. A1: orchestrator BƠM khung BMS qua pump.Tick (register + guard ARM -> MockCanPort nhận khung thật)
     var a1dbc = Dbc.Parse("BO_ 256 Wake: 8 BMS\n SG_ x : 0|8@1+ (1,0) [0|255] \"\" V\n");
