@@ -84,6 +84,7 @@ public static class Dashboard
         using var pinger = new SxLifesyncPinger(); pinger.Connect(ip);
         using var life = new SxLifesync(10000);
         var ping = pinger.Ping(TimeSpan.FromSeconds(3), ct);
+        var cap = new List<byte>();
         var listen = life.Listen((src, dg) =>
         {
             lock (Lock)
@@ -94,11 +95,38 @@ public static class Dashboard
                 { S.RtRateHz = Math.Round(_rtWindowCount * 1000.0 / (now - _rtWindowStart), 1);
                   _rtWindowStart = now; _rtWindowCount = 0; }
                 S.LastRt = DateTime.Now.ToString("HH:mm:ss");
-                S.LastFrames.Insert(0, $"{S.LastRt}  {src} {dg.Length}B {HexOf(dg, 16)}");
-                if (S.LastFrames.Count > 8) S.LastFrames.RemoveAt(8);
             }
+            lock (cap) cap.AddRange(dg);
         }, ct);
-        try { await Task.WhenAll(ping, listen); } catch { }
+        var decode = DecodeLoop(cap, ct);
+        try { await Task.WhenAll(ping, listen, decode); } catch { }
+    }
+
+    // Định kỳ ghép mảnh + bóc 0x1001/0x1004 -> cập nhật kênh.
+    private static async Task DecodeLoop(List<byte> cap, CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try { await Task.Delay(1000, ct); } catch { break; }
+            byte[] buf; lock (cap) { buf = cap.ToArray(); if (cap.Count > 16384) cap.RemoveRange(0, cap.Count - 4096); }
+            var msgs = SxRealtime.Scan(buf).ToList();
+            var last = msgs.LastOrDefault(m => m.Cmd == 0x1001);
+            var bms = msgs.LastOrDefault(m => m.Cmd == 0x1004);
+            if (last == null) continue;
+            var chans = SxRealtime.Decode1001(last);
+            lock (Lock)
+            {
+                foreach (var c in chans)
+                {
+                    var row = S.Channels.FirstOrDefault(x => x.Ch == c.Ch);
+                    if (row == null) { row = new ChanRow { Ch = c.Ch }; S.Channels.Add(row); }
+                    row.Status = c.StatusName; row.V = c.V; row.I = c.I;
+                    row.Soc = bms != null && SxRealtime.BmsNoPack(bms) ? 0 : row.Soc;
+                }
+                S.Note = "Thật — CHỈ ĐỌC. Kênh bóc từ 0x1001 (port parse-rt.ps1)." +
+                         (bms != null && SxRealtime.BmsNoPack(bms) ? " BMS: KHÔNG pack." : "");
+            }
+        }
     }
 
     private static async Task Serve(int port, CancellationToken ct)

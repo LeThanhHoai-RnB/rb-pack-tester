@@ -21,10 +21,12 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## Xác minh
 - `dotnet build`: **0 warning/error**. `--selftest`: **PASS** (codec vs khung thật, parse, chặn lệnh-ghi, alarm decode).
 
-## Realtime (`SxRealtime.cs`) — xác minh bằng CAPTURE THẬT (02/12/2026)
-- Envelope `[0xEF×8][len][08 sn .. cmdLo cmdHi][0xEE×2]` parse đúng trên khung thật 1416B/868B.
-- **Dispatch** cmd ở body[4–5] LE (họ 0x10xx): **0x1001** per-channel · **0x1002** aux · **0x1004** BMS · **0x1005** value.
-- **Phát hiện BMS không-pack**: cell = −1.0 (idle). Capture tủ nghỉ: BMS toàn −1, DBC `_0_0_0_0` (chưa map) — khớp cơ chế E52.
+## Realtime (`SxRealtime.cs`) — PORT từ `A9-cabinet-probe/parse-rt.ps1` (TÁI DÙNG, không derive lại)
+- Khung: `[0xEF×8][len@8][Ver@10][SN@11][Num@12][Idx@13][payload@14..]`. **Gói dài PHÂN MẢNH** (0x1001 ~1992B = 2 mảnh) → **ghép theo SN, Idx 1..Num** (`SxRealtime.Scan`).
+- **Dispatch** `0x1001` per-channel · `0x1002` aux · `0x1004` BMS · `0x1005` value.
+- **Decode1001** (offset port đúng parse-rt.ps1): ch/status/stepId/stepNum/stepType/stepRt/run/V/I/T/AC/DC alarm/alarmFlag. **BMS không-pack** = cell −1.0.
+- **Verify**: `--parse A9-cabinet-probe/estop2-*/udp-raw-*.bin` cho ra **KHỚP** `realtime-*.csv` đã giải mã sẵn (CH1/2/4 Complete 5/5, CH3 ErrRestart 1/0, BMS no-pack). Dashboard real-mode bóc kênh V/I/status live.
+- Dùng: `dotnet run --parse <udp-raw.bin>` (offline, verify) · `--monitor <ip>` · `--dashboard --monitor <ip>`.
 
 ## P0 còn lại → rồi P1
 - **Giải mã field analog** bản ghi `0x1001` (status/V/I/nhiệt/SOC/alarm per kênh) + cell `0x1004` — có capture local rồi, map offset cẩn thận (đừng đoán).

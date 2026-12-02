@@ -35,14 +35,19 @@ static int SelfTest()
     var names = DcAlarm.Decode(mask).ToList();
     CHK(names.Any(n => n.Contains("E52")) && names.Any(n => n.Contains("mất nguồn")), "DcAlarm decode bit51+bit60");
 
-    // 6. Phân loại realtime (cấu trúc từ capture thật) + phát hiện BMS no-pack
-    byte[] rtHdr(byte sub) => new byte[] { 0x08, 0x2A, 0x01, 0x01, sub, 0x10, 0x04, 0x00 };
-    CHK(SxRealtime.Classify(rtHdr(0x01)) == RtKind.PerChannel, "classify 0x1001");
-    CHK(SxRealtime.Classify(rtHdr(0x02)) == RtKind.Aux,        "classify 0x1002");
-    CHK(SxRealtime.Classify(rtHdr(0x04)) == RtKind.Bms,        "classify 0x1004");
-    var bmsNo = rtHdr(0x04).Concat(BitConverter.GetBytes(-1.0)).Concat(BitConverter.GetBytes(-1.0)).ToArray();
-    var bmsYes = rtHdr(0x04).Concat(BitConverter.GetBytes(3.7)).Concat(BitConverter.GetBytes(3.65)).ToArray();
-    CHK(SxRealtime.BmsNoPack(bmsNo) && !SxRealtime.BmsNoPack(bmsYes), "BMS no-pack (cell -1.0)");
+    // 6. Ghép mảnh + dispatch (PORT parse-rt.ps1): frame = EF×8 | len | ver sn num idx | payload
+    byte[] Frame(byte ver, byte sn, byte num, byte idx, byte[] pl) {
+        var fr = new List<byte>(); for (int k = 0; k < 8; k++) fr.Add(0xEF);
+        int ln = pl.Length + 6; fr.Add((byte)(ln & 0xFF)); fr.Add((byte)(ln >> 8));
+        fr.Add(ver); fr.Add(sn); fr.Add(num); fr.Add(idx); fr.AddRange(pl); return fr.ToArray();
+    }
+    var m1 = SxRealtime.Scan(Frame(8, 0x2A, 1, 1, new byte[]{0x04,0x10, 1,2,3,4})).ToList();
+    CHK(m1.Count == 1 && SxRealtime.KindOf(m1[0]) == RtKind.Bms, "scan 1 mảnh -> 0x1004");
+    var two = Frame(8, 0x30, 2, 1, new byte[]{0x01,0x10, 0xAA,0xBB})
+              .Concat(Frame(8, 0x30, 2, 2, new byte[]{0xCC,0xDD})).ToArray();
+    var m2 = SxRealtime.Scan(two).ToList();
+    CHK(m2.Count == 1 && m2[0].Cmd == 0x1001 && m2[0].Data.Length == 6
+        && m2[0].Data[4] == 0xCC && m2[0].Data[5] == 0xDD, "ghép 2 mảnh SN=0x30 -> 0x1001");
 
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
@@ -80,22 +85,39 @@ static async Task<int> Monitor(string ip, int secs)
     using var life = new SxLifesync(10000);
     if (pinger.Connect(ip)) Console.WriteLine("  10001: LifeSync đang gửi nhịp 3s…");
     else Console.WriteLine("  10001: KHÔNG kết nối (chỉ nghe UDP thụ động).");
-    int n = 0;
-    var listen = life.Listen((src, dg) =>
-    {
-        n++;
-        if (n <= 25)
-        {
-            int used = SxFrame.TryParse(dg, out var b, out _);
-            var kind = used > 0 ? SxRealtime.Classify(b) : RtKind.Unknown;
-            string extra = kind == RtKind.Bms ? (SxRealtime.BmsNoPack(b) ? "  [KHÔNG pack: BMS=-1]" : "  [có pack]") : "";
-            Console.WriteLine($"  UDP #{n} {src} {dg.Length}B  {kind}{extra}");
-        }
-    }, cts.Token);
+    int n = 0; var cap = new List<byte>();
+    var listen = life.Listen((src, dg) => { n++; lock (cap) cap.AddRange(dg); }, cts.Token);
     var ping = pinger.Ping(TimeSpan.FromSeconds(3), cts.Token);
     Console.WriteLine($"  …nghe realtime {secs}s (Ctrl+C để dừng sớm)");
     try { await Task.WhenAll(listen, ping); } catch { }
-    Console.WriteLine($"  Tổng {n} gói realtime. (Giải mã field 0x1001/0x1004 = bước P0 kế, cần capture thật để chốt offset.)");
+    byte[] capBuf; lock (cap) capBuf = cap.ToArray();
+    var msgs = SxRealtime.Scan(capBuf).ToList();
+    Console.WriteLine($"  {n} datagram -> {msgs.Count} message (đã ghép mảnh).");
+    PrintDecoded(msgs);
+    return 0;
+}
+
+static void PrintDecoded(List<SxMessage> msgs)
+{
+    foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
+        Console.WriteLine($"    0x{g.Key:X4}: {g.Count()} msg");
+    var last1001 = msgs.LastOrDefault(m => m.Cmd == 0x1001);
+    if (last1001 != null)
+    {
+        Console.WriteLine("  0x1001 kênh (gần nhất):");
+        foreach (var c in SxRealtime.Decode1001(last1001))
+            Console.WriteLine($"    CH{c.Ch} {c.StatusName} V={c.V:F3} I={c.I:F3} T={c.T:F1} DC=0x{c.DcAlarm:X} step={c.StepId}/{c.StepNum}");
+    }
+    var bms = msgs.LastOrDefault(m => m.Cmd == 0x1004);
+    if (bms != null) Console.WriteLine($"  0x1004 BMS: {(SxRealtime.BmsNoPack(bms) ? "KHÔNG pack (cell=-1)" : "có pack")}");
+}
+
+static int ParseFile(string path)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
+    var msgs = SxRealtime.Scan(File.ReadAllBytes(path)).ToList();
+    Console.WriteLine($"[parse] {path}: {msgs.Count} message");
+    PrintDecoded(msgs);
     return 0;
 }
 
@@ -119,7 +141,13 @@ if (a.Contains("--dashboard"))
     bool demo = a.Contains("--demo") || ip is null;
     return await Dashboard.Run(ip, IntArg(a, "--port", 8080), IntArg(a, "--secs", 120), demo);
 }
+if (a.Contains("--parse"))
+{
+    int i = a.IndexOf("--parse");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --parse <udp-raw.bin>"); return 1; }
+    return ParseFile(a[i + 1]);
+}
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;
