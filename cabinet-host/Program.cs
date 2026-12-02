@@ -301,10 +301,10 @@ static int SelfTest(bool verbose = false)
     CHK(p1r.State == FlowState.Complete, "FlowRunner cắt theo Energy -> Complete");
 
     // === P1: step mode mới encode 0x0202 (mã CHƯA CHỐT) ===
-    var p1step = SxWrite.AddStep("G", 0, new List<TestStep> { new() { Name = "Pulse", Mode = StepMode.Pulse, Current = 52,
+    var p1step = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "Pulse", Mode = StepMode.Pulse, Current = 52,
         Cutoffs = { new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 } } } });
-    CHK(p1step[60] == 1 && BitConverter.ToInt32(p1step, 65) == 8, "0x0202 Pulse -> stepname 1 + param 8 (CHƯA CHỐT)");
-    CHK(BitConverter.ToInt32(p1step, 134) == 6, "0x0202 cutoff Power -> code 6 (CHƯA CHỐT)");
+    CHK(p1step[60] == 10 && BitConverter.ToInt32(p1step, 65) == 8 && BitConverter.ToDouble(p1step, 77) == 52, "0x0202 Pulse -> stepname=10 + param type=8 value=52");
+    CHK(p1step[117] == 0, "0x0202 cutoff Power (PC-only) -> KHÔNG nạp tủ (cond.number=0)");
 
     // === P1: thiết bị phụ (đo cách điện / buồng nhiệt) + LiveFeedback ===
     CHK(new MockInsulationMeter(75).ReadKohm() == 75, "MockInsulationMeter đọc kΩ");
@@ -555,13 +555,16 @@ static int SelfTest(bool verbose = false)
     finally { try { Directory.Delete(wztmp, true); } catch { } }
 
     // 45. SxWrite.AddStep (0x0202) encode từ flow — mã R04 (stepname/cutoff/StepParam)
-    var astep = SxWrite.AddStep("G", 0, new List<TestStep> {
+    var astep = SxWrite.AddStep("G", 1, new List<TestStep> {
         new() { Name = "Charge", Mode = StepMode.CC, Current = 52,
                 Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Cmp = Cmp.Ge, Value = 390 } } } });
-    CHK(astep[0] == (byte)'G' && BitConverter.ToInt32(astep, 48) == 1, "0x0202 header (guid+count)");
+    CHK(astep[0] == (byte)'G' && BitConverter.ToInt32(astep, 40) == 1 && BitConverter.ToInt32(astep, 44) == 1 && BitConverter.ToInt32(astep, 48) == 1,
+        "0x0202 header StepCount/startId/StepLen=1");
+    CHK(BitConverter.ToInt32(astep, 52) == 1 && BitConverter.ToInt32(astep, 56) == 101,
+        "0x0202 step: stepId=1 + bodyLen=101");
     CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 65) == 8 && BitConverter.ToDouble(astep, 77) == 52,
         "0x0202 step: stepname=1(CC) + StepParam type=8 value=52");
-    CHK(astep[133] == 1 && BitConverter.ToInt32(astep, 134) == 2 && astep[138] == 0 && BitConverter.ToDouble(astep, 160) == 390,
+    CHK(astep[117] == 1 && BitConverter.ToInt32(astep, 118) == 2 && astep[122] == 0 && BitConverter.ToDouble(astep, 144) == 390,
         "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390");
 
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)

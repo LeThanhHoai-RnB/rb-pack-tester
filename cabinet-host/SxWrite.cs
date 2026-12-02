@@ -117,56 +117,88 @@ public static class SxWrite
         return p;
     }
 
-    // ── 0x0202 addStep — encode bước từ flow. Cấu trúc R03 + MÃ R04/R05 (ĐÃ XÁC NHẬN FACT):
-    //    stepname 1=CC nạp/5=CC xả (btstep001.dat), StepParam.type=8=充电电流, cmp 0=≥/1=≤ (cutoffCondition).
-    //    *** CHỜ R06 ***: Cutoff SOC = Cell cutoff 0x00040000|sub (number=dbc/valueType=box/value=index) — sub nào=SOC chưa chốt.
-    private static int StepNameCode(TestStep s) => s.Mode switch
+    // ── 0x0202 addStep — encode bước từ flow. GIAO THỨC HAOSEN (NetConnectHelper.StructToBytes, cmd=514):
+    //    gói = guid[40] + StepCount(i4) + startStepId(i4) + StepLen(i4) + [StepUnit…]
+    //    StepUnit = stepId(i4) + bodyLen(i4) + body;  body =
+    //      stepName(1) · 3×StepValueUnit{len(i4)+type(i4)+radio(f64)+len×value}
+    //      · cond.number(1) + number×{cutType(i4)+optType(1)+jumpTpye(1)+stepId(i4)+value{len+type+radio+values}}
+    //      · cycNumber(u4) · records.number(1)[+…] · advCount(i4)[+…]
+    //    stepName = WorkTypes (SX_CommonLib): 0 Standby·1 CC+·2 CV+·3 CP+·4 CCCV+·5 CC-·6 CV-·7 CP-·8 CCCV-·9 CR-·10 Pulse·11 Rest·12 Cycle·14 Slope·15 PackCCCV·17 DCIR·18 CR+ (1/5 verify btstep001.dat).
+    //    cutType = CutTypes (SX_NetConnectHelper): 1 T·2 V·3 I·4 CAP·5 ENG·6 Tmp·10 ΔV·18 cellVmax·19 cellVmin.
+    private static byte StepNameCode(TestStep s)
     {
-        StepMode.CC => s.Current >= 0 ? 1 : 5,   // 1=CC nạp · 5=CC xả (FACT R04)
-        StepMode.CV => 2, StepMode.CP => 3, StepMode.CR => 4, StepMode.CCCV => 14, StepMode.Rest => 10,
-        // P1 — mã CHƯA CHỐT (chờ R0x/capture): tạm ánh xạ theo base gần nhất.
-        StepMode.Pulse => s.Current >= 0 ? 1 : 5, StepMode.Dcir => s.Current >= 0 ? 1 : 5,
-        StepMode.PackCccv => 14, StepMode.Cpcv => 2,
-        _ => 10,                                  // Loop: tủ lặp qua cyclenum — tạm REST (TODO R05)
-    };
+        bool chg = s.Current >= 0;   // dương=nạp, âm=xả
+        return s.Mode switch
+        {
+            StepMode.Rest => 11,                            // Abeyance (SỬA: cũ 10 = Pulse!)
+            StepMode.CC => (byte)(chg ? 1 : 5),             // verify capture btstep001.dat
+            StepMode.CV => (byte)(chg ? 2 : 6),
+            StepMode.CP => (byte)(chg ? 3 : 7),
+            StepMode.CCCV => (byte)(chg ? 4 : 8),           // SỬA: cũ 14
+            StepMode.CR => (byte)(chg ? 18 : 9),            // SỬA: cũ 4 (CRC=18 / CRD=9)
+            StepMode.Pulse => 10,                           // SỬA: cũ 1/5
+            StepMode.Dcir => 17,                            // SỬA: cũ 1/5 (WorkDCIR)
+            StepMode.PackCccv => 15,                        // SỬA: cũ 14 (WorkPackCCCV)
+            StepMode.Cpcv => (byte)(chg ? 3 : 7),           // CP-CV: không có WorkType riêng → map CP
+            StepMode.Loop => 12,                            // Cycle (RB thường tự lặp PC-side)
+            _ => 11,
+        };
+    }
+    // type = StepValueUnit.type: 8=充电电流 (verify R04). LƯU Ý Haosen: (type&1)==1 → value ghi (long).
+    //   RB giữ GHI double cho mọi type (CC type=8 chẵn → double, ĐÃ XÁC MINH). type lẻ (CV=7) chờ capture rig
+    //   để chốt long/scaling; hiện ghi double (không cắt cụt). CV/CP type là INF, chưa verify.
     private static (int type, double? val) StepParamOf(TestStep s) => s.Mode switch
     {
-        StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (8, Math.Abs(s.Current)),  // 8=充电电流 (INF R04)
+        StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (8, Math.Abs(s.Current)),
         StepMode.CV or StepMode.Cpcv => (7, s.Voltage), StepMode.CP => (4, s.Power), _ => (0, null),
     };
-    private static int CutoffTypeCode(CutoffType t) => t switch
+    /// <summary>cutType wire (CutTypes). Trả null = cutoff CHỈ đánh giá PC-side (tủ không có loại này) → không nạp tủ.</summary>
+    private static int? CutoffTypeCode(CutoffType t) => t switch
     {
-        CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3,   // FACT R04
-        CutoffType.Capacity => 4, CutoffType.CellVMax or CutoffType.CellVMin => 10,
-        CutoffType.Soc => 0x00040001,     // SOC = Cell/DBC cutoff high16=4, sub=1 (XÁC MINH test.flow: BMS_SocActual_EST 0x215). dbc/box/index chờ wire-layout.
-        CutoffType.Temp => 12,
-        // P1 — mã CHƯA CHỐT (chờ R0x/capture): năng lượng/công suất/−ΔV/nội trở.
-        CutoffType.Energy => 5, CutoffType.Power => 6, CutoffType.DeltaVNeg => 7, CutoffType.Dcir => 8,
+        CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3, CutoffType.Capacity => 4,
+        CutoffType.Energy => 5,                            // CutTypeENG
+        CutoffType.Temp => 6,                              // SỬA: cũ 12 (CutTypeTmp)
+        CutoffType.CellVMax => 18,                         // SỬA: cũ 10 (CutTypeSMV)
+        CutoffType.CellVMin => 19,                         // SỬA: cũ 10 (CutTypeSNV)
+        CutoffType.DeltaVNeg => 10,                        // SỬA: cũ 7 (CutTypeDeltaV)
+        CutoffType.Soc => 0x00040001,                      // SOC: composite (high16=4) — chờ capture 0x0202 thật để chốt sub/box/index.
+        CutoffType.Power or CutoffType.Dcir => null,       // tủ không có CutType Power/DCIR → RB tự cắt PC-side.
         _ => 1,
     };
     private static double CutoffWire(Cutoff c) => c.Type == CutoffType.Time ? c.Value * 1000.0 : c.Value;   // Time: s->ms
 
-    public static byte[] AddStep(string flowGuid, int flowNameCode, List<TestStep> steps)
+    /// <summary>Encode 0x0202 nạp recipe. startStepId thường = 1. Gói đơn (flow VF3 &lt; 357KB, không phân mảnh).</summary>
+    public static byte[] AddStep(string flowGuid, int startStepId, List<TestStep> steps)
     {
-        var p = new List<byte>();
-        void I32(int v) { p.Add((byte)v); p.Add((byte)(v >> 8)); p.Add((byte)(v >> 16)); p.Add((byte)(v >> 24)); }
-        void F64(double v) => p.AddRange(BitConverter.GetBytes(v));
-        void AsciiN(string s, int n) { var b = Encoding.ASCII.GetBytes(s); for (int i = 0; i < n; i++) p.Add(i < b.Length ? b[i] : (byte)0); }
-        void Param(int type, double? val) { I32(val.HasValue ? 1 : 0); I32(type); F64(1.0); if (val.HasValue) F64(val.Value); }
-
-        AsciiN(flowGuid, 40); I32(1); I32(flowNameCode); I32(steps.Count);     // header
-        int idx = 1;
+        var outp = new List<byte>();
+        void OI32(int v) => outp.AddRange(BitConverter.GetBytes(v));
+        // header: guid[40] + StepCount + startStepId + StepLen (= số step gói này)
+        { var g = Encoding.ASCII.GetBytes(flowGuid); for (int i = 0; i < 40; i++) outp.Add(i < g.Length ? g[i] : (byte)0); }
+        OI32(steps.Count); OI32(startStepId); OI32(steps.Count);
+        int id = startStepId;
         foreach (var s in steps)
         {
-            I32(idx++); I32(0); p.Add((byte)StepNameCode(s));                   // stepnum, reserved, stepname
-            var (ptype, pval) = StepParamOf(s); Param(ptype, pval);            // StepParam1
-            for (int k = 0; k < 3; k++) Param(0, null);                        // StepParam2-4 rỗng
-            p.Add((byte)s.Cutoffs.Count);
-            foreach (var c in s.Cutoffs)
-            { I32(CutoffTypeCode(c.Type)); p.Add((byte)(c.Cmp == Cmp.Le ? 1 : 0)); p.Add((byte)c.JumpTo); I32(0); I32(1); I32(0); F64(1.0); F64(CutoffWire(c)); }
-            I32(0); p.Add(0); I32(0);                                          // cyclenum, recordcondnum, ext.count
+            var body = new List<byte>();
+            void I32(int v) => body.AddRange(BitConverter.GetBytes(v));
+            void F64(double v) => body.AddRange(BitConverter.GetBytes(v));
+            void Param(int type, double? val) { I32(val.HasValue ? 1 : 0); I32(type); F64(1.0); if (val.HasValue) F64(val.Value); }
+
+            body.Add(StepNameCode(s));
+            var (ptype, pval) = StepParamOf(s);
+            Param(ptype, pval); Param(0, null); Param(0, null);               // ĐÚNG 3 StepValueUnit (slot0 chính + 2 rỗng)
+            var cuts = s.Cutoffs.Where(c => CutoffTypeCode(c.Type) is not null).ToList();   // bỏ cutoff PC-only
+            body.Add((byte)cuts.Count);
+            foreach (var c in cuts)
+            {
+                byte jumpTpye = c.Action switch { CutoffAction.Stop => 1, CutoffAction.JumpTo => 3, _ => 0 };  // Next0/Stop1/Goto3
+                int cutStepId = c.Action == CutoffAction.JumpTo ? c.JumpTo : 0;                               // đích goto
+                I32(CutoffTypeCode(c.Type)!.Value); body.Add((byte)(c.Cmp == Cmp.Le ? 1 : 0)); body.Add(jumpTpye);
+                I32(cutStepId); I32(1); I32(0); F64(1.0); F64(CutoffWire(c));   // value{len=1,type=0→double,radio=1.0,val}
+            }
+            I32(0); body.Add(0); I32(0);                                       // cycNumber, records.number, advCount
+            OI32(id++); OI32(body.Count); outp.AddRange(body);                 // stepId + bodyLen + body
         }
-        return p.ToArray();
+        return outp.ToArray();
     }
 
     // ── 0x050B DrycontactCmd (relay BMS+/KL15) — framing CHƯA CHỐT (DrycontactID chờ Instructions.ins).
