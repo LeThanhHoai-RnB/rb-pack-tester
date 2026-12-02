@@ -4,10 +4,10 @@
 using System.Text;
 using RbCabinetHost;
 
-static int SelfTest()
+static int SelfTest(bool verbose = false)
 {
     int fails = 0;
-    void CHK(bool ok, string m) { if (!ok) { Console.WriteLine("  FAIL: " + m); fails++; } }
+    void CHK(bool ok, string m) { if (!ok) { Console.WriteLine("  FAIL: " + m); fails++; } else if (verbose) Console.WriteLine("  ok : " + m); }
 
     // 1. Khung yêu-cầu-đọc 0x3020 khớp mẫu đã xác minh trên tủ
     byte[] f = SxFrame.BuildRead((ushort)SxCmd.GdbVersion, 0x2A);
@@ -981,7 +981,7 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }   // hiện chữ Hán oplog đúng
 var a = args.ToList();
-if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Count == 0 || a.Contains("--selftest")) return SelfTest(a.Contains("-v") || a.Contains("--verbose"));
 if (a.Contains("--rig-selftest"))
 {
     Console.WriteLine("[rig-selftest] (MOCK — thật sẽ nối driver trên rig)");
