@@ -49,6 +49,35 @@ public sealed class SxTcp : IDisposable
         return null;
     }
 
+    /// <summary>Đọc đáp gdb LỚN (0x3101/3102, 70–92KB) PHÂN MẢNH qua TCP: đọc tới khi idle rồi
+    /// ghép mảnh bằng SxRealtime.Scan (theo SN/Idx). Trả payload gdb (cmd+ret+len+text) hoặc null.</summary>
+    public byte[]? ReadLargeGdb(SxCmd cmd, int waitMs = 6000)
+    {
+        if (_ns is null) return null;
+        var req = SxFrame.BuildRead((ushort)cmd, _sn++);
+        _ns.Write(req, 0, req.Length);
+        var deadline = Environment.TickCount64 + waitMs;
+        var buf = new List<byte>(_rx); _rx.Clear();
+        var tmp = new byte[8192];
+        int prev = _tcp.ReceiveTimeout; _tcp.ReceiveTimeout = 400;   // phát hiện khoảng idle = xong
+        try
+        {
+            while (Environment.TickCount64 < deadline)
+            {
+                try
+                {
+                    int n = _ns.Read(tmp, 0, tmp.Length);
+                    if (n <= 0) { if (buf.Count > 0) break; else continue; }
+                    buf.AddRange(tmp.AsSpan(0, n).ToArray());
+                }
+                catch (IOException) { if (buf.Count > 0) break; else continue; }   // idle gap sau burst -> đủ
+            }
+        }
+        finally { _tcp.ReceiveTimeout = prev; }
+        var msg = SxRealtime.Scan(buf.ToArray()).FirstOrDefault(m => m.Cmd == (int)cmd);
+        return msg?.Data;
+    }
+
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
 }
 

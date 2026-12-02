@@ -51,6 +51,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **0x3101 lịch sử chạy**: `[NEXT]/[SIZE]/[RECORD]`, record `idx/codeA/codeB/codeC/start/end/flag` (end=`---`/trống = đang mở). Verify: file thật **next=877, 876 bản ghi**.
 - **0x3102 nhật ký đổi tham số**: `[NEXT]/[SIZE]` + dòng tiêu đề cột, record `index/OperateTime/OpearateType/OperateName/ModuleNum/RawValue/ModifiedValue` (tên gốc tủ). **OperateName = GB2312** (giữ raw; render tiếng Trung cần CodePages — tuỳ chọn). Verify: file thật **1000 bản ghi**.
 - Verify offline: `--gdbhist <gdb-hex.txt>` (chỉ đọc capture khảo sát). Selftest #16 dùng dữ liệu tổng hợp.
+- **Đọc LIVE** (`SxTcp.ReadLargeGdb`): đáp lớn >64KB **phân mảnh TCP** → đọc tới idle rồi **ghép mảnh bằng `SxRealtime.Scan`** (SN/Idx) → decode. Monitor in `0x3101/3102 LIVE: next/size/records`. Selftest #24 verify ghép 2 mảnh → DecodeHistory.
 
 ## P1 (nền) — Device I/O + E-STOP guard (lệnh-GHI, FAIL-SAFE) — xong lớp logic
 > **CHƯA chạy tủ thật.** Chỉ validate MOCK offline. Lệnh-ghi tới tủ chỉ bật trên **RIG có E-STOP nối dây**, KHÔNG tủ vận hành.
@@ -111,7 +112,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
 - DevGdb: `0x3011` DC **xong+verify**; `0x3013` AC analog xong, **alarm offset chờ chốt**. `0x1004` per-cell: có **spec struct** (`BmsCellData_tag` 8B {enable/caseNumber/caseIndex/value f32}, V/T tách khối) — chờ capture có pack để verify wire framing (bare concat vs keyed list).
-- **Đọc 0x3101/3102 LIVE**: cần ghép mảnh TCP cho đáp >64KB (decoder đã xong; hiện validate offline qua `--gdbhist`). Render GB2312 OperateName = tuỳ chọn (CodePages).
+- ~~Đọc 0x3101/3102 LIVE~~ **XONG** (`ReadLargeGdb` ghép mảnh TCP + wire monitor; selftest #24). Còn: render GB2312 OperateName = tuỳ chọn (CodePages); chạy socket thật cần tủ.
 - Mã `codeA/codeB` (0x3101) + `OpType` (0x3102): bảng ý nghĩa mã theo controller — **chờ DeepSeek/bảng mã** (cấu trúc đã đủ).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
 - **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.

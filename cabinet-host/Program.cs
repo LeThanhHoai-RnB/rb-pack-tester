@@ -278,6 +278,15 @@ static int SelfTest()
     var fsi = StepInfo.FromStep(fstep, flim);
     CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
 
+    // 24. Ghép mảnh gdb LỚN (0x3101) qua SxRealtime.Scan — đường ReadLargeGdb dựa vào
+    var bigPl = LogPayload(0x3101, "[NEXT]\n0003\n\n\n[SIZE]\n0002\n\n\n[RECORD]\n0000/A/B/0/t0/-------------------/0\n0001/C/D/0/t1/t2/1\n");
+    int half = bigPl.Length / 2;
+    var buf24 = Frame(8, 0x40, 2, 1, bigPl[..half]).Concat(Frame(8, 0x40, 2, 2, bigPl[half..])).ToArray();
+    var msg24 = SxRealtime.Scan(buf24).FirstOrDefault(m => m.Cmd == 0x3101);
+    CHK(msg24 != null && msg24.Data.Length == bigPl.Length, "ghép 2 mảnh TCP -> payload 0x3101 đầy đủ");
+    var hg24 = msg24 != null ? SxGdb.DecodeHistory(msg24.Data) : null;
+    CHK(hg24 != null && hg24.Next == 3 && hg24.Records.Count == 2, "DecodeHistory sau ghép mảnh");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -322,6 +331,13 @@ static async Task<int> Monitor(string ip, int secs)
             var ac = gdb.Read(SxCmd.GdbAcModule);
             if (ac != null)
                 foreach (var m in SxGdb.DecodeAcModule(SxGdb.PayloadFromBody(ac))) Console.WriteLine($"  {m}");
+            // Lịch sử/oplog LIVE (0x3101/3102) — đáp lớn, GHÉP MẢNH TCP
+            var hist = gdb.ReadLargeGdb(SxCmd.GdbHistory);
+            var hg = hist != null ? SxGdb.DecodeHistory(hist) : null;
+            if (hg != null) Console.WriteLine($"  0x3101 lịch sử LIVE: next={hg.Next} size={hg.Size} records={hg.Records.Count} ({hist!.Length}B ghép)");
+            var op = gdb.ReadLargeGdb(SxCmd.GdbOpLog);
+            var og = op != null ? SxGdb.DecodeOpLog(op) : null;
+            if (og != null) Console.WriteLine($"  0x3102 oplog LIVE: next={og.Next} size={og.Size} records={og.Records.Count} ({op!.Length}B ghép)");
         }
     }
     // 2) LifeSync (10001) + nghe realtime UDP 10000
