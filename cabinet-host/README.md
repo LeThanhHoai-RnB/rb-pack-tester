@@ -78,6 +78,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **SignalCodec**: pack/unpack **Intel (@1 LSB-first)** + **Motorola (@0 sawtooth, startBit=MSB)** + signed sign-extend. Verify vector tự tính (selftest #13-14).
 - **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard. **Orchestrator `Advance` gọi `pump.Tick` (A1)** suốt BmsWaking→Started → khung BMS thật sự phát qua CANET (trước chỉ `Reset`, 0 khung).
 - **SxTcpWriter** (A2): `ISxWriter` THẬT qua TCP 10001 (`Connect`/`Send`/`ReadReturn`) cho orchestrator/WMS chạy RIG — thay `MockWriter`. Mọi phát bọc `GuardedWriter`. CHỈ chạy trên RIG có E-STOP.
+- **VictorCrashSignal** (`ICrashSignal`, sửa H19): Victor AFG phát **crash-PWM 4,17Hz/12V/~85% duty** (=No Crash) qua SCPI; mất tín hiệu → BMS cắt HV. `On()` ĐỌC LẠI `OUTP?` (poll settle ~1-2s — thực đo Victor 2015H) xác nhận đang phát, không "bật rồi thôi" như Haosen. Orchestrator gate pha HV theo crash-PWM: PrechargeC1 bắt buộc `On()` xác nhận mới cấp HV; HvOn kiểm `IsOn` liên tục, mất → Abort; Abort/Stop → `Off()`. CLI `--victor-crash <ip>` test trên rig (đã xác nhận OUTP?=ON trên Victor SN 102139615).
 - **Verify**: selftest #13-15 (bit-order, factor/offset, parse, bơm). Parser chạy **DBC khách thật: 99 msg / 848 sig**. Xem: `--p2demo` · liệt kê DBC khách: `--dbc <file>` (chỉ đọc).
 
 ## P2 lớp GHI — chuỗi Start (`SxWrite.cs` · `StartOrchestrator.cs`) — xong FSM, chờ rig

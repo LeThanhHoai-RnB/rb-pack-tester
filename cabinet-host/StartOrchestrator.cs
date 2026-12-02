@@ -41,6 +41,7 @@ public sealed class StartOrchestrator
     private readonly IDigitalOut _do;                 // tắt khẩn trực tiếp (bypass guard — OFF an toàn)
     private readonly CanetPump _pump;
     private readonly GuardedWriter _w;
+    private readonly ICrashSignal? _crash;            // Victor crash-PWM (null = trạm không dùng) — H19
     private readonly StartConfig _c;
     private long _tBmsPower;
     private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
@@ -53,8 +54,8 @@ public sealed class StartOrchestrator
     private static bool IsWaitPhase(StartPhase p) =>
         p is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation or StartPhase.HvOn;
 
-    public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c)
-    { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; }
+    public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c, ICrashSignal? crash = null)
+    { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; _crash = crash; }
 
     /// <summary>Tiến 1 bước nếu đủ điều kiện. nowMs = đồng hồ (cho chờ 1,5s). Trả Phase hiện tại.</summary>
     public StartPhase Advance(ICabinetFeedback fb, long nowMs)
@@ -96,10 +97,14 @@ public sealed class StartOrchestrator
                     else Set($"cách điện {fb.InsulationKohm:F0}kΩ < {_c.InsulationMinKohm:F0} — DỪNG", StartPhase.Error);
                     break;
                 case StartPhase.PrechargeC1:
-                    _pci.SetLine(_c.Channel, ChLine.Contactor, true); Set("đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
+                    // H19: crash-PWM (Victor) PHẢI xác nhận đang phát TRƯỚC khi cấp HV; không thì BMS sẽ cắt HV (hoặc ta không biết).
+                    if (_crash != null && !_crash.On()) { Set("KHÔNG xác nhận crash-PWM (Victor) — KHÔNG cấp HV [H19]", StartPhase.Error); break; }
+                    _pci.SetLine(_c.Channel, ChLine.Contactor, true);
+                    Set(_crash != null ? "đóng C1 + crash-PWM ON (đã đọc lại)" : "đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
                 case StartPhase.HvRequested:
                     Set("HvReq=1 (chờ HV ON)", StartPhase.HvOn); break;     // HvReq thật = frame VCU qua CANET (BmsSim)
                 case StartPhase.HvOn:
+                    if (_crash != null && !_crash.IsOn) { Abort("mất crash-PWM (Victor) khi chờ HV [H19]"); break; }  // đọc lại liên tục
                     if (fb.HvSts >= 2) Set("HV ON", StartPhase.OcvChecked); break;
                 case StartPhase.OcvChecked:
                     if (fb.PackVolt >= _c.OcvLow && fb.PackVolt <= _c.OcvHigh)
@@ -121,7 +126,7 @@ public sealed class StartOrchestrator
     /// <summary>Dừng KHẨN do sự cố/E-STOP: tắt DO TRỰC TIẾP (không qua guard) + dừng bơm. OFF luôn an toàn.</summary>
     public void Abort(string why)
     {
-        _pump.Reset();
+        _pump.Reset(); _crash?.Off();   // tắt crash-PWM: BMS chủ động cắt HV (fail-safe)
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "ABORT: " + why; Phase = StartPhase.Aborted;
     }
@@ -132,7 +137,7 @@ public sealed class StartOrchestrator
     {
         try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
         catch (SafetyBlockedException) { /* guard chặn — vẫn mở relay bên dưới */ }
-        _pump.Reset();
+        _pump.Reset(); _crash?.Off();
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "STOP: " + why; Phase = StartPhase.Stopped;
     }

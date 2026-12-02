@@ -585,6 +585,27 @@ static int SelfTest(bool verbose = false)
     ISxWriter a2w = new SxTcpWriter("10.227.234.1", 10001);
     CHK(a2w is SxTcpWriter && a2w.Name.Contains("10001"), "A2: SxTcpWriter hiện thực ISxWriter (cổng 10001)");
 
+    // 48. Victor crash-PWM (H19): CHẶN HV nếu crash-PWM không xác nhận; đọc lại liên tục; mất tín hiệu -> Abort
+    var cg = new SafetyGuard(new MockEstop(true)); cg.Arm();
+    var cdo = new MockDigitalOut(); var cpci = new Pci1734Do(cdo, cg);
+    var cfbReady = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
+    // (a) crash-PWM KHÔNG lên (đọc lại=OFF) -> tới PrechargeC1 thì Error, KHÔNG cấp HV
+    var crashBad = new MockCrashSignal(canTurnOn: false);
+    var corchA = new StartOrchestrator(cg, cpci, cdo, new CanetPump(new MockCanPort(), cg), new GuardedWriter(new MockWriter(), cg),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 }, crashBad);
+    for (int k = 0; k < 20 && corchA.Phase is not (StartPhase.Error or StartPhase.Running); k++) corchA.Advance(cfbReady, 0);
+    CHK(corchA.Phase == StartPhase.Error && !crashBad.IsOn, "Victor H19: crash-PWM không xác nhận -> CHẶN HV (Error)");
+    // (b) crash-PWM lên -> qua PrechargeC1; mất tín hiệu khi chờ HV -> Abort + tắt
+    var crashOk = new MockCrashSignal(canTurnOn: true);
+    var corchB = new StartOrchestrator(cg, cpci, cdo, new CanetPump(new MockCanPort(), cg), new GuardedWriter(new MockWriter(), cg),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 }, crashOk);
+    for (int k = 0; k < 20 && corchB.Phase is not (StartPhase.HvRequested or StartPhase.Error); k++) corchB.Advance(cfbReady, 0);
+    bool reachedHv = corchB.Phase == StartPhase.HvRequested && crashOk.IsOn;
+    crashOk.Off();                                   // mô phỏng MẤT tín hiệu crash
+    var cfbNoHv = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 0 };
+    corchB.Advance(cfbNoHv, 0); corchB.Advance(cfbNoHv, 0);   // HvRequested->HvOn->(mất crash)->Abort
+    CHK(reachedHv && corchB.Phase == StartPhase.Aborted, "Victor H19: mất crash-PWM khi chờ HV -> Abort");
+
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
     var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
     CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");
@@ -931,6 +952,26 @@ static int RigWakeCan(int channel, int secs, string dbcPath, string canetIp, int
 #else
     Console.WriteLine("[rig-wake-can] cần build -p:RbDaqnavi=true -p:RbSerial=true"); return 1;
 #endif
+}
+
+// Test Victor AFG trên rig: phát crash-PWM + ĐỌC LẠI (H19). KHÔNG cấp điện pack — chỉ ngõ ra máy phát.
+static int VictorCrash(string ip, int secs)
+{
+    Console.WriteLine($"[victor-crash] Victor {ip}:8010 — crash-PWM 4,17Hz/12V/~85% duty (=No Crash) + ĐỌC LẠI [H19]. Giữ {secs}s.");
+    using var v = new VictorScpi(ip, 8010);
+    if (!v.Connect()) { Console.WriteLine($"  KHÔNG nối Victor {ip}:8010."); return 1; }
+    Console.WriteLine($"  *IDN? -> {v.Idn()}");
+    var crash = new VictorCrashSignal(v);
+    bool ok = crash.On();
+    Console.WriteLine($"  On() + đọc lại OUTP? -> {(ok ? "ĐANG PHÁT (xác nhận)" : "KHÔNG xác nhận — máy phát chưa lên / SCPI khác? [ĐỐI CHIẾU RIG]")}");
+    try
+    {
+        long t0 = Environment.TickCount64;
+        while (Environment.TickCount64 - t0 < secs * 1000L)
+        { System.Threading.Thread.Sleep(1000); Console.WriteLine($"  t={(Environment.TickCount64 - t0) / 1000}s  OUTP? = {(crash.IsOn ? "ON" : "OFF(!)")}"); }
+    }
+    finally { crash.Off(); Console.WriteLine("  <<< OUTP OFF (tắt crash-PWM). [kết thúc]"); }
+    return 0;
 }
 
 static void PrintDecoded(List<SxMessage> msgs)
@@ -1389,6 +1430,7 @@ if (a.Contains("--rig-wake"))
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigWake(ch, IntArg(a, "--secs", 8));
 }
+if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10));
 if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);

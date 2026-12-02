@@ -1,6 +1,7 @@
 // HwDrivers.cs — Driver THẬT dùng socket/stdlib (P1). CLEAN-ROOM Red-Blue.
 // Build MỌI NƠI (System.Net.Sockets in-box). CHỈ chạy/validate trên RIG có E-STOP, KHÔNG tủ vận hành.
 // Phần wire-format có ĐÁNH DẤU "ĐỐI CHIẾU RIG" là chỗ phải xác nhận với manual/thiết bị thật (đừng tin mù).
+using System.Globalization;
 using System.Net.Sockets;
 using System.Text;
 
@@ -106,6 +107,62 @@ public sealed class VictorScpi : IDisposable
     }
     public string Idn() => Query("*IDN?");     // kiểm kết nối an toàn (không phát năng lượng)
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
+}
+
+// ─────────────────────────────────────────────────────────────────────────
+// Crash-PWM (chống va chạm) — Victor AFG phát PWM 4,17Hz/12V/~85% duty = "No Crash".
+// BMS giám sát BMS_HWCrash_Sts; MẤT tín hiệu -> BMS hiểu CRASH -> CẮT HV.
+// H19 (lỗi Haosen): "bật máy phát nhưng KHÔNG đọc lại" -> mất tín hiệu mà không ai biết.
+//   -> ICrashSignal.On() ĐỌC LẠI xác nhận; orchestrator kiểm IsOn suốt pha HV.
+// Tham số 4,17Hz/12V/85% từ khảo sát trạm; SCPI cụ thể Victor *** ĐỐI CHIẾU RIG ***.
+// ─────────────────────────────────────────────────────────────────────────
+public interface ICrashSignal
+{
+    bool On();          // phát crash-PWM (=No Crash); TRẢ true nếu đọc-lại xác nhận đang phát
+    void Off();         // tắt -> BMS hiểu crash -> cắt HV (fail-safe)
+    bool IsOn { get; }  // đọc-lại trạng thái máy phát (H19)
+    string Name { get; }
+}
+
+/// <summary>Crash-PWM qua Victor AFG. On() nạp sóng + bật + ĐỌC LẠI (OUTP?) xác nhận (H19).</summary>
+public sealed class VictorCrashSignal : ICrashSignal, IDisposable
+{
+    private readonly VictorScpi _v;
+    private readonly double _freq, _vhi, _vlo, _duty;
+    public string Name { get; }
+
+    public VictorCrashSignal(VictorScpi v, double freqHz = 4.17, double vHigh = 12.0, double vLow = 0.0, double dutyPct = 85.0)
+    { _v = v; _freq = freqHz; _vhi = vHigh; _vlo = vLow; _duty = dutyPct; Name = v.Name + " crash-PWM"; }
+
+    private static string F(double x) => x.ToString(CultureInfo.InvariantCulture);   // KHÔNG theo locale (tránh dấu phẩy)
+
+    public bool On()
+    {
+        _v.Send("FUNC SQU");                       // dạng vuông  *** ĐỐI CHIẾU RIG ***
+        _v.Send($"FREQ {F(_freq)}");
+        _v.Send($"VOLT:HIGH {F(_vhi)}");
+        _v.Send($"VOLT:LOW {F(_vlo)}");
+        _v.Send($"FUNC:SQU:DCYC {F(_duty)}");      // duty %
+        _v.Send("OUTP ON");
+        // H19: đọc lại — THỰC ĐO Victor 2015H settle ~1-2s, OUTP? ngay sau lệnh còn OFF -> poll tới khi ON.
+        long end = Environment.TickCount64 + 3000;
+        while (Environment.TickCount64 < end) { if (IsOn) return true; System.Threading.Thread.Sleep(200); }
+        return IsOn;
+    }
+    public void Off() { try { _v.Send("OUTP OFF"); } catch { } }
+    public bool IsOn { get { var r = _v.Query("OUTP?").Trim(); return r is "1" or "ON" or "on"; } }
+    public void Dispose() => _v.Dispose();
+}
+
+/// <summary>Crash-PWM giả cho test. canTurnOn=false mô phỏng máy phát không lên (đọc lại=OFF).</summary>
+public sealed class MockCrashSignal : ICrashSignal
+{
+    private bool _on; private readonly bool _canTurnOn;
+    public MockCrashSignal(bool canTurnOn = true) => _canTurnOn = canTurnOn;
+    public bool On() { _on = _canTurnOn; return _on; }
+    public void Off() => _on = false;
+    public bool IsOn => _on;
+    public string Name => "MOCK-CRASH";
 }
 
 // ─────────────────────────────────────────────────────────────────────────
