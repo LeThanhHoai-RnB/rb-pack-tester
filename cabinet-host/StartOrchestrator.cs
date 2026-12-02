@@ -19,7 +19,7 @@ public interface ICabinetFeedback
 public enum StartPhase
 {
     Idle, RelaysOpen, DbcMapped, BmsPowered, Kl15On, BmsWaking, BmsOnline,
-    Insulation, PrechargeC1, HvRequested, HvOn, OcvChecked, Started, Running,
+    Insulation, ResistorDischarge, PrechargeC1, HvRequested, HvOn, OcvChecked, Started, Running,
     Aborted, Stopped, Error,
 }
 
@@ -32,6 +32,8 @@ public sealed class StartConfig
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
+    public long R1PulseMs = 1000;                    // scheme VF3 bước 6: R1 đóng rồi mở (xả tụ) trước khi nạp C1. 0 = bỏ qua
+    public List<(string msg, string sig, double val)> InsulationReqSignals = new();   // scheme VF3 bước 6: khung yêu cầu đo cách điện (0x217) — tên từ pack-profile
     public List<TestStep> Steps = new();             // A3: recipe nạp xuống tủ (0x0202) TRƯỚC FileStart
     public PackLimits? Limits;                       // A3: giới hạn bảo vệ 1 bước (0x0201)
     public List<(string msg, string sig, double val)> HvReqSignals = new();  // A4: tín hiệu VCU yêu cầu HV (tên lấy từ pack-profile — CLEAN-ROOM, không nhúng)
@@ -46,7 +48,8 @@ public sealed class StartOrchestrator
     private readonly GuardedWriter _w;
     private readonly ICrashSignal? _crash;            // Victor crash-PWM (null = trạm không dùng) — H19
     private readonly StartConfig _c;
-    private long _tBmsPower;
+    private long _tBmsPower, _tR1;
+    private bool _insulReqOn, _r1Closed;
     private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
     private StartPhase _lastPhase = StartPhase.Idle;
 
@@ -74,7 +77,7 @@ public sealed class StartOrchestrator
         // A1: BMS cyclic keep-alive — BƠM khung đã đăng ký suốt cửa sổ wake→start (guard-gated; _pump.Reset() ở Kl15On).
         //   Pump rỗng (chưa register) -> no-op. Có specs + guard ARM -> phát khung BMS qua CANET mỗi nhịp.
         if (Phase is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation
-            or StartPhase.PrechargeC1 or StartPhase.HvRequested or StartPhase.HvOn
+            or StartPhase.ResistorDischarge or StartPhase.PrechargeC1 or StartPhase.HvRequested or StartPhase.HvOn
             or StartPhase.OcvChecked or StartPhase.Started)
             _pump.Tick(nowMs);
         try
@@ -82,7 +85,10 @@ public sealed class StartOrchestrator
             switch (Phase)
             {
                 case StartPhase.Idle:
-                    _pci.DropChannel(_c.Channel); Set("relay mở (an toàn)", StartPhase.RelaysOpen); break;
+                    _pci.DropChannel(_c.Channel);
+                    // Scheme VF3 bước 3: bật tín hiệu crash TRƯỚC khi cấp nguồn BMS (H19: đọc lại xác nhận).
+                    if (_crash != null && !_crash.On()) { Set("KHÔNG xác nhận crash-PWM (Victor) — không cấp nguồn BMS [H19]", StartPhase.Error); break; }
+                    Set(_crash != null ? "relay mở + crash-PWM ON (đã đọc lại)" : "relay mở (an toàn)", StartPhase.RelaysOpen); break;
                 case StartPhase.RelaysOpen:
                     _w.Send((ushort)SxCmd.MapDbcToCh, SxWrite.BindCanToChannel(_c.Channel, _c.CanMap)); Set("đã map DBC→kênh (0x0106)", StartPhase.DbcMapped); break;
                 case StartPhase.DbcMapped:
@@ -96,23 +102,38 @@ public sealed class StartOrchestrator
                 case StartPhase.BmsOnline:
                     if (fb.HvilOk && fb.SysSts >= 1) Set("HVIL=0, Sys_STS ok", StartPhase.Insulation); break;
                 case StartPhase.Insulation:
+                    if (!_insulReqOn) { foreach (var (mg, sg, vl) in _c.InsulationReqSignals) _sim?.Set(mg, sg, vl); _insulReqOn = true; }   // 0x217 On
                     if (fb.InsulationKohm < 0) break;   // chưa có số đo -> chờ thiết bị cách điện
                     if (fb.InsulationKohm >= _c.InsulationMinKohm)
-                        Set($"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT", StartPhase.PrechargeC1);
+                    {
+                        foreach (var (mg, sg, _) in _c.InsulationReqSignals) _sim?.Set(mg, sg, 0);                                          // 0x217 Off
+                        Set($"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT", StartPhase.ResistorDischarge);
+                    }
                     else Set($"cách điện {fb.InsulationKohm:F0}kΩ < {_c.InsulationMinKohm:F0} — DỪNG", StartPhase.Error);
                     break;
+                case StartPhase.ResistorDischarge:
+                    // Scheme VF3 bước 6: R1 Close -> Wait -> R1 Open (xả tụ qua điện trở) trước khi đóng tụ nạp C1.
+                    if (_c.R1PulseMs <= 0) { Set("bỏ qua xả R1 (R1PulseMs=0)", StartPhase.PrechargeC1); break; }
+                    if (!_r1Closed) { _pci.SetLine(_c.Channel, ChLine.Relay, true); _r1Closed = true; _tR1 = nowMs; Note = "R1 đóng (xả tụ)"; break; }
+                    if (nowMs - _tR1 >= _c.R1PulseMs) { _pci.SetLine(_c.Channel, ChLine.Relay, false); Set("R1 mở — xả tụ xong", StartPhase.PrechargeC1); }
+                    break;
                 case StartPhase.PrechargeC1:
-                    // H19: crash-PWM (Victor) PHẢI xác nhận đang phát TRƯỚC khi cấp HV; không thì BMS sẽ cắt HV (hoặc ta không biết).
-                    if (_crash != null && !_crash.On()) { Set("KHÔNG xác nhận crash-PWM (Victor) — KHÔNG cấp HV [H19]", StartPhase.Error); break; }
+                    // H19: crash-PWM đã bật từ đầu (bước 3); trước khi cấp HV phải CÒN đang phát.
+                    if (_crash != null && !_crash.IsOn) { Set("mất crash-PWM (Victor) — KHÔNG cấp HV [H19]", StartPhase.Error); break; }
                     _pci.SetLine(_c.Channel, ChLine.Contactor, true);
-                    Set(_crash != null ? "đóng C1 + crash-PWM ON (đã đọc lại)" : "đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
+                    Set("đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
                 case StartPhase.HvRequested:
                     // A4: VCU yêu cầu HV THẬT = set tín hiệu vào khung CAN đang bơm (tên tín hiệu từ pack-profile).
                     foreach (var (mg, sg, vl) in _c.HvReqSignals) _sim?.Set(mg, sg, vl);
                     Set(_c.HvReqSignals.Count > 0 ? "HvReq=1 (VCU qua CAN) — chờ HV ON" : "HvReq (chưa cấu hình tín hiệu) — chờ HV ON", StartPhase.HvOn); break;
                 case StartPhase.HvOn:
                     if (_crash != null && !_crash.IsOn) { Abort("mất crash-PWM (Victor) khi chờ HV [H19]"); break; }  // đọc lại liên tục
-                    if (fb.HvSts >= 2) Set("HV ON", StartPhase.OcvChecked); break;
+                    if (fb.HvSts >= 2)
+                    {   // Scheme VF3 bước 8: HV On xong -> MỞ lại C1 (tụ nạp chỉ dùng lúc precharge).
+                        _pci.SetLine(_c.Channel, ChLine.Contactor, false);
+                        Set("HV ON, C1 mở lại", StartPhase.OcvChecked);
+                    }
+                    break;
                 case StartPhase.OcvChecked:
                     if (fb.PackVolt >= _c.OcvLow && fb.PackVolt <= _c.OcvHigh)
                     {
@@ -151,6 +172,7 @@ public sealed class StartOrchestrator
     {
         try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
         catch (SafetyBlockedException) { /* guard chặn — vẫn mở relay bên dưới */ }
+        foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // scheme bước 12: 0x199 Off
         _pump.Reset(); _crash?.Off();
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "STOP: " + why; Phase = StartPhase.Stopped;

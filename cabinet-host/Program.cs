@@ -216,7 +216,7 @@ static int SelfTest(bool verbose = false)
     // Stop khi guard ĐÃ TRIP: không phát được 0x0302 nhưng VẪN mở relay (fail-safe)
     var seOk = new MockEstop(true); var sg = new SafetyGuard(seOk); sg.Arm();
     var sdo = new MockDigitalOut(); var spci = new Pci1734Do(sdo, sg); var swr = new MockWriter();
-    var sorch = new StartOrchestrator(sg, spci, sdo, new CanetPump(new MockCanPort(), sg), new GuardedWriter(swr, sg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    var sorch = new StartOrchestrator(sg, spci, sdo, new CanetPump(new MockCanPort(), sg), new GuardedWriter(swr, sg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
     sorch.Advance(fb, 0); sorch.Advance(fb, 0); sorch.Advance(fb, 0);   // bật BMS+
     seOk.EstopOk = false;                                               // E-STOP mất -> guard chặn ghi
     sorch.Stop("dừng khi mất an toàn");
@@ -226,7 +226,7 @@ static int SelfTest(bool verbose = false)
     // E-STOP trip giữa chừng -> ABORT: tắt DO
     var oes2 = new MockEstop(true); var og2 = new SafetyGuard(oes2); og2.Arm();
     var odo2 = new MockDigitalOut(); var opci2 = new Pci1734Do(odo2, og2);
-    var orch2 = new StartOrchestrator(og2, opci2, odo2, new CanetPump(new MockCanPort(), og2), new GuardedWriter(new MockWriter(), og2), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    var orch2 = new StartOrchestrator(og2, opci2, odo2, new CanetPump(new MockCanPort(), og2), new GuardedWriter(new MockWriter(), og2), new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
     orch2.Advance(fb, 0); orch2.Advance(fb, 0); orch2.Advance(fb, 0);   // tiến vài bước (bật BMS+)
     oes2.EstopOk = false;                                               // nhấn E-STOP
     orch2.Advance(fb, 100);
@@ -235,7 +235,7 @@ static int SelfTest(bool verbose = false)
     // WMS executor: /api/run/stop -> CabinetExecutor.Stop(ch) -> orchestrator.Stop() phát 0x0302
     var xe = new MockEstop(true); var xg = new SafetyGuard(xe); xg.Arm();
     var xdo = new MockDigitalOut(); var xpci = new Pci1734Do(xdo, xg); var xwr = new MockWriter();
-    var xorch = new StartOrchestrator(xg, xpci, xdo, new CanetPump(new MockCanPort(), xg), new GuardedWriter(xwr, xg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    var xorch = new StartOrchestrator(xg, xpci, xdo, new CanetPump(new MockCanPort(), xg), new GuardedWriter(xwr, xg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
     for (int k = 0; k < 20 && xorch.Phase != StartPhase.Running; k++) xorch.Advance(fb, 0);
     var exec = new CabinetExecutor(); exec.Register(1, xorch);
     CHK(exec.IsRunning(1) && exec.Stop(1) && xorch.Phase == StartPhase.Stopped && xwr.Count((ushort)SxCmd.Stop) == 1,
@@ -269,7 +269,7 @@ static int SelfTest(bool verbose = false)
     var p0ig = new SafetyGuard(new MockEstop(true)); p0ig.Arm();
     var p0ido = new MockDigitalOut(); var p0ipci = new Pci1734Do(p0ido, p0ig);
     var p0iorch = new StartOrchestrator(p0ig, p0ipci, p0ido, new CanetPump(new MockCanPort(), p0ig), new GuardedWriter(new MockWriter(), p0ig),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, InsulationMinKohm = 50 });
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, InsulationMinKohm = 50 });
     var p0ifb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368, InsulationKohm = 30 };
     for (int k = 0; k < 20 && p0iorch.Phase != StartPhase.Error && p0iorch.Phase != StartPhase.Running; k++) p0iorch.Advance(p0ifb, 0);
     CHK(p0iorch.Phase == StartPhase.Error, "cách điện 30<50kΩ -> Error (không vào bước)");
@@ -278,14 +278,14 @@ static int SelfTest(bool verbose = false)
     var p0bg = new SafetyGuard(new MockEstop(true)); p0bg.Arm();
     var p0bdo = new MockDigitalOut(); var p0bpci = new Pci1734Do(p0bdo, p0bg); var p0bwr = new MockWriter();
     var p0borch = new StartOrchestrator(p0bg, p0bpci, p0bdo, new CanetPump(new MockCanPort(), p0bg), new GuardedWriter(p0bwr, p0bg),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, BarCode = "VF3-0001" });
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, BarCode = "VF3-0001" });
     for (int k = 0; k < 20 && p0borch.Phase != StartPhase.Running; k++) p0borch.Advance(fb, 0);
     CHK(p0bwr.Count((ushort)SxCmd.SetBarcode) == 1 && p0bwr.Count((ushort)SxCmd.FileStart) == 1, "barcode 0x0401 gửi trước FileStart");
 
     // === P0: WMS executor Ctl (pause/continue/…) ===
     var p0wg = new SafetyGuard(new MockEstop(true)); p0wg.Arm();
     var p0wdo = new MockDigitalOut(); var p0wpci = new Pci1734Do(p0wdo, p0wg); var p0wwr = new MockWriter();
-    var p0worch = new StartOrchestrator(p0wg, p0wpci, p0wdo, new CanetPump(new MockCanPort(), p0wg), new GuardedWriter(p0wwr, p0wg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    var p0worch = new StartOrchestrator(p0wg, p0wpci, p0wdo, new CanetPump(new MockCanPort(), p0wg), new GuardedWriter(p0wwr, p0wg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
     for (int k = 0; k < 20 && p0worch.Phase != StartPhase.Running; k++) p0worch.Advance(fb, 0);
     var p0exec = new CabinetExecutor(); p0exec.Register(1, p0worch, new ChannelControl(new GuardedWriter(p0wwr, p0wg)));
     CHK(p0exec.Ctl("pause", 1, 0).ok && p0wwr.Count((ushort)SxCmd.Pause) == 1, "WMS Ctl pause -> 0x0303");
@@ -320,7 +320,7 @@ static int SelfTest(bool verbose = false)
     var lfdo = new MockDigitalOut(); var lfpci = new Pci1734Do(lfdo, lfg);
     var lf = new LiveFeedback(new MockInsulationMeter(30)) { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
     var lforch = new StartOrchestrator(lfg, lfpci, lfdo, new CanetPump(new MockCanPort(), lfg), new GuardedWriter(new MockWriter(), lfg),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, InsulationMinKohm = 50 });
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, InsulationMinKohm = 50 });
     for (int k = 0; k < 20 && lforch.Phase != StartPhase.Error && lforch.Phase != StartPhase.Running; k++) lforch.Advance(lf, 0);
     CHK(lforch.Phase == StartPhase.Error, "LiveFeedback cách điện 30kΩ -> orchestrator Error");
 
@@ -347,7 +347,7 @@ static int SelfTest(bool verbose = false)
     var h1g = new SafetyGuard(new MockEstop(true)); h1g.Arm();
     var h1do = new MockDigitalOut(); var h1pci = new Pci1734Do(h1do, h1g);
     var h1orch = new StartOrchestrator(h1g, h1pci, h1do, new CanetPump(new MockCanPort(), h1g), new GuardedWriter(new MockWriter(), h1g),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, PhaseTimeoutMs = 100 });
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, PhaseTimeoutMs = 100 });
     var h1fb = new MockFeedback { BmsOnline = false, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };   // BMS KHÔNG online
     long h1t = 0; for (int k = 0; k < 40 && h1orch.Phase != StartPhase.Aborted; k++) { h1orch.Advance(h1fb, h1t); h1t += 50; }
     CHK(h1orch.Phase == StartPhase.Aborted && h1orch.Note.Contains("timeout") && !h1do.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)),
@@ -576,7 +576,7 @@ static int SelfTest(bool verbose = false)
     int a1n = a1sim.Register(new[] { ("Wake", 10) });              // 1 ID chu kỳ 10ms
     var a1do = new MockDigitalOut(); var a1pci = new Pci1734Do(a1do, a1g);
     var a1orch = new StartOrchestrator(a1g, a1pci, a1do, a1pump, new GuardedWriter(new MockWriter(), a1g),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
     var a1fb = new MockFeedback { BmsOnline = false };            // kẹt ở BmsWaking để bơm nhiều nhịp
     for (int ti = 0; ti < 12; ti++) a1orch.Advance(a1fb, ti * 20);    // Idle..Kl15On rồi BmsWaking -> Tick bơm
     CHK(a1n == 1 && a1can.CountId(256) > 0, "A1: orchestrator pump.Tick phát khung BMS 0x100 qua CANET (trước chỉ Reset, 0 khung)");
@@ -592,19 +592,50 @@ static int SelfTest(bool verbose = false)
     // (a) crash-PWM KHÔNG lên (đọc lại=OFF) -> tới PrechargeC1 thì Error, KHÔNG cấp HV
     var crashBad = new MockCrashSignal(canTurnOn: false);
     var corchA = new StartOrchestrator(cg, cpci, cdo, new CanetPump(new MockCanPort(), cg), new GuardedWriter(new MockWriter(), cg),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 }, crashBad);
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 }, crashBad);
     for (int k = 0; k < 20 && corchA.Phase is not (StartPhase.Error or StartPhase.Running); k++) corchA.Advance(cfbReady, 0);
     CHK(corchA.Phase == StartPhase.Error && !crashBad.IsOn, "Victor H19: crash-PWM không xác nhận -> CHẶN HV (Error)");
     // (b) crash-PWM lên -> qua PrechargeC1; mất tín hiệu khi chờ HV -> Abort + tắt
     var crashOk = new MockCrashSignal(canTurnOn: true);
     var corchB = new StartOrchestrator(cg, cpci, cdo, new CanetPump(new MockCanPort(), cg), new GuardedWriter(new MockWriter(), cg),
-        new StartConfig { Channel = 1, BmsPowerSettleMs = 0 }, crashOk);
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 }, crashOk);
     for (int k = 0; k < 20 && corchB.Phase is not (StartPhase.HvRequested or StartPhase.Error); k++) corchB.Advance(cfbReady, 0);
     bool reachedHv = corchB.Phase == StartPhase.HvRequested && crashOk.IsOn;
     crashOk.Off();                                   // mô phỏng MẤT tín hiệu crash
     var cfbNoHv = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 0 };
     corchB.Advance(cfbNoHv, 0); corchB.Advance(cfbNoHv, 0);   // HvRequested->HvOn->(mất crash)->Abort
     CHK(reachedHv && corchB.Phase == StartPhase.Aborted, "Victor H19: mất crash-PWM khi chờ HV -> Abort");
+
+    // 48b. Trình tự theo scheme VF3 thật: crash TRƯỚC cấp nguồn · 0x217 On/Off quanh đo cách điện · R1 đóng/mở · C1 mở lại sau HV On
+    var s3vdbc = Dbc.Parse("BO_ 535 Insu: 8 VCU\n SG_ InsuReq : 0|8@1+ (1,0) [0|1] \"\" BMS\n");
+    var s3vg = new SafetyGuard(new MockEstop(true)); s3vg.Arm();
+    var s3vdo = new MockDigitalOut(); var s3vpci = new Pci1734Do(s3vdo, s3vg);
+    var s3vcan = new MockCanPort(); var s3vpump = new CanetPump(s3vcan, s3vg);
+    var s3vsim = new BmsSim(s3vdbc, s3vpump) { Vf3FrameGuard = false }; s3vsim.Register(new[] { ("Insu", 10) });
+    var s3vcrash = new MockCrashSignal(true);
+    var s3vorch = new StartOrchestrator(s3vg, s3vpci, s3vdo, s3vpump, new GuardedWriter(new MockWriter(), s3vg),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 1000, InsulationReqSignals = { ("Insu", "InsuReq", 1) } }, s3vcrash, s3vsim);
+    var s3vfbWait = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = -1, HvSts = 0, PackVolt = 368 };
+    s3vorch.Advance(s3vfbWait, 0);
+    CHK(s3vcrash.IsOn && !s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "scheme VF3: crash-PWM bật TRƯỚC khi cấp BMS+");
+    long s3vt = 0; for (int k = 0; k < 12 && s3vorch.Phase != StartPhase.Insulation; k++) s3vorch.Advance(s3vfbWait, s3vt += 20);
+    s3vorch.Advance(s3vfbWait, s3vt += 20); s3vorch.Advance(s3vfbWait, s3vt += 20);          // ở Insulation, chưa có số đo -> 0x217 On đang bơm
+    bool insuOn = s3vcan.Sent.Any(f => f.Id == 535 && f.Data[0] == 1);
+    var s3vfbOk = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 0, PackVolt = 368 };
+    s3vorch.Advance(s3vfbOk, s3vt += 20);                                              // đo đạt -> 0x217 Off -> ResistorDischarge
+    s3vorch.Advance(s3vfbOk, s3vt += 20);                                              // R1 đóng
+    bool r1Closed = s3vorch.Phase == StartPhase.ResistorDischarge && s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.Relay));
+    bool insuOff = s3vcan.Sent.Last(f => f.Id == 535).Data[0] == 0;
+    s3vorch.Advance(s3vfbOk, s3vt += 500);                                             // chưa đủ 1000 ms -> R1 vẫn đóng
+    bool r1Held = s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.Relay));
+    s3vorch.Advance(s3vfbOk, s3vt += 600);                                             // đủ -> R1 mở -> PrechargeC1
+    CHK(insuOn && insuOff && r1Closed && r1Held && !s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.Relay)) && s3vorch.Phase == StartPhase.PrechargeC1,
+        "scheme VF3: 0x217 On khi đo cách điện, Off khi đạt; R1 đóng 1 s rồi mở");
+    s3vorch.Advance(s3vfbOk, s3vt += 20); s3vorch.Advance(s3vfbOk, s3vt += 20);              // C1 đóng -> HvRequested -> HvOn
+    bool c1Closed = s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.Contactor));
+    var s3vfbHv = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
+    s3vorch.Advance(s3vfbHv, s3vt += 20);
+    CHK(c1Closed && !s3vdo.GetBit(Pci1734Do.BitOf(1, ChLine.Contactor)) && s3vorch.Phase == StartPhase.OcvChecked, "scheme VF3: C1 đóng lúc precharge, MỞ LẠI sau HV On");
 
     // 49. C2: FlowRunner trần an toàn — bước THIẾU cutoff vượt max -> Error (không sạc vô hạn)
     var c2flow = TestFlow.Parse("{\"steps\":[{\"name\":\"CC vô hạn\",\"mode\":\"CC\",\"current\":52}]}");   // KHÔNG cutoff
@@ -615,7 +646,7 @@ static int SelfTest(bool verbose = false)
     // 50. A3: orchestrator NẠP RECIPE (0x0201+0x0202) TRƯỚC FileStart (0x0301)
     var a3g = new SafetyGuard(new MockEstop(true)); a3g.Arm();
     var a3do = new MockDigitalOut(); var a3pci = new Pci1734Do(a3do, a3g); var a3mw = new MockWriter();
-    var a3cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, StepGuid = "VF3",
+    var a3cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StepGuid = "VF3",
         Steps = { new TestStep { Name = "CC", Mode = StepMode.CC, Current = 52, Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Value = 390 } } } },
         Limits = new PackLimits { PackV = new NumRange { Min = 187, Max = 473 }, ChargeCurrentA = 52 } };
     var a3orch = new StartOrchestrator(a3g, a3pci, a3do, new CanetPump(new MockCanPort(), a3g), new GuardedWriter(a3mw, a3g), a3cfg);
@@ -631,7 +662,7 @@ static int SelfTest(bool verbose = false)
     var a4can = new MockCanPort(); var a4pump = new CanetPump(a4can, a4g);
     var a4sim = new BmsSim(a4dbc, a4pump) { Vf3FrameGuard = false }; a4sim.Register(new[] { ("VcuHv", 10) });
     var a4do = new MockDigitalOut(); var a4pci = new Pci1734Do(a4do, a4g);
-    var a4cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, HvReqSignals = { ("VcuHv", "HvReq", 1) } };
+    var a4cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, HvReqSignals = { ("VcuHv", "HvReq", 1) } };
     var a4orch = new StartOrchestrator(a4g, a4pci, a4do, a4pump, new GuardedWriter(new MockWriter(), a4g), a4cfg, null, a4sim);
     var a4fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 0, PackVolt = 368 };
     for (int k = 0; k < 25 && a4orch.Phase is not (StartPhase.HvOn or StartPhase.Error); k++) a4orch.Advance(a4fb, k * 10);
@@ -1400,7 +1431,7 @@ static (StartOrchestrator orch, ChannelControl ctl) WmsDemoOrchestrator(int chan
     var dout = new MockDigitalOut(); var pci = new Pci1734Do(dout, g);
     var gw = new GuardedWriter(new MockWriter(), g);
     var o = new StartOrchestrator(g, pci, dout, new CanetPump(new MockCanPort(), g), gw,
-                                  new StartConfig { Channel = channel, BmsPowerSettleMs = 0, StepGuid = "S", HistoryDb = "H" });
+                                  new StartConfig { Channel = channel, BmsPowerSettleMs = 0, R1PulseMs = 0, StepGuid = "S", HistoryDb = "H" });
     var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
     for (int k = 0; k < 20 && o.Phase != StartPhase.Running; k++) o.Advance(fb, 0);
     return (o, new ChannelControl(gw));
@@ -1413,7 +1444,7 @@ static async Task<int> RunDemo(string dir, bool withDash, int port, int secs)
     var odo = new MockDigitalOut(); var pci = new Pci1734Do(odo, g);
     var pump = new CanetPump(new MockCanPort(), g);
     var wr = new MockWriter(); var gw = new GuardedWriter(wr, g);
-    var orch = new StartOrchestrator(g, pci, odo, pump, gw, new StartConfig { Channel = 1, StepGuid = "S", HistoryDb = "H", BmsPowerSettleMs = 0, OcvLow = 356, OcvHigh = 380 });
+    var orch = new StartOrchestrator(g, pci, odo, pump, gw, new StartConfig { Channel = 1, StepGuid = "S", HistoryDb = "H", BmsPowerSettleMs = 0, R1PulseMs = 0, OcvLow = 356, OcvHigh = 380 });
     var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
 
     Console.WriteLine("1) Đánh thức BMS + Start (orchestrator):");
