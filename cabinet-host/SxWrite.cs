@@ -65,8 +65,7 @@ public static class SxWrite
         return p;
     }
 
-    // ── 0x0302 FileStop (dừng êm 1+ kênh đang chạy, ĐỐI của FileStart) — framing CHƯA CHỐT.
-    //    Tạm theo đuôi FileStart: [channelnumber short@0][channel[] @2]. *** ĐỐI CHIẾU RIG/capture ***
+    // ── 0x0302 Stop — [chNumber short@0][chMap short×N @2]. Khớp bộ đóng gói Haosen StopCmdPackage.pack (NetConnectHelper.cs:24049).
     public static byte[] FileStop(params short[] channels)
     {
         var p = new byte[2 + 2 * channels.Length];
@@ -84,15 +83,35 @@ public static class SxWrite
         return p;
     }
 
-    // ── Lệnh điều khiển kênh 0x0303..0x0310 (Pause/Continue/Jump/Reset/MarkComplete/ClearFault) ──
-    //    Payload tạm: [channel short@0][arg short@2] (arg=bước đích cho Jump; 0 cho lệnh khác). *** framing CHƯA CHỐT ***
-    public static byte[] ChannelOp(short channel, short arg = 0)
+    // ── Lệnh điều khiển kênh — layout theo bộ đóng gói của phần mềm Haosen (đối chiếu 03/12/2026), CHƯA chạy trên tủ thật:
+    //    0x0303 Pause / 0x0304 Continue / 0x030D MarkComplete / 0x0310 ClearFault: [chNumber short][chMap short×N]  (như 0x0302)
+    public static byte[] ChannelList(params short[] channels) => FileStop(channels);
+
+    //    0x0305 Jump: [stepGuid char[40]][stepId int] + [chNumber short][chMap short×N] = 46 + 2N
+    public static byte[] Goto(string stepGuid, int stepId, params short[] channels)
     {
-        var p = new byte[4];
-        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(0, 2), channel);
-        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2, 2), arg);
+        var p = new byte[46 + 2 * channels.Length];
+        Ascii(stepGuid, p, 0, 40);
+        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(40, 4), stepId);
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(44, 2), (short)channels.Length);
+        for (int i = 0; i < channels.Length; i++) BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(46 + i * 2, 2), channels[i]);
         return p;
     }
+
+    //    0x0306 ResetStep: [stepGuid byte[40]][stepId int][action byte][hisPath byte[40]][chNumber short][chMap short×N] = 87 + 2N
+    //    Ý nghĩa các giá trị của `action` CHƯA BIẾT.
+    public static byte[] ResetStep(string stepGuid, int stepId, byte action, string historyDb, params short[] channels)
+    {
+        var p = new byte[87 + 2 * channels.Length];
+        Ascii(stepGuid, p, 0, 40);
+        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(40, 4), stepId);
+        p[44] = action;
+        Ascii(historyDb, p, 45, 40);
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(85, 2), (short)channels.Length);
+        for (int i = 0; i < channels.Length; i++) BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(87 + i * 2, 2), channels[i]);
+        return p;
+    }
+
 
     // ── 0x0106 bindCanToChannel — FACT: channelNumber int@0 · can.number uchar@4 · can[64]@5 (payload 69B) ──
     public static byte[] BindCanToChannel(int channelNumber, byte[] can)
@@ -238,17 +257,18 @@ public sealed class GuardedWriter
 }
 
 /// <summary>Lệnh điều khiển kênh (Pause/Continue/Jump/Reset/MarkComplete/ClearFault) — mọi phát qua SafetyGuard.
-/// Bổ sung P0 (ngang Haosen action). Byte-layout 0x0303..0x0310 CHƯA CHỐT — đối chiếu capture/rig.</summary>
+/// Layout theo bộ đóng gói Haosen; chưa chạy trên tủ thật. Jump/Reset cần GUID quy trình đang chạy (và đường dẫn lịch sử cho Reset).</summary>
 public sealed class ChannelControl
 {
-    private readonly GuardedWriter _w;
-    public ChannelControl(GuardedWriter w) { _w = w; }
-    private void Op(SxCmd cmd, int channel, short arg = 0) => _w.Send((ushort)cmd, SxWrite.ChannelOp((short)channel, arg));
+    private readonly GuardedWriter _w; private readonly string _guid, _his;
+    public ChannelControl(GuardedWriter w, string stepGuid = "", string historyDb = "") { _w = w; _guid = stepGuid; _his = historyDb; }
+    private void Op(SxCmd cmd, int channel) => _w.Send((ushort)cmd, SxWrite.ChannelList((short)channel));
+    private void NeedGuid(string op) { if (_guid.Length == 0) throw new InvalidOperationException($"{op}: chưa biết GUID quy trình của kênh"); }
 
     public void Pause(int channel)        => Op(SxCmd.Pause, channel);
     public void Continue(int channel)     => Op(SxCmd.Continue, channel);
-    public void Jump(int channel, int toStep) => Op(SxCmd.Jump, channel, (short)toStep);
-    public void Reset(int channel)        => Op(SxCmd.ResetStep, channel);   // 重置工艺
+    public void Jump(int channel, int toStep) { NeedGuid("jump"); _w.Send((ushort)SxCmd.Jump, SxWrite.Goto(_guid, toStep, (short)channel)); }
+    public void Reset(int channel, int stepId = 1, byte action = 0) { NeedGuid("reset"); _w.Send((ushort)SxCmd.ResetStep, SxWrite.ResetStep(_guid, stepId, action, _his, (short)channel)); }   // 重置工艺
     public void MarkComplete(int channel) => Op(SxCmd.MarkComplete, channel);
     public void ClearFault(int channel)   => Op(SxCmd.ClearFault, channel);
 }

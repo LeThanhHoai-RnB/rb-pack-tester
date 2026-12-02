@@ -244,13 +244,18 @@ static int SelfTest(bool verbose = false)
 
     // === P0: lệnh điều khiển kênh 0x0303..0x0310 (ChannelControl) ===
     var p0g = new SafetyGuard(new MockEstop(true)); p0g.Arm();
-    var p0wr = new MockWriter(); var p0cc = new ChannelControl(new GuardedWriter(p0wr, p0g));
+    var p0wr = new MockWriter(); var p0cc = new ChannelControl(new GuardedWriter(p0wr, p0g), "guid-1", "his-1");
     p0cc.Pause(1); p0cc.Continue(1); p0cc.Jump(1, 5); p0cc.Reset(1); p0cc.MarkComplete(1); p0cc.ClearFault(1);
     CHK(p0wr.Count((ushort)SxCmd.Pause) == 1 && p0wr.Count((ushort)SxCmd.Continue) == 1 && p0wr.Count((ushort)SxCmd.Jump) == 1
         && p0wr.Count((ushort)SxCmd.ResetStep) == 1 && p0wr.Count((ushort)SxCmd.MarkComplete) == 1 && p0wr.Count((ushort)SxCmd.ClearFault) == 1,
         "ChannelControl phát đủ 0x0303..0x0310");
-    var p0op = SxWrite.ChannelOp(2, 7);
-    CHK(p0op.Length == 4 && p0op[0] == 2 && p0op[2] == 7, "ChannelOp layout [ch=2][arg=7]");
+    var p0op = SxWrite.ChannelList(2);
+    CHK(p0op.Length == 4 && BitConverter.ToInt16(p0op, 0) == 1 && BitConverter.ToInt16(p0op, 2) == 2, "Pause/Continue/Complete/ClearFault layout [chNumber=1][ch=2] (như Haosen)");
+    var p0go = SxWrite.Goto("G", 7, 2, 3);
+    CHK(p0go.Length == 50 && p0go[0] == (byte)'G' && BitConverter.ToInt32(p0go, 40) == 7 && BitConverter.ToInt16(p0go, 44) == 2 && BitConverter.ToInt16(p0go, 48) == 3, "Jump(0x0305) layout [guid40][stepId][chNumber][chMap]");
+    var p0rs = SxWrite.ResetStep("G", 4, 9, "H", 1);
+    CHK(p0rs.Length == 89 && BitConverter.ToInt32(p0rs, 40) == 4 && p0rs[44] == 9 && p0rs[45] == (byte)'H' && BitConverter.ToInt16(p0rs, 85) == 1 && BitConverter.ToInt16(p0rs, 87) == 1, "ResetStep(0x0306) layout [guid40][stepId][action][his40][chNumber][chMap]");
+    { var ng = new ChannelControl(new GuardedWriter(new MockWriter(), p0g)); bool thr = false; try { ng.Jump(1, 2); } catch (InvalidOperationException) { thr = true; } CHK(thr, "Jump không có GUID quy trình -> từ chối, không gửi khung sai"); }
     var p0bc = SxWrite.SetBarcode(1, "VF3ABC");
     CHK(p0bc.Length == 132 && BitConverter.ToInt16(p0bc, 0) == 1 && BitConverter.ToInt16(p0bc, 2) == 1 && p0bc[4] == (byte)'V' && p0bc[10] == 0,
         "SetBarcode(0x0401) layout [chNumber i16][chId i16][barcode 128]");
@@ -1620,7 +1625,7 @@ static (StartOrchestrator orch, ChannelControl ctl) WmsDemoOrchestrator(int chan
                                   new StartConfig { Channel = channel, BmsPowerSettleMs = 0, R1PulseMs = 0, StepGuid = "S", HistoryDb = "H" });
     var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
     for (int k = 0; k < 20 && o.Phase != StartPhase.Running; k++) o.Advance(fb, 0);
-    return (o, new ChannelControl(gw));
+    return (o, new ChannelControl(gw, "S", "H"));
 }
 
 static async Task<int> RunDemo(string dir, bool withDash, int port, int secs)
