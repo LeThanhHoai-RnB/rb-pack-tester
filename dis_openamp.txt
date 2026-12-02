@@ -1,0 +1,218 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+100098d8 <MX_OPENAMP_Init>:
+100098d8:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+100098dc:	b08a      	sub	sp, #40	@ 0x28
+100098de:	460e      	mov	r6, r1
+100098e0:	4605      	mov	r5, r0
+100098e2:	f7ff ff9b 	bl	1000981c <MAILBOX_Init>
+100098e6:	4b50      	ldr	r3, [pc, #320]	@ (10009a28 <MX_OPENAMP_Init+0x150>)
+100098e8:	e893 0003 	ldmia.w	r3, {r0, r1}
+100098ec:	ac08      	add	r4, sp, #32
+100098ee:	e884 0003 	stmia.w	r4, {r0, r1}
+100098f2:	2300      	movs	r3, #0
+100098f4:	4620      	mov	r0, r4
+100098f6:	e9cd 3305 	strd	r3, r3, [sp, #20]
+100098fa:	9307      	str	r3, [sp, #28]
+100098fc:	f7fe ff22 	bl	10008744 <metal_init>
+10009900:	484a      	ldr	r0, [pc, #296]	@ (10009a2c <MX_OPENAMP_Init+0x154>)
+10009902:	f7fe febb 	bl	1000867c <metal_register_generic_device>
+10009906:	4604      	mov	r4, r0
+10009908:	b118      	cbz	r0, 10009912 <MX_OPENAMP_Init+0x3a>
+1000990a:	4620      	mov	r0, r4
+1000990c:	b00a      	add	sp, #40	@ 0x28
+1000990e:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+10009912:	4947      	ldr	r1, [pc, #284]	@ (10009a30 <MX_OPENAMP_Init+0x158>)
+10009914:	4847      	ldr	r0, [pc, #284]	@ (10009a34 <MX_OPENAMP_Init+0x15c>)
+10009916:	aa05      	add	r2, sp, #20
+10009918:	f7fe fe7c 	bl	10008614 <metal_device_open>
+1000991c:	4604      	mov	r4, r0
+1000991e:	2800      	cmp	r0, #0
+10009920:	d1f3      	bne.n	1000990a <MX_OPENAMP_Init+0x32>
+10009922:	4945      	ldr	r1, [pc, #276]	@ (10009a38 <MX_OPENAMP_Init+0x160>)
+10009924:	4b45      	ldr	r3, [pc, #276]	@ (10009a3c <MX_OPENAMP_Init+0x164>)
+10009926:	4a46      	ldr	r2, [pc, #280]	@ (10009a40 <MX_OPENAMP_Init+0x168>)
+10009928:	e9cd 0001 	strd	r0, r0, [sp, #4]
+1000992c:	9805      	ldr	r0, [sp, #20]
+1000992e:	6011      	str	r1, [r2, #0]
+10009930:	eba3 0901 	sub.w	r9, r3, r1
+10009934:	f04f 3aff 	mov.w	sl, #4294967295
+10009938:	464b      	mov	r3, r9
+1000993a:	300c      	adds	r0, #12
+1000993c:	f8cd a000 	str.w	sl, [sp]
+10009940:	f7fe ff20 	bl	10008784 <metal_io_init>
+10009944:	9b05      	ldr	r3, [sp, #20]
+10009946:	689a      	ldr	r2, [r3, #8]
+10009948:	2a00      	cmp	r2, #0
+1000994a:	d062      	beq.n	10009a12 <MX_OPENAMP_Init+0x13a>
+1000994c:	f8df 8108 	ldr.w	r8, [pc, #264]	@ 10009a58 <MX_OPENAMP_Init+0x180>
+10009950:	4f3c      	ldr	r7, [pc, #240]	@ (10009a44 <MX_OPENAMP_Init+0x16c>)
+10009952:	330c      	adds	r3, #12
+10009954:	aa07      	add	r2, sp, #28
+10009956:	a906      	add	r1, sp, #24
+10009958:	4628      	mov	r0, r5
+1000995a:	f8c8 3000 	str.w	r3, [r8]
+1000995e:	f000 f895 	bl	10009a8c <resource_table_init>
+10009962:	9a06      	ldr	r2, [sp, #24]
+10009964:	603a      	str	r2, [r7, #0]
+10009966:	2a00      	cmp	r2, #0
+10009968:	d05b      	beq.n	10009a22 <MX_OPENAMP_Init+0x14a>
+1000996a:	9805      	ldr	r0, [sp, #20]
+1000996c:	9b07      	ldr	r3, [sp, #28]
+1000996e:	f8cd a000 	str.w	sl, [sp]
+10009972:	4611      	mov	r1, r2
+10009974:	e9cd 4401 	strd	r4, r4, [sp, #4]
+10009978:	3044      	adds	r0, #68	@ 0x44
+1000997a:	f7fe ff03 	bl	10008784 <metal_io_init>
+1000997e:	9b05      	ldr	r3, [sp, #20]
+10009980:	689a      	ldr	r2, [r3, #8]
+10009982:	2a01      	cmp	r2, #1
+10009984:	d949      	bls.n	10009a1a <MX_OPENAMP_Init+0x142>
+10009986:	9402      	str	r4, [sp, #8]
+10009988:	9400      	str	r4, [sp, #0]
+1000998a:	492f      	ldr	r1, [pc, #188]	@ (10009a48 <MX_OPENAMP_Init+0x170>)
+1000998c:	683a      	ldr	r2, [r7, #0]
+1000998e:	3344      	adds	r3, #68	@ 0x44
+10009990:	600b      	str	r3, [r1, #0]
+10009992:	492e      	ldr	r1, [pc, #184]	@ (10009a4c <MX_OPENAMP_Init+0x174>)
+10009994:	9101      	str	r1, [sp, #4]
+10009996:	4628      	mov	r0, r5
+10009998:	3218      	adds	r2, #24
+1000999a:	21ff      	movs	r1, #255	@ 0xff
+1000999c:	f7ff f8c4 	bl	10008b28 <rproc_virtio_create_vdev>
+100099a0:	4605      	mov	r5, r0
+100099a2:	2800      	cmp	r0, #0
+100099a4:	d03d      	beq.n	10009a22 <MX_OPENAMP_Init+0x14a>
+100099a6:	f7ff f965 	bl	10008c74 <rproc_virtio_wait_remote_ready>
+100099aa:	6838      	ldr	r0, [r7, #0]
+100099ac:	4621      	mov	r1, r4
+100099ae:	6b84      	ldr	r4, [r0, #56]	@ 0x38
+100099b0:	6b43      	ldr	r3, [r0, #52]	@ 0x34
+100099b2:	6c02      	ldr	r2, [r0, #64]	@ 0x40
+100099b4:	9402      	str	r4, [sp, #8]
+100099b6:	6bc0      	ldr	r0, [r0, #60]	@ 0x3c
+100099b8:	9001      	str	r0, [sp, #4]
+100099ba:	f8d8 0000 	ldr.w	r0, [r8]
+100099be:	9000      	str	r0, [sp, #0]
+100099c0:	4628      	mov	r0, r5
+100099c2:	f7ff f91b 	bl	10008bfc <rproc_virtio_init_vring>
+100099c6:	4604      	mov	r4, r0
+100099c8:	2800      	cmp	r0, #0
+100099ca:	d19e      	bne.n	1000990a <MX_OPENAMP_Init+0x32>
+100099cc:	6839      	ldr	r1, [r7, #0]
+100099ce:	f8d8 0000 	ldr.w	r0, [r8]
+100099d2:	6ccc      	ldr	r4, [r1, #76]	@ 0x4c
+100099d4:	6c8b      	ldr	r3, [r1, #72]	@ 0x48
+100099d6:	6d4a      	ldr	r2, [r1, #84]	@ 0x54
+100099d8:	9402      	str	r4, [sp, #8]
+100099da:	6d09      	ldr	r1, [r1, #80]	@ 0x50
+100099dc:	e9cd 0100 	strd	r0, r1, [sp]
+100099e0:	2101      	movs	r1, #1
+100099e2:	4628      	mov	r0, r5
+100099e4:	f7ff f90a 	bl	10008bfc <rproc_virtio_init_vring>
+100099e8:	4604      	mov	r4, r0
+100099ea:	2800      	cmp	r0, #0
+100099ec:	d18d      	bne.n	1000990a <MX_OPENAMP_Init+0x32>
+100099ee:	4f18      	ldr	r7, [pc, #96]	@ (10009a50 <MX_OPENAMP_Init+0x178>)
+100099f0:	464a      	mov	r2, r9
+100099f2:	4651      	mov	r1, sl
+100099f4:	4638      	mov	r0, r7
+100099f6:	f7ff fce9 	bl	100093cc <rpmsg_virtio_init_shm_pool>
+100099fa:	f8d8 3000 	ldr.w	r3, [r8]
+100099fe:	9700      	str	r7, [sp, #0]
+10009a00:	4632      	mov	r2, r6
+10009a02:	4629      	mov	r1, r5
+10009a04:	4813      	ldr	r0, [pc, #76]	@ (10009a54 <MX_OPENAMP_Init+0x17c>)
+10009a06:	f7ff fce7 	bl	100093d8 <rpmsg_init_vdev>
+10009a0a:	4620      	mov	r0, r4
+10009a0c:	b00a      	add	sp, #40	@ 0x28
+10009a0e:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+10009a12:	4b11      	ldr	r3, [pc, #68]	@ (10009a58 <MX_OPENAMP_Init+0x180>)
+10009a14:	601c      	str	r4, [r3, #0]
+10009a16:	4654      	mov	r4, sl
+10009a18:	e777      	b.n	1000990a <MX_OPENAMP_Init+0x32>
+10009a1a:	4b0b      	ldr	r3, [pc, #44]	@ (10009a48 <MX_OPENAMP_Init+0x170>)
+10009a1c:	601c      	str	r4, [r3, #0]
+10009a1e:	4654      	mov	r4, sl
+10009a20:	e773      	b.n	1000990a <MX_OPENAMP_Init+0x32>
+10009a22:	4654      	mov	r4, sl
+10009a24:	e771      	b.n	1000990a <MX_OPENAMP_Init+0x32>
+10009a26:	bf00      	nop
+10009a28:	1000ad7c 	.word	0x1000ad7c
+10009a2c:	10020038 	.word	0x10020038
+10009a30:	1000bba4 	.word	0x1000bba4
+10009a34:	1000b928 	.word	0x1000b928
+10009a38:	10040000 	.word	0x10040000
+10009a3c:	10048000 	.word	0x10048000
+10009a40:	10037adc 	.word	0x10037adc
+10009a44:	10037a48 	.word	0x10037a48
+10009a48:	10037a44 	.word	0x10037a44
+10009a4c:	10009891 	.word	0x10009891
+10009a50:	10037ae0 	.word	0x10037ae0
+10009a54:	10037a4c 	.word	0x10037a4c
+10009a58:	10037ad8 	.word	0x10037ad8
+
+10009a5c <OPENAMP_create_endpoint>:
+10009a5c:	b500      	push	{lr}
+10009a5e:	b085      	sub	sp, #20
+10009a60:	468c      	mov	ip, r1
+10009a62:	9906      	ldr	r1, [sp, #24]
+10009a64:	9102      	str	r1, [sp, #8]
+10009a66:	e9cd 2300 	strd	r2, r3, [sp]
+10009a6a:	4904      	ldr	r1, [pc, #16]	@ (10009a7c <OPENAMP_create_endpoint+0x20>)
+10009a6c:	f04f 33ff 	mov.w	r3, #4294967295
+10009a70:	4662      	mov	r2, ip
+10009a72:	f7ff f9db 	bl	10008e2c <rpmsg_create_ept>
+10009a76:	b005      	add	sp, #20
+10009a78:	f85d fb04 	ldr.w	pc, [sp], #4
+10009a7c:	10037a4c 	.word	0x10037a4c
+
+10009a80 <OPENAMP_check_for_message>:
+10009a80:	4b01      	ldr	r3, [pc, #4]	@ (10009a88 <OPENAMP_check_for_message+0x8>)
+10009a82:	6f98      	ldr	r0, [r3, #120]	@ 0x78
+10009a84:	f7ff bee6 	b.w	10009854 <MAILBOX_Poll>
+10009a88:	10037a4c 	.word	0x10037a4c
+
+10009a8c <resource_table_init>:
+10009a8c:	4b02      	ldr	r3, [pc, #8]	@ (10009a98 <resource_table_init+0xc>)
+10009a8e:	208c      	movs	r0, #140	@ 0x8c
+10009a90:	6010      	str	r0, [r2, #0]
+10009a92:	600b      	str	r3, [r1, #0]
+10009a94:	4770      	bx	lr
+10009a96:	bf00      	nop
+10009a98:	10020128 	.word	0x10020128
+
+10009a9c <__assert_func>:
+10009a9c:	b51f      	push	{r0, r1, r2, r3, r4, lr}
+10009a9e:	4614      	mov	r4, r2
+10009aa0:	461a      	mov	r2, r3
+10009aa2:	4b09      	ldr	r3, [pc, #36]	@ (10009ac8 <__assert_func+0x2c>)
+10009aa4:	681b      	ldr	r3, [r3, #0]
+10009aa6:	4605      	mov	r5, r0
+10009aa8:	68d8      	ldr	r0, [r3, #12]
+10009aaa:	b14c      	cbz	r4, 10009ac0 <__assert_func+0x24>
+10009aac:	4b07      	ldr	r3, [pc, #28]	@ (10009acc <__assert_func+0x30>)
+10009aae:	9100      	str	r1, [sp, #0]
+10009ab0:	e9cd 3401 	strd	r3, r4, [sp, #4]
+10009ab4:	4906      	ldr	r1, [pc, #24]	@ (10009ad0 <__assert_func+0x34>)
+10009ab6:	462b      	mov	r3, r5
+10009ab8:	f000 f81c 	bl	10009af4 <fiprintf>
+10009abc:	f000 fde0 	bl	1000a680 <abort>
+10009ac0:	4b04      	ldr	r3, [pc, #16]	@ (10009ad4 <__assert_func+0x38>)
+10009ac2:	461c      	mov	r4, r3
+10009ac4:	e7f3      	b.n	10009aae <__assert_func+0x12>
+10009ac6:	bf00      	nop
+10009ac8:	100200c4 	.word	0x100200c4
+10009acc:	1000bbae 	.word	0x1000bbae
+10009ad0:	1000bbbb 	.word	0x1000bbbb
+10009ad4:	1000bbe9 	.word	0x1000bbe9
+
+10009ad8 <calloc>:
+10009ad8:	4b02      	ldr	r3, [pc, #8]	@ (10009ae4 <calloc+0xc>)
+10009ada:	460a      	mov	r2, r1
+10009adc:	4601      	mov	r1, r0
+10009ade:	6818      	ldr	r0, [r3, #0]

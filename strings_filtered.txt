@@ -1,0 +1,332 @@
+﻿
+../Core/Src/fdcan.c
+HAL_FDCAN_AddMessageToTxFifoQ FDCAN1 failed, HAL_FDCAN_ERROR_FIFO_FULL %08X
+HAL_FDCAN_AddMessageToTxFifoQ FDCAN1 failed. %08X
+HAL_FDCAN_AddMessageToTxFifoQ FDCAN2 failed, HAL_FDCAN_ERROR_FIFO_FULL
+HAL_FDCAN_AddMessageToTxFifoQ FDCAN2 failed. %08X
+VIRT_UART_Init vcan1 failed.
+VIRT_UART_RegisterCallback vcan1 failed.
+VIRT_UART_Init vcan2 failed.
+VIRT_UART_RegisterCallback vcan2 failed.
+VIRT_UART_Init vspi1 failed.
+VIRT_UART_RegisterCallback vspi1 failed.
+VIRT_UART_Init vspi2 failed.
+VIRT_UART_RegisterCallback vspi2 failed.
+VIRT_UART_Init vspi3 failed.
+VIRT_UART_RegisterCallback vspi3 failed.
+VIRT_UART_Init vspi4 failed.
+VIRT_UART_RegisterCallback vspi4 failed.
+HAL_FDCAN_Start FDCAN1 failed. %08X
+HAL_FDCAN_Start FDCAN2 failed. %08X
+HAL_FDCAN_ConfigInterruptLines FDCAN1 failed. %08X
+HAL_FDCAN_ActivateNotification FDCAN1 failed. %08X
+HAL_FDCAN_ConfigInterruptLines FDCAN2 failed. %08X
+HAL_FDCAN_ActivateNotification FDCAN2 failed. %08X
+HAL_FDCAN_GetRxMessage FDCAN1 failed, HAL_FDCAN_ERROR_FIFO_EMPTY
+HAL_FDCAN_GetRxMessage FDCAN1 failed. %08X
+HAL_FDCAN_GetRxMessage FDCAN2 failed, HAL_FDCAN_ERROR_FIFO_EMPTY
+HAL_FDCAN_GetRxMessage FDCAN2 failed. %08X
+HAL_SPI1_TransmitReceive_DMA T HAL_BUSY
+hspi1.ErrorCode =%08x
+HAL_SPI2_TransmitReceive_DMA T HAL_BUSY
+hspi2.ErrorCode =%08x
+HAL_SPI3_TransmitReceive_DMA T HAL_BUSY
+hspi4.ErrorCode =%08x
+HAL_SPI4_TransmitReceive_DMA T HAL_BUSY
+hspi5.ErrorCode =%08x
+CAN1RxFIFO Max %d
+CAN1RxFIFO 3/4 %d
+CAN1RxFIFO Half %d
+CAN1RxFIFO 1/4 %d
+CAN1RxBuffer 3/4 %d
+CAN1RxBuffer Half %d
+CAN1RxBuffer 1/4 %d
+SPI1RxBuffer Max %d
+SPI1RxBuffer 3/4 %d
+SPI1RxBuffer Half %d
+SPI1RxBuffer 1/4 %d
+HAL_FDCAN1_RxFifo0Callback
+HAL_FDCAN2_RxFifo0Callback
+HAL_FDCAN1_RxFifo1Callback
+HAL_FDCAN2_RxFifo1Callback
+HAL_FDCAN1_RxBufferNewMessageCallback
+HAL_FDCAN2_RxBufferNewMessageCallback
+HAL_FDCAN1_TxBufferCompleteCallback
+HAL_FDCAN2_TxBufferCompleteCallback
+HAL_FDCAN1_TxBufferAbortCallback
+HAL_FDCAN2_TxBufferAbortCallback
+HAL_FDCAN1_ErrorCallback %08X
+HAL_FDCAN2_ErrorCallback %08X
+HAL_FDCAN1_ErrorStatusCallback %08X
+FDCAN1 restart
+HAL_FDCAN2_ErrorStatusCallback %08X
+FDCAN2 restart
+SPI1 error clear
+HAL_SPI1_ERROR_OVR
+HAL_SPI1_ERROR_DMA
+HAL_SPI1_ERROR_FLAG
+SPI2 error clear
+HAL_SPI2_ERROR_OVR
+HAL_SPI2_ERROR_DMA
+HAL_SPI2_ERROR_FLAG
+SPI3 error clear
+HAL_SPI3_ERROR_OVR
+HAL_SPI3_ERROR_DMA
+HAL_SPI3_ERROR_FLAG
+SPI4 error clear
+HAL_SPI4_ERROR_OVR
+HAL_SPI4_ERROR_DMA
+HAL_SPI4_ERROR_FLAG
+HAL_SPI_TransmitReceive_DMA R HAL_BUSY
+../Core/Src/spi.c
+C:/Users/GeYan/STM32CubeIDE/workspace/CH-D7/Middlewares/Third_Party/OpenAMP/open-amp/lib/remoteproc/remoteproc_virtio.c
+rproc_virtio_virtqueue_notify
+C:/Users/GeYan/STM32CubeIDE/workspace/CH-D7/Middlewares/Third_Party/OpenAMP/open-amp/lib/rpmsg/rpmsg_virtio.c
+rpmsg_virtio_send_offchannel_raw
+rpmsg_virtio_send_offchannel_nocopy
+rpmsg_virtio_rx_callback
+rpmsg-tty-channel
+HAL_RCC_FDCAN_CLK_ENABLED
+stm32mp1xx_hal_fdcan.c
+FDCAN_CopyMessageToRAM
+stm32mp1xx_hal_spi.c
+SPI_AbortTransfer
+SPI_CloseTransfer
+HAL_SPI_TransmitReceive_DMA.part.0
+SPI_DMAHalfTransmitReceiveCplt
+SPI_DMATransmitReceiveCplt
+SPI_DMAError
+SPI_DMAHalfReceiveCplt
+SPI_DMAReceiveCplt
+SPI_DMAAbortOnError
+stm32mp1xx_hal_uart.c
+UART_DMAAbortOnError
+UART_MDMAAbortOnError
+stm32mp1xx_hal_uart_ex.c
+remoteproc_virtio.c
+rproc_virtio_read_config
+rproc_virtio_virtqueue_notify
+rproc_virtio_get_status
+rproc_virtio_get_features
+remoteproc_virtio_dispatch_funcs
+rpmsg.c
+rpmsg_unregister_endpoint
+rpmsg_virtio.c
+rpmsg_virtio_hold_rx_buffer
+rpmsg_virtio_tx_callback
+rpmsg_virtio_ns_callback
+rpmsg_virtio_get_tx_payload_buffer
+rpmsg_virtio_send_offchannel_nocopy
+rpmsg_virtio_send_offchannel_raw
+rpmsg_virtio_release_rx_buffer
+rpmsg_virtio_rx_callback
+virt_uart.c
+VIRT_UART_read_cb
+isattyr.c
+_isatty_r
+SPI2TxFlag
+SPI2RxData
+UART8_IRQHandler
+CAN2RxBuffCount
+HAL_UART_TxCpltCallback
+SPI4_IRQHandler
+CAN1RxBuffMax
+HAL_FDCAN_TT_StopWatchCallback
+CAN1TxData
+VUart1frameCount
+rpmsg_send_ns_message
+IPCC_channel2_callback
+SPI2TxBuff
+SPI3TxData
+HAL_IPCC_GetChannelStatus
+HAL_SPI_TxRxCpltCallback
+HAL_FDCAN_TT_GlobalTimeCallback
+hspi2
+SPI1TxBuff
+vspi4
+VIRT_CAN2_RxCpltCallback
+hspi5
+VIRT_UART_Transmit
+HAL_MspInit
+VUart0frameCount
+CAN1RxFIFOMax
+HAL_UART_IRQHandler
+HAL_FDCAN_TxEventFifoCallback
+SPI3RxBuffMax
+virtio_create_virtqueues
+MX_FDCAN2_Init
+SPI3RxBuffCount
+IPCC_channel1_callback
+HAL_FDCAN_TT_ScheduleSyncCallback
+SPI3RxRequest
+HAL_UARTEx_RxFifoFullCallback
+SPI1TxFlag
+VUart0TxBuff
+hdma_spi5_rx
+rproc_virtio_notified
+FDCAN1_IT1_IRQHandler
+hdma_spi2_rx
+VUart5TxBuff
+CAN2RxBuff
+HAL_FDCAN_Stop
+SPI1_IRQHandler
+SPI4TxBuff
+CAN1RxData
+rproc_virtio_wait_remote_ready
+TickCANFD1Rx
+hdma_spi4_rx
+SPI3RxData
+HAL_FDCAN_GetRxMessage
+_isatty
+HAL_IPCC_MspInit
+VIRT_SPI2_RxCpltCallback
+HAL_FDCAN_TT_TimeMarkCallback
+SPI4RxData
+HAL_FDCAN_HighPriorityMessageCallback
+HAL_SPI_Init
+HAL_SPI_IRQHandler
+HAL_FDCAN_RxBufferNewMessageCallback
+CAN2RxdBuffIndex
+vspi4RxSize
+HAL_SPI_MspInit
+rpmsg_get_endpoint
+HAL_SPI_TransmitReceive_DMA
+HAL_FDCAN_TimeoutOccurredCallback
+MX_SPI4_Init
+HAL_UART_ErrorCallback
+UART5_IRQHandler
+VIRT_UART_Init
+VIRT_SPI4_RxCpltCallback
+vspi3RxSize
+SPI2TxBuffLen
+HAL_SPI_DeInit
+SPI4RxBuffMax
+CAN1RxBuff
+HAL_FDCAN_ActivateNotification
+SPI4TxData
+QUADSPI_IRQHandler
+SPI1RxBuffIndex
+CAN2RxHeader
+HAL_SPI_MspDeInit
+VIRT_SPI3_RxCpltCallback
+vcan1
+HAL_FDCAN_GetProtocolStatus
+vspi2RxSize
+UART4_IRQHandler
+OPENAMP_create_endpoint
+HAL_FDCAN_Start
+CAN2TxHeader
+SPI1RxData
+hdma_spi4_tx
+SPI2RxBuffCount
+MX_FDCAN1_Init
+CAN2RxFIFOMax
+SPI1TxBuffLen
+vspi3
+HAL_UARTEx_WakeupCallback
+SPI3RxBuffIndex
+HAL_SPI_Abort
+VIRT_SPI1_RxCpltCallback
+SPI5_IRQHandler
+hspi4
+HAL_FDCAN_RxFifo1Callback
+rpmsg_virtio_init_shm_pool
+rpmsg_init_vdev
+SPI3ErrorCount
+rpmsg_create_ept
+HAL_UARTEx_TxFifoEmptyCallback
+SPI2TxData
+SPI3RxBuff
+HAL_FDCAN_ErrorStatusCallback
+VIRT_CAN1_RxCpltCallback
+hfdcan1
+HAL_FDCAN_TxBufferAbortCallback
+HAL_SPI_TxCpltCallback
+hdma_spi5_tx
+SPI4RxdBuffIndex
+HAL_FDCAN_IRQHandler
+SPI4TxBuffLen
+SPI2_IRQHandler
+HAL_FDCAN_AddMessageToTxFifoQ
+SPI2RxdBuffIndex
+CAN2TxData
+SPI4RxBuff
+SPI4RxBuffIndex
+HAL_SPI_TxRxHalfCpltCallback
+MX_SPI2_Init
+vspi1
+CAN1RxHeader
+SPI1TxData
+SPI4ErrorCount
+CAN1LineOffCount
+CAN1RxBuffCount
+HAL_SPI_RxCpltCallback
+SPIZero
+SPI4RxBuffCount
+HAL_FDCAN_GetTxFifoFreeLevel
+VUart3TxBuff
+FDCAN2_IT1_IRQHandler
+SPI1RxBuffCount
+HAL_FDCAN_MspInit
+HAL_FDCAN_ErrorCallback
+CAN1TxHeader
+CAN2RxBuffMax
+rpmsg_send_offchannel_raw
+SPI6_IRQHandler
+HAL_FDCAN_GetRxFifoFillLevel
+huart4
+FDCAN2_IT0_IRQHandler
+HAL_FDCAN_TimestampWraparoundCallback
+vcan2
+FDCAN1_IT0_IRQHandler
+hspi1
+vspi1RxSize
+HAL_CRC_MspInit
+rproc_virtio_init_vring
+HAL_FDCAN_TxFifoEmptyCallback
+HAL_FDCAN_Init
+SPI4TxFlag
+SPI1ErrorCount
+HAL_TIM_Base_MspInit
+hdma_spi1_rx
+UART7_IRQHandler
+rproc_virtio_create_vdev
+SPI3RxdBuffIndex
+SPI1RxdBuffIndex
+HAL_FDCAN_RxFifo0Callback
+HAL_SPI_RxHalfCpltCallback
+HAL_FDCAN_ClockCalibrationCallback
+SPI3TxFlag
+VUart4TxBuff
+vspi2
+CAN1RxdBuffIndex
+hdma_spi2_tx
+VUart2TxBuff
+SPI2RxRequest
+CAN2RxBuffIndex
+HAL_SPI_ErrorCallback
+VUart1TxBuff
+VIRT_UART_RegisterCallback
+CAN2RxData
+SPI3_IRQHandler
+hdma_spi1_tx
+SPI4RxRequest
+FDCAN_CAL_IRQHandler
+hfdcan2
+SPI2RxBuffIndex
+SPI3TxBuff
+CAN1RxBuffIndex
+MX_SPI5_Init
+rpmsg_register_endpoint
+HAL_FDCAN_TxBufferCompleteCallback
+SPI3TxBuffLen
+SPI1RxBuffMax
+SPI2RxBuff
+MX_SPI1_Init
+SPI2RxBuffMax
+SPI1RxRequest
+SPI1RxBuff
+HAL_FDCAN_ConfigInterruptLines
+SPI2ErrorCount
+
+

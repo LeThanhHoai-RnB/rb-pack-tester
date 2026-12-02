@@ -1,0 +1,130 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00014f0c <cantomodule::CanHandler::sendLifeFrameThread(void*)>:
+   14f0c:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   14f10:	efc0 0050 	vmov.i32	q8, #0	@ 0x00000000
+   14f14:	ed2d 8b0c 	vpush	{d8-d13}
+   14f18:	4605      	mov	r5, r0
+   14f1a:	f8df 141c 	ldr.w	r1, [pc, #1052]	@ 15338 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x42c>
+   14f1e:	200f      	movs	r0, #15
+   14f20:	4479      	add	r1, pc
+   14f22:	f2ad 6d6c 	subw	sp, sp, #1644	@ 0x66c
+   14f26:	ac09      	add	r4, sp, #36	@ 0x24
+   14f28:	ae18      	add	r6, sp, #96	@ 0x60
+   14f2a:	f944 0a0f 	vst1.8	{d16-d17}, [r4]
+   14f2e:	f7f9 eddc 	blx	eae8 <prctl@plt+0x4>
+   14f32:	4621      	mov	r1, r4
+   14f34:	2010      	movs	r0, #16
+   14f36:	f7f9 edd8 	blx	eae8 <prctl@plt+0x4>
+   14f3a:	20e0      	movs	r0, #224	@ 0xe0
+   14f3c:	f7f9 ef24 	blx	ed88 <syscall@plt>
+   14f40:	49fe      	ldr	r1, [pc, #1016]	@ (1533c <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x430>)
+   14f42:	4623      	mov	r3, r4
+   14f44:	4479      	add	r1, pc
+   14f46:	4602      	mov	r2, r0
+   14f48:	48fd      	ldr	r0, [pc, #1012]	@ (15340 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x434>)
+   14f4a:	4478      	add	r0, pc
+   14f4c:	f7f9 ed1a 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   14f50:	f44f 62c1 	mov.w	r2, #1544	@ 0x608
+   14f54:	2100      	movs	r1, #0
+   14f56:	4630      	mov	r0, r6
+   14f58:	f7f9 e84a 	blx	dff0 <memset@plt+0x4>
+   14f5c:	f64a 43c4 	movw	r3, #44228	@ 0xacc4
+   14f60:	f2c0 0328 	movt	r3, #40	@ 0x28
+   14f64:	7831      	ldrb	r1, [r6, #0]
+   14f66:	2001      	movs	r0, #1
+   14f68:	58eb      	ldr	r3, [r5, r3]
+   14f6a:	695b      	ldr	r3, [r3, #20]
+   14f6c:	e9d3 2700 	ldrd	r2, r7, [r3]
+   14f70:	68dc      	ldr	r4, [r3, #12]
+   14f72:	f362 0184 	bfi	r1, r2, #2, #3
+   14f76:	689a      	ldr	r2, [r3, #8]
+   14f78:	7031      	strb	r1, [r6, #0]
+   14f7a:	2aff      	cmp	r2, #255	@ 0xff
+   14f7c:	ed93 ca04 	vldr	s24, [r3, #16]
+   14f80:	70b2      	strb	r2, [r6, #2]
+   14f82:	bfd4      	ite	le
+   14f84:	2100      	movle	r1, #0
+   14f86:	2101      	movgt	r1, #1
+   14f88:	7077      	strb	r7, [r6, #1]
+   14f8a:	9101      	str	r1, [sp, #4]
+   14f8c:	70f4      	strb	r4, [r6, #3]
+   14f8e:	f7f9 ed0c 	blx	e9a8 <cantomodule::Can::currentMillis(bool)@plt>
+   14f92:	2001      	movs	r0, #1
+   14f94:	eeb0 9b40 	vmov.f64	d9, d0
+   14f98:	f7f9 ed06 	blx	e9a8 <cantomodule::Can::currentMillis(bool)@plt>
+   14f9c:	f64a 43cc 	movw	r3, #44236	@ 0xaccc
+   14fa0:	f2c0 0328 	movt	r3, #40	@ 0x28
+   14fa4:	5ceb      	ldrb	r3, [r5, r3]
+   14fa6:	9300      	str	r3, [sp, #0]
+   14fa8:	2b00      	cmp	r3, #0
+   14faa:	f000 80a7 	beq.w	150fc <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x1f0>
+   14fae:	eeb0 ab40 	vmov.f64	d10, d0
+   14fb2:	f64b 78a4 	movw	r8, #49060	@ 0xbfa4
+   14fb6:	ef80 be30 	vmov.i64	d11, #0x0000000000000000
+   14fba:	f2c0 0833 	movt	r8, #51	@ 0x33
+   14fbe:	f646 52e8 	movw	r2, #28136	@ 0x6de8
+   14fc2:	2700      	movs	r7, #0
+   14fc4:	44a8      	add	r8, r5
+   14fc6:	4692      	mov	sl, r2
+   14fc8:	f646 53b8 	movw	r3, #28088	@ 0x6db8
+   14fcc:	f2c0 0234 	movt	r2, #52	@ 0x34
+   14fd0:	f2c0 0334 	movt	r3, #52	@ 0x34
+   14fd4:	f2c0 0a34 	movt	sl, #52	@ 0x34
+   14fd8:	46bb      	mov	fp, r7
+   14fda:	46b1      	mov	r9, r6
+   14fdc:	18eb      	adds	r3, r5, r3
+   14fde:	44aa      	add	sl, r5
+   14fe0:	9303      	str	r3, [sp, #12]
+   14fe2:	18ab      	adds	r3, r5, r2
+   14fe4:	f8cd a010 	str.w	sl, [sp, #16]
+   14fe8:	9305      	str	r3, [sp, #20]
+   14fea:	f646 53d4 	movw	r3, #28116	@ 0x6dd4
+   14fee:	f2c0 0334 	movt	r3, #52	@ 0x34
+   14ff2:	9302      	str	r3, [sp, #8]
+   14ff4:	ed9f dbca 	vldr	d13, [pc, #808]	@ 15320 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x414>
+   14ff8:	eeb0 0b4d 	vmov.f64	d0, d13
+   14ffc:	f7f9 e8e6 	blx	e1cc <ThConditionMonitor::refreshThreadRunInterval(double)@plt>
+   15000:	2001      	movs	r0, #1
+   15002:	f7f9 ecd2 	blx	e9a8 <cantomodule::Can::currentMillis(bool)@plt>
+   15006:	f898 0000 	ldrb.w	r0, [r8]
+   1500a:	eeb0 8b40 	vmov.f64	d8, d0
+   1500e:	2800      	cmp	r0, #0
+   15010:	f040 80a2 	bne.w	15158 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x24c>
+   15014:	ee70 0b4b 	vsub.f64	d16, d0, d11
+   15018:	eef8 1bcc 	vcvt.f64.s32	d17, s24
+   1501c:	eef0 0be0 	vabs.f64	d16, d16
+   15020:	eef4 0be1 	vcmpe.f64	d16, d17
+   15024:	eef1 fa10 	vmrs	APSR_nzcv, fpscr
+   15028:	db44      	blt.n	150b4 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x1a8>
+   1502a:	f10b 0b01 	add.w	fp, fp, #1
+   1502e:	f1bb 0fff 	cmp.w	fp, #255	@ 0xff
+   15032:	f300 80b3 	bgt.w	1519c <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x290>
+   15036:	f64e 63ef 	movw	r3, #61167	@ 0xeeef
+   1503a:	f6ce 63ee 	movt	r3, #61166	@ 0xeeee
+   1503e:	f244 4244 	movw	r2, #17476	@ 0x4444
+   15042:	f2c0 4244 	movt	r2, #1092	@ 0x444
+   15046:	fb03 f30b 	mul.w	r3, r3, fp
+   1504a:	f889 b004 	strb.w	fp, [r9, #4]
+   1504e:	ebb2 0fb3 	cmp.w	r2, r3, ror #2
+   15052:	f0c0 80a7 	bcc.w	151a4 <cantomodule::CanHandler::sendLifeFrameThread(void*)+0x298>
+   15056:	f7f9 ebca 	blx	e7ec <time@plt>
+   1505a:	ac0d      	add	r4, sp, #52	@ 0x34
+   1505c:	ab08      	add	r3, sp, #32
+   1505e:	4621      	mov	r1, r4
+   15060:	9008      	str	r0, [sp, #32]
+   15062:	4618      	mov	r0, r3
+   15064:	f7f8 edba 	blx	dbdc <localtime_r@plt>
+   15068:	e9d4 0102 	ldrd	r0, r1, [r4, #8]
+   1506c:	6963      	ldr	r3, [r4, #20]
+   1506e:	9a01      	ldr	r2, [sp, #4]
+   15070:	f889 0008 	strb.w	r0, [r9, #8]
+   15074:	3b64      	subs	r3, #100	@ 0x64
+   15076:	6860      	ldr	r0, [r4, #4]
+   15078:	f889 3005 	strb.w	r3, [r9, #5]
+   1507c:	6923      	ldr	r3, [r4, #16]
+   1507e:	6824      	ldr	r4, [r4, #0]

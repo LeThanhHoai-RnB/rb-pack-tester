@@ -1,0 +1,148 @@
+=== log\dbc_1.cfg  idx=1  profile-A (8-sig) ===
+  CAN_ID=0x1A1102DD (P=6 PF=0x11 PS=0x02 SA=0xDD)  period=414ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(8):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0xe6)
+
+=== log\dbc_2.cfg  idx=2  profile-A (8-sig) ===
+  CAN_ID=0x166C8983 (P=5 PF=0x6C PS=0x89 SA=0x83)  period=414ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(8):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0xe6)
+
+=== log\dbc_3.cfg  idx=3  profile-A (8-sig) ===
+  CAN_ID=0x166D0B5B (P=5 PF=0x6D PS=0x0B SA=0x5B)  period=414ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(8):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0xe6)
+
+=== log\dbc_4.cfg  idx=4  profile-B (7-sig) ===
+  CAN_ID=0x8484AE8B (P=1 PF=0x84 PS=0xAE SA=0x8B)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)
+
+=== log\dbc_5.cfg  idx=5  profile-B (7-sig) ===
+  CAN_ID=0x8484C1FC (P=1 PF=0x84 PS=0xC1 SA=0xFC)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)
+
+=== log\dbc_6.cfg  idx=6  profile-B (7-sig) ===
+  CAN_ID=0x8484D7BC (P=1 PF=0x84 PS=0xD7 SA=0xBC)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)
+
+=== log\dbc_13.cfg  idx=13  profile-A (8-sig) ===
+  CAN_ID=0x166D7058 (P=5 PF=0x6D PS=0x70 SA=0x58)  period=414ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(8):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0xe6)
+
+=== log\dbc_14.cfg  idx=14  profile-C (10-sig) ===
+  CAN_ID=0x4A134E1E (P=2 PF=0x13 PS=0x4E SA=0x1E)  period=414ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(10):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=12 len=1 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=31 len=2 factor=1.0  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xe6)
+    id=0x9 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0x100)
+    id=0xa start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0x11a)
+
+=== log\dbc_15.cfg  idx=15  profile-D (4-sig) ===
+  CAN_ID=0x8483A970 (P=1 PF=0x83 PS=0xA9 SA=0x70)  period=409ms  baud=1000000
+  hdr[12:14]=0x0001 [14:18]=0x9807F487 [18:20]=0x0008 [20:22]=0x0004
+  signals(0):
+
+=== log\dbc_25.cfg  idx=25  profile-A (8-sig) ===
+  CAN_ID=0x381BD19D (P=6 PF=0x1B PS=0xD1 SA=0x9D)  period=416ms  baud=500000
+  hdr[12:14]=0x0003 [14:18]=0x00000176 [18:20]=0x0008 [20:22]=0x0002
+  signals(8):
+    id=0x1 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x20)
+    id=0x2 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x3a)
+    id=0x3 start_byte=0 start_bit=23 len=16 factor=0.1  (@body+0x5c)
+    id=0x4 start_byte=0 start_bit=39 len=16 factor=0.1  (@body+0x76)
+    id=0x5 start_byte=0 start_bit=25 len=10 factor=0.1  (@body+0x98)
+    id=0x6 start_byte=0 start_bit=23 len=4 factor=1.0  (@body+0xb2)
+    id=0x7 start_byte=0 start_bit=47 len=8 factor=0.5  (@body+0xcc)
+    id=0x8 start_byte=0 start_bit=63 len=8 factor=1.0  (@body+0xe6)
+
+=== log\dbc_26.cfg  idx=26  profile-D (4-sig) ===
+  CAN_ID=0x8483EBDB (P=1 PF=0x83 PS=0xEB SA=0xDB)  period=409ms  baud=1000000
+  hdr[12:14]=0x0001 [14:18]=0x9807F487 [18:20]=0x0008 [20:22]=0x0004
+  signals(0):
+
+=== log\dbc_27.cfg  idx=27  profile-E (4-sig) ===
+  CAN_ID=0x84840714 (P=1 PF=0x84 PS=0x07 SA=0x14)  period=409ms  baud=1000000
+  hdr[12:14]=0x0001 [14:18]=0x9807F489 [18:20]=0x0008 [20:22]=0x0004
+  signals(0):
+
+=== log\dbc_37.cfg  idx=37  profile-B (7-sig) ===
+  CAN_ID=0x848455CD (P=1 PF=0x84 PS=0x55 SA=0xCD)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)
+
+=== log\dbc_38.cfg  idx=38  profile-B (7-sig) ===
+  CAN_ID=0x84846D66 (P=1 PF=0x84 PS=0x6D SA=0x66)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)
+
+=== log\dbc_39.cfg  idx=39  profile-B (7-sig) ===
+  CAN_ID=0x848483E6 (P=1 PF=0x84 PS=0x83 SA=0xE6)  period=409ms  baud=1000000
+  hdr[12:14]=0x0004 [14:18]=0x40000001 [18:20]=0x0000 [20:22]=0x0001
+  signals(4):
+    id=0x4 start_byte=0 start_bit=0 len=272 factor=0.01  (@body+0x86)
+    id=0x5 start_byte=0 start_bit=16 len=272 factor=0.01  (@body+0xa0)
+    id=0x6 start_byte=0 start_bit=32 len=272 factor=0.01  (@body+0xba)
+    id=0x7 start_byte=0 start_bit=48 len=272 factor=0.01  (@body+0xd4)

@@ -1,0 +1,158 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0001696c <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)>:
+   1696c:	2900      	cmp	r1, #0
+   1696e:	f000 812e 	beq.w	16bce <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x262>
+   16972:	f647 032c 	movw	r3, #30764	@ 0x782c
+   16976:	f2c0 0327 	movt	r3, #39	@ 0x27
+   1697a:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   1697e:	4604      	mov	r4, r0
+   16980:	58c0      	ldr	r0, [r0, r3]
+   16982:	b0a3      	sub	sp, #140	@ 0x8c
+   16984:	4615      	mov	r5, r2
+   16986:	4689      	mov	r9, r1
+   16988:	b108      	cbz	r0, 1698e <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x22>
+   1698a:	f7f7 ed40 	blx	e40c <cantomodule::PassthroughHandle::process(cantomodule::CanFrame const*)@plt>
+   1698e:	f899 3002 	ldrb.w	r3, [r9, #2]
+   16992:	2b12      	cmp	r3, #18
+   16994:	f000 811c 	beq.w	16bd0 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x264>
+   16998:	2bff      	cmp	r3, #255	@ 0xff
+   1699a:	bf18      	it	ne
+   1699c:	2b11      	cmpne	r3, #17
+   1699e:	bf14      	ite	ne
+   169a0:	2301      	movne	r3, #1
+   169a2:	2300      	moveq	r3, #0
+   169a4:	d11c      	bne.n	169e0 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x74>
+   169a6:	f64a 42c4 	movw	r2, #44228	@ 0xacc4
+   169aa:	f2c0 0228 	movt	r2, #40	@ 0x28
+   169ae:	f899 1003 	ldrb.w	r1, [r9, #3]
+   169b2:	58a0      	ldr	r0, [r4, r2]
+   169b4:	6882      	ldr	r2, [r0, #8]
+   169b6:	438a      	bics	r2, r1
+   169b8:	d015      	beq.n	169e6 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x7a>
+   169ba:	f64a 42c8 	movw	r2, #44232	@ 0xacc8
+   169be:	f2c0 0228 	movt	r2, #40	@ 0x28
+   169c2:	58a2      	ldr	r2, [r4, r2]
+   169c4:	6895      	ldr	r5, [r2, #8]
+   169c6:	438d      	bics	r5, r1
+   169c8:	f000 810d 	beq.w	16be6 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x27a>
+   169cc:	290f      	cmp	r1, #15
+   169ce:	f000 80e5 	beq.w	16b9c <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x230>
+   169d2:	6943      	ldr	r3, [r0, #20]
+   169d4:	f899 2001 	ldrb.w	r2, [r9, #1]
+   169d8:	685b      	ldr	r3, [r3, #4]
+   169da:	429a      	cmp	r2, r3
+   169dc:	f000 81da 	beq.w	16d94 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x428>
+   169e0:	b023      	add	sp, #140	@ 0x8c
+   169e2:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   169e6:	f001 017f 	and.w	r1, r1, #127	@ 0x7f
+   169ea:	eb01 15c5 	add.w	r5, r1, r5, lsl #7
+   169ee:	f5b5 7f80 	cmp.w	r5, #256	@ 0x100
+   169f2:	dcf5      	bgt.n	169e0 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x74>
+   169f4:	f899 2001 	ldrb.w	r2, [r9, #1]
+   169f8:	2a88      	cmp	r2, #136	@ 0x88
+   169fa:	4617      	mov	r7, r2
+   169fc:	f000 84f2 	beq.w	173e4 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xa78>
+   16a00:	2a3a      	cmp	r2, #58	@ 0x3a
+   16a02:	f000 850a 	beq.w	1741a <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xaae>
+   16a06:	6a81      	ldr	r1, [r0, #40]	@ 0x28
+   16a08:	6849      	ldr	r1, [r1, #4]
+   16a0a:	428a      	cmp	r2, r1
+   16a0c:	f000 84b9 	beq.w	17382 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xa16>
+   16a10:	f1a2 012c 	sub.w	r1, r2, #44	@ 0x2c
+   16a14:	2903      	cmp	r1, #3
+   16a16:	f240 81db 	bls.w	16dd0 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x464>
+   16a1a:	69c1      	ldr	r1, [r0, #28]
+   16a1c:	f8d1 c000 	ldr.w	ip, [r1]
+   16a20:	f1bc 0f00 	cmp.w	ip, #0
+   16a24:	dc02      	bgt.n	16a2c <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xc0>
+   16a26:	e00f      	b.n	16a48 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xdc>
+   16a28:	4563      	cmp	r3, ip
+   16a2a:	d00d      	beq.n	16a48 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xdc>
+   16a2c:	f851 6f04 	ldr.w	r6, [r1, #4]!
+   16a30:	3301      	adds	r3, #1
+   16a32:	42b2      	cmp	r2, r6
+   16a34:	d1f8      	bne.n	16a28 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xbc>
+   16a36:	f504 134f 	add.w	r3, r4, #3391488	@ 0x33c000
+   16a3a:	2201      	movs	r2, #1
+   16a3c:	2100      	movs	r1, #0
+   16a3e:	e9c3 211e 	strd	r2, r1, [r3, #120]	@ 0x78
+   16a42:	f899 2001 	ldrb.w	r2, [r9, #1]
+   16a46:	4617      	mov	r7, r2
+   16a48:	2a38      	cmp	r2, #56	@ 0x38
+   16a4a:	f000 8724 	beq.w	17896 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xf2a>
+   16a4e:	6980      	ldr	r0, [r0, #24]
+   16a50:	f8d0 e004 	ldr.w	lr, [r0, #4]
+   16a54:	f1be 0f00 	cmp.w	lr, #0
+   16a58:	f340 8538 	ble.w	174cc <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xb60>
+   16a5c:	f200 614c 	addw	r1, r0, #1612	@ 0x64c
+   16a60:	2300      	movs	r3, #0
+   16a62:	e002      	b.n	16a6a <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xfe>
+   16a64:	4573      	cmp	r3, lr
+   16a66:	f000 8531 	beq.w	174cc <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xb60>
+   16a6a:	f851 6f04 	ldr.w	r6, [r1, #4]!
+   16a6e:	3301      	adds	r3, #1
+   16a70:	f896 c000 	ldrb.w	ip, [r6]
+   16a74:	4594      	cmp	ip, r2
+   16a76:	d1f5      	bne.n	16a64 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xf8>
+   16a78:	1e6b      	subs	r3, r5, #1
+   16a7a:	2bff      	cmp	r3, #255	@ 0xff
+   16a7c:	d8b0      	bhi.n	169e0 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x74>
+   16a7e:	e9d6 3101 	ldrd	r3, r1, [r6, #4]
+   16a82:	1e5f      	subs	r7, r3, #1
+   16a84:	9704      	str	r7, [sp, #16]
+   16a86:	428f      	cmp	r7, r1
+   16a88:	9105      	str	r1, [sp, #20]
+   16a8a:	f281 806e 	bge.w	17b6a <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x11fe>
+   16a8e:	f24b 4323 	movw	r3, #46115	@ 0xb423
+   16a92:	f64a 48c4 	movw	r8, #44228	@ 0xacc4
+   16a96:	4619      	mov	r1, r3
+   16a98:	f2c0 0828 	movt	r8, #40	@ 0x28
+   16a9c:	1963      	adds	r3, r4, r5
+   16a9e:	f2c0 012a 	movt	r1, #42	@ 0x2a
+   16aa2:	f24b 5224 	movw	r2, #46372	@ 0xb524
+   16aa6:	f2c0 022a 	movt	r2, #42	@ 0x2a
+   16aaa:	440b      	add	r3, r1
+   16aac:	f109 0a04 	add.w	sl, r9, #4
+   16ab0:	9208      	str	r2, [sp, #32]
+   16ab2:	44a0      	add	r8, r4
+   16ab4:	18a2      	adds	r2, r4, r2
+   16ab6:	9307      	str	r3, [sp, #28]
+   16ab8:	f8cd 9028 	str.w	r9, [sp, #40]	@ 0x28
+   16abc:	f24b 5328 	movw	r3, #46376	@ 0xb528
+   16ac0:	46ab      	mov	fp, r5
+   16ac2:	f2c0 032a 	movt	r3, #42	@ 0x2a
+   16ac6:	46a9      	mov	r9, r5
+   16ac8:	9206      	str	r2, [sp, #24]
+   16aca:	9309      	str	r3, [sp, #36]	@ 0x24
+   16acc:	e011      	b.n	16af2 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x186>
+   16ace:	6d52      	ldr	r2, [r2, #84]	@ 0x54
+   16ad0:	2a01      	cmp	r2, #1
+   16ad2:	f000 842b 	beq.w	1732c <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0x9c0>
+   16ad6:	2a02      	cmp	r2, #2
+   16ad8:	f000 8498 	beq.w	1740c <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xaa0>
+   16adc:	2a03      	cmp	r2, #3
+   16ade:	f000 86c7 	beq.w	17870 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xf04>
+   16ae2:	9b05      	ldr	r3, [sp, #20]
+   16ae4:	3701      	adds	r7, #1
+   16ae6:	42bb      	cmp	r3, r7
+   16ae8:	f340 84e4 	ble.w	174b4 <cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)+0xb48>
+   16aec:	f8d8 3000 	ldr.w	r3, [r8]
+   16af0:	6998      	ldr	r0, [r3, #24]
+   16af2:	f507 76e3 	add.w	r6, r7, #454	@ 0x1c6
+   16af6:	4651      	mov	r1, sl
+   16af8:	f850 c026 	ldr.w	ip, [r0, r6, lsl #2]
+   16afc:	4620      	mov	r0, r4
+   16afe:	f89c e04d 	ldrb.w	lr, [ip, #77]	@ 0x4d
+   16b02:	e9dc 2311 	ldrd	r2, r3, [ip, #68]	@ 0x44
+   16b06:	f8dc 5058 	ldr.w	r5, [ip, #88]	@ 0x58
+   16b0a:	f8cd e004 	str.w	lr, [sp, #4]
+   16b0e:	f89c c04c 	ldrb.w	ip, [ip, #76]	@ 0x4c
+   16b12:	f8cd c000 	str.w	ip, [sp]
+   16b16:	f7f7 ea78 	blx	e008 <cantomodule::CanHandler::analysisData(unsigned char const*, int, int, bool, bool)@plt>
+   16b1a:	f8d8 2000 	ldr.w	r2, [r8]
+   16b1e:	6992      	ldr	r2, [r2, #24]

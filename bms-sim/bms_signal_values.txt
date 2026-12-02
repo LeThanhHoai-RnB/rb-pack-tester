@@ -1,0 +1,51 @@
+0x125 0x125 (cycle 20ms)
+    AllowDischargeCurr       start=23  len=16 raw=1000
+0x126 0x126 (cycle 20ms)
+    AllowChargeCurr          start=23  len=16 raw=1000
+0x174 0x174 (cycle 20ms)
+    PackCur_MEAS             start=23  len=16 raw=32768
+0x176 0x176 (cycle 50ms)
+    HVPackVol_MEAS           start=23  len=16 raw=3450
+    HVLinkVol_MEAS           start=39  len=16 raw=3450
+0x177 0x177 (cycle 50ms)
+    HVBusVol                 start=23  len=16 raw=3450
+    FuseVol                  start=39  len=16 raw=0
+0x205 0x205 (cycle 20ms)
+    MinCellVol               start=36  len=13 raw=3300
+    MaxCellVol               start=52  len=13 raw=3350
+    CellNum                  start=23  len=8  raw=96
+0x206 0x206 (cycle 20ms)
+    MaxMinDiffCellVol        start=20  len=13 raw=0
+0x209 0x209 (cycle 20ms)
+    PwrLimit                 start=23  len=16 raw=0
+0x214 0x214 (cycle 50ms)
+    Display_SOC              start=21  len=10 raw=500
+0x215 0x215 (cycle 50ms)
+    BatBalance_ERR           start=12  len=1  raw=1
+    Balance_STS              start=13  len=1  raw=0
+    IGN_Sts                  start=14  len=1  raw=1
+    HWCrash_Sts              start=15  len=1  raw=0
+    HVIL_STS                 start=17  len=2  raw=0
+    HVOnOff_STS              start=19  len=2  raw=2
+    ERR_LEV                  start=23  len=4  raw=0
+    SocActual_EST            start=25  len=10 raw=500
+    Sys_STS                  start=29  len=4  raw=2
+    ISU_Status               start=31  len=2  raw=0
+    SOH                      start=47  len=8  raw=196
+    SOE                      start=55  len=8  raw=100
+    HV_Sts                   start=63  len=8  raw=3
+0x216 0x216 (cycle 50ms)
+    ChgCurrent_REQ           start=55  len=16 raw=1000
+    ChgVoltage_REQ           start=37  len=14 raw=3900
+0x218 0x218 (cycle 50ms)
+    DC_Charge_Req            start=20  len=1  raw=1
+    DC_Charge_input          start=16  len=1  raw=1
+    DC_ChargeRelay_Sts       start=23  len=3  raw=2
+0x245 0x245 (cycle 20ms)
+    MinCellTemp              start=31  len=8  raw=65
+    PackTemp                 start=47  len=8  raw=65
+    MaxCellTemp              start=55  len=8  raw=65
+0x5E0 0x5E0 (cycle 50ms)
+    CellVol1                 start=23  len=13 raw=3300
+    CellVol2                 start=39  len=13 raw=3350
+    CellVol3                 start=55  len=13 raw=3300

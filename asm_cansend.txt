@@ -1,0 +1,138 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0002a1d8 <cantomodule::Can::send(cantomodule::CanFrame const*)>:
+   2a1d8:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   2a1dc:	b090      	sub	sp, #64	@ 0x40
+   2a1de:	6846      	ldr	r6, [r0, #4]
+   2a1e0:	2e00      	cmp	r6, #0
+   2a1e2:	f2c0 80a8 	blt.w	2a336 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x15e>
+   2a1e6:	460c      	mov	r4, r1
+   2a1e8:	2900      	cmp	r1, #0
+   2a1ea:	f000 809e 	beq.w	2a32a <cantomodule::Can::send(cantomodule::CanFrame const*)+0x152>
+   2a1ee:	f8d1 3604 	ldr.w	r3, [r1, #1540]	@ 0x604
+   2a1f2:	3b01      	subs	r3, #1
+   2a1f4:	2b07      	cmp	r3, #7
+   2a1f6:	f200 8098 	bhi.w	2a32a <cantomodule::Can::send(cantomodule::CanFrame const*)+0x152>
+   2a1fa:	efc0 0050 	vmov.i32	q8, #0	@ 0x00000000
+   2a1fe:	f500 77f8 	add.w	r7, r0, #496	@ 0x1f0
+   2a202:	f500 78fc 	add.w	r8, r0, #504	@ 0x1f8
+   2a206:	3104      	adds	r1, #4
+   2a208:	4605      	mov	r5, r0
+   2a20a:	f947 0a0f 	vst1.8	{d16-d17}, [r7]
+   2a20e:	f851 3c04 	ldr.w	r3, [r1, #-4]
+   2a212:	ba1b      	rev	r3, r3
+   2a214:	f5b3 6f00 	cmp.w	r3, #2048	@ 0x800
+   2a218:	bf28      	it	cs
+   2a21a:	f043 4300 	orrcs.w	r3, r3, #2147483648	@ 0x80000000
+   2a21e:	f8c0 31f0 	str.w	r3, [r0, #496]	@ 0x1f0
+   2a222:	4640      	mov	r0, r8
+   2a224:	f8d1 2600 	ldr.w	r2, [r1, #1536]	@ 0x600
+   2a228:	f7e4 e952 	blx	e4d0 <memcpy@plt+0x4>
+   2a22c:	f8d4 3604 	ldr.w	r3, [r4, #1540]	@ 0x604
+   2a230:	4639      	mov	r1, r7
+   2a232:	4630      	mov	r0, r6
+   2a234:	f003 030f 	and.w	r3, r3, #15
+   2a238:	2210      	movs	r2, #16
+   2a23a:	f885 31f4 	strb.w	r3, [r5, #500]	@ 0x1f4
+   2a23e:	f7e3 efec 	blx	e218 <write@plt+0x4>
+   2a242:	2810      	cmp	r0, #16
+   2a244:	d00f      	beq.n	2a266 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x8e>
+   2a246:	2800      	cmp	r0, #0
+   2a248:	da72      	bge.n	2a330 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x158>
+   2a24a:	f7e4 edfc 	blx	ee44 <__errno_location@plt>
+   2a24e:	6803      	ldr	r3, [r0, #0]
+   2a250:	2b04      	cmp	r3, #4
+   2a252:	bf18      	it	ne
+   2a254:	2b0b      	cmpne	r3, #11
+   2a256:	bf0c      	ite	eq
+   2a258:	f06f 0003 	mvneq.w	r0, #3
+   2a25c:	f06f 0002 	mvnne.w	r0, #2
+   2a260:	b010      	add	sp, #64	@ 0x40
+   2a262:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   2a266:	f7e4 eaf4 	blx	e850 <cantomodule::Can::getCurrentTimeMillis()@plt>
+   2a26a:	f505 66a4 	add.w	r6, r5, #1312	@ 0x520
+   2a26e:	f8d5 31f0 	ldr.w	r3, [r5, #496]	@ 0x1f0
+   2a272:	2201      	movs	r2, #1
+   2a274:	4641      	mov	r1, r8
+   2a276:	f205 502e 	addw	r0, r5, #1326	@ 0x52e
+   2a27a:	f023 4360 	bic.w	r3, r3, #3758096384	@ 0xe0000000
+   2a27e:	ed86 0b00 	vstr	d0, [r6]
+   2a282:	f885 252c 	strb.w	r2, [r5, #1324]	@ 0x52c
+   2a286:	f8c5 3528 	str.w	r3, [r5, #1320]	@ 0x528
+   2a28a:	f895 21f4 	ldrb.w	r2, [r5, #500]	@ 0x1f4
+   2a28e:	f885 252d 	strb.w	r2, [r5, #1325]	@ 0x52d
+   2a292:	f7e4 e91e 	blx	e4d0 <memcpy@plt+0x4>
+   2a296:	4630      	mov	r0, r6
+   2a298:	f7e4 ea7c 	blx	e794 <cantomodule::SystemLog::addCanFrame(print::CanFrame*)@plt>
+   2a29c:	f895 054c 	ldrb.w	r0, [r5, #1356]	@ 0x54c
+   2a2a0:	2800      	cmp	r0, #0
+   2a2a2:	d0dd      	beq.n	2a260 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x88>
+   2a2a4:	ae02      	add	r6, sp, #8
+   2a2a6:	f644 55d3 	movw	r5, #19923	@ 0x4dd3
+   2a2aa:	f2c1 0562 	movt	r5, #4194	@ 0x1062
+   2a2ae:	4630      	mov	r0, r6
+   2a2b0:	f7e4 ea9c 	blx	e7ec <time@plt>
+   2a2b4:	2100      	movs	r1, #0
+   2a2b6:	a803      	add	r0, sp, #12
+   2a2b8:	f7e3 efd4 	blx	e264 <gettimeofday@plt>
+   2a2bc:	9b04      	ldr	r3, [sp, #16]
+   2a2be:	a905      	add	r1, sp, #20
+   2a2c0:	4630      	mov	r0, r6
+   2a2c2:	fb85 2503 	smull	r2, r5, r5, r3
+   2a2c6:	17db      	asrs	r3, r3, #31
+   2a2c8:	ebc3 15a5 	rsb	r5, r3, r5, asr #6
+   2a2cc:	f7e3 ec86 	blx	dbdc <localtime_r@plt>
+   2a2d0:	481a      	ldr	r0, [pc, #104]	@ (2a33c <cantomodule::Can::send(cantomodule::CanFrame const*)+0x164>)
+   2a2d2:	e9dd 3205 	ldrd	r3, r2, [sp, #20]
+   2a2d6:	9907      	ldr	r1, [sp, #28]
+   2a2d8:	4478      	add	r0, pc
+   2a2da:	9500      	str	r5, [sp, #0]
+   2a2dc:	f7e4 eb52 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   2a2e0:	f8d4 1604 	ldr.w	r1, [r4, #1540]	@ 0x604
+   2a2e4:	78e2      	ldrb	r2, [r4, #3]
+   2a2e6:	4816      	ldr	r0, [pc, #88]	@ (2a340 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x168>)
+   2a2e8:	78a3      	ldrb	r3, [r4, #2]
+   2a2ea:	4478      	add	r0, pc
+   2a2ec:	e9cd 2100 	strd	r2, r1, [sp]
+   2a2f0:	7862      	ldrb	r2, [r4, #1]
+   2a2f2:	7821      	ldrb	r1, [r4, #0]
+   2a2f4:	f7e4 eb46 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   2a2f8:	f8d4 3604 	ldr.w	r3, [r4, #1540]	@ 0x604
+   2a2fc:	2b00      	cmp	r3, #0
+   2a2fe:	dd0e      	ble.n	2a31e <cantomodule::Can::send(cantomodule::CanFrame const*)+0x146>
+   2a300:	4f10      	ldr	r7, [pc, #64]	@ (2a344 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x16c>)
+   2a302:	1ce6      	adds	r6, r4, #3
+   2a304:	447f      	add	r7, pc
+   2a306:	4635      	mov	r5, r6
+   2a308:	4638      	mov	r0, r7
+   2a30a:	f816 1f01 	ldrb.w	r1, [r6, #1]!
+   2a30e:	3d02      	subs	r5, #2
+   2a310:	f7e4 eb38 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   2a314:	f8d4 3604 	ldr.w	r3, [r4, #1540]	@ 0x604
+   2a318:	1b2d      	subs	r5, r5, r4
+   2a31a:	429d      	cmp	r5, r3
+   2a31c:	dbf3      	blt.n	2a306 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x12e>
+   2a31e:	480a      	ldr	r0, [pc, #40]	@ (2a348 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x170>)
+   2a320:	4478      	add	r0, pc
+   2a322:	f7e4 eb30 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   2a326:	2000      	movs	r0, #0
+   2a328:	e79a      	b.n	2a260 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x88>
+   2a32a:	f06f 0001 	mvn.w	r0, #1
+   2a32e:	e797      	b.n	2a260 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x88>
+   2a330:	f06f 0003 	mvn.w	r0, #3
+   2a334:	e794      	b.n	2a260 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x88>
+   2a336:	f04f 30ff 	mov.w	r0, #4294967295
+   2a33a:	e791      	b.n	2a260 <cantomodule::Can::send(cantomodule::CanFrame const*)+0x88>
+   2a33c:	000038d0 	.word	0x000038d0
+   2a340:	000008b2 	.word	0x000008b2
+   2a344:	000008b4 	.word	0x000008b4
+   2a348:	00001128 	.word	0x00001128
+
+0002a34c <cantomodule::Can::recv(cantomodule::CanFrame*)>:
+   2a34c:	6843      	ldr	r3, [r0, #4]
+   2a34e:	Address 0x2a34e is out of bounds.
+

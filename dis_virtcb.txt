@@ -1,0 +1,455 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+10000564 <VIRT_CAN1_RxCpltCallback>:
+10000564:	b538      	push	{r3, r4, r5, lr}
+10000566:	4a31      	ldr	r2, [pc, #196]	@ (1000062c <VIRT_CAN1_RxCpltCallback+0xc8>)
+10000568:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+1000056a:	2300      	movs	r3, #0
+1000056c:	f44f 1480 	mov.w	r4, #1048576	@ 0x100000
+10000570:	f44f 0000 	mov.w	r0, #8388608	@ 0x800000
+10000574:	e9c2 3404 	strd	r3, r4, [r2, #16]
+10000578:	e9c2 0307 	strd	r0, r3, [r2, #28]
+1000057c:	6093      	str	r3, [r2, #8]
+1000057e:	780b      	ldrb	r3, [r1, #0]
+10000580:	f013 0301 	ands.w	r3, r3, #1
+10000584:	d02a      	beq.n	100005dc <VIRT_CAN1_RxCpltCallback+0x78>
+10000586:	f44f 1000 	mov.w	r0, #2097152	@ 0x200000
+1000058a:	f44f 2370 	mov.w	r3, #983040	@ 0xf0000
+1000058e:	6190      	str	r0, [r2, #24]
+10000590:	60d3      	str	r3, [r2, #12]
+10000592:	790b      	ldrb	r3, [r1, #4]
+10000594:	78cd      	ldrb	r5, [r1, #3]
+10000596:	7888      	ldrb	r0, [r1, #2]
+10000598:	794c      	ldrb	r4, [r1, #5]
+1000059a:	021b      	lsls	r3, r3, #8
+1000059c:	ea43 4305 	orr.w	r3, r3, r5, lsl #16
+100005a0:	0600      	lsls	r0, r0, #24
+100005a2:	4323      	orrs	r3, r4
+100005a4:	f000 50f8 	and.w	r0, r0, #520093696	@ 0x1f000000
+100005a8:	4303      	orrs	r3, r0
+100005aa:	6013      	str	r3, [r2, #0]
+100005ac:	f8d1 0006 	ldr.w	r0, [r1, #6]
+100005b0:	4b1f      	ldr	r3, [pc, #124]	@ (10000630 <VIRT_CAN1_RxCpltCallback+0xcc>)
+100005b2:	f8d1 100a 	ldr.w	r1, [r1, #10]
+100005b6:	4d1f      	ldr	r5, [pc, #124]	@ (10000634 <VIRT_CAN1_RxCpltCallback+0xd0>)
+100005b8:	c303      	stmia	r3!, {r0, r1}
+100005ba:	2405      	movs	r4, #5
+100005bc:	4628      	mov	r0, r5
+100005be:	f004 f9a9 	bl	10004914 <HAL_FDCAN_GetTxFifoFreeLevel>
+100005c2:	4603      	mov	r3, r0
+100005c4:	2001      	movs	r0, #1
+100005c6:	b91b      	cbnz	r3, 100005d0 <VIRT_CAN1_RxCpltCallback+0x6c>
+100005c8:	f003 f98c 	bl	100038e4 <HAL_Delay>
+100005cc:	3c01      	subs	r4, #1
+100005ce:	d1f5      	bne.n	100005bc <VIRT_CAN1_RxCpltCallback+0x58>
+100005d0:	4c18      	ldr	r4, [pc, #96]	@ (10000634 <VIRT_CAN1_RxCpltCallback+0xd0>)
+100005d2:	4620      	mov	r0, r4
+100005d4:	f004 f99e 	bl	10004914 <HAL_FDCAN_GetTxFifoFreeLevel>
+100005d8:	b928      	cbnz	r0, 100005e6 <VIRT_CAN1_RxCpltCallback+0x82>
+100005da:	bd38      	pop	{r3, r4, r5, pc}
+100005dc:	f44f 2000 	mov.w	r0, #524288	@ 0x80000
+100005e0:	6193      	str	r3, [r2, #24]
+100005e2:	60d0      	str	r0, [r2, #12]
+100005e4:	e7d5      	b.n	10000592 <VIRT_CAN1_RxCpltCallback+0x2e>
+100005e6:	4a12      	ldr	r2, [pc, #72]	@ (10000630 <VIRT_CAN1_RxCpltCallback+0xcc>)
+100005e8:	4910      	ldr	r1, [pc, #64]	@ (1000062c <VIRT_CAN1_RxCpltCallback+0xc8>)
+100005ea:	4620      	mov	r0, r4
+100005ec:	f004 f85c 	bl	100046a8 <HAL_FDCAN_AddMessageToTxFifoQ>
+100005f0:	b180      	cbz	r0, 10000614 <VIRT_CAN1_RxCpltCallback+0xb0>
+100005f2:	f8d4 509c 	ldr.w	r5, [r4, #156]	@ 0x9c
+100005f6:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+100005fa:	f415 7500 	ands.w	r5, r5, #512	@ 0x200
+100005fe:	d00e      	beq.n	1000061e <VIRT_CAN1_RxCpltCallback+0xba>
+10000600:	480d      	ldr	r0, [pc, #52]	@ (10000638 <VIRT_CAN1_RxCpltCallback+0xd4>)
+10000602:	f009 feb7 	bl	1000a374 <iprintf>
+10000606:	f8d4 309c 	ldr.w	r3, [r4, #156]	@ 0x9c
+1000060a:	f423 7300 	bic.w	r3, r3, #512	@ 0x200
+1000060e:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+10000612:	bd38      	pop	{r3, r4, r5, pc}
+10000614:	4a09      	ldr	r2, [pc, #36]	@ (1000063c <VIRT_CAN1_RxCpltCallback+0xd8>)
+10000616:	6813      	ldr	r3, [r2, #0]
+10000618:	3301      	adds	r3, #1
+1000061a:	6013      	str	r3, [r2, #0]
+1000061c:	bd38      	pop	{r3, r4, r5, pc}
+1000061e:	4808      	ldr	r0, [pc, #32]	@ (10000640 <VIRT_CAN1_RxCpltCallback+0xdc>)
+10000620:	f009 fea8 	bl	1000a374 <iprintf>
+10000624:	f8c4 509c 	str.w	r5, [r4, #156]	@ 0x9c
+10000628:	bd38      	pop	{r3, r4, r5, pc}
+1000062a:	bf00      	nop
+1000062c:	10024a2c 	.word	0x10024a2c
+10000630:	100249ec 	.word	0x100249ec
+10000634:	100201f8 	.word	0x100201f8
+10000638:	1000adc0 	.word	0x1000adc0
+1000063c:	10036498 	.word	0x10036498
+10000640:	1000ae10 	.word	0x1000ae10
+
+10000644 <VIRT_CAN2_RxCpltCallback>:
+10000644:	b538      	push	{r3, r4, r5, lr}
+10000646:	4a31      	ldr	r2, [pc, #196]	@ (1000070c <VIRT_CAN2_RxCpltCallback+0xc8>)
+10000648:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+1000064a:	2300      	movs	r3, #0
+1000064c:	f44f 1480 	mov.w	r4, #1048576	@ 0x100000
+10000650:	f44f 0000 	mov.w	r0, #8388608	@ 0x800000
+10000654:	e9c2 3404 	strd	r3, r4, [r2, #16]
+10000658:	e9c2 0307 	strd	r0, r3, [r2, #28]
+1000065c:	6093      	str	r3, [r2, #8]
+1000065e:	780b      	ldrb	r3, [r1, #0]
+10000660:	f013 0301 	ands.w	r3, r3, #1
+10000664:	d02a      	beq.n	100006bc <VIRT_CAN2_RxCpltCallback+0x78>
+10000666:	f44f 1000 	mov.w	r0, #2097152	@ 0x200000
+1000066a:	f44f 2370 	mov.w	r3, #983040	@ 0xf0000
+1000066e:	6190      	str	r0, [r2, #24]
+10000670:	60d3      	str	r3, [r2, #12]
+10000672:	790b      	ldrb	r3, [r1, #4]
+10000674:	78cd      	ldrb	r5, [r1, #3]
+10000676:	7888      	ldrb	r0, [r1, #2]
+10000678:	794c      	ldrb	r4, [r1, #5]
+1000067a:	021b      	lsls	r3, r3, #8
+1000067c:	ea43 4305 	orr.w	r3, r3, r5, lsl #16
+10000680:	0600      	lsls	r0, r0, #24
+10000682:	4323      	orrs	r3, r4
+10000684:	f000 50f8 	and.w	r0, r0, #520093696	@ 0x1f000000
+10000688:	4303      	orrs	r3, r0
+1000068a:	6013      	str	r3, [r2, #0]
+1000068c:	f8d1 0006 	ldr.w	r0, [r1, #6]
+10000690:	4b1f      	ldr	r3, [pc, #124]	@ (10000710 <VIRT_CAN2_RxCpltCallback+0xcc>)
+10000692:	f8d1 100a 	ldr.w	r1, [r1, #10]
+10000696:	4d1f      	ldr	r5, [pc, #124]	@ (10000714 <VIRT_CAN2_RxCpltCallback+0xd0>)
+10000698:	c303      	stmia	r3!, {r0, r1}
+1000069a:	2405      	movs	r4, #5
+1000069c:	4628      	mov	r0, r5
+1000069e:	f004 f939 	bl	10004914 <HAL_FDCAN_GetTxFifoFreeLevel>
+100006a2:	4603      	mov	r3, r0
+100006a4:	2001      	movs	r0, #1
+100006a6:	b91b      	cbnz	r3, 100006b0 <VIRT_CAN2_RxCpltCallback+0x6c>
+100006a8:	f003 f91c 	bl	100038e4 <HAL_Delay>
+100006ac:	3c01      	subs	r4, #1
+100006ae:	d1f5      	bne.n	1000069c <VIRT_CAN2_RxCpltCallback+0x58>
+100006b0:	4c18      	ldr	r4, [pc, #96]	@ (10000714 <VIRT_CAN2_RxCpltCallback+0xd0>)
+100006b2:	4620      	mov	r0, r4
+100006b4:	f004 f92e 	bl	10004914 <HAL_FDCAN_GetTxFifoFreeLevel>
+100006b8:	b928      	cbnz	r0, 100006c6 <VIRT_CAN2_RxCpltCallback+0x82>
+100006ba:	bd38      	pop	{r3, r4, r5, pc}
+100006bc:	f44f 2000 	mov.w	r0, #524288	@ 0x80000
+100006c0:	6193      	str	r3, [r2, #24]
+100006c2:	60d0      	str	r0, [r2, #12]
+100006c4:	e7d5      	b.n	10000672 <VIRT_CAN2_RxCpltCallback+0x2e>
+100006c6:	4a12      	ldr	r2, [pc, #72]	@ (10000710 <VIRT_CAN2_RxCpltCallback+0xcc>)
+100006c8:	4910      	ldr	r1, [pc, #64]	@ (1000070c <VIRT_CAN2_RxCpltCallback+0xc8>)
+100006ca:	4620      	mov	r0, r4
+100006cc:	f003 ffec 	bl	100046a8 <HAL_FDCAN_AddMessageToTxFifoQ>
+100006d0:	b170      	cbz	r0, 100006f0 <VIRT_CAN2_RxCpltCallback+0xac>
+100006d2:	f8d4 509c 	ldr.w	r5, [r4, #156]	@ 0x9c
+100006d6:	f415 7500 	ands.w	r5, r5, #512	@ 0x200
+100006da:	d00e      	beq.n	100006fa <VIRT_CAN2_RxCpltCallback+0xb6>
+100006dc:	480e      	ldr	r0, [pc, #56]	@ (10000718 <VIRT_CAN2_RxCpltCallback+0xd4>)
+100006de:	f009 fecf 	bl	1000a480 <puts>
+100006e2:	f8d4 309c 	ldr.w	r3, [r4, #156]	@ 0x9c
+100006e6:	f423 7300 	bic.w	r3, r3, #512	@ 0x200
+100006ea:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+100006ee:	bd38      	pop	{r3, r4, r5, pc}
+100006f0:	4a0a      	ldr	r2, [pc, #40]	@ (1000071c <VIRT_CAN2_RxCpltCallback+0xd8>)
+100006f2:	6813      	ldr	r3, [r2, #0]
+100006f4:	3301      	adds	r3, #1
+100006f6:	6013      	str	r3, [r2, #0]
+100006f8:	bd38      	pop	{r3, r4, r5, pc}
+100006fa:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+100006fe:	4808      	ldr	r0, [pc, #32]	@ (10000720 <VIRT_CAN2_RxCpltCallback+0xdc>)
+10000700:	f009 fe38 	bl	1000a374 <iprintf>
+10000704:	f8c4 509c 	str.w	r5, [r4, #156]	@ 0x9c
+10000708:	bd38      	pop	{r3, r4, r5, pc}
+1000070a:	bf00      	nop
+1000070c:	10029104 	.word	0x10029104
+10000710:	100290c4 	.word	0x100290c4
+10000714:	10020298 	.word	0x10020298
+10000718:	1000ae44 	.word	0x1000ae44
+1000071c:	10036498 	.word	0x10036498
+10000720:	1000ae8c 	.word	0x1000ae8c
+
+10000724 <VIRT_SPI1_RxCpltCallback>:
+10000724:	b570      	push	{r4, r5, r6, lr}
+10000726:	f8b0 4048 	ldrh.w	r4, [r0, #72]	@ 0x48
+1000072a:	4b23      	ldr	r3, [pc, #140]	@ (100007b8 <VIRT_SPI1_RxCpltCallback+0x94>)
+1000072c:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+1000072e:	f240 12ff 	movw	r2, #511	@ 0x1ff
+10000732:	4294      	cmp	r4, r2
+10000734:	bf28      	it	cs
+10000736:	4614      	movcs	r4, r2
+10000738:	801c      	strh	r4, [r3, #0]
+1000073a:	780b      	ldrb	r3, [r1, #0]
+1000073c:	2b7e      	cmp	r3, #126	@ 0x7e
+1000073e:	d019      	beq.n	10000774 <VIRT_SPI1_RxCpltCallback+0x50>
+10000740:	4e1e      	ldr	r6, [pc, #120]	@ (100007bc <VIRT_SPI1_RxCpltCallback+0x98>)
+10000742:	8830      	ldrh	r0, [r6, #0]
+10000744:	1905      	adds	r5, r0, r4
+10000746:	f5b5 6f96 	cmp.w	r5, #1200	@ 0x4b0
+1000074a:	dc25      	bgt.n	10000798 <VIRT_SPI1_RxCpltCallback+0x74>
+1000074c:	4622      	mov	r2, r4
+1000074e:	4c1c      	ldr	r4, [pc, #112]	@ (100007c0 <VIRT_SPI1_RxCpltCallback+0x9c>)
+10000750:	4420      	add	r0, r4
+10000752:	f009 fa15 	bl	10009b80 <memcpy>
+10000756:	b2aa      	uxth	r2, r5
+10000758:	f5b2 6f96 	cmp.w	r2, #1200	@ 0x4b0
+1000075c:	8032      	strh	r2, [r6, #0]
+1000075e:	d000      	beq.n	10000762 <VIRT_SPI1_RxCpltCallback+0x3e>
+10000760:	bd70      	pop	{r4, r5, r6, pc}
+10000762:	4818      	ldr	r0, [pc, #96]	@ (100007c4 <VIRT_SPI1_RxCpltCallback+0xa0>)
+10000764:	4621      	mov	r1, r4
+10000766:	f009 fa0b 	bl	10009b80 <memcpy>
+1000076a:	4a17      	ldr	r2, [pc, #92]	@ (100007c8 <VIRT_SPI1_RxCpltCallback+0xa4>)
+1000076c:	7813      	ldrb	r3, [r2, #0]
+1000076e:	3301      	adds	r3, #1
+10000770:	7013      	strb	r3, [r2, #0]
+10000772:	bd70      	pop	{r4, r5, r6, pc}
+10000774:	784b      	ldrb	r3, [r1, #1]
+10000776:	2b40      	cmp	r3, #64	@ 0x40
+10000778:	d1e2      	bne.n	10000740 <VIRT_SPI1_RxCpltCallback+0x1c>
+1000077a:	4605      	mov	r5, r0
+1000077c:	2100      	movs	r1, #0
+1000077e:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+10000782:	480f      	ldr	r0, [pc, #60]	@ (100007c0 <VIRT_SPI1_RxCpltCallback+0x9c>)
+10000784:	f009 fa0a 	bl	10009b9c <memset>
+10000788:	6c69      	ldr	r1, [r5, #68]	@ 0x44
+1000078a:	480d      	ldr	r0, [pc, #52]	@ (100007c0 <VIRT_SPI1_RxCpltCallback+0x9c>)
+1000078c:	4622      	mov	r2, r4
+1000078e:	f009 f9f7 	bl	10009b80 <memcpy>
+10000792:	4b0a      	ldr	r3, [pc, #40]	@ (100007bc <VIRT_SPI1_RxCpltCallback+0x98>)
+10000794:	801c      	strh	r4, [r3, #0]
+10000796:	bd70      	pop	{r4, r5, r6, pc}
+10000798:	490c      	ldr	r1, [pc, #48]	@ (100007cc <VIRT_SPI1_RxCpltCallback+0xa8>)
+1000079a:	480d      	ldr	r0, [pc, #52]	@ (100007d0 <VIRT_SPI1_RxCpltCallback+0xac>)
+1000079c:	f240 72fa 	movw	r2, #2042	@ 0x7fa
+100007a0:	f009 fde8 	bl	1000a374 <iprintf>
+100007a4:	4806      	ldr	r0, [pc, #24]	@ (100007c0 <VIRT_SPI1_RxCpltCallback+0x9c>)
+100007a6:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+100007aa:	2100      	movs	r1, #0
+100007ac:	f009 f9f6 	bl	10009b9c <memset>
+100007b0:	2300      	movs	r3, #0
+100007b2:	8033      	strh	r3, [r6, #0]
+100007b4:	bd70      	pop	{r4, r5, r6, pc}
+100007b6:	bf00      	nop
+100007b8:	100371a0 	.word	0x100371a0
+100007bc:	1002c034 	.word	0x1002c034
+100007c0:	1002bb84 	.word	0x1002bb84
+100007c4:	1002c038 	.word	0x1002c038
+100007c8:	1002c4e8 	.word	0x1002c4e8
+100007cc:	1000aec0 	.word	0x1000aec0
+100007d0:	1000aed4 	.word	0x1000aed4
+
+100007d4 <VIRT_SPI2_RxCpltCallback>:
+100007d4:	b570      	push	{r4, r5, r6, lr}
+100007d6:	f8b0 4048 	ldrh.w	r4, [r0, #72]	@ 0x48
+100007da:	4b23      	ldr	r3, [pc, #140]	@ (10000868 <VIRT_SPI2_RxCpltCallback+0x94>)
+100007dc:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+100007de:	f240 12ff 	movw	r2, #511	@ 0x1ff
+100007e2:	4294      	cmp	r4, r2
+100007e4:	bf28      	it	cs
+100007e6:	4614      	movcs	r4, r2
+100007e8:	801c      	strh	r4, [r3, #0]
+100007ea:	780b      	ldrb	r3, [r1, #0]
+100007ec:	2b7e      	cmp	r3, #126	@ 0x7e
+100007ee:	d019      	beq.n	10000824 <VIRT_SPI2_RxCpltCallback+0x50>
+100007f0:	4e1e      	ldr	r6, [pc, #120]	@ (1000086c <VIRT_SPI2_RxCpltCallback+0x98>)
+100007f2:	8830      	ldrh	r0, [r6, #0]
+100007f4:	1905      	adds	r5, r0, r4
+100007f6:	f5b5 6f96 	cmp.w	r5, #1200	@ 0x4b0
+100007fa:	dc25      	bgt.n	10000848 <VIRT_SPI2_RxCpltCallback+0x74>
+100007fc:	4622      	mov	r2, r4
+100007fe:	4c1c      	ldr	r4, [pc, #112]	@ (10000870 <VIRT_SPI2_RxCpltCallback+0x9c>)
+10000800:	4420      	add	r0, r4
+10000802:	f009 f9bd 	bl	10009b80 <memcpy>
+10000806:	b2aa      	uxth	r2, r5
+10000808:	f5b2 6f96 	cmp.w	r2, #1200	@ 0x4b0
+1000080c:	8032      	strh	r2, [r6, #0]
+1000080e:	d000      	beq.n	10000812 <VIRT_SPI2_RxCpltCallback+0x3e>
+10000810:	bd70      	pop	{r4, r5, r6, pc}
+10000812:	4818      	ldr	r0, [pc, #96]	@ (10000874 <VIRT_SPI2_RxCpltCallback+0xa0>)
+10000814:	4621      	mov	r1, r4
+10000816:	f009 f9b3 	bl	10009b80 <memcpy>
+1000081a:	4a17      	ldr	r2, [pc, #92]	@ (10000878 <VIRT_SPI2_RxCpltCallback+0xa4>)
+1000081c:	7813      	ldrb	r3, [r2, #0]
+1000081e:	3301      	adds	r3, #1
+10000820:	7013      	strb	r3, [r2, #0]
+10000822:	bd70      	pop	{r4, r5, r6, pc}
+10000824:	784b      	ldrb	r3, [r1, #1]
+10000826:	2b40      	cmp	r3, #64	@ 0x40
+10000828:	d1e2      	bne.n	100007f0 <VIRT_SPI2_RxCpltCallback+0x1c>
+1000082a:	4605      	mov	r5, r0
+1000082c:	2100      	movs	r1, #0
+1000082e:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+10000832:	480f      	ldr	r0, [pc, #60]	@ (10000870 <VIRT_SPI2_RxCpltCallback+0x9c>)
+10000834:	f009 f9b2 	bl	10009b9c <memset>
+10000838:	6c69      	ldr	r1, [r5, #68]	@ 0x44
+1000083a:	480d      	ldr	r0, [pc, #52]	@ (10000870 <VIRT_SPI2_RxCpltCallback+0x9c>)
+1000083c:	4622      	mov	r2, r4
+1000083e:	f009 f99f 	bl	10009b80 <memcpy>
+10000842:	4b0a      	ldr	r3, [pc, #40]	@ (1000086c <VIRT_SPI2_RxCpltCallback+0x98>)
+10000844:	801c      	strh	r4, [r3, #0]
+10000846:	bd70      	pop	{r4, r5, r6, pc}
+10000848:	490c      	ldr	r1, [pc, #48]	@ (1000087c <VIRT_SPI2_RxCpltCallback+0xa8>)
+1000084a:	480d      	ldr	r0, [pc, #52]	@ (10000880 <VIRT_SPI2_RxCpltCallback+0xac>)
+1000084c:	f640 0224 	movw	r2, #2084	@ 0x824
+10000850:	f009 fd90 	bl	1000a374 <iprintf>
+10000854:	4806      	ldr	r0, [pc, #24]	@ (10000870 <VIRT_SPI2_RxCpltCallback+0x9c>)
+10000856:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+1000085a:	2100      	movs	r1, #0
+1000085c:	f009 f99e 	bl	10009b9c <memset>
+10000860:	2300      	movs	r3, #0
+10000862:	8033      	strh	r3, [r6, #0]
+10000864:	bd70      	pop	{r4, r5, r6, pc}
+10000866:	bf00      	nop
+10000868:	100371f4 	.word	0x100371f4
+1000086c:	1002f3d8 	.word	0x1002f3d8
+10000870:	1002ef28 	.word	0x1002ef28
+10000874:	1002f3dc 	.word	0x1002f3dc
+10000878:	1002f88c 	.word	0x1002f88c
+1000087c:	1000aec0 	.word	0x1000aec0
+10000880:	1000aed4 	.word	0x1000aed4
+
+10000884 <VIRT_SPI3_RxCpltCallback>:
+10000884:	b570      	push	{r4, r5, r6, lr}
+10000886:	f8b0 4048 	ldrh.w	r4, [r0, #72]	@ 0x48
+1000088a:	4b23      	ldr	r3, [pc, #140]	@ (10000918 <VIRT_SPI3_RxCpltCallback+0x94>)
+1000088c:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+1000088e:	f240 12ff 	movw	r2, #511	@ 0x1ff
+10000892:	4294      	cmp	r4, r2
+10000894:	bf28      	it	cs
+10000896:	4614      	movcs	r4, r2
+10000898:	801c      	strh	r4, [r3, #0]
+1000089a:	780b      	ldrb	r3, [r1, #0]
+1000089c:	2b7e      	cmp	r3, #126	@ 0x7e
+1000089e:	d019      	beq.n	100008d4 <VIRT_SPI3_RxCpltCallback+0x50>
+100008a0:	4e1e      	ldr	r6, [pc, #120]	@ (1000091c <VIRT_SPI3_RxCpltCallback+0x98>)
+100008a2:	8830      	ldrh	r0, [r6, #0]
+100008a4:	1905      	adds	r5, r0, r4
+100008a6:	f5b5 6f96 	cmp.w	r5, #1200	@ 0x4b0
+100008aa:	dc25      	bgt.n	100008f8 <VIRT_SPI3_RxCpltCallback+0x74>
+100008ac:	4622      	mov	r2, r4
+100008ae:	4c1c      	ldr	r4, [pc, #112]	@ (10000920 <VIRT_SPI3_RxCpltCallback+0x9c>)
+100008b0:	4420      	add	r0, r4
+100008b2:	f009 f965 	bl	10009b80 <memcpy>
+100008b6:	b2aa      	uxth	r2, r5
+100008b8:	f5b2 6f96 	cmp.w	r2, #1200	@ 0x4b0
+100008bc:	8032      	strh	r2, [r6, #0]
+100008be:	d000      	beq.n	100008c2 <VIRT_SPI3_RxCpltCallback+0x3e>
+100008c0:	bd70      	pop	{r4, r5, r6, pc}
+100008c2:	4818      	ldr	r0, [pc, #96]	@ (10000924 <VIRT_SPI3_RxCpltCallback+0xa0>)
+100008c4:	4621      	mov	r1, r4
+100008c6:	f009 f95b 	bl	10009b80 <memcpy>
+100008ca:	4a17      	ldr	r2, [pc, #92]	@ (10000928 <VIRT_SPI3_RxCpltCallback+0xa4>)
+100008cc:	7813      	ldrb	r3, [r2, #0]
+100008ce:	3301      	adds	r3, #1
+100008d0:	7013      	strb	r3, [r2, #0]
+100008d2:	bd70      	pop	{r4, r5, r6, pc}
+100008d4:	784b      	ldrb	r3, [r1, #1]
+100008d6:	2b40      	cmp	r3, #64	@ 0x40
+100008d8:	d1e2      	bne.n	100008a0 <VIRT_SPI3_RxCpltCallback+0x1c>
+100008da:	4605      	mov	r5, r0
+100008dc:	2100      	movs	r1, #0
+100008de:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+100008e2:	480f      	ldr	r0, [pc, #60]	@ (10000920 <VIRT_SPI3_RxCpltCallback+0x9c>)
+100008e4:	f009 f95a 	bl	10009b9c <memset>
+100008e8:	6c69      	ldr	r1, [r5, #68]	@ 0x44
+100008ea:	480d      	ldr	r0, [pc, #52]	@ (10000920 <VIRT_SPI3_RxCpltCallback+0x9c>)
+100008ec:	4622      	mov	r2, r4
+100008ee:	f009 f947 	bl	10009b80 <memcpy>
+100008f2:	4b0a      	ldr	r3, [pc, #40]	@ (1000091c <VIRT_SPI3_RxCpltCallback+0x98>)
+100008f4:	801c      	strh	r4, [r3, #0]
+100008f6:	bd70      	pop	{r4, r5, r6, pc}
+100008f8:	490c      	ldr	r1, [pc, #48]	@ (1000092c <VIRT_SPI3_RxCpltCallback+0xa8>)
+100008fa:	480d      	ldr	r0, [pc, #52]	@ (10000930 <VIRT_SPI3_RxCpltCallback+0xac>)
+100008fc:	f640 024e 	movw	r2, #2126	@ 0x84e
+10000900:	f009 fd38 	bl	1000a374 <iprintf>
+10000904:	4806      	ldr	r0, [pc, #24]	@ (10000920 <VIRT_SPI3_RxCpltCallback+0x9c>)
+10000906:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+1000090a:	2100      	movs	r1, #0
+1000090c:	f009 f946 	bl	10009b9c <memset>
+10000910:	2300      	movs	r3, #0
+10000912:	8033      	strh	r3, [r6, #0]
+10000914:	bd70      	pop	{r4, r5, r6, pc}
+10000916:	bf00      	nop
+10000918:	10037248 	.word	0x10037248
+1000091c:	1003277c 	.word	0x1003277c
+10000920:	100322cc 	.word	0x100322cc
+10000924:	10032780 	.word	0x10032780
+10000928:	10032c30 	.word	0x10032c30
+1000092c:	1000aec0 	.word	0x1000aec0
+10000930:	1000aed4 	.word	0x1000aed4
+
+10000934 <VIRT_SPI4_RxCpltCallback>:
+10000934:	b570      	push	{r4, r5, r6, lr}
+10000936:	f8b0 4048 	ldrh.w	r4, [r0, #72]	@ 0x48
+1000093a:	4b23      	ldr	r3, [pc, #140]	@ (100009c8 <VIRT_SPI4_RxCpltCallback+0x94>)
+1000093c:	6c41      	ldr	r1, [r0, #68]	@ 0x44
+1000093e:	f240 12ff 	movw	r2, #511	@ 0x1ff
+10000942:	4294      	cmp	r4, r2
+10000944:	bf28      	it	cs
+10000946:	4614      	movcs	r4, r2
+10000948:	801c      	strh	r4, [r3, #0]
+1000094a:	780b      	ldrb	r3, [r1, #0]
+1000094c:	2b7e      	cmp	r3, #126	@ 0x7e
+1000094e:	d019      	beq.n	10000984 <VIRT_SPI4_RxCpltCallback+0x50>
+10000950:	4e1e      	ldr	r6, [pc, #120]	@ (100009cc <VIRT_SPI4_RxCpltCallback+0x98>)
+10000952:	8830      	ldrh	r0, [r6, #0]
+10000954:	1905      	adds	r5, r0, r4
+10000956:	f5b5 6f96 	cmp.w	r5, #1200	@ 0x4b0
+1000095a:	dc25      	bgt.n	100009a8 <VIRT_SPI4_RxCpltCallback+0x74>
+1000095c:	4622      	mov	r2, r4
+1000095e:	4c1c      	ldr	r4, [pc, #112]	@ (100009d0 <VIRT_SPI4_RxCpltCallback+0x9c>)
+10000960:	4420      	add	r0, r4
+10000962:	f009 f90d 	bl	10009b80 <memcpy>
+10000966:	b2aa      	uxth	r2, r5
+10000968:	f5b2 6f96 	cmp.w	r2, #1200	@ 0x4b0
+1000096c:	8032      	strh	r2, [r6, #0]
+1000096e:	d000      	beq.n	10000972 <VIRT_SPI4_RxCpltCallback+0x3e>
+10000970:	bd70      	pop	{r4, r5, r6, pc}
+10000972:	4818      	ldr	r0, [pc, #96]	@ (100009d4 <VIRT_SPI4_RxCpltCallback+0xa0>)
+10000974:	4621      	mov	r1, r4
+10000976:	f009 f903 	bl	10009b80 <memcpy>
+1000097a:	4a17      	ldr	r2, [pc, #92]	@ (100009d8 <VIRT_SPI4_RxCpltCallback+0xa4>)
+1000097c:	7813      	ldrb	r3, [r2, #0]
+1000097e:	3301      	adds	r3, #1
+10000980:	7013      	strb	r3, [r2, #0]
+10000982:	bd70      	pop	{r4, r5, r6, pc}
+10000984:	784b      	ldrb	r3, [r1, #1]
+10000986:	2b40      	cmp	r3, #64	@ 0x40
+10000988:	d1e2      	bne.n	10000950 <VIRT_SPI4_RxCpltCallback+0x1c>
+1000098a:	4605      	mov	r5, r0
+1000098c:	2100      	movs	r1, #0
+1000098e:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+10000992:	480f      	ldr	r0, [pc, #60]	@ (100009d0 <VIRT_SPI4_RxCpltCallback+0x9c>)
+10000994:	f009 f902 	bl	10009b9c <memset>
+10000998:	6c69      	ldr	r1, [r5, #68]	@ 0x44
+1000099a:	480d      	ldr	r0, [pc, #52]	@ (100009d0 <VIRT_SPI4_RxCpltCallback+0x9c>)
+1000099c:	4622      	mov	r2, r4
+1000099e:	f009 f8ef 	bl	10009b80 <memcpy>
+100009a2:	4b0a      	ldr	r3, [pc, #40]	@ (100009cc <VIRT_SPI4_RxCpltCallback+0x98>)
+100009a4:	801c      	strh	r4, [r3, #0]
+100009a6:	bd70      	pop	{r4, r5, r6, pc}
+100009a8:	490c      	ldr	r1, [pc, #48]	@ (100009dc <VIRT_SPI4_RxCpltCallback+0xa8>)
+100009aa:	480d      	ldr	r0, [pc, #52]	@ (100009e0 <VIRT_SPI4_RxCpltCallback+0xac>)
+100009ac:	f640 0273 	movw	r2, #2163	@ 0x873
+100009b0:	f009 fce0 	bl	1000a374 <iprintf>
+100009b4:	4806      	ldr	r0, [pc, #24]	@ (100009d0 <VIRT_SPI4_RxCpltCallback+0x9c>)
+100009b6:	f44f 6296 	mov.w	r2, #1200	@ 0x4b0
+100009ba:	2100      	movs	r1, #0
+100009bc:	f009 f8ee 	bl	10009b9c <memset>
+100009c0:	2300      	movs	r3, #0
+100009c2:	8033      	strh	r3, [r6, #0]
+100009c4:	bd70      	pop	{r4, r5, r6, pc}
+100009c6:	bf00      	nop
+100009c8:	1003729c 	.word	0x1003729c
+100009cc:	10035b20 	.word	0x10035b20
+100009d0:	10035670 	.word	0x10035670
+100009d4:	10035b24 	.word	0x10035b24
+100009d8:	10035fd4 	.word	0x10035fd4
+100009dc:	1000aec0 	.word	0x1000aec0
+100009e0:	1000aed4 	.word	0x1000aed4
+
+100009e4 <__io_putchar>:
+100009e4:	4770      	bx	lr
+100009e6:	bf00      	nop

@@ -1,0 +1,20 @@
+﻿
+0000fab8 T cantomodule::CanHandler::addMsgBuffer(int, int, cantomodule::CanFrame const*)
+00016898 T cantomodule::CanHandler::setParallelFromCan(int, cantomodule::CanFrame const*)
+0000f780 T cantomodule::CanHandler::send(cantomodule::CanFrame const*, int)
+0001696c T cantomodule::CanHandler::process(cantomodule::CanFrame const*, int)
+0000fc84 T cantomodule::CanHandler::debugMsg(int, cantomodule::CanFrame const*)
+0002981c T cantomodule::DcPassthroughData::getCanFrameData(CanFrame_tag*)
+00029c74 T cantomodule::PassthroughHandle::canFrameDataIn(CanFrame_tag*)
+00029cac T cantomodule::PassthroughHandle::canFrameDataOut(CanFrame_tag*)
+00029be4 T cantomodule::PassthroughHandle::initCanFrameData()
+00029c58 T cantomodule::PassthroughHandle::isCanFrameDataFull()
+00029c48 T cantomodule::PassthroughHandle::isCanFrameDataEmpty()
+00029d7c T cantomodule::PassthroughHandle::process(cantomodule::CanFrame const*)
+0002a34c T cantomodule::Can::recv(cantomodule::CanFrame*)
+0002a1d8 T cantomodule::Can::send(cantomodule::CanFrame const*)
+0002a630 T cantomodule::Can::sendEx(cantomodule::CanFrame const*)
+00027abc T cantomodule::Update::receiveProcess(cantomodule::CanFrame const*)
+000292a4 T cantomodule::SystemLog::addCanFrame(print::CanFrame*)
+
+

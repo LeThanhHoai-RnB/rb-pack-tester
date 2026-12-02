@@ -1,0 +1,211 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan_tt30.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00004ae8 <tt30::Tt30canHandler::sendFramePF00()>:
+    4ae8:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    4aec:	f500 39dc 	add.w	r9, r0, #112640	@ 0x1b800
+    4af0:	ed2d 8b02 	vpush	{d8}
+    4af4:	4605      	mov	r5, r0
+    4af6:	f8d0 113c 	ldr.w	r1, [r0, #316]	@ 0x13c
+    4afa:	2200      	movs	r2, #0
+    4afc:	f8d9 0194 	ldr.w	r0, [r9, #404]	@ 0x194
+    4b00:	4614      	mov	r4, r2
+    4b02:	eeb2 8a04 	vmov.f32	s16, #36	@ 0x41200000  10.0
+    4b06:	f04f 0801 	mov.w	r8, #1
+    4b0a:	b083      	sub	sp, #12
+    4b0c:	f509 77ca 	add.w	r7, r9, #404	@ 0x194
+    4b10:	6806      	ldr	r6, [r0, #0]
+    4b12:	f10d 0a04 	add.w	sl, sp, #4
+    4b16:	4653      	mov	r3, sl
+    4b18:	6936      	ldr	r6, [r6, #16]
+    4b1a:	47b0      	blx	r6
+    4b1c:	eddd 7a01 	vldr	s15, [sp, #4]
+    4b20:	4653      	mov	r3, sl
+    4b22:	f8d5 113c 	ldr.w	r1, [r5, #316]	@ 0x13c
+    4b26:	2202      	movs	r2, #2
+    4b28:	4626      	mov	r6, r4
+    4b2a:	ee67 7a88 	vmul.f32	s15, s15, s16
+    4b2e:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4b32:	ee17 0a90 	vmov	r0, s15
+    4b36:	f8a5 0148 	strh.w	r0, [r5, #328]	@ 0x148
+    4b3a:	f8d9 0194 	ldr.w	r0, [r9, #404]	@ 0x194
+    4b3e:	f8d0 c000 	ldr.w	ip, [r0]
+    4b42:	f8dc b010 	ldr.w	fp, [ip, #16]
+    4b46:	47d8      	blx	fp
+    4b48:	eddd 7a01 	vldr	s15, [sp, #4]
+    4b4c:	4653      	mov	r3, sl
+    4b4e:	f8d5 113c 	ldr.w	r1, [r5, #316]	@ 0x13c
+    4b52:	2217      	movs	r2, #23
+    4b54:	ee67 7a88 	vmul.f32	s15, s15, s16
+    4b58:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4b5c:	ee17 0a90 	vmov	r0, s15
+    4b60:	f8a5 014a 	strh.w	r0, [r5, #330]	@ 0x14a
+    4b64:	f8d9 0194 	ldr.w	r0, [r9, #404]	@ 0x194
+    4b68:	f8d0 c000 	ldr.w	ip, [r0]
+    4b6c:	f8dc a010 	ldr.w	sl, [ip, #16]
+    4b70:	47d0      	blx	sl
+    4b72:	eddd 7a01 	vldr	s15, [sp, #4]
+    4b76:	f8d5 113c 	ldr.w	r1, [r5, #316]	@ 0x13c
+    4b7a:	4642      	mov	r2, r8
+    4b7c:	ee67 7a88 	vmul.f32	s15, s15, s16
+    4b80:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4b84:	ee17 3a90 	vmov	r3, s15
+    4b88:	f8a5 314c 	strh.w	r3, [r5, #332]	@ 0x14c
+    4b8c:	f8d9 0194 	ldr.w	r0, [r9, #404]	@ 0x194
+    4b90:	6803      	ldr	r3, [r0, #0]
+    4b92:	695b      	ldr	r3, [r3, #20]
+    4b94:	4798      	blx	r3
+    4b96:	f885 014e 	strb.w	r0, [r5, #334]	@ 0x14e
+    4b9a:	e000      	b.n	4b9e <tt30::Tt30canHandler::sendFramePF00()+0xb6>
+    4b9c:	3401      	adds	r4, #1
+    4b9e:	2c02      	cmp	r4, #2
+    4ba0:	4622      	mov	r2, r4
+    4ba2:	d0fb      	beq.n	4b9c <tt30::Tt30canHandler::sendFramePF00()+0xb4>
+    4ba4:	6838      	ldr	r0, [r7, #0]
+    4ba6:	f8d5 113c 	ldr.w	r1, [r5, #316]	@ 0x13c
+    4baa:	6803      	ldr	r3, [r0, #0]
+    4bac:	699b      	ldr	r3, [r3, #24]
+    4bae:	4798      	blx	r3
+    4bb0:	fa08 f304 	lsl.w	r3, r8, r4
+    4bb4:	2800      	cmp	r0, #0
+    4bb6:	bfc8      	it	gt
+    4bb8:	431e      	orrgt	r6, r3
+    4bba:	2c07      	cmp	r4, #7
+    4bbc:	d1ee      	bne.n	4b9c <tt30::Tt30canHandler::sendFramePF00()+0xb4>
+    4bbe:	f505 71a2 	add.w	r1, r5, #324	@ 0x144
+    4bc2:	4628      	mov	r0, r5
+    4bc4:	f885 614f 	strb.w	r6, [r5, #335]	@ 0x14f
+    4bc8:	f7fe ee2a 	blx	3820 <tt30::Tt30canHandler::send(tt30::CanFrame const*)@plt+0x4>
+    4bcc:	b003      	add	sp, #12
+    4bce:	ecbd 8b02 	vpop	{d8}
+    4bd2:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    4bd6:	bf00      	nop
+
+00004bd8 <tt30::Tt30canHandler::sendFramePF03()>:
+    4bd8:	b5f0      	push	{r4, r5, r6, r7, lr}
+    4bda:	f500 36dc 	add.w	r6, r0, #112640	@ 0x1b800
+    4bde:	f8d0 113c 	ldr.w	r1, [r0, #316]	@ 0x13c
+    4be2:	4604      	mov	r4, r0
+    4be4:	f8d6 0194 	ldr.w	r0, [r6, #404]	@ 0x194
+    4be8:	b083      	sub	sp, #12
+    4bea:	ad01      	add	r5, sp, #4
+    4bec:	220f      	movs	r2, #15
+    4bee:	6807      	ldr	r7, [r0, #0]
+    4bf0:	462b      	mov	r3, r5
+    4bf2:	693f      	ldr	r7, [r7, #16]
+    4bf4:	47b8      	blx	r7
+    4bf6:	b960      	cbnz	r0, 4c12 <tt30::Tt30canHandler::sendFramePF03()+0x3a>
+    4bf8:	ed9f 7a21 	vldr	s14, [pc, #132]	@ 4c80 <tt30::Tt30canHandler::sendFramePF03()+0xa8>
+    4bfc:	f504 539b 	add.w	r3, r4, #4960	@ 0x1360
+    4c00:	eddd 7a01 	vldr	s15, [sp, #4]
+    4c04:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4c08:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4c0c:	ee17 2a90 	vmov	r2, s15
+    4c10:	801a      	strh	r2, [r3, #0]
+    4c12:	f8d6 0194 	ldr.w	r0, [r6, #404]	@ 0x194
+    4c16:	462b      	mov	r3, r5
+    4c18:	f8d4 113c 	ldr.w	r1, [r4, #316]	@ 0x13c
+    4c1c:	220d      	movs	r2, #13
+    4c1e:	6807      	ldr	r7, [r0, #0]
+    4c20:	693f      	ldr	r7, [r7, #16]
+    4c22:	47b8      	blx	r7
+    4c24:	b960      	cbnz	r0, 4c40 <tt30::Tt30canHandler::sendFramePF03()+0x68>
+    4c26:	ed9f 7a16 	vldr	s14, [pc, #88]	@ 4c80 <tt30::Tt30canHandler::sendFramePF03()+0xa8>
+    4c2a:	f241 3362 	movw	r3, #4962	@ 0x1362
+    4c2e:	eddd 7a01 	vldr	s15, [sp, #4]
+    4c32:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4c36:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4c3a:	ee17 2a90 	vmov	r2, s15
+    4c3e:	52e2      	strh	r2, [r4, r3]
+    4c40:	f8d6 0194 	ldr.w	r0, [r6, #404]	@ 0x194
+    4c44:	462b      	mov	r3, r5
+    4c46:	f8d4 113c 	ldr.w	r1, [r4, #316]	@ 0x13c
+    4c4a:	220e      	movs	r2, #14
+    4c4c:	6805      	ldr	r5, [r0, #0]
+    4c4e:	692d      	ldr	r5, [r5, #16]
+    4c50:	47a8      	blx	r5
+    4c52:	b960      	cbnz	r0, 4c6e <tt30::Tt30canHandler::sendFramePF03()+0x96>
+    4c54:	ed9f 7a0a 	vldr	s14, [pc, #40]	@ 4c80 <tt30::Tt30canHandler::sendFramePF03()+0xa8>
+    4c58:	f241 3364 	movw	r3, #4964	@ 0x1364
+    4c5c:	eddd 7a01 	vldr	s15, [sp, #4]
+    4c60:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4c64:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4c68:	ee17 2a90 	vmov	r2, s15
+    4c6c:	52e2      	strh	r2, [r4, r3]
+    4c6e:	f504 519a 	add.w	r1, r4, #4928	@ 0x1340
+    4c72:	4620      	mov	r0, r4
+    4c74:	311c      	adds	r1, #28
+    4c76:	f7fe edd4 	blx	3820 <tt30::Tt30canHandler::send(tt30::CanFrame const*)@plt+0x4>
+    4c7a:	b003      	add	sp, #12
+    4c7c:	bdf0      	pop	{r4, r5, r6, r7, pc}
+    4c7e:	bf00      	nop
+    4c80:	42c80000 	.word	0x42c80000
+
+00004c84 <tt30::Tt30canHandler::sendFramePF04()>:
+    4c84:	b5f0      	push	{r4, r5, r6, r7, lr}
+    4c86:	f500 35dc 	add.w	r5, r0, #112640	@ 0x1b800
+    4c8a:	f8d0 113c 	ldr.w	r1, [r0, #316]	@ 0x13c
+    4c8e:	4604      	mov	r4, r0
+    4c90:	f8d5 0194 	ldr.w	r0, [r5, #404]	@ 0x194
+    4c94:	b083      	sub	sp, #12
+    4c96:	ae01      	add	r6, sp, #4
+    4c98:	2212      	movs	r2, #18
+    4c9a:	6807      	ldr	r7, [r0, #0]
+    4c9c:	4633      	mov	r3, r6
+    4c9e:	693f      	ldr	r7, [r7, #16]
+    4ca0:	47b8      	blx	r7
+    4ca2:	b960      	cbnz	r0, 4cbe <tt30::Tt30canHandler::sendFramePF04()+0x3a>
+    4ca4:	ed9f 7a23 	vldr	s14, [pc, #140]	@ 4d34 <tt30::Tt30canHandler::sendFramePF04()+0xb0>
+    4ca8:	f641 1368 	movw	r3, #6504	@ 0x1968
+    4cac:	eddd 7a01 	vldr	s15, [sp, #4]
+    4cb0:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4cb4:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4cb8:	ee17 2a90 	vmov	r2, s15
+    4cbc:	52e2      	strh	r2, [r4, r3]
+    4cbe:	f8d5 0194 	ldr.w	r0, [r5, #404]	@ 0x194
+    4cc2:	4633      	mov	r3, r6
+    4cc4:	f8d4 113c 	ldr.w	r1, [r4, #316]	@ 0x13c
+    4cc8:	2210      	movs	r2, #16
+    4cca:	6807      	ldr	r7, [r0, #0]
+    4ccc:	693f      	ldr	r7, [r7, #16]
+    4cce:	47b8      	blx	r7
+    4cd0:	b960      	cbnz	r0, 4cec <tt30::Tt30canHandler::sendFramePF04()+0x68>
+    4cd2:	ed9f 7a18 	vldr	s14, [pc, #96]	@ 4d34 <tt30::Tt30canHandler::sendFramePF04()+0xb0>
+    4cd6:	f641 136a 	movw	r3, #6506	@ 0x196a
+    4cda:	eddd 7a01 	vldr	s15, [sp, #4]
+    4cde:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4ce2:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4ce6:	ee17 2a90 	vmov	r2, s15
+    4cea:	52e2      	strh	r2, [r4, r3]
+    4cec:	f8d5 0194 	ldr.w	r0, [r5, #404]	@ 0x194
+    4cf0:	4633      	mov	r3, r6
+    4cf2:	f8d4 113c 	ldr.w	r1, [r4, #316]	@ 0x13c
+    4cf6:	2211      	movs	r2, #17
+    4cf8:	6806      	ldr	r6, [r0, #0]
+    4cfa:	6936      	ldr	r6, [r6, #16]
+    4cfc:	47b0      	blx	r6
+    4cfe:	b960      	cbnz	r0, 4d1a <tt30::Tt30canHandler::sendFramePF04()+0x96>
+    4d00:	ed9f 7a0c 	vldr	s14, [pc, #48]	@ 4d34 <tt30::Tt30canHandler::sendFramePF04()+0xb0>
+    4d04:	f641 136c 	movw	r3, #6508	@ 0x196c
+    4d08:	eddd 7a01 	vldr	s15, [sp, #4]
+    4d0c:	ee67 7a87 	vmul.f32	s15, s15, s14
+    4d10:	eefd 7ae7 	vcvt.s32.f32	s15, s15
+    4d14:	ee17 2a90 	vmov	r2, s15
+    4d18:	52e2      	strh	r2, [r4, r3]
+    4d1a:	f8d5 21a4 	ldr.w	r2, [r5, #420]	@ 0x1a4
+    4d1e:	f641 136f 	movw	r3, #6511	@ 0x196f
+    4d22:	f504 51cb 	add.w	r1, r4, #6496	@ 0x1960
+    4d26:	4620      	mov	r0, r4
+    4d28:	3104      	adds	r1, #4
+    4d2a:	54e2      	strb	r2, [r4, r3]
+    4d2c:	f7fe ed78 	blx	3820 <tt30::Tt30canHandler::send(tt30::CanFrame const*)@plt+0x4>
+    4d30:	b003      	add	sp, #12
+    4d32:	bdf0      	pop	{r4, r5, r6, r7, pc}
+    4d34:	42c80000 	.word	0x42c80000
+
+00004d38 <tt30::Tt30canHandler::sendFramePF06()>:
+    4d38:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    4d3c:	efc0 0010 	vmov.i32	d16, #0	@ 0x00000000

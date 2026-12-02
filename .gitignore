@@ -19,3 +19,8 @@ rb-ghidra-v10431/
 rb-pack-tester/
 # --- rac ---
 .git/
+
+# --- Cache/log/bare-repo (tai tao duoc) ---
+rb-pack-tester.git/
+scratchpad-re-protocol/ghidra-home/
+*.log

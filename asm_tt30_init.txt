@@ -1,0 +1,236 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan_tt30.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00003cc8 <tt30::Tt30canHandler::open()>:
+    3cc8:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    3ccc:	4604      	mov	r4, r0
+    3cce:	b0a2      	sub	sp, #136	@ 0x88
+    3cd0:	f44f 60a5 	mov.w	r0, #1320	@ 0x528
+    3cd4:	f7ff ee64 	blx	39a0 <operator new(unsigned int)@plt>
+    3cd8:	4f38      	ldr	r7, [pc, #224]	@ (3dbc <tt30::Tt30canHandler::open()+0xf4>)
+    3cda:	2100      	movs	r1, #0
+    3cdc:	447f      	add	r7, pc
+    3cde:	4605      	mov	r5, r0
+    3ce0:	f7ff ecb0 	blx	3644 <tt30::Can::Can(bool)@plt>
+    3ce4:	f504 36dc 	add.w	r6, r4, #112640	@ 0x1b800
+    3ce8:	f648 33fc 	movw	r3, #35836	@ 0x8bfc
+    3cec:	50e5      	str	r5, [r4, r3]
+    3cee:	4628      	mov	r0, r5
+    3cf0:	f8d6 219c 	ldr.w	r2, [r6, #412]	@ 0x19c
+    3cf4:	230a      	movs	r3, #10
+    3cf6:	f8d6 1198 	ldr.w	r1, [r6, #408]	@ 0x198
+    3cfa:	f7ff edfc 	blx	38f4 <tt30::Can::open(int, int, int)@plt>
+    3cfe:	2800      	cmp	r0, #0
+    3d00:	d14c      	bne.n	3d9c <tt30::Tt30canHandler::open()+0xd4>
+    3d02:	f8d6 31a8 	ldr.w	r3, [r6, #424]	@ 0x1a8
+    3d06:	ad02      	add	r5, sp, #8
+    3d08:	079b      	lsls	r3, r3, #30
+    3d0a:	d42a      	bmi.n	3d62 <tt30::Tt30canHandler::open()+0x9a>
+    3d0c:	4628      	mov	r0, r5
+    3d0e:	f10d 0804 	add.w	r8, sp, #4
+    3d12:	f7ff ed6e 	blx	37f0 <pthread_attr_init@plt>
+    3d16:	f44f 1180 	mov.w	r1, #1048576	@ 0x100000
+    3d1a:	4628      	mov	r0, r5
+    3d1c:	f7ff ed4a 	blx	37b4 <pthread_attr_setstacksize@plt>
+    3d20:	4a27      	ldr	r2, [pc, #156]	@ (3dc0 <tt30::Tt30canHandler::open()+0xf8>)
+    3d22:	4640      	mov	r0, r8
+    3d24:	4623      	mov	r3, r4
+    3d26:	4629      	mov	r1, r5
+    3d28:	58ba      	ldr	r2, [r7, r2]
+    3d2a:	f7ff ecce 	blx	36c8 <pthread_create@plt>
+    3d2e:	bb78      	cbnz	r0, 3d90 <tt30::Tt30canHandler::open()+0xc8>
+    3d30:	9801      	ldr	r0, [sp, #4]
+    3d32:	f7ff ee2a 	blx	3988 <pthread_detach@plt>
+    3d36:	4a23      	ldr	r2, [pc, #140]	@ (3dc4 <tt30::Tt30canHandler::open()+0xfc>)
+    3d38:	4623      	mov	r3, r4
+    3d3a:	4640      	mov	r0, r8
+    3d3c:	4629      	mov	r1, r5
+    3d3e:	58ba      	ldr	r2, [r7, r2]
+    3d40:	f7ff ecc2 	blx	36c8 <pthread_create@plt>
+    3d44:	4604      	mov	r4, r0
+    3d46:	bb30      	cbnz	r0, 3d96 <tt30::Tt30canHandler::open()+0xce>
+    3d48:	9801      	ldr	r0, [sp, #4]
+    3d4a:	f7ff ee1e 	blx	3988 <pthread_detach@plt>
+    3d4e:	4628      	mov	r0, r5
+    3d50:	f7ff edd6 	blx	3900 <pthread_attr_destroy@plt>
+    3d54:	2301      	movs	r3, #1
+    3d56:	f886 31ad 	strb.w	r3, [r6, #429]	@ 0x1ad
+    3d5a:	4620      	mov	r0, r4
+    3d5c:	b022      	add	sp, #136	@ 0x88
+    3d5e:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    3d62:	4919      	ldr	r1, [pc, #100]	@ (3dc8 <tt30::Tt30canHandler::open()+0x100>)
+    3d64:	f104 080c 	add.w	r8, r4, #12
+    3d68:	f8d6 2198 	ldr.w	r2, [r6, #408]	@ 0x198
+    3d6c:	4628      	mov	r0, r5
+    3d6e:	4479      	add	r1, pc
+    3d70:	f7ff ee46 	blx	3a00 <sprintf@plt>
+    3d74:	4640      	mov	r0, r8
+    3d76:	f7ff ec8a 	blx	368c <pthread_mutex_lock@plt>
+    3d7a:	4914      	ldr	r1, [pc, #80]	@ (3dcc <tt30::Tt30canHandler::open()+0x104>)
+    3d7c:	4628      	mov	r0, r5
+    3d7e:	4479      	add	r1, pc
+    3d80:	f7ff ebd8 	blx	3534 <fopen@plt>
+    3d84:	4603      	mov	r3, r0
+    3d86:	4640      	mov	r0, r8
+    3d88:	60a3      	str	r3, [r4, #8]
+    3d8a:	f7ff ec50 	blx	362c <pthread_mutex_unlock@plt>
+    3d8e:	e7bd      	b.n	3d0c <tt30::Tt30canHandler::open()+0x44>
+    3d90:	f06f 0402 	mvn.w	r4, #2
+    3d94:	e7e1      	b.n	3d5a <tt30::Tt30canHandler::open()+0x92>
+    3d96:	f06f 0403 	mvn.w	r4, #3
+    3d9a:	e7de      	b.n	3d5a <tt30::Tt30canHandler::open()+0x92>
+    3d9c:	4603      	mov	r3, r0
+    3d9e:	480c      	ldr	r0, [pc, #48]	@ (3dd0 <tt30::Tt30canHandler::open()+0x108>)
+    3da0:	e9d6 1266 	ldrd	r1, r2, [r6, #408]	@ 0x198
+    3da4:	f06f 0401 	mvn.w	r4, #1
+    3da8:	4478      	add	r0, pc
+    3daa:	f7ff ecba 	blx	3720 <printf@plt>
+    3dae:	e7d4      	b.n	3d5a <tt30::Tt30canHandler::open()+0x92>
+    3db0:	4628      	mov	r0, r5
+    3db2:	f7ff ebd2 	blx	3558 <operator delete(void*)@plt>
+    3db6:	f7ff ecae 	blx	3714 <__cxa_end_cleanup@plt>
+    3dba:	bf00      	nop
+    3dbc:	00014320 	.word	0x00014320
+    3dc0:	00000204 	.word	0x00000204
+    3dc4:	000001f8 	.word	0x000001f8
+    3dc8:	0000343a 	.word	0x0000343a
+    3dcc:	0000343a 	.word	0x0000343a
+    3dd0:	000033d4 	.word	0x000033d4
+
+00003dd4 <tt30::Tt30canHandler::close()>:
+    3dd4:	b5f0      	push	{r4, r5, r6, r7, lr}
+    3dd6:	f500 32dc 	add.w	r2, r0, #112640	@ 0x1b800
+    3dda:	f100 050c 	add.w	r5, r0, #12
+    3dde:	2301      	movs	r3, #1
+    3de0:	4604      	mov	r4, r0
+    3de2:	7043      	strb	r3, [r0, #1]
+    3de4:	70c3      	strb	r3, [r0, #3]
+    3de6:	b085      	sub	sp, #20
+    3de8:	2600      	movs	r6, #0
+    3dea:	4628      	mov	r0, r5
+    3dec:	f882 61ad 	strb.w	r6, [r2, #429]	@ 0x1ad
+    3df0:	f7ff ec4c 	blx	368c <pthread_mutex_lock@plt>
+    3df4:	68a0      	ldr	r0, [r4, #8]
+    3df6:	b128      	cbz	r0, 3e04 <tt30::Tt30canHandler::close()+0x30>
+    3df8:	f7ff ec2a 	blx	3650 <fflush@plt>
+    3dfc:	68a0      	ldr	r0, [r4, #8]
+    3dfe:	f7ff eb76 	blx	34ec <fclose@plt>
+    3e02:	60a6      	str	r6, [r4, #8]
+    3e04:	4628      	mov	r0, r5
+    3e06:	f7ff ec12 	blx	362c <pthread_mutex_unlock@plt>
+    3e0a:	7823      	ldrb	r3, [r4, #0]
+    3e0c:	b17b      	cbz	r3, 3e2e <tt30::Tt30canHandler::close()+0x5a>
+    3e0e:	ad02      	add	r5, sp, #8
+    3e10:	f242 7710 	movw	r7, #10000	@ 0x2710
+    3e14:	2600      	movs	r6, #0
+    3e16:	2300      	movs	r3, #0
+    3e18:	9500      	str	r5, [sp, #0]
+    3e1a:	461a      	mov	r2, r3
+    3e1c:	4619      	mov	r1, r3
+    3e1e:	4618      	mov	r0, r3
+    3e20:	e9cd 6702 	strd	r6, r7, [sp, #8]
+    3e24:	f7ff eca6 	blx	3774 <select@plt>
+    3e28:	7823      	ldrb	r3, [r4, #0]
+    3e2a:	2b00      	cmp	r3, #0
+    3e2c:	d1f3      	bne.n	3e16 <tt30::Tt30canHandler::close()+0x42>
+    3e2e:	78a3      	ldrb	r3, [r4, #2]
+    3e30:	b17b      	cbz	r3, 3e52 <tt30::Tt30canHandler::close()+0x7e>
+    3e32:	ad02      	add	r5, sp, #8
+    3e34:	f242 7710 	movw	r7, #10000	@ 0x2710
+    3e38:	2600      	movs	r6, #0
+    3e3a:	2300      	movs	r3, #0
+    3e3c:	9500      	str	r5, [sp, #0]
+    3e3e:	461a      	mov	r2, r3
+    3e40:	4619      	mov	r1, r3
+    3e42:	4618      	mov	r0, r3
+    3e44:	e9cd 6702 	strd	r6, r7, [sp, #8]
+    3e48:	f7ff ec94 	blx	3774 <select@plt>
+    3e4c:	78a3      	ldrb	r3, [r4, #2]
+    3e4e:	2b00      	cmp	r3, #0
+    3e50:	d1f3      	bne.n	3e3a <tt30::Tt30canHandler::close()+0x66>
+    3e52:	f648 32fc 	movw	r2, #35836	@ 0x8bfc
+    3e56:	2300      	movs	r3, #0
+    3e58:	58a0      	ldr	r0, [r4, r2]
+    3e5a:	7063      	strb	r3, [r4, #1]
+    3e5c:	70e3      	strb	r3, [r4, #3]
+    3e5e:	b110      	cbz	r0, 3e66 <tt30::Tt30canHandler::close()+0x92>
+    3e60:	6803      	ldr	r3, [r0, #0]
+    3e62:	685b      	ldr	r3, [r3, #4]
+    3e64:	4798      	blx	r3
+    3e66:	b005      	add	sp, #20
+    3e68:	bdf0      	pop	{r4, r5, r6, r7, pc}
+    3e6a:	bf00      	nop
+
+00003e6c <tt30::Tt30canHandler::getControlMode()>:
+    3e6c:	f500 30dc 	add.w	r0, r0, #112640	@ 0x1b800
+    3e70:	f8d0 01a4 	ldr.w	r0, [r0, #420]	@ 0x1a4
+    3e74:	4770      	bx	lr
+    3e76:	bf00      	nop
+
+00003e78 <tt30::Tt30canHandler::getChannelMode()>:
+    3e78:	f8d0 0124 	ldr.w	r0, [r0, #292]	@ 0x124
+    3e7c:	4770      	bx	lr
+    3e7e:	bf00      	nop
+
+00003e80 <tt30::Tt30canHandler::getArmAdress()>:
+    3e80:	f8d0 0128 	ldr.w	r0, [r0, #296]	@ 0x128
+    3e84:	4770      	bx	lr
+    3e86:	bf00      	nop
+
+00003e88 <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)>:
+    3e88:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
+    3e8c:	4604      	mov	r4, r0
+    3e8e:	ed2d 8b04 	vpush	{d8-d9}
+    3e92:	4688      	mov	r8, r1
+    3e94:	7903      	ldrb	r3, [r0, #4]
+    3e96:	790f      	ldrb	r7, [r1, #4]
+    3e98:	b38b      	cbz	r3, 3efe <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x76>
+    3e9a:	7943      	ldrb	r3, [r0, #5]
+    3e9c:	b37b      	cbz	r3, 3efe <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x76>
+    3e9e:	ee07 7a90 	vmov	s15, r7
+    3ea2:	f504 35dc 	add.w	r5, r4, #112640	@ 0x1b800
+    3ea6:	eef2 8a04 	vmov.f32	s17, #36	@ 0x41200000  10.0
+    3eaa:	f505 75ca 	add.w	r5, r5, #404	@ 0x194
+    3eae:	ed9f 9a71 	vldr	s18, [pc, #452]	@ 4074 <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x1ec>
+    3eb2:	f504 39dc 	add.w	r9, r4, #112640	@ 0x1b800
+    3eb6:	2603      	movs	r6, #3
+    3eb8:	eef7 9a00 	vmov.f32	s19, #112	@ 0x3f800000  1.0
+    3ebc:	eeb8 8ae7 	vcvt.f32.s32	s16, s15
+    3ec0:	e002      	b.n	3ec8 <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x40>
+    3ec2:	200a      	movs	r0, #10
+    3ec4:	f7ff ecde 	blx	3884 <tt30::Can::sleep(int)@plt>
+    3ec8:	6828      	ldr	r0, [r5, #0]
+    3eca:	f8d4 1138 	ldr.w	r1, [r4, #312]	@ 0x138
+    3ece:	6803      	ldr	r3, [r0, #0]
+    3ed0:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+    3ed2:	4798      	blx	r3
+    3ed4:	2802      	cmp	r0, #2
+    3ed6:	d0f4      	beq.n	3ec2 <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x3a>
+    3ed8:	6828      	ldr	r0, [r5, #0]
+    3eda:	eeb0 0a48 	vmov.f32	s0, s16
+    3ede:	f8d4 1138 	ldr.w	r1, [r4, #312]	@ 0x138
+    3ee2:	2300      	movs	r3, #0
+    3ee4:	2210      	movs	r2, #16
+    3ee6:	f8d0 c000 	ldr.w	ip, [r0]
+    3eea:	f8dc a020 	ldr.w	sl, [ip, #32]
+    3eee:	47d0      	blx	sl
+    3ef0:	b168      	cbz	r0, 3f0e <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x86>
+    3ef2:	3e01      	subs	r6, #1
+    3ef4:	d1e8      	bne.n	3ec8 <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x40>
+    3ef6:	ecbd 8b04 	vpop	{d8-d9}
+    3efa:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+    3efe:	2f00      	cmp	r7, #0
+    3f00:	d0cd      	beq.n	3e9e <tt30::Tt30canHandler::handleFun11(tt30::CanFrame const*)+0x16>
+    3f02:	ecbd 8b04 	vpop	{d8-d9}
+    3f06:	e8bd 87f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, pc}
+    3f0a:	f7ff ecbc 	blx	3884 <tt30::Can::sleep(int)@plt>
+    3f0e:	6828      	ldr	r0, [r5, #0]
+    3f10:	f8d4 1138 	ldr.w	r1, [r4, #312]	@ 0x138
+    3f14:	6803      	ldr	r3, [r0, #0]
+    3f16:	6a5b      	ldr	r3, [r3, #36]	@ 0x24
+    3f18:	4798      	blx	r3
+    3f1a:	2802      	cmp	r0, #2
+    3f1c:	f04f 000a 	mov.w	r0, #10

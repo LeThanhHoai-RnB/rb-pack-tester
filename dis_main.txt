@@ -1,0 +1,298 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+10000ae0 <main>:
+10000ae0:	e92d 4ff8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+10000ae4:	4bc3      	ldr	r3, [pc, #780]	@ (10000df4 <main+0x314>)
+10000ae6:	f244 127f 	movw	r2, #16767	@ 0x417f
+10000aea:	801a      	strh	r2, [r3, #0]
+10000aec:	f002 fed0 	bl	10003890 <HAL_Init>
+10000af0:	4bc1      	ldr	r3, [pc, #772]	@ (10000df8 <main+0x318>)
+10000af2:	681b      	ldr	r3, [r3, #0]
+10000af4:	f003 0307 	and.w	r3, r3, #7
+10000af8:	2b04      	cmp	r3, #4
+10000afa:	f001 8195 	beq.w	10001e28 <main+0x1348>
+10000afe:	f7ff fcfd 	bl	100004fc <MX_IPCC_Init>
+10000b02:	2100      	movs	r1, #0
+10000b04:	2001      	movs	r0, #1
+10000b06:	f008 fee7 	bl	100098d8 <MX_OPENAMP_Init>
+10000b0a:	f7ff fcd5 	bl	100004b8 <MX_GPIO_Init>
+10000b0e:	f7ff fb39 	bl	10000184 <MX_DMA_Init>
+10000b12:	f7ff fb83 	bl	1000021c <MX_FDCAN1_Init>
+10000b16:	f002 f8d9 	bl	10002ccc <MX_SPI1_Init>
+10000b1a:	f7ff fb0b 	bl	10000134 <MX_CRC2_Init>
+10000b1e:	f002 fda7 	bl	10003670 <MX_TIM6_Init>
+10000b22:	f7ff fbb3 	bl	1000028c <MX_FDCAN2_Init>
+10000b26:	f002 f907 	bl	10002d38 <MX_SPI2_Init>
+10000b2a:	f002 f93b 	bl	10002da4 <MX_SPI4_Init>
+10000b2e:	f002 f96f 	bl	10002e10 <MX_SPI5_Init>
+10000b32:	f002 fdcb 	bl	100036cc <MX_TIM7_Init>
+10000b36:	f002 fdf9 	bl	1000372c <MX_TIM13_Init>
+10000b3a:	f002 fe13 	bl	10003764 <MX_TIM14_Init>
+10000b3e:	4bae      	ldr	r3, [pc, #696]	@ (10000df8 <main+0x318>)
+10000b40:	681b      	ldr	r3, [r3, #0]
+10000b42:	f003 0307 	and.w	r3, r3, #7
+10000b46:	2b04      	cmp	r3, #4
+10000b48:	f041 8237 	bne.w	10001fba <main+0x14da>
+10000b4c:	f44f 70fa 	mov.w	r0, #500	@ 0x1f4
+10000b50:	4caa      	ldr	r4, [pc, #680]	@ (10000dfc <main+0x31c>)
+10000b52:	f002 fec7 	bl	100038e4 <HAL_Delay>
+10000b56:	48aa      	ldr	r0, [pc, #680]	@ (10000e00 <main+0x320>)
+10000b58:	f009 fc92 	bl	1000a480 <puts>
+10000b5c:	4aa9      	ldr	r2, [pc, #676]	@ (10000e04 <main+0x324>)
+10000b5e:	4baa      	ldr	r3, [pc, #680]	@ (10000e08 <main+0x328>)
+10000b60:	48aa      	ldr	r0, [pc, #680]	@ (10000e0c <main+0x32c>)
+10000b62:	2165      	movs	r1, #101	@ 0x65
+10000b64:	f009 fc06 	bl	1000a374 <iprintf>
+10000b68:	2501      	movs	r5, #1
+10000b6a:	2600      	movs	r6, #0
+10000b6c:	f44f 4380 	mov.w	r3, #16384	@ 0x4000
+10000b70:	48a7      	ldr	r0, [pc, #668]	@ (10000e10 <main+0x330>)
+10000b72:	4621      	mov	r1, r4
+10000b74:	e9c4 3500 	strd	r3, r5, [r4]
+10000b78:	e9c4 6602 	strd	r6, r6, [r4, #8]
+10000b7c:	f004 f8c8 	bl	10004d10 <HAL_GPIO_Init>
+10000b80:	2340      	movs	r3, #64	@ 0x40
+10000b82:	48a4      	ldr	r0, [pc, #656]	@ (10000e14 <main+0x334>)
+10000b84:	4621      	mov	r1, r4
+10000b86:	e9c4 3500 	strd	r3, r5, [r4]
+10000b8a:	e9c4 6602 	strd	r6, r6, [r4, #8]
+10000b8e:	f004 f8bf 	bl	10004d10 <HAL_GPIO_Init>
+10000b92:	f648 0350 	movw	r3, #34896	@ 0x8850
+10000b96:	48a0      	ldr	r0, [pc, #640]	@ (10000e18 <main+0x338>)
+10000b98:	4621      	mov	r1, r4
+10000b9a:	e9c4 3500 	strd	r3, r5, [r4]
+10000b9e:	e9c4 6502 	strd	r6, r5, [r4, #8]
+10000ba2:	f004 f8b5 	bl	10004d10 <HAL_GPIO_Init>
+10000ba6:	f44f 53a4 	mov.w	r3, #5248	@ 0x1480
+10000baa:	489c      	ldr	r0, [pc, #624]	@ (10000e1c <main+0x33c>)
+10000bac:	4621      	mov	r1, r4
+10000bae:	e9c4 3500 	strd	r3, r5, [r4]
+10000bb2:	e9c4 6502 	strd	r6, r5, [r4, #8]
+10000bb6:	f004 f8ab 	bl	10004d10 <HAL_GPIO_Init>
+10000bba:	f24a 0330 	movw	r3, #41008	@ 0xa030
+10000bbe:	4898      	ldr	r0, [pc, #608]	@ (10000e20 <main+0x340>)
+10000bc0:	4621      	mov	r1, r4
+10000bc2:	e9c4 3500 	strd	r3, r5, [r4]
+10000bc6:	e9c4 6502 	strd	r6, r5, [r4, #8]
+10000bca:	f004 f8a1 	bl	10004d10 <HAL_GPIO_Init>
+10000bce:	f240 6301 	movw	r3, #1537	@ 0x601
+10000bd2:	4894      	ldr	r0, [pc, #592]	@ (10000e24 <main+0x344>)
+10000bd4:	4621      	mov	r1, r4
+10000bd6:	e9c4 3500 	strd	r3, r5, [r4]
+10000bda:	e9c4 6502 	strd	r6, r5, [r4, #8]
+10000bde:	f004 f897 	bl	10004d10 <HAL_GPIO_Init>
+10000be2:	4891      	ldr	r0, [pc, #580]	@ (10000e28 <main+0x348>)
+10000be4:	2388      	movs	r3, #136	@ 0x88
+10000be6:	4621      	mov	r1, r4
+10000be8:	e9c4 3500 	strd	r3, r5, [r4]
+10000bec:	e9c4 6502 	strd	r6, r5, [r4, #8]
+10000bf0:	f004 f88e 	bl	10004d10 <HAL_GPIO_Init>
+10000bf4:	488d      	ldr	r0, [pc, #564]	@ (10000e2c <main+0x34c>)
+10000bf6:	f003 fcfb 	bl	100045f0 <HAL_FDCAN_Start>
+10000bfa:	2800      	cmp	r0, #0
+10000bfc:	f041 81d3 	bne.w	10001fa6 <main+0x14c6>
+10000c00:	488b      	ldr	r0, [pc, #556]	@ (10000e30 <main+0x350>)
+10000c02:	f003 fcf5 	bl	100045f0 <HAL_FDCAN_Start>
+10000c06:	2800      	cmp	r0, #0
+10000c08:	f041 81c2 	bne.w	10001f90 <main+0x14b0>
+10000c0c:	4887      	ldr	r0, [pc, #540]	@ (10000e2c <main+0x34c>)
+10000c0e:	2202      	movs	r2, #2
+10000c10:	f44f 3100 	mov.w	r1, #131072	@ 0x20000
+10000c14:	f003 fe84 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c18:	2800      	cmp	r0, #0
+10000c1a:	f041 81ae 	bne.w	10001f7a <main+0x149a>
+10000c1e:	4883      	ldr	r0, [pc, #524]	@ (10000e2c <main+0x34c>)
+10000c20:	2202      	movs	r2, #2
+10000c22:	f44f 0180 	mov.w	r1, #4194304	@ 0x400000
+10000c26:	f003 fe7b 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c2a:	2800      	cmp	r0, #0
+10000c2c:	f041 819a 	bne.w	10001f64 <main+0x1484>
+10000c30:	487e      	ldr	r0, [pc, #504]	@ (10000e2c <main+0x34c>)
+10000c32:	2202      	movs	r2, #2
+10000c34:	f04f 6180 	mov.w	r1, #67108864	@ 0x4000000
+10000c38:	f003 fe72 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c3c:	2800      	cmp	r0, #0
+10000c3e:	f041 8186 	bne.w	10001f4e <main+0x146e>
+10000c42:	487a      	ldr	r0, [pc, #488]	@ (10000e2c <main+0x34c>)
+10000c44:	2202      	movs	r2, #2
+10000c46:	f04f 6100 	mov.w	r1, #134217728	@ 0x8000000
+10000c4a:	f003 fe69 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c4e:	2800      	cmp	r0, #0
+10000c50:	f041 8172 	bne.w	10001f38 <main+0x1458>
+10000c54:	4875      	ldr	r0, [pc, #468]	@ (10000e2c <main+0x34c>)
+10000c56:	2202      	movs	r2, #2
+10000c58:	f04f 5180 	mov.w	r1, #268435456	@ 0x10000000
+10000c5c:	f003 fe60 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c60:	2800      	cmp	r0, #0
+10000c62:	f041 815e 	bne.w	10001f22 <main+0x1442>
+10000c66:	4871      	ldr	r0, [pc, #452]	@ (10000e2c <main+0x34c>)
+10000c68:	2202      	movs	r2, #2
+10000c6a:	f04f 5100 	mov.w	r1, #536870912	@ 0x20000000
+10000c6e:	f003 fe57 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c72:	2800      	cmp	r0, #0
+10000c74:	f041 814a 	bne.w	10001f0c <main+0x142c>
+10000c78:	486c      	ldr	r0, [pc, #432]	@ (10000e2c <main+0x34c>)
+10000c7a:	2202      	movs	r2, #2
+10000c7c:	f44f 0100 	mov.w	r1, #8388608	@ 0x800000
+10000c80:	f003 fe4e 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c84:	2800      	cmp	r0, #0
+10000c86:	f041 8136 	bne.w	10001ef6 <main+0x1416>
+10000c8a:	4868      	ldr	r0, [pc, #416]	@ (10000e2c <main+0x34c>)
+10000c8c:	2202      	movs	r2, #2
+10000c8e:	f04f 7180 	mov.w	r1, #16777216	@ 0x1000000
+10000c92:	f003 fe45 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000c96:	2800      	cmp	r0, #0
+10000c98:	f041 8122 	bne.w	10001ee0 <main+0x1400>
+10000c9c:	4863      	ldr	r0, [pc, #396]	@ (10000e2c <main+0x34c>)
+10000c9e:	2201      	movs	r2, #1
+10000ca0:	f04f 7100 	mov.w	r1, #33554432	@ 0x2000000
+10000ca4:	f003 fe3c 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000ca8:	2800      	cmp	r0, #0
+10000caa:	f041 810e 	bne.w	10001eca <main+0x13ea>
+10000cae:	485f      	ldr	r0, [pc, #380]	@ (10000e2c <main+0x34c>)
+10000cb0:	2200      	movs	r2, #0
+10000cb2:	f04f 7100 	mov.w	r1, #33554432	@ 0x2000000
+10000cb6:	f003 fe4b 	bl	10004950 <HAL_FDCAN_ActivateNotification>
+10000cba:	2800      	cmp	r0, #0
+10000cbc:	f041 80fa 	bne.w	10001eb4 <main+0x13d4>
+10000cc0:	485b      	ldr	r0, [pc, #364]	@ (10000e30 <main+0x350>)
+10000cc2:	2201      	movs	r2, #1
+10000cc4:	f04f 7100 	mov.w	r1, #33554432	@ 0x2000000
+10000cc8:	f003 fe2a 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000ccc:	2800      	cmp	r0, #0
+10000cce:	f041 80e6 	bne.w	10001e9e <main+0x13be>
+10000cd2:	4857      	ldr	r0, [pc, #348]	@ (10000e30 <main+0x350>)
+10000cd4:	2200      	movs	r2, #0
+10000cd6:	f04f 7100 	mov.w	r1, #33554432	@ 0x2000000
+10000cda:	f003 fe39 	bl	10004950 <HAL_FDCAN_ActivateNotification>
+10000cde:	2800      	cmp	r0, #0
+10000ce0:	f041 80d2 	bne.w	10001e88 <main+0x13a8>
+10000ce4:	4851      	ldr	r0, [pc, #324]	@ (10000e2c <main+0x34c>)
+10000ce6:	2201      	movs	r2, #1
+10000ce8:	2104      	movs	r1, #4
+10000cea:	f003 fe19 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000cee:	2800      	cmp	r0, #0
+10000cf0:	f041 80bf 	bne.w	10001e72 <main+0x1392>
+10000cf4:	484d      	ldr	r0, [pc, #308]	@ (10000e2c <main+0x34c>)
+10000cf6:	2202      	movs	r2, #2
+10000cf8:	f44f 2100 	mov.w	r1, #524288	@ 0x80000
+10000cfc:	f003 fe10 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000d00:	2800      	cmp	r0, #0
+10000d02:	f041 80ab 	bne.w	10001e5c <main+0x137c>
+10000d06:	484a      	ldr	r0, [pc, #296]	@ (10000e30 <main+0x350>)
+10000d08:	2201      	movs	r2, #1
+10000d0a:	2104      	movs	r1, #4
+10000d0c:	f003 fe08 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000d10:	2800      	cmp	r0, #0
+10000d12:	f041 8098 	bne.w	10001e46 <main+0x1366>
+10000d16:	4846      	ldr	r0, [pc, #280]	@ (10000e30 <main+0x350>)
+10000d18:	2202      	movs	r2, #2
+10000d1a:	f44f 2100 	mov.w	r1, #524288	@ 0x80000
+10000d1e:	f003 fdff 	bl	10004920 <HAL_FDCAN_ConfigInterruptLines>
+10000d22:	2800      	cmp	r0, #0
+10000d24:	f041 8084 	bne.w	10001e30 <main+0x1350>
+10000d28:	4a42      	ldr	r2, [pc, #264]	@ (10000e34 <main+0x354>)
+10000d2a:	4b43      	ldr	r3, [pc, #268]	@ (10000e38 <main+0x358>)
+10000d2c:	4f43      	ldr	r7, [pc, #268]	@ (10000e3c <main+0x35c>)
+10000d2e:	f8df a12c 	ldr.w	sl, [pc, #300]	@ 10000e5c <main+0x37c>
+10000d32:	f8df b12c 	ldr.w	fp, [pc, #300]	@ 10000e60 <main+0x380>
+10000d36:	f8df 912c 	ldr.w	r9, [pc, #300]	@ 10000e64 <main+0x384>
+10000d3a:	2100      	movs	r1, #0
+10000d3c:	f04f 4080 	mov.w	r0, #1073741824	@ 0x40000000
+10000d40:	e9c2 0101 	strd	r0, r1, [r2, #4]
+10000d44:	e9c3 0101 	strd	r0, r1, [r3, #4]
+10000d48:	6111      	str	r1, [r2, #16]
+10000d4a:	6191      	str	r1, [r2, #24]
+10000d4c:	6211      	str	r1, [r2, #32]
+10000d4e:	6119      	str	r1, [r3, #16]
+10000d50:	6199      	str	r1, [r3, #24]
+10000d52:	6219      	str	r1, [r3, #32]
+10000d54:	f44f 2100 	mov.w	r1, #524288	@ 0x80000
+10000d58:	60d1      	str	r1, [r2, #12]
+10000d5a:	60d9      	str	r1, [r3, #12]
+10000d5c:	f44f 1180 	mov.w	r1, #1048576	@ 0x100000
+10000d60:	6151      	str	r1, [r2, #20]
+10000d62:	6159      	str	r1, [r3, #20]
+10000d64:	f44f 0100 	mov.w	r1, #8388608	@ 0x800000
+10000d68:	61d1      	str	r1, [r2, #28]
+10000d6a:	61d9      	str	r1, [r3, #28]
+10000d6c:	f002 fdb4 	bl	100038d8 <HAL_GetTick>
+10000d70:	4c33      	ldr	r4, [pc, #204]	@ (10000e40 <main+0x360>)
+10000d72:	6020      	str	r0, [r4, #0]
+10000d74:	f008 fe84 	bl	10009a80 <OPENAMP_check_for_message>
+10000d78:	4832      	ldr	r0, [pc, #200]	@ (10000e44 <main+0x364>)
+10000d7a:	6823      	ldr	r3, [r4, #0]
+10000d7c:	6802      	ldr	r2, [r0, #0]
+10000d7e:	f640 31b8 	movw	r1, #3000	@ 0xbb8
+10000d82:	1a9b      	subs	r3, r3, r2
+10000d84:	428b      	cmp	r3, r1
+10000d86:	d914      	bls.n	10000db2 <main+0x2d2>
+10000d88:	440a      	add	r2, r1
+10000d8a:	492f      	ldr	r1, [pc, #188]	@ (10000e48 <main+0x368>)
+10000d8c:	6002      	str	r2, [r0, #0]
+10000d8e:	780b      	ldrb	r3, [r1, #0]
+10000d90:	2246      	movs	r2, #70	@ 0x46
+10000d92:	fb03 f202 	mul.w	r2, r3, r2
+10000d96:	3301      	adds	r3, #1
+10000d98:	b2db      	uxtb	r3, r3
+10000d9a:	700b      	strb	r3, [r1, #0]
+10000d9c:	492b      	ldr	r1, [pc, #172]	@ (10000e4c <main+0x36c>)
+10000d9e:	7809      	ldrb	r1, [r1, #0]
+10000da0:	20ff      	movs	r0, #255	@ 0xff
+10000da2:	428b      	cmp	r3, r1
+10000da4:	54b8      	strb	r0, [r7, r2]
+10000da6:	f000 841d 	beq.w	100015e4 <main+0xb04>
+10000daa:	4a29      	ldr	r2, [pc, #164]	@ (10000e50 <main+0x370>)
+10000dac:	7813      	ldrb	r3, [r2, #0]
+10000dae:	3301      	adds	r3, #1
+10000db0:	7013      	strb	r3, [r2, #0]
+10000db2:	481e      	ldr	r0, [pc, #120]	@ (10000e2c <main+0x34c>)
+10000db4:	2140      	movs	r1, #64	@ 0x40
+10000db6:	f003 fda3 	bl	10004900 <HAL_FDCAN_GetRxFifoFillLevel>
+10000dba:	b960      	cbnz	r0, 10000dd6 <main+0x2f6>
+10000dbc:	4b25      	ldr	r3, [pc, #148]	@ (10000e54 <main+0x374>)
+10000dbe:	681a      	ldr	r2, [r3, #0]
+10000dc0:	4b1f      	ldr	r3, [pc, #124]	@ (10000e40 <main+0x360>)
+10000dc2:	681b      	ldr	r3, [r3, #0]
+10000dc4:	1a9b      	subs	r3, r3, r2
+10000dc6:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+10000dca:	f200 83ad 	bhi.w	10001528 <main+0xa48>
+10000dce:	4b22      	ldr	r3, [pc, #136]	@ (10000e58 <main+0x378>)
+10000dd0:	781b      	ldrb	r3, [r3, #0]
+10000dd2:	2b04      	cmp	r3, #4
+10000dd4:	d902      	bls.n	10000ddc <main+0x2fc>
+10000dd6:	4a20      	ldr	r2, [pc, #128]	@ (10000e58 <main+0x378>)
+10000dd8:	2300      	movs	r3, #0
+10000dda:	7013      	strb	r3, [r2, #0]
+10000ddc:	4813      	ldr	r0, [pc, #76]	@ (10000e2c <main+0x34c>)
+10000dde:	2140      	movs	r1, #64	@ 0x40
+10000de0:	f003 fd8e 	bl	10004900 <HAL_FDCAN_GetRxFifoFillLevel>
+10000de4:	4606      	mov	r6, r0
+10000de6:	2800      	cmp	r0, #0
+10000de8:	f000 80a5 	beq.w	10000f36 <main+0x456>
+10000dec:	f8df 8078 	ldr.w	r8, [pc, #120]	@ 10000e68 <main+0x388>
+10000df0:	e04e      	b.n	10000e90 <main+0x3b0>
+10000df2:	bf00      	nop
+10000df4:	10035fd8 	.word	0x10035fd8
+10000df8:	50020000 	.word	0x50020000
+10000dfc:	10029128 	.word	0x10029128
+10000e00:	1000b0c0 	.word	0x1000b0c0
+10000e04:	1000b0f0 	.word	0x1000b0f0
+10000e08:	1000b0e4 	.word	0x1000b0e4
+10000e0c:	1000b0fc 	.word	0x1000b0fc
+10000e10:	50002000 	.word	0x50002000
+10000e14:	50004000 	.word	0x50004000
+10000e18:	50006000 	.word	0x50006000
+10000e1c:	50008000 	.word	0x50008000
+10000e20:	50009000 	.word	0x50009000
+10000e24:	5000a000 	.word	0x5000a000
+10000e28:	54004000 	.word	0x54004000
+10000e2c:	100201f8 	.word	0x100201f8
+10000e30:	10020298 	.word	0x10020298
+10000e34:	10024a2c 	.word	0x10024a2c
+10000e38:	10029104 	.word	0x10029104
+10000e3c:	10020378 	.word	0x10020378

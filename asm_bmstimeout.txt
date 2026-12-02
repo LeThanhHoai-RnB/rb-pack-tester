@@ -1,0 +1,48 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\opt\BatteryDetect\bin\battery_detect:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00042f04 <aiocharger::CanHandler::setDebugMode(int)>:
+   42f04:	6081      	str	r1, [r0, #8]
+   42f06:	4770      	bx	lr
+
+00042f08 <aiocharger::CanHandler::getBmsTimeout()>:
+   42f08:	6e80      	ldr	r0, [r0, #104]	@ 0x68
+   42f0a:	4770      	bx	lr
+
+00042f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>:
+   42f0c:	290b      	cmp	r1, #11
+   42f0e:	d80a      	bhi.n	42f26 <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x1a>
+   42f10:	eb00 0181 	add.w	r1, r0, r1, lsl #2
+   42f14:	6ecb      	ldr	r3, [r1, #108]	@ 0x6c
+   42f16:	2b00      	cmp	r3, #0
+   42f18:	dd08      	ble.n	42f2c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x20>
+   42f1a:	b112      	cbz	r2, 42f22 <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x16>
+   42f1c:	2000      	movs	r0, #0
+   42f1e:	66c8      	str	r0, [r1, #108]	@ 0x6c
+   42f20:	4770      	bx	lr
+   42f22:	4610      	mov	r0, r2
+   42f24:	4770      	bx	lr
+   42f26:	f06f 0002 	mvn.w	r0, #2
+   42f2a:	4770      	bx	lr
+   42f2c:	f06f 0001 	mvn.w	r0, #1
+   42f30:	4770      	bx	lr
+   42f32:	bf00      	nop
+
+00042f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>:
+   42f34:	290b      	cmp	r1, #11
+   42f36:	bf9b      	ittet	ls
+   42f38:	eb00 0181 	addls.w	r1, r0, r1, lsl #2
+   42f3c:	2000      	movls	r0, #0
+   42f3e:	f04f 30ff 	movhi.w	r0, #4294967295
+   42f42:	66ca      	strls	r2, [r1, #108]	@ 0x6c
+   42f44:	4770      	bx	lr
+   42f46:	bf00      	nop
+
+00042f48 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)>:
+   42f48:	b410      	push	{r4}
+   42f4a:	b1ca      	cbz	r2, 42f80 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x38>
+   42f4c:	2a01      	cmp	r2, #1
+   42f4e:	d025      	beq.n	42f9c <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x54>

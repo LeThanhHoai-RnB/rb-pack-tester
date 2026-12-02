@@ -1,0 +1,2765 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\librip.so:     file format elf32-littlearm
+
+
+Disassembly of section .init:
+
+0000227c <_init>:
+    227c:	push	{r3, lr}
+    2280:	bl	25e8 <call_weak_fn>
+    2284:	pop	{r3, pc}
+
+Disassembly of section .plt:
+
+00002288 <.plt>:
+    2288:	push	{lr}		@ (str lr, [sp, #-4]!)
+    228c:	ldr	lr, [pc, #4]	@ 2298 <.plt+0x10>
+    2290:	add	lr, pc, lr
+    2294:	ldr	pc, [lr, #8]!
+    2298:	.word	0x00012d68
+
+0000229c <rip::Control::close()@plt>:
+    229c:	add	ip, pc, #0, 12
+    22a0:	add	ip, ip, #73728	@ 0x12000
+    22a4:	ldr	pc, [ip, #3432]!	@ 0xd68
+
+000022a8 <localtime_r@plt>:
+    22a8:	add	ip, pc, #0, 12
+    22ac:	add	ip, ip, #73728	@ 0x12000
+    22b0:	ldr	pc, [ip, #3424]!	@ 0xd60
+
+000022b4 <rip::Can::open(int, int, int)@plt>:
+    22b4:	add	ip, pc, #0, 12
+    22b8:	add	ip, ip, #73728	@ 0x12000
+    22bc:	ldr	pc, [ip, #3416]!	@ 0xd58
+
+000022c0 <clock_gettime@plt>:
+    22c0:	add	ip, pc, #0, 12
+    22c4:	add	ip, ip, #73728	@ 0x12000
+    22c8:	ldr	pc, [ip, #3408]!	@ 0xd50
+
+000022cc <__gmon_start__@plt>:
+    22cc:	add	ip, pc, #0, 12
+    22d0:	add	ip, ip, #73728	@ 0x12000
+    22d4:	ldr	pc, [ip, #3400]!	@ 0xd48
+
+000022d8 <rip::CRC(unsigned char*)@plt>:
+    22d8:	add	ip, pc, #0, 12
+    22dc:	add	ip, ip, #73728	@ 0x12000
+    22e0:	ldr	pc, [ip, #3392]!	@ 0xd40
+
+000022e4 <fgets@plt>:
+    22e4:	add	ip, pc, #0, 12
+    22e8:	add	ip, ip, #73728	@ 0x12000
+    22ec:	ldr	pc, [ip, #3384]!	@ 0xd38
+
+000022f0 <system@plt>:
+    22f0:	add	ip, pc, #0, 12
+    22f4:	add	ip, ip, #73728	@ 0x12000
+    22f8:	ldr	pc, [ip, #3376]!	@ 0xd30
+
+000022fc <putchar@plt>:
+    22fc:	add	ip, pc, #0, 12
+    2300:	add	ip, ip, #73728	@ 0x12000
+    2304:	ldr	pc, [ip, #3368]!	@ 0xd28
+
+00002308 <pclose@plt>:
+    2308:	add	ip, pc, #0, 12
+    230c:	add	ip, ip, #73728	@ 0x12000
+    2310:	ldr	pc, [ip, #3360]!	@ 0xd20
+
+00002314 <shmat@plt>:
+    2314:	add	ip, pc, #0, 12
+    2318:	add	ip, ip, #73728	@ 0x12000
+    231c:	ldr	pc, [ip, #3352]!	@ 0xd18
+
+00002320 <operator delete(void*)@plt>:
+    2320:	add	ip, pc, #0, 12
+    2324:	add	ip, ip, #73728	@ 0x12000
+    2328:	ldr	pc, [ip, #3344]!	@ 0xd10
+
+0000232c <memset@plt>:
+    232c:	add	ip, pc, #0, 12
+    2330:	add	ip, ip, #73728	@ 0x12000
+    2334:	ldr	pc, [ip, #3336]!	@ 0xd08
+
+00002338 <rip::Control::checkConnectState()@plt>:
+    2338:	add	ip, pc, #0, 12
+    233c:	add	ip, ip, #73728	@ 0x12000
+    2340:	ldr	pc, [ip, #3328]!	@ 0xd00
+
+00002344 <rip::Control::heartBeat()@plt>:
+    2344:	add	ip, pc, #0, 12
+    2348:	add	ip, ip, #73728	@ 0x12000
+    234c:	ldr	pc, [ip, #3320]!	@ 0xcf8
+
+00002350 <pthread_attr_setstacksize@plt>:
+    2350:	add	ip, pc, #0, 12
+    2354:	add	ip, ip, #73728	@ 0x12000
+    2358:	ldr	pc, [ip, #3312]!	@ 0xcf0
+
+0000235c <ThConditionMonitor::checkThreadIsAlive(int)@plt>:
+    235c:	add	ip, pc, #0, 12
+    2360:	add	ip, ip, #73728	@ 0x12000
+    2364:	ldr	pc, [ip, #3304]!	@ 0xce8
+
+00002368 <rip::Can::~Can()@plt>:
+    2368:	add	ip, pc, #0, 12
+    236c:	add	ip, ip, #73728	@ 0x12000
+    2370:	ldr	pc, [ip, #3296]!	@ 0xce0
+
+00002374 <shmdt@plt>:
+    2374:	add	ip, pc, #0, 12
+    2378:	add	ip, ip, #73728	@ 0x12000
+    237c:	ldr	pc, [ip, #3288]!	@ 0xcd8
+
+00002380 <rip::Control::getCurrentTimeMillis(bool)@plt>:
+    2380:	add	ip, pc, #0, 12
+    2384:	add	ip, ip, #73728	@ 0x12000
+    2388:	ldr	pc, [ip, #3280]!	@ 0xcd0
+
+0000238c <write@plt>:
+    238c:	add	ip, pc, #0, 12
+    2390:	add	ip, ip, #73728	@ 0x12000
+    2394:	ldr	pc, [ip, #3272]!	@ 0xcc8
+
+00002398 <gettimeofday@plt>:
+    2398:	add	ip, pc, #0, 12
+    239c:	add	ip, ip, #73728	@ 0x12000
+    23a0:	ldr	pc, [ip, #3264]!	@ 0xcc0
+
+000023a4 <ThConditionMonitor::getCurrentTimeMillis()@plt>:
+    23a4:	add	ip, pc, #0, 12
+    23a8:	add	ip, ip, #73728	@ 0x12000
+    23ac:	ldr	pc, [ip, #3256]!	@ 0xcb8
+
+000023b0 <__gxx_personality_v0@plt>:
+    23b0:	add	ip, pc, #0, 12
+    23b4:	add	ip, ip, #73728	@ 0x12000
+    23b8:	ldr	pc, [ip, #3248]!	@ 0xcb0
+
+000023bc <rip::Can::Can(bool)@plt>:
+    23bc:	add	ip, pc, #0, 12
+    23c0:	add	ip, ip, #73728	@ 0x12000
+    23c4:	ldr	pc, [ip, #3240]!	@ 0xca8
+
+000023c8 <socket@plt>:
+    23c8:	add	ip, pc, #0, 12
+    23cc:	add	ip, ip, #73728	@ 0x12000
+    23d0:	ldr	pc, [ip, #3232]!	@ 0xca0
+
+000023d4 <rip::Can::sleep(int)@plt>:
+    23d4:	add	ip, pc, #0, 12
+    23d8:	add	ip, ip, #73728	@ 0x12000
+    23dc:	ldr	pc, [ip, #3224]!	@ 0xc98
+
+000023e0 <rip::Control::CsetGetTem(int)@plt>:
+    23e0:	bx	pc
+    23e2:	b.n	23e0 <rip::Control::CsetGetTem(int)@plt>
+    23e4:	add	ip, pc, #0, 12
+    23e8:	add	ip, ip, #73728	@ 0x12000
+    23ec:	ldr	pc, [ip, #3212]!	@ 0xc8c
+
+000023f0 <rip::Can::close()@plt>:
+    23f0:	add	ip, pc, #0, 12
+    23f4:	add	ip, ip, #73728	@ 0x12000
+    23f8:	ldr	pc, [ip, #3204]!	@ 0xc84
+
+000023fc <ioctl@plt>:
+    23fc:	add	ip, pc, #0, 12
+    2400:	add	ip, ip, #73728	@ 0x12000
+    2404:	ldr	pc, [ip, #3196]!	@ 0xc7c
+
+00002408 <strlen@plt>:
+    2408:	add	ip, pc, #0, 12
+    240c:	add	ip, ip, #73728	@ 0x12000
+    2410:	ldr	pc, [ip, #3188]!	@ 0xc74
+
+00002414 <rip::Can::waitReadable(int)@plt>:
+    2414:	add	ip, pc, #0, 12
+    2418:	add	ip, ip, #73728	@ 0x12000
+    241c:	ldr	pc, [ip, #3180]!	@ 0xc6c
+
+00002420 <memcpy@plt>:
+    2420:	add	ip, pc, #0, 12
+    2424:	add	ip, ip, #73728	@ 0x12000
+    2428:	ldr	pc, [ip, #3172]!	@ 0xc64
+
+0000242c <pthread_create@plt>:
+    242c:	add	ip, pc, #0, 12
+    2430:	add	ip, ip, #73728	@ 0x12000
+    2434:	ldr	pc, [ip, #3164]!	@ 0xc5c
+
+00002438 <strtol@plt>:
+    2438:	add	ip, pc, #0, 12
+    243c:	add	ip, ip, #73728	@ 0x12000
+    2440:	ldr	pc, [ip, #3156]!	@ 0xc54
+
+00002444 <strcpy@plt>:
+    2444:	add	ip, pc, #0, 12
+    2448:	add	ip, ip, #73728	@ 0x12000
+    244c:	ldr	pc, [ip, #3148]!	@ 0xc4c
+
+00002450 <__cxa_end_cleanup@plt>:
+    2450:	add	ip, pc, #0, 12
+    2454:	add	ip, ip, #73728	@ 0x12000
+    2458:	ldr	pc, [ip, #3140]!	@ 0xc44
+
+0000245c <printf@plt>:
+    245c:	add	ip, pc, #0, 12
+    2460:	add	ip, ip, #73728	@ 0x12000
+    2464:	ldr	pc, [ip, #3132]!	@ 0xc3c
+
+00002468 <rip::Ripple::~Ripple()@plt>:
+    2468:	add	ip, pc, #0, 12
+    246c:	add	ip, ip, #73728	@ 0x12000
+    2470:	ldr	pc, [ip, #3124]!	@ 0xc34
+
+00002474 <bind@plt>:
+    2474:	add	ip, pc, #0, 12
+    2478:	add	ip, ip, #73728	@ 0x12000
+    247c:	ldr	pc, [ip, #3116]!	@ 0xc2c
+
+00002480 <select@plt>:
+    2480:	add	ip, pc, #0, 12
+    2484:	add	ip, ip, #73728	@ 0x12000
+    2488:	ldr	pc, [ip, #3108]!	@ 0xc24
+
+0000248c <close@plt>:
+    248c:	add	ip, pc, #0, 12
+    2490:	add	ip, ip, #73728	@ 0x12000
+    2494:	ldr	pc, [ip, #3100]!	@ 0xc1c
+
+00002498 <time@plt>:
+    2498:	add	ip, pc, #0, 12
+    249c:	add	ip, ip, #73728	@ 0x12000
+    24a0:	ldr	pc, [ip, #3092]!	@ 0xc14
+
+000024a4 <rip::Control::initAnalogData(int, double)@plt>:
+    24a4:	add	ip, pc, #0, 12
+    24a8:	add	ip, ip, #73728	@ 0x12000
+    24ac:	ldr	pc, [ip, #3084]!	@ 0xc0c
+
+000024b0 <pthread_attr_init@plt>:
+    24b0:	add	ip, pc, #0, 12
+    24b4:	add	ip, ip, #73728	@ 0x12000
+    24b8:	ldr	pc, [ip, #3076]!	@ 0xc04
+
+000024bc <sleep@plt>:
+    24bc:	add	ip, pc, #0, 12
+    24c0:	add	ip, ip, #73728	@ 0x12000
+    24c4:	ldr	pc, [ip, #3068]!	@ 0xbfc
+
+000024c8 <ThConditionMonitor::close()@plt>:
+    24c8:	add	ip, pc, #0, 12
+    24cc:	add	ip, ip, #73728	@ 0x12000
+    24d0:	ldr	pc, [ip, #3060]!	@ 0xbf4
+
+000024d4 <ThConditionMonitor::open()@plt>:
+    24d4:	add	ip, pc, #0, 12
+    24d8:	add	ip, ip, #73728	@ 0x12000
+    24dc:	ldr	pc, [ip, #3052]!	@ 0xbec
+
+000024e0 <popen@plt>:
+    24e0:	add	ip, pc, #0, 12
+    24e4:	add	ip, ip, #73728	@ 0x12000
+    24e8:	ldr	pc, [ip, #3044]!	@ 0xbe4
+
+000024ec <puts@plt>:
+    24ec:	bx	pc
+    24ee:	b.n	24ec <puts@plt>
+    24f0:	add	ip, pc, #0, 12
+    24f4:	add	ip, ip, #73728	@ 0x12000
+    24f8:	ldr	pc, [ip, #3032]!	@ 0xbd8
+
+000024fc <prctl@plt>:
+    24fc:	bx	pc
+    24fe:	b.n	24fc <prctl@plt>
+    2500:	add	ip, pc, #0, 12
+    2504:	add	ip, ip, #73728	@ 0x12000
+    2508:	ldr	pc, [ip, #3020]!	@ 0xbcc
+
+0000250c <pthread_attr_destroy@plt>:
+    250c:	add	ip, pc, #0, 12
+    2510:	add	ip, ip, #73728	@ 0x12000
+    2514:	ldr	pc, [ip, #3012]!	@ 0xbc4
+
+00002518 <recvmsg@plt>:
+    2518:	add	ip, pc, #0, 12
+    251c:	add	ip, ip, #73728	@ 0x12000
+    2520:	ldr	pc, [ip, #3004]!	@ 0xbbc
+
+00002524 <rip::Can::recv(rip::CanFrame*)@plt>:
+    2524:	add	ip, pc, #0, 12
+    2528:	add	ip, ip, #73728	@ 0x12000
+    252c:	ldr	pc, [ip, #2996]!	@ 0xbb4
+
+00002530 <rip::Control::~Control()@plt>:
+    2530:	add	ip, pc, #0, 12
+    2534:	add	ip, ip, #73728	@ 0x12000
+    2538:	ldr	pc, [ip, #2988]!	@ 0xbac
+
+0000253c <rip::Control::CsetCurr(int)@plt>:
+    253c:	bx	pc
+    253e:	b.n	253c <rip::Control::CsetCurr(int)@plt>
+    2540:	add	ip, pc, #0, 12
+    2544:	add	ip, ip, #73728	@ 0x12000
+    2548:	ldr	pc, [ip, #2976]!	@ 0xba0
+
+0000254c <fcntl@plt>:
+    254c:	add	ip, pc, #0, 12
+    2550:	add	ip, ip, #73728	@ 0x12000
+    2554:	ldr	pc, [ip, #2968]!	@ 0xb98
+
+00002558 <rip::Control::CsetSetTem(int)@plt>:
+    2558:	bx	pc
+    255a:	b.n	2558 <rip::Control::CsetSetTem(int)@plt>
+    255c:	add	ip, pc, #0, 12
+    2560:	add	ip, ip, #73728	@ 0x12000
+    2564:	ldr	pc, [ip, #2956]!	@ 0xb8c
+
+00002568 <operator new(unsigned int)@plt>:
+    2568:	add	ip, pc, #0, 12
+    256c:	add	ip, ip, #73728	@ 0x12000
+    2570:	ldr	pc, [ip, #2948]!	@ 0xb84
+
+00002574 <syscall@plt>:
+    2574:	add	ip, pc, #0, 12
+    2578:	add	ip, ip, #73728	@ 0x12000
+    257c:	ldr	pc, [ip, #2940]!	@ 0xb7c
+
+00002580 <pthread_detach@plt>:
+    2580:	add	ip, pc, #0, 12
+    2584:	add	ip, ip, #73728	@ 0x12000
+    2588:	ldr	pc, [ip, #2932]!	@ 0xb74
+
+0000258c <rip::Control::Control()@plt>:
+    258c:	add	ip, pc, #0, 12
+    2590:	add	ip, ip, #73728	@ 0x12000
+    2594:	ldr	pc, [ip, #2924]!	@ 0xb6c
+
+00002598 <rip::Can::send(rip::CanFrame const*)@plt>:
+    2598:	bx	pc
+    259a:	b.n	2598 <rip::Can::send(rip::CanFrame const*)@plt>
+    259c:	add	ip, pc, #0, 12
+    25a0:	add	ip, ip, #73728	@ 0x12000
+    25a4:	ldr	pc, [ip, #2912]!	@ 0xb60
+
+000025a8 <__errno_location@plt>:
+    25a8:	add	ip, pc, #0, 12
+    25ac:	add	ip, ip, #73728	@ 0x12000
+    25b0:	ldr	pc, [ip, #2904]!	@ 0xb58
+
+000025b4 <__cxa_finalize@plt>:
+    25b4:	add	ip, pc, #0, 12
+    25b8:	add	ip, ip, #73728	@ 0x12000
+    25bc:	ldr	pc, [ip, #2896]!	@ 0xb50
+
+000025c0 <ceil@plt>:
+    25c0:	add	ip, pc, #0, 12
+    25c4:	add	ip, ip, #73728	@ 0x12000
+    25c8:	ldr	pc, [ip, #2888]!	@ 0xb48
+
+000025cc <sprintf@plt>:
+    25cc:	add	ip, pc, #0, 12
+    25d0:	add	ip, ip, #73728	@ 0x12000
+    25d4:	ldr	pc, [ip, #2880]!	@ 0xb40
+
+000025d8 <shmget@plt>:
+    25d8:	add	ip, pc, #0, 12
+    25dc:	add	ip, ip, #73728	@ 0x12000
+    25e0:	ldr	pc, [ip, #2872]!	@ 0xb38
+
+Disassembly of section .text:
+
+000025e8 <call_weak_fn>:
+    25e8:	ldr	r3, [pc, #20]	@ 2604 <call_weak_fn+0x1c>
+    25ec:	ldr	r2, [pc, #20]	@ 2608 <call_weak_fn+0x20>
+    25f0:	add	r3, pc, r3
+    25f4:	ldr	r2, [r3, r2]
+    25f8:	cmp	r2, #0
+    25fc:	bxeq	lr
+    2600:	b	22cc <__gmon_start__@plt>
+    2604:	.word	0x00012a08
+    2608:	.word	0x00000120
+
+0000260c <deregister_tm_clones>:
+    260c:	ldr	r0, [pc, #24]	@ (2628 <deregister_tm_clones+0x1c>)
+    260e:	ldr	r3, [pc, #28]	@ (262c <deregister_tm_clones+0x20>)
+    2610:	add	r0, pc
+    2612:	ldr	r2, [pc, #28]	@ (2630 <deregister_tm_clones+0x24>)
+    2614:	add	r3, pc
+    2616:	cmp	r3, r0
+    2618:	add	r2, pc
+    261a:	beq.n	2624 <deregister_tm_clones+0x18>
+    261c:	ldr	r3, [pc, #20]	@ (2634 <deregister_tm_clones+0x28>)
+    261e:	ldr	r3, [r2, r3]
+    2620:	cbz	r3, 2624 <deregister_tm_clones+0x18>
+    2622:	bx	r3
+    2624:	bx	lr
+    2626:	nop
+    2628:	.word	0x00012b38
+    262c:	.word	0x00012b34
+    2630:	.word	0x000129e4
+    2634:	.word	0x00000134
+
+00002638 <register_tm_clones>:
+    2638:	ldr	r0, [pc, #32]	@ (265c <register_tm_clones+0x24>)
+    263a:	ldr	r1, [pc, #36]	@ (2660 <register_tm_clones+0x28>)
+    263c:	add	r0, pc
+    263e:	ldr	r2, [pc, #36]	@ (2664 <register_tm_clones+0x2c>)
+    2640:	add	r1, pc
+    2642:	subs	r1, r1, r0
+    2644:	add	r2, pc
+    2646:	lsrs	r3, r1, #31
+    2648:	add.w	r1, r3, r1, asr #2
+    264c:	asrs	r1, r1, #1
+    264e:	beq.n	2658 <register_tm_clones+0x20>
+    2650:	ldr	r3, [pc, #20]	@ (2668 <register_tm_clones+0x30>)
+    2652:	ldr	r3, [r2, r3]
+    2654:	cbz	r3, 2658 <register_tm_clones+0x20>
+    2656:	bx	r3
+    2658:	bx	lr
+    265a:	nop
+    265c:	.word	0x00012b0c
+    2660:	.word	0x00012b08
+    2664:	.word	0x000129b8
+    2668:	.word	0x00000138
+
+0000266c <__do_global_dtors_aux>:
+    266c:	push	{r3, lr}
+    266e:	ldr	r3, [pc, #40]	@ (2698 <__do_global_dtors_aux+0x2c>)
+    2670:	ldr	r2, [pc, #40]	@ (269c <__do_global_dtors_aux+0x30>)
+    2672:	add	r3, pc
+    2674:	add	r2, pc
+    2676:	ldrb	r3, [r3, #0]
+    2678:	cbnz	r3, 2696 <__do_global_dtors_aux+0x2a>
+    267a:	ldr	r3, [pc, #36]	@ (26a0 <__do_global_dtors_aux+0x34>)
+    267c:	ldr	r3, [r2, r3]
+    267e:	cbz	r3, 268a <__do_global_dtors_aux+0x1e>
+    2680:	ldr	r3, [pc, #32]	@ (26a4 <__do_global_dtors_aux+0x38>)
+    2682:	add	r3, pc
+    2684:	ldr	r0, [r3, #0]
+    2686:	blx	25b4 <__cxa_finalize@plt>
+    268a:	bl	260c <deregister_tm_clones>
+    268e:	ldr	r3, [pc, #24]	@ (26a8 <__do_global_dtors_aux+0x3c>)
+    2690:	movs	r2, #1
+    2692:	add	r3, pc
+    2694:	strb	r2, [r3, #0]
+    2696:	pop	{r3, pc}
+    2698:	.word	0x00012ad6
+    269c:	.word	0x00012988
+    26a0:	.word	0x00000140
+    26a4:	.word	0x00012abe
+    26a8:	.word	0x00012ab6
+
+000026ac <frame_dummy>:
+    26ac:	b.n	2638 <register_tm_clones>
+    26ae:	nop
+
+000026b0 <rip::Ripple::~Ripple()>:
+    26b0:	ldr	r3, [pc, #28]	@ (26d0 <rip::Ripple::~Ripple()+0x20>)
+    26b2:	ldr	r2, [pc, #32]	@ (26d4 <rip::Ripple::~Ripple()+0x24>)
+    26b4:	add	r3, pc
+    26b6:	push	{r4, lr}
+    26b8:	mov	r4, r0
+    26ba:	ldr	r0, [r0, #4]
+    26bc:	ldr	r3, [r3, r2]
+    26be:	adds	r3, #8
+    26c0:	str	r3, [r4, #0]
+    26c2:	cbz	r0, 26ca <rip::Ripple::~Ripple()+0x1a>
+    26c4:	ldr	r3, [r0, #0]
+    26c6:	ldr	r3, [r3, #4]
+    26c8:	blx	r3
+    26ca:	mov	r0, r4
+    26cc:	pop	{r4, pc}
+    26ce:	nop
+    26d0:	.word	0x00012948
+    26d4:	.word	0x0000011c
+
+000026d8 <rip::Ripple::close()>:
+    26d8:	ldr	r0, [r0, #4]
+    26da:	ldr	r3, [r0, #0]
+    26dc:	ldr	r3, [r3, #12]
+    26de:	bx	r3
+
+000026e0 <rip::Ripple::setStart(int, int, int, double, double)>:
+    26e0:	ldr	r0, [r0, #4]
+    26e2:	push	{r4}
+    26e4:	ldr	r4, [r0, #0]
+    26e6:	ldr	r4, [r4, #16]
+    26e8:	mov	ip, r4
+    26ea:	ldr.w	r4, [sp], #4
+    26ee:	bx	ip
+
+000026f0 <rip::Ripple::getStartResult(int)>:
+    26f0:	ldr	r0, [r0, #4]
+    26f2:	ldr	r3, [r0, #0]
+    26f4:	ldr	r3, [r3, #20]
+    26f6:	bx	r3
+
+000026f8 <rip::Ripple::setConfig(int, int, double)>:
+    26f8:	ldr	r0, [r0, #4]
+    26fa:	ldr	r3, [r0, #0]
+    26fc:	ldr	r3, [r3, #24]
+    26fe:	bx	r3
+
+00002700 <rip::Ripple::getConfigResult(int)>:
+    2700:	ldr	r0, [r0, #4]
+    2702:	ldr	r3, [r0, #0]
+    2704:	ldr	r3, [r3, #28]
+    2706:	bx	r3
+
+00002708 <rip::Ripple::getAnalog(int, int, double*)>:
+    2708:	ldr	r0, [r0, #4]
+    270a:	push	{r4}
+    270c:	ldr	r4, [r0, #0]
+    270e:	ldr	r4, [r4, #32]
+    2710:	mov	ip, r4
+    2712:	ldr.w	r4, [sp], #4
+    2716:	bx	ip
+
+00002718 <rip::Ripple::~Ripple()>:
+    2718:	push	{r4, lr}
+    271a:	mov	r4, r0
+    271c:	blx	2468 <rip::Ripple::~Ripple()@plt>
+    2720:	mov	r0, r4
+    2722:	blx	2320 <operator delete(void*)@plt>
+    2726:	mov	r0, r4
+    2728:	pop	{r4, pc}
+    272a:	nop
+
+0000272c <rip::Ripple::open()>:
+    272c:	ldr	r0, [r0, #4]
+    272e:	movw	r2, #53392	@ 0xd090
+    2732:	push	{r3, lr}
+    2734:	movt	r2, #3
+    2738:	ldr	r3, [r0, #0]
+    273a:	movs	r1, #2
+    273c:	ldr	r3, [r3, #8]
+    273e:	blx	r3
+    2740:	cbnz	r0, 2744 <rip::Ripple::open()+0x18>
+    2742:	pop	{r3, pc}
+    2744:	ldr	r0, [pc, #12]	@ (2754 <rip::Ripple::open()+0x28>)
+    2746:	add	r0, pc
+    2748:	blx	24f0 <puts@plt+0x4>
+    274c:	mvn.w	r0, #1
+    2750:	pop	{r3, pc}
+    2752:	nop
+    2754:	.word	0x0000175a
+
+00002758 <rip::Ripple::Ripple()>:
+    2758:	push	{r3, r4, r5, lr}
+    275a:	mov	r4, r0
+    275c:	ldr	r3, [pc, #44]	@ (278c <rip::Ripple::Ripple()+0x34>)
+    275e:	movw	r0, #21552	@ 0x5430
+    2762:	ldr	r2, [pc, #44]	@ (2790 <rip::Ripple::Ripple()+0x38>)
+    2764:	movt	r0, #1
+    2768:	add	r3, pc
+    276a:	ldr	r3, [r3, r2]
+    276c:	adds	r3, #8
+    276e:	str	r3, [r4, #0]
+    2770:	blx	2568 <operator new(unsigned int)@plt>
+    2774:	mov	r5, r0
+    2776:	blx	258c <rip::Control::Control()@plt>
+    277a:	mov	r0, r4
+    277c:	str	r5, [r4, #4]
+    277e:	pop	{r3, r4, r5, pc}
+    2780:	mov	r0, r5
+    2782:	blx	2320 <operator delete(void*)@plt>
+    2786:	blx	2450 <__cxa_end_cleanup@plt>
+    278a:	nop
+    278c:	.word	0x00012894
+    2790:	.word	0x0000011c
+
+00002794 <rip::Ripple::getVersion(char*, int)>:
+    2794:	cmp	r1, #31
+    2796:	ble.n	27c4 <rip::Ripple::getVersion(char*, int)+0x30>
+    2798:	push	{r4, lr}
+    279a:	mov	r2, r1
+    279c:	sub	sp, #8
+    279e:	movs	r1, #0
+    27a0:	mov	r4, r0
+    27a2:	blx	232c <memset@plt>
+    27a6:	ldr	r1, [pc, #36]	@ (27cc <rip::Ripple::getVersion(char*, int)+0x38>)
+    27a8:	mov	r0, r4
+    27aa:	ldr	r3, [pc, #36]	@ (27d0 <rip::Ripple::getVersion(char*, int)+0x3c>)
+    27ac:	add	r1, pc
+    27ae:	ldr	r2, [pc, #36]	@ (27d4 <rip::Ripple::getVersion(char*, int)+0x40>)
+    27b0:	str	r1, [sp, #0]
+    27b2:	add	r3, pc
+    27b4:	ldr	r1, [pc, #32]	@ (27d8 <rip::Ripple::getVersion(char*, int)+0x44>)
+    27b6:	add	r2, pc
+    27b8:	add	r1, pc
+    27ba:	blx	25cc <sprintf@plt>
+    27be:	movs	r0, #0
+    27c0:	add	sp, #8
+    27c2:	pop	{r4, pc}
+    27c4:	mov.w	r0, #4294967295
+    27c8:	bx	lr
+    27ca:	nop
+    27cc:	.word	0x0000172c
+    27d0:	.word	0x00001706
+    27d4:	.word	0x0000170e
+    27d8:	.word	0x00001714
+
+000027dc <rip::Ripple::CsetCurr(int)>:
+    27dc:	ldr	r0, [r0, #4]
+    27de:	b.w	253c <rip::Control::CsetCurr(int)@plt>
+    27e2:	nop
+
+000027e4 <rip::Ripple::CsetGetTem(int)>:
+    27e4:	ldr	r0, [r0, #4]
+    27e6:	b.w	23e0 <rip::Control::CsetGetTem(int)@plt>
+    27ea:	nop
+
+000027ec <rip::Ripple::CsetSetTem(int)>:
+    27ec:	ldr	r0, [r0, #4]
+    27ee:	b.w	2558 <rip::Control::CsetSetTem(int)@plt>
+    27f2:	nop
+    27f4:	movs	r0, r0
+	...
+
+000027f8 <rip::Control::getAnalog(int, int, double*)>:
+    27f8:	subs	r1, #1
+    27fa:	cmp	r1, #7
+    27fc:	bhi.n	281e <rip::Control::getAnalog(int, int, double*)+0x26>
+    27fe:	cmp	r2, #5
+    2800:	bhi.n	281e <rip::Control::getAnalog(int, int, double*)+0x26>
+    2802:	add.w	r1, r1, r1, lsl #2
+    2806:	add	r2, r1
+    2808:	push	{r4, r5}
+    280a:	mov	r4, r0
+    280c:	add.w	r2, r4, r2, lsl #3
+    2810:	movs	r0, #0
+    2812:	ldrd	r4, r5, [r2, #208]	@ 0xd0
+    2816:	strd	r4, r5, [r3]
+    281a:	pop	{r4, r5}
+    281c:	bx	lr
+    281e:	mov.w	r0, #4294967295
+    2822:	bx	lr
+
+00002824 <rip::Control::close()>:
+    2824:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    2828:	add.w	r9, r0, #87040	@ 0x15400
+    282c:	movs	r2, #1
+    282e:	sub	sp, #20
+    2830:	ldrb.w	r3, [r9, #20]
+    2834:	mov	r8, r0
+    2836:	strb.w	r2, [r9, #21]
+    283a:	cbz	r3, 2860 <rip::Control::close()+0x3c>
+    283c:	mov	r4, r9
+    283e:	add	r7, sp, #8
+    2840:	adds	r4, #20
+    2842:	movw	r6, #10000	@ 0x2710
+    2846:	movs	r5, #0
+    2848:	movs	r3, #0
+    284a:	str	r7, [sp, #0]
+    284c:	mov	r2, r3
+    284e:	mov	r1, r3
+    2850:	mov	r0, r3
+    2852:	strd	r5, r6, [sp, #8]
+    2856:	blx	2480 <select@plt>
+    285a:	ldrb	r3, [r4, #0]
+    285c:	cmp	r3, #0
+    285e:	bne.n	2848 <rip::Control::close()+0x24>
+    2860:	add.w	r8, r8, #9856	@ 0x2680
+    2864:	movs	r3, #0
+    2866:	strb.w	r3, [r9, #21]
+    286a:	ldr.w	r0, [r8]
+    286e:	cbz	r0, 2876 <rip::Control::close()+0x52>
+    2870:	ldr	r3, [r0, #0]
+    2872:	ldr	r3, [r3, #4]
+    2874:	blx	r3
+    2876:	add	sp, #20
+    2878:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+
+0000287c <rip::Control::~Control()>:
+    287c:	ldr	r3, [pc, #20]	@ (2894 <rip::Control::~Control()+0x18>)
+    287e:	ldr	r2, [pc, #24]	@ (2898 <rip::Control::~Control()+0x1c>)
+    2880:	add	r3, pc
+    2882:	push	{r4, lr}
+    2884:	mov	r4, r0
+    2886:	ldr	r3, [r3, r2]
+    2888:	adds	r3, #8
+    288a:	str	r3, [r0, #0]
+    288c:	blx	229c <rip::Control::close()@plt>
+    2890:	mov	r0, r4
+    2892:	pop	{r4, pc}
+    2894:	.word	0x0001277c
+    2898:	.word	0x00000124
+
+0000289c <rip::Control::~Control()>:
+    289c:	push	{r4, lr}
+    289e:	mov	r4, r0
+    28a0:	blx	2530 <rip::Control::~Control()@plt>
+    28a4:	mov	r0, r4
+    28a6:	blx	2320 <operator delete(void*)@plt>
+    28aa:	mov	r0, r4
+    28ac:	pop	{r4, pc}
+    28ae:	nop
+
+000028b0 <rip::Control::open(int, int)>:
+    28b0:	ldr	r3, [r0, #0]
+    28b2:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    28b6:	sub	sp, #60	@ 0x3c
+    28b8:	ldr	r3, [r3, #12]
+    28ba:	mov	r6, r1
+    28bc:	mov	r4, r0
+    28be:	mov	r7, r2
+    28c0:	blx	r3
+    28c2:	mov.w	r0, #1320	@ 0x528
+    28c6:	blx	2568 <operator new(unsigned int)@plt>
+    28ca:	ldr.w	r8, [pc, #176]	@ 297c <rip::Control::open(int, int)+0xcc>
+    28ce:	movs	r1, #0
+    28d0:	add	r8, pc
+    28d2:	mov	r5, r0
+    28d4:	blx	23bc <rip::Can::Can(bool)@plt>
+    28d8:	add.w	r1, r4, #9856	@ 0x2680
+    28dc:	mov	r0, r5
+    28de:	movs	r3, #10
+    28e0:	mov	r2, r7
+    28e2:	str	r5, [r1, #0]
+    28e4:	mov	r1, r6
+    28e6:	blx	22b4 <rip::Can::open(int, int, int)@plt>
+    28ea:	mov	r5, r0
+    28ec:	cmp	r0, #0
+    28ee:	bne.n	295e <rip::Control::open(int, int)+0xae>
+    28f0:	add	r6, sp, #20
+    28f2:	mov	r0, r6
+    28f4:	blx	24b0 <pthread_attr_init@plt>
+    28f8:	mov.w	r1, #1048576	@ 0x100000
+    28fc:	mov	r0, r6
+    28fe:	blx	2350 <pthread_attr_setstacksize@plt>
+    2902:	ldr	r2, [pc, #124]	@ (2980 <rip::Control::open(int, int)+0xd0>)
+    2904:	add	r0, sp, #8
+    2906:	mov	r1, r6
+    2908:	mov	r3, r4
+    290a:	ldr.w	r2, [r8, r2]
+    290e:	blx	242c <pthread_create@plt>
+    2912:	cbz	r0, 2922 <rip::Control::open(int, int)+0x72>
+    2914:	mov	r0, r6
+    2916:	blx	250c <pthread_attr_destroy@plt>
+    291a:	mov	r0, r5
+    291c:	add	sp, #60	@ 0x3c
+    291e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2922:	ldr	r0, [sp, #8]
+    2924:	blx	2580 <pthread_detach@plt>
+    2928:	add.w	r3, r4, #87040	@ 0x15400
+    292c:	ldrb	r3, [r3, #20]
+    292e:	cmp	r3, #0
+    2930:	bne.n	2914 <rip::Control::open(int, int)+0x64>
+    2932:	add.w	r4, r4, #87040	@ 0x15400
+    2936:	add.w	r9, sp, #12
+    293a:	adds	r4, #20
+    293c:	movw	r8, #10000	@ 0x2710
+    2940:	mov	r7, r5
+    2942:	movs	r3, #0
+    2944:	str.w	r9, [sp]
+    2948:	mov	r2, r3
+    294a:	mov	r1, r3
+    294c:	mov	r0, r3
+    294e:	strd	r7, r8, [sp, #12]
+    2952:	blx	2480 <select@plt>
+    2956:	ldrb	r3, [r4, #0]
+    2958:	cmp	r3, #0
+    295a:	beq.n	2942 <rip::Control::open(int, int)+0x92>
+    295c:	b.n	2914 <rip::Control::open(int, int)+0x64>
+    295e:	mov	r3, r0
+    2960:	ldr	r0, [pc, #32]	@ (2984 <rip::Control::open(int, int)+0xd4>)
+    2962:	mov	r2, r7
+    2964:	mov	r1, r6
+    2966:	add	r0, pc
+    2968:	mvn.w	r5, #1
+    296c:	blx	245c <printf@plt>
+    2970:	b.n	291a <rip::Control::open(int, int)+0x6a>
+    2972:	mov	r0, r5
+    2974:	blx	2320 <operator delete(void*)@plt>
+    2978:	blx	2450 <__cxa_end_cleanup@plt>
+    297c:	.word	0x0001272c
+    2980:	.word	0x0000012c
+    2984:	.word	0x0000158e
+
+00002988 <rip::Control::getVersion(char*, int)>:
+    2988:	cmp	r2, #31
+    298a:	ble.n	29b8 <rip::Control::getVersion(char*, int)+0x30>
+    298c:	mov	r3, r1
+    298e:	movs	r1, #0
+    2990:	push	{lr}
+    2992:	mov	r0, r3
+    2994:	sub	sp, #12
+    2996:	blx	232c <memset@plt>
+    299a:	ldr	r1, [pc, #36]	@ (29c0 <rip::Control::getVersion(char*, int)+0x38>)
+    299c:	ldr	r3, [pc, #36]	@ (29c4 <rip::Control::getVersion(char*, int)+0x3c>)
+    299e:	add	r1, pc
+    29a0:	ldr	r2, [pc, #36]	@ (29c8 <rip::Control::getVersion(char*, int)+0x40>)
+    29a2:	str	r1, [sp, #0]
+    29a4:	add	r3, pc
+    29a6:	ldr	r1, [pc, #36]	@ (29cc <rip::Control::getVersion(char*, int)+0x44>)
+    29a8:	add	r2, pc
+    29aa:	add	r1, pc
+    29ac:	blx	25cc <sprintf@plt>
+    29b0:	movs	r0, #0
+    29b2:	add	sp, #12
+    29b4:	ldr.w	pc, [sp], #4
+    29b8:	mov.w	r0, #4294967295
+    29bc:	bx	lr
+    29be:	nop
+    29c0:	.word	0x0000153a
+    29c4:	.word	0x00001514
+    29c8:	.word	0x0000151c
+    29cc:	.word	0x00001522
+
+000029d0 <rip::Control::send(rip::CanFrame const*)>:
+    29d0:	add.w	r0, r0, #9856	@ 0x2680
+    29d4:	ldr	r0, [r0, #0]
+    29d6:	b.w	2598 <rip::Can::send(rip::CanFrame const*)@plt>
+    29da:	nop
+
+000029dc <rip::Control::process(rip::CanFrame const*)>:
+    29dc:	ldrb	r3, [r1, #3]
+    29de:	cmp	r3, #239	@ 0xef
+    29e0:	bls.n	2a86 <rip::Control::process(rip::CanFrame const*)+0xaa>
+    29e2:	ldrb	r3, [r1, #2]
+    29e4:	add.w	r2, r0, #87040	@ 0x15400
+    29e8:	push	{r4, r6, r7}
+    29ea:	sub.w	r4, r3, #16
+    29ee:	ldrd	r6, r7, [r2, #24]
+    29f2:	add.w	r2, r0, r3, lsl #3
+    29f6:	strd	r6, r7, [r2, #400]	@ 0x190
+    29fa:	ldrb	r2, [r1, #1]
+    29fc:	cmp	r2, #16
+    29fe:	beq.n	2a70 <rip::Control::process(rip::CanFrame const*)+0x94>
+    2a00:	cmp	r2, #17
+    2a02:	beq.n	2a88 <rip::Control::process(rip::CanFrame const*)+0xac>
+    2a04:	cmp	r2, #32
+    2a06:	bne.n	2a82 <rip::Control::process(rip::CanFrame const*)+0xa6>
+    2a08:	ldrb	r3, [r1, #4]
+    2a0a:	movs	r2, #40	@ 0x28
+    2a0c:	mla	r0, r2, r4, r0
+    2a10:	vldr	d18, [pc, #140]	@ 2aa0 <rip::Control::process(rip::CanFrame const*)+0xc4>
+    2a14:	vmov	s15, r3
+    2a18:	vcvt.f64.u32	d16, s15
+    2a1c:	vstr	d16, [r0, #208]	@ 0xd0
+    2a20:	ldrb	r3, [r1, #5]
+    2a22:	vmov	s15, r3
+    2a26:	vcvt.f64.u32	d16, s15
+    2a2a:	vstr	d16, [r0, #216]	@ 0xd8
+    2a2e:	ldrb	r2, [r1, #7]
+    2a30:	ldrb	r3, [r1, #6]
+    2a32:	add.w	r3, r3, r2, lsl #8
+    2a36:	vmov	s15, r3
+    2a3a:	vcvt.f64.s32	d16, s15
+    2a3e:	vstr	d16, [r0, #224]	@ 0xe0
+    2a42:	ldrb	r2, [r1, #9]
+    2a44:	ldrb	r3, [r1, #8]
+    2a46:	add.w	r3, r3, r2, lsl #8
+    2a4a:	vmov	s15, r3
+    2a4e:	vcvt.f64.s32	d16, s15
+    2a52:	vdiv.f64	d17, d16, d18
+    2a56:	vstr	d17, [r0, #232]	@ 0xe8
+    2a5a:	ldrb	r2, [r1, #11]
+    2a5c:	ldrb	r3, [r1, #10]
+    2a5e:	add.w	r3, r3, r2, lsl #8
+    2a62:	vmov	s15, r3
+    2a66:	vcvt.f64.s32	d16, s15
+    2a6a:	vstr	d16, [r0, #240]	@ 0xf0
+    2a6e:	b.n	2a82 <rip::Control::process(rip::CanFrame const*)+0xa6>
+    2a70:	ldrb	r2, [r1, #6]
+    2a72:	add.w	r0, r0, r3, lsl #2
+    2a76:	cmp	r2, #126	@ 0x7e
+    2a78:	ite	ne
+    2a7a:	movne	r3, #2
+    2a7c:	moveq	r3, #4
+    2a7e:	str.w	r3, [r0, #-52]
+    2a82:	pop	{r4, r6, r7}
+    2a84:	bx	lr
+    2a86:	bx	lr
+    2a88:	ldrb	r2, [r1, #6]
+    2a8a:	adds	r3, #12
+    2a8c:	pop	{r4, r6, r7}
+    2a8e:	cmp	r2, #126	@ 0x7e
+    2a90:	ite	ne
+    2a92:	movne	r2, #2
+    2a94:	moveq	r2, #4
+    2a96:	str.w	r2, [r0, r3, lsl #2]
+    2a9a:	bx	lr
+    2a9c:	nop.w
+    2aa0:	.word	0x00000000
+    2aa4:	.word	0x408f4000
+
+00002aa8 <rip::Control::initAnalogData(int, double)>:
+    2aa8:	subs	r1, #1
+    2aaa:	cmp	r1, #7
+    2aac:	bhi.n	2ae0 <rip::Control::initAnalogData(int, double)+0x38>
+    2aae:	vmov.f64	d16, #224	@ 0xbf000000 -0.5
+    2ab2:	movs	r3, #40	@ 0x28
+    2ab4:	mla	r1, r3, r1, r0
+    2ab8:	vstr	d0, [r1, #208]	@ 0xd0
+    2abc:	vcmpe.f64	d0, d16
+    2ac0:	vstr	d0, [r1, #216]	@ 0xd8
+    2ac4:	vstr	d0, [r1, #224]	@ 0xe0
+    2ac8:	vmrs	APSR_nzcv, fpscr
+    2acc:	vstr	d0, [r1, #232]	@ 0xe8
+    2ad0:	vstr	d0, [r1, #240]	@ 0xf0
+    2ad4:	bpl.n	2ae0 <rip::Control::initAnalogData(int, double)+0x38>
+    2ad6:	movs	r2, #0
+    2ad8:	mov.w	r3, #1073741824	@ 0x40000000
+    2adc:	strd	r2, r3, [r1, #208]	@ 0xd0
+    2ae0:	bx	lr
+    2ae2:	nop
+
+00002ae4 <rip::Control::Control()>:
+    2ae4:	push	{r3, r4, r5, r6, r7, lr}
+    2ae6:	vmov.i32	q8, #0	@ 0x00000000
+    2aea:	vpush	{d8}
+    2aee:	mov	r5, r0
+    2af0:	ldr	r1, [pc, #192]	@ (2bb4 <rip::Control::Control()+0xd0>)
+    2af2:	add.w	r2, r0, #87040	@ 0x15400
+    2af6:	ldr	r3, [pc, #192]	@ (2bb8 <rip::Control::Control()+0xd4>)
+    2af8:	add.w	r4, r0, #12
+    2afc:	add	r1, pc
+    2afe:	add.w	r7, r0, #28
+    2b02:	add.w	ip, r5, #48	@ 0x30
+    2b06:	add.w	r6, r5, #112	@ 0x70
+    2b0a:	ldr	r0, [r1, r3]
+    2b0c:	add.w	r3, r5, #64	@ 0x40
+    2b10:	mov.w	r1, #2147483648	@ 0x80000000
+    2b14:	vmov.i64	d8, #0x0000000000000000
+    2b18:	adds	r0, #8
+    2b1a:	str	r0, [r5, #0]
+    2b1c:	str	r1, [r2, #36]	@ 0x24
+    2b1e:	movs	r1, #0
+    2b20:	strh	r1, [r2, #20]
+    2b22:	add.w	r0, r5, #144	@ 0x90
+    2b26:	strh	r1, [r2, #32]
+    2b28:	mov.w	r1, #4294967295
+    2b2c:	strd	r1, r1, [r2, #40]	@ 0x28
+    2b30:	add.w	r2, r5, #160	@ 0xa0
+    2b34:	vst1.8	{d16-d17}, [r4]
+    2b38:	add.w	r4, r5, #128	@ 0x80
+    2b3c:	add.w	r1, r5, #528	@ 0x210
+    2b40:	vst1.8	{d16-d17}, [r7]
+    2b44:	vst1.8	{d16-d17}, [ip]
+    2b48:	vst1.8	{d16-d17}, [r3]
+    2b4c:	add.w	r3, r5, #80	@ 0x50
+    2b50:	vst1.8	{d16-d17}, [r3]
+    2b54:	add.w	r3, r5, #96	@ 0x60
+    2b58:	vst1.8	{d16-d17}, [r3]
+    2b5c:	add.w	r3, r5, #544	@ 0x220
+    2b60:	vst1.8	{d16-d17}, [r6]
+    2b64:	vst1.8	{d16-d17}, [r4]
+    2b68:	movs	r4, #1
+    2b6a:	vst1.8	{d16-d17}, [r0]
+    2b6e:	vst1.8	{d16-d17}, [r2]
+    2b72:	add.w	r2, r5, #176	@ 0xb0
+    2b76:	vst1.8	{d16-d17}, [r2]
+    2b7a:	add.w	r2, r5, #192	@ 0xc0
+    2b7e:	vst1.8	{d16-d17}, [r2]
+    2b82:	vst1.8	{d16-d17}, [r1]
+    2b86:	vst1.8	{d16-d17}, [r3]
+    2b8a:	add.w	r3, r5, #560	@ 0x230
+    2b8e:	vst1.8	{d16-d17}, [r3]
+    2b92:	add.w	r3, r5, #576	@ 0x240
+    2b96:	vst1.8	{d16-d17}, [r3]
+    2b9a:	mov	r1, r4
+    2b9c:	mov	r0, r5
+    2b9e:	vmov.f64	d0, d8
+    2ba2:	adds	r4, #1
+    2ba4:	blx	24a4 <rip::Control::initAnalogData(int, double)@plt>
+    2ba8:	cmp	r4, #9
+    2baa:	bne.n	2b9a <rip::Control::Control()+0xb6>
+    2bac:	vpop	{d8}
+    2bb0:	mov	r0, r5
+    2bb2:	pop	{r3, r4, r5, r6, r7, pc}
+    2bb4:	.word	0x00012500
+    2bb8:	.word	0x00000124
+
+00002bbc <rip::Control::heartBeat()>:
+    2bbc:	movw	r1, #6768	@ 0x1a70
+    2bc0:	push	{r4, r5, r6}
+    2bc2:	movw	r5, #5128	@ 0x1408
+    2bc6:	ldr	r2, [r0, r1]
+    2bc8:	movt	r5, #65520	@ 0xfff0
+    2bcc:	ldr	r4, [r0, #0]
+    2bce:	movw	r6, #6772	@ 0x1a74
+    2bd2:	and.w	r2, r2, #227	@ 0xe3
+    2bd6:	orrs	r2, r5
+    2bd8:	movw	r5, #6776	@ 0x1a78
+    2bdc:	str	r2, [r0, r1]
+    2bde:	movs	r2, #0
+    2be0:	str	r2, [r0, r6]
+    2be2:	add	r1, r0
+    2be4:	str	r2, [r0, r5]
+    2be6:	movw	r5, #8308	@ 0x2074
+    2bea:	ldr	r2, [r4, #44]	@ 0x2c
+    2bec:	movs	r6, #8
+    2bee:	str	r6, [r0, r5]
+    2bf0:	pop	{r4, r5, r6}
+    2bf2:	bx	r2
+
+00002bf4 <rip::Control::getCurrentTimeMillis(bool)>:
+    2bf4:	push	{r4, r5, r6, lr}
+    2bf6:	sub	sp, #8
+    2bf8:	mov	r5, r0
+    2bfa:	movs	r4, #3
+    2bfc:	mov	r6, sp
+    2bfe:	mov	r1, r6
+    2c00:	movs	r0, #1
+    2c02:	cbnz	r5, 2c06 <rip::Control::getCurrentTimeMillis(bool)+0x12>
+    2c04:	mov	r0, r5
+    2c06:	blx	22c0 <clock_gettime@plt>
+    2c0a:	cbz	r0, 2c18 <rip::Control::getCurrentTimeMillis(bool)+0x24>
+    2c0c:	subs	r4, #1
+    2c0e:	bne.n	2bfe <rip::Control::getCurrentTimeMillis(bool)+0xa>
+    2c10:	vmov.i64	d0, #0x0000000000000000
+    2c14:	add	sp, #8
+    2c16:	pop	{r4, r5, r6, pc}
+    2c18:	vldr	s15, [sp, #4]
+    2c1c:	vldr	d18, [pc, #32]	@ 2c40 <rip::Control::getCurrentTimeMillis(bool)+0x4c>
+    2c20:	vcvt.f64.s32	d16, s15
+    2c24:	vldr	s15, [sp]
+    2c28:	vldr	d17, [pc, #28]	@ 2c48 <rip::Control::getCurrentTimeMillis(bool)+0x54>
+    2c2c:	vdiv.f64	d0, d16, d18
+    2c30:	vcvt.f64.s32	d16, s15
+    2c34:	vmla.f64	d0, d16, d17
+    2c38:	b.n	2c14 <rip::Control::getCurrentTimeMillis(bool)+0x20>
+    2c3a:	nop
+    2c3c:	nop.w
+    2c40:	.word	0x00000000
+    2c44:	.word	0x412e8480
+    2c48:	.word	0x00000000
+    2c4c:	.word	0x408f4000
+
+00002c50 <rip::Control::setStart(int, int, int, double, double)>:
+    2c50:	push	{r3, r4, r5, r6, r7, lr}
+    2c52:	subs	r6, r1, #1
+    2c54:	cmp	r6, #7
+    2c56:	bhi.n	2cd8 <rip::Control::setStart(int, int, int, double, double)+0x88>
+    2c58:	add.w	r7, r0, r1, lsl #2
+    2c5c:	mov	r5, r1
+    2c5e:	mov	r4, r0
+    2c60:	ldr	r1, [r7, #8]
+    2c62:	cmp	r1, #1
+    2c64:	beq.n	2cde <rip::Control::setStart(int, int, int, double, double)+0x8e>
+    2c66:	vldr	d16, [pc, #128]	@ 2ce8 <rip::Control::setStart(int, int, int, double, double)+0x98>
+    2c6a:	add.w	r1, r5, #15
+    2c6e:	strb.w	r3, [r0, #597]	@ 0x255
+    2c72:	movs	r6, #240	@ 0xf0
+    2c74:	ldrh.w	r3, [r0, #592]	@ 0x250
+    2c78:	vcvt.s32.f64	s0, d0
+    2c7c:	strb.w	r2, [r0, #596]	@ 0x254
+    2c80:	and.w	r3, r3, #227	@ 0xe3
+    2c84:	ldr	r2, [r0, #0]
+    2c86:	orr.w	r3, r3, #4096	@ 0x1000
+    2c8a:	strb.w	r6, [r0, #594]	@ 0x252
+    2c8e:	orr.w	r3, r3, #8
+    2c92:	strh.w	r3, [r0, #592]	@ 0x250
+    2c96:	movs	r3, #8
+    2c98:	str.w	r3, [r0, #2132]	@ 0x854
+    2c9c:	strb.w	r1, [r0, #595]	@ 0x253
+    2ca0:	add.w	r1, r0, #592	@ 0x250
+    2ca4:	vmul.f64	d1, d1, d16
+    2ca8:	vmov	r3, s0
+    2cac:	vcvt.s32.f64	s2, d1
+    2cb0:	strh.w	r3, [r0, #598]	@ 0x256
+    2cb4:	vmov	r3, s2
+    2cb8:	strh.w	r3, [r0, #600]	@ 0x258
+    2cbc:	ldr	r3, [r2, #44]	@ 0x2c
+    2cbe:	blx	r3
+    2cc0:	mov	r6, r0
+    2cc2:	cbnz	r0, 2cd4 <rip::Control::setStart(int, int, int, double, double)+0x84>
+    2cc4:	movs	r0, #1
+    2cc6:	str	r0, [r7, #8]
+    2cc8:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2ccc:	add.w	r4, r4, r5, lsl #3
+    2cd0:	vstr	d0, [r4, #40]	@ 0x28
+    2cd4:	mov	r0, r6
+    2cd6:	pop	{r3, r4, r5, r6, r7, pc}
+    2cd8:	mov.w	r6, #4294967295
+    2cdc:	b.n	2cd4 <rip::Control::setStart(int, int, int, double, double)+0x84>
+    2cde:	mvn.w	r6, #1
+    2ce2:	b.n	2cd4 <rip::Control::setStart(int, int, int, double, double)+0x84>
+    2ce4:	nop.w
+    2ce8:	.word	0x00000000
+    2cec:	.word	0x408f4000
+
+00002cf0 <rip::Control::getStartResult(int)>:
+    2cf0:	subs	r3, r1, #1
+    2cf2:	cmp	r3, #7
+    2cf4:	bhi.n	2d08 <rip::Control::getStartResult(int)+0x18>
+    2cf6:	push	{r4, r5, r6, lr}
+    2cf8:	add.w	r6, r0, r1, lsl #2
+    2cfc:	mov	r5, r0
+    2cfe:	mov	r4, r1
+    2d00:	ldr	r0, [r6, #8]
+    2d02:	cmp	r0, #1
+    2d04:	beq.n	2d0c <rip::Control::getStartResult(int)+0x1c>
+    2d06:	pop	{r4, r5, r6, pc}
+    2d08:	movs	r0, #4
+    2d0a:	bx	lr
+    2d0c:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2d10:	add.w	r0, r5, r4, lsl #3
+    2d14:	vldr	d16, [pc, #32]	@ 2d38 <rip::Control::getStartResult(int)+0x48>
+    2d18:	vldr	d17, [r0, #40]	@ 0x28
+    2d1c:	vsub.f64	d0, d0, d17
+    2d20:	vabs.f64	d0, d0
+    2d24:	vcmpe.f64	d0, d16
+    2d28:	vmrs	APSR_nzcv, fpscr
+    2d2c:	itet	ge
+    2d2e:	movge	r0, #3
+    2d30:	ldrlt	r0, [r6, #8]
+    2d32:	strge	r0, [r6, #8]
+    2d34:	pop	{r4, r5, r6, pc}
+    2d36:	nop
+    2d38:	.word	0x00000000
+    2d3c:	.word	0x409f4000
+
+00002d40 <rip::Control::setConfig(int, int, double)>:
+    2d40:	subs	r3, r1, #1
+    2d42:	cmp	r3, #7
+    2d44:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    2d48:	bhi.n	2dce <rip::Control::setConfig(int, int, double)+0x8e>
+    2d4a:	cmp	r2, #5
+    2d4c:	bhi.n	2dce <rip::Control::setConfig(int, int, double)+0x8e>
+    2d4e:	add.w	r7, r0, r1, lsl #2
+    2d52:	mov	r5, r1
+    2d54:	mov	r4, r0
+    2d56:	ldr	r3, [r7, #108]	@ 0x6c
+    2d58:	cmp	r3, #1
+    2d5a:	beq.n	2dd4 <rip::Control::setConfig(int, int, double)+0x94>
+    2d5c:	vldr	d16, [pc, #128]	@ 2de0 <rip::Control::setConfig(int, int, double)+0xa0>
+    2d60:	adds	r1, #15
+    2d62:	ldrh.w	r3, [r0, #2136]	@ 0x858
+    2d66:	movs	r6, #240	@ 0xf0
+    2d68:	strb.w	r2, [r0, #2140]	@ 0x85c
+    2d6c:	mov.w	r8, #1
+    2d70:	and.w	r3, r3, #227	@ 0xe3
+    2d74:	ldr	r2, [r0, #0]
+    2d76:	vmul.f64	d0, d0, d16
+    2d7a:	orr.w	r3, r3, #4352	@ 0x1100
+    2d7e:	orr.w	r3, r3, #8
+    2d82:	strh.w	r3, [r0, #2136]	@ 0x858
+    2d86:	movs	r3, #8
+    2d88:	str.w	r3, [r0, #3676]	@ 0xe5c
+    2d8c:	strb.w	r6, [r0, #2138]	@ 0x85a
+    2d90:	strb.w	r1, [r0, #2139]	@ 0x85b
+    2d94:	addw	r1, r0, #2136	@ 0x858
+    2d98:	strb.w	r8, [r0, #2141]	@ 0x85d
+    2d9c:	vcvt.s32.f64	s0, d0
+    2da0:	vmov	r3, s0
+    2da4:	strh.w	r3, [r0, #2142]	@ 0x85e
+    2da8:	ldr	r3, [r2, #44]	@ 0x2c
+    2daa:	blx	r3
+    2dac:	mov	r6, r0
+    2dae:	cbz	r0, 2db6 <rip::Control::setConfig(int, int, double)+0x76>
+    2db0:	mov	r0, r6
+    2db2:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    2db6:	mov	r0, r8
+    2db8:	str.w	r8, [r7, #108]	@ 0x6c
+    2dbc:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2dc0:	add.w	r4, r4, r5, lsl #3
+    2dc4:	mov	r0, r6
+    2dc6:	vstr	d0, [r4, #136]	@ 0x88
+    2dca:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    2dce:	mov.w	r6, #4294967295
+    2dd2:	b.n	2db0 <rip::Control::setConfig(int, int, double)+0x70>
+    2dd4:	mvn.w	r6, #1
+    2dd8:	b.n	2db0 <rip::Control::setConfig(int, int, double)+0x70>
+    2dda:	nop
+    2ddc:	nop.w
+    2de0:	.word	0x00000000
+    2de4:	.word	0x408f4000
+
+00002de8 <rip::Control::getConfigResult(int)>:
+    2de8:	subs	r3, r1, #1
+    2dea:	cmp	r3, #7
+    2dec:	bhi.n	2e00 <rip::Control::getConfigResult(int)+0x18>
+    2dee:	push	{r4, r5, r6, lr}
+    2df0:	add.w	r6, r0, r1, lsl #2
+    2df4:	mov	r5, r0
+    2df6:	mov	r4, r1
+    2df8:	ldr	r0, [r6, #108]	@ 0x6c
+    2dfa:	cmp	r0, #1
+    2dfc:	beq.n	2e04 <rip::Control::getConfigResult(int)+0x1c>
+    2dfe:	pop	{r4, r5, r6, pc}
+    2e00:	movs	r0, #4
+    2e02:	bx	lr
+    2e04:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2e08:	add.w	r0, r5, r4, lsl #3
+    2e0c:	vldr	d16, [pc, #32]	@ 2e30 <rip::Control::getConfigResult(int)+0x48>
+    2e10:	vldr	d17, [r0, #136]	@ 0x88
+    2e14:	vsub.f64	d0, d0, d17
+    2e18:	vabs.f64	d0, d0
+    2e1c:	vcmpe.f64	d0, d16
+    2e20:	vmrs	APSR_nzcv, fpscr
+    2e24:	itet	ge
+    2e26:	movge	r0, #3
+    2e28:	ldrlt	r0, [r6, #108]	@ 0x6c
+    2e2a:	strge	r0, [r6, #108]	@ 0x6c
+    2e2c:	pop	{r4, r5, r6, pc}
+    2e2e:	nop
+    2e30:	.word	0x00000000
+    2e34:	.word	0x409f4000
+
+00002e38 <rip::Control::checkConnectState()>:
+    2e38:	push	{r3, r4, r5, r6, r7, lr}
+    2e3a:	mov	r7, r0
+    2e3c:	vpush	{d8-d10}
+    2e40:	movs	r0, #1
+    2e42:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2e46:	add.w	r4, r7, #528	@ 0x210
+    2e4a:	add.w	r6, r7, #592	@ 0x250
+    2e4e:	movs	r5, #1
+    2e50:	vmov.f64	d10, #240	@ 0xbf800000 -1.0
+    2e54:	vldr	d9, [pc, #64]	@ 2e98 <rip::Control::checkConnectState()+0x60>
+    2e58:	vmov.f64	d8, d0
+    2e5c:	b.n	2e66 <rip::Control::checkConnectState()+0x2e>
+    2e5e:	cmp	r4, r6
+    2e60:	add.w	r5, r5, #1
+    2e64:	beq.n	2e92 <rip::Control::checkConnectState()+0x5a>
+    2e66:	vldmia	r4!, {d16}
+    2e6a:	vsub.f64	d16, d8, d16
+    2e6e:	vabs.f64	d16, d16
+    2e72:	vcmpe.f64	d16, d9
+    2e76:	vmrs	APSR_nzcv, fpscr
+    2e7a:	blt.n	2e5e <rip::Control::checkConnectState()+0x26>
+    2e7c:	mov	r1, r5
+    2e7e:	vstr	d8, [r4, #-8]
+    2e82:	mov	r0, r7
+    2e84:	adds	r5, #1
+    2e86:	vmov.f64	d0, d10
+    2e8a:	blx	24a4 <rip::Control::initAnalogData(int, double)@plt>
+    2e8e:	cmp	r4, r6
+    2e90:	bne.n	2e66 <rip::Control::checkConnectState()+0x2e>
+    2e92:	vpop	{d8-d10}
+    2e96:	pop	{r3, r4, r5, r6, r7, pc}
+    2e98:	.word	0x00000000
+    2e9c:	.word	0x40c38800
+
+00002ea0 <rip::Control::realtimeThread(void*)>:
+    2ea0:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    2ea4:	vmov.i32	q8, #0	@ 0x00000000
+    2ea8:	vpush	{d8-d9}
+    2eac:	mov	r5, r0
+    2eae:	ldr	r1, [pc, #264]	@ (2fb8 <rip::Control::realtimeThread(void*)+0x118>)
+    2eb0:	movs	r0, #15
+    2eb2:	ldr	r6, [pc, #264]	@ (2fbc <rip::Control::realtimeThread(void*)+0x11c>)
+    2eb4:	add.w	r9, r5, #87040	@ 0x15400
+    2eb8:	add	r1, pc
+    2eba:	vldr	d9, [pc, #244]	@ 2fb0 <rip::Control::realtimeThread(void*)+0x110>
+    2ebe:	sub	sp, #36	@ 0x24
+    2ec0:	add	r6, pc
+    2ec2:	add	r4, sp, #16
+    2ec4:	add.w	r7, r5, #9856	@ 0x2680
+    2ec8:	add.w	r8, r5, #87040	@ 0x15400
+    2ecc:	add.w	r9, r9, #21
+    2ed0:	vst1.8	{d16-d17}, [r4 :64]
+    2ed4:	adds	r7, #4
+    2ed6:	blx	2500 <prctl@plt+0x4>
+    2eda:	mov	r1, r4
+    2edc:	movs	r0, #16
+    2ede:	blx	2500 <prctl@plt+0x4>
+    2ee2:	movs	r0, #224	@ 0xe0
+    2ee4:	blx	2574 <syscall@plt>
+    2ee8:	mov	r3, r4
+    2eea:	mov	r1, r6
+    2eec:	mov	r2, r0
+    2eee:	ldr	r0, [pc, #208]	@ (2fc0 <rip::Control::realtimeThread(void*)+0x120>)
+    2ef0:	add	r0, pc
+    2ef2:	blx	245c <printf@plt>
+    2ef6:	movs	r0, #224	@ 0xe0
+    2ef8:	blx	2574 <syscall@plt>
+    2efc:	mov	r3, r4
+    2efe:	mov	r1, r6
+    2f00:	mov	r2, r0
+    2f02:	ldr	r0, [pc, #192]	@ (2fc4 <rip::Control::realtimeThread(void*)+0x124>)
+    2f04:	add	r0, pc
+    2f06:	blx	245c <printf@plt>
+    2f0a:	movs	r0, #1
+    2f0c:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2f10:	movs	r3, #1
+    2f12:	strb.w	r3, [r8, #20]
+    2f16:	vmov.f64	d8, d0
+    2f1a:	ldrb.w	r4, [r9]
+    2f1e:	cbnz	r4, 2f84 <rip::Control::realtimeThread(void*)+0xe4>
+    2f20:	movs	r0, #1
+    2f22:	blx	2380 <rip::Control::getCurrentTimeMillis(bool)@plt>
+    2f26:	add.w	r2, r5, #9856	@ 0x2680
+    2f2a:	mov	r1, r7
+    2f2c:	ldr	r0, [r2, #0]
+    2f2e:	vstr	d0, [r8, #24]
+    2f32:	blx	2524 <rip::Can::recv(rip::CanFrame*)@plt>
+    2f36:	cmp	r0, #0
+    2f38:	ble.n	2f94 <rip::Control::realtimeThread(void*)+0xf4>
+    2f3a:	mov.w	r6, #1544	@ 0x608
+    2f3e:	mov	r4, r7
+    2f40:	mla	r6, r6, r0, r7
+    2f44:	ldr	r3, [r5, #0]
+    2f46:	mov	r1, r4
+    2f48:	mov	r0, r5
+    2f4a:	add.w	r4, r4, #1544	@ 0x608
+    2f4e:	ldr	r3, [r3, #40]	@ 0x28
+    2f50:	blx	r3
+    2f52:	cmp	r4, r6
+    2f54:	bne.n	2f44 <rip::Control::realtimeThread(void*)+0xa4>
+    2f56:	vldr	d17, [r8, #24]
+    2f5a:	vsub.f64	d16, d17, d8
+    2f5e:	vabs.f64	d16, d16
+    2f62:	vcmpe.f64	d16, d9
+    2f66:	vmrs	APSR_nzcv, fpscr
+    2f6a:	blt.n	2f1a <rip::Control::realtimeThread(void*)+0x7a>
+    2f6c:	mov	r0, r5
+    2f6e:	vmov.f64	d8, d17
+    2f72:	blx	2344 <rip::Control::heartBeat()@plt>
+    2f76:	mov	r0, r5
+    2f78:	blx	2338 <rip::Control::checkConnectState()@plt>
+    2f7c:	ldrb.w	r4, [r9]
+    2f80:	cmp	r4, #0
+    2f82:	beq.n	2f20 <rip::Control::realtimeThread(void*)+0x80>
+    2f84:	movs	r0, #0
+    2f86:	strb.w	r0, [r8, #20]
+    2f8a:	add	sp, #36	@ 0x24
+    2f8c:	vpop	{d8-d9}
+    2f90:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2f94:	add	r2, sp, #8
+    2f96:	mov	r3, r4
+    2f98:	mov	r1, r4
+    2f9a:	str	r2, [sp, #0]
+    2f9c:	mov	r0, r4
+    2f9e:	mov	r2, r4
+    2fa0:	str	r4, [sp, #8]
+    2fa2:	movw	r4, #10000	@ 0x2710
+    2fa6:	str	r4, [sp, #12]
+    2fa8:	blx	2480 <select@plt>
+    2fac:	b.n	2f56 <rip::Control::realtimeThread(void*)+0xb6>
+    2fae:	nop
+    2fb0:	.word	0x00000000
+    2fb4:	.word	0x408f4000
+    2fb8:	.word	0x00001068
+    2fbc:	.word	0x00001068
+    2fc0:	.word	0x0000106c
+    2fc4:	.word	0x000010d0
+
+00002fc8 <rip::CRC(unsigned char*)>:
+    2fc8:	push	{r4, r5}
+    2fca:	subs	r4, r0, #1
+    2fcc:	adds	r5, r0, #6
+    2fce:	movs	r2, #255	@ 0xff
+    2fd0:	ldrb.w	r1, [r4, #1]!
+    2fd4:	movs	r3, #8
+    2fd6:	eors	r2, r1
+    2fd8:	subs	r3, #1
+    2fda:	lsls	r0, r2, #1
+    2fdc:	tst.w	r2, #128	@ 0x80
+    2fe0:	uxth	r3, r3
+    2fe2:	uxtb	r1, r0
+    2fe4:	ite	ne
+    2fe6:	eorne.w	r2, r1, #29
+    2fea:	uxtbeq	r2, r0
+    2fec:	cmp	r3, #0
+    2fee:	bne.n	2fd8 <rip::CRC(unsigned char*)+0x10>
+    2ff0:	cmp	r4, r5
+    2ff2:	bne.n	2fd0 <rip::CRC(unsigned char*)+0x8>
+    2ff4:	mvns	r2, r2
+    2ff6:	uxtb	r0, r2
+    2ff8:	pop	{r4, r5}
+    2ffa:	bx	lr
+
+00002ffc <rip::Control::CreportCur()>:
+    2ffc:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    3000:	add.w	r5, r0, #87040	@ 0x15400
+    3004:	movw	r1, #6768	@ 0x1a70
+    3008:	mov	r4, r0
+    300a:	ldrb.w	r2, [r5, #32]
+    300e:	movw	r6, #8308	@ 0x2074
+    3012:	movw	ip, #6776	@ 0x1a78
+    3016:	movw	r7, #6773	@ 0x1a75
+    301a:	cmp	r2, #255	@ 0xff
+    301c:	itet	ne
+    301e:	addne	r2, #1
+    3020:	moveq	r2, #0
+    3022:	uxtbne	r2, r2
+    3024:	strb.w	r2, [r5, #32]
+    3028:	ldr	r3, [r0, r1]
+    302a:	movw	r0, #6772	@ 0x1a74
+    302e:	strb	r2, [r4, r0]
+    3030:	movs	r2, #8
+    3032:	and.w	r3, r3, #227	@ 0xe3
+    3036:	str	r2, [r4, r6]
+    3038:	orr.w	r3, r3, #805306368	@ 0x30000000
+    303c:	movw	r2, #6774	@ 0x1a76
+    3040:	orr.w	r3, r3, #327680	@ 0x50000
+    3044:	str	r3, [r4, r1]
+    3046:	ldr	r3, [r5, #36]	@ 0x24
+    3048:	movw	r6, #6775	@ 0x1a77
+    304c:	adds	r5, r4, r1
+    304e:	add	r0, r4
+    3050:	strb.w	r3, [r4, ip]
+    3054:	asrs	r1, r3, #24
+    3056:	strb	r1, [r4, r7]
+    3058:	asrs	r1, r3, #16
+    305a:	strb	r1, [r4, r2]
+    305c:	movw	r1, #6777	@ 0x1a79
+    3060:	movw	r2, #6778	@ 0x1a7a
+    3064:	asrs	r3, r3, #8
+    3066:	strb	r3, [r4, r6]
+    3068:	movs	r3, #0
+    306a:	strb	r3, [r4, r1]
+    306c:	strb	r3, [r4, r2]
+    306e:	blx	22d8 <rip::CRC(unsigned char*)@plt>
+    3072:	ldr	r3, [r4, #0]
+    3074:	movw	r2, #6779	@ 0x1a7b
+    3078:	mov	r1, r5
+    307a:	strb	r0, [r4, r2]
+    307c:	mov	r0, r4
+    307e:	ldr	r3, [r3, #44]	@ 0x2c
+    3080:	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+    3084:	bx	r3
+    3086:	nop
+
+00003088 <rip::Control::CreportTem()>:
+    3088:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    308c:	add.w	r6, r0, #87040	@ 0x15400
+    3090:	movw	r1, #6768	@ 0x1a70
+    3094:	mov	r4, r0
+    3096:	ldrb.w	r2, [r6, #33]	@ 0x21
+    309a:	movw	r7, #8308	@ 0x2074
+    309e:	movw	r5, #6773	@ 0x1a75
+    30a2:	movw	ip, #6774	@ 0x1a76
+    30a6:	cmp	r2, #255	@ 0xff
+    30a8:	itet	ne
+    30aa:	addne	r2, #1
+    30ac:	moveq	r2, #0
+    30ae:	uxtbne	r2, r2
+    30b0:	strb.w	r2, [r6, #33]	@ 0x21
+    30b4:	ldr	r3, [r0, r1]
+    30b6:	movw	r0, #6772	@ 0x1a74
+    30ba:	strb	r2, [r4, r0]
+    30bc:	movs	r2, #8
+    30be:	and.w	r3, r3, #227	@ 0xe3
+    30c2:	str	r2, [r4, r7]
+    30c4:	orr.w	r3, r3, #822083584	@ 0x31000000
+    30c8:	movs	r2, #0
+    30ca:	orr.w	r3, r3, #327680	@ 0x50000
+    30ce:	str	r3, [r4, r1]
+    30d0:	strb	r2, [r4, r5]
+    30d2:	movw	r7, #6776	@ 0x1a78
+    30d6:	ldrh	r3, [r6, #44]	@ 0x2c
+    30d8:	adds	r5, r4, r1
+    30da:	movw	r1, #6778	@ 0x1a7a
+    30de:	add	r0, r4
+    30e0:	rev16	r3, r3
+    30e2:	strh.w	r3, [r4, ip]
+    30e6:	ldrh	r3, [r6, #40]	@ 0x28
+    30e8:	strb	r2, [r4, r1]
+    30ea:	rev16	r3, r3
+    30ec:	strh	r3, [r4, r7]
+    30ee:	blx	22d8 <rip::CRC(unsigned char*)@plt>
+    30f2:	ldr	r3, [r4, #0]
+    30f4:	movw	r2, #6779	@ 0x1a7b
+    30f8:	mov	r1, r5
+    30fa:	strb	r0, [r4, r2]
+    30fc:	mov	r0, r4
+    30fe:	ldr	r3, [r3, #44]	@ 0x2c
+    3100:	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+    3104:	bx	r3
+    3106:	nop
+
+00003108 <rip::Control::CsetCurr(int)>:
+    3108:	add.w	r0, r0, #87040	@ 0x15400
+    310c:	add.w	r1, r1, #2147483648	@ 0x80000000
+    3110:	str	r1, [r0, #36]	@ 0x24
+    3112:	bx	lr
+
+00003114 <rip::Control::CsetGetTem(int)>:
+    3114:	add.w	r0, r0, #87040	@ 0x15400
+    3118:	add.w	r1, r1, #2000	@ 0x7d0
+    311c:	str	r1, [r0, #44]	@ 0x2c
+    311e:	bx	lr
+
+00003120 <rip::Control::CsetSetTem(int)>:
+    3120:	add.w	r0, r0, #87040	@ 0x15400
+    3124:	add.w	r1, r1, #2000	@ 0x7d0
+    3128:	str	r1, [r0, #40]	@ 0x28
+    312a:	bx	lr
+    312c:	movs	r0, r0
+	...
+
+00003130 <ThConditionMonitor::ThConditionMonitor()>:
+    3130:	bx	lr
+    3132:	nop
+
+00003134 <ThConditionMonitor::open()>:
+    3134:	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+    3138:	ldr	r4, [pc, #264]	@ (3244 <ThConditionMonitor::open()+0x110>)
+    313a:	ldr	r3, [pc, #268]	@ (3248 <ThConditionMonitor::open()+0x114>)
+    313c:	add	r4, pc
+    313e:	ldr.w	r8, [r4, r3]
+    3142:	ldr.w	r3, [r8]
+    3146:	cmp	r3, #0
+    3148:	blt.n	315e <ThConditionMonitor::open()+0x2a>
+    314a:	ldr	r3, [pc, #256]	@ (324c <ThConditionMonitor::open()+0x118>)
+    314c:	ldr.w	r9, [r4, r3]
+    3150:	ldr.w	r2, [r9]
+    3154:	cmp	r2, #0
+    3156:	beq.n	31d0 <ThConditionMonitor::open()+0x9c>
+    3158:	movs	r0, #0
+    315a:	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    315e:	movw	r0, #8193	@ 0x2001
+    3162:	movw	r2, #1974	@ 0x7b6
+    3166:	movt	r0, #1
+    316a:	mov.w	r1, #2240	@ 0x8c0
+    316e:	blx	25d8 <shmget@plt>
+    3172:	cmp	r0, #0
+    3174:	str.w	r0, [r8]
+    3178:	blt.n	31f6 <ThConditionMonitor::open()+0xc2>
+    317a:	movs	r2, #0
+    317c:	mov	r1, r2
+    317e:	blx	2314 <shmat@plt>
+    3182:	ldr	r3, [pc, #200]	@ (324c <ThConditionMonitor::open()+0x118>)
+    3184:	ldr.w	r9, [r4, r3]
+    3188:	adds	r3, r0, #1
+    318a:	mov	r1, r0
+    318c:	str.w	r0, [r9]
+    3190:	beq.n	31e2 <ThConditionMonitor::open()+0xae>
+    3192:	vmov.i32	q8, #0	@ 0x00000000
+    3196:	adds	r3, r0, #4
+    3198:	addw	r5, r0, #2244	@ 0x8c4
+    319c:	movs	r6, #0
+    319e:	movs	r7, #0
+    31a0:	movs	r4, #0
+    31a2:	str.w	r4, [r3, #-4]
+    31a6:	mov	r2, r3
+    31a8:	str	r4, [r3, #32]
+    31aa:	adds	r3, #56	@ 0x38
+    31ac:	strd	r6, r7, [r3, #-20]
+    31b0:	strd	r6, r7, [r3, #-12]
+    31b4:	cmp	r3, r5
+    31b6:	vst1.8	{d16-d17}, [r2]!
+    31ba:	vst1.8	{d16-d17}, [r2]
+    31be:	bne.n	31a2 <ThConditionMonitor::open()+0x6e>
+    31c0:	ldr	r0, [pc, #140]	@ (3250 <ThConditionMonitor::open()+0x11c>)
+    31c2:	add	r0, pc
+    31c4:	blx	245c <printf@plt>
+    31c8:	ldr.w	r2, [r9]
+    31cc:	cmp	r2, #0
+    31ce:	bne.n	3158 <ThConditionMonitor::open()+0x24>
+    31d0:	ldr.w	r0, [r8]
+    31d4:	mov	r1, r2
+    31d6:	blx	2314 <shmat@plt>
+    31da:	str.w	r0, [r9]
+    31de:	adds	r0, #1
+    31e0:	bne.n	3158 <ThConditionMonitor::open()+0x24>
+    31e2:	ldr	r0, [pc, #112]	@ (3254 <ThConditionMonitor::open()+0x120>)
+    31e4:	movs	r3, #0
+    31e6:	str.w	r3, [r9]
+    31ea:	add	r0, pc
+    31ec:	blx	24f0 <puts@plt+0x4>
+    31f0:	mov.w	r0, #4294967295
+    31f4:	b.n	315a <ThConditionMonitor::open()+0x26>
+    31f6:	movw	r0, #8193	@ 0x2001
+    31fa:	movw	r2, #950	@ 0x3b6
+    31fe:	movt	r0, #1
+    3202:	mov.w	r1, #2240	@ 0x8c0
+    3206:	blx	25d8 <shmget@plt>
+    320a:	cmp	r0, #0
+    320c:	str.w	r0, [r8]
+    3210:	blt.n	3234 <ThConditionMonitor::open()+0x100>
+    3212:	movs	r2, #0
+    3214:	mov	r1, r2
+    3216:	blx	2314 <shmat@plt>
+    321a:	ldr	r3, [pc, #48]	@ (324c <ThConditionMonitor::open()+0x118>)
+    321c:	ldr.w	r9, [r4, r3]
+    3220:	adds	r2, r0, #1
+    3222:	mov	r1, r0
+    3224:	str.w	r0, [r9]
+    3228:	beq.n	31e2 <ThConditionMonitor::open()+0xae>
+    322a:	ldr	r0, [pc, #44]	@ (3258 <ThConditionMonitor::open()+0x124>)
+    322c:	add	r0, pc
+    322e:	blx	245c <printf@plt>
+    3232:	b.n	3150 <ThConditionMonitor::open()+0x1c>
+    3234:	ldr	r0, [pc, #36]	@ (325c <ThConditionMonitor::open()+0x128>)
+    3236:	add	r0, pc
+    3238:	blx	24f0 <puts@plt+0x4>
+    323c:	mov.w	r0, #4294967295
+    3240:	b.n	315a <ThConditionMonitor::open()+0x26>
+    3242:	nop
+    3244:	.word	0x00011ec0
+    3248:	.word	0x00000128
+    324c:	.word	0x00000130
+    3250:	.word	0x00000e96
+    3254:	.word	0x00000e5a
+    3258:	.word	0x00000e2c
+    325c:	.word	0x00000dce
+
+00003260 <ThConditionMonitor::close()>:
+    3260:	ldr	r3, [pc, #20]	@ (3278 <ThConditionMonitor::close()+0x18>)
+    3262:	ldr	r2, [pc, #24]	@ (327c <ThConditionMonitor::close()+0x1c>)
+    3264:	add	r3, pc
+    3266:	push	{r4, lr}
+    3268:	ldr	r4, [r3, r2]
+    326a:	ldr	r0, [r4, #0]
+    326c:	cbz	r0, 3276 <ThConditionMonitor::close()+0x16>
+    326e:	blx	2374 <shmdt@plt>
+    3272:	movs	r3, #0
+    3274:	str	r3, [r4, #0]
+    3276:	pop	{r4, pc}
+    3278:	.word	0x00011d98
+    327c:	.word	0x00000130
+
+00003280 <ThConditionMonitor::~ThConditionMonitor()>:
+    3280:	push	{r4, lr}
+    3282:	mov	r4, r0
+    3284:	blx	24c8 <ThConditionMonitor::close()@plt>
+    3288:	mov	r0, r4
+    328a:	pop	{r4, pc}
+
+0000328c <ThConditionMonitor::getCurrentTimeMillis()>:
+    328c:	push	{r4, r5, lr}
+    328e:	sub	sp, #12
+    3290:	movs	r4, #3
+    3292:	mov	r5, sp
+    3294:	movs	r1, #0
+    3296:	mov	r0, r5
+    3298:	blx	2398 <gettimeofday@plt>
+    329c:	cbz	r0, 32aa <ThConditionMonitor::getCurrentTimeMillis()+0x1e>
+    329e:	subs	r4, #1
+    32a0:	bne.n	3294 <ThConditionMonitor::getCurrentTimeMillis()+0x8>
+    32a2:	vmov.i64	d0, #0x0000000000000000
+    32a6:	add	sp, #12
+    32a8:	pop	{r4, r5, pc}
+    32aa:	vldr	s15, [sp, #4]
+    32ae:	vldr	d17, [pc, #32]	@ 32d0 <ThConditionMonitor::getCurrentTimeMillis()+0x44>
+    32b2:	vcvt.f64.s32	d16, s15
+    32b6:	vldr	s15, [sp]
+    32ba:	vdiv.f64	d0, d16, d17
+    32be:	vcvt.f64.s32	d16, s15
+    32c2:	vmla.f64	d0, d16, d17
+    32c6:	add	sp, #12
+    32c8:	pop	{r4, r5, pc}
+    32ca:	nop
+    32cc:	nop.w
+    32d0:	.word	0x00000000
+    32d4:	.word	0x408f4000
+
+000032d8 <ThConditionMonitor::checkThreadIsAlive(int)>:
+    32d8:	push	{r4, r5, r6, r7, lr}
+    32da:	subs	r7, r0, #0
+    32dc:	sub	sp, #68	@ 0x44
+    32de:	ble.n	334a <ThConditionMonitor::checkThreadIsAlive(int)+0x72>
+    32e0:	vmov.i32	q8, #0	@ 0x00000000
+    32e4:	ldr	r1, [pc, #112]	@ (3358 <ThConditionMonitor::checkThreadIsAlive(int)+0x80>)
+    32e6:	ldr	r0, [pc, #116]	@ (335c <ThConditionMonitor::checkThreadIsAlive(int)+0x84>)
+    32e8:	mov	r5, sp
+    32ea:	add	r1, pc
+    32ec:	add	r0, pc
+    32ee:	vst1.8	{d16-d17}, [r5 :64]
+    32f2:	vstr	d16, [r5, #16]
+    32f6:	vstr	d16, [r5, #24]
+    32fa:	vstr	d16, [r5, #32]
+    32fe:	vstr	d16, [r5, #40]	@ 0x28
+    3302:	vstr	d16, [r5, #48]	@ 0x30
+    3306:	vstr	d16, [r5, #56]	@ 0x38
+    330a:	blx	24e0 <popen@plt>
+    330e:	mov	r6, r0
+    3310:	cbnz	r0, 331c <ThConditionMonitor::checkThreadIsAlive(int)+0x44>
+    3312:	b.n	3350 <ThConditionMonitor::checkThreadIsAlive(int)+0x78>
+    3314:	blx	2438 <strtol@plt>
+    3318:	cmp	r7, r0
+    331a:	beq.n	333e <ThConditionMonitor::checkThreadIsAlive(int)+0x66>
+    331c:	mov	r2, r6
+    331e:	movs	r1, #64	@ 0x40
+    3320:	mov	r0, r5
+    3322:	blx	22e4 <fgets@plt>
+    3326:	movs	r2, #10
+    3328:	movs	r1, #0
+    332a:	mov	r4, r0
+    332c:	mov	r0, r5
+    332e:	cmp	r4, #0
+    3330:	bne.n	3314 <ThConditionMonitor::checkThreadIsAlive(int)+0x3c>
+    3332:	mov	r0, r6
+    3334:	blx	2308 <pclose@plt>
+    3338:	mov	r0, r4
+    333a:	add	sp, #68	@ 0x44
+    333c:	pop	{r4, r5, r6, r7, pc}
+    333e:	mov	r0, r6
+    3340:	blx	2308 <pclose@plt>
+    3344:	movs	r0, #1
+    3346:	add	sp, #68	@ 0x44
+    3348:	pop	{r4, r5, r6, r7, pc}
+    334a:	mov.w	r0, #4294967295
+    334e:	b.n	333a <ThConditionMonitor::checkThreadIsAlive(int)+0x62>
+    3350:	mvn.w	r0, #1
+    3354:	b.n	333a <ThConditionMonitor::checkThreadIsAlive(int)+0x62>
+    3356:	nop
+    3358:	.word	0x00000d96
+    335c:	.word	0x00000d98
+
+00003360 <ThConditionMonitor::checkThreadStatus(char*, int, int&)>:
+    3360:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    3364:	cmp	r1, #0
+    3366:	vpush	{d8}
+    336a:	ldr	r3, [pc, #328]	@ (34b4 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x154>)
+    336c:	it	gt
+    336e:	movgt	r4, #0
+    3370:	ldr.w	ip, [pc, #324]	@ 34b8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x158>
+    3374:	it	le
+    3376:	movle	r4, #1
+    3378:	add	r3, pc
+    337a:	sub	sp, #44	@ 0x2c
+    337c:	ldr.w	fp, [r3, ip]
+    3380:	str	r1, [sp, #0]
+    3382:	ldr.w	r3, [fp]
+    3386:	cmp	r3, #0
+    3388:	it	eq
+    338a:	moveq	r4, #1
+    338c:	cmp	r4, #0
+    338e:	bne.w	34ae <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x14e>
+    3392:	vmov.i32	q8, #0	@ 0x00000000
+    3396:	add.w	sl, sp, #8
+    339a:	ldr	r3, [pc, #288]	@ (34bc <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x15c>)
+    339c:	mov	r7, r0
+    339e:	str	r4, [r2, #0]
+    33a0:	mov	r5, r2
+    33a2:	add	r3, pc
+    33a4:	vst1.8	{d16-d17}, [sl :64]
+    33a8:	str	r3, [sp, #4]
+    33aa:	vstr	d16, [sl, #16]
+    33ae:	ldr.w	r8, [pc, #272]	@ 34c0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x160>
+    33b2:	vstr	d16, [sl, #24]
+    33b6:	blx	23a4 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    33ba:	ldr.w	r9, [pc, #264]	@ 34c4 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x164>
+    33be:	add	r8, pc
+    33c0:	add	r9, pc
+    33c2:	vmov.f64	d8, d0
+    33c6:	b.n	33d0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x70>
+    33c8:	adds	r4, #56	@ 0x38
+    33ca:	cmp.w	r4, #2240	@ 0x8c0
+    33ce:	beq.n	346a <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x10a>
+    33d0:	ldr.w	r3, [fp]
+    33d4:	adds	r1, r3, r4
+    33d6:	ldr	r6, [r3, r4]
+    33d8:	cmp	r6, #0
+    33da:	beq.n	33c8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    33dc:	vldr	d16, [r1, #40]	@ 0x28
+    33e0:	vldr	d17, [r1, #48]	@ 0x30
+    33e4:	vsub.f64	d16, d8, d16
+    33e8:	vcmpe.f64	d16, d17
+    33ec:	vmrs	APSR_nzcv, fpscr
+    33f0:	itt	le
+    33f2:	movle	r3, #0
+    33f4:	strle	r3, [r1, #36]	@ 0x24
+    33f6:	ble.n	33c8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    33f8:	ldr	r0, [r1, #36]	@ 0x24
+    33fa:	cmp	r0, #2
+    33fc:	itt	le
+    33fe:	addle	r0, #1
+    3400:	strle	r0, [r1, #36]	@ 0x24
+    3402:	ble.n	33c8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    3404:	adds	r1, #4
+    3406:	mov	r0, sl
+    3408:	blx	2444 <strcpy@plt>
+    340c:	mov	r0, r6
+    340e:	blx	235c <ThConditionMonitor::checkThreadIsAlive(int)@plt>
+    3412:	cmp	r0, #1
+    3414:	beq.n	3488 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x128>
+    3416:	cbnz	r0, 3476 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x116>
+    3418:	mov	r0, sl
+    341a:	blx	2408 <strlen@plt>
+    341e:	ldrh.w	lr, [r8, #4]
+    3422:	ldrb.w	r1, [r8, #6]
+    3426:	mov	r3, r0
+    3428:	ldr.w	r0, [r8]
+    342c:	add.w	ip, sl, r3
+    3430:	str.w	r0, [sl, r3]
+    3434:	strh.w	lr, [ip, #4]
+    3438:	strb.w	r1, [ip, #6]
+    343c:	ldr	r3, [sp, #0]
+    343e:	mov	r1, sl
+    3440:	ldr	r0, [r5, #0]
+    3442:	adds	r4, #56	@ 0x38
+    3444:	mla	r0, r0, r3, r7
+    3448:	blx	2444 <strcpy@plt>
+    344c:	vmov.i32	q8, #0	@ 0x00000000
+    3450:	ldr	r3, [r5, #0]
+    3452:	cmp.w	r4, #2240	@ 0x8c0
+    3456:	add.w	r3, r3, #1
+    345a:	vst1.8	{d16-d17}, [sl :64]
+    345e:	str	r3, [r5, #0]
+    3460:	vstr	d16, [sl, #16]
+    3464:	vstr	d16, [sl, #24]
+    3468:	bne.n	33d0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x70>
+    346a:	movs	r0, #0
+    346c:	add	sp, #44	@ 0x2c
+    346e:	vpop	{d8}
+    3472:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    3476:	mov	r0, sl
+    3478:	blx	2408 <strlen@plt>
+    347c:	ldr	r2, [sp, #4]
+    347e:	mov	r3, r0
+    3480:	ldr	r0, [r2, #0]
+    3482:	str.w	r0, [sl, r3]
+    3486:	b.n	343c <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0xdc>
+    3488:	mov	r0, sl
+    348a:	blx	2408 <strlen@plt>
+    348e:	ldrh.w	lr, [r9, #4]
+    3492:	ldrb.w	r1, [r9, #6]
+    3496:	mov	r3, r0
+    3498:	ldr.w	r0, [r9]
+    349c:	add.w	ip, sl, r3
+    34a0:	str.w	r0, [sl, r3]
+    34a4:	strh.w	lr, [ip, #4]
+    34a8:	strb.w	r1, [ip, #6]
+    34ac:	b.n	343c <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0xdc>
+    34ae:	mov.w	r0, #4294967295
+    34b2:	b.n	346c <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x10c>
+    34b4:	.word	0x00011c84
+    34b8:	.word	0x00000130
+    34bc:	.word	0x00000d22
+    34c0:	.word	0x00000cfe
+    34c4:	.word	0x00000cf4
+
+000034c8 <ThConditionMonitor::refreshThreadRunInterval(double)>:
+    34c8:	push	{r4, r5, r6, lr}
+    34ca:	ldr	r5, [pc, #136]	@ (3554 <ThConditionMonitor::refreshThreadRunInterval(double)+0x8c>)
+    34cc:	vpush	{d8}
+    34d0:	ldr	r3, [pc, #132]	@ (3558 <ThConditionMonitor::refreshThreadRunInterval(double)+0x90>)
+    34d2:	add	r5, pc
+    34d4:	vmov.f64	d8, d0
+    34d8:	ldr	r3, [r5, r3]
+    34da:	ldr	r3, [r3, #0]
+    34dc:	cmp	r3, #0
+    34de:	blt.n	3520 <ThConditionMonitor::refreshThreadRunInterval(double)+0x58>
+    34e0:	movs	r0, #224	@ 0xe0
+    34e2:	blx	2574 <syscall@plt>
+    34e6:	ldr	r3, [pc, #116]	@ (355c <ThConditionMonitor::refreshThreadRunInterval(double)+0x94>)
+    34e8:	ldr	r5, [r5, r3]
+    34ea:	ldr	r2, [r5, #0]
+    34ec:	clz	r4, r0
+    34f0:	lsrs	r4, r4, #5
+    34f2:	cmp	r2, #0
+    34f4:	it	eq
+    34f6:	moveq	r4, #1
+    34f8:	cbz	r4, 350a <ThConditionMonitor::refreshThreadRunInterval(double)+0x42>
+    34fa:	vpop	{d8}
+    34fe:	pop	{r4, r5, r6, pc}
+    3500:	cbz	r3, 352e <ThConditionMonitor::refreshThreadRunInterval(double)+0x66>
+    3502:	adds	r4, #56	@ 0x38
+    3504:	cmp.w	r4, #2240	@ 0x8c0
+    3508:	beq.n	34fa <ThConditionMonitor::refreshThreadRunInterval(double)+0x32>
+    350a:	ldr	r3, [r2, r4]
+    350c:	adds	r6, r2, r4
+    350e:	cmp	r3, r0
+    3510:	bne.n	3500 <ThConditionMonitor::refreshThreadRunInterval(double)+0x38>
+    3512:	blx	23a4 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    3516:	vpop	{d8}
+    351a:	vstr	d0, [r6, #40]	@ 0x28
+    351e:	pop	{r4, r5, r6, pc}
+    3520:	blx	24d4 <ThConditionMonitor::open()@plt>
+    3524:	cmp	r0, #0
+    3526:	bge.n	34e0 <ThConditionMonitor::refreshThreadRunInterval(double)+0x18>
+    3528:	vpop	{d8}
+    352c:	pop	{r4, r5, r6, pc}
+    352e:	vstr	d8, [r6, #48]	@ 0x30
+    3532:	str	r0, [r6, #0]
+    3534:	str	r3, [r6, #36]	@ 0x24
+    3536:	blx	23a4 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    353a:	vpop	{d8}
+    353e:	movs	r0, #16
+    3540:	ldr	r1, [r5, #0]
+    3542:	add	r1, r4
+    3544:	adds	r1, #4
+    3546:	vstr	d0, [r6, #40]	@ 0x28
+    354a:	ldmia.w	sp!, {r4, r5, r6, lr}
+    354e:	b.w	24fc <prctl@plt>
+    3552:	nop
+    3554:	.word	0x00011b2a
+    3558:	.word	0x00000128
+    355c:	.word	0x00000130
+
+00003560 <rip::Can::Can(bool)>:
+    3560:	ldr	r2, [pc, #40]	@ (358c <rip::Can::Can(bool)+0x2c>)
+    3562:	vmov.i32	q8, #0	@ 0x00000000
+    3566:	push	{r4, r5}
+    3568:	add	r2, pc
+    356a:	ldr	r4, [pc, #36]	@ (3590 <rip::Can::Can(bool)+0x30>)
+    356c:	add.w	r5, r0, #496	@ 0x1f0
+    3570:	ldr	r2, [r2, r4]
+    3572:	mov.w	r4, #4294967295
+    3576:	strb.w	r1, [r0, #1312]	@ 0x520
+    357a:	movs	r1, #0
+    357c:	adds	r2, #8
+    357e:	str	r1, [r0, #8]
+    3580:	strd	r2, r4, [r0]
+    3584:	vst1.8	{d16-d17}, [r5]
+    3588:	pop	{r4, r5}
+    358a:	bx	lr
+    358c:	.word	0x00011a94
+    3590:	.word	0x0000013c
+
+00003594 <rip::Can::open(int, int, int)>:
+    3594:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    3598:	mov	r6, r0
+    359a:	ldr	r0, [r0, #4]
+    359c:	sub	sp, #164	@ 0xa4
+    359e:	cmp	r0, #0
+    35a0:	blt.n	35ae <rip::Can::open(int, int, int)+0x1a>
+    35a2:	mov.w	r9, #0
+    35a6:	mov	r0, r9
+    35a8:	add	sp, #164	@ 0xa4
+    35aa:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    35ae:	mov	r4, r1
+    35b0:	mov	r9, r2
+    35b2:	movs	r1, #3
+    35b4:	movs	r2, #1
+    35b6:	movs	r0, #29
+    35b8:	mov	r7, r3
+    35ba:	blx	23c8 <socket@plt>
+    35be:	cmp	r0, #0
+    35c0:	str	r0, [r6, #4]
+    35c2:	blt.w	36f6 <rip::Can::open(int, int, int)+0x162>
+    35c6:	cmp	r4, #2
+    35c8:	mov.w	r3, #29
+    35cc:	strh.w	r3, [r6, #476]	@ 0x1dc
+    35d0:	bhi.n	36c8 <rip::Can::open(int, int, int)+0x134>
+    35d2:	add	r5, sp, #32
+    35d4:	ldr	r1, [pc, #300]	@ (3704 <rip::Can::open(int, int, int)+0x170>)
+    35d6:	mov	r2, r4
+    35d8:	add	r1, pc
+    35da:	mov	r0, r5
+    35dc:	blx	25cc <sprintf@plt>
+    35e0:	mov	r2, sp
+    35e2:	mov	r1, r5
+    35e4:	mov	r0, r2
+    35e6:	blx	2444 <strcpy@plt>
+    35ea:	movw	r1, #35123	@ 0x8933
+    35ee:	mov	r2, r0
+    35f0:	ldr	r0, [r6, #4]
+    35f2:	blx	23fc <ioctl@plt>
+    35f6:	cmp	r0, #0
+    35f8:	blt.n	36d4 <rip::Can::open(int, int, int)+0x140>
+    35fa:	ldr	r3, [sp, #16]
+    35fc:	add.w	r8, r6, #476	@ 0x1dc
+    3600:	ldr	r0, [r6, #4]
+    3602:	movs	r2, #16
+    3604:	mov	r1, r8
+    3606:	str.w	r3, [r6, #480]	@ 0x1e0
+    360a:	blx	2474 <bind@plt>
+    360e:	cmp	r0, #0
+    3610:	blt.n	36e2 <rip::Can::open(int, int, int)+0x14e>
+    3612:	ldr	r1, [pc, #244]	@ (3708 <rip::Can::open(int, int, int)+0x174>)
+    3614:	mov	r2, r4
+    3616:	mov	r0, r5
+    3618:	add	r1, pc
+    361a:	blx	25cc <sprintf@plt>
+    361e:	mov	r0, r5
+    3620:	blx	22f0 <system@plt>
+    3624:	cmp	r0, #0
+    3626:	bne.n	36ce <rip::Can::open(int, int, int)+0x13a>
+    3628:	ldr	r1, [pc, #224]	@ (370c <rip::Can::open(int, int, int)+0x178>)
+    362a:	mov	r3, r9
+    362c:	mov	r2, r4
+    362e:	mov	r0, r5
+    3630:	add	r1, pc
+    3632:	blx	25cc <sprintf@plt>
+    3636:	mov	r0, r5
+    3638:	blx	22f0 <system@plt>
+    363c:	cmp	r0, #0
+    363e:	bne.n	36c2 <rip::Can::open(int, int, int)+0x12e>
+    3640:	ldr	r1, [pc, #204]	@ (3710 <rip::Can::open(int, int, int)+0x17c>)
+    3642:	mov	r2, r4
+    3644:	mov	r0, r5
+    3646:	add	r1, pc
+    3648:	blx	25cc <sprintf@plt>
+    364c:	mov	r0, r5
+    364e:	blx	22f0 <system@plt>
+    3652:	mov	r9, r0
+    3654:	cmp	r0, #0
+    3656:	bne.n	36f0 <rip::Can::open(int, int, int)+0x15c>
+    3658:	add.w	r1, r6, #512	@ 0x200
+    365c:	add.w	r5, r6, #400	@ 0x190
+    3660:	mov	r2, r6
+    3662:	movs	r4, #16
+    3664:	str	r1, [r2, #76]	@ 0x4c
+    3666:	adds	r2, #8
+    3668:	str	r4, [r2, #72]	@ 0x48
+    366a:	cmp	r2, r5
+    366c:	add.w	r1, r1, #16
+    3670:	bne.n	3664 <rip::Can::open(int, int, int)+0xd0>
+    3672:	add.w	r2, r6, #76	@ 0x4c
+    3676:	movs	r3, #50	@ 0x32
+    3678:	add.w	r1, r6, #12
+    367c:	str	r2, [r6, #56]	@ 0x38
+    367e:	str	r3, [r6, #60]	@ 0x3c
+    3680:	movs	r2, #36	@ 0x24
+    3682:	movs	r3, #0
+    3684:	str.w	r8, [r6, #48]	@ 0x30
+    3688:	str	r4, [r6, #52]	@ 0x34
+    368a:	str	r7, [r6, #8]
+    368c:	strd	r1, r2, [r6, #64]	@ 0x40
+    3690:	str	r3, [r6, #72]	@ 0x48
+    3692:	cbz	r7, 36ac <rip::Can::open(int, int, int)+0x118>
+    3694:	ldrb.w	r3, [r6, #1312]	@ 0x520
+    3698:	cmp	r3, #0
+    369a:	beq.n	35a2 <rip::Can::open(int, int, int)+0xe>
+    369c:	ldr	r0, [pc, #116]	@ (3714 <rip::Can::open(int, int, int)+0x180>)
+    369e:	add	r0, pc
+    36a0:	blx	24f0 <puts@plt+0x4>
+    36a4:	mov	r0, r9
+    36a6:	add	sp, #164	@ 0xa4
+    36a8:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    36ac:	ldr	r0, [r6, #4]
+    36ae:	movs	r1, #3
+    36b0:	blx	254c <fcntl@plt>
+    36b4:	movs	r1, #4
+    36b6:	orr.w	r2, r0, #2048	@ 0x800
+    36ba:	ldr	r0, [r6, #4]
+    36bc:	blx	254c <fcntl@plt>
+    36c0:	b.n	3694 <rip::Can::open(int, int, int)+0x100>
+    36c2:	mvn.w	r9, #6
+    36c6:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36c8:	mvn.w	r9, #1
+    36cc:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36ce:	mvn.w	r9, #5
+    36d2:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36d4:	ldr	r0, [pc, #64]	@ (3718 <rip::Can::open(int, int, int)+0x184>)
+    36d6:	mvn.w	r9, #2
+    36da:	add	r0, pc
+    36dc:	blx	245c <printf@plt>
+    36e0:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36e2:	ldr	r0, [pc, #56]	@ (371c <rip::Can::open(int, int, int)+0x188>)
+    36e4:	mvn.w	r9, #3
+    36e8:	add	r0, pc
+    36ea:	blx	245c <printf@plt>
+    36ee:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36f0:	mvn.w	r9, #7
+    36f4:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    36f6:	ldr	r0, [pc, #40]	@ (3720 <rip::Can::open(int, int, int)+0x18c>)
+    36f8:	mov.w	r9, #4294967295
+    36fc:	add	r0, pc
+    36fe:	blx	245c <printf@plt>
+    3702:	b.n	35a6 <rip::Can::open(int, int, int)+0x12>
+    3704:	.word	0x00000b00
+    3708:	.word	0x00000ae8
+    370c:	.word	0x00000ae4
+    3710:	.word	0x00000b0a
+    3714:	.word	0x00000ac6
+    3718:	.word	0x00000a06
+    371c:	.word	0x00000a0c
+    3720:	.word	0x000009cc
+
+00003724 <rip::Can::close()>:
+    3724:	push	{r4, lr}
+    3726:	mov	r4, r0
+    3728:	ldr	r0, [r0, #4]
+    372a:	cmp	r0, #0
+    372c:	blt.n	373e <rip::Can::close()+0x1a>
+    372e:	blx	248c <close@plt>
+    3732:	ldrb.w	r3, [r4, #1312]	@ 0x520
+    3736:	mov.w	r2, #4294967295
+    373a:	str	r2, [r4, #4]
+    373c:	cbnz	r3, 3740 <rip::Can::close()+0x1c>
+    373e:	pop	{r4, pc}
+    3740:	ldr	r0, [pc, #8]	@ (374c <rip::Can::close()+0x28>)
+    3742:	ldmia.w	sp!, {r4, lr}
+    3746:	add	r0, pc
+    3748:	b.w	24ec <puts@plt>
+    374c:	.word	0x00000a5e
+
+00003750 <rip::Can::~Can()>:
+    3750:	ldr	r3, [pc, #20]	@ (3768 <rip::Can::~Can()+0x18>)
+    3752:	ldr	r2, [pc, #24]	@ (376c <rip::Can::~Can()+0x1c>)
+    3754:	add	r3, pc
+    3756:	push	{r4, lr}
+    3758:	mov	r4, r0
+    375a:	ldr	r3, [r3, r2]
+    375c:	adds	r3, #8
+    375e:	str	r3, [r0, #0]
+    3760:	blx	23f0 <rip::Can::close()@plt>
+    3764:	mov	r0, r4
+    3766:	pop	{r4, pc}
+    3768:	.word	0x000118a8
+    376c:	.word	0x0000013c
+
+00003770 <rip::Can::~Can()>:
+    3770:	push	{r4, lr}
+    3772:	mov	r4, r0
+    3774:	blx	2368 <rip::Can::~Can()@plt>
+    3778:	mov	r0, r4
+    377a:	blx	2320 <operator delete(void*)@plt>
+    377e:	mov	r0, r4
+    3780:	pop	{r4, pc}
+    3782:	nop
+
+00003784 <rip::Can::send(rip::CanFrame const*)>:
+    3784:	push	{r4, r5, r6, r7, lr}
+    3786:	sub	sp, #68	@ 0x44
+    3788:	ldr	r6, [r0, #4]
+    378a:	cmp	r6, #0
+    378c:	blt.w	38a0 <rip::Can::send(rip::CanFrame const*)+0x11c>
+    3790:	mov	r4, r1
+    3792:	cmp	r1, #0
+    3794:	beq.n	3894 <rip::Can::send(rip::CanFrame const*)+0x110>
+    3796:	ldr.w	r3, [r1, #1540]	@ 0x604
+    379a:	subs	r3, #1
+    379c:	cmp	r3, #7
+    379e:	bhi.n	3894 <rip::Can::send(rip::CanFrame const*)+0x110>
+    37a0:	vmov.i32	q8, #0	@ 0x00000000
+    37a4:	add.w	r7, r0, #496	@ 0x1f0
+    37a8:	adds	r1, #4
+    37aa:	mov	r5, r0
+    37ac:	add.w	r0, r0, #504	@ 0x1f8
+    37b0:	vst1.8	{d16-d17}, [r7]
+    37b4:	ldr.w	r3, [r1, #-4]
+    37b8:	rev	r3, r3
+    37ba:	cmp.w	r3, #2048	@ 0x800
+    37be:	it	cs
+    37c0:	orrcs.w	r3, r3, #2147483648	@ 0x80000000
+    37c4:	str.w	r3, [r0, #-8]
+    37c8:	ldr.w	r2, [r1, #1536]	@ 0x600
+    37cc:	blx	2420 <memcpy@plt>
+    37d0:	ldr.w	r3, [r4, #1540]	@ 0x604
+    37d4:	mov	r1, r7
+    37d6:	mov	r0, r6
+    37d8:	and.w	r3, r3, #15
+    37dc:	movs	r2, #16
+    37de:	strb.w	r3, [r5, #500]	@ 0x1f4
+    37e2:	blx	238c <write@plt>
+    37e6:	cmp	r0, #16
+    37e8:	beq.n	3808 <rip::Can::send(rip::CanFrame const*)+0x84>
+    37ea:	cmp	r0, #0
+    37ec:	bge.n	389a <rip::Can::send(rip::CanFrame const*)+0x116>
+    37ee:	blx	25a8 <__errno_location@plt>
+    37f2:	ldr	r3, [r0, #0]
+    37f4:	cmp	r3, #11
+    37f6:	it	ne
+    37f8:	cmpne	r3, #4
+    37fa:	ite	eq
+    37fc:	mvneq.w	r0, #3
+    3800:	mvnne.w	r0, #2
+    3804:	add	sp, #68	@ 0x44
+    3806:	pop	{r4, r5, r6, r7, pc}
+    3808:	ldrb.w	r0, [r5, #1312]	@ 0x520
+    380c:	cmp	r0, #0
+    380e:	beq.n	3804 <rip::Can::send(rip::CanFrame const*)+0x80>
+    3810:	add	r6, sp, #8
+    3812:	movw	r5, #19923	@ 0x4dd3
+    3816:	movt	r5, #4194	@ 0x1062
+    381a:	mov	r0, r6
+    381c:	blx	2498 <time@plt>
+    3820:	movs	r1, #0
+    3822:	add	r0, sp, #12
+    3824:	blx	2398 <gettimeofday@plt>
+    3828:	ldr	r3, [sp, #16]
+    382a:	add	r1, sp, #20
+    382c:	mov	r0, r6
+    382e:	smull	r2, r5, r5, r3
+    3832:	asrs	r3, r3, #31
+    3834:	rsb	r5, r3, r5, asr #6
+    3838:	blx	22a8 <localtime_r@plt>
+    383c:	ldr	r0, [pc, #104]	@ (38a8 <rip::Can::send(rip::CanFrame const*)+0x124>)
+    383e:	ldrd	r3, r2, [sp, #20]
+    3842:	ldr	r1, [sp, #28]
+    3844:	add	r0, pc
+    3846:	str	r5, [sp, #0]
+    3848:	blx	245c <printf@plt>
+    384c:	ldr.w	r1, [r4, #1540]	@ 0x604
+    3850:	ldrb	r2, [r4, #3]
+    3852:	ldr	r0, [pc, #88]	@ (38ac <rip::Can::send(rip::CanFrame const*)+0x128>)
+    3854:	ldrb	r3, [r4, #2]
+    3856:	add	r0, pc
+    3858:	strd	r2, r1, [sp]
+    385c:	ldrb	r2, [r4, #1]
+    385e:	ldrb	r1, [r4, #0]
+    3860:	blx	245c <printf@plt>
+    3864:	ldr.w	r3, [r4, #1540]	@ 0x604
+    3868:	cmp	r3, #0
+    386a:	ble.n	388a <rip::Can::send(rip::CanFrame const*)+0x106>
+    386c:	ldr	r7, [pc, #64]	@ (38b0 <rip::Can::send(rip::CanFrame const*)+0x12c>)
+    386e:	adds	r6, r4, #3
+    3870:	add	r7, pc
+    3872:	mov	r5, r6
+    3874:	mov	r0, r7
+    3876:	ldrb.w	r1, [r6, #1]!
+    387a:	subs	r5, #2
+    387c:	blx	245c <printf@plt>
+    3880:	ldr.w	r3, [r4, #1540]	@ 0x604
+    3884:	subs	r5, r5, r4
+    3886:	cmp	r5, r3
+    3888:	blt.n	3872 <rip::Can::send(rip::CanFrame const*)+0xee>
+    388a:	movs	r0, #10
+    388c:	blx	22fc <putchar@plt>
+    3890:	movs	r0, #0
+    3892:	b.n	3804 <rip::Can::send(rip::CanFrame const*)+0x80>
+    3894:	mvn.w	r0, #1
+    3898:	b.n	3804 <rip::Can::send(rip::CanFrame const*)+0x80>
+    389a:	mvn.w	r0, #3
+    389e:	b.n	3804 <rip::Can::send(rip::CanFrame const*)+0x80>
+    38a0:	mov.w	r0, #4294967295
+    38a4:	b.n	3804 <rip::Can::send(rip::CanFrame const*)+0x80>
+    38a6:	nop
+    38a8:	.word	0x000009a0
+    38ac:	.word	0x000009aa
+    38b0:	.word	0x000009ac
+
+000038b4 <rip::Can::waitReadable(int)>:
+    38b4:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    38b8:	sub	sp, #148	@ 0x94
+    38ba:	ldr	r7, [r0, #4]
+    38bc:	cmp	r7, #0
+    38be:	blt.n	3970 <rip::Can::waitReadable(int)+0xbc>
+    38c0:	asrs	r6, r7, #5
+    38c2:	and.w	r3, r7, #31
+    38c6:	add	r2, sp, #144	@ 0x90
+    38c8:	mov.w	r8, #1
+    38cc:	movw	r9, #19923	@ 0x4dd3
+    38d0:	add.w	r6, r2, r6, lsl #2
+    38d4:	lsl.w	r8, r8, r3
+    38d8:	movt	r9, #4194	@ 0x1062
+    38dc:	mov	r4, r1
+    38de:	cmp	r4, #0
+    38e0:	ble.n	3950 <rip::Can::waitReadable(int)+0x9c>
+    38e2:	movw	r3, #4999	@ 0x1387
+    38e6:	cmp	r4, r3
+    38e8:	bgt.n	3940 <rip::Can::waitReadable(int)+0x8c>
+    38ea:	smull	r3, r1, r9, r4
+    38ee:	asrs	r3, r4, #31
+    38f0:	mov.w	r2, #1000	@ 0x3e8
+    38f4:	rsb	r3, r3, r1, asr #6
+    38f8:	str	r3, [sp, #8]
+    38fa:	mls	r3, r2, r3, r4
+    38fe:	movs	r4, #0
+    3900:	mul.w	r3, r2, r3
+    3904:	str	r3, [sp, #12]
+    3906:	add	r3, sp, #12
+    3908:	add	r1, sp, #140	@ 0x8c
+    390a:	movs	r2, #0
+    390c:	str.w	r2, [r3, #4]!
+    3910:	cmp	r1, r3
+    3912:	bne.n	390c <rip::Can::waitReadable(int)+0x58>
+    3914:	ldr.w	r5, [r6, #-128]
+    3918:	movs	r3, #0
+    391a:	add	r0, sp, #8
+    391c:	add	r1, sp, #16
+    391e:	str	r0, [sp, #0]
+    3920:	orr.w	r5, r5, r8
+    3924:	adds	r0, r7, #1
+    3926:	mov	r2, r3
+    3928:	str.w	r5, [r6, #-128]
+    392c:	blx	2480 <select@plt>
+    3930:	cmp	r0, #0
+    3932:	bgt.n	395a <rip::Can::waitReadable(int)+0xa6>
+    3934:	beq.n	38de <rip::Can::waitReadable(int)+0x2a>
+    3936:	mvn.w	r0, #2
+    393a:	add	sp, #148	@ 0x94
+    393c:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    3940:	sub.w	r4, r4, #4992	@ 0x1380
+    3944:	movs	r3, #0
+    3946:	subs	r4, #8
+    3948:	str	r3, [sp, #12]
+    394a:	movs	r3, #5
+    394c:	str	r3, [sp, #8]
+    394e:	b.n	3906 <rip::Can::waitReadable(int)+0x52>
+    3950:	mvn.w	r0, #5
+    3954:	add	sp, #148	@ 0x94
+    3956:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    395a:	ldr.w	r3, [r6, #-128]
+    395e:	tst.w	r8, r3
+    3962:	ite	eq
+    3964:	mvneq.w	r0, #2
+    3968:	movne	r0, #0
+    396a:	add	sp, #148	@ 0x94
+    396c:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    3970:	mov.w	r0, #4294967295
+    3974:	b.n	393a <rip::Can::waitReadable(int)+0x86>
+    3976:	nop
+
+00003978 <rip::Can::recv(rip::CanFrame*)>:
+    3978:	ldr	r3, [r0, #4]
+    397a:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    397e:	cmp	r3, #0
+    3980:	sub	sp, #84	@ 0x54
+    3982:	blt.w	3b08 <rip::Can::recv(rip::CanFrame*)+0x190>
+    3986:	mov	r4, r1
+    3988:	cmp	r1, #0
+    398a:	beq.w	3b1a <rip::Can::recv(rip::CanFrame*)+0x1a2>
+    398e:	ldr	r1, [r0, #8]
+    3990:	mov	r7, r0
+    3992:	cmp	r1, #0
+    3994:	ble.n	39a2 <rip::Can::recv(rip::CanFrame*)+0x2a>
+    3996:	blx	2414 <rip::Can::waitReadable(int)@plt>
+    399a:	cmp	r0, #0
+    399c:	blt.w	3b14 <rip::Can::recv(rip::CanFrame*)+0x19c>
+    39a0:	ldr	r3, [r7, #4]
+    39a2:	add.w	r1, r7, #48	@ 0x30
+    39a6:	mov	r0, r3
+    39a8:	movs	r2, #0
+    39aa:	blx	2518 <recvmsg@plt>
+    39ae:	cmp	r0, #0
+    39b0:	ble.w	3b0e <rip::Can::recv(rip::CanFrame*)+0x196>
+    39b4:	cmp.w	r0, #816	@ 0x330
+    39b8:	mov.w	r9, r0, lsr #4
+    39bc:	bcs.w	3b20 <rip::Can::recv(rip::CanFrame*)+0x1a8>
+    39c0:	cmp.w	r9, #0
+    39c4:	beq.w	3b04 <rip::Can::recv(rip::CanFrame*)+0x18c>
+    39c8:	ldr	r3, [pc, #360]	@ (3b34 <rip::Can::recv(rip::CanFrame*)+0x1bc>)
+    39ca:	add.w	r5, r7, #520	@ 0x208
+    39ce:	ldr	r2, [pc, #360]	@ (3b38 <rip::Can::recv(rip::CanFrame*)+0x1c0>)
+    39d0:	movs	r6, #0
+    39d2:	add	r3, pc
+    39d4:	str	r3, [sp, #16]
+    39d6:	add	r2, pc
+    39d8:	movw	r3, #19923	@ 0x4dd3
+    39dc:	str	r2, [sp, #20]
+    39de:	movt	r3, #4194	@ 0x1062
+    39e2:	str	r3, [sp, #12]
+    39e4:	b.n	39f4 <rip::Can::recv(rip::CanFrame*)+0x7c>
+    39e6:	adds	r6, #1
+    39e8:	add.w	r4, r4, #1544	@ 0x608
+    39ec:	cmp	r9, r6
+    39ee:	add.w	r5, r5, #16
+    39f2:	beq.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    39f4:	ldrb.w	r3, [r5, #-4]
+    39f8:	cmp	r3, #8
+    39fa:	bhi.n	3af8 <rip::Can::recv(rip::CanFrame*)+0x180>
+    39fc:	mov.w	r2, #1544	@ 0x608
+    3a00:	movs	r1, #0
+    3a02:	mov	r0, r4
+    3a04:	blx	232c <memset@plt>
+    3a08:	ldr.w	r3, [r5, #-8]
+    3a0c:	lsls	r2, r3, #2
+    3a0e:	itt	mi
+    3a10:	bicmi.w	r3, r3, #3221225472	@ 0xc0000000
+    3a14:	strmi.w	r3, [r5, #-8]
+    3a18:	bmi.n	3a2a <rip::Can::recv(rip::CanFrame*)+0xb2>
+    3a1a:	cmp	r3, #0
+    3a1c:	ite	lt
+    3a1e:	biclt.w	r3, r3, #3758096384	@ 0xe0000000
+    3a22:	ubfxge	r3, r3, #0, #11
+    3a26:	str.w	r3, [r5, #-8]
+    3a2a:	lsrs	r2, r3, #16
+    3a2c:	strb	r2, [r4, #1]
+    3a2e:	ldr.w	r2, [r5, #-8]
+    3a32:	lsrs	r3, r3, #24
+    3a34:	strb	r3, [r4, #0]
+    3a36:	adds	r0, r4, #4
+    3a38:	mov	r1, r5
+    3a3a:	lsrs	r3, r2, #8
+    3a3c:	strb	r3, [r4, #2]
+    3a3e:	ldr.w	r3, [r5, #-8]
+    3a42:	strb	r3, [r4, #3]
+    3a44:	ldrb.w	r2, [r5, #-4]
+    3a48:	blx	2420 <memcpy@plt>
+    3a4c:	ldrb.w	r2, [r5, #-4]
+    3a50:	ldrb.w	r3, [r7, #1312]	@ 0x520
+    3a54:	str.w	r2, [r4, #1540]	@ 0x604
+    3a58:	cmp	r3, #0
+    3a5a:	beq.n	39e6 <rip::Can::recv(rip::CanFrame*)+0x6e>
+    3a5c:	add.w	r8, sp, #24
+    3a60:	mov	r0, r8
+    3a62:	blx	2498 <time@plt>
+    3a66:	movs	r1, #0
+    3a68:	add	r0, sp, #28
+    3a6a:	blx	2398 <gettimeofday@plt>
+    3a6e:	ldr	r3, [sp, #32]
+    3a70:	ldr	r2, [sp, #12]
+    3a72:	mov	r0, r8
+    3a74:	add	r1, sp, #36	@ 0x24
+    3a76:	smull	r2, r8, r2, r3
+    3a7a:	asrs	r3, r3, #31
+    3a7c:	rsb	r8, r3, r8, asr #6
+    3a80:	blx	22a8 <localtime_r@plt>
+    3a84:	ldrd	r3, r2, [sp, #36]	@ 0x24
+    3a88:	ldr	r1, [sp, #44]	@ 0x2c
+    3a8a:	ldr	r0, [sp, #16]
+    3a8c:	str.w	r8, [sp]
+    3a90:	blx	245c <printf@plt>
+    3a94:	ldr.w	r1, [r4, #1540]	@ 0x604
+    3a98:	ldrb	r3, [r4, #2]
+    3a9a:	ldrb	r2, [r4, #1]
+    3a9c:	str	r1, [sp, #4]
+    3a9e:	ldrb.w	ip, [r4, #3]
+    3aa2:	ldrb	r1, [r4, #0]
+    3aa4:	ldr	r0, [sp, #20]
+    3aa6:	str.w	ip, [sp]
+    3aaa:	blx	245c <printf@plt>
+    3aae:	ldr.w	r3, [r4, #1540]	@ 0x604
+    3ab2:	cmp	r3, #0
+    3ab4:	ble.n	3adc <rip::Can::recv(rip::CanFrame*)+0x164>
+    3ab6:	ldr.w	r8, [pc, #132]	@ 3b3c <rip::Can::recv(rip::CanFrame*)+0x1c4>
+    3aba:	add.w	sl, r4, #3
+    3abe:	add	r8, pc
+    3ac0:	mov	fp, sl
+    3ac2:	mov	r0, r8
+    3ac4:	ldrb.w	r1, [sl, #1]!
+    3ac8:	sub.w	fp, fp, #2
+    3acc:	blx	245c <printf@plt>
+    3ad0:	ldr.w	r3, [r4, #1540]	@ 0x604
+    3ad4:	sub.w	fp, fp, r4
+    3ad8:	cmp	r3, fp
+    3ada:	bgt.n	3ac0 <rip::Can::recv(rip::CanFrame*)+0x148>
+    3adc:	adds	r6, #1
+    3ade:	movs	r0, #10
+    3ae0:	blx	22fc <putchar@plt>
+    3ae4:	cmp	r9, r6
+    3ae6:	add.w	r4, r4, #1544	@ 0x608
+    3aea:	add.w	r5, r5, #16
+    3aee:	bne.n	39f4 <rip::Can::recv(rip::CanFrame*)+0x7c>
+    3af0:	mov	r0, r6
+    3af2:	add	sp, #84	@ 0x54
+    3af4:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    3af8:	mvn.w	r6, #6
+    3afc:	mov	r0, r6
+    3afe:	add	sp, #84	@ 0x54
+    3b00:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    3b04:	mov	r6, r9
+    3b06:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b08:	mov.w	r6, #4294967295
+    3b0c:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b0e:	mvn.w	r6, #4
+    3b12:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b14:	mvn.w	r6, #3
+    3b18:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b1a:	mvn.w	r6, #1
+    3b1e:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b20:	mov	r1, r0
+    3b22:	ldr	r0, [pc, #28]	@ (3b40 <rip::Can::recv(rip::CanFrame*)+0x1c8>)
+    3b24:	mov	r2, r9
+    3b26:	mvn.w	r6, #5
+    3b2a:	add	r0, pc
+    3b2c:	blx	245c <printf@plt>
+    3b30:	b.n	3af0 <rip::Can::recv(rip::CanFrame*)+0x178>
+    3b32:	nop
+    3b34:	.word	0x0000086a
+    3b38:	.word	0x0000082a
+    3b3c:	.word	0x0000075e
+    3b40:	.word	0x000006fa
+
+00003b44 <rip::Can::waitWritable(int)>:
+    3b44:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    3b48:	sub	sp, #148	@ 0x94
+    3b4a:	ldr	r7, [r0, #4]
+    3b4c:	cmp	r7, #0
+    3b4e:	blt.n	3c00 <rip::Can::waitWritable(int)+0xbc>
+    3b50:	asrs	r6, r7, #5
+    3b52:	and.w	r3, r7, #31
+    3b56:	add	r2, sp, #144	@ 0x90
+    3b58:	mov.w	r8, #1
+    3b5c:	movw	r9, #19923	@ 0x4dd3
+    3b60:	add.w	r6, r2, r6, lsl #2
+    3b64:	lsl.w	r8, r8, r3
+    3b68:	movt	r9, #4194	@ 0x1062
+    3b6c:	mov	r4, r1
+    3b6e:	cmp	r4, #0
+    3b70:	ble.n	3be0 <rip::Can::waitWritable(int)+0x9c>
+    3b72:	movw	r3, #4999	@ 0x1387
+    3b76:	cmp	r4, r3
+    3b78:	bgt.n	3bd0 <rip::Can::waitWritable(int)+0x8c>
+    3b7a:	smull	r3, r1, r9, r4
+    3b7e:	asrs	r3, r4, #31
+    3b80:	mov.w	r2, #1000	@ 0x3e8
+    3b84:	rsb	r3, r3, r1, asr #6
+    3b88:	str	r3, [sp, #8]
+    3b8a:	mls	r3, r2, r3, r4
+    3b8e:	movs	r4, #0
+    3b90:	mul.w	r3, r2, r3
+    3b94:	str	r3, [sp, #12]
+    3b96:	add	r3, sp, #12
+    3b98:	add	r1, sp, #140	@ 0x8c
+    3b9a:	movs	r2, #0
+    3b9c:	str.w	r2, [r3, #4]!
+    3ba0:	cmp	r1, r3
+    3ba2:	bne.n	3b9c <rip::Can::waitWritable(int)+0x58>
+    3ba4:	ldr.w	r5, [r6, #-128]
+    3ba8:	movs	r3, #0
+    3baa:	add	r0, sp, #8
+    3bac:	add	r2, sp, #16
+    3bae:	str	r0, [sp, #0]
+    3bb0:	orr.w	r5, r5, r8
+    3bb4:	adds	r0, r7, #1
+    3bb6:	mov	r1, r3
+    3bb8:	str.w	r5, [r6, #-128]
+    3bbc:	blx	2480 <select@plt>
+    3bc0:	cmp	r0, #0
+    3bc2:	bgt.n	3bea <rip::Can::waitWritable(int)+0xa6>
+    3bc4:	beq.n	3b6e <rip::Can::waitWritable(int)+0x2a>
+    3bc6:	mvn.w	r0, #2
+    3bca:	add	sp, #148	@ 0x94
+    3bcc:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    3bd0:	sub.w	r4, r4, #4992	@ 0x1380
+    3bd4:	movs	r3, #0
+    3bd6:	subs	r4, #8
+    3bd8:	str	r3, [sp, #12]
+    3bda:	movs	r3, #5
+    3bdc:	str	r3, [sp, #8]
+    3bde:	b.n	3b96 <rip::Can::waitWritable(int)+0x52>
+    3be0:	mvn.w	r0, #5
+    3be4:	add	sp, #148	@ 0x94
+    3be6:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    3bea:	ldr.w	r3, [r6, #-128]
+    3bee:	tst.w	r8, r3
+    3bf2:	ite	eq
+    3bf4:	mvneq.w	r0, #2
+    3bf8:	movne	r0, #0
+    3bfa:	add	sp, #148	@ 0x94
+    3bfc:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    3c00:	mov.w	r0, #4294967295
+    3c04:	b.n	3bca <rip::Can::waitWritable(int)+0x86>
+    3c06:	nop
+
+00003c08 <rip::Can::getCurrentTimeMillis()>:
+    3c08:	push	{r4, r5, lr}
+    3c0a:	sub	sp, #12
+    3c0c:	movs	r4, #3
+    3c0e:	mov	r5, sp
+    3c10:	movs	r1, #0
+    3c12:	mov	r0, r5
+    3c14:	blx	2398 <gettimeofday@plt>
+    3c18:	cbz	r0, 3c26 <rip::Can::getCurrentTimeMillis()+0x1e>
+    3c1a:	subs	r4, #1
+    3c1c:	bne.n	3c10 <rip::Can::getCurrentTimeMillis()+0x8>
+    3c1e:	vmov.i64	d0, #0x0000000000000000
+    3c22:	add	sp, #12
+    3c24:	pop	{r4, r5, pc}
+    3c26:	vldr	s15, [sp, #4]
+    3c2a:	vldr	d17, [pc, #28]	@ 3c48 <rip::Can::getCurrentTimeMillis()+0x40>
+    3c2e:	vcvt.f64.s32	d16, s15
+    3c32:	vldr	s15, [sp]
+    3c36:	vdiv.f64	d0, d16, d17
+    3c3a:	vcvt.f64.s32	d16, s15
+    3c3e:	vmla.f64	d0, d16, d17
+    3c42:	add	sp, #12
+    3c44:	pop	{r4, r5, pc}
+    3c46:	nop
+    3c48:	.word	0x00000000
+    3c4c:	.word	0x408f4000
+
+00003c50 <rip::Can::currentMillis(bool)>:
+    3c50:	push	{r4, r5, r6, lr}
+    3c52:	sub	sp, #8
+    3c54:	mov	r5, r0
+    3c56:	movs	r4, #3
+    3c58:	mov	r6, sp
+    3c5a:	mov	r1, r6
+    3c5c:	movs	r0, #1
+    3c5e:	cbnz	r5, 3c62 <rip::Can::currentMillis(bool)+0x12>
+    3c60:	mov	r0, r5
+    3c62:	blx	22c0 <clock_gettime@plt>
+    3c66:	cbz	r0, 3c74 <rip::Can::currentMillis(bool)+0x24>
+    3c68:	subs	r4, #1
+    3c6a:	bne.n	3c5a <rip::Can::currentMillis(bool)+0xa>
+    3c6c:	vmov.i64	d0, #0x0000000000000000
+    3c70:	add	sp, #8
+    3c72:	pop	{r4, r5, r6, pc}
+    3c74:	vldr	s15, [sp, #4]
+    3c78:	vldr	d18, [pc, #28]	@ 3c98 <rip::Can::currentMillis(bool)+0x48>
+    3c7c:	vcvt.f64.s32	d16, s15
+    3c80:	vldr	s15, [sp]
+    3c84:	vldr	d17, [pc, #24]	@ 3ca0 <rip::Can::currentMillis(bool)+0x50>
+    3c88:	vdiv.f64	d0, d16, d18
+    3c8c:	vcvt.f64.s32	d16, s15
+    3c90:	vmla.f64	d0, d16, d17
+    3c94:	b.n	3c70 <rip::Can::currentMillis(bool)+0x20>
+    3c96:	nop
+    3c98:	.word	0x00000000
+    3c9c:	.word	0x412e8480
+    3ca0:	.word	0x00000000
+    3ca4:	.word	0x408f4000
+
+00003ca8 <rip::Can::sleep(int)>:
+    3ca8:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    3cac:	subs	r4, r0, #0
+    3cae:	sub	sp, #16
+    3cb0:	ble.n	3d12 <rip::Can::sleep(int)+0x6a>
+    3cb2:	add	r7, sp, #8
+    3cb4:	movw	r5, #4999	@ 0x1387
+    3cb8:	mov.w	r8, #0
+    3cbc:	movs	r6, #5
+    3cbe:	cmp	r4, r5
+    3cc0:	mov.w	r3, #0
+    3cc4:	mov	r2, r3
+    3cc6:	mov	r1, r3
+    3cc8:	mov	r0, r3
+    3cca:	bgt.n	3cf8 <rip::Can::sleep(int)+0x50>
+    3ccc:	movw	r5, #19923	@ 0x4dd3
+    3cd0:	movt	r5, #4194	@ 0x1062
+    3cd4:	mov.w	r6, #1000	@ 0x3e8
+    3cd8:	str	r7, [sp, #0]
+    3cda:	umull	r2, r5, r5, r4
+    3cde:	mov	r2, r3
+    3ce0:	lsrs	r5, r5, #6
+    3ce2:	str	r5, [sp, #8]
+    3ce4:	mls	r4, r6, r5, r4
+    3ce8:	mul.w	r4, r6, r4
+    3cec:	str	r4, [sp, #12]
+    3cee:	blx	2480 <select@plt>
+    3cf2:	add	sp, #16
+    3cf4:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    3cf8:	sub.w	r4, r4, #4992	@ 0x1380
+    3cfc:	str	r7, [sp, #0]
+    3cfe:	subs	r4, #8
+    3d00:	strd	r6, r8, [sp, #8]
+    3d04:	blx	2480 <select@plt>
+    3d08:	cmp	r4, #0
+    3d0a:	bne.n	3cbe <rip::Can::sleep(int)+0x16>
+    3d0c:	add	sp, #16
+    3d0e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    3d12:	movs	r0, #0
+    3d14:	blx	24bc <sleep@plt>
+    3d18:	add	sp, #16
+    3d1a:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    3d1e:	nop
+
+00003d20 <rip::Can::sendEx(rip::CanFrame const*)>:
+    3d20:	ldr	r3, [r0, #4]
+    3d22:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    3d26:	cmp	r3, #0
+    3d28:	subw	sp, sp, #1556	@ 0x614
+    3d2c:	blt.w	3e94 <rip::Can::sendEx(rip::CanFrame const*)+0x174>
+    3d30:	mov	r6, r1
+    3d32:	cmp	r1, #0
+    3d34:	beq.w	3e8e <rip::Can::sendEx(rip::CanFrame const*)+0x16e>
+    3d38:	ldr.w	r5, [r1, #1540]	@ 0x604
+    3d3c:	cmp	r5, #0
+    3d3e:	ble.w	3e8e <rip::Can::sendEx(rip::CanFrame const*)+0x16e>
+    3d42:	cmp	r5, #8
+    3d44:	ble.w	3e4c <rip::Can::sendEx(rip::CanFrame const*)+0x12c>
+    3d48:	vmov.f64	d16, #28	@ 0x40e00000  7.0
+    3d4c:	mov	r8, r0
+    3d4e:	vmov	s15, r5
+    3d52:	add	r4, sp, #8
+    3d54:	vcvt.f64.s32	d0, s15
+    3d58:	vdiv.f64	d0, d0, d16
+    3d5c:	blx	25c0 <ceil@plt>
+    3d60:	mov.w	r2, #1544	@ 0x608
+    3d64:	movs	r1, #0
+    3d66:	mov	r0, r4
+    3d68:	vcvt.u32.f64	s15, d0
+    3d6c:	vstr	s15, [sp, #4]
+    3d70:	ldrb.w	sl, [sp, #4]
+    3d74:	blx	232c <memset@plt>
+    3d78:	ldrb	r3, [r6, #0]
+    3d7a:	mov	r1, r4
+    3d7c:	ldrh	r2, [r6, #2]
+    3d7e:	mov	r0, r8
+    3d80:	ldrb	r7, [r6, #1]
+    3d82:	strb	r5, [r4, #5]
+    3d84:	asrs	r5, r5, #8
+    3d86:	strb	r3, [r4, #0]
+    3d88:	movs	r3, #236	@ 0xec
+    3d8a:	strh	r2, [r4, #2]
+    3d8c:	movs	r2, #16
+    3d8e:	strb	r3, [r4, #1]
+    3d90:	movs	r3, #255	@ 0xff
+    3d92:	strb	r2, [r4, #4]
+    3d94:	movs	r2, #0
+    3d96:	strh	r3, [r4, #8]
+    3d98:	movs	r3, #8
+    3d9a:	strb.w	sl, [r4, #7]
+    3d9e:	strb	r5, [r4, #6]
+    3da0:	strb	r7, [r4, #10]
+    3da2:	strb	r2, [r4, #11]
+    3da4:	str.w	r3, [r4, #1540]	@ 0x604
+    3da8:	blx	259c <rip::Can::send(rip::CanFrame const*)@plt+0x4>
+    3dac:	mov	r9, r0
+    3dae:	cmp	r0, #0
+    3db0:	bne.n	3e52 <rip::Can::sendEx(rip::CanFrame const*)+0x132>
+    3db2:	movs	r5, #5
+    3db4:	movs	r0, #10
+    3db6:	blx	23d4 <rip::Can::sleep(int)@plt>
+    3dba:	mov	r1, r4
+    3dbc:	mov	r0, r8
+    3dbe:	blx	2524 <rip::Can::recv(rip::CanFrame*)@plt>
+    3dc2:	adds	r3, r0, #4
+    3dc4:	beq.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3dc6:	cmp	r0, #0
+    3dc8:	bne.n	3e82 <rip::Can::sendEx(rip::CanFrame const*)+0x162>
+    3dca:	ldrb	r3, [r4, #1]
+    3dcc:	cmp	r3, #236	@ 0xec
+    3dce:	beq.n	3e5c <rip::Can::sendEx(rip::CanFrame const*)+0x13c>
+    3dd0:	subs	r5, #1
+    3dd2:	bne.n	3db4 <rip::Can::sendEx(rip::CanFrame const*)+0x94>
+    3dd4:	cmp.w	sl, #0
+    3dd8:	beq.n	3e52 <rip::Can::sendEx(rip::CanFrame const*)+0x132>
+    3dda:	add.w	fp, r6, #3
+    3dde:	movs	r5, #8
+    3de0:	movs	r7, #1
+    3de2:	add.w	r3, sp, #13
+    3de6:	str	r3, [sp, #4]
+    3de8:	movs	r0, #10
+    3dea:	blx	23d4 <rip::Can::sleep(int)@plt>
+    3dee:	mov.w	r2, #1544	@ 0x608
+    3df2:	movs	r1, #0
+    3df4:	mov	r0, r4
+    3df6:	blx	232c <memset@plt>
+    3dfa:	ldrh	r0, [r6, #2]
+    3dfc:	ldrb.w	lr, [r6]
+    3e00:	subs	r2, r5, #7
+    3e02:	ldr.w	r3, [r6, #1540]	@ 0x604
+    3e06:	ldr	r1, [sp, #4]
+    3e08:	strh	r0, [r4, #2]
+    3e0a:	movs	r0, #235	@ 0xeb
+    3e0c:	strb	r7, [r4, #4]
+    3e0e:	strb.w	lr, [r4]
+    3e12:	strb	r0, [r4, #1]
+    3e14:	cmp	r3, r2
+    3e16:	it	ge
+    3e18:	ldrbge.w	r0, [fp, r2]
+    3e1c:	add.w	r2, r2, #1
+    3e20:	it	lt
+    3e22:	movlt	r0, #255	@ 0xff
+    3e24:	cmp	r2, r5
+    3e26:	strb.w	r0, [r1], #1
+    3e2a:	bne.n	3e14 <rip::Can::sendEx(rip::CanFrame const*)+0xf4>
+    3e2c:	mov	r1, r4
+    3e2e:	mov	r0, r8
+    3e30:	movs	r2, #8
+    3e32:	str.w	r2, [r4, #1540]	@ 0x604
+    3e36:	blx	259c <rip::Can::send(rip::CanFrame const*)@plt+0x4>
+    3e3a:	cbnz	r0, 3e82 <rip::Can::sendEx(rip::CanFrame const*)+0x162>
+    3e3c:	cmp	sl, r7
+    3e3e:	add.w	r5, r5, #7
+    3e42:	add.w	r2, r7, #1
+    3e46:	beq.n	3e52 <rip::Can::sendEx(rip::CanFrame const*)+0x132>
+    3e48:	mov	r7, r2
+    3e4a:	b.n	3de8 <rip::Can::sendEx(rip::CanFrame const*)+0xc8>
+    3e4c:	blx	259c <rip::Can::send(rip::CanFrame const*)@plt+0x4>
+    3e50:	mov	r9, r0
+    3e52:	mov	r0, r9
+    3e54:	addw	sp, sp, #1556	@ 0x614
+    3e58:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    3e5c:	ldrb	r2, [r4, #2]
+    3e5e:	ldrb	r3, [r6, #3]
+    3e60:	cmp	r2, r3
+    3e62:	bne.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3e64:	ldrb	r2, [r4, #3]
+    3e66:	ldrb	r3, [r6, #2]
+    3e68:	cmp	r2, r3
+    3e6a:	bne.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3e6c:	ldrb	r3, [r4, #4]
+    3e6e:	cmp	r3, #17
+    3e70:	bne.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3e72:	ldrb	r3, [r4, #5]
+    3e74:	cmp	r3, sl
+    3e76:	bne.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3e78:	ldrb	r2, [r4, #10]
+    3e7a:	ldrb	r3, [r6, #1]
+    3e7c:	cmp	r2, r3
+    3e7e:	bne.n	3dd0 <rip::Can::sendEx(rip::CanFrame const*)+0xb0>
+    3e80:	b.n	3dd4 <rip::Can::sendEx(rip::CanFrame const*)+0xb4>
+    3e82:	mov	r9, r0
+    3e84:	mov	r0, r9
+    3e86:	addw	sp, sp, #1556	@ 0x614
+    3e8a:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    3e8e:	mvn.w	r9, #1
+    3e92:	b.n	3e52 <rip::Can::sendEx(rip::CanFrame const*)+0x132>
+    3e94:	mov.w	r9, #4294967295
+    3e98:	b.n	3e52 <rip::Can::sendEx(rip::CanFrame const*)+0x132>
+    3e9a:	nop
+
+Disassembly of section .fini:
+
+00003e9c <_fini>:
+    3e9c:	push	{r3, lr}
+    3ea0:	pop	{r3, pc}

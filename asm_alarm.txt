@@ -1,0 +1,324 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00013698 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)>:
+   13698:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   1369c:	f64a 44cc 	movw	r4, #44236	@ 0xaccc
+   136a0:	f2c0 0428 	movt	r4, #40	@ 0x28
+   136a4:	4605      	mov	r5, r0
+   136a6:	b083      	sub	sp, #12
+   136a8:	5d00      	ldrb	r0, [r0, r4]
+   136aa:	2800      	cmp	r0, #0
+   136ac:	f000 80d9 	beq.w	13862 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x1ca>
+   136b0:	461f      	mov	r7, r3
+   136b2:	f64a 43c4 	movw	r3, #44228	@ 0xacc4
+   136b6:	f2c0 0328 	movt	r3, #40	@ 0x28
+   136ba:	f5b1 7f00 	cmp.w	r1, #512	@ 0x200
+   136be:	468b      	mov	fp, r1
+   136c0:	58ec      	ldr	r4, [r5, r3]
+   136c2:	bfd4      	ite	le
+   136c4:	2100      	movle	r1, #0
+   136c6:	2101      	movgt	r1, #1
+   136c8:	6a23      	ldr	r3, [r4, #32]
+   136ca:	6818      	ldr	r0, [r3, #0]
+   136cc:	4290      	cmp	r0, r2
+   136ce:	bfd8      	it	le
+   136d0:	f041 0101 	orrle.w	r1, r1, #1
+   136d4:	2900      	cmp	r1, #0
+   136d6:	f040 80c1 	bne.w	1385c <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x1c4>
+   136da:	f10b 31ff 	add.w	r1, fp, #4294967295
+   136de:	29ff      	cmp	r1, #255	@ 0xff
+   136e0:	d830      	bhi.n	13744 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0xac>
+   136e2:	f50b 21c8 	add.w	r1, fp, #409600	@ 0x64000
+   136e6:	f201 5122 	addw	r1, r1, #1314	@ 0x522
+   136ea:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+   136ee:	6849      	ldr	r1, [r1, #4]
+   136f0:	2901      	cmp	r1, #1
+   136f2:	f040 8099 	bne.w	13828 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x190>
+   136f6:	2a13      	cmp	r2, #19
+   136f8:	f000 80a7 	beq.w	1384a <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x1b2>
+   136fc:	eb03 0282 	add.w	r2, r3, r2, lsl #2
+   13700:	69a1      	ldr	r1, [r4, #24]
+   13702:	6852      	ldr	r2, [r2, #4]
+   13704:	e9d2 3a33 	ldrd	r3, sl, [r2, #204]	@ 0xcc
+   13708:	f203 122f 	addw	r2, r3, #303	@ 0x12f
+   1370c:	f103 38ff 	add.w	r8, r3, #4294967295
+   13710:	f851 9022 	ldr.w	r9, [r1, r2, lsl #2]
+   13714:	2364      	movs	r3, #100	@ 0x64
+   13716:	4649      	mov	r1, r9
+   13718:	fb03 880b 	mla	r8, r3, fp, r8
+   1371c:	f10a 3aff 	add.w	sl, sl, #4294967295
+   13720:	f508 3816 	add.w	r8, r8, #153600	@ 0x25800
+   13724:	f508 7897 	add.w	r8, r8, #302	@ 0x12e
+   13728:	f855 0028 	ldr.w	r0, [r5, r8, lsl #2]
+   1372c:	f7fb ea30 	blx	eb90 <__aeabi_idiv@plt>
+   13730:	b2c3      	uxtb	r3, r0
+   13732:	2000      	movs	r0, #0
+   13734:	fa43 f30a 	asr.w	r3, r3, sl
+   13738:	f003 0301 	and.w	r3, r3, #1
+   1373c:	603b      	str	r3, [r7, #0]
+   1373e:	b003      	add	sp, #12
+   13740:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   13744:	2a13      	cmp	r2, #19
+   13746:	d074      	beq.n	13832 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x19a>
+   13748:	eb03 0282 	add.w	r2, r3, r2, lsl #2
+   1374c:	69a1      	ldr	r1, [r4, #24]
+   1374e:	f5bb 7f80 	cmp.w	fp, #256	@ 0x100
+   13752:	6852      	ldr	r2, [r2, #4]
+   13754:	e9d2 3a33 	ldrd	r3, sl, [r2, #204]	@ 0xcc
+   13758:	f203 122f 	addw	r2, r3, #303	@ 0x12f
+   1375c:	f103 38ff 	add.w	r8, r3, #4294967295
+   13760:	f851 9022 	ldr.w	r9, [r1, r2, lsl #2]
+   13764:	ddd6      	ble.n	13714 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x7c>
+   13766:	f46f 7380 	mvn.w	r3, #256	@ 0x100
+   1376a:	449b      	add	fp, r3
+   1376c:	f44f 7303 	mov.w	r3, #524	@ 0x20c
+   13770:	f64b 5230 	movw	r2, #48432	@ 0xbd30
+   13774:	fb03 f30b 	mul.w	r3, r3, fp
+   13778:	f2c0 022a 	movt	r2, #42	@ 0x2a
+   1377c:	18e9      	adds	r1, r5, r3
+   1377e:	5889      	ldr	r1, [r1, r2]
+   13780:	2900      	cmp	r1, #0
+   13782:	dd51      	ble.n	13828 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x190>
+   13784:	f64b 5636 	movw	r6, #48438	@ 0xbd36
+   13788:	f2c0 062a 	movt	r6, #42	@ 0x2a
+   1378c:	441e      	add	r6, r3
+   1378e:	2301      	movs	r3, #1
+   13790:	442e      	add	r6, r5
+   13792:	4630      	mov	r0, r6
+   13794:	e001      	b.n	1379a <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x102>
+   13796:	428b      	cmp	r3, r1
+   13798:	dc46      	bgt.n	13828 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x190>
+   1379a:	f930 2b02 	ldrsh.w	r2, [r0], #2
+   1379e:	3301      	adds	r3, #1
+   137a0:	f502 22c8 	add.w	r2, r2, #409600	@ 0x64000
+   137a4:	f202 5222 	addw	r2, r2, #1314	@ 0x522
+   137a8:	eb05 0282 	add.w	r2, r5, r2, lsl #2
+   137ac:	6854      	ldr	r4, [r2, #4]
+   137ae:	2c01      	cmp	r4, #1
+   137b0:	d1f1      	bne.n	13796 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0xfe>
+   137b2:	f44f 7303 	mov.w	r3, #524	@ 0x20c
+   137b6:	f64b 5230 	movw	r2, #48432	@ 0xbd30
+   137ba:	fb03 5b0b 	mla	fp, r3, fp, r5
+   137be:	f2c0 022a 	movt	r2, #42	@ 0x2a
+   137c2:	2300      	movs	r3, #0
+   137c4:	603b      	str	r3, [r7, #0]
+   137c6:	f85b 3002 	ldr.w	r3, [fp, r2]
+   137ca:	2b00      	cmp	r3, #0
+   137cc:	dd28      	ble.n	13820 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x188>
+   137ce:	4493      	add	fp, r2
+   137d0:	f10a 33ff 	add.w	r3, sl, #4294967295
+   137d4:	f04f 0a64 	mov.w	sl, #100	@ 0x64
+   137d8:	9301      	str	r3, [sp, #4]
+   137da:	f936 2b02 	ldrsh.w	r2, [r6], #2
+   137de:	3401      	adds	r4, #1
+   137e0:	4649      	mov	r1, r9
+   137e2:	f502 20c8 	add.w	r0, r2, #409600	@ 0x64000
+   137e6:	f200 5022 	addw	r0, r0, #1314	@ 0x522
+   137ea:	fb0a 8202 	mla	r2, sl, r2, r8
+   137ee:	eb05 0080 	add.w	r0, r5, r0, lsl #2
+   137f2:	6840      	ldr	r0, [r0, #4]
+   137f4:	f502 3216 	add.w	r2, r2, #153600	@ 0x25800
+   137f8:	2801      	cmp	r0, #1
+   137fa:	f502 7297 	add.w	r2, r2, #302	@ 0x12e
+   137fe:	d10b      	bne.n	13818 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x180>
+   13800:	f855 0022 	ldr.w	r0, [r5, r2, lsl #2]
+   13804:	f7fb e9c4 	blx	eb90 <__aeabi_idiv@plt>
+   13808:	9b01      	ldr	r3, [sp, #4]
+   1380a:	683a      	ldr	r2, [r7, #0]
+   1380c:	b2c0      	uxtb	r0, r0
+   1380e:	4118      	asrs	r0, r3
+   13810:	f000 0001 	and.w	r0, r0, #1
+   13814:	4310      	orrs	r0, r2
+   13816:	6038      	str	r0, [r7, #0]
+   13818:	f8db 2000 	ldr.w	r2, [fp]
+   1381c:	42a2      	cmp	r2, r4
+   1381e:	dadc      	bge.n	137da <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x142>
+   13820:	2000      	movs	r0, #0
+   13822:	b003      	add	sp, #12
+   13824:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   13828:	f06f 0001 	mvn.w	r0, #1
+   1382c:	b003      	add	sp, #12
+   1382e:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   13832:	f505 114f 	add.w	r1, r5, #3391488	@ 0x33c000
+   13836:	f8d1 1080 	ldr.w	r1, [r1, #128]	@ 0x80
+   1383a:	2900      	cmp	r1, #0
+   1383c:	d084      	beq.n	13748 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0xb0>
+   1383e:	2301      	movs	r3, #1
+   13840:	2000      	movs	r0, #0
+   13842:	603b      	str	r3, [r7, #0]
+   13844:	b003      	add	sp, #12
+   13846:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   1384a:	f505 124f 	add.w	r2, r5, #3391488	@ 0x33c000
+   1384e:	f8d2 2080 	ldr.w	r2, [r2, #128]	@ 0x80
+   13852:	2a00      	cmp	r2, #0
+   13854:	d1f3      	bne.n	1383e <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x1a6>
+   13856:	6d1a      	ldr	r2, [r3, #80]	@ 0x50
+   13858:	69a1      	ldr	r1, [r4, #24]
+   1385a:	e753      	b.n	13704 <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0x6c>
+   1385c:	f06f 0002 	mvn.w	r0, #2
+   13860:	e76d      	b.n	1373e <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0xa6>
+   13862:	f06f 0003 	mvn.w	r0, #3
+   13866:	e76a      	b.n	1373e <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)+0xa6>
+
+00013868 <cantomodule::CanHandler::getOperateRecord(OperateRecord*)>:
+   13868:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+   1386c:	f24a 682c 	movw	r8, #42540	@ 0xa62c
+   13870:	f2c0 0828 	movt	r8, #40	@ 0x28
+   13874:	f647 0518 	movw	r5, #30744	@ 0x7818
+   13878:	4480      	add	r8, r0
+   1387a:	f2c0 0527 	movt	r5, #39	@ 0x27
+   1387e:	4604      	mov	r4, r0
+   13880:	460f      	mov	r7, r1
+   13882:	4640      	mov	r0, r8
+   13884:	f7fa ede2 	blx	e44c <pthread_mutex_lock@plt+0x4>
+   13888:	5966      	ldr	r6, [r4, r5]
+   1388a:	2e00      	cmp	r6, #0
+   1388c:	dd16      	ble.n	138bc <cantomodule::CanHandler::getOperateRecord(OperateRecord*)+0x54>
+   1388e:	f647 0910 	movw	r9, #30736	@ 0x7810
+   13892:	f2c0 0927 	movt	r9, #39	@ 0x27
+   13896:	4638      	mov	r0, r7
+   13898:	2260      	movs	r2, #96	@ 0x60
+   1389a:	f854 1009 	ldr.w	r1, [r4, r9]
+   1389e:	2601      	movs	r6, #1
+   138a0:	3108      	adds	r1, #8
+   138a2:	f7fa ee16 	blx	e4d0 <memcpy@plt+0x4>
+   138a6:	f854 7009 	ldr.w	r7, [r4, r9]
+   138aa:	5963      	ldr	r3, [r4, r5]
+   138ac:	4638      	mov	r0, r7
+   138ae:	3b01      	subs	r3, #1
+   138b0:	5163      	str	r3, [r4, r5]
+   138b2:	f7fa ea8a 	blx	ddc8 <std::__detail::_List_node_base::_M_unhook()@plt>
+   138b6:	4638      	mov	r0, r7
+   138b8:	f7fa eb92 	blx	dfe0 <operator delete(void*)@plt>
+   138bc:	4640      	mov	r0, r8
+   138be:	f7fa ed1e 	blx	e2fc <pthread_mutex_unlock@plt+0x4>
+   138c2:	4630      	mov	r0, r6
+   138c4:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+
+000138c8 <cantomodule::CanHandler::getAcOperateRecord(OperateRecord*)>:
+   138c8:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+   138cc:	f24a 6844 	movw	r8, #42564	@ 0xa644
+   138d0:	f2c0 0828 	movt	r8, #40	@ 0x28
+   138d4:	f647 0524 	movw	r5, #30756	@ 0x7824
+   138d8:	4480      	add	r8, r0
+   138da:	f2c0 0527 	movt	r5, #39	@ 0x27
+   138de:	4604      	mov	r4, r0
+   138e0:	460f      	mov	r7, r1
+   138e2:	4640      	mov	r0, r8
+   138e4:	f7fa edb2 	blx	e44c <pthread_mutex_lock@plt+0x4>
+   138e8:	5966      	ldr	r6, [r4, r5]
+   138ea:	2e00      	cmp	r6, #0
+   138ec:	dd16      	ble.n	1391c <cantomodule::CanHandler::getAcOperateRecord(OperateRecord*)+0x54>
+   138ee:	f647 091c 	movw	r9, #30748	@ 0x781c
+   138f2:	f2c0 0927 	movt	r9, #39	@ 0x27
+   138f6:	4638      	mov	r0, r7
+   138f8:	2260      	movs	r2, #96	@ 0x60
+   138fa:	f854 1009 	ldr.w	r1, [r4, r9]
+   138fe:	2601      	movs	r6, #1
+   13900:	3108      	adds	r1, #8
+   13902:	f7fa ede6 	blx	e4d0 <memcpy@plt+0x4>
+   13906:	f854 7009 	ldr.w	r7, [r4, r9]
+   1390a:	5963      	ldr	r3, [r4, r5]
+   1390c:	4638      	mov	r0, r7
+   1390e:	3b01      	subs	r3, #1
+   13910:	5163      	str	r3, [r4, r5]
+   13912:	f7fa ea5a 	blx	ddc8 <std::__detail::_List_node_base::_M_unhook()@plt>
+   13916:	4638      	mov	r0, r7
+   13918:	f7fa eb62 	blx	dfe0 <operator delete(void*)@plt>
+   1391c:	4640      	mov	r0, r8
+   1391e:	f7fa ecee 	blx	e2fc <pthread_mutex_unlock@plt+0x4>
+   13922:	4630      	mov	r0, r6
+   13924:	e8bd 83f8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+
+00013928 <cantomodule::CanHandler::getVersion(char*, int)>:
+   13928:	2a1f      	cmp	r2, #31
+   1392a:	b5f0      	push	{r4, r5, r6, r7, lr}
+   1392c:	bfcc      	ite	gt
+   1392e:	2400      	movgt	r4, #0
+   13930:	2401      	movle	r4, #1
+   13932:	2900      	cmp	r1, #0
+   13934:	bf08      	it	eq
+   13936:	2401      	moveq	r4, #1
+   13938:	b083      	sub	sp, #12
+   1393a:	b9d4      	cbnz	r4, 13972 <cantomodule::CanHandler::getVersion(char*, int)+0x4a>
+   1393c:	460b      	mov	r3, r1
+   1393e:	4605      	mov	r5, r0
+   13940:	4621      	mov	r1, r4
+   13942:	4618      	mov	r0, r3
+   13944:	f7fa eb54 	blx	dff0 <memset@plt+0x4>
+   13948:	f64a 42c4 	movw	r2, #44228	@ 0xacc4
+   1394c:	f2c0 0228 	movt	r2, #40	@ 0x28
+   13950:	4f09      	ldr	r7, [pc, #36]	@ (13978 <cantomodule::CanHandler::getVersion(char*, int)+0x50>)
+   13952:	4e0a      	ldr	r6, [pc, #40]	@ (1397c <cantomodule::CanHandler::getVersion(char*, int)+0x54>)
+   13954:	58ab      	ldr	r3, [r5, r2]
+   13956:	447f      	add	r7, pc
+   13958:	4a09      	ldr	r2, [pc, #36]	@ (13980 <cantomodule::CanHandler::getVersion(char*, int)+0x58>)
+   1395a:	447e      	add	r6, pc
+   1395c:	4909      	ldr	r1, [pc, #36]	@ (13984 <cantomodule::CanHandler::getVersion(char*, int)+0x5c>)
+   1395e:	681b      	ldr	r3, [r3, #0]
+   13960:	447a      	add	r2, pc
+   13962:	4479      	add	r1, pc
+   13964:	e9cd 6700 	strd	r6, r7, [sp]
+   13968:	f7fb ea8a 	blx	ee80 <sprintf@plt>
+   1396c:	4620      	mov	r0, r4
+   1396e:	b003      	add	sp, #12
+   13970:	bdf0      	pop	{r4, r5, r6, r7, pc}
+   13972:	f04f 30ff 	mov.w	r0, #4294967295
+   13976:	e7fa      	b.n	1396e <cantomodule::CanHandler::getVersion(char*, int)+0x46>
+   13978:	00017bae 	.word	0x00017bae
+   1397c:	00017bb6 	.word	0x00017bb6
+   13980:	00017b8c 	.word	0x00017b8c
+   13984:	00017b92 	.word	0x00017b92
+
+00013988 <cantomodule::CanHandler::getDcacStateData(int, int, int*)>:
+   13988:	2901      	cmp	r1, #1
+   1398a:	b410      	push	{r4}
+   1398c:	4604      	mov	r4, r0
+   1398e:	4610      	mov	r0, r2
+   13990:	f04f 0200 	mov.w	r2, #0
+   13994:	601a      	str	r2, [r3, #0]
+   13996:	d109      	bne.n	139ac <cantomodule::CanHandler::getDcacStateData(int, int, int*)+0x24>
+   13998:	b958      	cbnz	r0, 139b2 <cantomodule::CanHandler::getDcacStateData(int, int, int*)+0x2a>
+   1399a:	f504 144f 	add.w	r4, r4, #3391488	@ 0x33c000
+   1399e:	6fa2      	ldr	r2, [r4, #120]	@ 0x78
+   139a0:	2a01      	cmp	r2, #1
+   139a2:	bf18      	it	ne
+   139a4:	6019      	strne	r1, [r3, #0]
+   139a6:	f85d 4b04 	ldr.w	r4, [sp], #4
+   139aa:	4770      	bx	lr
+   139ac:	f06f 0001 	mvn.w	r0, #1
+   139b0:	e7f9      	b.n	139a6 <cantomodule::CanHandler::getDcacStateData(int, int, int*)+0x1e>
+   139b2:	f06f 0002 	mvn.w	r0, #2
+   139b6:	e7f6      	b.n	139a6 <cantomodule::CanHandler::getDcacStateData(int, int, int*)+0x1e>
+
+000139b8 <cantomodule::CanHandler::getCustomMode(int, int)>:
+   139b8:	1e4b      	subs	r3, r1, #1
+   139ba:	2bff      	cmp	r3, #255	@ 0xff
+   139bc:	b430      	push	{r4, r5}
+   139be:	d915      	bls.n	139ec <cantomodule::CanHandler::getCustomMode(int, int)+0x34>
+   139c0:	f46f 7380 	mvn.w	r3, #256	@ 0x100
+   139c4:	4419      	add	r1, r3
+   139c6:	29ff      	cmp	r1, #255	@ 0xff
+   139c8:	bf88      	it	hi
+   139ca:	2000      	movhi	r0, #0
+   139cc:	d80c      	bhi.n	139e8 <cantomodule::CanHandler::getCustomMode(int, int)+0x30>
+   139ce:	3a01      	subs	r2, #1
+   139d0:	f24d 1330 	movw	r3, #53552	@ 0xd130
+   139d4:	f2c0 032c 	movt	r3, #44	@ 0x2c
+   139d8:	25a8      	movs	r5, #168	@ 0xa8
+   139da:	f44f 7428 	mov.w	r4, #672	@ 0x2a0
+   139de:	fb05 3202 	mla	r2, r5, r2, r3
+   139e2:	fb04 2101 	mla	r1, r4, r1, r2
+   139e6:	4408      	add	r0, r1
+   139e8:	bc30      	pop	{r4, r5}
+   139ea:	4770      	bx	lr
+   139ec:	f501 21aa 	add.w	r1, r1, #348160	@ 0x55000
+   139f0:	3a01      	subs	r2, #1
+   139f2:	f201 61a4 	addw	r1, r1, #1700	@ 0x6a4
+   139f6:	f24d 1330 	movw	r3, #53552	@ 0xd130
+   139fa:	f2c0 032c 	movt	r3, #44	@ 0x2c
+   139fe:	25a8      	movs	r5, #168	@ 0xa8

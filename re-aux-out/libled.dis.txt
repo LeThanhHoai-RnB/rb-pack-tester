@@ -1,0 +1,1946 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libled.so:     file format elf32-littlearm
+
+
+Disassembly of section .init:
+
+00001d9c <_init>:
+    1d9c:	push	{r3, lr}
+    1da0:	bl	2100 <call_weak_fn>
+    1da4:	pop	{r3, pc}
+
+Disassembly of section .plt:
+
+00001da8 <.plt>:
+    1da8:	push	{lr}		@ (str lr, [sp, #-4]!)
+    1dac:	ldr	lr, [pc, #4]	@ 1db8 <.plt+0x10>
+    1db0:	add	lr, pc, lr
+    1db4:	ldr	pc, [lr, #8]!
+    1db8:	.word	0x00012248
+
+00001dbc <node::Serial::send(char const*, int)@plt>:
+    1dbc:	add	ip, pc, #0, 12
+    1dc0:	add	ip, ip, #73728	@ 0x12000
+    1dc4:	ldr	pc, [ip, #584]!	@ 0x248
+
+00001dc8 <open@plt>:
+    1dc8:	add	ip, pc, #0, 12
+    1dcc:	add	ip, ip, #73728	@ 0x12000
+    1dd0:	ldr	pc, [ip, #576]!	@ 0x240
+
+00001dd4 <node::Serial::Serial(node::Serial::Type, int, bool)@plt>:
+    1dd4:	add	ip, pc, #0, 12
+    1dd8:	add	ip, ip, #73728	@ 0x12000
+    1ddc:	ldr	pc, [ip, #568]!	@ 0x238
+
+00001de0 <__gmon_start__@plt>:
+    1de0:	add	ip, pc, #0, 12
+    1de4:	add	ip, ip, #73728	@ 0x12000
+    1de8:	ldr	pc, [ip, #560]!	@ 0x230
+
+00001dec <fgets@plt>:
+    1dec:	add	ip, pc, #0, 12
+    1df0:	add	ip, ip, #73728	@ 0x12000
+    1df4:	ldr	pc, [ip, #552]!	@ 0x228
+
+00001df8 <system@plt>:
+    1df8:	add	ip, pc, #0, 12
+    1dfc:	add	ip, ip, #73728	@ 0x12000
+    1e00:	ldr	pc, [ip, #544]!	@ 0x220
+
+00001e04 <node::Control::setNoVoice(int)@plt>:
+    1e04:	bx	pc
+    1e06:	b.n	1e04 <node::Control::setNoVoice(int)@plt>
+    1e08:	add	ip, pc, #0, 12
+    1e0c:	add	ip, ip, #73728	@ 0x12000
+    1e10:	ldr	pc, [ip, #532]!	@ 0x214
+
+00001e14 <pclose@plt>:
+    1e14:	add	ip, pc, #0, 12
+    1e18:	add	ip, ip, #73728	@ 0x12000
+    1e1c:	ldr	pc, [ip, #524]!	@ 0x20c
+
+00001e20 <node::Serial::~Serial()@plt>:
+    1e20:	add	ip, pc, #0, 12
+    1e24:	add	ip, ip, #73728	@ 0x12000
+    1e28:	ldr	pc, [ip, #516]!	@ 0x204
+
+00001e2c <shmat@plt>:
+    1e2c:	add	ip, pc, #0, 12
+    1e30:	add	ip, ip, #73728	@ 0x12000
+    1e34:	ldr	pc, [ip, #508]!	@ 0x1fc
+
+00001e38 <operator delete(void*)@plt>:
+    1e38:	add	ip, pc, #0, 12
+    1e3c:	add	ip, ip, #73728	@ 0x12000
+    1e40:	ldr	pc, [ip, #500]!	@ 0x1f4
+
+00001e44 <memset@plt>:
+    1e44:	add	ip, pc, #0, 12
+    1e48:	add	ip, ip, #73728	@ 0x12000
+    1e4c:	ldr	pc, [ip, #492]!	@ 0x1ec
+
+00001e50 <node::Control::getCheckSum(unsigned char const*, int, int)@plt>:
+    1e50:	add	ip, pc, #0, 12
+    1e54:	add	ip, ip, #73728	@ 0x12000
+    1e58:	ldr	pc, [ip, #484]!	@ 0x1e4
+
+00001e5c <node::Control::setChannelNumber(int)@plt>:
+    1e5c:	bx	pc
+    1e5e:	b.n	1e5c <node::Control::setChannelNumber(int)@plt>
+    1e60:	add	ip, pc, #0, 12
+    1e64:	add	ip, ip, #73728	@ 0x12000
+    1e68:	ldr	pc, [ip, #472]!	@ 0x1d8
+
+00001e6c <node::LedNode::~LedNode()@plt>:
+    1e6c:	add	ip, pc, #0, 12
+    1e70:	add	ip, ip, #73728	@ 0x12000
+    1e74:	ldr	pc, [ip, #464]!	@ 0x1d0
+
+00001e78 <pthread_attr_setstacksize@plt>:
+    1e78:	add	ip, pc, #0, 12
+    1e7c:	add	ip, ip, #73728	@ 0x12000
+    1e80:	ldr	pc, [ip, #456]!	@ 0x1c8
+
+00001e84 <ThConditionMonitor::checkThreadIsAlive(int)@plt>:
+    1e84:	add	ip, pc, #0, 12
+    1e88:	add	ip, ip, #73728	@ 0x12000
+    1e8c:	ldr	pc, [ip, #448]!	@ 0x1c0
+
+00001e90 <node::Control::setAdress(int)@plt>:
+    1e90:	bx	pc
+    1e92:	b.n	1e90 <node::Control::setAdress(int)@plt>
+    1e94:	add	ip, pc, #0, 12
+    1e98:	add	ip, ip, #73728	@ 0x12000
+    1e9c:	ldr	pc, [ip, #436]!	@ 0x1b4
+
+00001ea0 <shmdt@plt>:
+    1ea0:	add	ip, pc, #0, 12
+    1ea4:	add	ip, ip, #73728	@ 0x12000
+    1ea8:	ldr	pc, [ip, #428]!	@ 0x1ac
+
+00001eac <node::Control::process()@plt>:
+    1eac:	add	ip, pc, #0, 12
+    1eb0:	add	ip, ip, #73728	@ 0x12000
+    1eb4:	ldr	pc, [ip, #420]!	@ 0x1a4
+
+00001eb8 <read@plt>:
+    1eb8:	add	ip, pc, #0, 12
+    1ebc:	add	ip, ip, #73728	@ 0x12000
+    1ec0:	ldr	pc, [ip, #412]!	@ 0x19c
+
+00001ec4 <write@plt>:
+    1ec4:	add	ip, pc, #0, 12
+    1ec8:	add	ip, ip, #73728	@ 0x12000
+    1ecc:	ldr	pc, [ip, #404]!	@ 0x194
+
+00001ed0 <gettimeofday@plt>:
+    1ed0:	add	ip, pc, #0, 12
+    1ed4:	add	ip, ip, #73728	@ 0x12000
+    1ed8:	ldr	pc, [ip, #396]!	@ 0x18c
+
+00001edc <node::Control::open()@plt>:
+    1edc:	add	ip, pc, #0, 12
+    1ee0:	add	ip, ip, #73728	@ 0x12000
+    1ee4:	ldr	pc, [ip, #388]!	@ 0x184
+
+00001ee8 <ThConditionMonitor::getCurrentTimeMillis()@plt>:
+    1ee8:	add	ip, pc, #0, 12
+    1eec:	add	ip, ip, #73728	@ 0x12000
+    1ef0:	ldr	pc, [ip, #380]!	@ 0x17c
+
+00001ef4 <tcgetattr@plt>:
+    1ef4:	add	ip, pc, #0, 12
+    1ef8:	add	ip, ip, #73728	@ 0x12000
+    1efc:	ldr	pc, [ip, #372]!	@ 0x174
+
+00001f00 <__gxx_personality_v0@plt>:
+    1f00:	add	ip, pc, #0, 12
+    1f04:	add	ip, ip, #73728	@ 0x12000
+    1f08:	ldr	pc, [ip, #364]!	@ 0x16c
+
+00001f0c <tcflush@plt>:
+    1f0c:	add	ip, pc, #0, 12
+    1f10:	add	ip, ip, #73728	@ 0x12000
+    1f14:	ldr	pc, [ip, #356]!	@ 0x164
+
+00001f18 <node::Serial::recv(char*, int)@plt>:
+    1f18:	add	ip, pc, #0, 12
+    1f1c:	add	ip, ip, #73728	@ 0x12000
+    1f20:	ldr	pc, [ip, #348]!	@ 0x15c
+
+00001f24 <node::Serial::waitWritable(int)@plt>:
+    1f24:	add	ip, pc, #0, 12
+    1f28:	add	ip, ip, #73728	@ 0x12000
+    1f2c:	ldr	pc, [ip, #340]!	@ 0x154
+
+00001f30 <strlen@plt>:
+    1f30:	add	ip, pc, #0, 12
+    1f34:	add	ip, ip, #73728	@ 0x12000
+    1f38:	ldr	pc, [ip, #332]!	@ 0x14c
+
+00001f3c <pthread_create@plt>:
+    1f3c:	add	ip, pc, #0, 12
+    1f40:	add	ip, ip, #73728	@ 0x12000
+    1f44:	ldr	pc, [ip, #324]!	@ 0x144
+
+00001f48 <node::Control::~Control()@plt>:
+    1f48:	add	ip, pc, #0, 12
+    1f4c:	add	ip, ip, #73728	@ 0x12000
+    1f50:	ldr	pc, [ip, #316]!	@ 0x13c
+
+00001f54 <strtol@plt>:
+    1f54:	add	ip, pc, #0, 12
+    1f58:	add	ip, ip, #73728	@ 0x12000
+    1f5c:	ldr	pc, [ip, #308]!	@ 0x134
+
+00001f60 <strcpy@plt>:
+    1f60:	add	ip, pc, #0, 12
+    1f64:	add	ip, ip, #73728	@ 0x12000
+    1f68:	ldr	pc, [ip, #300]!	@ 0x12c
+
+00001f6c <__cxa_end_cleanup@plt>:
+    1f6c:	add	ip, pc, #0, 12
+    1f70:	add	ip, ip, #73728	@ 0x12000
+    1f74:	ldr	pc, [ip, #292]!	@ 0x124
+
+00001f78 <printf@plt>:
+    1f78:	add	ip, pc, #0, 12
+    1f7c:	add	ip, ip, #73728	@ 0x12000
+    1f80:	ldr	pc, [ip, #284]!	@ 0x11c
+
+00001f84 <node::Serial::open(char const*, int, char, int, int)@plt>:
+    1f84:	add	ip, pc, #0, 12
+    1f88:	add	ip, ip, #73728	@ 0x12000
+    1f8c:	ldr	pc, [ip, #276]!	@ 0x114
+
+00001f90 <node::Control::setChannelStatus(int, unsigned char)@plt>:
+    1f90:	bx	pc
+    1f92:	b.n	1f90 <node::Control::setChannelStatus(int, unsigned char)@plt>
+    1f94:	add	ip, pc, #0, 12
+    1f98:	add	ip, ip, #73728	@ 0x12000
+    1f9c:	ldr	pc, [ip, #264]!	@ 0x108
+
+00001fa0 <select@plt>:
+    1fa0:	add	ip, pc, #0, 12
+    1fa4:	add	ip, ip, #73728	@ 0x12000
+    1fa8:	ldr	pc, [ip, #256]!	@ 0x100
+
+00001fac <close@plt>:
+    1fac:	add	ip, pc, #0, 12
+    1fb0:	add	ip, ip, #73728	@ 0x12000
+    1fb4:	ldr	pc, [ip, #248]!	@ 0xf8
+
+00001fb8 <node::Control::close()@plt>:
+    1fb8:	bx	pc
+    1fba:	b.n	1fb8 <node::Control::close()@plt>
+    1fbc:	add	ip, pc, #0, 12
+    1fc0:	add	ip, ip, #73728	@ 0x12000
+    1fc4:	ldr	pc, [ip, #236]!	@ 0xec
+
+00001fc8 <cfsetospeed@plt>:
+    1fc8:	add	ip, pc, #0, 12
+    1fcc:	add	ip, ip, #73728	@ 0x12000
+    1fd0:	ldr	pc, [ip, #228]!	@ 0xe4
+
+00001fd4 <node::Control::setFinishNote(int)@plt>:
+    1fd4:	bx	pc
+    1fd6:	b.n	1fd4 <node::Control::setFinishNote(int)@plt>
+    1fd8:	add	ip, pc, #0, 12
+    1fdc:	add	ip, ip, #73728	@ 0x12000
+    1fe0:	ldr	pc, [ip, #216]!	@ 0xd8
+
+00001fe4 <pthread_attr_init@plt>:
+    1fe4:	add	ip, pc, #0, 12
+    1fe8:	add	ip, ip, #73728	@ 0x12000
+    1fec:	ldr	pc, [ip, #208]!	@ 0xd0
+
+00001ff0 <node::Control::setAcAlarm(int)@plt>:
+    1ff0:	bx	pc
+    1ff2:	b.n	1ff0 <node::Control::setAcAlarm(int)@plt>
+    1ff4:	add	ip, pc, #0, 12
+    1ff8:	add	ip, ip, #73728	@ 0x12000
+    1ffc:	ldr	pc, [ip, #196]!	@ 0xc4
+
+00002000 <ThConditionMonitor::close()@plt>:
+    2000:	add	ip, pc, #0, 12
+    2004:	add	ip, ip, #73728	@ 0x12000
+    2008:	ldr	pc, [ip, #188]!	@ 0xbc
+
+0000200c <ThConditionMonitor::open()@plt>:
+    200c:	add	ip, pc, #0, 12
+    2010:	add	ip, ip, #73728	@ 0x12000
+    2014:	ldr	pc, [ip, #180]!	@ 0xb4
+
+00002018 <popen@plt>:
+    2018:	add	ip, pc, #0, 12
+    201c:	add	ip, ip, #73728	@ 0x12000
+    2020:	ldr	pc, [ip, #172]!	@ 0xac
+
+00002024 <puts@plt>:
+    2024:	add	ip, pc, #0, 12
+    2028:	add	ip, ip, #73728	@ 0x12000
+    202c:	ldr	pc, [ip, #164]!	@ 0xa4
+
+00002030 <tcsetattr@plt>:
+    2030:	add	ip, pc, #0, 12
+    2034:	add	ip, ip, #73728	@ 0x12000
+    2038:	ldr	pc, [ip, #156]!	@ 0x9c
+
+0000203c <prctl@plt>:
+    203c:	bx	pc
+    203e:	b.n	203c <prctl@plt>
+    2040:	add	ip, pc, #0, 12
+    2044:	add	ip, ip, #73728	@ 0x12000
+    2048:	ldr	pc, [ip, #144]!	@ 0x90
+
+0000204c <pthread_attr_destroy@plt>:
+    204c:	add	ip, pc, #0, 12
+    2050:	add	ip, ip, #73728	@ 0x12000
+    2054:	ldr	pc, [ip, #136]!	@ 0x88
+
+00002058 <node::Control::setSystemAlarm(int)@plt>:
+    2058:	bx	pc
+    205a:	b.n	2058 <node::Control::setSystemAlarm(int)@plt>
+    205c:	add	ip, pc, #0, 12
+    2060:	add	ip, ip, #73728	@ 0x12000
+    2064:	ldr	pc, [ip, #124]!	@ 0x7c
+
+00002068 <node::Control::setFinishState(int, unsigned char)@plt>:
+    2068:	bx	pc
+    206a:	b.n	2068 <node::Control::setFinishState(int, unsigned char)@plt>
+    206c:	add	ip, pc, #0, 12
+    2070:	add	ip, ip, #73728	@ 0x12000
+    2074:	ldr	pc, [ip, #112]!	@ 0x70
+
+00002078 <node::Serial::waitReadable(int)@plt>:
+    2078:	add	ip, pc, #0, 12
+    207c:	add	ip, ip, #73728	@ 0x12000
+    2080:	ldr	pc, [ip, #104]!	@ 0x68
+
+00002084 <operator new(unsigned int)@plt>:
+    2084:	add	ip, pc, #0, 12
+    2088:	add	ip, ip, #73728	@ 0x12000
+    208c:	ldr	pc, [ip, #96]!	@ 0x60
+
+00002090 <syscall@plt>:
+    2090:	add	ip, pc, #0, 12
+    2094:	add	ip, ip, #73728	@ 0x12000
+    2098:	ldr	pc, [ip, #88]!	@ 0x58
+
+0000209c <node::Serial::close()@plt>:
+    209c:	add	ip, pc, #0, 12
+    20a0:	add	ip, ip, #73728	@ 0x12000
+    20a4:	ldr	pc, [ip, #80]!	@ 0x50
+
+000020a8 <pthread_detach@plt>:
+    20a8:	add	ip, pc, #0, 12
+    20ac:	add	ip, ip, #73728	@ 0x12000
+    20b0:	ldr	pc, [ip, #72]!	@ 0x48
+
+000020b4 <node::Control::Control()@plt>:
+    20b4:	add	ip, pc, #0, 12
+    20b8:	add	ip, ip, #73728	@ 0x12000
+    20bc:	ldr	pc, [ip, #64]!	@ 0x40
+
+000020c0 <cfsetispeed@plt>:
+    20c0:	add	ip, pc, #0, 12
+    20c4:	add	ip, ip, #73728	@ 0x12000
+    20c8:	ldr	pc, [ip, #56]!	@ 0x38
+
+000020cc <__errno_location@plt>:
+    20cc:	add	ip, pc, #0, 12
+    20d0:	add	ip, ip, #73728	@ 0x12000
+    20d4:	ldr	pc, [ip, #48]!	@ 0x30
+
+000020d8 <__cxa_finalize@plt>:
+    20d8:	add	ip, pc, #0, 12
+    20dc:	add	ip, ip, #73728	@ 0x12000
+    20e0:	ldr	pc, [ip, #40]!	@ 0x28
+
+000020e4 <sprintf@plt>:
+    20e4:	add	ip, pc, #0, 12
+    20e8:	add	ip, ip, #73728	@ 0x12000
+    20ec:	ldr	pc, [ip, #32]!
+
+000020f0 <shmget@plt>:
+    20f0:	add	ip, pc, #0, 12
+    20f4:	add	ip, ip, #73728	@ 0x12000
+    20f8:	ldr	pc, [ip, #24]!
+
+Disassembly of section .text:
+
+00002100 <call_weak_fn>:
+    2100:	ldr	r3, [pc, #20]	@ 211c <call_weak_fn+0x1c>
+    2104:	ldr	r2, [pc, #20]	@ 2120 <call_weak_fn+0x20>
+    2108:	add	r3, pc, r3
+    210c:	ldr	r2, [r3, r2]
+    2110:	cmp	r2, #0
+    2114:	bxeq	lr
+    2118:	b	1de0 <__gmon_start__@plt>
+    211c:	.word	0x00011ef0
+    2120:	.word	0x00000114
+
+00002124 <deregister_tm_clones>:
+    2124:	ldr	r0, [pc, #24]	@ (2140 <deregister_tm_clones+0x1c>)
+    2126:	ldr	r3, [pc, #28]	@ (2144 <deregister_tm_clones+0x20>)
+    2128:	add	r0, pc
+    212a:	ldr	r2, [pc, #28]	@ (2148 <deregister_tm_clones+0x24>)
+    212c:	add	r3, pc
+    212e:	cmp	r3, r0
+    2130:	add	r2, pc
+    2132:	beq.n	213c <deregister_tm_clones+0x18>
+    2134:	ldr	r3, [pc, #20]	@ (214c <deregister_tm_clones+0x28>)
+    2136:	ldr	r3, [r2, r3]
+    2138:	cbz	r3, 213c <deregister_tm_clones+0x18>
+    213a:	bx	r3
+    213c:	bx	lr
+    213e:	nop
+    2140:	.word	0x00012014
+    2144:	.word	0x00012010
+    2148:	.word	0x00011ecc
+    214c:	.word	0x00000120
+
+00002150 <register_tm_clones>:
+    2150:	ldr	r0, [pc, #32]	@ (2174 <register_tm_clones+0x24>)
+    2152:	ldr	r1, [pc, #36]	@ (2178 <register_tm_clones+0x28>)
+    2154:	add	r0, pc
+    2156:	ldr	r2, [pc, #36]	@ (217c <register_tm_clones+0x2c>)
+    2158:	add	r1, pc
+    215a:	subs	r1, r1, r0
+    215c:	add	r2, pc
+    215e:	lsrs	r3, r1, #31
+    2160:	add.w	r1, r3, r1, asr #2
+    2164:	asrs	r1, r1, #1
+    2166:	beq.n	2170 <register_tm_clones+0x20>
+    2168:	ldr	r3, [pc, #20]	@ (2180 <register_tm_clones+0x30>)
+    216a:	ldr	r3, [r2, r3]
+    216c:	cbz	r3, 2170 <register_tm_clones+0x20>
+    216e:	bx	r3
+    2170:	bx	lr
+    2172:	nop
+    2174:	.word	0x00011fe8
+    2178:	.word	0x00011fe4
+    217c:	.word	0x00011ea0
+    2180:	.word	0x00000124
+
+00002184 <__do_global_dtors_aux>:
+    2184:	push	{r3, lr}
+    2186:	ldr	r3, [pc, #40]	@ (21b0 <__do_global_dtors_aux+0x2c>)
+    2188:	ldr	r2, [pc, #40]	@ (21b4 <__do_global_dtors_aux+0x30>)
+    218a:	add	r3, pc
+    218c:	add	r2, pc
+    218e:	ldrb	r3, [r3, #0]
+    2190:	cbnz	r3, 21ae <__do_global_dtors_aux+0x2a>
+    2192:	ldr	r3, [pc, #36]	@ (21b8 <__do_global_dtors_aux+0x34>)
+    2194:	ldr	r3, [r2, r3]
+    2196:	cbz	r3, 21a2 <__do_global_dtors_aux+0x1e>
+    2198:	ldr	r3, [pc, #32]	@ (21bc <__do_global_dtors_aux+0x38>)
+    219a:	add	r3, pc
+    219c:	ldr	r0, [r3, #0]
+    219e:	blx	20d8 <__cxa_finalize@plt>
+    21a2:	bl	2124 <deregister_tm_clones>
+    21a6:	ldr	r3, [pc, #24]	@ (21c0 <__do_global_dtors_aux+0x3c>)
+    21a8:	movs	r2, #1
+    21aa:	add	r3, pc
+    21ac:	strb	r2, [r3, #0]
+    21ae:	pop	{r3, pc}
+    21b0:	.word	0x00011fb2
+    21b4:	.word	0x00011e70
+    21b8:	.word	0x00000134
+    21bc:	.word	0x00011f9a
+    21c0:	.word	0x00011f92
+
+000021c4 <frame_dummy>:
+    21c4:	b.n	2150 <register_tm_clones>
+    21c6:	nop
+
+000021c8 <node::LedNode::open()>:
+    21c8:	mov.w	r0, #4294967295
+    21cc:	bx	lr
+    21ce:	nop
+
+000021d0 <node::LedNode::~LedNode()>:
+    21d0:	push	{r3, r4, r5, lr}
+    21d2:	mov	r4, r0
+    21d4:	ldr	r3, [pc, #28]	@ (21f4 <node::LedNode::~LedNode()+0x24>)
+    21d6:	ldr	r2, [pc, #32]	@ (21f8 <node::LedNode::~LedNode()+0x28>)
+    21d8:	add	r3, pc
+    21da:	ldr	r5, [r0, #4]
+    21dc:	ldr	r3, [r3, r2]
+    21de:	adds	r3, #8
+    21e0:	str	r3, [r0, #0]
+    21e2:	cbz	r5, 21f0 <node::LedNode::~LedNode()+0x20>
+    21e4:	mov	r0, r5
+    21e6:	blx	1f48 <node::Control::~Control()@plt>
+    21ea:	mov	r0, r5
+    21ec:	blx	1e38 <operator delete(void*)@plt>
+    21f0:	mov	r0, r4
+    21f2:	pop	{r3, r4, r5, pc}
+    21f4:	.word	0x00011e24
+    21f8:	.word	0x00000128
+
+000021fc <node::LedNode::~LedNode()>:
+    21fc:	push	{r4, lr}
+    21fe:	mov	r4, r0
+    2200:	blx	1e6c <node::LedNode::~LedNode()@plt>
+    2204:	mov	r0, r4
+    2206:	blx	1e38 <operator delete(void*)@plt>
+    220a:	mov	r0, r4
+    220c:	pop	{r4, pc}
+    220e:	nop
+
+00002210 <node::LedNode::close()>:
+    2210:	ldr	r0, [r0, #4]
+    2212:	b.w	1fb8 <node::Control::close()@plt>
+    2216:	nop
+
+00002218 <node::LedNode::setAdress(int)>:
+    2218:	ldr	r0, [r0, #4]
+    221a:	b.w	1e90 <node::Control::setAdress(int)@plt>
+    221e:	nop
+
+00002220 <node::LedNode::setChannelNumber(int)>:
+    2220:	ldr	r0, [r0, #4]
+    2222:	b.w	1e5c <node::Control::setChannelNumber(int)@plt>
+    2226:	nop
+
+00002228 <node::LedNode::setNoVoice(int)>:
+    2228:	ldr	r0, [r0, #4]
+    222a:	b.w	1e04 <node::Control::setNoVoice(int)@plt>
+    222e:	nop
+
+00002230 <node::LedNode::setAcAlarm(int)>:
+    2230:	ldr	r0, [r0, #4]
+    2232:	b.w	1ff0 <node::Control::setAcAlarm(int)@plt>
+    2236:	nop
+
+00002238 <node::LedNode::setSystemAlarm(int)>:
+    2238:	ldr	r0, [r0, #4]
+    223a:	b.w	2058 <node::Control::setSystemAlarm(int)@plt>
+    223e:	nop
+
+00002240 <node::LedNode::setFinishNote(int)>:
+    2240:	ldr	r0, [r0, #4]
+    2242:	b.w	1fd4 <node::Control::setFinishNote(int)@plt>
+    2246:	nop
+
+00002248 <node::LedNode::setFinishState(int, unsigned char)>:
+    2248:	ldr	r0, [r0, #4]
+    224a:	b.w	2068 <node::Control::setFinishState(int, unsigned char)@plt>
+    224e:	nop
+
+00002250 <node::LedNode::setChannelStatus(int, unsigned char)>:
+    2250:	ldr	r0, [r0, #4]
+    2252:	b.w	1f90 <node::Control::setChannelStatus(int, unsigned char)@plt>
+    2256:	nop
+
+00002258 <node::LedNode::LedNode()>:
+    2258:	push	{r3, r4, r5, lr}
+    225a:	mov	r4, r0
+    225c:	ldr	r3, [pc, #40]	@ (2288 <node::LedNode::LedNode()+0x30>)
+    225e:	mov.w	r0, #2224	@ 0x8b0
+    2262:	ldr	r2, [pc, #40]	@ (228c <node::LedNode::LedNode()+0x34>)
+    2264:	add	r3, pc
+    2266:	ldr	r3, [r3, r2]
+    2268:	adds	r3, #8
+    226a:	str	r3, [r4, #0]
+    226c:	blx	2084 <operator new(unsigned int)@plt>
+    2270:	mov	r5, r0
+    2272:	blx	20b4 <node::Control::Control()@plt>
+    2276:	mov	r0, r4
+    2278:	str	r5, [r4, #4]
+    227a:	pop	{r3, r4, r5, pc}
+    227c:	mov	r0, r5
+    227e:	blx	1e38 <operator delete(void*)@plt>
+    2282:	blx	1f6c <__cxa_end_cleanup@plt>
+    2286:	nop
+    2288:	.word	0x00011d98
+    228c:	.word	0x00000128
+
+00002290 <node::LedNode::getVersion(char*, int)>:
+    2290:	cmp	r1, #31
+    2292:	bgt.n	2296 <node::LedNode::getVersion(char*, int)+0x6>
+    2294:	bx	lr
+    2296:	push	{r4, lr}
+    2298:	mov	r2, r1
+    229a:	sub	sp, #8
+    229c:	movs	r1, #0
+    229e:	mov	r4, r0
+    22a0:	blx	1e44 <memset@plt>
+    22a4:	ldr	r1, [pc, #24]	@ (22c0 <node::LedNode::getVersion(char*, int)+0x30>)
+    22a6:	mov	r0, r4
+    22a8:	ldr	r3, [pc, #24]	@ (22c4 <node::LedNode::getVersion(char*, int)+0x34>)
+    22aa:	add	r1, pc
+    22ac:	ldr	r2, [pc, #24]	@ (22c8 <node::LedNode::getVersion(char*, int)+0x38>)
+    22ae:	str	r1, [sp, #0]
+    22b0:	add	r3, pc
+    22b2:	ldr	r1, [pc, #24]	@ (22cc <node::LedNode::getVersion(char*, int)+0x3c>)
+    22b4:	add	r2, pc
+    22b6:	add	r1, pc
+    22b8:	blx	20e4 <sprintf@plt>
+    22bc:	add	sp, #8
+    22be:	pop	{r4, pc}
+    22c0:	.word	0x00000dd2
+    22c4:	.word	0x00000dac
+    22c8:	.word	0x00000db4
+    22cc:	.word	0x00000dba
+
+000022d0 <node::Control::close()>:
+    22d0:	push	{r4, r5, r6, r7, lr}
+    22d2:	mov	r4, r0
+    22d4:	sub	sp, #20
+    22d6:	ldr	r0, [r0, #0]
+    22d8:	blx	209c <node::Serial::close()@plt>
+    22dc:	ldrb.w	r3, [r4, #163]	@ 0xa3
+    22e0:	movs	r2, #1
+    22e2:	strb.w	r2, [r4, #164]	@ 0xa4
+    22e6:	cbz	r3, 230a <node::Control::close()+0x3a>
+    22e8:	add	r7, sp, #8
+    22ea:	movw	r6, #10000	@ 0x2710
+    22ee:	movs	r5, #0
+    22f0:	movs	r3, #0
+    22f2:	str	r7, [sp, #0]
+    22f4:	mov	r2, r3
+    22f6:	mov	r1, r3
+    22f8:	mov	r0, r3
+    22fa:	strd	r5, r6, [sp, #8]
+    22fe:	blx	1fa0 <select@plt>
+    2302:	ldrb.w	r3, [r4, #163]	@ 0xa3
+    2306:	cmp	r3, #0
+    2308:	bne.n	22f0 <node::Control::close()+0x20>
+    230a:	movs	r3, #0
+    230c:	strb.w	r3, [r4, #164]	@ 0xa4
+    2310:	add	sp, #20
+    2312:	pop	{r4, r5, r6, r7, pc}
+
+00002314 <node::Control::~Control()>:
+    2314:	push	{r4, lr}
+    2316:	mov	r4, r0
+    2318:	blx	1fbc <node::Control::close()@plt+0x4>
+    231c:	ldr	r0, [r4, #0]
+    231e:	cbz	r0, 2326 <node::Control::~Control()+0x12>
+    2320:	ldr	r3, [r0, #0]
+    2322:	ldr	r3, [r3, #4]
+    2324:	blx	r3
+    2326:	mov	r0, r4
+    2328:	pop	{r4, pc}
+    232a:	nop
+
+0000232c <node::Control::open()>:
+    232c:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    2330:	sub	sp, #60	@ 0x3c
+    2332:	mov	r4, r0
+    2334:	blx	1fbc <node::Control::close()@plt+0x4>
+    2338:	ldr	r1, [pc, #164]	@ (23e0 <node::Control::open()+0xb4>)
+    233a:	movs	r3, #8
+    233c:	ldr	r0, [r4, #0]
+    233e:	movs	r2, #1
+    2340:	add	r1, pc
+    2342:	strd	r3, r2, [sp]
+    2346:	movs	r3, #110	@ 0x6e
+    2348:	mov.w	r2, #115200	@ 0x1c200
+    234c:	blx	1f84 <node::Serial::open(char const*, int, char, int, int)@plt>
+    2350:	ldr	r7, [pc, #144]	@ (23e4 <node::Control::open()+0xb8>)
+    2352:	add	r7, pc
+    2354:	mov	r5, r0
+    2356:	cmp	r0, #0
+    2358:	bne.n	23cc <node::Control::open()+0xa0>
+    235a:	ldr	r0, [pc, #140]	@ (23e8 <node::Control::open()+0xbc>)
+    235c:	add	r6, sp, #20
+    235e:	mov.w	r1, #115200	@ 0x1c200
+    2362:	add	r0, pc
+    2364:	blx	1f78 <printf@plt>
+    2368:	mov	r0, r6
+    236a:	blx	1fe4 <pthread_attr_init@plt>
+    236e:	mov.w	r1, #1048576	@ 0x100000
+    2372:	mov	r0, r6
+    2374:	blx	1e78 <pthread_attr_setstacksize@plt>
+    2378:	ldr	r2, [pc, #112]	@ (23ec <node::Control::open()+0xc0>)
+    237a:	add	r0, sp, #8
+    237c:	mov	r1, r6
+    237e:	mov	r3, r4
+    2380:	ldr	r2, [r7, r2]
+    2382:	blx	1f3c <pthread_create@plt>
+    2386:	cbz	r0, 2396 <node::Control::open()+0x6a>
+    2388:	mov	r0, r6
+    238a:	blx	204c <pthread_attr_destroy@plt>
+    238e:	mov	r0, r5
+    2390:	add	sp, #60	@ 0x3c
+    2392:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2396:	ldr	r0, [sp, #8]
+    2398:	blx	20a8 <pthread_detach@plt>
+    239c:	ldrb.w	r3, [r4, #163]	@ 0xa3
+    23a0:	cmp	r3, #0
+    23a2:	bne.n	2388 <node::Control::open()+0x5c>
+    23a4:	add.w	r9, sp, #12
+    23a8:	movw	r8, #10000	@ 0x2710
+    23ac:	mov	r7, r5
+    23ae:	movs	r3, #0
+    23b0:	str.w	r9, [sp]
+    23b4:	mov	r2, r3
+    23b6:	mov	r1, r3
+    23b8:	mov	r0, r3
+    23ba:	strd	r7, r8, [sp, #12]
+    23be:	blx	1fa0 <select@plt>
+    23c2:	ldrb.w	r3, [r4, #163]	@ 0xa3
+    23c6:	cmp	r3, #0
+    23c8:	beq.n	23ae <node::Control::open()+0x82>
+    23ca:	b.n	2388 <node::Control::open()+0x5c>
+    23cc:	mov	r2, r0
+    23ce:	ldr	r0, [pc, #32]	@ (23f0 <node::Control::open()+0xc4>)
+    23d0:	mov.w	r1, #115200	@ 0x1c200
+    23d4:	mvn.w	r5, #1
+    23d8:	add	r0, pc
+    23da:	blx	1f78 <printf@plt>
+    23de:	b.n	238e <node::Control::open()+0x62>
+    23e0:	.word	0x00000d58
+    23e4:	.word	0x00011caa
+    23e8:	.word	0x00000d7a
+    23ec:	.word	0x00000130
+    23f0:	.word	0x00000cd0
+
+000023f4 <node::Control::Control()>:
+    23f4:	push	{r3, r4, r5, lr}
+    23f6:	movs	r5, #0
+    23f8:	mov	r4, r0
+    23fa:	mov	r1, r5
+    23fc:	strb.w	r5, [r0, #163]	@ 0xa3
+    2400:	movs	r2, #147	@ 0x93
+    2402:	strb.w	r5, [r4, #164]	@ 0xa4
+    2406:	adds	r0, #16
+    2408:	blx	1e44 <memset@plt>
+    240c:	movw	r3, #16510	@ 0x407e
+    2410:	str	r5, [r4, #12]
+    2412:	movs	r0, #20
+    2414:	strh	r3, [r4, #16]
+    2416:	blx	2084 <operator new(unsigned int)@plt>
+    241a:	mov	r3, r5
+    241c:	mov.w	r2, #500	@ 0x1f4
+    2420:	movs	r1, #1
+    2422:	mov	r5, r0
+    2424:	blx	1dd4 <node::Serial::Serial(node::Serial::Type, int, bool)@plt>
+    2428:	mov	r0, r4
+    242a:	str	r5, [r4, #0]
+    242c:	blx	1edc <node::Control::open()@plt>
+    2430:	mov	r0, r4
+    2432:	pop	{r3, r4, r5, pc}
+    2434:	mov	r0, r5
+    2436:	blx	1e38 <operator delete(void*)@plt>
+    243a:	blx	1f6c <__cxa_end_cleanup@plt>
+    243e:	nop
+
+00002440 <node::Control::setAdress(int)>:
+    2440:	strb	r1, [r0, #18]
+    2442:	bx	lr
+
+00002444 <node::Control::setChannelNumber(int)>:
+    2444:	strh.w	r1, [r0, #31]
+    2448:	bx	lr
+    244a:	nop
+
+0000244c <node::Control::setNoVoice(int)>:
+    244c:	strb	r1, [r0, #29]
+    244e:	bx	lr
+
+00002450 <node::Control::setAcAlarm(int)>:
+    2450:	str.w	r1, [r0, #25]
+    2454:	bx	lr
+    2456:	nop
+
+00002458 <node::Control::setSystemAlarm(int)>:
+    2458:	str.w	r1, [r0, #21]
+    245c:	bx	lr
+    245e:	nop
+
+00002460 <node::Control::setFinishNote(int)>:
+    2460:	strb	r1, [r0, #30]
+    2462:	bx	lr
+
+00002464 <node::Control::setFinishState(int, unsigned char)>:
+    2464:	add.w	r1, r0, r1, lsl #1
+    2468:	strb.w	r2, [r1, #32]
+    246c:	bx	lr
+    246e:	nop
+
+00002470 <node::Control::setChannelStatus(int, unsigned char)>:
+    2470:	add.w	r1, r0, r1, lsl #1
+    2474:	strb	r2, [r1, #31]
+    2476:	bx	lr
+
+00002478 <node::Control::getCheckSum(unsigned char const*, int, int)>:
+    2478:	cmp	r0, #0
+    247a:	it	ne
+    247c:	cmpne	r1, #0
+    247e:	ble.n	24bc <node::Control::getCheckSum(unsigned char const*, int, int)+0x44>
+    2480:	push	{r4, r5, r6, r7}
+    2482:	movs	r6, #255	@ 0xff
+    2484:	ldr	r7, [pc, #56]	@ (24c0 <node::Control::getCheckSum(unsigned char const*, int, int)+0x48>)
+    2486:	subs	r5, r0, #1
+    2488:	mov	r3, r6
+    248a:	add	r7, pc
+    248c:	mov	r4, r5
+    248e:	ldrb.w	ip, [r5, #1]!
+    2492:	adds	r4, #2
+    2494:	eor.w	r3, r3, ip
+    2498:	subs	r4, r4, r0
+    249a:	add.w	ip, r7, r3
+    249e:	cmp	r1, r4
+    24a0:	ldrb	r3, [r7, r3]
+    24a2:	eor.w	r3, r3, r6
+    24a6:	ldrb.w	r6, [ip, #256]	@ 0x100
+    24aa:	bgt.n	248c <node::Control::getCheckSum(unsigned char const*, int, int)+0x14>
+    24ac:	cmp	r2, #1
+    24ae:	ite	eq
+    24b0:	orreq.w	r0, r3, r6, lsl #8
+    24b4:	orrne.w	r0, r6, r3, lsl #8
+    24b8:	pop	{r4, r5, r6, r7}
+    24ba:	bx	lr
+    24bc:	movs	r0, #0
+    24be:	bx	lr
+    24c0:	.word	0x00000d56
+
+000024c4 <node::Control::process()>:
+    24c4:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    24c8:	mov	r4, r0
+    24ca:	mov	r6, r0
+    24cc:	ldr.w	r0, [r4], #176
+    24d0:	sub	sp, #12
+    24d2:	mov.w	r2, #1024	@ 0x400
+    24d6:	mov	r1, r4
+    24d8:	blx	1f18 <node::Serial::recv(char*, int)@plt>
+    24dc:	subs	r5, r0, #0
+    24de:	ble.n	2530 <node::Control::process()+0x6c>
+    24e0:	ldrb	r3, [r6, #18]
+    24e2:	add	r0, sp, #4
+    24e4:	movs	r2, #1
+    24e6:	movs	r1, #3
+    24e8:	ldr.w	r8, [pc, #240]	@ 25dc <node::Control::process()+0x118>
+    24ec:	add	r5, r4
+    24ee:	strb.w	r3, [sp, #6]
+    24f2:	movw	r3, #16510	@ 0x407e
+    24f6:	strh.w	r3, [sp, #4]
+    24fa:	blx	1e50 <node::Control::getCheckSum(unsigned char const*, int, int)@plt>
+    24fe:	ldr.w	r9, [pc, #224]	@ 25e0 <node::Control::process()+0x11c>
+    2502:	add	r8, pc
+    2504:	ldr.w	sl, [pc, #220]	@ 25e4 <node::Control::process()+0x120>
+    2508:	add	r9, pc
+    250a:	add	sl, pc
+    250c:	mov	r7, r0
+    250e:	ldr	r3, [r6, #12]
+    2510:	cmp	r3, #4
+    2512:	bhi.n	252a <node::Control::process()+0x66>
+    2514:	tbb	[pc, r3]
+    2518:	.word	0x1c250f16
+    251c:	.byte	0x03
+    251d:	.byte	0x00
+    251e:	ldrb	r2, [r4, #0]
+    2520:	uxtb	r3, r7
+    2522:	cmp	r2, r3
+    2524:	beq.n	2572 <node::Control::process()+0xae>
+    2526:	movs	r3, #0
+    2528:	str	r3, [r6, #12]
+    252a:	adds	r4, #1
+    252c:	cmp	r4, r5
+    252e:	bne.n	250e <node::Control::process()+0x4a>
+    2530:	add	sp, #12
+    2532:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    2536:	ldrb	r3, [r4, #0]
+    2538:	cmp	r3, #64	@ 0x40
+    253a:	itt	eq
+    253c:	moveq	r3, #2
+    253e:	streq	r3, [r6, #12]
+    2540:	bne.n	2526 <node::Control::process()+0x62>
+    2542:	b.n	252a <node::Control::process()+0x66>
+    2544:	ldrb	r3, [r4, #0]
+    2546:	cmp	r3, #126	@ 0x7e
+    2548:	itt	eq
+    254a:	moveq	r3, #1
+    254c:	streq	r3, [r6, #12]
+    254e:	b.n	252a <node::Control::process()+0x66>
+    2550:	ldrb	r2, [r4, #0]
+    2552:	ubfx	r3, r7, #8, #8
+    2556:	cmp	r2, r3
+    2558:	itt	eq
+    255a:	moveq	r3, #4
+    255c:	streq	r3, [r6, #12]
+    255e:	bne.n	2526 <node::Control::process()+0x62>
+    2560:	b.n	252a <node::Control::process()+0x66>
+    2562:	ldrb	r3, [r6, #18]
+    2564:	ldrb	r2, [r4, #0]
+    2566:	cmp	r2, r3
+    2568:	itt	eq
+    256a:	moveq	r3, #3
+    256c:	streq	r3, [r6, #12]
+    256e:	bne.n	2526 <node::Control::process()+0x62>
+    2570:	b.n	252a <node::Control::process()+0x66>
+    2572:	ldrh.w	r1, [r6, #31]
+    2576:	add.w	fp, r6, #16
+    257a:	movs	r3, #0
+    257c:	str	r3, [r6, #12]
+    257e:	adds	r3, r1, #7
+    2580:	movs	r2, #1
+    2582:	lsls	r1, r1, #1
+    2584:	mov	r0, fp
+    2586:	lsls	r3, r2
+    2588:	adds	r1, #17
+    258a:	strh.w	r3, [r6, #19]
+    258e:	blx	1e50 <node::Control::getCheckSum(unsigned char const*, int, int)@plt>
+    2592:	ldrh.w	r3, [r6, #31]
+    2596:	add.w	r3, r6, r3, lsl #1
+    259a:	asrs	r2, r0, #8
+    259c:	mov	r7, r0
+    259e:	strb.w	r2, [r3, #33]	@ 0x21
+    25a2:	mov	r0, r8
+    25a4:	strb.w	r7, [r3, #34]	@ 0x22
+    25a8:	blx	1df8 <system@plt>
+    25ac:	ldrh.w	r2, [r6, #31]
+    25b0:	ldr	r0, [r6, #0]
+    25b2:	mov	r1, fp
+    25b4:	lsls	r2, r2, #1
+    25b6:	adds	r2, #19
+    25b8:	blx	1dbc <node::Serial::send(char const*, int)@plt>
+    25bc:	ldrh.w	r3, [r6, #31]
+    25c0:	lsls	r3, r3, #1
+    25c2:	adds	r3, #19
+    25c4:	cmp	r3, r0
+    25c6:	beq.n	25d4 <node::Control::process()+0x110>
+    25c8:	ldr	r0, [pc, #28]	@ (25e8 <node::Control::process()+0x124>)
+    25ca:	movs	r2, #222	@ 0xde
+    25cc:	mov	r1, sl
+    25ce:	add	r0, pc
+    25d0:	blx	1f78 <printf@plt>
+    25d4:	mov	r0, r9
+    25d6:	blx	1df8 <system@plt>
+    25da:	b.n	252a <node::Control::process()+0x66>
+    25dc:	.word	0x00000c0a
+    25e0:	.word	0x00000c60
+    25e4:	.word	0x00000c1a
+    25e8:	.word	0x00000b76
+
+000025ec <node::Control::realtimeThread(void*)>:
+    25ec:	push	{r4, r5, r6, r7, lr}
+    25ee:	vmov.i32	q8, #0	@ 0x00000000
+    25f2:	sub	sp, #36	@ 0x24
+    25f4:	ldr	r1, [pc, #128]	@ (2678 <node::Control::realtimeThread(void*)+0x8c>)
+    25f6:	add	r5, sp, #16
+    25f8:	mov	r4, r0
+    25fa:	add	r1, pc
+    25fc:	movs	r0, #15
+    25fe:	vst1.8	{d16-d17}, [r5 :64]
+    2602:	add	r6, sp, #8
+    2604:	blx	2040 <prctl@plt+0x4>
+    2608:	mov	r1, r5
+    260a:	movs	r0, #16
+    260c:	blx	2040 <prctl@plt+0x4>
+    2610:	movs	r0, #224	@ 0xe0
+    2612:	blx	2090 <syscall@plt>
+    2616:	ldr	r1, [pc, #100]	@ (267c <node::Control::realtimeThread(void*)+0x90>)
+    2618:	mov	r3, r5
+    261a:	movs	r5, #10
+    261c:	add	r1, pc
+    261e:	mov	r2, r0
+    2620:	ldr	r0, [pc, #92]	@ (2680 <node::Control::realtimeThread(void*)+0x94>)
+    2622:	add	r0, pc
+    2624:	blx	1f78 <printf@plt>
+    2628:	movs	r3, #0
+    262a:	movs	r2, #1
+    262c:	mov	r1, r3
+    262e:	strb.w	r2, [r4, #163]	@ 0xa3
+    2632:	mov	r0, r3
+    2634:	mov	r2, r3
+    2636:	str	r6, [sp, #0]
+    2638:	strd	r5, r3, [sp, #8]
+    263c:	blx	1fa0 <select@plt>
+    2640:	ldrb.w	r5, [r4, #164]	@ 0xa4
+    2644:	cbnz	r5, 266e <node::Control::realtimeThread(void*)+0x82>
+    2646:	movw	r7, #34464	@ 0x86a0
+    264a:	movt	r7, #1
+    264e:	movs	r3, #0
+    2650:	str	r6, [sp, #0]
+    2652:	mov	r2, r3
+    2654:	mov	r1, r3
+    2656:	mov	r0, r3
+    2658:	strd	r5, r7, [sp, #8]
+    265c:	blx	1fa0 <select@plt>
+    2660:	mov	r0, r4
+    2662:	blx	1eac <node::Control::process()@plt>
+    2666:	ldrb.w	r3, [r4, #164]	@ 0xa4
+    266a:	cmp	r3, #0
+    266c:	beq.n	264e <node::Control::realtimeThread(void*)+0x62>
+    266e:	movs	r0, #0
+    2670:	strb.w	r0, [r4, #163]	@ 0xa3
+    2674:	add	sp, #36	@ 0x24
+    2676:	pop	{r4, r5, r6, r7, pc}
+    2678:	.word	0x00000b86
+    267c:	.word	0x00000b70
+    2680:	.word	0x00000b9e
+
+00002684 <node::Serial::Serial(node::Serial::Type, int, bool)>:
+    2684:	push	{r4, r5, r6}
+    2686:	ldr	r5, [pc, #28]	@ (26a4 <node::Serial::Serial(node::Serial::Type, int, bool)+0x20>)
+    2688:	ldr	r6, [pc, #28]	@ (26a8 <node::Serial::Serial(node::Serial::Type, int, bool)+0x24>)
+    268a:	add	r5, pc
+    268c:	ldr	r5, [r5, r6]
+    268e:	mov.w	r6, #4294967295
+    2692:	str	r1, [r0, #8]
+    2694:	adds	r5, #8
+    2696:	str	r6, [r0, #4]
+    2698:	str	r5, [r0, #0]
+    269a:	str	r2, [r0, #12]
+    269c:	pop	{r4, r5, r6}
+    269e:	strb	r3, [r0, #16]
+    26a0:	bx	lr
+    26a2:	nop
+    26a4:	.word	0x00011972
+    26a8:	.word	0x0000012c
+
+000026ac <node::Serial::open(char const*, int, char, int, int)>:
+    26ac:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    26b0:	sub	sp, #68	@ 0x44
+    26b2:	ldr	r6, [r0, #4]
+    26b4:	ldr	r4, [sp, #100]	@ 0x64
+    26b6:	cmp	r6, #0
+    26b8:	bge.w	2818 <node::Serial::open(char const*, int, char, int, int)+0x16c>
+    26bc:	cmp.w	r2, #1200	@ 0x4b0
+    26c0:	mov	r5, r0
+    26c2:	mov	r0, r1
+    26c4:	it	eq
+    26c6:	moveq.w	r8, #9
+    26ca:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    26cc:	cmp.w	r2, #2400	@ 0x960
+    26d0:	it	eq
+    26d2:	moveq.w	r8, #11
+    26d6:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    26d8:	cmp.w	r2, #4800	@ 0x12c0
+    26dc:	it	eq
+    26de:	moveq.w	r8, #12
+    26e2:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    26e4:	cmp.w	r2, #9600	@ 0x2580
+    26e8:	it	eq
+    26ea:	moveq.w	r8, #13
+    26ee:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    26f0:	cmp.w	r2, #19200	@ 0x4b00
+    26f4:	it	eq
+    26f6:	moveq.w	r8, #14
+    26fa:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    26fc:	cmp.w	r2, #38400	@ 0x9600
+    2700:	it	eq
+    2702:	moveq.w	r8, #15
+    2706:	beq.n	2716 <node::Serial::open(char const*, int, char, int, int)+0x6a>
+    2708:	cmp.w	r2, #115200	@ 0x1c200
+    270c:	movw	r8, #4098	@ 0x1002
+    2710:	it	ne
+    2712:	movne.w	r8, #4294967295
+    2716:	bic.w	r3, r3, #32
+    271a:	cmp	r3, #78	@ 0x4e
+    271c:	it	eq
+    271e:	moveq	r7, #0
+    2720:	bne.w	282a <node::Serial::open(char const*, int, char, int, int)+0x17e>
+    2724:	ldr	r3, [sp, #96]	@ 0x60
+    2726:	subs	r3, #5
+    2728:	cmp	r3, #3
+    272a:	bhi.n	2820 <node::Serial::open(char const*, int, char, int, int)+0x174>
+    272c:	ldr	r1, [pc, #324]	@ (2874 <node::Serial::open(char const*, int, char, int, int)+0x1c8>)
+    272e:	mov.w	r2, r8, lsr #31
+    2732:	cmp	r0, #0
+    2734:	it	eq
+    2736:	moveq	r2, #1
+    2738:	add	r1, pc
+    273a:	ldr.w	r9, [r1, r3, lsl #2]
+    273e:	cmp	r2, #0
+    2740:	bne.n	2820 <node::Serial::open(char const*, int, char, int, int)+0x174>
+    2742:	orrs.w	r3, r7, r9
+    2746:	bmi.n	2820 <node::Serial::open(char const*, int, char, int, int)+0x174>
+    2748:	subs	r3, r4, #1
+    274a:	cmp	r3, #1
+    274c:	bhi.n	2820 <node::Serial::open(char const*, int, char, int, int)+0x174>
+    274e:	ldr	r3, [r5, #12]
+    2750:	cmp	r3, #0
+    2752:	ite	ge
+    2754:	movwge	r1, #2306	@ 0x902
+    2758:	movlt.w	r1, #258	@ 0x102
+    275c:	blx	1dc8 <open@plt>
+    2760:	cmp	r0, #0
+    2762:	str	r0, [r5, #4]
+    2764:	blt.w	286e <node::Serial::open(char const*, int, char, int, int)+0x1c2>
+    2768:	vmov.i32	q8, #0	@ 0x00000000
+    276c:	add	r6, sp, #4
+    276e:	mov	r1, r6
+    2770:	vstr	d16, [r6, #48]	@ 0x30
+    2774:	vst1.8	{d16-d17}, [r6]
+    2778:	vstr	d16, [r6, #52]	@ 0x34
+    277c:	vstr	d16, [r6, #16]
+    2780:	vstr	d16, [r6, #24]
+    2784:	vstr	d16, [r6, #32]
+    2788:	vstr	d16, [r6, #40]	@ 0x28
+    278c:	blx	1ef4 <tcgetattr@plt>
+    2790:	mov	r1, r8
+    2792:	mov	r0, r6
+    2794:	blx	20c0 <cfsetispeed@plt>
+    2798:	mov	r1, r8
+    279a:	mov	r0, r6
+    279c:	blx	1fc8 <cfsetospeed@plt>
+    27a0:	ldr	r2, [sp, #12]
+    27a2:	cmp	r7, #1
+    27a4:	bic.w	r3, r2, #256	@ 0x100
+    27a8:	beq.n	2858 <node::Serial::open(char const*, int, char, int, int)+0x1ac>
+    27aa:	cmp	r7, #2
+    27ac:	itt	eq
+    27ae:	biceq.w	r3, r2, #768	@ 0x300
+    27b2:	orreq.w	r3, r3, #256	@ 0x100
+    27b6:	beq.n	27cc <node::Serial::open(char const*, int, char, int, int)+0x120>
+    27b8:	cmp	r7, #3
+    27ba:	beq.n	2854 <node::Serial::open(char const*, int, char, int, int)+0x1a8>
+    27bc:	cmp	r7, #4
+    27be:	ittt	eq
+    27c0:	biceq.w	r3, r2, #768	@ 0x300
+    27c4:	orreq.w	r3, r3, #1073741824	@ 0x40000000
+    27c8:	orreq.w	r3, r3, #256	@ 0x100
+    27cc:	bic.w	r3, r3, #48	@ 0x30
+    27d0:	cmp	r4, #1
+    27d2:	orr.w	r3, r3, r9
+    27d6:	ldr	r2, [sp, #16]
+    27d8:	ite	eq
+    27da:	biceq.w	r3, r3, #64	@ 0x40
+    27de:	orrne.w	r3, r3, #64	@ 0x40
+    27e2:	cmp	r7, #0
+    27e4:	mov.w	r4, #0
+    27e8:	mov.w	r1, #2
+    27ec:	ldr	r0, [r5, #4]
+    27ee:	bic.w	r3, r3, #2147483648	@ 0x80000000
+    27f2:	bic.w	r2, r2, #27
+    27f6:	orr.w	r3, r3, #2176	@ 0x880
+    27fa:	str	r2, [sp, #16]
+    27fc:	str	r3, [sp, #12]
+    27fe:	ite	ne
+    2800:	movne	r3, #20
+    2802:	moveq	r3, #4
+    2804:	strd	r3, r4, [sp, #4]
+    2808:	blx	1f0c <tcflush@plt>
+    280c:	ldr	r0, [r5, #4]
+    280e:	mov	r2, r6
+    2810:	mov	r1, r4
+    2812:	blx	2030 <tcsetattr@plt>
+    2816:	cbnz	r0, 285e <node::Serial::open(char const*, int, char, int, int)+0x1b2>
+    2818:	movs	r0, #0
+    281a:	add	sp, #68	@ 0x44
+    281c:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2820:	mvn.w	r0, #1
+    2824:	add	sp, #68	@ 0x44
+    2826:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    282a:	cmp	r3, #79	@ 0x4f
+    282c:	it	eq
+    282e:	moveq	r7, #1
+    2830:	beq.w	2724 <node::Serial::open(char const*, int, char, int, int)+0x78>
+    2834:	cmp	r3, #69	@ 0x45
+    2836:	it	eq
+    2838:	moveq	r7, #2
+    283a:	beq.w	2724 <node::Serial::open(char const*, int, char, int, int)+0x78>
+    283e:	cmp	r3, #77	@ 0x4d
+    2840:	it	eq
+    2842:	moveq	r7, #3
+    2844:	beq.w	2724 <node::Serial::open(char const*, int, char, int, int)+0x78>
+    2848:	cmp	r3, #83	@ 0x53
+    284a:	ite	ne
+    284c:	movne.w	r7, #4294967295
+    2850:	moveq	r7, #4
+    2852:	b.n	2724 <node::Serial::open(char const*, int, char, int, int)+0x78>
+    2854:	orr.w	r3, r3, #1073741824	@ 0x40000000
+    2858:	orr.w	r3, r3, #768	@ 0x300
+    285c:	b.n	27cc <node::Serial::open(char const*, int, char, int, int)+0x120>
+    285e:	ldr	r0, [r5, #4]
+    2860:	blx	1fac <close@plt>
+    2864:	mov.w	r3, #4294967295
+    2868:	mov	r0, r3
+    286a:	str	r3, [r5, #4]
+    286c:	b.n	281a <node::Serial::open(char const*, int, char, int, int)+0x16e>
+    286e:	mov.w	r0, #4294967295
+    2872:	b.n	281a <node::Serial::open(char const*, int, char, int, int)+0x16e>
+    2874:	.word	0x00000ca8
+
+00002878 <node::Serial::close()>:
+    2878:	ldr	r3, [r0, #4]
+    287a:	cmp	r3, #0
+    287c:	blt.n	28cc <node::Serial::close()+0x54>
+    287e:	push	{r4, r5, lr}
+    2880:	sub	sp, #28
+    2882:	movs	r3, #0
+    2884:	mov	r4, r0
+    2886:	mov	r1, r3
+    2888:	add	r0, sp, #16
+    288a:	mov	r2, r3
+    288c:	str	r0, [sp, #0]
+    288e:	mov	r0, r3
+    2890:	movw	r5, #50000	@ 0xc350
+    2894:	str	r3, [sp, #16]
+    2896:	str	r5, [sp, #20]
+    2898:	blx	1fa0 <select@plt>
+    289c:	ldr	r0, [r4, #4]
+    289e:	movs	r1, #1
+    28a0:	add	r5, sp, #12
+    28a2:	blx	1f0c <tcflush@plt>
+    28a6:	ldr	r0, [r4, #4]
+    28a8:	movs	r2, #1
+    28aa:	mov	r1, r5
+    28ac:	blx	1eb8 <read@plt>
+    28b0:	cmp	r0, #0
+    28b2:	bgt.n	28a6 <node::Serial::close()+0x2e>
+    28b4:	movs	r1, #0
+    28b6:	ldr	r0, [r4, #4]
+    28b8:	blx	1f0c <tcflush@plt>
+    28bc:	ldr	r0, [r4, #4]
+    28be:	blx	1fac <close@plt>
+    28c2:	mov.w	r3, #4294967295
+    28c6:	str	r3, [r4, #4]
+    28c8:	add	sp, #28
+    28ca:	pop	{r4, r5, pc}
+    28cc:	bx	lr
+    28ce:	nop
+
+000028d0 <node::Serial::~Serial()>:
+    28d0:	ldr	r3, [pc, #20]	@ (28e8 <node::Serial::~Serial()+0x18>)
+    28d2:	ldr	r2, [pc, #24]	@ (28ec <node::Serial::~Serial()+0x1c>)
+    28d4:	add	r3, pc
+    28d6:	push	{r4, lr}
+    28d8:	mov	r4, r0
+    28da:	ldr	r3, [r3, r2]
+    28dc:	adds	r3, #8
+    28de:	str	r3, [r0, #0]
+    28e0:	blx	209c <node::Serial::close()@plt>
+    28e4:	mov	r0, r4
+    28e6:	pop	{r4, pc}
+    28e8:	.word	0x00011728
+    28ec:	.word	0x0000012c
+
+000028f0 <node::Serial::~Serial()>:
+    28f0:	push	{r4, lr}
+    28f2:	mov	r4, r0
+    28f4:	blx	1e20 <node::Serial::~Serial()@plt>
+    28f8:	mov	r0, r4
+    28fa:	blx	1e38 <operator delete(void*)@plt>
+    28fe:	mov	r0, r4
+    2900:	pop	{r4, pc}
+    2902:	nop
+
+00002904 <node::Serial::waitReadable(int)>:
+    2904:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    2908:	sub	sp, #148	@ 0x94
+    290a:	ldr	r7, [r0, #4]
+    290c:	cmp	r7, #0
+    290e:	blt.n	298a <node::Serial::waitReadable(int)+0x86>
+    2910:	asrs	r6, r7, #5
+    2912:	and.w	r3, r7, #31
+    2916:	add	r2, sp, #144	@ 0x90
+    2918:	mov.w	r8, #1
+    291c:	movw	r9, #19923	@ 0x4dd3
+    2920:	add.w	r6, r2, r6, lsl #2
+    2924:	lsl.w	r8, r8, r3
+    2928:	movt	r9, #4194	@ 0x1062
+    292c:	mov	r4, r1
+    292e:	mov.w	r0, #4294967295
+    2932:	cmp	r4, #0
+    2934:	ble.n	298e <node::Serial::waitReadable(int)+0x8a>
+    2936:	movw	r3, #4999	@ 0x1387
+    293a:	cmp	r4, r3
+    293c:	bgt.n	2994 <node::Serial::waitReadable(int)+0x90>
+    293e:	smull	r3, r1, r9, r4
+    2942:	asrs	r3, r4, #31
+    2944:	mov.w	r2, #1000	@ 0x3e8
+    2948:	rsb	r3, r3, r1, asr #6
+    294c:	str	r3, [sp, #8]
+    294e:	mls	r3, r2, r3, r4
+    2952:	movs	r4, #0
+    2954:	mul.w	r3, r2, r3
+    2958:	str	r3, [sp, #12]
+    295a:	add	r3, sp, #12
+    295c:	add	r1, sp, #140	@ 0x8c
+    295e:	movs	r2, #0
+    2960:	str.w	r2, [r3, #4]!
+    2964:	cmp	r1, r3
+    2966:	bne.n	2960 <node::Serial::waitReadable(int)+0x5c>
+    2968:	ldr.w	r5, [r6, #-128]
+    296c:	movs	r3, #0
+    296e:	add	r0, sp, #8
+    2970:	add	r1, sp, #16
+    2972:	str	r0, [sp, #0]
+    2974:	orr.w	r5, r5, r8
+    2978:	adds	r0, r7, #1
+    297a:	mov	r2, r3
+    297c:	str.w	r5, [r6, #-128]
+    2980:	blx	1fa0 <select@plt>
+    2984:	cmp	r0, #0
+    2986:	bgt.n	29a4 <node::Serial::waitReadable(int)+0xa0>
+    2988:	beq.n	2932 <node::Serial::waitReadable(int)+0x2e>
+    298a:	mov.w	r0, #4294967295
+    298e:	add	sp, #148	@ 0x94
+    2990:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2994:	sub.w	r4, r4, #4992	@ 0x1380
+    2998:	movs	r3, #0
+    299a:	subs	r4, #8
+    299c:	str	r3, [sp, #12]
+    299e:	movs	r3, #5
+    29a0:	str	r3, [sp, #8]
+    29a2:	b.n	295a <node::Serial::waitReadable(int)+0x56>
+    29a4:	ldr.w	r3, [r6, #-128]
+    29a8:	tst.w	r8, r3
+    29ac:	it	ne
+    29ae:	movne	r0, #1
+    29b0:	beq.n	298a <node::Serial::waitReadable(int)+0x86>
+    29b2:	add	sp, #148	@ 0x94
+    29b4:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+
+000029b8 <node::Serial::recv(char*, int)>:
+    29b8:	ldr	r3, [r0, #4]
+    29ba:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    29be:	cmp	r3, #0
+    29c0:	blt.n	2a6c <node::Serial::recv(char*, int)+0xb4>
+    29c2:	cmp	r2, #0
+    29c4:	mov	r5, r1
+    29c6:	mov	r4, r2
+    29c8:	ite	gt
+    29ca:	movgt	r7, #0
+    29cc:	movle	r7, #1
+    29ce:	cmp	r1, #0
+    29d0:	it	eq
+    29d2:	moveq	r7, #1
+    29d4:	cmp	r7, #0
+    29d6:	bne.n	2a66 <node::Serial::recv(char*, int)+0xae>
+    29d8:	mov	r6, r0
+    29da:	mov	r1, r7
+    29dc:	mov	r0, r5
+    29de:	blx	1e44 <memset@plt>
+    29e2:	ldr	r1, [r6, #12]
+    29e4:	cmp	r1, #0
+    29e6:	ble.n	2a40 <node::Serial::recv(char*, int)+0x88>
+    29e8:	mov	r0, r6
+    29ea:	blx	2078 <node::Serial::waitReadable(int)@plt>
+    29ee:	cmp	r0, #0
+    29f0:	it	gt
+    29f2:	movgt.w	r8, #10
+    29f6:	bgt.n	2a1e <node::Serial::recv(char*, int)+0x66>
+    29f8:	it	eq
+    29fa:	mvneq.w	r7, #5
+    29fe:	beq.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a00:	mvn.w	r7, #2
+    2a04:	mov	r0, r7
+    2a06:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    2a0a:	subs	r4, r4, r3
+    2a0c:	add	r5, r3
+    2a0e:	add	r7, r3
+    2a10:	beq.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a12:	blx	2078 <node::Serial::waitReadable(int)@plt>
+    2a16:	cmp	r0, #0
+    2a18:	it	gt
+    2a1a:	cmpgt	r4, #0
+    2a1c:	ble.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a1e:	mov	r1, r5
+    2a20:	ldr	r0, [r6, #4]
+    2a22:	mov	r2, r4
+    2a24:	blx	1eb8 <read@plt>
+    2a28:	movs	r1, #20
+    2a2a:	mov	r3, r0
+    2a2c:	cmp	r3, #0
+    2a2e:	mov	r0, r6
+    2a30:	bgt.n	2a0a <node::Serial::recv(char*, int)+0x52>
+    2a32:	beq.n	2a12 <node::Serial::recv(char*, int)+0x5a>
+    2a34:	add.w	r8, r8, #4294967295
+    2a38:	cmp.w	r8, #0
+    2a3c:	bgt.n	2a12 <node::Serial::recv(char*, int)+0x5a>
+    2a3e:	b.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a40:	ldr	r0, [r6, #4]
+    2a42:	mov	r2, r4
+    2a44:	mov	r1, r5
+    2a46:	blx	1eb8 <read@plt>
+    2a4a:	subs	r7, r0, #0
+    2a4c:	bgt.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a4e:	beq.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a50:	blx	20cc <__errno_location@plt>
+    2a54:	ldr	r7, [r0, #0]
+    2a56:	cmp	r7, #4
+    2a58:	it	ne
+    2a5a:	cmpne	r7, #11
+    2a5c:	ite	ne
+    2a5e:	movne	r7, #1
+    2a60:	moveq	r7, #0
+    2a62:	beq.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a64:	b.n	2a00 <node::Serial::recv(char*, int)+0x48>
+    2a66:	mvn.w	r7, #1
+    2a6a:	b.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a6c:	mov.w	r7, #4294967295
+    2a70:	b.n	2a04 <node::Serial::recv(char*, int)+0x4c>
+    2a72:	nop
+
+00002a74 <node::Serial::clear()>:
+    2a74:	push	{r4, r5, r6, lr}
+    2a76:	sub	sp, #256	@ 0x100
+    2a78:	ldr	r4, [r0, #4]
+    2a7a:	cmp	r4, #0
+    2a7c:	blt.n	2abc <node::Serial::clear()+0x48>
+    2a7e:	mov	r6, sp
+    2a80:	mov.w	r2, #256	@ 0x100
+    2a84:	movs	r1, #0
+    2a86:	mov	r5, r0
+    2a88:	mov	r0, r6
+    2a8a:	blx	1e44 <memset@plt>
+    2a8e:	mov	r0, r4
+    2a90:	mov	r1, r6
+    2a92:	mov.w	r2, #256	@ 0x100
+    2a96:	blx	1eb8 <read@plt>
+    2a9a:	mov	r4, r0
+    2a9c:	b.n	2ab2 <node::Serial::clear()+0x3e>
+    2a9e:	ldr	r0, [r5, #4]
+    2aa0:	blx	1eb8 <read@plt>
+    2aa4:	movs	r1, #20
+    2aa6:	mov	r4, r0
+    2aa8:	mov	r0, r5
+    2aaa:	blx	2078 <node::Serial::waitReadable(int)@plt>
+    2aae:	cmp	r0, #0
+    2ab0:	ble.n	2abc <node::Serial::clear()+0x48>
+    2ab2:	cmp	r4, #0
+    2ab4:	mov.w	r2, #256	@ 0x100
+    2ab8:	mov	r1, r6
+    2aba:	bgt.n	2a9e <node::Serial::clear()+0x2a>
+    2abc:	add	sp, #256	@ 0x100
+    2abe:	pop	{r4, r5, r6, pc}
+
+00002ac0 <node::Serial::waitWritable(int)>:
+    2ac0:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, lr}
+    2ac4:	sub	sp, #148	@ 0x94
+    2ac6:	ldr	r7, [r0, #4]
+    2ac8:	cmp	r7, #0
+    2aca:	blt.n	2b46 <node::Serial::waitWritable(int)+0x86>
+    2acc:	asrs	r6, r7, #5
+    2ace:	and.w	r3, r7, #31
+    2ad2:	add	r2, sp, #144	@ 0x90
+    2ad4:	mov.w	r8, #1
+    2ad8:	movw	r9, #19923	@ 0x4dd3
+    2adc:	add.w	r6, r2, r6, lsl #2
+    2ae0:	lsl.w	r8, r8, r3
+    2ae4:	movt	r9, #4194	@ 0x1062
+    2ae8:	mov	r4, r1
+    2aea:	mov.w	r0, #4294967295
+    2aee:	cmp	r4, #0
+    2af0:	ble.n	2b4a <node::Serial::waitWritable(int)+0x8a>
+    2af2:	movw	r3, #4999	@ 0x1387
+    2af6:	cmp	r4, r3
+    2af8:	bgt.n	2b50 <node::Serial::waitWritable(int)+0x90>
+    2afa:	smull	r3, r1, r9, r4
+    2afe:	asrs	r3, r4, #31
+    2b00:	mov.w	r2, #1000	@ 0x3e8
+    2b04:	rsb	r3, r3, r1, asr #6
+    2b08:	str	r3, [sp, #8]
+    2b0a:	mls	r3, r2, r3, r4
+    2b0e:	movs	r4, #0
+    2b10:	mul.w	r3, r2, r3
+    2b14:	str	r3, [sp, #12]
+    2b16:	add	r3, sp, #12
+    2b18:	add	r1, sp, #140	@ 0x8c
+    2b1a:	movs	r2, #0
+    2b1c:	str.w	r2, [r3, #4]!
+    2b20:	cmp	r1, r3
+    2b22:	bne.n	2b1c <node::Serial::waitWritable(int)+0x5c>
+    2b24:	ldr.w	r5, [r6, #-128]
+    2b28:	movs	r3, #0
+    2b2a:	add	r0, sp, #8
+    2b2c:	add	r2, sp, #16
+    2b2e:	str	r0, [sp, #0]
+    2b30:	orr.w	r5, r5, r8
+    2b34:	adds	r0, r7, #1
+    2b36:	mov	r1, r3
+    2b38:	str.w	r5, [r6, #-128]
+    2b3c:	blx	1fa0 <select@plt>
+    2b40:	cmp	r0, #0
+    2b42:	bgt.n	2b60 <node::Serial::waitWritable(int)+0xa0>
+    2b44:	beq.n	2aee <node::Serial::waitWritable(int)+0x2e>
+    2b46:	mov.w	r0, #4294967295
+    2b4a:	add	sp, #148	@ 0x94
+    2b4c:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+    2b50:	sub.w	r4, r4, #4992	@ 0x1380
+    2b54:	movs	r3, #0
+    2b56:	subs	r4, #8
+    2b58:	str	r3, [sp, #12]
+    2b5a:	movs	r3, #5
+    2b5c:	str	r3, [sp, #8]
+    2b5e:	b.n	2b16 <node::Serial::waitWritable(int)+0x56>
+    2b60:	ldr.w	r3, [r6, #-128]
+    2b64:	tst.w	r8, r3
+    2b68:	it	ne
+    2b6a:	movne	r0, #1
+    2b6c:	beq.n	2b46 <node::Serial::waitWritable(int)+0x86>
+    2b6e:	add	sp, #148	@ 0x94
+    2b70:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, pc}
+
+00002b74 <node::Serial::send(char const*, int)>:
+    2b74:	ldr.w	ip, [r0, #4]
+    2b78:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+    2b7c:	cmp.w	ip, #0
+    2b80:	blt.n	2c1e <node::Serial::send(char const*, int)+0xaa>
+    2b82:	cmp	r2, #0
+    2b84:	mov	r6, r1
+    2b86:	mov	r4, r2
+    2b88:	ite	gt
+    2b8a:	movgt	r7, #0
+    2b8c:	movle	r7, #1
+    2b8e:	cmp	r1, #0
+    2b90:	it	eq
+    2b92:	moveq	r7, #1
+    2b94:	cmp	r7, #0
+    2b96:	bne.n	2c18 <node::Serial::send(char const*, int)+0xa4>
+    2b98:	ldr	r3, [r0, #12]
+    2b9a:	mov	r5, r0
+    2b9c:	cmp	r3, #0
+    2b9e:	ble.n	2bf6 <node::Serial::send(char const*, int)+0x82>
+    2ba0:	mov	r1, r3
+    2ba2:	blx	1f24 <node::Serial::waitWritable(int)@plt>
+    2ba6:	cmp	r0, #0
+    2ba8:	it	gt
+    2baa:	movgt.w	r8, #3
+    2bae:	bgt.n	2bd6 <node::Serial::send(char const*, int)+0x62>
+    2bb0:	it	eq
+    2bb2:	mvneq.w	r7, #5
+    2bb6:	beq.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2bb8:	mvn.w	r7, #2
+    2bbc:	mov	r0, r7
+    2bbe:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+    2bc2:	subs	r4, r4, r3
+    2bc4:	add	r6, r3
+    2bc6:	add	r7, r3
+    2bc8:	beq.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2bca:	blx	1f24 <node::Serial::waitWritable(int)@plt>
+    2bce:	cmp	r0, #0
+    2bd0:	it	gt
+    2bd2:	cmpgt	r4, #0
+    2bd4:	ble.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2bd6:	mov	r1, r6
+    2bd8:	ldr	r0, [r5, #4]
+    2bda:	mov	r2, r4
+    2bdc:	blx	1ec4 <write@plt>
+    2be0:	movs	r1, #50	@ 0x32
+    2be2:	mov	r3, r0
+    2be4:	cmp	r3, #0
+    2be6:	mov	r0, r5
+    2be8:	bgt.n	2bc2 <node::Serial::send(char const*, int)+0x4e>
+    2bea:	add.w	r8, r8, #4294967295
+    2bee:	cmp.w	r8, #0
+    2bf2:	bgt.n	2bca <node::Serial::send(char const*, int)+0x56>
+    2bf4:	b.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2bf6:	mov	r0, ip
+    2bf8:	blx	1ec4 <write@plt>
+    2bfc:	subs	r7, r0, #0
+    2bfe:	bgt.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2c00:	beq.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2c02:	blx	20cc <__errno_location@plt>
+    2c06:	ldr	r7, [r0, #0]
+    2c08:	cmp	r7, #4
+    2c0a:	it	ne
+    2c0c:	cmpne	r7, #11
+    2c0e:	ite	ne
+    2c10:	movne	r7, #1
+    2c12:	moveq	r7, #0
+    2c14:	beq.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2c16:	b.n	2bb8 <node::Serial::send(char const*, int)+0x44>
+    2c18:	mvn.w	r7, #1
+    2c1c:	b.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2c1e:	mov.w	r7, #4294967295
+    2c22:	b.n	2bbc <node::Serial::send(char const*, int)+0x48>
+    2c24:	movs	r0, r0
+	...
+
+00002c28 <ThConditionMonitor::ThConditionMonitor()>:
+    2c28:	bx	lr
+    2c2a:	nop
+
+00002c2c <ThConditionMonitor::open()>:
+    2c2c:	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+    2c30:	ldr	r4, [pc, #264]	@ (2d3c <ThConditionMonitor::open()+0x110>)
+    2c32:	ldr	r3, [pc, #268]	@ (2d40 <ThConditionMonitor::open()+0x114>)
+    2c34:	add	r4, pc
+    2c36:	ldr.w	r8, [r4, r3]
+    2c3a:	ldr.w	r3, [r8]
+    2c3e:	cmp	r3, #0
+    2c40:	blt.n	2c56 <ThConditionMonitor::open()+0x2a>
+    2c42:	ldr	r3, [pc, #256]	@ (2d44 <ThConditionMonitor::open()+0x118>)
+    2c44:	ldr.w	r9, [r4, r3]
+    2c48:	ldr.w	r2, [r9]
+    2c4c:	cmp	r2, #0
+    2c4e:	beq.n	2cc8 <ThConditionMonitor::open()+0x9c>
+    2c50:	movs	r0, #0
+    2c52:	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+    2c56:	movw	r0, #8193	@ 0x2001
+    2c5a:	movw	r2, #1974	@ 0x7b6
+    2c5e:	movt	r0, #1
+    2c62:	mov.w	r1, #2240	@ 0x8c0
+    2c66:	blx	20f0 <shmget@plt>
+    2c6a:	cmp	r0, #0
+    2c6c:	str.w	r0, [r8]
+    2c70:	blt.n	2cee <ThConditionMonitor::open()+0xc2>
+    2c72:	movs	r2, #0
+    2c74:	mov	r1, r2
+    2c76:	blx	1e2c <shmat@plt>
+    2c7a:	ldr	r3, [pc, #200]	@ (2d44 <ThConditionMonitor::open()+0x118>)
+    2c7c:	ldr.w	r9, [r4, r3]
+    2c80:	adds	r3, r0, #1
+    2c82:	mov	r1, r0
+    2c84:	str.w	r0, [r9]
+    2c88:	beq.n	2cda <ThConditionMonitor::open()+0xae>
+    2c8a:	vmov.i32	q8, #0	@ 0x00000000
+    2c8e:	adds	r3, r0, #4
+    2c90:	addw	r5, r0, #2244	@ 0x8c4
+    2c94:	movs	r6, #0
+    2c96:	movs	r7, #0
+    2c98:	movs	r4, #0
+    2c9a:	str.w	r4, [r3, #-4]
+    2c9e:	mov	r2, r3
+    2ca0:	str	r4, [r3, #32]
+    2ca2:	adds	r3, #56	@ 0x38
+    2ca4:	strd	r6, r7, [r3, #-20]
+    2ca8:	strd	r6, r7, [r3, #-12]
+    2cac:	cmp	r3, r5
+    2cae:	vst1.8	{d16-d17}, [r2]!
+    2cb2:	vst1.8	{d16-d17}, [r2]
+    2cb6:	bne.n	2c9a <ThConditionMonitor::open()+0x6e>
+    2cb8:	ldr	r0, [pc, #140]	@ (2d48 <ThConditionMonitor::open()+0x11c>)
+    2cba:	add	r0, pc
+    2cbc:	blx	1f78 <printf@plt>
+    2cc0:	ldr.w	r2, [r9]
+    2cc4:	cmp	r2, #0
+    2cc6:	bne.n	2c50 <ThConditionMonitor::open()+0x24>
+    2cc8:	ldr.w	r0, [r8]
+    2ccc:	mov	r1, r2
+    2cce:	blx	1e2c <shmat@plt>
+    2cd2:	str.w	r0, [r9]
+    2cd6:	adds	r0, #1
+    2cd8:	bne.n	2c50 <ThConditionMonitor::open()+0x24>
+    2cda:	ldr	r0, [pc, #112]	@ (2d4c <ThConditionMonitor::open()+0x120>)
+    2cdc:	movs	r3, #0
+    2cde:	str.w	r3, [r9]
+    2ce2:	add	r0, pc
+    2ce4:	blx	2024 <puts@plt>
+    2ce8:	mov.w	r0, #4294967295
+    2cec:	b.n	2c52 <ThConditionMonitor::open()+0x26>
+    2cee:	movw	r0, #8193	@ 0x2001
+    2cf2:	movw	r2, #950	@ 0x3b6
+    2cf6:	movt	r0, #1
+    2cfa:	mov.w	r1, #2240	@ 0x8c0
+    2cfe:	blx	20f0 <shmget@plt>
+    2d02:	cmp	r0, #0
+    2d04:	str.w	r0, [r8]
+    2d08:	blt.n	2d2c <ThConditionMonitor::open()+0x100>
+    2d0a:	movs	r2, #0
+    2d0c:	mov	r1, r2
+    2d0e:	blx	1e2c <shmat@plt>
+    2d12:	ldr	r3, [pc, #48]	@ (2d44 <ThConditionMonitor::open()+0x118>)
+    2d14:	ldr.w	r9, [r4, r3]
+    2d18:	adds	r2, r0, #1
+    2d1a:	mov	r1, r0
+    2d1c:	str.w	r0, [r9]
+    2d20:	beq.n	2cda <ThConditionMonitor::open()+0xae>
+    2d22:	ldr	r0, [pc, #44]	@ (2d50 <ThConditionMonitor::open()+0x124>)
+    2d24:	add	r0, pc
+    2d26:	blx	1f78 <printf@plt>
+    2d2a:	b.n	2c48 <ThConditionMonitor::open()+0x1c>
+    2d2c:	ldr	r0, [pc, #36]	@ (2d54 <ThConditionMonitor::open()+0x128>)
+    2d2e:	add	r0, pc
+    2d30:	blx	2024 <puts@plt>
+    2d34:	mov.w	r0, #4294967295
+    2d38:	b.n	2c52 <ThConditionMonitor::open()+0x26>
+    2d3a:	nop
+    2d3c:	.word	0x000113c8
+    2d40:	.word	0x00000118
+    2d44:	.word	0x0000011c
+    2d48:	.word	0x0000079a
+    2d4c:	.word	0x0000075e
+    2d50:	.word	0x00000730
+    2d54:	.word	0x000006d2
+
+00002d58 <ThConditionMonitor::close()>:
+    2d58:	ldr	r3, [pc, #20]	@ (2d70 <ThConditionMonitor::close()+0x18>)
+    2d5a:	ldr	r2, [pc, #24]	@ (2d74 <ThConditionMonitor::close()+0x1c>)
+    2d5c:	add	r3, pc
+    2d5e:	push	{r4, lr}
+    2d60:	ldr	r4, [r3, r2]
+    2d62:	ldr	r0, [r4, #0]
+    2d64:	cbz	r0, 2d6e <ThConditionMonitor::close()+0x16>
+    2d66:	blx	1ea0 <shmdt@plt>
+    2d6a:	movs	r3, #0
+    2d6c:	str	r3, [r4, #0]
+    2d6e:	pop	{r4, pc}
+    2d70:	.word	0x000112a0
+    2d74:	.word	0x0000011c
+
+00002d78 <ThConditionMonitor::~ThConditionMonitor()>:
+    2d78:	push	{r4, lr}
+    2d7a:	mov	r4, r0
+    2d7c:	blx	2000 <ThConditionMonitor::close()@plt>
+    2d80:	mov	r0, r4
+    2d82:	pop	{r4, pc}
+
+00002d84 <ThConditionMonitor::getCurrentTimeMillis()>:
+    2d84:	push	{r4, r5, lr}
+    2d86:	sub	sp, #12
+    2d88:	movs	r4, #3
+    2d8a:	mov	r5, sp
+    2d8c:	movs	r1, #0
+    2d8e:	mov	r0, r5
+    2d90:	blx	1ed0 <gettimeofday@plt>
+    2d94:	cbz	r0, 2da2 <ThConditionMonitor::getCurrentTimeMillis()+0x1e>
+    2d96:	subs	r4, #1
+    2d98:	bne.n	2d8c <ThConditionMonitor::getCurrentTimeMillis()+0x8>
+    2d9a:	vmov.i64	d0, #0x0000000000000000
+    2d9e:	add	sp, #12
+    2da0:	pop	{r4, r5, pc}
+    2da2:	vldr	s15, [sp, #4]
+    2da6:	vldr	d17, [pc, #32]	@ 2dc8 <ThConditionMonitor::getCurrentTimeMillis()+0x44>
+    2daa:	vcvt.f64.s32	d16, s15
+    2dae:	vldr	s15, [sp]
+    2db2:	vdiv.f64	d0, d16, d17
+    2db6:	vcvt.f64.s32	d16, s15
+    2dba:	vmla.f64	d0, d16, d17
+    2dbe:	add	sp, #12
+    2dc0:	pop	{r4, r5, pc}
+    2dc2:	nop
+    2dc4:	nop.w
+    2dc8:	.word	0x00000000
+    2dcc:	.word	0x408f4000
+
+00002dd0 <ThConditionMonitor::checkThreadIsAlive(int)>:
+    2dd0:	push	{r4, r5, r6, r7, lr}
+    2dd2:	subs	r7, r0, #0
+    2dd4:	sub	sp, #68	@ 0x44
+    2dd6:	ble.n	2e42 <ThConditionMonitor::checkThreadIsAlive(int)+0x72>
+    2dd8:	vmov.i32	q8, #0	@ 0x00000000
+    2ddc:	ldr	r1, [pc, #112]	@ (2e50 <ThConditionMonitor::checkThreadIsAlive(int)+0x80>)
+    2dde:	ldr	r0, [pc, #116]	@ (2e54 <ThConditionMonitor::checkThreadIsAlive(int)+0x84>)
+    2de0:	mov	r5, sp
+    2de2:	add	r1, pc
+    2de4:	add	r0, pc
+    2de6:	vst1.8	{d16-d17}, [r5 :64]
+    2dea:	vstr	d16, [r5, #16]
+    2dee:	vstr	d16, [r5, #24]
+    2df2:	vstr	d16, [r5, #32]
+    2df6:	vstr	d16, [r5, #40]	@ 0x28
+    2dfa:	vstr	d16, [r5, #48]	@ 0x30
+    2dfe:	vstr	d16, [r5, #56]	@ 0x38
+    2e02:	blx	2018 <popen@plt>
+    2e06:	mov	r6, r0
+    2e08:	cbnz	r0, 2e14 <ThConditionMonitor::checkThreadIsAlive(int)+0x44>
+    2e0a:	b.n	2e48 <ThConditionMonitor::checkThreadIsAlive(int)+0x78>
+    2e0c:	blx	1f54 <strtol@plt>
+    2e10:	cmp	r7, r0
+    2e12:	beq.n	2e36 <ThConditionMonitor::checkThreadIsAlive(int)+0x66>
+    2e14:	mov	r2, r6
+    2e16:	movs	r1, #64	@ 0x40
+    2e18:	mov	r0, r5
+    2e1a:	blx	1dec <fgets@plt>
+    2e1e:	movs	r2, #10
+    2e20:	movs	r1, #0
+    2e22:	mov	r4, r0
+    2e24:	mov	r0, r5
+    2e26:	cmp	r4, #0
+    2e28:	bne.n	2e0c <ThConditionMonitor::checkThreadIsAlive(int)+0x3c>
+    2e2a:	mov	r0, r6
+    2e2c:	blx	1e14 <pclose@plt>
+    2e30:	mov	r0, r4
+    2e32:	add	sp, #68	@ 0x44
+    2e34:	pop	{r4, r5, r6, r7, pc}
+    2e36:	mov	r0, r6
+    2e38:	blx	1e14 <pclose@plt>
+    2e3c:	movs	r0, #1
+    2e3e:	add	sp, #68	@ 0x44
+    2e40:	pop	{r4, r5, r6, r7, pc}
+    2e42:	mov.w	r0, #4294967295
+    2e46:	b.n	2e32 <ThConditionMonitor::checkThreadIsAlive(int)+0x62>
+    2e48:	mvn.w	r0, #1
+    2e4c:	b.n	2e32 <ThConditionMonitor::checkThreadIsAlive(int)+0x62>
+    2e4e:	nop
+    2e50:	.word	0x0000069a
+    2e54:	.word	0x0000069c
+
+00002e58 <ThConditionMonitor::checkThreadStatus(char*, int, int&)>:
+    2e58:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+    2e5c:	cmp	r1, #0
+    2e5e:	vpush	{d8}
+    2e62:	ldr	r3, [pc, #328]	@ (2fac <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x154>)
+    2e64:	it	gt
+    2e66:	movgt	r4, #0
+    2e68:	ldr.w	ip, [pc, #324]	@ 2fb0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x158>
+    2e6c:	it	le
+    2e6e:	movle	r4, #1
+    2e70:	add	r3, pc
+    2e72:	sub	sp, #44	@ 0x2c
+    2e74:	ldr.w	fp, [r3, ip]
+    2e78:	str	r1, [sp, #0]
+    2e7a:	ldr.w	r3, [fp]
+    2e7e:	cmp	r3, #0
+    2e80:	it	eq
+    2e82:	moveq	r4, #1
+    2e84:	cmp	r4, #0
+    2e86:	bne.w	2fa6 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x14e>
+    2e8a:	vmov.i32	q8, #0	@ 0x00000000
+    2e8e:	add.w	sl, sp, #8
+    2e92:	ldr	r3, [pc, #288]	@ (2fb4 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x15c>)
+    2e94:	mov	r7, r0
+    2e96:	str	r4, [r2, #0]
+    2e98:	mov	r5, r2
+    2e9a:	add	r3, pc
+    2e9c:	vst1.8	{d16-d17}, [sl :64]
+    2ea0:	str	r3, [sp, #4]
+    2ea2:	vstr	d16, [sl, #16]
+    2ea6:	ldr.w	r8, [pc, #272]	@ 2fb8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x160>
+    2eaa:	vstr	d16, [sl, #24]
+    2eae:	blx	1ee8 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    2eb2:	ldr.w	r9, [pc, #264]	@ 2fbc <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x164>
+    2eb6:	add	r8, pc
+    2eb8:	add	r9, pc
+    2eba:	vmov.f64	d8, d0
+    2ebe:	b.n	2ec8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x70>
+    2ec0:	adds	r4, #56	@ 0x38
+    2ec2:	cmp.w	r4, #2240	@ 0x8c0
+    2ec6:	beq.n	2f62 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x10a>
+    2ec8:	ldr.w	r3, [fp]
+    2ecc:	adds	r1, r3, r4
+    2ece:	ldr	r6, [r3, r4]
+    2ed0:	cmp	r6, #0
+    2ed2:	beq.n	2ec0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    2ed4:	vldr	d16, [r1, #40]	@ 0x28
+    2ed8:	vldr	d17, [r1, #48]	@ 0x30
+    2edc:	vsub.f64	d16, d8, d16
+    2ee0:	vcmpe.f64	d16, d17
+    2ee4:	vmrs	APSR_nzcv, fpscr
+    2ee8:	itt	le
+    2eea:	movle	r3, #0
+    2eec:	strle	r3, [r1, #36]	@ 0x24
+    2eee:	ble.n	2ec0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    2ef0:	ldr	r0, [r1, #36]	@ 0x24
+    2ef2:	cmp	r0, #2
+    2ef4:	itt	le
+    2ef6:	addle	r0, #1
+    2ef8:	strle	r0, [r1, #36]	@ 0x24
+    2efa:	ble.n	2ec0 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x68>
+    2efc:	adds	r1, #4
+    2efe:	mov	r0, sl
+    2f00:	blx	1f60 <strcpy@plt>
+    2f04:	mov	r0, r6
+    2f06:	blx	1e84 <ThConditionMonitor::checkThreadIsAlive(int)@plt>
+    2f0a:	cmp	r0, #1
+    2f0c:	beq.n	2f80 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x128>
+    2f0e:	cbnz	r0, 2f6e <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x116>
+    2f10:	mov	r0, sl
+    2f12:	blx	1f30 <strlen@plt>
+    2f16:	ldrh.w	lr, [r8, #4]
+    2f1a:	ldrb.w	r1, [r8, #6]
+    2f1e:	mov	r3, r0
+    2f20:	ldr.w	r0, [r8]
+    2f24:	add.w	ip, sl, r3
+    2f28:	str.w	r0, [sl, r3]
+    2f2c:	strh.w	lr, [ip, #4]
+    2f30:	strb.w	r1, [ip, #6]
+    2f34:	ldr	r3, [sp, #0]
+    2f36:	mov	r1, sl
+    2f38:	ldr	r0, [r5, #0]
+    2f3a:	adds	r4, #56	@ 0x38
+    2f3c:	mla	r0, r0, r3, r7
+    2f40:	blx	1f60 <strcpy@plt>
+    2f44:	vmov.i32	q8, #0	@ 0x00000000
+    2f48:	ldr	r3, [r5, #0]
+    2f4a:	cmp.w	r4, #2240	@ 0x8c0
+    2f4e:	add.w	r3, r3, #1
+    2f52:	vst1.8	{d16-d17}, [sl :64]
+    2f56:	str	r3, [r5, #0]
+    2f58:	vstr	d16, [sl, #16]
+    2f5c:	vstr	d16, [sl, #24]
+    2f60:	bne.n	2ec8 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x70>
+    2f62:	movs	r0, #0
+    2f64:	add	sp, #44	@ 0x2c
+    2f66:	vpop	{d8}
+    2f6a:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+    2f6e:	mov	r0, sl
+    2f70:	blx	1f30 <strlen@plt>
+    2f74:	ldr	r2, [sp, #4]
+    2f76:	mov	r3, r0
+    2f78:	ldr	r0, [r2, #0]
+    2f7a:	str.w	r0, [sl, r3]
+    2f7e:	b.n	2f34 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0xdc>
+    2f80:	mov	r0, sl
+    2f82:	blx	1f30 <strlen@plt>
+    2f86:	ldrh.w	lr, [r9, #4]
+    2f8a:	ldrb.w	r1, [r9, #6]
+    2f8e:	mov	r3, r0
+    2f90:	ldr.w	r0, [r9]
+    2f94:	add.w	ip, sl, r3
+    2f98:	str.w	r0, [sl, r3]
+    2f9c:	strh.w	lr, [ip, #4]
+    2fa0:	strb.w	r1, [ip, #6]
+    2fa4:	b.n	2f34 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0xdc>
+    2fa6:	mov.w	r0, #4294967295
+    2faa:	b.n	2f64 <ThConditionMonitor::checkThreadStatus(char*, int, int&)+0x10c>
+    2fac:	.word	0x0001118c
+    2fb0:	.word	0x0000011c
+    2fb4:	.word	0x00000626
+    2fb8:	.word	0x00000602
+    2fbc:	.word	0x000005f8
+
+00002fc0 <ThConditionMonitor::refreshThreadRunInterval(double)>:
+    2fc0:	push	{r4, r5, r6, lr}
+    2fc2:	ldr	r5, [pc, #136]	@ (304c <ThConditionMonitor::refreshThreadRunInterval(double)+0x8c>)
+    2fc4:	vpush	{d8}
+    2fc8:	ldr	r3, [pc, #132]	@ (3050 <ThConditionMonitor::refreshThreadRunInterval(double)+0x90>)
+    2fca:	add	r5, pc
+    2fcc:	vmov.f64	d8, d0
+    2fd0:	ldr	r3, [r5, r3]
+    2fd2:	ldr	r3, [r3, #0]
+    2fd4:	cmp	r3, #0
+    2fd6:	blt.n	3018 <ThConditionMonitor::refreshThreadRunInterval(double)+0x58>
+    2fd8:	movs	r0, #224	@ 0xe0
+    2fda:	blx	2090 <syscall@plt>
+    2fde:	ldr	r3, [pc, #116]	@ (3054 <ThConditionMonitor::refreshThreadRunInterval(double)+0x94>)
+    2fe0:	ldr	r5, [r5, r3]
+    2fe2:	ldr	r2, [r5, #0]
+    2fe4:	clz	r4, r0
+    2fe8:	lsrs	r4, r4, #5
+    2fea:	cmp	r2, #0
+    2fec:	it	eq
+    2fee:	moveq	r4, #1
+    2ff0:	cbz	r4, 3002 <ThConditionMonitor::refreshThreadRunInterval(double)+0x42>
+    2ff2:	vpop	{d8}
+    2ff6:	pop	{r4, r5, r6, pc}
+    2ff8:	cbz	r3, 3026 <ThConditionMonitor::refreshThreadRunInterval(double)+0x66>
+    2ffa:	adds	r4, #56	@ 0x38
+    2ffc:	cmp.w	r4, #2240	@ 0x8c0
+    3000:	beq.n	2ff2 <ThConditionMonitor::refreshThreadRunInterval(double)+0x32>
+    3002:	ldr	r3, [r2, r4]
+    3004:	adds	r6, r2, r4
+    3006:	cmp	r3, r0
+    3008:	bne.n	2ff8 <ThConditionMonitor::refreshThreadRunInterval(double)+0x38>
+    300a:	blx	1ee8 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    300e:	vpop	{d8}
+    3012:	vstr	d0, [r6, #40]	@ 0x28
+    3016:	pop	{r4, r5, r6, pc}
+    3018:	blx	200c <ThConditionMonitor::open()@plt>
+    301c:	cmp	r0, #0
+    301e:	bge.n	2fd8 <ThConditionMonitor::refreshThreadRunInterval(double)+0x18>
+    3020:	vpop	{d8}
+    3024:	pop	{r4, r5, r6, pc}
+    3026:	vstr	d8, [r6, #48]	@ 0x30
+    302a:	str	r0, [r6, #0]
+    302c:	str	r3, [r6, #36]	@ 0x24
+    302e:	blx	1ee8 <ThConditionMonitor::getCurrentTimeMillis()@plt>
+    3032:	vpop	{d8}
+    3036:	movs	r0, #16
+    3038:	ldr	r1, [r5, #0]
+    303a:	add	r1, r4
+    303c:	adds	r1, #4
+    303e:	vstr	d0, [r6, #40]	@ 0x28
+    3042:	ldmia.w	sp!, {r4, r5, r6, lr}
+    3046:	b.w	203c <prctl@plt>
+    304a:	nop
+    304c:	.word	0x00011032
+    3050:	.word	0x00000118
+    3054:	.word	0x0000011c
+
+Disassembly of section .fini:
+
+00003058 <_fini>:
+    3058:	push	{r3, lr}
+    305c:	pop	{r3, pc}

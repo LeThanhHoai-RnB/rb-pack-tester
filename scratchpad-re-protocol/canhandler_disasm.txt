@@ -1,0 +1,2563 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\opt\BatteryDetect\bin\battery_detect:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00042f00 <DwinDisplay::~DwinDisplay()+0x1c>:
+   42f00:	mov	r0, r4
+   42f02:	pop	{r4, pc}
+
+00042f04 <aiocharger::CanHandler::setDebugMode(int)>:
+   42f04:	str	r1, [r0, #8]
+   42f06:	bx	lr
+
+00042f08 <aiocharger::CanHandler::getBmsTimeout()>:
+   42f08:	ldr	r0, [r0, #104]	@ 0x68
+   42f0a:	bx	lr
+
+00042f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>:
+   42f0c:	cmp	r1, #11
+   42f0e:	bhi.n	42f26 <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x1a>
+   42f10:	add.w	r1, r0, r1, lsl #2
+   42f14:	ldr	r3, [r1, #108]	@ 0x6c
+   42f16:	cmp	r3, #0
+   42f18:	ble.n	42f2c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x20>
+   42f1a:	cbz	r2, 42f22 <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)+0x16>
+   42f1c:	movs	r0, #0
+   42f1e:	str	r0, [r1, #108]	@ 0x6c
+   42f20:	bx	lr
+   42f22:	mov	r0, r2
+   42f24:	bx	lr
+   42f26:	mvn.w	r0, #2
+   42f2a:	bx	lr
+   42f2c:	mvn.w	r0, #1
+   42f30:	bx	lr
+   42f32:	nop
+
+00042f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>:
+   42f34:	cmp	r1, #11
+   42f36:	ittet	ls
+   42f38:	addls.w	r1, r0, r1, lsl #2
+   42f3c:	movls	r0, #0
+   42f3e:	movhi.w	r0, #4294967295
+   42f42:	strls	r2, [r1, #108]	@ 0x6c
+   42f44:	bx	lr
+   42f46:	nop
+
+00042f48 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)>:
+   42f48:	push	{r4}
+   42f4a:	cbz	r2, 42f80 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x38>
+   42f4c:	cmp	r2, #1
+   42f4e:	beq.n	42f9c <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x54>
+   42f50:	subs	r0, r2, #2
+   42f52:	cmp	r0, #2
+   42f54:	bhi.n	42fc8 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x80>
+   42f56:	ldr	r0, [sp, #8]
+   42f58:	cmp	r1, r0
+   42f5a:	bge.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42f5c:	cmp	r2, #2
+   42f5e:	beq.n	42ffc <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0xb4>
+   42f60:	cmp	r2, #3
+   42f62:	beq.n	42fb6 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x6e>
+   42f64:	cmp	r3, #0
+   42f66:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42f68:	ldr	r2, [sp, #4]
+   42f6a:	movs	r0, #3
+   42f6c:	lsls	r0, r3
+   42f6e:	ldrb	r1, [r2, r1]
+   42f70:	ands	r1, r0
+   42f72:	asr.w	r0, r1, r3
+   42f76:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   42f78:	movs	r0, #0
+   42f7a:	ldr.w	r4, [sp], #4
+   42f7e:	bx	lr
+   42f80:	ldr	r0, [sp, #8]
+   42f82:	adds	r3, r1, #2
+   42f84:	cmp	r0, r3
+   42f86:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42f88:	ldr	r3, [sp, #4]
+   42f8a:	ldr	r2, [sp, #4]
+   42f8c:	add	r3, r1
+   42f8e:	ldr.w	r4, [sp], #4
+   42f92:	ldrb	r0, [r3, #1]
+   42f94:	ldrb	r2, [r2, r1]
+   42f96:	orr.w	r0, r2, r0, lsl #8
+   42f9a:	bx	lr
+   42f9c:	ldr	r2, [sp, #8]
+   42f9e:	adds	r3, r1, #2
+   42fa0:	cmp	r2, r3
+   42fa2:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42fa4:	ldr	r3, [sp, #4]
+   42fa6:	ldr	r2, [sp, #4]
+   42fa8:	add	r3, r1
+   42faa:	ldrb	r0, [r3, #1]
+   42fac:	ldrb	r2, [r2, r1]
+   42fae:	orr.w	r2, r2, r0, lsl #8
+   42fb2:	sxth	r0, r2
+   42fb4:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   42fb6:	cmp	r3, #0
+   42fb8:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42fba:	ldr	r2, [sp, #4]
+   42fbc:	ldrb	r1, [r2, r1]
+   42fbe:	asr.w	r2, r1, r3
+   42fc2:	and.w	r0, r2, #1
+   42fc6:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   42fc8:	cmp	r2, #5
+   42fca:	beq.n	4301c <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0xd4>
+   42fcc:	cmp	r2, #6
+   42fce:	beq.n	43002 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0xba>
+   42fd0:	cmp	r2, #7
+   42fd2:	bne.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42fd4:	ldr	r0, [sp, #8]
+   42fd6:	adds	r2, r1, #2
+   42fd8:	cmp	r0, r2
+   42fda:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42fdc:	cmp	r3, #0
+   42fde:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   42fe0:	ldr	r2, [sp, #4]
+   42fe2:	ldr	r0, [sp, #4]
+   42fe4:	add	r2, r1
+   42fe6:	ldrb	r2, [r2, #1]
+   42fe8:	ldrb	r1, [r0, r1]
+   42fea:	movw	r0, #4095	@ 0xfff
+   42fee:	lsls	r0, r3
+   42ff0:	orr.w	r1, r1, r2, lsl #8
+   42ff4:	ands	r1, r0
+   42ff6:	asr.w	r0, r1, r3
+   42ffa:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   42ffc:	ldr	r3, [sp, #4]
+   42ffe:	ldrb	r0, [r3, r1]
+   43000:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   43002:	ldr	r2, [sp, #8]
+   43004:	cmp	r1, r2
+   43006:	bge.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   43008:	cmp	r3, #0
+   4300a:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   4300c:	ldr	r2, [sp, #4]
+   4300e:	movs	r0, #15
+   43010:	lsls	r0, r3
+   43012:	ldrb	r1, [r2, r1]
+   43014:	ands	r1, r0
+   43016:	asr.w	r0, r1, r3
+   4301a:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+   4301c:	ldr	r2, [sp, #8]
+   4301e:	adds	r3, r1, #4
+   43020:	cmp	r2, r3
+   43022:	blt.n	42f78 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x30>
+   43024:	ldr	r3, [sp, #4]
+   43026:	ldr	r2, [sp, #4]
+   43028:	add	r3, r1
+   4302a:	ldrb	r1, [r2, r1]
+   4302c:	ldrb	r2, [r3, #2]
+   4302e:	ldrb	r4, [r3, #3]
+   43030:	ldrb	r0, [r3, #1]
+   43032:	lsls	r2, r2, #16
+   43034:	orr.w	r2, r2, r4, lsl #24
+   43038:	orrs	r2, r1
+   4303a:	orr.w	r0, r2, r0, lsl #8
+   4303e:	b.n	42f7a <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)+0x32>
+
+00043040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>:
+   43040:	mov	r3, r2
+   43042:	adds	r2, #4
+   43044:	ldr.w	r3, [r3, #1540]	@ 0x604
+   43048:	b.w	2527c <aiocharger::SysDataHandle::setSysLongString(int, unsigned char const*, int)@plt>
+
+0004304c <aiocharger::CanHandler::init()>:
+   4304c:	push	{r4, r5, r6, lr}
+   4304e:	mov	r5, r0
+   43050:	add.w	r0, r0, #5152	@ 0x1420
+   43054:	movs	r2, #208	@ 0xd0
+   43056:	movs	r1, #0
+   43058:	adds	r0, #12
+   4305a:	blx	24d20 <memset@plt+0x4>
+   4305e:	add.w	r3, r5, #104	@ 0x68
+   43062:	add.w	r1, r5, #152	@ 0x98
+   43066:	movs	r2, #0
+   43068:	str.w	r2, [r3, #4]!
+   4306c:	cmp	r3, r1
+   4306e:	bne.n	43068 <aiocharger::CanHandler::init()+0x1c>
+   43070:	movw	r4, #3000	@ 0xbb8
+   43074:	movw	r6, #3018	@ 0xbca
+   43078:	mov	r1, r4
+   4307a:	movs	r2, #0
+   4307c:	adds	r4, #1
+   4307e:	mov	r0, r5
+   43080:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43084:	cmp	r4, r6
+   43086:	bne.n	43078 <aiocharger::CanHandler::init()+0x2c>
+   43088:	add.w	r6, r5, #276	@ 0x114
+   4308c:	movs	r1, #0
+   4308e:	mov.w	r2, #1544	@ 0x608
+   43092:	mov	r4, r1
+   43094:	mov	r0, r6
+   43096:	blx	24d20 <memset@plt+0x4>
+   4309a:	mov	r1, r4
+   4309c:	mov	r2, r6
+   4309e:	adds	r4, #1
+   430a0:	mov	r0, r5
+   430a2:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   430a6:	cmp	r4, #21
+   430a8:	bne.n	4309a <aiocharger::CanHandler::init()+0x4e>
+   430aa:	movs	r3, #0
+   430ac:	str.w	r3, [r5, #272]	@ 0x110
+   430b0:	str.w	r3, [r5, #264]	@ 0x108
+   430b4:	strh.w	r3, [r5, #268]	@ 0x10c
+   430b8:	pop	{r4, r5, r6, pc}
+   430ba:	nop
+
+000430bc <aiocharger::CanHandler::close()>:
+   430bc:	ldrb.w	r3, [r0, #68]	@ 0x44
+   430c0:	movs	r2, #1
+   430c2:	push	{r4, r5, r6, lr}
+   430c4:	mov	r4, r0
+   430c6:	strb.w	r2, [r0, #69]	@ 0x45
+   430ca:	cbz	r3, 430da <aiocharger::CanHandler::close()+0x1e>
+   430cc:	movs	r0, #10
+   430ce:	blx	24e5c <aiocharger::Can::sleep(int)@plt>
+   430d2:	ldrb.w	r3, [r4, #68]	@ 0x44
+   430d6:	cmp	r3, #0
+   430d8:	bne.n	430cc <aiocharger::CanHandler::close()+0x10>
+   430da:	add.w	r6, r4, #16
+   430de:	movs	r5, #0
+   430e0:	mov	r0, r4
+   430e2:	strb.w	r5, [r4, #69]	@ 0x45
+   430e6:	str	r5, [r4, #100]	@ 0x64
+   430e8:	bl	4304c <aiocharger::CanHandler::init()>
+   430ec:	mov	r0, r6
+   430ee:	blx	248d0 <pthread_mutex_lock@plt>
+   430f2:	ldr	r0, [r4, #12]
+   430f4:	cbz	r0, 43102 <aiocharger::CanHandler::close()+0x46>
+   430f6:	blx	25544 <fflush@plt>
+   430fa:	ldr	r0, [r4, #12]
+   430fc:	blx	25390 <fclose@plt+0x4>
+   43100:	str	r5, [r4, #12]
+   43102:	mov	r0, r6
+   43104:	ldmia.w	sp!, {r4, r5, r6, lr}
+   43108:	b.w	2567c <pthread_mutex_unlock@plt>
+
+0004310c <aiocharger::CanHandler::setConnectInit()>:
+   4310c:	b.w	4304c <aiocharger::CanHandler::init()>
+
+00043110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>:
+   43110:	cmp	r2, #0
+   43112:	blt.w	43250 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x140>
+   43116:	ldr.w	r3, [r0, #224]	@ 0xe0
+   4311a:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   4311e:	add.w	r4, r0, #220	@ 0xdc
+   43122:	sub	sp, #20
+   43124:	mov	r6, r0
+   43126:	cmp	r3, #0
+   43128:	beq.n	43224 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x114>
+   4312a:	mov	r9, r1
+   4312c:	mov	r0, r4
+   4312e:	ldr	r1, [r3, #16]
+   43130:	cmp	r1, r2
+   43132:	itet	ge
+   43134:	movge	r0, r3
+   43136:	ldrlt	r3, [r3, #12]
+   43138:	ldrge	r3, [r3, #8]
+   4313a:	cmp	r3, #0
+   4313c:	bne.n	4312e <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x1e>
+   4313e:	cmp	r4, r0
+   43140:	beq.n	43224 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x114>
+   43142:	ldr	r3, [r0, #16]
+   43144:	cmp	r3, r2
+   43146:	bgt.n	43224 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x114>
+   43148:	ldr	r0, [r0, #20]
+   4314a:	ldr	r1, [r0, #4]
+   4314c:	cmp	r1, #0
+   4314e:	blt.w	43256 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x146>
+   43152:	ldr.w	r3, [r6, #248]	@ 0xf8
+   43156:	add.w	r8, r6, #244	@ 0xf4
+   4315a:	cmp	r3, #0
+   4315c:	beq.n	4323a <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x12a>
+   4315e:	mov	r5, r8
+   43160:	ldr	r2, [r3, #16]
+   43162:	cmp	r1, r2
+   43164:	itet	le
+   43166:	movle	r5, r3
+   43168:	ldrgt	r3, [r3, #12]
+   4316a:	ldrle	r3, [r3, #8]
+   4316c:	cmp	r3, #0
+   4316e:	bne.n	43160 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x50>
+   43170:	cmp	r5, r8
+   43172:	beq.n	4323a <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x12a>
+   43174:	ldr	r2, [r5, #16]
+   43176:	cmp	r1, r2
+   43178:	blt.n	4323a <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x12a>
+   4317a:	ldr	r7, [r0, #8]
+   4317c:	subs	r7, r7, r1
+   4317e:	itt	pl
+   43180:	addpl.w	sl, r9, #4
+   43184:	movpl	fp, r3
+   43186:	bpl.n	431e8 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0xd8>
+   43188:	b.n	4321c <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x10c>
+   4318a:	vmov	s15, r2
+   4318e:	ldrd	r0, r1, [r4, #20]
+   43192:	vcvt.f32.s32	s14, s15
+   43196:	vmov	s15, r3
+   4319a:	mla	r2, r0, r3, r2
+   4319e:	mov	r0, r6
+   431a0:	vcvt.f32.s32	s15, s15
+   431a4:	str	r2, [sp, #12]
+   431a6:	vdiv.f32	s0, s14, s15
+   431aa:	vldr	s15, [r4, #20]
+   431ae:	vcvt.f32.s32	s15, s15
+   431b2:	vadd.f32	s0, s15, s0
+   431b6:	blx	25344 <aiocharger::SysDataHandle::setSysFloatData(int, float)@plt>
+   431ba:	ldr	r1, [r4, #0]
+   431bc:	ldr	r2, [sp, #12]
+   431be:	mov	r0, r6
+   431c0:	addw	r1, r1, #3100	@ 0xc1c
+   431c4:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   431c8:	mov	r0, r5
+   431ca:	add.w	fp, fp, #1
+   431ce:	blx	24c58 <std::_Rb_tree_increment(std::_Rb_tree_node_base*)@plt>
+   431d2:	sub.w	r3, r8, r0
+   431d6:	mov	r5, r0
+   431d8:	clz	r3, r3
+   431dc:	lsrs	r3, r3, #5
+   431de:	cmp	r7, fp
+   431e0:	it	lt
+   431e2:	orrlt.w	r3, r3, #1
+   431e6:	cbnz	r3, 4321c <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x10c>
+   431e8:	ldr	r4, [r5, #20]
+   431ea:	mov	r0, r6
+   431ec:	ldr	r1, [r4, #4]
+   431ee:	cmp	r1, #0
+   431f0:	blt.n	431c8 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0xb8>
+   431f2:	ldr.w	ip, [r9, #1540]	@ 0x604
+   431f6:	ldrd	r3, r2, [r4, #8]
+   431fa:	strd	sl, ip, [sp]
+   431fe:	bl	42f48 <aiocharger::CanHandler::getInfoData(int, int, int, unsigned char const*, int)>
+   43202:	ldr	r3, [r4, #16]
+   43204:	cmp	r3, #1
+   43206:	mov	r2, r0
+   43208:	mov	r0, r6
+   4320a:	bgt.n	4318a <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x7a>
+   4320c:	ldr	r3, [r4, #20]
+   4320e:	ldr	r1, [r4, #0]
+   43210:	add	r2, r3
+   43212:	addw	r1, r1, #3100	@ 0xc1c
+   43216:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   4321a:	b.n	431c8 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0xb8>
+   4321c:	movs	r0, #0
+   4321e:	add	sp, #20
+   43220:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   43224:	ldr	r1, [pc, #52]	@ (4325c <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x14c>)
+   43226:	movw	r2, #1462	@ 0x5b6
+   4322a:	ldr	r0, [pc, #52]	@ (43260 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x150>)
+   4322c:	add	r1, pc
+   4322e:	add	r0, pc
+   43230:	blx	24bdc <printf@plt+0x4>
+   43234:	mvn.w	r0, #1
+   43238:	b.n	4321e <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x10e>
+   4323a:	ldr	r1, [pc, #40]	@ (43264 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x154>)
+   4323c:	mov.w	r2, #1456	@ 0x5b0
+   43240:	ldr	r0, [pc, #36]	@ (43268 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x158>)
+   43242:	add	r1, pc
+   43244:	add	r0, pc
+   43246:	blx	24bdc <printf@plt+0x4>
+   4324a:	mvn.w	r0, #2
+   4324e:	b.n	4321e <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x10e>
+   43250:	mov.w	r0, #4294967295
+   43254:	bx	lr
+   43256:	mov.w	r0, #4294967295
+   4325a:	b.n	4321e <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)+0x10e>
+   4325c:	.word	0x0001338c
+   43260:	.word	0x000133a6
+   43264:	.word	0x00013376
+   43268:	.word	0x00013390
+
+0004326c <aiocharger::CanHandler::saveBmsComFile()>:
+   4326c:	ldr	r3, [pc, #104]	@ (432d8 <aiocharger::CanHandler::saveBmsComFile()+0x6c>)
+   4326e:	ldr	r2, [pc, #108]	@ (432dc <aiocharger::CanHandler::saveBmsComFile()+0x70>)
+   43270:	add	r3, pc
+   43272:	push	{r4, r5, r6, lr}
+   43274:	ldr	r6, [r3, r2]
+   43276:	ldr	r3, [r6, #0]
+   43278:	cbz	r3, 432d6 <aiocharger::CanHandler::saveBmsComFile()+0x6a>
+   4327a:	ldr	r1, [pc, #100]	@ (432e0 <aiocharger::CanHandler::saveBmsComFile()+0x74>)
+   4327c:	mov	r4, r0
+   4327e:	ldr	r0, [pc, #100]	@ (432e4 <aiocharger::CanHandler::saveBmsComFile()+0x78>)
+   43280:	add	r1, pc
+   43282:	add	r0, pc
+   43284:	blx	24dcc <fopen@plt>
+   43288:	mov	r5, r0
+   4328a:	cbz	r0, 432d6 <aiocharger::CanHandler::saveBmsComFile()+0x6a>
+   4328c:	add.w	r4, r4, #5344	@ 0x14e0
+   43290:	ldr	r0, [r6, #0]
+   43292:	adds	r4, #28
+   43294:	mov.w	r2, #1024	@ 0x400
+   43298:	mov	r1, r4
+   4329a:	blx	24c34 <Cqueue::dataTry(unsigned char*, unsigned int)@plt>
+   4329e:	subs	r1, r0, #0
+   432a0:	ble.n	432bc <aiocharger::CanHandler::saveBmsComFile()+0x50>
+   432a2:	mov	r3, r5
+   432a4:	movs	r2, #1
+   432a6:	mov	r0, r4
+   432a8:	blx	252e0 <fwrite@plt>
+   432ac:	mov	r1, r4
+   432ae:	ldr	r0, [r6, #0]
+   432b0:	mov.w	r2, #1024	@ 0x400
+   432b4:	blx	24c34 <Cqueue::dataTry(unsigned char*, unsigned int)@plt>
+   432b8:	subs	r1, r0, #0
+   432ba:	bgt.n	432a2 <aiocharger::CanHandler::saveBmsComFile()+0x36>
+   432bc:	movs	r2, #0
+   432be:	ldr	r0, [r6, #0]
+   432c0:	mov	r1, r2
+   432c2:	blx	24ba8 <Cqueue::dataOut(unsigned char*, unsigned int)@plt>
+   432c6:	mov	r0, r5
+   432c8:	blx	25544 <fflush@plt>
+   432cc:	mov	r0, r5
+   432ce:	ldmia.w	sp!, {r4, r5, r6, lr}
+   432d2:	b.w	2538c <fclose@plt>
+   432d6:	pop	{r4, r5, r6, pc}
+   432d8:	.word	0x00028d8c
+   432dc:	.word	0x000004ac
+   432e0:	.word	0x00013368
+   432e4:	.word	0x0001336a
+
+000432e8 <aiocharger::CanHandler::writeFifo(char*, int)>:
+   432e8:	ldr	r3, [pc, #20]	@ (43300 <aiocharger::CanHandler::writeFifo(char*, int)+0x18>)
+   432ea:	ldr	r0, [pc, #24]	@ (43304 <aiocharger::CanHandler::writeFifo(char*, int)+0x1c>)
+   432ec:	add	r3, pc
+   432ee:	ldr	r3, [r3, r0]
+   432f0:	ldr	r0, [r3, #0]
+   432f2:	cmp	r0, #0
+   432f4:	it	ne
+   432f6:	cmpne	r1, #0
+   432f8:	bne.n	432fc <aiocharger::CanHandler::writeFifo(char*, int)+0x14>
+   432fa:	bx	lr
+   432fc:	b.w	24a0c <Cqueue::dataIn(unsigned char*, unsigned int)@plt>
+   43300:	.word	0x00028d10
+   43304:	.word	0x000004ac
+
+00043308 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)>:
+   43308:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   4330c:	sub	sp, #76	@ 0x4c
+   4330e:	ldr	r4, [pc, #564]	@ (43544 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x23c>)
+   43310:	add	r4, pc
+   43312:	cmp	r2, #0
+   43314:	beq.w	4349c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x194>
+   43318:	add	r6, sp, #16
+   4331a:	mov	r7, r0
+   4331c:	mov	r5, r2
+   4331e:	mov	sl, r1
+   43320:	mov	r0, r6
+   43322:	movw	r8, #19923	@ 0x4dd3
+   43326:	blx	254cc <time@plt>
+   4332a:	movs	r1, #0
+   4332c:	add	r0, sp, #20
+   4332e:	movt	r8, #4194	@ 0x1062
+   43332:	blx	24994 <gettimeofday@plt>
+   43336:	ldr	r3, [sp, #24]
+   43338:	add	r1, sp, #28
+   4333a:	mov	r0, r6
+   4333c:	smull	r2, r8, r8, r3
+   43340:	asrs	r3, r3, #31
+   43342:	rsb	r8, r3, r8, asr #6
+   43346:	blx	248dc <localtime_r@plt>
+   4334a:	ldr	r3, [pc, #508]	@ (43548 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x240>)
+   4334c:	ldr	r3, [r4, r3]
+   4334e:	ldr	r3, [r3, #0]
+   43350:	cmp	r3, #0
+   43352:	beq.n	43406 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0xfe>
+   43354:	ldr	r2, [sp, #28]
+   43356:	add.w	r6, r7, #4896	@ 0x1320
+   4335a:	adds	r6, #12
+   4335c:	cmp.w	sl, #1
+   43360:	ldr	r3, [sp, #32]
+   43362:	str	r2, [sp, #0]
+   43364:	mov	r0, r6
+   43366:	ldr	r2, [sp, #36]	@ 0x24
+   43368:	str.w	r8, [sp, #4]
+   4336c:	beq.w	43522 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x21a>
+   43370:	ldr	r1, [pc, #472]	@ (4354c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x244>)
+   43372:	add	r1, pc
+   43374:	blx	253f4 <sprintf@plt>
+   43378:	mov	r0, r6
+   4337a:	blx	25320 <strlen@plt>
+   4337e:	mov	r1, r6
+   43380:	mov	r2, r0
+   43382:	mov	r0, r7
+   43384:	bl	432e8 <aiocharger::CanHandler::writeFifo(char*, int)>
+   43388:	ldr.w	r1, [r5, #1540]	@ 0x604
+   4338c:	ldrb	r2, [r5, #3]
+   4338e:	mov	r0, r6
+   43390:	ldrb	r3, [r5, #2]
+   43392:	strd	r2, r1, [sp, #4]
+   43396:	ldr	r1, [pc, #440]	@ (43550 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x248>)
+   43398:	str	r3, [sp, #0]
+   4339a:	add	r1, pc
+   4339c:	ldrb	r3, [r5, #1]
+   4339e:	ldrb	r2, [r5, #0]
+   433a0:	blx	253f4 <sprintf@plt>
+   433a4:	mov	r0, r6
+   433a6:	blx	25320 <strlen@plt>
+   433aa:	mov	r1, r6
+   433ac:	mov	r2, r0
+   433ae:	mov	r0, r7
+   433b0:	bl	432e8 <aiocharger::CanHandler::writeFifo(char*, int)>
+   433b4:	ldr.w	r3, [r5, #1540]	@ 0x604
+   433b8:	cmp	r3, #0
+   433ba:	ble.n	433f0 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0xe8>
+   433bc:	ldr.w	r9, [pc, #404]	@ 43554 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x24c>
+   433c0:	add.w	fp, r5, #3
+   433c4:	add	r9, pc
+   433c6:	mov	r1, r9
+   433c8:	mov	r4, fp
+   433ca:	mov	r0, r6
+   433cc:	ldrb.w	r2, [fp, #1]!
+   433d0:	blx	253f4 <sprintf@plt>
+   433d4:	mov	r0, r6
+   433d6:	blx	25320 <strlen@plt>
+   433da:	mov	r1, r6
+   433dc:	subs	r4, #2
+   433de:	subs	r4, r4, r5
+   433e0:	mov	r2, r0
+   433e2:	mov	r0, r7
+   433e4:	bl	432e8 <aiocharger::CanHandler::writeFifo(char*, int)>
+   433e8:	ldr.w	r3, [r5, #1540]	@ 0x604
+   433ec:	cmp	r3, r4
+   433ee:	bgt.n	433c6 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0xbe>
+   433f0:	ldr	r3, [pc, #356]	@ (43558 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x250>)
+   433f2:	mov	r1, r6
+   433f4:	movs	r2, #2
+   433f6:	mov	r0, r7
+   433f8:	add	r3, pc
+   433fa:	ldrh	r4, [r3, #0]
+   433fc:	ldrb	r3, [r3, #2]
+   433fe:	strh	r4, [r6, #0]
+   43400:	strb	r3, [r6, #2]
+   43402:	bl	432e8 <aiocharger::CanHandler::writeFifo(char*, int)>
+   43406:	ldr	r3, [r7, #8]
+   43408:	cmp	r3, #0
+   4340a:	ble.n	4349c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x194>
+   4340c:	ldr	r2, [r7, #12]
+   4340e:	cmp	r2, #0
+   43410:	beq.n	4349c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x194>
+   43412:	lsls	r2, r3, #31
+   43414:	bpl.n	43498 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x190>
+   43416:	ldr	r2, [sp, #28]
+   43418:	add.w	r4, r7, #4896	@ 0x1320
+   4341c:	adds	r4, #12
+   4341e:	cmp.w	sl, #1
+   43422:	ldr	r3, [sp, #32]
+   43424:	str	r2, [sp, #0]
+   43426:	mov	r0, r4
+   43428:	ldr	r2, [sp, #36]	@ 0x24
+   4342a:	str.w	r8, [sp, #4]
+   4342e:	beq.n	4352c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x224>
+   43430:	ldr	r1, [pc, #296]	@ (4355c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x254>)
+   43432:	add	r1, pc
+   43434:	blx	253f4 <sprintf@plt>
+   43438:	ldr	r6, [pc, #292]	@ (43560 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x258>)
+   4343a:	mov	r1, r4
+   4343c:	add	r6, pc
+   4343e:	mov	r0, r6
+   43440:	blx	24bdc <printf@plt+0x4>
+   43444:	ldr.w	r1, [r5, #1540]	@ 0x604
+   43448:	ldrb	r2, [r5, #3]
+   4344a:	mov	r0, r4
+   4344c:	ldrb	r3, [r5, #2]
+   4344e:	strd	r2, r1, [sp, #4]
+   43452:	ldr	r1, [pc, #272]	@ (43564 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x25c>)
+   43454:	str	r3, [sp, #0]
+   43456:	add	r1, pc
+   43458:	ldrb	r3, [r5, #1]
+   4345a:	ldrb	r2, [r5, #0]
+   4345c:	blx	253f4 <sprintf@plt>
+   43460:	mov	r1, r4
+   43462:	mov	r0, r6
+   43464:	blx	24bdc <printf@plt+0x4>
+   43468:	ldr.w	r3, [r5, #1540]	@ 0x604
+   4346c:	cmp	r3, #0
+   4346e:	ble.n	43490 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x188>
+   43470:	ldr	r6, [pc, #244]	@ (43568 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x260>)
+   43472:	add.w	r9, r5, #3
+   43476:	add	r6, pc
+   43478:	mov	r4, r9
+   4347a:	mov	r0, r6
+   4347c:	ldrb.w	r1, [r9, #1]!
+   43480:	subs	r4, #2
+   43482:	blx	24bdc <printf@plt+0x4>
+   43486:	ldr.w	r3, [r5, #1540]	@ 0x604
+   4348a:	subs	r4, r4, r5
+   4348c:	cmp	r3, r4
+   4348e:	bgt.n	43478 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x170>
+   43490:	movs	r0, #10
+   43492:	blx	24d10 <putchar@plt>
+   43496:	ldr	r3, [r7, #8]
+   43498:	lsls	r3, r3, #30
+   4349a:	bmi.n	434a2 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x19a>
+   4349c:	add	sp, #76	@ 0x4c
+   4349e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   434a2:	add.w	r6, r7, #16
+   434a6:	mov	r0, r6
+   434a8:	blx	248d0 <pthread_mutex_lock@plt>
+   434ac:	ldr	r2, [sp, #28]
+   434ae:	cmp.w	sl, #1
+   434b2:	ldr	r3, [sp, #32]
+   434b4:	str.w	r8, [sp, #4]
+   434b8:	str	r2, [sp, #0]
+   434ba:	ldr	r2, [sp, #36]	@ 0x24
+   434bc:	beq.n	43536 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x22e>
+   434be:	ldr	r1, [pc, #172]	@ (4356c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x264>)
+   434c0:	ldr	r0, [r7, #12]
+   434c2:	add	r1, pc
+   434c4:	blx	25380 <fprintf@plt>
+   434c8:	ldr.w	r1, [r5, #1540]	@ 0x604
+   434cc:	ldrb	r2, [r5, #3]
+   434ce:	ldrb	r3, [r5, #2]
+   434d0:	strd	r2, r1, [sp, #4]
+   434d4:	ldr	r1, [pc, #152]	@ (43570 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x268>)
+   434d6:	str	r3, [sp, #0]
+   434d8:	ldr	r0, [r7, #12]
+   434da:	add	r1, pc
+   434dc:	ldrb	r3, [r5, #1]
+   434de:	ldrb	r2, [r5, #0]
+   434e0:	blx	25380 <fprintf@plt>
+   434e4:	ldr.w	r3, [r5, #1540]	@ 0x604
+   434e8:	cmp	r3, #0
+   434ea:	ble.n	43510 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x208>
+   434ec:	ldr.w	r9, [pc, #132]	@ 43574 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x26c>
+   434f0:	add.w	r8, r5, #3
+   434f4:	add	r9, pc
+   434f6:	mov	r4, r8
+   434f8:	ldr	r0, [r7, #12]
+   434fa:	ldrb.w	r2, [r8, #1]!
+   434fe:	mov	r1, r9
+   43500:	blx	25380 <fprintf@plt>
+   43504:	subs	r4, #2
+   43506:	ldr.w	r3, [r5, #1540]	@ 0x604
+   4350a:	subs	r4, r4, r5
+   4350c:	cmp	r3, r4
+   4350e:	bgt.n	434f6 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x1ee>
+   43510:	ldr	r0, [r7, #12]
+   43512:	blx	25544 <fflush@plt>
+   43516:	mov	r0, r6
+   43518:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   4351c:	add	sp, #76	@ 0x4c
+   4351e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   43522:	ldr	r1, [pc, #84]	@ (43578 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x270>)
+   43524:	add	r1, pc
+   43526:	blx	253f4 <sprintf@plt>
+   4352a:	b.n	43378 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x70>
+   4352c:	ldr	r1, [pc, #76]	@ (4357c <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x274>)
+   4352e:	add	r1, pc
+   43530:	blx	253f4 <sprintf@plt>
+   43534:	b.n	43438 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x130>
+   43536:	ldr	r1, [pc, #72]	@ (43580 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x278>)
+   43538:	ldr	r0, [r7, #12]
+   4353a:	add	r1, pc
+   4353c:	blx	25380 <fprintf@plt>
+   43540:	b.n	434c8 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)+0x1c0>
+   43542:	nop
+   43544:	.word	0x00028cec
+   43548:	.word	0x000004ac
+   4354c:	.word	0x000132a6
+   43550:	.word	0x0001329a
+   43554:	.word	0x0001328c
+   43558:	.word	0x00012428
+   4355c:	.word	0x000131e6
+   43560:	.word	0x00011284
+   43564:	.word	0x000131de
+   43568:	.word	0x000131da
+   4356c:	.word	0x000131b2
+   43570:	.word	0x0001315a
+   43574:	.word	0x0001315c
+   43578:	.word	0x000130d8
+   4357c:	.word	0x000130ce
+   43580:	.word	0x0001311e
+
+00043584 <aiocharger::CanHandler::debugMsg(char const*)>:
+   43584:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   43588:	sub	sp, #72	@ 0x48
+   4358a:	ldr	r7, [pc, #168]	@ (43634 <aiocharger::CanHandler::debugMsg(char const*)+0xb0>)
+   4358c:	add	r7, pc
+   4358e:	cmp	r1, #0
+   43590:	beq.n	4362e <aiocharger::CanHandler::debugMsg(char const*)+0xaa>
+   43592:	add.w	r8, sp, #16
+   43596:	mov	r4, r0
+   43598:	mov	r6, r1
+   4359a:	movw	r5, #19923	@ 0x4dd3
+   4359e:	mov	r0, r8
+   435a0:	movt	r5, #4194	@ 0x1062
+   435a4:	blx	254cc <time@plt>
+   435a8:	movs	r1, #0
+   435aa:	add	r0, sp, #20
+   435ac:	blx	24994 <gettimeofday@plt>
+   435b0:	ldr	r3, [sp, #24]
+   435b2:	add	r1, sp, #28
+   435b4:	mov	r0, r8
+   435b6:	smull	r2, r5, r5, r3
+   435ba:	asrs	r3, r3, #31
+   435bc:	rsb	r5, r3, r5, asr #6
+   435c0:	blx	248dc <localtime_r@plt>
+   435c4:	ldr	r3, [pc, #112]	@ (43638 <aiocharger::CanHandler::debugMsg(char const*)+0xb4>)
+   435c6:	ldr	r3, [r7, r3]
+   435c8:	ldr	r3, [r3, #0]
+   435ca:	cbz	r3, 435f8 <aiocharger::CanHandler::debugMsg(char const*)+0x74>
+   435cc:	ldr	r3, [sp, #28]
+   435ce:	add.w	r7, r4, #4896	@ 0x1320
+   435d2:	adds	r7, #12
+   435d4:	ldr	r1, [pc, #100]	@ (4363c <aiocharger::CanHandler::debugMsg(char const*)+0xb8>)
+   435d6:	strd	r5, r6, [sp, #4]
+   435da:	add	r1, pc
+   435dc:	str	r3, [sp, #0]
+   435de:	mov	r0, r7
+   435e0:	ldrd	r3, r2, [sp, #32]
+   435e4:	blx	253f4 <sprintf@plt>
+   435e8:	mov	r0, r7
+   435ea:	blx	25320 <strlen@plt>
+   435ee:	mov	r1, r7
+   435f0:	mov	r2, r0
+   435f2:	mov	r0, r4
+   435f4:	bl	432e8 <aiocharger::CanHandler::writeFifo(char*, int)>
+   435f8:	ldr	r3, [r4, #8]
+   435fa:	lsls	r3, r3, #30
+   435fc:	bpl.n	4362e <aiocharger::CanHandler::debugMsg(char const*)+0xaa>
+   435fe:	ldr	r3, [r4, #12]
+   43600:	cbz	r3, 4362e <aiocharger::CanHandler::debugMsg(char const*)+0xaa>
+   43602:	add.w	r7, r4, #16
+   43606:	mov	r0, r7
+   43608:	blx	248d0 <pthread_mutex_lock@plt>
+   4360c:	ldr	r3, [sp, #28]
+   4360e:	ldr	r1, [pc, #48]	@ (43640 <aiocharger::CanHandler::debugMsg(char const*)+0xbc>)
+   43610:	strd	r5, r6, [sp, #4]
+   43614:	str	r3, [sp, #0]
+   43616:	add	r1, pc
+   43618:	ldrd	r3, r2, [sp, #32]
+   4361c:	ldr	r0, [r4, #12]
+   4361e:	blx	25380 <fprintf@plt>
+   43622:	ldr	r0, [r4, #12]
+   43624:	blx	25544 <fflush@plt>
+   43628:	mov	r0, r7
+   4362a:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   4362e:	add	sp, #72	@ 0x48
+   43630:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   43634:	.word	0x00028a70
+   43638:	.word	0x000004ac
+   4363c:	.word	0x000130b6
+   43640:	.word	0x0001309a
+
+00043644 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)>:
+   43644:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   43648:	mov	r7, r1
+   4364a:	movs	r1, #4
+   4364c:	mov	r5, r0
+   4364e:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43652:	ldr	r3, [r5, #80]	@ 0x50
+   43654:	cmp	r3, r0
+   43656:	bne.n	436cc <aiocharger::CanHandler::send(aiocharger::CanFrame const*)+0x88>
+   43658:	add.w	r8, r5, #44	@ 0x2c
+   4365c:	movs	r6, #3
+   4365e:	mov	r0, r8
+   43660:	blx	248d0 <pthread_mutex_lock@plt>
+   43664:	ldr	r0, [r5, #40]	@ 0x28
+   43666:	mov	r1, r7
+   43668:	blx	248a0 <aiocharger::Can::send(aiocharger::CanFrame const*)@plt>
+   4366c:	mov	r4, r0
+   4366e:	cbz	r0, 436aa <aiocharger::CanHandler::send(aiocharger::CanFrame const*)+0x66>
+   43670:	subs	r6, #1
+   43672:	bne.n	43664 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)+0x20>
+   43674:	mov	r0, r8
+   43676:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   4367a:	movw	r1, #483	@ 0x1e3
+   4367e:	mov	r0, r5
+   43680:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43684:	movw	r1, #483	@ 0x1e3
+   43688:	adds	r2, r0, #1
+   4368a:	mov	r0, r5
+   4368c:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43690:	ldr	r1, [pc, #64]	@ (436d4 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)+0x90>)
+   43692:	mov	r0, r5
+   43694:	add	r1, pc
+   43696:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   4369a:	mov	r2, r7
+   4369c:	mov	r1, r6
+   4369e:	mov	r0, r5
+   436a0:	bl	43308 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)>
+   436a4:	mov	r0, r4
+   436a6:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   436aa:	mov	r0, r8
+   436ac:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   436b0:	mov	r2, r4
+   436b2:	movw	r1, #483	@ 0x1e3
+   436b6:	mov	r0, r5
+   436b8:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   436bc:	mov	r0, r5
+   436be:	mov	r2, r7
+   436c0:	mov	r1, r4
+   436c2:	bl	43308 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)>
+   436c6:	mov	r0, r4
+   436c8:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   436cc:	mov.w	r4, #4294967295
+   436d0:	b.n	436a4 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)+0x60>
+   436d2:	nop
+   436d4:	.word	0x00013038
+
+000436d8 <aiocharger::CanHandler::dmsg(char*)>:
+   436d8:	b.w	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+
+000436dc <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)>:
+   436dc:	push	{r3, r4, r5, r6, r7, lr}
+   436de:	ldr.w	r3, [r0, #272]	@ 0x110
+   436e2:	ldrb	r5, [r1, #4]
+   436e4:	cmp	r3, r5
+   436e6:	beq.n	436ea <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0xe>
+   436e8:	pop	{r3, r4, r5, r6, r7, pc}
+   436ea:	subs	r3, r5, #1
+   436ec:	mov	r4, r0
+   436ee:	ldr.w	r7, [r0, #264]	@ 0x108
+   436f2:	adds	r2, r5, #1
+   436f4:	rsb	r3, r3, r3, lsl #3
+   436f8:	str.w	r2, [r0, #272]	@ 0x110
+   436fc:	addw	r0, r3, #1823	@ 0x71f
+   43700:	adds	r1, #5
+   43702:	add.w	ip, r3, #7
+   43706:	add	r0, r4
+   43708:	movw	r6, #1535	@ 0x5ff
+   4370c:	cmp	r3, r6
+   4370e:	ite	le
+   43710:	movle	r2, #0
+   43712:	movgt	r2, #1
+   43714:	cmp	r7, r3
+   43716:	it	le
+   43718:	orrle.w	r2, r2, #1
+   4371c:	adds	r3, #1
+   4371e:	cbnz	r2, 4372c <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x50>
+   43720:	ldrb.w	r2, [r1], #1
+   43724:	cmp	r3, ip
+   43726:	strb.w	r2, [r0, #1]!
+   4372a:	bne.n	4370c <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x30>
+   4372c:	ldrb.w	r3, [r4, #268]	@ 0x10c
+   43730:	cmp	r3, r5
+   43732:	bne.n	436e8 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0xc>
+   43734:	addw	r6, r4, #1820	@ 0x71c
+   43738:	add.w	r5, r4, #276	@ 0x114
+   4373c:	ldrb.w	r2, [r4, #269]	@ 0x10d
+   43740:	movs	r7, #0
+   43742:	mov	r1, r6
+   43744:	mov	r0, r4
+   43746:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   4374a:	mov.w	r2, #1544	@ 0x608
+   4374e:	mov	r1, r7
+   43750:	mov	r0, r5
+   43752:	blx	24d20 <memset@plt+0x4>
+   43756:	ldr.w	r3, [r4, #264]	@ 0x108
+   4375a:	ldr	r2, [r4, #88]	@ 0x58
+   4375c:	movw	r0, #60444	@ 0xec1c
+   43760:	ldr	r1, [r4, #92]	@ 0x5c
+   43762:	strb.w	r3, [r4, #281]	@ 0x119
+   43766:	asrs	r3, r3, #8
+   43768:	strb.w	r2, [r4, #279]	@ 0x117
+   4376c:	movs	r2, #255	@ 0xff
+   4376e:	strb.w	r3, [r4, #282]	@ 0x11a
+   43772:	strh.w	r2, [r4, #284]	@ 0x11c
+   43776:	ldrb.w	r3, [r4, #269]	@ 0x10d
+   4377a:	ldr.w	r2, [r4, #156]	@ 0x9c
+   4377e:	strb.w	r1, [r4, #278]	@ 0x116
+   43782:	ldrb.w	r1, [r4, #268]	@ 0x10c
+   43786:	cmp	r3, r2
+   43788:	strb.w	r3, [r4, #286]	@ 0x11e
+   4378c:	strh.w	r0, [r4, #276]	@ 0x114
+   43790:	strb.w	r1, [r4, #283]	@ 0x11b
+   43794:	mov.w	r1, #19
+   43798:	strb.w	r7, [r4, #287]	@ 0x11f
+   4379c:	strb.w	r1, [r4, #280]	@ 0x118
+   437a0:	mov.w	r1, #8
+   437a4:	str.w	r1, [r4, #1816]	@ 0x718
+   437a8:	beq.n	43836 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x15a>
+   437aa:	ldr.w	r2, [r4, #160]	@ 0xa0
+   437ae:	cmp	r3, r2
+   437b0:	beq.n	437fc <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x120>
+   437b2:	ldr.w	r2, [r4, #172]	@ 0xac
+   437b6:	cmp	r3, r2
+   437b8:	beq.n	4386a <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x18e>
+   437ba:	ldr.w	r2, [r4, #204]	@ 0xcc
+   437be:	cmp	r3, r2
+   437c0:	beq.n	438ac <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x1d0>
+   437c2:	ldr.w	r2, [r4, #180]	@ 0xb4
+   437c6:	cmp	r3, r2
+   437c8:	beq.w	438d0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x1f4>
+   437cc:	ldr.w	r2, [r4, #184]	@ 0xb8
+   437d0:	cmp	r3, r2
+   437d2:	beq.w	438e8 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x20c>
+   437d6:	ldr.w	r2, [r4, #188]	@ 0xbc
+   437da:	cmp	r3, r2
+   437dc:	beq.w	43900 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x224>
+   437e0:	movs	r3, #0
+   437e2:	mov	r1, r5
+   437e4:	movs	r2, #1
+   437e6:	mov	r0, r4
+   437e8:	str.w	r2, [r4, #272]	@ 0x110
+   437ec:	str.w	r3, [r4, #264]	@ 0x108
+   437f0:	strh.w	r3, [r4, #268]	@ 0x10c
+   437f4:	ldmia.w	sp!, {r3, r4, r5, r6, r7, lr}
+   437f8:	b.w	43644 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)>
+   437fc:	movw	r1, #3002	@ 0xbba
+   43800:	mov	r0, r4
+   43802:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43806:	cmp	r0, #0
+   43808:	beq.w	43918 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x23c>
+   4380c:	movs	r2, #1
+   4380e:	movs	r1, #4
+   43810:	mov	r0, r4
+   43812:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43816:	movs	r2, #1
+   43818:	movw	r1, #3002	@ 0xbba
+   4381c:	mov	r0, r4
+   4381e:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43822:	add.w	r0, r4, #5280	@ 0x14a0
+   43826:	ldr.w	r2, [r4, #3360]	@ 0xd20
+   4382a:	add.w	r1, r4, #1824	@ 0x720
+   4382e:	adds	r0, #12
+   43830:	blx	252f0 <memcpy@plt+0x4>
+   43834:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   43836:	movs	r2, #1
+   43838:	movs	r1, #3
+   4383a:	mov	r0, r4
+   4383c:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43840:	movs	r2, #1
+   43842:	movw	r1, #3000	@ 0xbb8
+   43846:	mov	r0, r4
+   43848:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   4384c:	mov	r2, r6
+   4384e:	mov	r1, r7
+   43850:	mov	r0, r4
+   43852:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43856:	add.w	r0, r4, #5152	@ 0x1420
+   4385a:	ldr.w	r2, [r4, #3360]	@ 0xd20
+   4385e:	add.w	r1, r4, #1824	@ 0x720
+   43862:	adds	r0, #12
+   43864:	blx	252f0 <memcpy@plt+0x4>
+   43868:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   4386a:	movw	r1, #3005	@ 0xbbd
+   4386e:	mov	r0, r4
+   43870:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43874:	cmp	r0, #0
+   43876:	beq.n	43924 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x248>
+   43878:	movs	r2, #1
+   4387a:	movs	r1, #6
+   4387c:	mov	r0, r4
+   4387e:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43882:	movs	r2, #1
+   43884:	movw	r1, #3005	@ 0xbbd
+   43888:	mov	r0, r4
+   4388a:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   4388e:	mov	r2, r6
+   43890:	movs	r1, #5
+   43892:	mov	r0, r4
+   43894:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43898:	add.w	r0, r4, #5312	@ 0x14c0
+   4389c:	ldr.w	r2, [r4, #3360]	@ 0xd20
+   438a0:	add.w	r1, r4, #1824	@ 0x720
+   438a4:	adds	r0, #12
+   438a6:	blx	252f0 <memcpy@plt+0x4>
+   438aa:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   438ac:	mov	r2, r6
+   438ae:	movs	r1, #4
+   438b0:	mov	r0, r4
+   438b2:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   438b6:	movs	r2, #1
+   438b8:	movw	r1, #3001	@ 0xbb9
+   438bc:	mov	r0, r4
+   438be:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   438c2:	movs	r2, #1
+   438c4:	movw	r1, #9015	@ 0x2337
+   438c8:	mov	r0, r4
+   438ca:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   438ce:	b.n	43898 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x1bc>
+   438d0:	mov	r2, r6
+   438d2:	movs	r1, #1
+   438d4:	mov	r0, r4
+   438d6:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   438da:	movs	r2, #1
+   438dc:	movw	r1, #3007	@ 0xbbf
+   438e0:	mov	r0, r4
+   438e2:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   438e6:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   438e8:	mov	r2, r6
+   438ea:	movs	r1, #2
+   438ec:	mov	r0, r4
+   438ee:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   438f2:	movs	r2, #1
+   438f4:	mov.w	r1, #3008	@ 0xbc0
+   438f8:	mov	r0, r4
+   438fa:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   438fe:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   43900:	mov	r2, r6
+   43902:	movs	r1, #3
+   43904:	mov	r0, r4
+   43906:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   4390a:	movs	r2, #1
+   4390c:	movw	r1, #3009	@ 0xbc1
+   43910:	mov	r0, r4
+   43912:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43916:	b.n	437e0 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x104>
+   43918:	ldr	r1, [pc, #20]	@ (43930 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x254>)
+   4391a:	mov	r0, r4
+   4391c:	add	r1, pc
+   4391e:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   43922:	b.n	4380c <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x130>
+   43924:	ldr	r1, [pc, #12]	@ (43934 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x258>)
+   43926:	mov	r0, r4
+   43928:	add	r1, pc
+   4392a:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   4392e:	b.n	43878 <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)+0x19c>
+   43930:	.word	0x00012dbc
+   43934:	.word	0x00012dec
+
+00043938 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)>:
+   43938:	cbz	r1, 4398a <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x52>
+   4393a:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   4393e:	mov	r5, r1
+   43940:	vpush	{d8}
+   43944:	mov.w	r1, #474	@ 0x1da
+   43948:	mov	r4, r0
+   4394a:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   4394e:	mov.w	r1, #474	@ 0x1da
+   43952:	adds	r2, r0, #1
+   43954:	mov	r0, r4
+   43956:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   4395a:	ldrb	r3, [r5, #2]
+   4395c:	ldrb.w	r2, [r4, #88]	@ 0x58
+   43960:	cmp	r2, r3
+   43962:	it	ne
+   43964:	cmpne	r3, #255	@ 0xff
+   43966:	bne.n	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43968:	movs	r1, #1
+   4396a:	mov	r0, r4
+   4396c:	blx	2494c <aiocharger::SysDataHandle::getSysFlagData(int)@plt>
+   43970:	movw	r3, #3000	@ 0xbb8
+   43974:	cmp	r0, r3
+   43976:	beq.n	43a3a <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x102>
+   43978:	ldrb	r2, [r5, #3]
+   4397a:	ldrb.w	r3, [r4, #92]	@ 0x5c
+   4397e:	cmp	r2, r3
+   43980:	beq.n	4398c <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x54>
+   43982:	vpop	{d8}
+   43986:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   4398a:	bx	lr
+   4398c:	ldrb	r2, [r5, #1]
+   4398e:	ldr.w	r3, [r4, #168]	@ 0xa8
+   43992:	cmp	r2, r3
+   43994:	beq.w	43b8a <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x252>
+   43998:	ldr.w	r3, [r4, #208]	@ 0xd0
+   4399c:	cmp	r2, r3
+   4399e:	beq.w	43aca <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x192>
+   439a2:	ldr.w	r3, [r4, #172]	@ 0xac
+   439a6:	cmp	r2, r3
+   439a8:	beq.w	43ca8 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x370>
+   439ac:	ldr.w	r3, [r4, #176]	@ 0xb0
+   439b0:	cmp	r2, r3
+   439b2:	beq.w	43cec <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x3b4>
+   439b6:	ldr.w	r3, [r4, #192]	@ 0xc0
+   439ba:	cmp	r2, r3
+   439bc:	beq.w	43b1e <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1e6>
+   439c0:	ldr.w	r3, [r4, #200]	@ 0xc8
+   439c4:	cmp	r2, r3
+   439c6:	beq.w	43d28 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x3f0>
+   439ca:	ldr.w	r3, [r4, #196]	@ 0xc4
+   439ce:	cmp	r2, r3
+   439d0:	beq.w	43d64 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x42c>
+   439d4:	cmp	r2, #39	@ 0x27
+   439d6:	beq.w	43dc0 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x488>
+   439da:	ldr.w	r3, [r4, #160]	@ 0xa0
+   439de:	cmp	r2, r3
+   439e0:	beq.w	43de6 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4ae>
+   439e4:	ldr.w	r3, [r4, #164]	@ 0xa4
+   439e8:	cmp	r2, r3
+   439ea:	beq.w	43e24 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4ec>
+   439ee:	ldr.w	r3, [r4, #180]	@ 0xb4
+   439f2:	cmp	r2, r3
+   439f4:	beq.w	43e48 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x510>
+   439f8:	ldr.w	r3, [r4, #184]	@ 0xb8
+   439fc:	cmp	r2, r3
+   439fe:	beq.w	43e76 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x53e>
+   43a02:	ldr.w	r3, [r4, #188]	@ 0xbc
+   43a06:	cmp	r2, r3
+   43a08:	beq.w	43e98 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x560>
+   43a0c:	cmp	r2, #236	@ 0xec
+   43a0e:	beq.w	43eec <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5b4>
+   43a12:	cmp	r2, #235	@ 0xeb
+   43a14:	bne.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43a16:	movs	r1, #1
+   43a18:	mov	r0, r4
+   43a1a:	blx	2494c <aiocharger::SysDataHandle::getSysFlagData(int)@plt>
+   43a1e:	movw	r3, #3000	@ 0xbb8
+   43a22:	cmp	r0, r3
+   43a24:	bne.n	43a2e <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0xf6>
+   43a26:	ldr	r3, [r4, #80]	@ 0x50
+   43a28:	cmp	r3, #1
+   43a2a:	beq.w	44028 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x6f0>
+   43a2e:	mov	r1, r5
+   43a30:	mov	r0, r4
+   43a32:	bl	436dc <aiocharger::CanHandler::handleExFrame(aiocharger::CanFrame const*)>
+   43a36:	ldrb	r2, [r5, #1]
+   43a38:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43a3a:	ldr	r3, [r4, #80]	@ 0x50
+   43a3c:	cmp	r3, #1
+   43a3e:	bne.n	43978 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x40>
+   43a40:	ldrb	r2, [r5, #1]
+   43a42:	ldr.w	r3, [r4, #156]	@ 0x9c
+   43a46:	cmp	r2, r3
+   43a48:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a4c:	ldr.w	r3, [r4, #160]	@ 0xa0
+   43a50:	cmp	r2, r3
+   43a52:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a56:	ldr.w	r3, [r4, #168]	@ 0xa8
+   43a5a:	cmp	r2, r3
+   43a5c:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a60:	ldr.w	r3, [r4, #172]	@ 0xac
+   43a64:	cmp	r2, r3
+   43a66:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a6a:	ldr.w	r3, [r4, #176]	@ 0xb0
+   43a6e:	cmp	r2, r3
+   43a70:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a74:	ldr.w	r1, [r4, #180]	@ 0xb4
+   43a78:	cmp	r2, r1
+   43a7a:	beq.w	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a7e:	ldr.w	r1, [r4, #184]	@ 0xb8
+   43a82:	cmp	r2, r1
+   43a84:	beq.n	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a86:	ldr.w	r1, [r4, #188]	@ 0xbc
+   43a8a:	cmp	r2, r1
+   43a8c:	beq.n	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a8e:	ldr.w	r1, [r4, #196]	@ 0xc4
+   43a92:	cmp	r2, r1
+   43a94:	beq.n	43b80 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x248>
+   43a96:	ldr.w	r1, [r4, #164]	@ 0xa4
+   43a9a:	cmp	r2, r1
+   43a9c:	beq.w	43fac <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x674>
+   43aa0:	ldr.w	r1, [r4, #192]	@ 0xc0
+   43aa4:	cmp	r2, r1
+   43aa6:	beq.w	43fac <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x674>
+   43aaa:	ldr.w	r1, [r4, #200]	@ 0xc8
+   43aae:	cmp	r2, r1
+   43ab0:	beq.w	4401e <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x6e6>
+   43ab4:	ldrb	r0, [r5, #3]
+   43ab6:	ldrb.w	r1, [r4, #92]	@ 0x5c
+   43aba:	cmp	r0, r1
+   43abc:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43ac0:	ldr.w	r1, [r4, #208]	@ 0xd0
+   43ac4:	cmp	r2, r1
+   43ac6:	bne.w	439b0 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x78>
+   43aca:	mov	r1, r5
+   43acc:	mov	r0, r4
+   43ace:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43ad2:	movs	r2, #1
+   43ad4:	movs	r1, #2
+   43ad6:	mov	r0, r4
+   43ad8:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43adc:	movs	r2, #1
+   43ade:	movw	r1, #3016	@ 0xbc8
+   43ae2:	mov	r0, r4
+   43ae4:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43ae8:	ldrb	r2, [r5, #1]
+   43aea:	adds	r2, #21
+   43aec:	uxtb	r2, r2
+   43aee:	cmp	r2, #1
+   43af0:	bls.n	43b02 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1ca>
+   43af2:	add.w	r2, r4, #5152	@ 0x1420
+   43af6:	movs	r3, #208	@ 0xd0
+   43af8:	adds	r2, #12
+   43afa:	movs	r1, #19
+   43afc:	mov	r0, r4
+   43afe:	blx	25280 <aiocharger::SysDataHandle::setSysLongString(int, unsigned char const*, int)@plt+0x4>
+   43b02:	ldrb.w	r5, [r4, #269]	@ 0x10d
+   43b06:	cmp	r5, #0
+   43b08:	beq.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43b0c:	ldr	r6, [r4, #96]	@ 0x60
+   43b0e:	cmp	r6, #0
+   43b10:	beq.w	43c3e <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x306>
+   43b14:	itt	gt
+   43b16:	addgt.w	r6, r6, #4294967295
+   43b1a:	strgt	r6, [r4, #96]	@ 0x60
+   43b1c:	b.n	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43b1e:	ldr	r0, [pc, #948]	@ (43ed4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x59c>)
+   43b20:	add	r0, pc
+   43b22:	blx	24c40 <puts@plt>
+   43b26:	movw	r1, #3010	@ 0xbc2
+   43b2a:	mov	r0, r4
+   43b2c:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43b30:	cmp	r0, #0
+   43b32:	beq.w	43e18 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4e0>
+   43b36:	ldr.w	r2, [r4, #192]	@ 0xc0
+   43b3a:	mov	r1, r5
+   43b3c:	mov	r0, r4
+   43b3e:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43b42:	movs	r2, #1
+   43b44:	movs	r1, #9
+   43b46:	mov	r0, r4
+   43b48:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43b4c:	movs	r2, #1
+   43b4e:	movw	r1, #3010	@ 0xbc2
+   43b52:	mov	r0, r4
+   43b54:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43b58:	add.w	r0, r4, #5344	@ 0x14e0
+   43b5c:	ldr.w	r2, [r5, #1540]	@ 0x604
+   43b60:	adds	r1, r5, #4
+   43b62:	adds	r0, #4
+   43b64:	blx	252f0 <memcpy@plt+0x4>
+   43b68:	movs	r2, #0
+   43b6a:	movs	r1, #9
+   43b6c:	mov	r0, r4
+   43b6e:	bl	42f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>
+   43b72:	mov	r1, r0
+   43b74:	ldr	r0, [pc, #864]	@ (43ed8 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5a0>)
+   43b76:	add	r0, pc
+   43b78:	blx	24bdc <printf@plt+0x4>
+   43b7c:	ldrb	r2, [r5, #1]
+   43b7e:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43b80:	ldrb	r3, [r5, #0]
+   43b82:	cmp	r3, #24
+   43b84:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43b88:	b.n	43978 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x40>
+   43b8a:	mov	r1, r5
+   43b8c:	mov	r0, r4
+   43b8e:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43b92:	cmp	r0, #0
+   43b94:	beq.n	43c24 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x2ec>
+   43b96:	ldrh	r2, [r5, #4]
+   43b98:	vmov.f32	s14, #36	@ 0x41200000  10.0
+   43b9c:	ldrh	r6, [r5, #6]
+   43b9e:	ldr	r3, [r4, #80]	@ 0x50
+   43ba0:	vmov	s15, r2
+   43ba4:	cmp	r3, #1
+   43ba6:	vcvt.f32.s32	s13, s15
+   43baa:	vmov	s15, r6
+   43bae:	vdiv.f32	s16, s13, s14
+   43bb2:	vcvt.f32.s32	s15, s15
+   43bb6:	beq.w	43dd8 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a0>
+   43bba:	cmp	r3, #2
+   43bbc:	itett	eq
+   43bbe:	vldreq	s13, [pc, #776]	@ 43ec8 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x590>
+   43bc2:	vldrne	s17, [pc, #776]	@ 43ecc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x594>
+   43bc6:	vsubeq.f32	s15, s15, s13
+   43bca:	vdiveq.f32	s17, s15, s14
+   43bce:	it	ne
+   43bd0:	vmovne.f32	s16, s17
+   43bd4:	movw	r1, #3141	@ 0xc45
+   43bd8:	mov	r0, r4
+   43bda:	ldrb	r7, [r5, #8]
+   43bdc:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43be0:	mov	r2, r6
+   43be2:	movw	r1, #3142	@ 0xc46
+   43be6:	mov	r0, r4
+   43be8:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43bec:	vmov.f32	s0, s16
+   43bf0:	movw	r1, #7000	@ 0x1b58
+   43bf4:	mov	r0, r4
+   43bf6:	blx	25344 <aiocharger::SysDataHandle::setSysFloatData(int, float)@plt>
+   43bfa:	movw	r1, #7001	@ 0x1b59
+   43bfe:	mov	r0, r4
+   43c00:	vmov.f32	s0, s17
+   43c04:	blx	25344 <aiocharger::SysDataHandle::setSysFloatData(int, float)@plt>
+   43c08:	mov	r2, r7
+   43c0a:	movw	r1, #3143	@ 0xc47
+   43c0e:	mov	r0, r4
+   43c10:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43c14:	add.w	r0, r4, #5312	@ 0x14c0
+   43c18:	ldr.w	r2, [r5, #1540]	@ 0x604
+   43c1c:	adds	r0, #4
+   43c1e:	adds	r1, r5, #4
+   43c20:	blx	252f0 <memcpy@plt+0x4>
+   43c24:	movs	r2, #1
+   43c26:	movs	r1, #7
+   43c28:	mov	r0, r4
+   43c2a:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43c2e:	movs	r2, #1
+   43c30:	movw	r1, #3004	@ 0xbbc
+   43c34:	mov	r0, r4
+   43c36:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43c3a:	ldrb	r2, [r5, #1]
+   43c3c:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43c3e:	add.w	r8, r4, #276	@ 0x114
+   43c42:	movs	r3, #100	@ 0x64
+   43c44:	mov	r1, r6
+   43c46:	str	r3, [r4, #96]	@ 0x60
+   43c48:	mov.w	r2, #1544	@ 0x608
+   43c4c:	mov	r0, r8
+   43c4e:	blx	24d20 <memset@plt+0x4>
+   43c52:	ldrb.w	r7, [r4, #272]	@ 0x110
+   43c56:	ldr	r0, [r4, #92]	@ 0x5c
+   43c58:	movw	ip, #60444	@ 0xec1c
+   43c5c:	ldrb.w	r3, [r4, #268]	@ 0x10c
+   43c60:	mov	r1, r8
+   43c62:	ldr	r2, [r4, #88]	@ 0x58
+   43c64:	adds	r3, #1
+   43c66:	strb.w	r5, [r4, #286]	@ 0x11e
+   43c6a:	subs	r3, r3, r7
+   43c6c:	strb.w	r6, [r4, #287]	@ 0x11f
+   43c70:	strb.w	r3, [r4, #281]	@ 0x119
+   43c74:	movs	r6, #17
+   43c76:	strb.w	r0, [r4, #278]	@ 0x116
+   43c7a:	movs	r3, #255	@ 0xff
+   43c7c:	strb.w	r7, [r4, #282]	@ 0x11a
+   43c80:	movs	r5, #8
+   43c82:	strb.w	r2, [r4, #279]	@ 0x117
+   43c86:	mov	r0, r4
+   43c88:	strh.w	ip, [r4, #276]	@ 0x114
+   43c8c:	strb.w	r6, [r4, #280]	@ 0x118
+   43c90:	strb.w	r3, [r4, #283]	@ 0x11b
+   43c94:	strh.w	r3, [r4, #284]	@ 0x11c
+   43c98:	vpop	{d8}
+   43c9c:	str.w	r5, [r4, #1816]	@ 0x718
+   43ca0:	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   43ca4:	b.w	43644 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)>
+   43ca8:	movw	r1, #3005	@ 0xbbd
+   43cac:	mov	r0, r4
+   43cae:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   43cb2:	cmp	r0, #0
+   43cb4:	beq.n	43db4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x47c>
+   43cb6:	ldr.w	r2, [r4, #172]	@ 0xac
+   43cba:	mov	r1, r5
+   43cbc:	mov	r0, r4
+   43cbe:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43cc2:	movs	r2, #1
+   43cc4:	movs	r1, #6
+   43cc6:	mov	r0, r4
+   43cc8:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43ccc:	movs	r2, #1
+   43cce:	movw	r1, #3005	@ 0xbbd
+   43cd2:	mov	r0, r4
+   43cd4:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43cd8:	add.w	r0, r4, #5312	@ 0x14c0
+   43cdc:	ldr.w	r2, [r5, #1540]	@ 0x604
+   43ce0:	adds	r0, #12
+   43ce2:	adds	r1, r5, #4
+   43ce4:	blx	252f0 <memcpy@plt+0x4>
+   43ce8:	ldrb	r2, [r5, #1]
+   43cea:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43cec:	mov	r1, r5
+   43cee:	mov	r0, r4
+   43cf0:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43cf4:	mov	r2, r5
+   43cf6:	movs	r1, #6
+   43cf8:	mov	r0, r4
+   43cfa:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43cfe:	movs	r2, #1
+   43d00:	movs	r1, #8
+   43d02:	mov	r0, r4
+   43d04:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43d08:	movs	r2, #1
+   43d0a:	movw	r1, #3006	@ 0xbbe
+   43d0e:	mov	r0, r4
+   43d10:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43d14:	add.w	r0, r4, #5312	@ 0x14c0
+   43d18:	ldr.w	r2, [r5, #1540]	@ 0x604
+   43d1c:	adds	r0, #28
+   43d1e:	adds	r1, r5, #4
+   43d20:	blx	252f0 <memcpy@plt+0x4>
+   43d24:	ldrb	r2, [r5, #1]
+   43d26:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43d28:	mov	r1, r5
+   43d2a:	mov	r0, r4
+   43d2c:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43d30:	mov	r2, r5
+   43d32:	movs	r1, #7
+   43d34:	mov	r0, r4
+   43d36:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43d3a:	movs	r2, #1
+   43d3c:	movs	r1, #0
+   43d3e:	mov	r0, r4
+   43d40:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43d44:	movs	r2, #1
+   43d46:	movw	r1, #3012	@ 0xbc4
+   43d4a:	mov	r0, r4
+   43d4c:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43d50:	add.w	r0, r4, #5344	@ 0x14e0
+   43d54:	ldr.w	r2, [r5, #1540]	@ 0x604
+   43d58:	adds	r0, #20
+   43d5a:	adds	r1, r5, #4
+   43d5c:	blx	252f0 <memcpy@plt+0x4>
+   43d60:	ldrb	r2, [r5, #1]
+   43d62:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43d64:	movs	r2, #1
+   43d66:	movs	r1, #9
+   43d68:	mov	r0, r4
+   43d6a:	bl	42f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>
+   43d6e:	movs	r2, #1
+   43d70:	movs	r1, #10
+   43d72:	mov	r6, r0
+   43d74:	mov	r0, r4
+   43d76:	bl	42f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>
+   43d7a:	cmp	r6, #1
+   43d7c:	it	eq
+   43d7e:	cmpeq	r0, #0
+   43d80:	beq.n	43e6a <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x532>
+   43d82:	ldr.w	r2, [r4, #196]	@ 0xc4
+   43d86:	mov	r1, r5
+   43d88:	mov	r0, r4
+   43d8a:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43d8e:	mov	r2, r5
+   43d90:	movs	r1, #8
+   43d92:	mov	r0, r4
+   43d94:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43d98:	movs	r2, #1
+   43d9a:	movs	r1, #10
+   43d9c:	mov	r0, r4
+   43d9e:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43da2:	movs	r2, #1
+   43da4:	movw	r1, #3011	@ 0xbc3
+   43da8:	mov	r0, r4
+   43daa:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43dae:	add.w	r0, r4, #5344	@ 0x14e0
+   43db2:	b.n	43cdc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x3a4>
+   43db4:	ldr	r1, [pc, #292]	@ (43edc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5a4>)
+   43db6:	mov	r0, r4
+   43db8:	add	r1, pc
+   43dba:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   43dbe:	b.n	43cb6 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x37e>
+   43dc0:	movs	r2, #1
+   43dc2:	movs	r1, #11
+   43dc4:	mov	r0, r4
+   43dc6:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43dca:	ldrh	r2, [r5, #4]
+   43dcc:	movs	r1, #240	@ 0xf0
+   43dce:	mov	r0, r4
+   43dd0:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43dd4:	ldrb	r2, [r5, #1]
+   43dd6:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43dd8:	vldr	s13, [pc, #244]	@ 43ed0 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x598>
+   43ddc:	vsub.f32	s15, s15, s13
+   43de0:	vdiv.f32	s17, s15, s14
+   43de4:	b.n	43bd4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x29c>
+   43de6:	mov	r1, r5
+   43de8:	mov	r0, r4
+   43dea:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43dee:	movs	r2, #0
+   43df0:	movs	r1, #4
+   43df2:	mov	r0, r4
+   43df4:	bl	42f0c <aiocharger::CanHandler::getBmsMessageInfo(unsigned int, int)>
+   43df8:	cmp	r0, #0
+   43dfa:	beq.n	43eba <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x582>
+   43dfc:	movs	r2, #1
+   43dfe:	movs	r1, #4
+   43e00:	mov	r0, r4
+   43e02:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43e06:	movs	r2, #1
+   43e08:	movw	r1, #3002	@ 0xbba
+   43e0c:	mov	r0, r4
+   43e0e:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43e12:	add.w	r0, r4, #5280	@ 0x14a0
+   43e16:	b.n	43cdc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x3a4>
+   43e18:	ldr	r1, [pc, #196]	@ (43ee0 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5a8>)
+   43e1a:	mov	r0, r4
+   43e1c:	add	r1, pc
+   43e1e:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   43e22:	b.n	43b36 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1fe>
+   43e24:	mov	r1, r5
+   43e26:	mov	r0, r4
+   43e28:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43e2c:	movs	r2, #1
+   43e2e:	movs	r1, #5
+   43e30:	mov	r0, r4
+   43e32:	bl	42f34 <aiocharger::CanHandler::setBmsMessageInfo(unsigned int, int)>
+   43e36:	movs	r2, #1
+   43e38:	movw	r1, #3003	@ 0xbbb
+   43e3c:	mov	r0, r4
+   43e3e:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43e42:	add.w	r0, r4, #5280	@ 0x14a0
+   43e46:	b.n	43d18 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x3e0>
+   43e48:	mov	r1, r5
+   43e4a:	mov	r0, r4
+   43e4c:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43e50:	mov	r2, r5
+   43e52:	movs	r1, #1
+   43e54:	mov	r0, r4
+   43e56:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43e5a:	movs	r2, #1
+   43e5c:	movw	r1, #3007	@ 0xbbf
+   43e60:	mov	r0, r4
+   43e62:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43e66:	ldrb	r2, [r5, #1]
+   43e68:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43e6a:	ldr	r1, [pc, #120]	@ (43ee4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5ac>)
+   43e6c:	mov	r0, r4
+   43e6e:	add	r1, pc
+   43e70:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   43e74:	b.n	43d82 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x44a>
+   43e76:	mov	r1, r5
+   43e78:	mov	r0, r4
+   43e7a:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43e7e:	mov	r2, r5
+   43e80:	movs	r1, #2
+   43e82:	mov	r0, r4
+   43e84:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43e88:	movs	r2, #1
+   43e8a:	mov.w	r1, #3008	@ 0xbc0
+   43e8e:	mov	r0, r4
+   43e90:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43e94:	ldrb	r2, [r5, #1]
+   43e96:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43e98:	mov	r1, r5
+   43e9a:	mov	r0, r4
+   43e9c:	bl	43110 <aiocharger::CanHandler::canDatadeal(aiocharger::CanFrame const*, int)>
+   43ea0:	mov	r2, r5
+   43ea2:	movs	r1, #3
+   43ea4:	mov	r0, r4
+   43ea6:	bl	43040 <aiocharger::CanHandler::setSysCanFrame(int, aiocharger::CanFrame const*)>
+   43eaa:	movs	r2, #1
+   43eac:	movw	r1, #3009	@ 0xbc1
+   43eb0:	mov	r0, r4
+   43eb2:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   43eb6:	ldrb	r2, [r5, #1]
+   43eb8:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43eba:	ldr	r1, [pc, #44]	@ (43ee8 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5b0>)
+   43ebc:	mov	r0, r4
+   43ebe:	add	r1, pc
+   43ec0:	bl	43584 <aiocharger::CanHandler::debugMsg(char const*)>
+   43ec4:	b.n	43dfc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4c4>
+   43ec6:	nop
+   43ec8:	.word	0x45fa0000
+   43ecc:	.word	0x00000000
+   43ed0:	.word	0x457a0000
+   43ed4:	.word	0x00012c30
+   43ed8:	.word	0x00010bbe
+   43edc:	.word	0x0001295c
+   43ee0:	.word	0x00012958
+   43ee4:	.word	0x00012946
+   43ee8:	.word	0x0001281a
+   43eec:	movs	r1, #1
+   43eee:	mov	r0, r4
+   43ef0:	blx	2494c <aiocharger::SysDataHandle::getSysFlagData(int)@plt>
+   43ef4:	movw	r3, #3000	@ 0xbb8
+   43ef8:	cmp	r0, r3
+   43efa:	beq.n	43fb6 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x67e>
+   43efc:	ldrb	r3, [r5, #4]
+   43efe:	cmp	r3, #16
+   43f00:	bne.w	43a36 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0xfe>
+   43f04:	ldrb.w	r7, [r4, #269]	@ 0x10d
+   43f08:	cmp	r7, #0
+   43f0a:	bne.n	43fc6 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x68e>
+   43f0c:	add.w	r6, r4, #276	@ 0x114
+   43f10:	ldrh.w	r3, [r5, #5]
+   43f14:	mov.w	r2, #1544	@ 0x608
+   43f18:	movs	r1, #0
+   43f1a:	mov	r0, r6
+   43f1c:	str.w	r3, [r4, #264]	@ 0x108
+   43f20:	ldrb	r7, [r5, #7]
+   43f22:	strb.w	r7, [r4, #268]	@ 0x10c
+   43f26:	ldrb.w	r8, [r5, #10]
+   43f2a:	strb.w	r8, [r4, #269]	@ 0x10d
+   43f2e:	blx	24d20 <memset@plt+0x4>
+   43f32:	ldrd	r3, r2, [r4, #88]	@ 0x58
+   43f36:	movs	r0, #17
+   43f38:	mov	r1, r6
+   43f3a:	strb.w	r0, [r4, #280]	@ 0x118
+   43f3e:	movw	r6, #65281	@ 0xff01
+   43f42:	movs	r0, #8
+   43f44:	strb.w	r2, [r4, #278]	@ 0x116
+   43f48:	strb.w	r3, [r4, #279]	@ 0x117
+   43f4c:	movs	r2, #255	@ 0xff
+   43f4e:	movs	r3, #0
+   43f50:	strh.w	r6, [r4, #282]	@ 0x11a
+   43f54:	strh.w	r2, [r4, #284]	@ 0x11c
+   43f58:	movs	r6, #1
+   43f5a:	movw	r2, #60444	@ 0xec1c
+   43f5e:	strb.w	r3, [r4, #287]	@ 0x11f
+   43f62:	str.w	r0, [r4, #1816]	@ 0x718
+   43f66:	movs	r3, #100	@ 0x64
+   43f68:	mov	r0, r4
+   43f6a:	strb.w	r8, [r4, #286]	@ 0x11e
+   43f6e:	strb.w	r7, [r4, #281]	@ 0x119
+   43f72:	str.w	r6, [r4, #272]	@ 0x110
+   43f76:	strh.w	r2, [r4, #276]	@ 0x114
+   43f7a:	str	r3, [r4, #96]	@ 0x60
+   43f7c:	bl	43644 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)>
+   43f80:	cmp	r0, #0
+   43f82:	bne.w	43a36 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0xfe>
+   43f86:	ldrd	r0, r1, [r4, #88]	@ 0x58
+   43f8a:	movs	r3, #28
+   43f8c:	ldr.w	r2, [r4, #264]	@ 0x108
+   43f90:	ldrb.w	r6, [r4, #269]	@ 0x10d
+   43f94:	strb.w	r0, [r4, #1822]	@ 0x71e
+   43f98:	strb.w	r1, [r4, #1823]	@ 0x71f
+   43f9c:	strb.w	r6, [r4, #1821]	@ 0x71d
+   43fa0:	str.w	r2, [r4, #3360]	@ 0xd20
+   43fa4:	strb.w	r3, [r4, #1820]	@ 0x71c
+   43fa8:	ldrb	r2, [r5, #1]
+   43faa:	b.n	43aea <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x1b2>
+   43fac:	ldrb	r1, [r5, #0]
+   43fae:	cmp	r1, #16
+   43fb0:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43fb4:	b.n	43ab4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x17c>
+   43fb6:	ldr	r3, [r4, #80]	@ 0x50
+   43fb8:	cmp	r3, #1
+   43fba:	bne.n	43efc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5c4>
+   43fbc:	ldrb	r3, [r5, #0]
+   43fbe:	cmp	r3, #28
+   43fc0:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   43fc4:	b.n	43efc <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5c4>
+   43fc6:	ldrb	r3, [r5, #10]
+   43fc8:	add.w	r6, r4, #276	@ 0x114
+   43fcc:	cmp	r3, r7
+   43fce:	beq.n	43f10 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5d8>
+   43fd0:	mov.w	r2, #1544	@ 0x608
+   43fd4:	movs	r1, #0
+   43fd6:	mov	r0, r6
+   43fd8:	blx	24d20 <memset@plt+0x4>
+   43fdc:	ldrd	r0, r3, [r4, #88]	@ 0x58
+   43fe0:	mov	r1, r6
+   43fe2:	movw	r2, #60444	@ 0xec1c
+   43fe6:	strb.w	r7, [r4, #286]	@ 0x11e
+   43fea:	strb.w	r3, [r4, #278]	@ 0x116
+   43fee:	mov.w	r3, #4294967295
+   43ff2:	strb.w	r0, [r4, #279]	@ 0x117
+   43ff6:	movs	r0, #255	@ 0xff
+   43ff8:	strh.w	r2, [r4, #276]	@ 0x114
+   43ffc:	movs	r2, #0
+   43ffe:	str.w	r3, [r4, #280]	@ 0x118
+   44002:	movs	r3, #8
+   44004:	strh.w	r0, [r4, #284]	@ 0x11c
+   44008:	mov	r0, r4
+   4400a:	strb.w	r2, [r4, #287]	@ 0x11f
+   4400e:	str.w	r3, [r4, #1816]	@ 0x718
+   44012:	bl	43644 <aiocharger::CanHandler::send(aiocharger::CanFrame const*)>
+   44016:	movs	r0, #10
+   44018:	blx	24e5c <aiocharger::Can::sleep(int)@plt>
+   4401c:	b.n	43f10 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x5d8>
+   4401e:	ldrb	r1, [r5, #0]
+   44020:	cmp	r1, #8
+   44022:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   44026:	b.n	43ab4 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x17c>
+   44028:	ldrb	r3, [r5, #0]
+   4402a:	cmp	r3, #28
+   4402c:	bne.w	43982 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0x4a>
+   44030:	b.n	43a2e <aiocharger::CanHandler::process(aiocharger::CanFrame const*)+0xf6>
+   44032:	nop
+
+00044034 <aiocharger::CanHandler::sampleThread(void*)>:
+   44034:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   44038:	mov	r4, r0
+   4403a:	vpush	{d8-d9}
+   4403e:	vmov.i32	q4, #0	@ 0x00000000
+   44042:	ldr	r1, [pc, #328]	@ (4418c <aiocharger::CanHandler::sampleThread(void*)+0x158>)
+   44044:	ldr	r2, [r0, #80]	@ 0x50
+   44046:	add	r1, pc
+   44048:	sub.w	sp, sp, #1568	@ 0x620
+   4404c:	add	r5, sp, #8
+   4404e:	mov	r0, r5
+   44050:	vst1.8	{d8-d9}, [r5 :64]
+   44054:	blx	253f4 <sprintf@plt>
+   44058:	mov	r1, r5
+   4405a:	movs	r0, #15
+   4405c:	blx	24cbc <prctl@plt>
+   44060:	mov	r1, r5
+   44062:	movs	r0, #16
+   44064:	vst1.8	{d8-d9}, [r5 :64]
+   44068:	blx	24cbc <prctl@plt>
+   4406c:	movs	r0, #224	@ 0xe0
+   4406e:	blx	24c8c <syscall@plt>
+   44072:	ldr	r2, [pc, #284]	@ (44190 <aiocharger::CanHandler::sampleThread(void*)+0x15c>)
+   44074:	ldr	r1, [pc, #284]	@ (44194 <aiocharger::CanHandler::sampleThread(void*)+0x160>)
+   44076:	add	r2, pc
+   44078:	str	r5, [sp, #0]
+   4407a:	add	r1, pc
+   4407c:	mov	r3, r0
+   4407e:	ldr	r0, [pc, #280]	@ (44198 <aiocharger::CanHandler::sampleThread(void*)+0x164>)
+   44080:	add	r0, pc
+   44082:	blx	24bdc <printf@plt+0x4>
+   44086:	movs	r3, #1
+   44088:	mov	r0, r4
+   4408a:	strb.w	r3, [r4, #68]	@ 0x44
+   4408e:	movs	r1, #4
+   44090:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   44094:	ldrb.w	r3, [r4, #69]	@ 0x45
+   44098:	cmp	r3, #0
+   4409a:	bne.n	44120 <aiocharger::CanHandler::sampleThread(void*)+0xec>
+   4409c:	vmov.i64	d8, #0x0000000000000000
+   440a0:	mov	r5, r0
+   440a2:	b.n	440b6 <aiocharger::CanHandler::sampleThread(void*)+0x82>
+   440a4:	ldr	r3, [r4, #80]	@ 0x50
+   440a6:	cmp	r3, r5
+   440a8:	beq.n	440d4 <aiocharger::CanHandler::sampleThread(void*)+0xa0>
+   440aa:	movs	r0, #100	@ 0x64
+   440ac:	blx	24e5c <aiocharger::Can::sleep(int)@plt>
+   440b0:	ldrb.w	r3, [r4, #69]	@ 0x45
+   440b4:	cbnz	r3, 44120 <aiocharger::CanHandler::sampleThread(void*)+0xec>
+   440b6:	mov.w	r1, #316	@ 0x13c
+   440ba:	mov	r0, r4
+   440bc:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   440c0:	cmp	r0, #0
+   440c2:	bne.n	440a4 <aiocharger::CanHandler::sampleThread(void*)+0x70>
+   440c4:	movs	r1, #4
+   440c6:	mov	r0, r4
+   440c8:	blx	24b6c <aiocharger::SysDataHandle::getSysData(int)@plt+0x4>
+   440cc:	ldr	r3, [r4, #80]	@ 0x50
+   440ce:	mov	r5, r0
+   440d0:	cmp	r3, r5
+   440d2:	bne.n	440aa <aiocharger::CanHandler::sampleThread(void*)+0x76>
+   440d4:	blx	24f80 <aiocharger::Can::getCurrentTimeMillis()@plt>
+   440d8:	movw	r3, #4999	@ 0x1387
+   440dc:	mov.w	r1, #300	@ 0x12c
+   440e0:	mov	r0, r4
+   440e2:	add.w	r7, r4, #44	@ 0x2c
+   440e6:	movs	r6, #5
+   440e8:	vsub.f64	d0, d0, d8
+   440ec:	vabs.f64	d0, d0
+   440f0:	vcvt.s32.f64	s0, d0
+   440f4:	vmov	r2, s0
+   440f8:	cmp	r2, r3
+   440fa:	ite	gt
+   440fc:	movgt	r2, #1
+   440fe:	movle	r2, #0
+   44100:	str	r2, [r4, #104]	@ 0x68
+   44102:	blx	24e9c <aiocharger::SysDataHandle::setSysData(int, int)@plt+0x4>
+   44106:	mov	r0, r7
+   44108:	blx	24da8 <pthread_mutex_trylock@plt>
+   4410c:	cbz	r0, 44132 <aiocharger::CanHandler::sampleThread(void*)+0xfe>
+   4410e:	subs	r6, #1
+   44110:	bne.n	44106 <aiocharger::CanHandler::sampleThread(void*)+0xd2>
+   44112:	movs	r0, #5
+   44114:	blx	24e5c <aiocharger::Can::sleep(int)@plt>
+   44118:	ldrb.w	r3, [r4, #69]	@ 0x45
+   4411c:	cmp	r3, #0
+   4411e:	beq.n	440b6 <aiocharger::CanHandler::sampleThread(void*)+0x82>
+   44120:	movs	r0, #0
+   44122:	strb.w	r0, [r4, #68]	@ 0x44
+   44126:	add.w	sp, sp, #1568	@ 0x620
+   4412a:	vpop	{d8-d9}
+   4412e:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   44132:	add	r6, sp, #24
+   44134:	ldr	r0, [r4, #40]	@ 0x28
+   44136:	mov	r1, r6
+   44138:	blx	25430 <aiocharger::Can::recv(aiocharger::CanFrame*)@plt>
+   4413c:	mov	r8, r0
+   4413e:	mov	r0, r7
+   44140:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   44144:	cmp.w	r8, #0
+   44148:	bne.n	44112 <aiocharger::CanHandler::sampleThread(void*)+0xde>
+   4414a:	ldrb	r3, [r6, #2]
+   4414c:	ldrb.w	r2, [r4, #88]	@ 0x58
+   44150:	cmp	r3, #255	@ 0xff
+   44152:	it	ne
+   44154:	cmpne	r2, r3
+   44156:	bne.n	44162 <aiocharger::CanHandler::sampleThread(void*)+0x12e>
+   44158:	ldrb	r2, [r6, #3]
+   4415a:	ldrb.w	r3, [r4, #92]	@ 0x5c
+   4415e:	cmp	r2, r3
+   44160:	beq.n	44176 <aiocharger::CanHandler::sampleThread(void*)+0x142>
+   44162:	mov	r0, r4
+   44164:	mov	r2, r6
+   44166:	movs	r1, #1
+   44168:	bl	43308 <aiocharger::CanHandler::debugMsg(int, aiocharger::CanFrame const*)>
+   4416c:	mov	r1, r6
+   4416e:	mov	r0, r4
+   44170:	bl	43938 <aiocharger::CanHandler::process(aiocharger::CanFrame const*)>
+   44174:	b.n	440b0 <aiocharger::CanHandler::sampleThread(void*)+0x7c>
+   44176:	ldrb	r2, [r6, #1]
+   44178:	ldr.w	r3, [r4, #208]	@ 0xd0
+   4417c:	cmp	r2, r3
+   4417e:	bne.n	44162 <aiocharger::CanHandler::sampleThread(void*)+0x12e>
+   44180:	blx	24f80 <aiocharger::Can::getCurrentTimeMillis()@plt>
+   44184:	vmov.f64	d8, d0
+   44188:	b.n	44162 <aiocharger::CanHandler::sampleThread(void*)+0x12e>
+   4418a:	nop
+   4418c:	.word	0x000127ae
+   44190:	.word	0x0001278e
+   44194:	.word	0x0001253e
+   44198:	.word	0x000127c0
+
+0004419c <aiocharger::CanHandler::clearFifo()>:
+   4419c:	ldr	r3, [pc, #16]	@ (441b0 <aiocharger::CanHandler::clearFifo()+0x14>)
+   4419e:	ldr	r2, [pc, #20]	@ (441b4 <aiocharger::CanHandler::clearFifo()+0x18>)
+   441a0:	add	r3, pc
+   441a2:	ldr	r3, [r3, r2]
+   441a4:	ldr	r0, [r3, #0]
+   441a6:	cbz	r0, 441ac <aiocharger::CanHandler::clearFifo()+0x10>
+   441a8:	b.w	24b24 <Cqueue::clear()@plt>
+   441ac:	bx	lr
+   441ae:	nop
+   441b0:	.word	0x00027e5c
+   441b4:	.word	0x000004ac
+
+000441b8 <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)>:
+   441b8:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   441bc:	mov	r4, r0
+   441be:	ldr	r6, [pc, #240]	@ (442b0 <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)+0xf8>)
+   441c0:	mov	r8, r1
+   441c2:	mov	r7, r2
+   441c4:	blx	24f74 <aiocharger::SysDataHandle::SysDataHandle()@plt>
+   441c8:	ldr	r3, [pc, #232]	@ (442b4 <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)+0xfc>)
+   441ca:	add	r6, pc
+   441cc:	movs	r5, #0
+   441ce:	add.w	r2, r4, #220	@ 0xdc
+   441d2:	mov	r1, r5
+   441d4:	add.w	r0, r4, #16
+   441d8:	ldr	r3, [r6, r3]
+   441da:	strd	r2, r2, [r4, #228]	@ 0xe4
+   441de:	adds	r3, #8
+   441e0:	str.w	r8, [r4, #40]	@ 0x28
+   441e4:	str	r3, [r4, #0]
+   441e6:	add.w	r3, r4, #244	@ 0xf4
+   441ea:	str	r7, [r4, #8]
+   441ec:	strd	r3, r3, [r4, #252]	@ 0xfc
+   441f0:	str.w	r5, [r4, #220]	@ 0xdc
+   441f4:	str.w	r5, [r4, #224]	@ 0xe0
+   441f8:	str.w	r5, [r4, #236]	@ 0xec
+   441fc:	strd	r5, r5, [r4, #244]	@ 0xf4
+   44200:	str.w	r5, [r4, #260]	@ 0x104
+   44204:	str	r5, [r4, #12]
+   44206:	blx	248f4 <pthread_mutex_init@plt>
+   4420a:	add.w	r0, r4, #44	@ 0x2c
+   4420e:	mov	r1, r5
+   44210:	blx	248f4 <pthread_mutex_init@plt>
+   44214:	vmov.i32	q8, #0	@ 0x00000000
+   44218:	add.w	r3, r4, #172	@ 0xac
+   4421c:	add.w	r2, r4, #156	@ 0x9c
+   44220:	strh.w	r5, [r4, #68]	@ 0x44
+   44224:	mov	r0, r4
+   44226:	str	r5, [r4, #72]	@ 0x48
+   44228:	str	r5, [r4, #96]	@ 0x60
+   4422a:	vst1.8	{d16-d17}, [r2]
+   4422e:	vst1.8	{d16-d17}, [r3]
+   44232:	add.w	r3, r4, #188	@ 0xbc
+   44236:	vst1.8	{d16-d17}, [r3]
+   4423a:	add.w	r3, r4, #200	@ 0xc8
+   4423e:	vst1.8	{d16-d17}, [r3]
+   44242:	bl	4304c <aiocharger::CanHandler::init()>
+   44246:	mov	r1, r5
+   44248:	str	r5, [r4, #104]	@ 0x68
+   4424a:	add.w	r0, r4, #276	@ 0x114
+   4424e:	mov.w	r2, #1544	@ 0x608
+   44252:	blx	24d20 <memset@plt+0x4>
+   44256:	ldr	r3, [pc, #96]	@ (442b8 <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)+0x100>)
+   44258:	ldr	r5, [r6, r3]
+   4425a:	ldr	r3, [r5, #0]
+   4425c:	cbz	r3, 44264 <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)+0xac>
+   4425e:	mov	r0, r4
+   44260:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   44264:	movs	r0, #28
+   44266:	blx	2514c <operator new(unsigned int)@plt>
+   4426a:	movs	r1, #1
+   4426c:	mov	r6, r0
+   4426e:	blx	25010 <Cqueue::Cqueue(int)@plt>
+   44272:	mov	r0, r6
+   44274:	mov.w	r1, #4194304	@ 0x400000
+   44278:	str	r6, [r5, #0]
+   4427a:	blx	24adc <Cqueue::init(unsigned int)@plt>
+   4427e:	mov	r0, r4
+   44280:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   44284:	mov	r0, r6
+   44286:	blx	24ce0 <operator delete(void*)@plt>
+   4428a:	ldr.w	r1, [r4, #248]	@ 0xf8
+   4428e:	add.w	r0, r4, #240	@ 0xf0
+   44292:	bl	44920 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)>
+   44296:	ldr.w	r1, [r4, #224]	@ 0xe0
+   4429a:	add.w	r0, r4, #216	@ 0xd8
+   4429e:	bl	44900 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)>
+   442a2:	mov	r0, r4
+   442a4:	blx	25460 <aiocharger::SysDataHandle::~SysDataHandle()@plt>
+   442a8:	blx	255d4 <__cxa_end_cleanup@plt>
+   442ac:	b.n	4428a <aiocharger::CanHandler::CanHandler(aiocharger::Can*, int)+0xd2>
+   442ae:	nop
+   442b0:	.word	0x00027e32
+   442b4:	.word	0x00000554
+   442b8:	.word	0x000004ac
+
+000442bc <aiocharger::CanHandler::~CanHandler()>:
+   442bc:	push	{r3, r4, r5, lr}
+   442be:	mov	r5, r0
+   442c0:	ldr	r3, [pc, #64]	@ (44304 <aiocharger::CanHandler::~CanHandler()+0x48>)
+   442c2:	mov	r4, r0
+   442c4:	ldr	r2, [pc, #64]	@ (44308 <aiocharger::CanHandler::~CanHandler()+0x4c>)
+   442c6:	add	r3, pc
+   442c8:	ldr	r3, [r3, r2]
+   442ca:	adds	r3, #8
+   442cc:	str.w	r3, [r5], #16
+   442d0:	bl	430bc <aiocharger::CanHandler::close()>
+   442d4:	mov	r0, r5
+   442d6:	blx	2501c <pthread_mutex_destroy@plt>
+   442da:	add.w	r0, r4, #44	@ 0x2c
+   442de:	blx	2501c <pthread_mutex_destroy@plt>
+   442e2:	ldr.w	r1, [r4, #248]	@ 0xf8
+   442e6:	add.w	r0, r4, #240	@ 0xf0
+   442ea:	bl	44920 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)>
+   442ee:	ldr.w	r1, [r4, #224]	@ 0xe0
+   442f2:	add.w	r0, r4, #216	@ 0xd8
+   442f6:	bl	44900 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)>
+   442fa:	mov	r0, r4
+   442fc:	blx	25460 <aiocharger::SysDataHandle::~SysDataHandle()@plt>
+   44300:	mov	r0, r4
+   44302:	pop	{r3, r4, r5, pc}
+   44304:	.word	0x00027d36
+   44308:	.word	0x00000554
+
+0004430c <aiocharger::CanHandler::~CanHandler()>:
+   4430c:	push	{r4, lr}
+   4430e:	mov	r4, r0
+   44310:	bl	442bc <aiocharger::CanHandler::~CanHandler()>
+   44314:	mov	r0, r4
+   44316:	blx	24ce0 <operator delete(void*)@plt>
+   4431a:	mov	r0, r4
+   4431c:	pop	{r4, pc}
+   4431e:	nop
+
+00044320 <aiocharger::CanHandler::configRead(char*)>:
+   44320:	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   44324:	sub	sp, #220	@ 0xdc
+   44326:	add	r4, sp, #72	@ 0x48
+   44328:	mov	r6, r1
+   4432a:	mov	r5, r0
+   4432c:	mov	r0, r4
+   4432e:	blx	24d78 <esf::ConfigFile::ConfigFile()@plt>
+   44332:	mov	r1, r6
+   44334:	mov	r0, r4
+   44336:	blx	253c4 <esf::ConfigFile::open(char const*)@plt>
+   4433a:	cbnz	r0, 4434c <aiocharger::CanHandler::configRead(char*)+0x2c>
+   4433c:	movs	r6, #0
+   4433e:	mov	r0, r4
+   44340:	blx	25604 <esf::ConfigFile::~ConfigFile()@plt>
+   44344:	mov	r0, r6
+   44346:	add	sp, #220	@ 0xdc
+   44348:	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   4434c:	ldr.w	r1, [pc, #1108]	@ 447a4 <aiocharger::CanHandler::configRead(char*)+0x484>
+   44350:	mov	r0, r4
+   44352:	movs	r3, #0
+   44354:	str	r3, [sp, #64]	@ 0x40
+   44356:	add	r1, pc
+   44358:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4435c:	ldr.w	r1, [pc, #1096]	@ 447a8 <aiocharger::CanHandler::configRead(char*)+0x488>
+   44360:	add.w	r2, r5, #88	@ 0x58
+   44364:	mov	r0, r4
+   44366:	add	r1, pc
+   44368:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4436c:	cmp	r0, #0
+   4436e:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44372:	ldr.w	r1, [pc, #1080]	@ 447ac <aiocharger::CanHandler::configRead(char*)+0x48c>
+   44376:	mov	r0, r4
+   44378:	add	r1, pc
+   4437a:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4437e:	ldr.w	r1, [pc, #1072]	@ 447b0 <aiocharger::CanHandler::configRead(char*)+0x490>
+   44382:	add.w	r2, r5, #92	@ 0x5c
+   44386:	mov	r0, r4
+   44388:	add	r1, pc
+   4438a:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4438e:	cmp	r0, #0
+   44390:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44394:	ldr.w	r1, [pc, #1052]	@ 447b4 <aiocharger::CanHandler::configRead(char*)+0x494>
+   44398:	mov	r0, r4
+   4439a:	add	r1, pc
+   4439c:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   443a0:	ldr.w	r1, [pc, #1044]	@ 447b8 <aiocharger::CanHandler::configRead(char*)+0x498>
+   443a4:	add.w	r2, r5, #156	@ 0x9c
+   443a8:	mov	r0, r4
+   443aa:	add	r1, pc
+   443ac:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   443b0:	cmp	r0, #0
+   443b2:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   443b6:	ldr.w	r1, [pc, #1028]	@ 447bc <aiocharger::CanHandler::configRead(char*)+0x49c>
+   443ba:	mov	r0, r4
+   443bc:	add	r1, pc
+   443be:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   443c2:	ldr	r1, [pc, #1020]	@ (447c0 <aiocharger::CanHandler::configRead(char*)+0x4a0>)
+   443c4:	add.w	r2, r5, #204	@ 0xcc
+   443c8:	mov	r0, r4
+   443ca:	add	r1, pc
+   443cc:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   443d0:	cmp	r0, #0
+   443d2:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   443d6:	ldr	r1, [pc, #1004]	@ (447c4 <aiocharger::CanHandler::configRead(char*)+0x4a4>)
+   443d8:	mov	r0, r4
+   443da:	add	r1, pc
+   443dc:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   443e0:	ldr	r1, [pc, #996]	@ (447c8 <aiocharger::CanHandler::configRead(char*)+0x4a8>)
+   443e2:	add.w	r2, r5, #160	@ 0xa0
+   443e6:	mov	r0, r4
+   443e8:	add	r1, pc
+   443ea:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   443ee:	cmp	r0, #0
+   443f0:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   443f4:	ldr	r1, [pc, #980]	@ (447cc <aiocharger::CanHandler::configRead(char*)+0x4ac>)
+   443f6:	mov	r0, r4
+   443f8:	add	r1, pc
+   443fa:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   443fe:	ldr	r1, [pc, #976]	@ (447d0 <aiocharger::CanHandler::configRead(char*)+0x4b0>)
+   44400:	add.w	r2, r5, #164	@ 0xa4
+   44404:	mov	r0, r4
+   44406:	add	r1, pc
+   44408:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4440c:	cmp	r0, #0
+   4440e:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44412:	ldr	r1, [pc, #960]	@ (447d4 <aiocharger::CanHandler::configRead(char*)+0x4b4>)
+   44414:	mov	r0, r4
+   44416:	add	r1, pc
+   44418:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4441c:	ldr	r1, [pc, #952]	@ (447d8 <aiocharger::CanHandler::configRead(char*)+0x4b8>)
+   4441e:	add.w	r2, r5, #168	@ 0xa8
+   44422:	mov	r0, r4
+   44424:	add	r1, pc
+   44426:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4442a:	cmp	r0, #0
+   4442c:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44430:	ldr	r1, [pc, #936]	@ (447dc <aiocharger::CanHandler::configRead(char*)+0x4bc>)
+   44432:	mov	r0, r4
+   44434:	add	r1, pc
+   44436:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4443a:	ldr	r1, [pc, #932]	@ (447e0 <aiocharger::CanHandler::configRead(char*)+0x4c0>)
+   4443c:	add.w	r2, r5, #172	@ 0xac
+   44440:	mov	r0, r4
+   44442:	add	r1, pc
+   44444:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   44448:	cmp	r0, #0
+   4444a:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   4444e:	ldr	r1, [pc, #916]	@ (447e4 <aiocharger::CanHandler::configRead(char*)+0x4c4>)
+   44450:	mov	r0, r4
+   44452:	add	r1, pc
+   44454:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   44458:	ldr	r1, [pc, #908]	@ (447e8 <aiocharger::CanHandler::configRead(char*)+0x4c8>)
+   4445a:	add.w	r2, r5, #176	@ 0xb0
+   4445e:	mov	r0, r4
+   44460:	add	r1, pc
+   44462:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   44466:	cmp	r0, #0
+   44468:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   4446c:	ldr	r1, [pc, #892]	@ (447ec <aiocharger::CanHandler::configRead(char*)+0x4cc>)
+   4446e:	mov	r0, r4
+   44470:	add	r1, pc
+   44472:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   44476:	ldr	r1, [pc, #888]	@ (447f0 <aiocharger::CanHandler::configRead(char*)+0x4d0>)
+   44478:	add.w	r2, r5, #180	@ 0xb4
+   4447c:	mov	r0, r4
+   4447e:	add	r1, pc
+   44480:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   44484:	cmp	r0, #0
+   44486:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   4448a:	ldr	r1, [pc, #872]	@ (447f4 <aiocharger::CanHandler::configRead(char*)+0x4d4>)
+   4448c:	mov	r0, r4
+   4448e:	add	r1, pc
+   44490:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   44494:	ldr	r1, [pc, #864]	@ (447f8 <aiocharger::CanHandler::configRead(char*)+0x4d8>)
+   44496:	add.w	r2, r5, #184	@ 0xb8
+   4449a:	mov	r0, r4
+   4449c:	add	r1, pc
+   4449e:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   444a2:	cmp	r0, #0
+   444a4:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   444a8:	ldr	r1, [pc, #848]	@ (447fc <aiocharger::CanHandler::configRead(char*)+0x4dc>)
+   444aa:	mov	r0, r4
+   444ac:	add	r1, pc
+   444ae:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   444b2:	ldr	r1, [pc, #844]	@ (44800 <aiocharger::CanHandler::configRead(char*)+0x4e0>)
+   444b4:	add.w	r2, r5, #188	@ 0xbc
+   444b8:	mov	r0, r4
+   444ba:	add	r1, pc
+   444bc:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   444c0:	cmp	r0, #0
+   444c2:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   444c6:	ldr	r1, [pc, #828]	@ (44804 <aiocharger::CanHandler::configRead(char*)+0x4e4>)
+   444c8:	mov	r0, r4
+   444ca:	add	r1, pc
+   444cc:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   444d0:	ldr	r1, [pc, #820]	@ (44808 <aiocharger::CanHandler::configRead(char*)+0x4e8>)
+   444d2:	add.w	r2, r5, #192	@ 0xc0
+   444d6:	mov	r0, r4
+   444d8:	add	r1, pc
+   444da:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   444de:	cmp	r0, #0
+   444e0:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   444e4:	ldr	r1, [pc, #804]	@ (4480c <aiocharger::CanHandler::configRead(char*)+0x4ec>)
+   444e6:	mov	r0, r4
+   444e8:	add	r1, pc
+   444ea:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   444ee:	ldr	r1, [pc, #800]	@ (44810 <aiocharger::CanHandler::configRead(char*)+0x4f0>)
+   444f0:	add.w	r2, r5, #196	@ 0xc4
+   444f4:	mov	r0, r4
+   444f6:	add	r1, pc
+   444f8:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   444fc:	cmp	r0, #0
+   444fe:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44502:	ldr	r1, [pc, #784]	@ (44814 <aiocharger::CanHandler::configRead(char*)+0x4f4>)
+   44504:	mov	r0, r4
+   44506:	add	r1, pc
+   44508:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4450c:	ldr	r1, [pc, #776]	@ (44818 <aiocharger::CanHandler::configRead(char*)+0x4f8>)
+   4450e:	add.w	r2, r5, #200	@ 0xc8
+   44512:	mov	r0, r4
+   44514:	add	r1, pc
+   44516:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4451a:	cmp	r0, #0
+   4451c:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44520:	ldr	r1, [pc, #760]	@ (4481c <aiocharger::CanHandler::configRead(char*)+0x4fc>)
+   44522:	mov	r0, r4
+   44524:	add	r1, pc
+   44526:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4452a:	ldr	r1, [pc, #756]	@ (44820 <aiocharger::CanHandler::configRead(char*)+0x500>)
+   4452c:	add.w	r2, r5, #208	@ 0xd0
+   44530:	mov	r0, r4
+   44532:	add	r1, pc
+   44534:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   44538:	cmp	r0, #0
+   4453a:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   4453e:	ldr	r1, [pc, #740]	@ (44824 <aiocharger::CanHandler::configRead(char*)+0x504>)
+   44540:	mov	r0, r4
+   44542:	add	r1, pc
+   44544:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   44548:	ldr	r1, [pc, #732]	@ (44828 <aiocharger::CanHandler::configRead(char*)+0x508>)
+   4454a:	add.w	r2, r5, #212	@ 0xd4
+   4454e:	mov	r0, r4
+   44550:	add	r1, pc
+   44552:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   44556:	cbnz	r0, 44574 <aiocharger::CanHandler::configRead(char*)+0x254>
+   44558:	mov	r0, r4
+   4455a:	blx	250dc <esf::ConfigFile::close()@plt>
+   4455e:	mov.w	r3, #4294967295
+   44562:	mov	r1, r6
+   44564:	mov	r0, r4
+   44566:	str.w	r3, [r5, #212]	@ 0xd4
+   4456a:	blx	253c4 <esf::ConfigFile::open(char const*)@plt>
+   4456e:	cmp	r0, #0
+   44570:	beq.w	4433c <aiocharger::CanHandler::configRead(char*)+0x1c>
+   44574:	ldr	r1, [pc, #692]	@ (4482c <aiocharger::CanHandler::configRead(char*)+0x50c>)
+   44576:	mov	r0, r4
+   44578:	add	r1, pc
+   4457a:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4457e:	add	r3, sp, #64	@ 0x40
+   44580:	ldr	r1, [pc, #684]	@ (44830 <aiocharger::CanHandler::configRead(char*)+0x510>)
+   44582:	mov	r0, r4
+   44584:	str	r3, [sp, #48]	@ 0x30
+   44586:	add	r1, pc
+   44588:	mov	r2, r3
+   4458a:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4458e:	cmp	r0, #0
+   44590:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   44594:	ldr	r1, [pc, #668]	@ (44834 <aiocharger::CanHandler::configRead(char*)+0x514>)
+   44596:	mov	r0, r4
+   44598:	add	r1, pc
+   4459a:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4459e:	ldr	r3, [sp, #64]	@ 0x40
+   445a0:	cmp	r3, #0
+   445a2:	ble.n	44684 <aiocharger::CanHandler::configRead(char*)+0x364>
+   445a4:	ldr	r3, [pc, #656]	@ (44838 <aiocharger::CanHandler::configRead(char*)+0x518>)
+   445a6:	mov.w	fp, #0
+   445aa:	add	r3, pc
+   445ac:	str	r3, [sp, #44]	@ 0x2c
+   445ae:	add	r3, sp, #88	@ 0x58
+   445b0:	str	r3, [sp, #40]	@ 0x28
+   445b2:	movs	r0, #12
+   445b4:	blx	2514c <operator new(unsigned int)@plt>
+   445b8:	mov	r8, r0
+   445ba:	str	r0, [sp, #0]
+   445bc:	add.w	r1, r8, #4
+   445c0:	adds	r0, #8
+   445c2:	ldr	r3, [sp, #40]	@ 0x28
+   445c4:	add	r2, sp, #60	@ 0x3c
+   445c6:	strd	r1, r0, [sp, #4]
+   445ca:	mov	r0, r4
+   445cc:	ldr	r1, [sp, #44]	@ 0x2c
+   445ce:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   445d2:	cmp	r0, #0
+   445d4:	beq.w	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   445d8:	ldr.w	r3, [r5, #224]	@ 0xe0
+   445dc:	add.w	r9, r5, #220	@ 0xdc
+   445e0:	ldr.w	r7, [r8]
+   445e4:	mov	r6, r9
+   445e6:	cbz	r3, 44602 <aiocharger::CanHandler::configRead(char*)+0x2e2>
+   445e8:	ldr	r2, [r3, #16]
+   445ea:	cmp	r7, r2
+   445ec:	itet	le
+   445ee:	movle	r6, r3
+   445f0:	ldrgt	r3, [r3, #12]
+   445f2:	ldrle	r3, [r3, #8]
+   445f4:	cmp	r3, #0
+   445f6:	bne.n	445e8 <aiocharger::CanHandler::configRead(char*)+0x2c8>
+   445f8:	cmp	r9, r6
+   445fa:	beq.n	44602 <aiocharger::CanHandler::configRead(char*)+0x2e2>
+   445fc:	ldr	r3, [r6, #16]
+   445fe:	cmp	r7, r3
+   44600:	bge.n	44676 <aiocharger::CanHandler::configRead(char*)+0x356>
+   44602:	movs	r0, #24
+   44604:	add.w	r3, r5, #216	@ 0xd8
+   44608:	str	r3, [sp, #36]	@ 0x24
+   4460a:	blx	2514c <operator new(unsigned int)@plt>
+   4460e:	cmp	r9, r6
+   44610:	mov.w	r3, #0
+   44614:	add.w	r2, r0, #16
+   44618:	mov	sl, r0
+   4461a:	strd	r7, r3, [r0, #16]
+   4461e:	beq.w	4474c <aiocharger::CanHandler::configRead(char*)+0x42c>
+   44622:	ldr	r1, [r6, #16]
+   44624:	str	r2, [sp, #52]	@ 0x34
+   44626:	cmp	r7, r1
+   44628:	bge.n	4472a <aiocharger::CanHandler::configRead(char*)+0x40a>
+   4462a:	ldr.w	r3, [r5, #228]	@ 0xe4
+   4462e:	cmp	r3, r6
+   44630:	beq.n	44648 <aiocharger::CanHandler::configRead(char*)+0x328>
+   44632:	mov	r0, r6
+   44634:	blx	25418 <std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@plt>
+   44638:	ldr	r2, [sp, #52]	@ 0x34
+   4463a:	ldr	r3, [r0, #16]
+   4463c:	cmp	r7, r3
+   4463e:	ble.w	4475e <aiocharger::CanHandler::configRead(char*)+0x43e>
+   44642:	ldr	r3, [r0, #12]
+   44644:	cmp	r3, #0
+   44646:	beq.n	44726 <aiocharger::CanHandler::configRead(char*)+0x406>
+   44648:	mov	r3, r6
+   4464a:	mov	r2, r6
+   4464c:	mov	r6, r3
+   4464e:	subs	r0, r6, #0
+   44650:	it	ne
+   44652:	movne	r0, #1
+   44654:	cmp	r9, r2
+   44656:	it	eq
+   44658:	orreq.w	r0, r0, #1
+   4465c:	cmp	r0, #0
+   4465e:	beq.w	44778 <aiocharger::CanHandler::configRead(char*)+0x458>
+   44662:	mov	r3, r9
+   44664:	mov	r1, sl
+   44666:	blx	25270 <std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@plt>
+   4466a:	ldr.w	r3, [r5, #236]	@ 0xec
+   4466e:	mov	r6, sl
+   44670:	adds	r3, #1
+   44672:	str.w	r3, [r5, #236]	@ 0xec
+   44676:	ldr	r3, [sp, #64]	@ 0x40
+   44678:	add.w	fp, fp, #1
+   4467c:	str.w	r8, [r6, #20]
+   44680:	cmp	r3, fp
+   44682:	bgt.n	445b2 <aiocharger::CanHandler::configRead(char*)+0x292>
+   44684:	ldr	r1, [pc, #436]	@ (4483c <aiocharger::CanHandler::configRead(char*)+0x51c>)
+   44686:	mov	r0, r4
+   44688:	add	r1, pc
+   4468a:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   4468e:	ldr	r1, [pc, #432]	@ (44840 <aiocharger::CanHandler::configRead(char*)+0x520>)
+   44690:	mov	r0, r4
+   44692:	ldr	r2, [sp, #48]	@ 0x30
+   44694:	add	r1, pc
+   44696:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4469a:	mov	r6, r0
+   4469c:	cmp	r0, #0
+   4469e:	beq.n	4471e <aiocharger::CanHandler::configRead(char*)+0x3fe>
+   446a0:	ldr	r1, [pc, #416]	@ (44844 <aiocharger::CanHandler::configRead(char*)+0x524>)
+   446a2:	mov	r0, r4
+   446a4:	add	r1, pc
+   446a6:	blx	24a58 <esf::ConfigFile::find(char const*)@plt>
+   446aa:	ldr	r3, [sp, #64]	@ 0x40
+   446ac:	cmp	r3, #0
+   446ae:	ble.n	44788 <aiocharger::CanHandler::configRead(char*)+0x468>
+   446b0:	ldr.w	sl, [pc, #404]	@ 44848 <aiocharger::CanHandler::configRead(char*)+0x528>
+   446b4:	add.w	r9, sp, #60	@ 0x3c
+   446b8:	mov.w	r8, #0
+   446bc:	add	sl, pc
+   446be:	b.n	446da <aiocharger::CanHandler::configRead(char*)+0x3ba>
+   446c0:	ldr	r3, [r7, #0]
+   446c2:	add	r1, sp, #68	@ 0x44
+   446c4:	add.w	r0, r5, #240	@ 0xf0
+   446c8:	str	r3, [sp, #68]	@ 0x44
+   446ca:	bl	44a20 <std::map<int, aiocharger::CanFrameDataSignal*, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::operator[](int const&)>
+   446ce:	ldr	r3, [sp, #64]	@ 0x40
+   446d0:	add.w	r8, r8, #1
+   446d4:	str	r7, [r0, #0]
+   446d6:	cmp	r3, r8
+   446d8:	ble.n	44788 <aiocharger::CanHandler::configRead(char*)+0x468>
+   446da:	movs	r0, #32
+   446dc:	blx	2514c <operator new(unsigned int)@plt>
+   446e0:	add.w	r2, r0, #28
+   446e4:	add	r3, sp, #88	@ 0x58
+   446e6:	mov	r7, r0
+   446e8:	str	r3, [sp, #0]
+   446ea:	str	r2, [sp, #28]
+   446ec:	add.w	r3, r0, #24
+   446f0:	add.w	r2, r0, #20
+   446f4:	str	r3, [sp, #24]
+   446f6:	str	r2, [sp, #20]
+   446f8:	add.w	r3, r0, #16
+   446fc:	add.w	r2, r0, #12
+   44700:	str	r3, [sp, #16]
+   44702:	str	r2, [sp, #12]
+   44704:	add.w	r3, r0, #8
+   44708:	adds	r2, r0, #4
+   4470a:	str	r3, [sp, #8]
+   4470c:	str	r2, [sp, #4]
+   4470e:	mov	r3, r0
+   44710:	mov	r2, r9
+   44712:	mov	r1, sl
+   44714:	mov	r0, r4
+   44716:	blx	249d0 <esf::ConfigFile::read(char const*, ...)@plt>
+   4471a:	cmp	r0, #0
+   4471c:	bne.n	446c0 <aiocharger::CanHandler::configRead(char*)+0x3a0>
+   4471e:	mov	r0, r4
+   44720:	blx	250dc <esf::ConfigFile::close()@plt>
+   44724:	b.n	4433c <aiocharger::CanHandler::configRead(char*)+0x1c>
+   44726:	mov	r6, r0
+   44728:	b.n	4464a <aiocharger::CanHandler::configRead(char*)+0x32a>
+   4472a:	ble.n	44770 <aiocharger::CanHandler::configRead(char*)+0x450>
+   4472c:	ldr.w	r1, [r5, #232]	@ 0xe8
+   44730:	cmp	r1, r6
+   44732:	beq.n	4464a <aiocharger::CanHandler::configRead(char*)+0x32a>
+   44734:	mov	r0, r6
+   44736:	blx	24c58 <std::_Rb_tree_increment(std::_Rb_tree_node_base*)@plt>
+   4473a:	ldr	r2, [sp, #52]	@ 0x34
+   4473c:	ldr	r3, [r0, #16]
+   4473e:	cmp	r7, r3
+   44740:	bge.n	4475e <aiocharger::CanHandler::configRead(char*)+0x43e>
+   44742:	ldr	r3, [r6, #12]
+   44744:	cmp	r3, #0
+   44746:	beq.n	4464a <aiocharger::CanHandler::configRead(char*)+0x32a>
+   44748:	mov	r6, r0
+   4474a:	b.n	44648 <aiocharger::CanHandler::configRead(char*)+0x328>
+   4474c:	ldr.w	r1, [r5, #236]	@ 0xec
+   44750:	cbz	r1, 4475e <aiocharger::CanHandler::configRead(char*)+0x43e>
+   44752:	ldr.w	r6, [r5, #232]	@ 0xe8
+   44756:	ldr	r1, [r6, #16]
+   44758:	cmp	r7, r1
+   4475a:	bgt.w	4464a <aiocharger::CanHandler::configRead(char*)+0x32a>
+   4475e:	ldr	r1, [sp, #36]	@ 0x24
+   44760:	add	r0, sp, #80	@ 0x50
+   44762:	bl	44940 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)>
+   44766:	ldrd	r6, r2, [sp, #80]	@ 0x50
+   4476a:	cmp	r2, #0
+   4476c:	bne.w	4464e <aiocharger::CanHandler::configRead(char*)+0x32e>
+   44770:	mov	r0, sl
+   44772:	blx	24ce0 <operator delete(void*)@plt>
+   44776:	b.n	44676 <aiocharger::CanHandler::configRead(char*)+0x356>
+   44778:	ldr.w	r0, [sl, #16]
+   4477c:	ldr	r3, [r2, #16]
+   4477e:	cmp	r0, r3
+   44780:	ite	ge
+   44782:	movge	r0, #0
+   44784:	movlt	r0, #1
+   44786:	b.n	44662 <aiocharger::CanHandler::configRead(char*)+0x342>
+   44788:	mov	r0, r4
+   4478a:	blx	250dc <esf::ConfigFile::close()@plt>
+   4478e:	ldr	r0, [pc, #188]	@ (4484c <aiocharger::CanHandler::configRead(char*)+0x52c>)
+   44790:	add	r0, pc
+   44792:	blx	24c40 <puts@plt>
+   44796:	b.n	4433e <aiocharger::CanHandler::configRead(char*)+0x1e>
+   44798:	mov	r0, r4
+   4479a:	blx	25604 <esf::ConfigFile::~ConfigFile()@plt>
+   4479e:	blx	255d4 <__cxa_end_cleanup@plt>
+   447a2:	nop
+   447a4:	.word	0x0001250a
+   447a8:	.word	0x0001250a
+   447ac:	.word	0x000124fc
+   447b0:	.word	0x000124e8
+   447b4:	.word	0x000124e6
+   447b8:	.word	0x000124c6
+   447bc:	.word	0x000124d0
+   447c0:	.word	0x000124a6
+   447c4:	.word	0x000124be
+   447c8:	.word	0x00012488
+   447cc:	.word	0x000124ac
+   447d0:	.word	0x0001246a
+   447d4:	.word	0x0001249a
+   447d8:	.word	0x0001244c
+   447dc:	.word	0x00012488
+   447e0:	.word	0x0001242e
+   447e4:	.word	0x00012476
+   447e8:	.word	0x00012410
+   447ec:	.word	0x00012464
+   447f0:	.word	0x000123f2
+   447f4:	.word	0x00012452
+   447f8:	.word	0x000123d4
+   447fc:	.word	0x00012440
+   44800:	.word	0x000123b6
+   44804:	.word	0x0001242e
+   44808:	.word	0x00012398
+   4480c:	.word	0x0001241c
+   44810:	.word	0x0001237a
+   44814:	.word	0x0001240a
+   44818:	.word	0x0001235c
+   4481c:	.word	0x000123f8
+   44820:	.word	0x0001233e
+   44824:	.word	0x000123e6
+   44828:	.word	0x00012320
+   4482c:	.word	0x000123bc
+   44830:	.word	0x000123ea
+   44834:	.word	0x000123b4
+   44838:	.word	0x000123be
+   4483c:	.word	0x000122ec
+   44840:	.word	0x000122dc
+   44844:	.word	0x000122ec
+   44848:	.word	0x000122f4
+   4484c:	.word	0x00012238
+
+00044850 <aiocharger::CanHandler::open(int, char*, int)>:
+   44850:	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   44854:	mov	r7, r2
+   44856:	sub	sp, #168	@ 0xa8
+   44858:	mov	r4, r0
+   4485a:	mov	r5, r1
+   4485c:	mov	r6, r3
+   4485e:	bl	430bc <aiocharger::CanHandler::close()>
+   44862:	mov	r1, r7
+   44864:	ldr	r7, [pc, #128]	@ (448e8 <aiocharger::CanHandler::open(int, char*, int)+0x98>)
+   44866:	mov	r0, r4
+   44868:	add	r7, pc
+   4486a:	bl	44320 <aiocharger::CanHandler::configRead(char*)>
+   4486e:	cbz	r0, 448d4 <aiocharger::CanHandler::open(int, char*, int)+0x84>
+   44870:	mov	r2, r5
+   44872:	str	r5, [r4, #72]	@ 0x48
+   44874:	ldr	r1, [pc, #116]	@ (448ec <aiocharger::CanHandler::open(int, char*, int)+0x9c>)
+   44876:	add	r5, sp, #40	@ 0x28
+   44878:	add.w	r8, r4, #16
+   4487c:	mov	r3, r6
+   4487e:	add	r1, pc
+   44880:	mov	r0, r5
+   44882:	str	r6, [r4, #80]	@ 0x50
+   44884:	blx	253f4 <sprintf@plt>
+   44888:	mov	r0, r8
+   4488a:	blx	248d0 <pthread_mutex_lock@plt>
+   4488e:	ldr	r1, [pc, #96]	@ (448f0 <aiocharger::CanHandler::open(int, char*, int)+0xa0>)
+   44890:	mov	r0, r5
+   44892:	add	r5, sp, #4
+   44894:	add	r1, pc
+   44896:	blx	24dcc <fopen@plt>
+   4489a:	mov	r3, r0
+   4489c:	mov	r0, r8
+   4489e:	str	r3, [r4, #12]
+   448a0:	blx	25680 <pthread_mutex_unlock@plt+0x4>
+   448a4:	mov	r0, r5
+   448a6:	blx	2520c <pthread_attr_init@plt>
+   448aa:	mov.w	r1, #1048576	@ 0x100000
+   448ae:	mov	r0, r5
+   448b0:	blx	251f4 <pthread_attr_setstacksize@plt>
+   448b4:	ldr	r2, [pc, #60]	@ (448f4 <aiocharger::CanHandler::open(int, char*, int)+0xa4>)
+   448b6:	mov	r1, r5
+   448b8:	mov	r3, r4
+   448ba:	mov	r0, sp
+   448bc:	ldr	r2, [r7, r2]
+   448be:	blx	25478 <pthread_create@plt>
+   448c2:	cbz	r0, 448cc <aiocharger::CanHandler::open(int, char*, int)+0x7c>
+   448c4:	movs	r0, #0
+   448c6:	add	sp, #168	@ 0xa8
+   448c8:	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   448cc:	ldr	r0, [sp, #0]
+   448ce:	blx	24940 <pthread_detach@plt>
+   448d2:	b.n	448c4 <aiocharger::CanHandler::open(int, char*, int)+0x74>
+   448d4:	ldr	r1, [pc, #32]	@ (448f8 <aiocharger::CanHandler::open(int, char*, int)+0xa8>)
+   448d6:	ldr	r0, [pc, #36]	@ (448fc <aiocharger::CanHandler::open(int, char*, int)+0xac>)
+   448d8:	add	r1, pc
+   448da:	add	r0, pc
+   448dc:	blx	24bdc <printf@plt+0x4>
+   448e0:	mov.w	r0, #4294967295
+   448e4:	b.n	448c6 <aiocharger::CanHandler::open(int, char*, int)+0x76>
+   448e6:	nop
+   448e8:	.word	0x00027794
+   448ec:	.word	0x000121b2
+   448f0:	.word	0x00011d54
+   448f4:	.word	0x0000059c
+   448f8:	.word	0x00012104
+   448fc:	.word	0x00012136
+
+00044900 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)>:
+   44900:	cbz	r1, 4491e <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)+0x1e>
+   44902:	push	{r3, r4, r5, lr}
+   44904:	mov	r5, r0
+   44906:	mov	r4, r1
+   44908:	ldr	r1, [r4, #12]
+   4490a:	mov	r0, r5
+   4490c:	bl	44900 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)>
+   44910:	mov	r0, r4
+   44912:	ldr	r4, [r4, #8]
+   44914:	blx	24ce0 <operator delete(void*)@plt>
+   44918:	cmp	r4, #0
+   4491a:	bne.n	44908 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameSignal*> >*)+0x8>
+   4491c:	pop	{r3, r4, r5, pc}
+   4491e:	bx	lr
+
+00044920 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)>:
+   44920:	cbz	r1, 4493e <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)+0x1e>
+   44922:	push	{r3, r4, r5, lr}
+   44924:	mov	r5, r0
+   44926:	mov	r4, r1
+   44928:	ldr	r1, [r4, #12]
+   4492a:	mov	r0, r5
+   4492c:	bl	44920 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)>
+   44930:	mov	r0, r4
+   44932:	ldr	r4, [r4, #8]
+   44934:	blx	24ce0 <operator delete(void*)@plt>
+   44938:	cmp	r4, #0
+   4493a:	bne.n	44928 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, aiocharger::CanFrameDataSignal*> >*)+0x8>
+   4493c:	pop	{r3, r4, r5, pc}
+   4493e:	bx	lr
+
+00044940 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)>:
+   44940:	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+   44944:	mov	r8, r0
+   44946:	ldr	r4, [r1, #8]
+   44948:	mov	r9, r2
+   4494a:	cbz	r4, 44988 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x48>
+   4494c:	ldr	r7, [r2, #0]
+   4494e:	b.n	44952 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x12>
+   44950:	mov	r4, r3
+   44952:	ldr	r5, [r4, #16]
+   44954:	movs	r6, #1
+   44956:	cmp	r7, r5
+   44958:	itee	lt
+   4495a:	ldrlt	r3, [r4, #8]
+   4495c:	movge	r6, #0
+   4495e:	ldrge	r3, [r4, #12]
+   44960:	cmp	r3, #0
+   44962:	bne.n	44950 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x10>
+   44964:	mov	r3, r4
+   44966:	cbnz	r6, 4498a <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x4a>
+   44968:	cmp	r7, r5
+   4496a:	itete	gt
+   4496c:	strgt.w	r3, [r8, #4]
+   44970:	strle.w	r4, [r8]
+   44974:	movgt	r3, #0
+   44976:	movle	r3, #0
+   44978:	ite	gt
+   4497a:	strgt.w	r3, [r8]
+   4497e:	strle.w	r3, [r8, #4]
+   44982:	mov	r0, r8
+   44984:	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+   44988:	adds	r4, r1, #4
+   4498a:	ldr	r3, [r1, #12]
+   4498c:	cmp	r3, r4
+   4498e:	ittt	eq
+   44990:	streq.w	r4, [r8, #4]
+   44994:	moveq	r3, #0
+   44996:	streq.w	r3, [r8]
+   4499a:	beq.n	44982 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x42>
+   4499c:	mov	r0, r4
+   4499e:	blx	25418 <std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@plt>
+   449a2:	mov	r3, r4
+   449a4:	ldr.w	r7, [r9]
+   449a8:	ldr	r5, [r0, #16]
+   449aa:	mov	r4, r0
+   449ac:	b.n	44968 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameSignal*> > >::_M_get_insert_unique_pos(int const&)+0x28>
+   449ae:	nop
+
+000449b0 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_get_insert_unique_pos(int const&)>:
+   449b0:	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
+   449b4:	mov	r8, r0
+   449b6:	ldr	r4, [r1, #8]
+   449b8:	mov	r9, r2
+   449ba:	cbz	r4, 449f8 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_get_insert_unique_pos(int const&)+0x48>
+   449bc:	ldr	r7, [r2, #0]
+   449be:	b.n	449c2 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_get_insert_unique_pos(int const&)+0x12>
+   449c0:	mov	r4, r3
+   449c2:	ldr	r5, [r4, #16]
+   449c4:	movs	r6, #1
+   449c6:	cmp	r7, r5
+   449c8:	itee	lt
+   449ca:	ldrlt	r3, [r4, #8]
+   449cc:	movge	r6, #0
+   449ce:	ldrge	r3, [r4, #12]
+   449d0:	cmp	r3, #0
+   449d2:	bne.n	449c0 <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_get_insert_unique_pos(int const&)+0x10>
+   449d4:	mov	r3, r4
+   449d6:	cbnz	r6, 449fa <std::_Rb_tree<int, std::pair<int const, aiocharger::CanFrameDataSignal*>, std::_Select1st<std::pair<int const, aiocharger::CanFrameDataSignal*> >, std::less<int>, std::allocator<std::pair<int const, aiocharger::CanFrameDataSignal*> > >::_M_get_insert_unique_pos(int const&)+0x4a>
+   449d8:	cmp	r7, r5
+   449da:	itete	gt
+   449dc:	strgt.w	r3, [r8, #4]
+   449e0:	strle.w	r4, [r8]
+   449e4:	movgt	r3, #0
+   449e6:	movle	r3, #0
+   449e8:	ite	gt
+   449ea:	strgt.w	r3, [r8]
+   449ee:	strle.w	r3, [r8, #4]
+   449f2:	mov	r0, r8
+   449f4:	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, pc}
+   449f8:	adds	r4, r1, #4
+   449fa:	ldr	r3, [r1, #12]
+   449fc:	cmp	r3, r4
+   449fe:	ittt	eq

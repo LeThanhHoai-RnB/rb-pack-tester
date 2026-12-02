@@ -1,0 +1,262 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\libcan.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0001a740 <std::_Rb_tree_iterator<std::pair<int const, cantomodule::ParamRecord*> > std::_Rb_tree<int, std::pair<int const, cantomodule::ParamRecord*>, std::_Select1st<std::pair<int const, cantomodule::ParamRecord*> >, std::less<int>, std::allocator<std::pair<int const, cantomodule::ParamRecord*> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, cantomodule::ParamRecord*> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)+0xe0>:
+   1a740:	45a9      	cmp	r9, r5
+   1a742:	bfd4      	ite	le
+   1a744:	2000      	movle	r0, #0
+   1a746:	2001      	movgt	r0, #1
+   1a748:	e7e2      	b.n	1a710 <std::_Rb_tree_iterator<std::pair<int const, cantomodule::ParamRecord*> > std::_Rb_tree<int, std::pair<int const, cantomodule::ParamRecord*>, std::_Select1st<std::pair<int const, cantomodule::ParamRecord*> >, std::less<int>, std::allocator<std::pair<int const, cantomodule::ParamRecord*> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, cantomodule::ParamRecord*> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&)+0xb0>
+   1a74a:	bf00      	nop
+
+0001a74c <cantomodule::DcdcData::close()>:
+   1a74c:	4770      	bx	lr
+   1a74e:	bf00      	nop
+
+0001a750 <cantomodule::DcdcData::getFaultRecordSize()>:
+   1a750:	2000      	movs	r0, #0
+   1a752:	4770      	bx	lr
+
+0001a754 <cantomodule::DcdcData::getFaultRecord(int, FaultRecord*)>:
+   1a754:	2000      	movs	r0, #0
+   1a756:	4770      	bx	lr
+
+0001a758 <cantomodule::DcdcData::~DcdcData()>:
+   1a758:	b538      	push	{r3, r4, r5, lr}
+   1a75a:	4604      	mov	r4, r0
+   1a75c:	4b0a      	ldr	r3, [pc, #40]	@ (1a788 <cantomodule::DcdcData::~DcdcData()+0x30>)
+   1a75e:	4a0b      	ldr	r2, [pc, #44]	@ (1a78c <cantomodule::DcdcData::~DcdcData()+0x34>)
+   1a760:	447b      	add	r3, pc
+   1a762:	6885      	ldr	r5, [r0, #8]
+   1a764:	589b      	ldr	r3, [r3, r2]
+   1a766:	3308      	adds	r3, #8
+   1a768:	6003      	str	r3, [r0, #0]
+   1a76a:	b12d      	cbz	r5, 1a778 <cantomodule::DcdcData::~DcdcData()+0x20>
+   1a76c:	4628      	mov	r0, r5
+   1a76e:	f7f4 eb00 	blx	ed70 <cantomodule::ChannelConfig::~ChannelConfig()@plt>
+   1a772:	4628      	mov	r0, r5
+   1a774:	f7f3 ec34 	blx	dfe0 <operator delete(void*)@plt>
+   1a778:	6860      	ldr	r0, [r4, #4]
+   1a77a:	b110      	cbz	r0, 1a782 <cantomodule::DcdcData::~DcdcData()+0x2a>
+   1a77c:	6803      	ldr	r3, [r0, #0]
+   1a77e:	685b      	ldr	r3, [r3, #4]
+   1a780:	4798      	blx	r3
+   1a782:	4620      	mov	r0, r4
+   1a784:	bd38      	pop	{r3, r4, r5, pc}
+   1a786:	bf00      	nop
+   1a788:	0002689c 	.word	0x0002689c
+   1a78c:	00000698 	.word	0x00000698
+
+0001a790 <cantomodule::DcdcData::~DcdcData()>:
+   1a790:	b510      	push	{r4, lr}
+   1a792:	4604      	mov	r4, r0
+   1a794:	f7f3 ed20 	blx	e1d8 <cantomodule::DcdcData::~DcdcData()@plt>
+   1a798:	4620      	mov	r0, r4
+   1a79a:	f7f3 ec22 	blx	dfe0 <operator delete(void*)@plt>
+   1a79e:	4620      	mov	r0, r4
+   1a7a0:	bd10      	pop	{r4, pc}
+   1a7a2:	bf00      	nop
+
+0001a7a4 <cantomodule::DcdcData::open()>:
+   1a7a4:	b538      	push	{r3, r4, r5, lr}
+   1a7a6:	4604      	mov	r4, r0
+   1a7a8:	e9d0 0101 	ldrd	r0, r1, [r0, #4]
+   1a7ac:	f7f3 eaac 	blx	dd08 <cantomodule::CanHandler::setChannelConfig(cantomodule::ChannelConfig*)@plt>
+   1a7b0:	6860      	ldr	r0, [r4, #4]
+   1a7b2:	f7f3 eed4 	blx	e55c <cantomodule::CanHandler::open()@plt>
+   1a7b6:	4605      	mov	r5, r0
+   1a7b8:	b108      	cbz	r0, 1a7be <cantomodule::DcdcData::open()+0x1a>
+   1a7ba:	4628      	mov	r0, r5
+   1a7bc:	bd38      	pop	{r3, r4, r5, pc}
+   1a7be:	68a0      	ldr	r0, [r4, #8]
+   1a7c0:	f7f3 ee30 	blx	e424 <cantomodule::ChannelConfig::open()@plt>
+   1a7c4:	4628      	mov	r0, r5
+   1a7c6:	bd38      	pop	{r3, r4, r5, pc}
+
+0001a7c8 <cantomodule::DcdcData::getAnalog(int, int, float*)>:
+   1a7c8:	6840      	ldr	r0, [r0, #4]
+   1a7ca:	f7f3 bf45 	b.w	e658 <cantomodule::CanHandler::getDcdcAnalogData(int, int, float*)@plt>
+   1a7ce:	bf00      	nop
+
+0001a7d0 <cantomodule::DcdcData::getStatus(int, int)>:
+   1a7d0:	b510      	push	{r4, lr}
+   1a7d2:	b082      	sub	sp, #8
+   1a7d4:	6840      	ldr	r0, [r0, #4]
+   1a7d6:	ab01      	add	r3, sp, #4
+   1a7d8:	2400      	movs	r4, #0
+   1a7da:	9401      	str	r4, [sp, #4]
+   1a7dc:	f7f3 ed60 	blx	e2a0 <cantomodule::CanHandler::getDcdcStateData(int, int, int*)@plt>
+   1a7e0:	b900      	cbnz	r0, 1a7e4 <cantomodule::DcdcData::getStatus(int, int)+0x14>
+   1a7e2:	9801      	ldr	r0, [sp, #4]
+   1a7e4:	b002      	add	sp, #8
+   1a7e6:	bd10      	pop	{r4, pc}
+
+0001a7e8 <cantomodule::DcdcData::getAlarm(int, int)>:
+   1a7e8:	b510      	push	{r4, lr}
+   1a7ea:	b082      	sub	sp, #8
+   1a7ec:	6840      	ldr	r0, [r0, #4]
+   1a7ee:	ab01      	add	r3, sp, #4
+   1a7f0:	2400      	movs	r4, #0
+   1a7f2:	9401      	str	r4, [sp, #4]
+   1a7f4:	f7f3 eee2 	blx	e5bc <cantomodule::CanHandler::getDcdcAlarmData(int, int, int*)@plt>
+   1a7f8:	b900      	cbnz	r0, 1a7fc <cantomodule::DcdcData::getAlarm(int, int)+0x14>
+   1a7fa:	9801      	ldr	r0, [sp, #4]
+   1a7fc:	b002      	add	sp, #8
+   1a7fe:	bd10      	pop	{r4, pc}
+
+0001a800 <cantomodule::DcdcData::getConfig(int, int, float*)>:
+   1a800:	6840      	ldr	r0, [r0, #4]
+   1a802:	f7f3 bcc3 	b.w	e18c <cantomodule::CanHandler::getDcdcConfigData(int, int, float*)@plt>
+   1a806:	bf00      	nop
+
+0001a808 <cantomodule::DcdcData::setting(int, int, float, int)>:
+   1a808:	b530      	push	{r4, r5, lr}
+   1a80a:	b087      	sub	sp, #28
+   1a80c:	6840      	ldr	r0, [r0, #4]
+   1a80e:	2301      	movs	r3, #1
+   1a810:	e9cd 3301 	strd	r3, r3, [sp, #4]
+   1a814:	ab05      	add	r3, sp, #20
+   1a816:	9300      	str	r3, [sp, #0]
+   1a818:	2300      	movs	r3, #0
+   1a81a:	ed8d 0a05 	vstr	s0, [sp, #20]
+   1a81e:	460c      	mov	r4, r1
+   1a820:	4615      	mov	r5, r2
+   1a822:	f7f3 ee0c 	blx	e43c <cantomodule::CanHandler::settingDcdc(int, int, bool, float*, bool, bool)@plt>
+   1a826:	4621      	mov	r1, r4
+   1a828:	462a      	mov	r2, r5
+   1a82a:	eddd 7a05 	vldr	s15, [sp, #20]
+   1a82e:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   1a832:	edcd 0b00 	vstr	d16, [sp]
+   1a836:	4604      	mov	r4, r0
+   1a838:	4803      	ldr	r0, [pc, #12]	@ (1a848 <cantomodule::DcdcData::setting(int, int, float, int)+0x40>)
+   1a83a:	9402      	str	r4, [sp, #8]
+   1a83c:	4478      	add	r0, pc
+   1a83e:	f7f4 e8a2 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   1a842:	4620      	mov	r0, r4
+   1a844:	b007      	add	sp, #28
+   1a846:	bd30      	pop	{r4, r5, pc}
+   1a848:	00011d50 	.word	0x00011d50
+
+0001a84c <cantomodule::DcdcData::getSettingResult(int)>:
+   1a84c:	6840      	ldr	r0, [r0, #4]
+   1a84e:	f7f4 b81d 	b.w	e88c <cantomodule::CanHandler::getDcdcSettingResult(int)@plt>
+   1a852:	bf00      	nop
+
+0001a854 <cantomodule::DcdcData::getOperateRecord(OperateRecord*)>:
+   1a854:	6840      	ldr	r0, [r0, #4]
+   1a856:	f7f3 bc4f 	b.w	e0f8 <cantomodule::CanHandler::getOperateRecord(OperateRecord*)@plt>
+   1a85a:	bf00      	nop
+
+0001a85c <cantomodule::DcdcData::getVersion(char*, int)>:
+   1a85c:	b510      	push	{r4, lr}
+   1a85e:	6840      	ldr	r0, [r0, #4]
+   1a860:	f7f4 eb1a 	blx	ee98 <cantomodule::CanHandler::getVersion(char*, int)@plt>
+   1a864:	4604      	mov	r4, r0
+   1a866:	4803      	ldr	r0, [pc, #12]	@ (1a874 <cantomodule::DcdcData::getVersion(char*, int)+0x18>)
+   1a868:	4621      	mov	r1, r4
+   1a86a:	4478      	add	r0, pc
+   1a86c:	f7f4 e88a 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
+   1a870:	4620      	mov	r0, r4
+   1a872:	bd10      	pop	{r4, pc}
+   1a874:	00011d5e 	.word	0x00011d5e
+
+0001a878 <cantomodule::DcdcData::DcdcData(int)>:
+   1a878:	b538      	push	{r3, r4, r5, lr}
+   1a87a:	460d      	mov	r5, r1
+   1a87c:	4b1c      	ldr	r3, [pc, #112]	@ (1a8f0 <cantomodule::DcdcData::DcdcData(int)+0x78>)
+   1a87e:	4604      	mov	r4, r0
+   1a880:	4a1c      	ldr	r2, [pc, #112]	@ (1a8f4 <cantomodule::DcdcData::DcdcData(int)+0x7c>)
+   1a882:	447b      	add	r3, pc
+   1a884:	589b      	ldr	r3, [r3, r2]
+   1a886:	3308      	adds	r3, #8
+   1a888:	6003      	str	r3, [r0, #0]
+   1a88a:	f7f3 eccc 	blx	e224 <cantomodule::SystemLog::open()@plt>
+   1a88e:	f646 50f0 	movw	r0, #28144	@ 0x6df0
+   1a892:	f2c0 0034 	movt	r0, #52	@ 0x34
+   1a896:	f7f4 ea72 	blx	ed7c <operator new(unsigned int)@plt>
+   1a89a:	4629      	mov	r1, r5
+   1a89c:	2201      	movs	r2, #1
+   1a89e:	4605      	mov	r5, r0
+   1a8a0:	f7f3 e9fc 	blx	dc9c <cantomodule::CanHandler::CanHandler(int, bool)@plt>
+   1a8a4:	6065      	str	r5, [r4, #4]
+   1a8a6:	f241 4028 	movw	r0, #5160	@ 0x1428
+   1a8aa:	f2c0 0002 	movt	r0, #2
+   1a8ae:	f7f4 ea66 	blx	ed7c <operator new(unsigned int)@plt>
+   1a8b2:	6861      	ldr	r1, [r4, #4]
+   1a8b4:	2201      	movs	r2, #1
+   1a8b6:	4605      	mov	r5, r0
+   1a8b8:	f7f4 e9b8 	blx	ec2c <cantomodule::ChannelConfig::ChannelConfig(cantomodule::CanHandler*, bool)@plt>
+   1a8bc:	60a5      	str	r5, [r4, #8]
+   1a8be:	f642 3048 	movw	r0, #11080	@ 0x2b48
+   1a8c2:	f7f4 ea5c 	blx	ed7c <operator new(unsigned int)@plt>
+   1a8c6:	4605      	mov	r5, r0
+   1a8c8:	f7f3 ede6 	blx	e498 <cantomodule::Update::Update()@plt>
+   1a8cc:	6860      	ldr	r0, [r4, #4]
+   1a8ce:	4629      	mov	r1, r5
+   1a8d0:	60e5      	str	r5, [r4, #12]
+   1a8d2:	f7f4 e918 	blx	eb04 <cantomodule::CanHandler::setUpdate(cantomodule::Update*)@plt>
+   1a8d6:	68e0      	ldr	r0, [r4, #12]
+   1a8d8:	6861      	ldr	r1, [r4, #4]
+   1a8da:	f7f3 eef6 	blx	e6c8 <cantomodule::Update::setCanHandle(cantomodule::CanHandler*)@plt>
+   1a8de:	4620      	mov	r0, r4
+   1a8e0:	bd38      	pop	{r3, r4, r5, pc}
+   1a8e2:	4628      	mov	r0, r5
+   1a8e4:	f7f3 eb7c 	blx	dfe0 <operator delete(void*)@plt>
+   1a8e8:	f7f3 ee6e 	blx	e5c8 <__cxa_end_cleanup@plt>
+   1a8ec:	e7f9      	b.n	1a8e2 <cantomodule::DcdcData::DcdcData(int)+0x6a>
+   1a8ee:	e7f8      	b.n	1a8e2 <cantomodule::DcdcData::DcdcData(int)+0x6a>
+   1a8f0:	0002677a 	.word	0x0002677a
+   1a8f4:	00000698 	.word	0x00000698
+
+0001a8f8 <cantomodule::DcdcData::setDcPassthroughData(cantomodule::DcPassthroughData*)>:
+   1a8f8:	4603      	mov	r3, r0
+   1a8fa:	4608      	mov	r0, r1
+   1a8fc:	6859      	ldr	r1, [r3, #4]
+   1a8fe:	f7f3 becd 	b.w	e69c <cantomodule::DcPassthroughData::setCanHandle(void*)@plt>
+   1a902:	bf00      	nop
+
+0001a904 <cantomodule::DcdcData::Get_Size_DC(int)>:
+   1a904:	6840      	ldr	r0, [r0, #4]
+   1a906:	f7f3 bb21 	b.w	df4c <cantomodule::CanHandler::get_Work_Condition_Size(int)@plt>
+   1a90a:	bf00      	nop
+
+0001a90c <cantomodule::DcdcData::get_m_dExLifeFrameMils()>:
+   1a90c:	6840      	ldr	r0, [r0, #4]
+   1a90e:	f7f4 b9c3 	b.w	ec98 <cantomodule::CanHandler::get_m_dExLifeFrameMils()@plt>
+   1a912:	bf00      	nop
+
+0001a914 <cantomodule::DcdcData::Get_Work_Condition_DC(Work_Condition_tag*, int)>:
+   1a914:	6840      	ldr	r0, [r0, #4]
+   1a916:	f7f3 bbaf 	b.w	e078 <cantomodule::CanHandler::get_Work_Condition(Work_Condition_tag*, int)@plt>
+   1a91a:	bf00      	nop
+
+0001a91c <cantomodule::DcdcData::setting(int, int, float, int, bool, bool)>:
+   1a91c:	b5f0      	push	{r4, r5, r6, r7, lr}
+   1a91e:	b089      	sub	sp, #36	@ 0x24
+   1a920:	6840      	ldr	r0, [r0, #4]
+   1a922:	ab07      	add	r3, sp, #28
+   1a924:	f89d 6038 	ldrb.w	r6, [sp, #56]	@ 0x38
+   1a928:	460c      	mov	r4, r1
+   1a92a:	f89d 703c 	ldrb.w	r7, [sp, #60]	@ 0x3c
+   1a92e:	4615      	mov	r5, r2
+   1a930:	9300      	str	r3, [sp, #0]
+   1a932:	2300      	movs	r3, #0
+   1a934:	9601      	str	r6, [sp, #4]
+   1a936:	9702      	str	r7, [sp, #8]
+   1a938:	ed8d 0a07 	vstr	s0, [sp, #28]
+   1a93c:	f7f3 ed7e 	blx	e43c <cantomodule::CanHandler::settingDcdc(int, int, bool, float*, bool, bool)@plt>
+   1a940:	4621      	mov	r1, r4
+   1a942:	462a      	mov	r2, r5
+   1a944:	9703      	str	r7, [sp, #12]
+   1a946:	eddd 7a07 	vldr	s15, [sp, #28]
+   1a94a:	9602      	str	r6, [sp, #8]
+   1a94c:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   1a950:	edcd 0b00 	vstr	d16, [sp]
+   1a954:	4604      	mov	r4, r0
+   1a956:	9004      	str	r0, [sp, #16]
+   1a958:	4803      	ldr	r0, [pc, #12]	@ (1a968 <cantomodule::DcdcData::setting(int, int, float, int, bool, bool)+0x4c>)
+   1a95a:	4478      	add	r0, pc
+   1a95c:	f7f4 e812 	blx	e984 <cantomodule::SystemLog::print(char const*, ...)@plt+0x4>
