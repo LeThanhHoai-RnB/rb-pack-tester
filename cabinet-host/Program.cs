@@ -772,6 +772,57 @@ static int SelfTest(bool verbose = false)
     }
     finally { try { File.Delete(ttmp); } catch { } }
 
+    // 54. Dừng êm CÓ TRÌNH TỰ (scheme VF3 bước 12–15): HV tắt -> KL15 mở (giữ BMS+) -> Sys_STS=6 -> cắt BMS+
+    {
+        var qe = new MockEstop(true); var qg = new SafetyGuard(qe); qg.Arm();
+        var qdo = new MockDigitalOut(); var qwr = new MockWriter(); var qcr = new MockCrashSignal();
+        var qo = new StartOrchestrator(qg, new Pci1734Do(qdo, qg), qdo, new CanetPump(new MockCanPort(), qg), new GuardedWriter(qwr, qg),
+            new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StopStepTimeoutMs = 5000 }, qcr);
+        var qfb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+        for (int k = 0; k < 20 && qo.Phase != StartPhase.Running; k++) qo.Advance(qfb, 0);
+        qo.BeginStop(1000);
+        CHK(qo.Phase == StartPhase.StopHvOff && qwr.Count((ushort)SxCmd.Stop) == 1 && qdo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "BeginStop: phát 0x0302, KL15 còn giữ khi chờ HV tắt");
+        qo.Advance(qfb, 1500);
+        CHK(qo.Phase == StartPhase.StopHvOff, "StopHvOff: HV còn ON -> chờ");
+        qfb.HvSts = 0; qo.Advance(qfb, 2000);
+        CHK(qo.Phase == StartPhase.StopKl15Off && !qdo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)) && qdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && qcr.IsOn,
+            "HV tắt -> KL15 mở, BMS+ và crash còn giữ");
+        qfb.SysSts = 6; qo.Advance(qfb, 2500);
+        CHK(qo.Phase == StartPhase.Stopped && !qdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && !qcr.IsOn, "Sys_STS=6 -> cắt BMS+ + tắt crash, Stopped");
+        // BMS không bao giờ báo ngủ: quá hạn vẫn cắt hết
+        var q2do = new MockDigitalOut(); var q2 = new StartOrchestrator(qg, new Pci1734Do(q2do, qg), q2do, new CanetPump(new MockCanPort(), qg), new GuardedWriter(new MockWriter(), qg),
+            new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StopStepTimeoutMs = 5000 });
+        var q2fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+        for (int k = 0; k < 20 && q2.Phase != StartPhase.Running; k++) q2.Advance(q2fb, 0);
+        q2.BeginStop(0); q2.Advance(q2fb, 6000); q2.Advance(q2fb, 12000);
+        CHK(q2.Phase == StartPhase.Stopped && !q2do.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && q2.Note.Contains("KHÔNG"), "Dừng êm quá hạn -> vẫn cắt hết, ghi rõ BMS không báo ngủ");
+        // E-STOP giữa lúc dừng êm -> Abort ngay
+        var q3do = new MockDigitalOut(); var q3 = new StartOrchestrator(qg, new Pci1734Do(q3do, qg), q3do, new CanetPump(new MockCanPort(), qg), new GuardedWriter(new MockWriter(), qg),
+            new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0 });
+        for (int k = 0; k < 20 && q3.Phase != StartPhase.Running; k++) q3.Advance(q2fb, 0);
+        q3.BeginStop(0); qe.EstopOk = false; q3.Advance(q2fb, 100);
+        CHK(q3.Phase == StartPhase.Aborted && !q3do.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "E-STOP khi đang dừng êm -> ABORT cắt hết");
+    }
+
+    // 53. Console hợp nhất: route + chạy mô phỏng tới PASS + lịch sử
+    var cdir = Path.Combine(Path.GetTempPath(), "rbcon-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var rbCon = new RbConsole(cdir);
+        CHK(rbCon.Handle("GET", "/", null, "").body.Contains("RB Pack Tester"), "Console: trang chính");
+        CHK(rbCon.Handle("GET", "/api/status", null, "").status == 200, "Console: /api/status");
+        CHK(rbCon.Handle("GET", "/api/nope", null, "").status == 404, "Console: route lạ -> 404");
+        var conCh = new SimChannel { Ch = 1 };
+        rbCon.SimRun(conCh, RbConsole.DefaultFlow(), "VF3 CKD", "SELFTEST", CancellationToken.None, tickDelayMs: 0).GetAwaiter().GetResult();
+        CHK(conCh.Status == "Pass" && conCh.Soc >= 31, "Console: mô phỏng flow mặc định -> Pass, SOC>=31");
+        CHK(rbCon.Handle("GET", "/api/runs", null, "").body.Contains("SELFTEST"), "Console: run có trong lịch sử");
+        var conRd = rbCon.Handle("GET", "/api/run", "?id=" + conCh.RunId, "");
+        CHK(conRd.status == 200 && conRd.body.Contains("\"points\""), "Console: chi tiết run có điểm đồ thị");
+        var conSv = rbCon.Handle("POST", "/api/flow", "?name=t1", "{\"name\":\"t1\",\"steps\":[{\"name\":\"R\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":10,\"action\":\"Stop\"}]}]}");
+        CHK(conSv.status == 200 && rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: lưu + liệt kê flow");
+    }
+    finally { try { Directory.Delete(cdir, true); } catch { } }
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -1710,6 +1761,16 @@ if (a.Contains("--canet-listen")) return CanetListen(ArgVal(a, "--canet-listen")
 if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
+if (a.Contains("--console"))
+{
+    int i = a.IndexOf("--console");
+    string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-console");
+    var con = new RbConsole(dir);
+    Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · MÔ PHỎNG (không điều khiển phần cứng)");
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
+    await con.Serve(IntArg(a, "--port", 8088), cts.Token);
+    return 0;
+}
 if (a.Contains("--wizard"))
 {
     int i = a.IndexOf("--wizard");
@@ -1801,5 +1862,5 @@ if (a.Contains("--gdbprobe"))
     return GdbProbe(IpArg(a) ?? "192.168.1.20");
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --console [dir] [--port N] |--run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

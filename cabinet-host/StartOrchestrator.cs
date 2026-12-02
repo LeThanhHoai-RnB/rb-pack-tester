@@ -21,6 +21,7 @@ public enum StartPhase
     Idle, RelaysOpen, DbcMapped, BmsPowered, Kl15On, BmsWaking, BmsOnline,
     Insulation, ResistorDischarge, PrechargeC1, HvRequested, HvOn, OcvChecked, Started, Running,
     Aborted, Stopped, Error,
+    StopHvOff, StopKl15Off,      // dừng êm có trình tự (scheme VF3 bước 12–15)
 }
 
 public sealed class StartConfig
@@ -32,6 +33,8 @@ public sealed class StartConfig
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
+    public long StopStepTimeoutMs = 5000;            // dừng êm: hạn chờ mỗi bước (HV tắt / BMS ngủ); quá hạn vẫn cắt tiếp (fail-safe)
+    public int SleepSysSts = 6;                      // scheme VF3 bước 15: Sys_STS = 6 trước khi cắt BMS+
     public long R1PulseMs = 1000;                    // scheme VF3 bước 6: R1 đóng rồi mở (xả tụ) trước khi nạp C1. 0 = bỏ qua
     public List<(string msg, string sig, double val)> InsulationReqSignals = new();   // scheme VF3 bước 6: khung yêu cầu đo cách điện (0x217) — tên từ pack-profile
     public List<TestStep> Steps = new();             // A3: recipe nạp xuống tủ (0x0202) TRƯỚC FileStart
@@ -48,7 +51,7 @@ public sealed class StartOrchestrator
     private readonly GuardedWriter _w;
     private readonly ICrashSignal? _crash;            // Victor crash-PWM (null = trạm không dùng) — H19
     private readonly StartConfig _c;
-    private long _tBmsPower, _tR1;
+    private long _tBmsPower, _tR1, _tStop;
     private bool _insulReqOn, _r1Closed;
     private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
     private StartPhase _lastPhase = StartPhase.Idle;
@@ -71,6 +74,7 @@ public sealed class StartOrchestrator
         if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.Error or StartPhase.Running) return Phase;
         if (Phase != _lastPhase) { _lastPhase = Phase; _phaseStart = nowMs; }   // vào phase mới -> reset mốc
         if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
+        if (Phase is StartPhase.StopHvOff or StartPhase.StopKl15Off) return AdvanceStop(fb, nowMs);
         // H1: phase CHỜ (BMS online / cách điện / HV) quá hạn -> ABORT, không giữ relay đóng mãi (giống E52 của tủ gốc).
         if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs)
         { Abort($"timeout phase {Phase} (>{_c.PhaseTimeoutMs}ms)"); return Phase; }
@@ -176,6 +180,44 @@ public sealed class StartOrchestrator
         _pump.Reset(); _crash?.Off();
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "STOP: " + why; Phase = StartPhase.Stopped;
+    }
+
+    /// <summary>Dừng ÊM CÓ TRÌNH TỰ (scheme VF3 bước 12–15): Stop tủ + HvReq=0 → chờ HV tắt → mở C1/R1 + KL15
+    /// → chờ Sys_STS = SleepSysSts → cắt BMS+ và crash. Gọi Advance() tiếp cho tới Stopped. Mỗi bước có hạn chờ;
+    /// quá hạn vẫn cắt tiếp. E-STOP/guard mất giữa chừng → Advance tự Abort (cắt hết ngay).</summary>
+    public void BeginStop(long nowMs, string why = "dừng chủ động")
+    {
+        if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.StopHvOff or StartPhase.StopKl15Off) return;
+        if (Phase < StartPhase.BmsPowered || Phase == StartPhase.Error) { Stop(why); return; }   // chưa cấp nguồn BMS / đang lỗi: cắt ngay
+        try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
+        catch (SafetyBlockedException) { Stop(why); return; }
+        foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // bước 12: yêu cầu HV Off
+        _tStop = nowMs; _lastPhase = StartPhase.StopHvOff; _phaseStart = nowMs;
+        Note = "STOP: " + why + " — chờ HV tắt"; Phase = StartPhase.StopHvOff;
+    }
+
+    private StartPhase AdvanceStop(ICabinetFeedback fb, long nowMs)
+    {
+        bool late = nowMs - _tStop >= _c.StopStepTimeoutMs;
+        if (Phase == StartPhase.StopHvOff)
+        {
+            _pump.Tick(nowMs);                                   // BMS còn cần rest-bus để nhận HvReq=0
+            if (fb.HvSts < 2 || late)
+            {
+                for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++)
+                    if (b != (_c.Channel - 1) * 8 + (int)ChLine.BmsPower) _do.SetBit(b, false);   // C1/R1/KL15 OFF, GIỮ BMS+
+                _pump.Reset(); _tStop = nowMs;
+                Set(late && fb.HvSts >= 2 ? "HV chưa báo tắt (quá hạn) — vẫn mở KL15, chờ BMS ngủ" : "HV tắt, KL15 mở — chờ BMS ngủ", StartPhase.StopKl15Off);
+            }
+        }
+        else if (fb.SysSts == _c.SleepSysSts || late)
+        {
+            bool slept = fb.SysSts == _c.SleepSysSts;
+            _crash?.Off();
+            for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false);
+            Set(slept ? $"STOP xong: Sys_STS={_c.SleepSysSts}, đã cắt BMS+" : $"STOP xong: BMS KHÔNG báo Sys_STS={_c.SleepSysSts} trong hạn — đã cắt BMS+", StartPhase.Stopped);
+        }
+        return Phase;
     }
 
     private void Set(string note, StartPhase next) { Note = note; Phase = next; }
