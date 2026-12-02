@@ -633,17 +633,24 @@ static int GdbProbe(string ip)
 static int RigIo(string device)
 {
 #if RB_DAQNAVI
-    Console.WriteLine($"[rig-io] mở PCI-1734 THẬT: {device}  (chỉ mở + ghi 0 = OFF, KHÔNG đóng relay nào)");
-    try
+    Console.WriteLine($"[rig-io] mở PCI-1734 THẬT (chỉ mở + ghi 0 = OFF, KHÔNG đóng relay nào)");
+    // Thử theo descriptor rồi dò số board 0..3 (ghi OFF nếu mở được).
+    var tries = new List<string> { device, "PCI-1734,BID#0", "PCI-1734,BID#1", "PCI-1734,BID#2", "PCI-1734,BID#3" };
+    foreach (var dev in tries.Distinct())
     {
-        using var dio = new Pci1734Daq(device);
-        Console.WriteLine($"  Name={dio.Name}  Count={dio.Count} DO");
-        dio.AllZero();     // 32 DO -> 0 = OFF (fail-safe mặc định)
-        Console.WriteLine("  đã ghi 0 toàn bộ (OFF an toàn). Card PCI-1734 nối OK.");
-        Console.WriteLine("  Đánh thức BMS+ (CH1 DO2)/KL15 (CH1 DO3) = lệnh NĂNG LƯỢNG -> chỉ qua orchestrator + E-STOP trên rig.");
-        return 0;
+        try
+        {
+            using var dio = new Pci1734Daq(dev);
+            Console.WriteLine($"  OK: '{dev}'  Count={dio.Count} DO");
+            dio.AllZero();
+            Console.WriteLine("  đã ghi 0 toàn bộ (OFF an toàn). Card PCI-1734 nối OK.");
+            Console.WriteLine("  Đánh thức BMS+ (CH1 DO2)/KL15 (CH1 DO3) = lệnh NĂNG LƯỢNG -> chỉ qua orchestrator + E-STOP trên rig.");
+            return 0;
+        }
+        catch (Exception ex) { Console.WriteLine($"  '{dev}' -> {ex.Message}"); }
     }
-    catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message}"); return 1; }
+    Console.WriteLine("  => Không mở được card nào (card đang bị tiến trình khác giữ, hoặc số board khác).");
+    return 1;
 #else
     Console.WriteLine("[rig-io] build KHÔNG có RB_DAQNAVI -> mock (build lại với -p:RbDaqnavi=true để lái card thật).");
     var m = new MockDigitalOut(32);

@@ -42,6 +42,7 @@
   <ItemGroup Condition="'$(RbDaqnavi)'=='true'">
     <Reference Include="Automation.BDaq">
       <HintPath>$(BDAQ_NET)\Automation.BDaq.dll</HintPath>
+      <Private>true</Private>   <!-- copy DLL cạnh exe để runtime load được (assembly strong-named) -->
     </Reference>
   </ItemGroup>
 </Project>
