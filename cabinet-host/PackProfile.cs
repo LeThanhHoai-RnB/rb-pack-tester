@@ -1,0 +1,98 @@
+// PackProfile.cs — Hồ sơ pack runtime (ID bơm + giá trị online + frame-guard). CLEAN-ROOM Red-Blue.
+// Engine NẠP LÚC CHẠY từ file JSON — KHÔNG nhúng DBC/giá trị model khách vào source.
+//   Hồ sơ model thật (VF3/PT/BA…) là FILE DỮ LIỆU người dùng giữ, không commit (như DBC khách).
+// Áp vào BmsSim: đặt tín hiệu "online hợp lệ" + đăng ký ID bơm theo nhịp -> đánh thức pack (vượt E52).
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
+namespace RbCabinetHost;
+
+public sealed class PumpEntry
+{
+    public string? Msg { get; set; }        // tên message trong DBC (ưu tiên)
+    public int? Id { get; set; }            // hoặc CAN id (nếu không có tên)
+    public int CycleMs { get; set; }
+}
+
+public sealed class SignalEntry
+{
+    public string Msg { get; set; } = "";
+    public string Sig { get; set; } = "";
+    public double Value { get; set; }       // giá trị VẬT LÝ
+}
+
+public sealed class ProfileResult
+{
+    public int PumpOk, SignalOk; public List<string> Misses = new();
+    public override string ToString() => $"bơm {PumpOk} ID · đặt {SignalOk} tín hiệu" + (Misses.Count > 0 ? $" · {Misses.Count} thiếu" : "");
+}
+
+/// <summary>Khoảng [min,max] (có thể khuyết 1 đầu).</summary>
+public sealed class Range { public double? Min { get; set; } public double? Max { get; set; }
+    public bool Has => Min.HasValue || Max.HasValue; public override string ToString() => $"{Min?.ToString() ?? "?"}–{Max?.ToString() ?? "?"}"; }
+
+/// <summary>Giới hạn/ngưỡng vận hành 1 model pack (từ SOR/VinFast). Status: confirmed|pending.</summary>
+public sealed class PackLimits
+{
+    public string? Structure { get; set; }     // "122S3P LFP 52Ah"
+    public string? Dbc { get; set; }           // "V2.0.0 (2025-07-28)"
+    public string Status { get; set; } = "pending";
+    public Range? OcvBefore { get; set; }      // cửa sổ OCV trước sạc
+    public Range? OcvAfter { get; set; }
+    public Range? Soc { get; set; }            // %
+    public Range? CellV { get; set; }
+    public Range? TempC { get; set; }
+    public Range? PackV { get; set; }
+    public double? ChargeCurrentA { get; set; }
+    public double? CvVolt { get; set; }
+    public double? SocTargetPct { get; set; }
+    public double? MaxSeconds { get; set; }
+    public Range? Hvil { get; set; }
+    public double? NomCapAh { get; set; }
+}
+
+public sealed class PackProfile
+{
+    public string Model { get; set; } = "";
+    public string? Note { get; set; }
+    public string FrameGuard { get; set; } = "vf3";   // "vf3" (RC+CRC8) | "none"
+    public PackLimits? Limits { get; set; }
+    public List<PumpEntry> Pump { get; set; } = new();
+    public List<SignalEntry> Signals { get; set; } = new();
+
+    /// <summary>Nạp giới hạn OCV vào StartConfig (dùng OcvBefore). Trả về có áp được không.</summary>
+    public bool ApplyLimits(StartConfig c)
+    {
+        var b = Limits?.OcvBefore;
+        if (b?.Min is double lo && b.Max is double hi) { c.OcvLow = lo; c.OcvHigh = hi; return true; }
+        return false;
+    }
+
+    private static readonly JsonSerializerOptions Opt = new()
+    { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+
+    public static PackProfile Parse(string json) => JsonSerializer.Deserialize<PackProfile>(json, Opt) ?? new();
+    public static PackProfile Load(string path) => Parse(File.ReadAllText(path));
+
+    /// <summary>Áp hồ sơ: bật frame-guard, đặt tín hiệu online, đăng ký ID bơm vào pump qua BmsSim.</summary>
+    public ProfileResult Apply(Dbc dbc, BmsSim sim)
+    {
+        var r = new ProfileResult();
+        sim.Vf3FrameGuard = !string.Equals(FrameGuard, "none", StringComparison.OrdinalIgnoreCase);
+
+        foreach (var s in Signals)
+        {
+            if (sim.Set(s.Msg, s.Sig, s.Value)) r.SignalOk++;
+            else r.Misses.Add($"signal {s.Msg}.{s.Sig}");
+        }
+        var frames = new List<(string name, int cyc)>();
+        foreach (var p in Pump)
+        {
+            var m = p.Msg != null ? dbc.ByName(p.Msg) : (p.Id.HasValue ? dbc.ById((uint)p.Id.Value) : null);
+            if (m == null) { r.Misses.Add($"pump {p.Msg ?? ("0x" + p.Id?.ToString("X"))}"); continue; }
+            frames.Add((m.Name, p.CycleMs)); r.PumpOk++;
+        }
+        sim.Register(frames);
+        return r;
+    }
+}

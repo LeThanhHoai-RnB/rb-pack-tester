@@ -81,9 +81,16 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **StartOrchestrator** (FSM): mở relay → map DBC(0x0106) → BMS+ → chờ 1,5s → KL15 → bơm BMS → chờ BMS online + HVIL/Sys_STS → cách điện → C1 → HvReq → chờ HV ON → **so OCV [356–380V]** → `FileStart(0x0301)`. **E-STOP trip bất kỳ lúc nào → ABORT: tắt DO trực tiếp** (bypass guard, OFF luôn an toàn) + dừng bơm.
 - **Verify** (selftest #19): FileStart byte-exact; GuardedWriter chặn khi chưa ARM; orchestrator tới Running (phát FileStart+map DBC, bật BMS+/KL15); E-STOP giữa chừng → ABORT tắt DO.
 
+## Hồ sơ pack đa-model (`PackProfile.cs` · `--bms-profile`) — nạp runtime, clean-room
+- **Schema JSON** 1 model: `model`, `frameGuard`, **`limits`** (structure/dbc/status + OCV trước-sau/SOC/cellV/tempC/packV/HVIL + chargeCurrentA/cvVolt/socTargetPct/maxSeconds), `pump[]` (ID bơm), `signals[]` (giá trị online).
+- `Apply(dbc,sim)`: đặt tín hiệu + đăng ký ID bơm; `ApplyLimits(StartConfig)`: nạp cửa sổ OCV vào orchestrator. `--bms-profile <json> [--dbc <f>]` in hồ sơ + áp.
+- **CLEAN-ROOM**: engine + `profiles/example.json` (mẫu tổng hợp) trong repo; **hồ sơ model THẬT (giới hạn VinFast) để NGOÀI repo, KHÔNG commit** (bảo mật) — nạp lúc chạy.
+- `status:"pending"` cảnh báo giá trị chưa VinFast xác nhận → không chạy thật khi chưa chốt. Selftest #20.
+
 ## Còn lại
 - **Validate driver trên RIG**: chỉnh 5 điểm ĐỐI CHIẾU trong `DRIVERS.md`, nghiệm thu đánh thức BMS (`0x1004` thoát −1).
 - **Hoàn chỉnh lớp GHI**: framing `0x0105/0x0401/0x0211/0x0202` (chờ decomp DeepSeek) + lệnh Stop/Pause/Jump; HvReq VCU qua CANET; đo cách điện/0x217.
+- **Hồ sơ model**: điền pump 28-ID + giá trị online cho VF3; chốt giới hạn khi VinFast xác nhận; thêm VF6/M-Green/VF2 khi có spec.
 - **P2 chuỗi Start** (0x0401/0211/0202/0301 + map DBC 0x0105/0106): **chờ DeepSeek** map payload → ráp vào lớp GHI SinexcelClient.
 - **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.

@@ -213,6 +213,19 @@ static int SelfTest()
     orch2.Advance(fb, 100);
     CHK(orch2.Phase == StartPhase.Aborted && !odo2.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "orchestrator E-STOP -> ABORT tắt DO");
 
+    // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
+    var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
+           + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
+    var prof = PackProfile.Parse(pj);
+    CHK(prof.Model == "Example" && prof.Limits?.OcvBefore?.Min == 356 && prof.Limits?.ChargeCurrentA == 52, "PackProfile.Parse model+limits");
+    var psc = new StartConfig();
+    CHK(prof.ApplyLimits(psc) && psc.OcvLow == 356 && psc.OcvHigh == 380, "ApplyLimits OCV -> StartConfig");
+    var pdbc = Dbc.Parse("BO_ 533 TestMsg: 8 ECU\n SG_ Current : 0|16@1- (0.1,-400) [-400|400] \"A\" T\n");
+    var pg = new SafetyGuard(new MockEstop(true)); pg.Arm();
+    var psim = new BmsSim(pdbc, new CanetPump(new MockCanPort(), pg));
+    var pres = prof.Apply(pdbc, psim);
+    CHK(pres.PumpOk == 1 && pres.SignalOk == 1 && !psim.Vf3FrameGuard, "PackProfile.Apply pump+signal+frameGuard=none");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -363,6 +376,33 @@ static int P2Demo()
     return 0;
 }
 
+static int ShowProfile(string path, string? dbcPath)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy profile: {path}"); return 1; }
+    var prof = PackProfile.Load(path);
+    Console.WriteLine($"[profile] model={prof.Model} · frameGuard={prof.FrameGuard}");
+    var L = prof.Limits;
+    if (L != null)
+    {
+        Console.WriteLine($"  cấu trúc: {L.Structure} · DBC: {L.Dbc} · status: {L.Status.ToUpper()}");
+        if (L.OcvBefore?.Has == true) Console.WriteLine($"  OCV trước: {L.OcvBefore} V · sau: {L.OcvAfter} V");
+        if (L.Soc?.Has == true) Console.WriteLine($"  SOC: {L.Soc} % · đích: {L.SocTargetPct}%");
+        if (L.CellV?.Has == true) Console.WriteLine($"  cell: {L.CellV} V · nhiệt: {L.TempC} °C · HVIL: {L.Hvil} V");
+        if (L.ChargeCurrentA.HasValue) Console.WriteLine($"  sạc: CC {L.ChargeCurrentA}A → CV {L.CvVolt}V · max {L.MaxSeconds}s · cap {L.NomCapAh}Ah");
+        if (string.Equals(L.Status, "pending", StringComparison.OrdinalIgnoreCase)) Console.WriteLine("  ⚠ CHỜ VINFAST XÁC NHẬN — không dùng chạy thật khi chưa chốt.");
+    }
+    var sc = new StartConfig();
+    if (prof.ApplyLimits(sc)) Console.WriteLine($"  → StartConfig OCV cửa sổ [{sc.OcvLow}–{sc.OcvHigh}] V");
+    if (dbcPath != null && File.Exists(dbcPath))
+    {
+        var dbc = Dbc.Parse(File.ReadAllText(dbcPath));
+        var g = new SafetyGuard(new MockEstop(true)); g.Arm();
+        var sim = new BmsSim(dbc, new CanetPump(new MockCanPort(), g));
+        Console.WriteLine($"  áp vào DBC ({dbc.Messages.Count} msg): {prof.Apply(dbc, sim)}");
+    }
+    return 0;
+}
+
 static int GdbMod(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
@@ -452,6 +492,13 @@ if (a.Contains("--dashboard"))
 }
 if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--bms-profile"))
+{
+    int i = a.IndexOf("--bms-profile");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --bms-profile <profile.json> [--dbc <file>]"); return 1; }
+    int d = a.IndexOf("--dbc");
+    return ShowProfile(a[i + 1], d >= 0 && d + 1 < a.Count ? a[d + 1] : null);
+}
 if (a.Contains("--gdbmod"))
 {
     int i = a.IndexOf("--gdbmod");
@@ -478,5 +525,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;
