@@ -8,4 +8,22 @@
     <AssemblyName>rb-cabinet-host</AssemblyName>
     <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
+
+  <!-- Driver THẬT serial (COM5 E-STOP, COM6 DWST5): bật bằng -p:RbSerial=true (cần mạng/nuget trên Advantech PC). -->
+  <PropertyGroup Condition="'$(RbSerial)'=='true'">
+    <DefineConstants>$(DefineConstants);RB_SERIAL</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RbSerial)'=='true'">
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Driver THẬT PCI-1734 (DAQNavi): bật bằng -p:RbDaqnavi=true + tham chiếu Automation.BDaq.dll (SDK Advantech). -->
+  <PropertyGroup Condition="'$(RbDaqnavi)'=='true'">
+    <DefineConstants>$(DefineConstants);RB_DAQNAVI</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RbDaqnavi)'=='true'">
+    <Reference Include="Automation.BDaq">
+      <HintPath>$(BDAQ_NET)\Automation.BDaq.dll</HintPath>
+    </Reference>
+  </ItemGroup>
 </Project>

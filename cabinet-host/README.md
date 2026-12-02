@@ -42,8 +42,15 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **CanetPump** (`CanetPump.cs`): bơm ID BMS theo nhịp (đồng hồ ảo → test offline) để đánh thức pack. **CLEAN-ROOM: không nhúng DBC khách** — payload nạp từ ngoài lúc chạy. Qua guard.
 - **Verify** (selftest #8-10): guard fail-safe/trip-latch · map DO (ch3 C1=16, ch4 KL15=27) + gating · nhịp bơm. Xem luồng: `dotnet run --p1demo`.
 
+## P1 driver THẬT (`HwDrivers.cs` · `Pci1734Daq.cs` · `SerialDrivers.cs`) — khung xong, chờ RIG
+> Hiện thực interface P1 lên HW thật. **CHƯA validate** (cần rig có E-STOP). Chi tiết + checklist bring-up + điểm **ĐỐI CHIẾU RIG**: **`DRIVERS.md`**.
+- `CanetUdp` (:400x, UDP bind .50, ZLG codec) · `VictorScpi` (TCP :8010) — build mặc định (in-box).
+- `SerialEstop` COM5 (poll 50ms, fail-safe) · `Dwst5Modbus` COM6 (interlock) — cờ `-p:RbSerial=true`.
+- `Pci1734Daq` (DAQNavi, mở→32 DO=0) — cờ `-p:RbDaqnavi=true` + `Automation.BDaq.dll`.
+- **Codec thuần verify offline** (selftest #11-12): Modbus CRC (vector chuẩn 0x4B37) + ZLG encode. Clone build mặc định vẫn PASS.
+
 ## Còn lại
-- **P1 driver THẬT** (cần Advantech PC + rig): `Pci1734` DAQNavi · `Canet` socket 400x CAN-FD · `VictorScpi` · `SerialEstop` COM5 · `Dwst5Modbus` COM6 (interlock).
+- **Validate driver trên RIG**: chỉnh 5 điểm ĐỐI CHIẾU trong `DRIVERS.md`, nghiệm thu đánh thức BMS (`0x1004` thoát −1).
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
 - DevGdb còn: `0x3011/3013` (chờ DeepSeek map field), `0x3101/3102` (lịch sử) nếu cần. `0x1004` per-cell khi có pack (chờ capture).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".

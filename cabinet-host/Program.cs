@@ -94,6 +94,24 @@ static int SelfTest()
     CHK(pump.Tick(0) == 2, "CanetPump: t=0 bơm cả 2 ID");
     CHK(pump.Tick(60) == 1 && mcan.CountId(0x1826F456) == 2, "CanetPump: t=60 chỉ ID 50ms tới hạn");
 
+    // 11. Modbus RTU CRC (vector chuẩn "123456789" = 0x4B37) + round-trip khung
+    CHK(ModbusRtu.Crc16(Encoding.ASCII.GetBytes("123456789")) == 0x4B37, "Modbus CRC16 vector chuẩn");
+    var rh = ModbusRtu.ReadHolding(1, 0, 2);
+    CHK(rh.Length == 8 && rh[0] == 1 && rh[1] == 3 && rh[5] == 2
+        && (ushort)(rh[6] | (rh[7] << 8)) == ModbusRtu.Crc16(rh.AsSpan(0, 6)), "Modbus ReadHolding khung+CRC");
+    var resp = new byte[] { 1, 3, 4, 0x00, 0xFA, 0x01, 0x2C, 0, 0 };
+    ushort cc = ModbusRtu.Crc16(resp.AsSpan(0, 7)); resp[7] = (byte)cc; resp[8] = (byte)(cc >> 8);
+    var regs = ModbusRtu.ParseHolding(resp);
+    CHK(regs != null && regs[0] == 250 && regs[1] == 300, "Modbus ParseHolding bóc 2 reg");
+    resp[8] ^= 0xFF; CHK(ModbusRtu.ParseHolding(resp) == null, "Modbus ParseHolding từ chối CRC sai");
+
+    // 12. ZLG CANET codec (encode VF3 ID 11-bit 0x215, DLC8)
+    var enc = new ZlgCanetCodec().Encode(0x215, new byte[8] { 1, 2, 3, 4, 5, 6, 7, 8 }, false);
+    CHK(enc.Length == 13 && enc[0] == 0x08 && enc[1] == 0 && enc[3] == 0x02 && enc[4] == 0x15 && enc[5] == 1 && enc[12] == 8,
+        "ZLG CANET encode 0x215 DLC8 (ĐỐI CHIẾU RIG)");
+    var encE = new ZlgCanetCodec().Encode(0x18FF50E5, new byte[] { 0xAA }, true);
+    CHK((encE[0] & 0x80) != 0 && (encE[0] & 0x0F) == 1, "ZLG CANET encode EFF bit + DLC");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
