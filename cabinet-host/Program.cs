@@ -250,6 +250,23 @@ static int SelfTest()
     var r2 = new FlowRunner(f2); r2.Start(0); r2.Tick(new StepMeas(), 2000);
     CHK(r2.State == FlowState.Complete, "cutoff Action=Stop -> Complete");
 
+    // 23. FileHisStore: ghi run/sample/alarm + đọc lại + export CSV
+    var htmp = Path.Combine(Path.GetTempPath(), "rbhis-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var hs = new FileHisStore(htmp);
+        var hid = hs.StartRun(new RunRecord { Model = "VF3 CKD", Flow = "t", Channel = 1 });
+        hs.AddSample(hid, new SampleRecord { TimeIso = "t0", StepIndex = 0, StepName = "Charge", V = 350, I = 52, Soc = 20 });
+        hs.AddSample(hid, new SampleRecord { TimeIso = "t1", StepIndex = 0, StepName = "Charge", V = 351, I = 52, Soc = 21 });
+        hs.AddAlarm(hid, new AlarmRecord { TimeIso = "t1", Code = "E52", Name = "step overtime", Channel = 1 });
+        hs.EndRun(hid, "Pass", "t2");
+        var runs = hs.ListRuns();
+        CHK(runs.Count == 1 && runs[0].Result == "Pass" && runs[0].Model == "VF3 CKD" && hs.SampleCount(hid) == 2, "FileHisStore ghi+đọc run");
+        var csv = File.ReadAllText(hs.SamplesCsvPath(hid));
+        CHK(csv.StartsWith("time,stepIndex") && csv.Contains("Charge") && csv.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length == 3, "samples.csv export (header+2 dòng)");
+    }
+    finally { try { Directory.Delete(htmp, true); } catch { } }
+
     // 22. SxWrite.SetStepInfo (0x0201, 384B POD) byte layout + FromStep
     var si = new StepInfo { Guid = "S", VoltageLower = 187, VoltageUpper = 473, CurrentLower = -52, CurrentUpper = 52, BatTempLower = 16, BatTempUpper = 36 };
     var sip = SxWrite.SetStepInfo(si);
@@ -411,6 +428,40 @@ static int P2Demo()
     return 0;
 }
 
+static int HisList(string dir)
+{
+    var store = new FileHisStore(dir);
+    var runs = store.ListRuns();
+    Console.WriteLine($"[history] {dir}: {runs.Count} run");
+    foreach (var r in runs)
+        Console.WriteLine($"  {r.Id}  {r.Model,-10} ch{r.Channel} flow={r.Flow}  {r.Result,-8} mẫu={store.SampleCount(r.Id)}  {r.StartIso}");
+    return 0;
+}
+
+static int HisDemo(string dir)
+{
+    Console.WriteLine($"[his-demo] ghi 1 run mô phỏng vào {dir}\n");
+    var store = new FileHisStore(dir);
+    var flow = TestFlow.Parse("{\"name\":\"demo\",\"steps\":["
+        + "{\"name\":\"Charge\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":31,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Rest\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":5,\"action\":\"Next\"}]}]}");
+    var id = store.StartRun(new RunRecord { Model = "VF3 CKD", Flow = flow.Name, Channel = 1, BarCode = "DEMO" });
+    var fr = new FlowRunner(flow); long t = 0; fr.Start(t); double soc = 20;
+    while (fr.State == FlowState.Running && t < 200000)
+    {
+        var sp = fr.Setpoint();
+        if (sp.mode is StepMode.CC or StepMode.CCCV) soc = Math.Clamp(soc + (sp.value > 0 ? 0.5 : -0.5), 0, 100);
+        store.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.AddSeconds(t / 1000.0).ToString("o"), StepIndex = fr.StepIndex, StepName = fr.Current?.Name ?? "", V = 350, I = sp.value, T = 25, Soc = soc });
+        t += 1000; fr.Tick(new StepMeas { Soc = soc, V = 350, I = sp.value, T = 25 }, t);
+    }
+    store.EndRun(id, fr.State == FlowState.Complete ? "Pass" : "Fail", DateTime.Now.ToString("o"));
+    var r = store.GetRun(id)!;
+    Console.WriteLine($"  run {id}: {r.Result} · {store.SampleCount(id)} mẫu · samples.csv = {store.SamplesCsvPath(id)}");
+    Console.WriteLine("  --- samples.csv (5 dòng đầu) ---");
+    foreach (var ln in File.ReadLines(store.SamplesCsvPath(id)).Take(5)) Console.WriteLine("  " + ln);
+    return 0;
+}
+
 static int FlowRun(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy flow: {path}"); return 1; }
@@ -558,6 +609,16 @@ if (a.Contains("--dashboard"))
 }
 if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--his-demo"))
+{
+    int i = a.IndexOf("--his-demo");
+    return HisDemo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-his"));
+}
+if (a.Contains("--his"))
+{
+    int i = a.IndexOf("--his");
+    return HisList(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-his"));
+}
 if (a.Contains("--flow"))
 {
     int i = a.IndexOf("--flow");
@@ -597,5 +658,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --flow <json> | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

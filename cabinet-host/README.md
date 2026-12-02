@@ -94,6 +94,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 
+## P3 Dữ liệu/lịch sử (`HisData.cs` · `--his`) — thay HisData/HisRecordServer Haosen
+- **Model**: `RunRecord` (id/model/flow/channel/barcode/start-end/result) · `SampleRecord` (time/step/V/I/T/SOC/cap) · `AlarmRecord`.
+- **`IHisStore`** (lớp DB **thay được** → sau cắm SQLite/MySQL) + **`FileHisStore`** zero-dependency: `<root>/<runId>/{run.json, samples.csv, alarms.csv}`. **Export CSV sẵn** (samples.csv).
+- CLI: `--his-demo [dir]` ghi 1 run mô phỏng (flow → sample), `--his [dir]` liệt kê run. Verify selftest #23 (ghi+đọc+CSV).
+
 ## Còn lại
 - **Validate driver trên RIG**: chỉnh 5 điểm ĐỐI CHIẾU trong `DRIVERS.md`, nghiệm thu đánh thức BMS (`0x1004` thoát −1).
 - **Hoàn chỉnh lớp GHI**: framing `0x0105/0x0401/0x0211/0x0202` (chờ decomp DeepSeek) + lệnh Stop/Pause/Jump; HvReq VCU qua CANET; đo cách điện/0x217.
