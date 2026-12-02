@@ -182,6 +182,37 @@ static int SelfTest()
     CHK(dcal.Any(s => s.Contains("PIN CHƯA NỐI")) && dcal.Any(s => s.Contains("E-STOP")), "DC module alarm bit6+bit19");
     CHK(SxGdb.DecodeDcModule(dcp.AsSpan(0, 20).ToArray()).Count == 0 || SxGdb.DecodeDcModule(dcp).Count == 1, "0x3011 record ngắn an toàn");
 
+    // 19. SxWrite FileStart byte-exact (FACT) + BuildWrite khung + orchestrator chuỗi Start
+    var fs = SxWrite.FileStart("abc", 5, "db", 1, 2);
+    CHK(fs.Length == 88 + 4 && fs[0] == (byte)'a' && fs[40] == 5 && fs[44] == (byte)'d'
+        && fs[84] == 2 && fs[86] == 1 && fs[88] == 2, "SxWrite.FileStart layout @0/40/44/84/86");
+    var wf = SxWrite.BuildWrite((ushort)SxCmd.FileStart, fs, 0x11);
+    CHK(wf[0] == 0xEF && wf[8 + 2 + 4] == 0x01 && wf[8 + 2 + 5] == 0x03 && wf[^1] == 0xEE, "BuildWrite khung 0x0301 (cmd @body+4)");
+    bool wblk = false; var gw0 = new SafetyGuard(new MockEstop(false));
+    try { new GuardedWriter(new MockWriter(), gw0).Send(0x0301, fs); } catch (SafetyBlockedException) { wblk = true; }
+    CHK(wblk, "GuardedWriter chặn khi chưa an toàn");
+
+    // Chạy orchestrator tới FileStart (mock devices + feedback sẵn sàng)
+    var oes = new MockEstop(true); var og = new SafetyGuard(oes); og.Arm();
+    var odo = new MockDigitalOut(); var opci = new Pci1734Do(odo, og);
+    var ocan = new MockCanPort(); var opump = new CanetPump(ocan, og);
+    var owr = new MockWriter(); var ogw = new GuardedWriter(owr, og);
+    var orch = new StartOrchestrator(og, opci, odo, opump, ogw, new StartConfig { Channel = 1, StepGuid = "S", HistoryDb = "H", BmsPowerSettleMs = 1500 });
+    var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+    long t = 0; for (int k = 0; k < 20 && orch.Phase != StartPhase.Running; k++) { orch.Advance(fb, t); t += 1000; }
+    CHK(orch.Phase == StartPhase.Running && owr.Count((ushort)SxCmd.FileStart) == 1 && owr.Count((ushort)SxCmd.MapDbcToCh) == 1,
+        "orchestrator tới Running + phát FileStart + map DBC");
+    CHK(odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && odo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "orchestrator bật BMS+/KL15");
+
+    // E-STOP trip giữa chừng -> ABORT: tắt DO
+    var oes2 = new MockEstop(true); var og2 = new SafetyGuard(oes2); og2.Arm();
+    var odo2 = new MockDigitalOut(); var opci2 = new Pci1734Do(odo2, og2);
+    var orch2 = new StartOrchestrator(og2, opci2, odo2, new CanetPump(new MockCanPort(), og2), new GuardedWriter(new MockWriter(), og2), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    orch2.Advance(fb, 0); orch2.Advance(fb, 0); orch2.Advance(fb, 0);   // tiến vài bước (bật BMS+)
+    oes2.EstopOk = false;                                               // nhấn E-STOP
+    orch2.Advance(fb, 100);
+    CHK(orch2.Phase == StartPhase.Aborted && !odo2.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "orchestrator E-STOP -> ABORT tắt DO");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }

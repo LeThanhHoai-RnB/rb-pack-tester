@@ -1,0 +1,112 @@
+// StartOrchestrator.cs — FSM chuỗi Start (lớp GHI, P2). CLEAN-ROOM Red-Blue.
+// Trình tự VF3 đã khảo sát (A9-luong-start-E52 + bms-sim-spec): mở relay → map DBC → BMS+ → chờ 1,5s → KL15
+//   → bơm BMS (vượt E52) → chờ BMS online + HVIL/Sys_STS → cách điện → C1 → HvReq → chờ HV ON → so OCV → FileStart.
+// MỌI lệnh-ghi qua SafetyGuard. E-STOP trip bất kỳ lúc nào → ABORT: tắt DO TRỰC TIẾP (OFF luôn an toàn) + dừng bơm.
+// CHỈ chạy trên RIG có E-STOP. Khung UNKNOWN (0x0105/0x0401…) chưa nối vào đây — xem SxWrite/ghi chú.
+namespace RbCabinetHost;
+
+/// <summary>Phản hồi tủ (từ realtime 0x1001/0x1004 + BMS). Mock cho test; thật = bóc realtime.</summary>
+public interface ICabinetFeedback
+{
+    bool BmsOnline { get; }   // 0x1004 thoát -1
+    bool HvilOk { get; }      // HVIL = 0
+    int SysSts { get; }       // BMS_Sys_STS (≥1 = sẵn sàng)
+    int HvSts { get; }        // BMS_HV_Sts (0 off, 2 HV ON, 3 DC charge)
+    double PackVolt { get; }  // OCV để so cửa sổ
+}
+
+public enum StartPhase
+{
+    Idle, RelaysOpen, DbcMapped, BmsPowered, Kl15On, BmsWaking, BmsOnline,
+    Insulation, PrechargeC1, HvRequested, HvOn, OcvChecked, Started, Running,
+    Aborted, Error,
+}
+
+public sealed class StartConfig
+{
+    public int Channel = 1;
+    public string StepGuid = "", HistoryDb = "";
+    public byte[] CanMap = Array.Empty<byte>();     // map kênh→bus CAN (0x0106)
+    public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
+    public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
+}
+
+public sealed class StartOrchestrator
+{
+    private readonly SafetyGuard _g;
+    private readonly Pci1734Do _pci;
+    private readonly IDigitalOut _do;                 // tắt khẩn trực tiếp (bypass guard — OFF an toàn)
+    private readonly CanetPump _pump;
+    private readonly GuardedWriter _w;
+    private readonly StartConfig _c;
+    private long _tBmsPower;
+
+    public StartPhase Phase { get; private set; } = StartPhase.Idle;
+    public string Note { get; private set; } = "chưa bắt đầu";
+
+    public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c)
+    { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; }
+
+    /// <summary>Tiến 1 bước nếu đủ điều kiện. nowMs = đồng hồ (cho chờ 1,5s). Trả Phase hiện tại.</summary>
+    public StartPhase Advance(ICabinetFeedback fb, long nowMs)
+    {
+        if (Phase is StartPhase.Aborted or StartPhase.Error or StartPhase.Running) return Phase;
+        if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
+        try
+        {
+            switch (Phase)
+            {
+                case StartPhase.Idle:
+                    _pci.DropChannel(_c.Channel); Set("relay mở (an toàn)", StartPhase.RelaysOpen); break;
+                case StartPhase.RelaysOpen:
+                    _w.Send((ushort)SxCmd.MapDbcToCh, SxWrite.BindCanToChannel(_c.Channel, _c.CanMap)); Set("đã map DBC→kênh (0x0106)", StartPhase.DbcMapped); break;
+                case StartPhase.DbcMapped:
+                    _pci.SetLine(_c.Channel, ChLine.BmsPower, true); _tBmsPower = nowMs; Set("BMS+ ON, chờ 1,5s", StartPhase.BmsPowered); break;
+                case StartPhase.BmsPowered:
+                    if (nowMs - _tBmsPower >= _c.BmsPowerSettleMs) { _pci.SetLine(_c.Channel, ChLine.Kl15, true); Set("KL15 ON", StartPhase.Kl15On); } break;
+                case StartPhase.Kl15On:
+                    _pump.Reset(); Set("bắt đầu bơm BMS (vượt E52)", StartPhase.BmsWaking); break;
+                case StartPhase.BmsWaking:
+                    if (fb.BmsOnline) Set("BMS online (0x1004 thoát -1)", StartPhase.BmsOnline); break;
+                case StartPhase.BmsOnline:
+                    if (fb.HvilOk && fb.SysSts >= 1) Set("HVIL=0, Sys_STS ok", StartPhase.Insulation); break;
+                case StartPhase.Insulation:
+                    Set("đo cách điện (giả định ĐẠT trên rig)", StartPhase.PrechargeC1); break;   // đo thật = thiết bị rig
+                case StartPhase.PrechargeC1:
+                    _pci.SetLine(_c.Channel, ChLine.Contactor, true); Set("đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
+                case StartPhase.HvRequested:
+                    Set("HvReq=1 (chờ HV ON)", StartPhase.HvOn); break;     // HvReq thật = frame VCU qua CANET (BmsSim)
+                case StartPhase.HvOn:
+                    if (fb.HvSts >= 2) Set("HV ON", StartPhase.OcvChecked); break;
+                case StartPhase.OcvChecked:
+                    if (fb.PackVolt >= _c.OcvLow && fb.PackVolt <= _c.OcvHigh)
+                    { _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel)); Set("FileStart (0x0301) đã phát", StartPhase.Started); }
+                    else Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break;
+                case StartPhase.Started:
+                    Set("đang chạy (CC/CV)", StartPhase.Running); break;
+            }
+        }
+        catch (SafetyBlockedException ex) { Abort(ex.Message); }
+        return Phase;
+    }
+
+    /// <summary>Dừng an toàn chủ động / do sự cố: tắt DO TRỰC TIẾP (không qua guard) + dừng bơm.</summary>
+    public void Abort(string why)
+    {
+        _pump.Reset();
+        for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
+        Note = "ABORT: " + why; Phase = StartPhase.Aborted;
+    }
+
+    private void Set(string note, StartPhase next) { Note = note; Phase = next; }
+}
+
+/// <summary>Phản hồi tủ giả cho test/dev (đặt tay). KHÔNG dùng chạy thật.</summary>
+public sealed class MockFeedback : ICabinetFeedback
+{
+    public bool BmsOnline { get; set; }
+    public bool HvilOk { get; set; }
+    public int SysSts { get; set; }
+    public int HvSts { get; set; }
+    public double PackVolt { get; set; }
+}

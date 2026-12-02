@@ -75,8 +75,15 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard.
 - **Verify**: selftest #13-15 (bit-order, factor/offset, parse, bơm). Parser chạy **DBC khách thật: 99 msg / 848 sig**. Xem: `--p2demo` · liệt kê DBC khách: `--dbc <file>` (chỉ đọc).
 
+## P2 lớp GHI — chuỗi Start (`SxWrite.cs` · `StartOrchestrator.cs`) — xong FSM, chờ rig
+> **NGUY HIỂM — lệnh năng lượng/Start tới tủ.** Mọi phát qua `GuardedWriter`+SafetyGuard. **CHỈ chạy trên RIG có E-STOP.** Hiện validate MOCK offline.
+- **SxWrite** (encoder): `BuildWrite` khung GHI `[EF×8][len][00 sn 01 01][cmd][payload][EE×2]`. Encoder **byte-exact FACT** (SPEC-offset DeepSeek/DWARF): `FileStart` 0x0301 (stepguid[40]@0·stepnum@40·historydb[40]@44·channel[]@84), `BindCanToChannel` 0x0106. `Drycontact` 0x050B + `0x0105/0x0401/0x0211/0x0202` framing **CHƯA CHỐT** (chờ decomp) — chưa nối.
+- **StartOrchestrator** (FSM): mở relay → map DBC(0x0106) → BMS+ → chờ 1,5s → KL15 → bơm BMS → chờ BMS online + HVIL/Sys_STS → cách điện → C1 → HvReq → chờ HV ON → **so OCV [356–380V]** → `FileStart(0x0301)`. **E-STOP trip bất kỳ lúc nào → ABORT: tắt DO trực tiếp** (bypass guard, OFF luôn an toàn) + dừng bơm.
+- **Verify** (selftest #19): FileStart byte-exact; GuardedWriter chặn khi chưa ARM; orchestrator tới Running (phát FileStart+map DBC, bật BMS+/KL15); E-STOP giữa chừng → ABORT tắt DO.
+
 ## Còn lại
 - **Validate driver trên RIG**: chỉnh 5 điểm ĐỐI CHIẾU trong `DRIVERS.md`, nghiệm thu đánh thức BMS (`0x1004` thoát −1).
+- **Hoàn chỉnh lớp GHI**: framing `0x0105/0x0401/0x0211/0x0202` (chờ decomp DeepSeek) + lệnh Stop/Pause/Jump; HvReq VCU qua CANET; đo cách điện/0x217.
 - **P2 chuỗi Start** (0x0401/0211/0202/0301 + map DBC 0x0105/0106): **chờ DeepSeek** map payload → ráp vào lớp GHI SinexcelClient.
 - **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
