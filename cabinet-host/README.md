@@ -108,6 +108,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## Audit log (`Auth.cs AuditLog`) — truy vết ai làm gì (E1)
 - Ghi CSV `time,user,action,detail` (gắn Auth). `Record()` / `Tail()`. Verify selftest #29.
 
+## Vận hành nâng cao (`Ops.cs` · `Recipe.cs`) — E2/E3/E4
+- **E2 interlock + watchdog** (`InterlockMatrix` `Watchdog`): bảng liên động cấu hình + giám sát treo, **gắn vào SafetyGuard** (chặn lệnh-ghi khi hỏng).
+- **E3 multi-channel scheduler** (`ChannelScheduler`): điều phối N kênh chạy song song + hàng đợi, dispatch vào kênh rảnh.
+- **E4 recipe versioning + duyệt** (`RecipeStore`): mỗi save = version mới (draft), `Approve`, chạy thật chỉ dùng **bản đã duyệt**. Verify selftest #38-40.
+
 ## Auth / phân quyền (`Auth.cs`) — đăng nhập vận hành/quản trị
 - Mật khẩu **PBKDF2-SHA256 (100k vòng, salt 16B)** — in-box, **KHÔNG lưu/in plaintext**; store `users.json` chỉ salt+hash.
 - Vai trò **Viewer < Operator < Admin**; `AuthService` login→token (hết hạn), `Validate`, `Require(role)`.

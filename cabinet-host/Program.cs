@@ -392,6 +392,39 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 38. Watchdog + InterlockMatrix (E2)
+    var wd = new Watchdog(1000, 0); wd.Feed(500);
+    CHK(wd.Ok(1000) && !wd.Ok(2000), "Watchdog ok trong hạn, treo quá hạn");
+    var mx = new InterlockMatrix(); mx.Set("door", true); mx.Set("temp", true);
+    CHK(mx.Check().ok, "Interlock đủ -> ok");
+    mx.Set("temp", false);
+    CHK(!mx.Check().ok && mx.Check().failing.Contains("temp"), "Interlock thiếu -> chặn + nêu tên");
+    var ig = new SafetyGuard(new MockEstop(true)); mx.AttachTo(ig);
+    CHK(!ig.Arm(), "Interlock gắn guard -> Arm fail khi interlock hỏng");
+
+    // 39. ChannelScheduler (E3)
+    var sch = new ChannelScheduler(2);
+    var schFlow = TestFlow.Parse("{\"steps\":[{\"name\":\"C\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":31,\"action\":\"Stop\"}]}]}");
+    sch.Enqueue(schFlow, "VF3"); sch.Enqueue(schFlow, "VF3"); sch.Enqueue(schFlow, "VF3");
+    long sct = 0;
+    CHK(sch.Dispatch(sct) == 2 && sch.RunningCount == 2 && sch.QueueLen == 1, "Scheduler gán 2 kênh, 1 hàng đợi");
+    double ssoc = 20; for (int k = 0; k < 100 && sch.Slots.First(s => s.Channel == 1).State == ChanState.Running; k++) { ssoc += 1; sct += 1000; sch.Tick(1, new StepMeas { Soc = ssoc }, sct); }
+    CHK(sch.Slots.First(s => s.Channel == 1).State == ChanState.Done, "Scheduler kênh 1 -> Done");
+    sch.Reset(1); CHK(sch.Dispatch(sct) == 1 && sch.QueueLen == 0, "Scheduler kênh rảnh nhận run từ queue");
+
+    // 40. RecipeStore versioning + approve (E4)
+    var rtmp = Path.Combine(Path.GetTempPath(), "rbrec-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var rs = new RecipeStore(rtmp); var rflow = TestFlow.Parse("{\"name\":\"r\",\"steps\":[]}");
+        int rv1 = rs.Save("r", rflow, "op"), rv2 = rs.Save("r", rflow, "op");
+        CHK(rv1 == 1 && rv2 == 2 && rs.Versions("r").Count == 2, "Recipe versioning tăng dần");
+        CHK(rs.LatestApproved("r") == null, "Recipe chưa duyệt -> không có approved");
+        rs.Approve("r", 1);
+        CHK(rs.LatestApproved("r")?.Meta.Version == 1 && rs.LatestApproved("r")!.Meta.Approved, "Recipe approve -> LatestApproved");
+    }
+    finally { try { Directory.Delete(rtmp, true); } catch { } }
+
     // 36. HisStats (D3) đếm + yield
     var sstmp = Path.Combine(Path.GetTempPath(), "rbstat-" + Guid.NewGuid().ToString("N")[..8]);
     try
