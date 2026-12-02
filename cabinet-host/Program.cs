@@ -384,6 +384,14 @@ static int SelfTest(bool verbose = false)
     var mg2 = Dbc.Parse("BO_ 535 E: 8 VCU_BA\n SG_ Q : 14|1@0+ (1,0) [0|1] \"\" T\nBO_ 133 Dup: 8 X\n");
     CHK(rbDbc.Merge(mg2) == 1 && rbDbc.ById(535) != null && rbDbc.ById(133)!.Name == "A", "M1b: gộp DBC chỉ thêm ID chưa có");
 
+    // === Khung TCP CANET 13 byte: vector vàng lấy từ CANET_TCP.dll của hãng phát vào máy chủ giả trên localhost (03/12/2026) ===
+    var zc = new ZlgCanet13();
+    string Hx(byte[] b) => BitConverter.ToString(b).Replace("-", " ");
+    CHK(Hx(zc.Encode(0x085, new byte[] { 0x0A, 0, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 00 85 0A 00 00 00 00 00 00 00", "CANET13: 0x085 khớp byte DLL hãng");
+    CHK(Hx(zc.Encode(0x217, new byte[] { 0xD4, 0x40, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 02 17 D4 40 00 00 00 00 00 00", "CANET13: 0x217 khớp byte DLL hãng");
+    CHK(Hx(zc.Encode(0x123, new byte[] { 0x11, 0x22, 0x33 }, false, 0)) == "03 00 00 01 23 11 22 33 00 00 00 00 00", "CANET13: DLC 3 khớp byte DLL hãng");
+    CHK(Hx(zc.Encode(0x18FF50E5, new byte[] { 1, 2, 3, 4, 5, 6, 7, 8 }, true, 0)) == "88 18 FF 50 E5 01 02 03 04 05 06 07 08", "CANET13: ID 29 bit khớp byte DLL hãng");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
