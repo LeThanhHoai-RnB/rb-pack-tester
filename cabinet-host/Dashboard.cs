@@ -175,27 +175,45 @@ public static class Dashboard
         => string.Join(" ", b.Take(m).Select(x => x.ToString("X2")));
 
     private const string Html = """
-<!doctype html><html lang=vi><meta charset=utf-8><title>rb-cabinet-host</title>
+<!doctype html><html><head><meta charset=utf-8><title>rb-cabinet-host</title>
 <style>body{font:14px system-ui;margin:16px;background:#0b0f14;color:#dce3ea}
 h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #2a3340;padding:4px 10px}
-.k{color:#8aa0b4}.ok{color:#5fd38a}.no{color:#e0776a}pre{background:#121923;padding:8px;border-radius:6px;white-space:pre-wrap}</style>
-<h1>rb-cabinet-host — monitor tủ <span id=mode></span> <small class=k>(CHỈ ĐỌC)</small></h1>
-<div>Kết nối: <b id=conn>…</b> · Realtime: <b id=rt>0</b> gói · nhịp <b id=hz>0</b>Hz · <span id=last></span></div>
+.k{color:#8aa0b4}.ok{color:#5fd38a}.no{color:#e0776a}pre{background:#121923;padding:8px;border-radius:6px;white-space:pre-wrap}
+#lang{float:right}#lang button{background:#1a2430;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;margin-left:4px;cursor:pointer;padding:2px 8px}
+#lang button.sel{background:#2d6cdf;border-color:#2d6cdf}</style></head><body>
+<div id=lang></div>
+<h1><span data-i18n=title></span> <span id=mode></span> <small class=k data-i18n=ro></small></h1>
+<div><span data-i18n=conn></span>: <b id=conn>…</b> · <span data-i18n=rt></span>: <b id=rt>0</b> <span data-i18n=pkt></span> · <span data-i18n=rate></span> <b id=hz>0</b>Hz · <span id=last></span></div>
 <div class=k id=ver></div>
-<table id=ch><tr><th>Kênh<th>Trạng thái<th>V<th>A<th>T°C<th>Bước<th>Cảnh báo<th>Giới hạn (0x3014)</tr></table>
-<div class=k>Gói realtime gần nhất:</div><pre id=frames></pre>
+<table id=ch></table>
+<div class=k data-i18n=latest></div><pre id=frames></pre>
 <div class=k id=note></div>
 <script>
+const I18N={
+ vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(CHỈ ĐỌC)",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
+  h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",
+  s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
+ en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(READ-ONLY)",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
+  h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",
+  s_Charge:"Charge",s_Discharge:"Discharge",s_Shelve:"Rest",s_Rest:"Rest",s_Protect:"Protect",s_Pause:"Pause",s_Stop:"Stop",s_Complete:"Complete",s_ErrRestart:"Err/Restart",s_InQueue:"In queue",s_Disconnect:"Disconnect"}
+ /* + thêm ngôn ngữ khác tại đây: sao chép khối "en", đổi _name + dịch giá trị. */
+};
+let lang=localStorage.getItem('lang')||'vi'; if(!I18N[lang])lang='vi';
+function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;}
+function buildLang(){let h='';for(const code in I18N)h+=`<button data-l="${code}" class="${code===lang?'sel':''}">${I18N[code]._name}</button>`;
+ document.getElementById('lang').innerHTML=h;
+ document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}buildLang();applyStatic();tick();});}
+function applyStatic(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));}
 async function tick(){let s=await (await fetch('/api/state')).json();
  mode.textContent=s.Demo?'[DEMO]':s.Ip;
- conn.textContent=s.Connected?'ĐANG NỐI':'chưa nối';conn.className=s.Connected?'ok':'no';
+ conn.textContent=s.Connected?t('connected'):t('disconnected');conn.className=s.Connected?'ok':'no';
  rt.textContent=s.RtCount;hz.textContent=s.RtRateHz;last.textContent=s.LastRt;
- ver.textContent='Version: '+(s.Version||'—');note.textContent=s.Note;
- let h='<tr><th>Kênh<th>Trạng thái<th>V<th>A<th>T°C<th>Bước<th>Cảnh báo<th>Giới hạn (0x3014)</tr>';
- for(let c of s.Channels){let al=c.Alarm&&c.Alarm!=='—'?`<span class=no>${c.Alarm}</span>`:'—';
-  h+=`<tr><td>CH${c.Ch}<td>${c.Status}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.T.toFixed(1)}<td>${c.Step}<td>${al}<td class=k>${c.Limit||'—'}</tr>`;}
+ ver.textContent=t('ver')+': '+(s.Version||'—');note.textContent=s.Note;
+ let h=`<tr><th>${t('h_ch')}<th>${t('h_st')}<th>V<th>A<th>T°C<th>${t('h_step')}<th>${t('h_al')}<th>${t('h_lim')}</tr>`;
+ for(let c of s.Channels){let sk='s_'+c.Status,st=t(sk)!==sk?t(sk):c.Status;let al=c.Alarm&&c.Alarm!=='—'?`<span class=no>${c.Alarm}</span>`:'—';
+  h+=`<tr><td>CH${c.Ch}<td>${st}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.T.toFixed(1)}<td>${c.Step}<td>${al}<td class=k>${c.Limit||'—'}</tr>`;}
  ch.innerHTML=h;frames.textContent=(s.LastFrames||[]).join('\n');}
-tick();setInterval(tick,1000);
-</script></html>
+buildLang();applyStatic();tick();setInterval(tick,1000);
+</script></body></html>
 """;
 }
