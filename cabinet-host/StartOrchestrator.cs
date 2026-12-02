@@ -31,6 +31,7 @@ public sealed class StartConfig
     public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
+    public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
 }
 
 public sealed class StartOrchestrator
@@ -42,9 +43,15 @@ public sealed class StartOrchestrator
     private readonly GuardedWriter _w;
     private readonly StartConfig _c;
     private long _tBmsPower;
+    private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
+    private StartPhase _lastPhase = StartPhase.Idle;
 
     public StartPhase Phase { get; private set; } = StartPhase.Idle;
     public string Note { get; private set; } = "chưa bắt đầu";
+
+    // Phase CHỜ phản hồi tủ/thiết bị — có thể kẹt vô hạn → phải có timeout (H1).
+    private static bool IsWaitPhase(StartPhase p) =>
+        p is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation or StartPhase.HvOn;
 
     public StartOrchestrator(SafetyGuard g, Pci1734Do pci, IDigitalOut dout, CanetPump pump, GuardedWriter w, StartConfig c)
     { _g = g; _pci = pci; _do = dout; _pump = pump; _w = w; _c = c; }
@@ -53,7 +60,11 @@ public sealed class StartOrchestrator
     public StartPhase Advance(ICabinetFeedback fb, long nowMs)
     {
         if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.Error or StartPhase.Running) return Phase;
+        if (Phase != _lastPhase) { _lastPhase = Phase; _phaseStart = nowMs; }   // vào phase mới -> reset mốc
         if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
+        // H1: phase CHỜ (BMS online / cách điện / HV) quá hạn -> ABORT, không giữ relay đóng mãi (giống E52 của tủ gốc).
+        if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs)
+        { Abort($"timeout phase {Phase} (>{_c.PhaseTimeoutMs}ms)"); return Phase; }
         try
         {
             switch (Phase)

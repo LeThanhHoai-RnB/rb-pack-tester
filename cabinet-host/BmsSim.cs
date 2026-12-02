@@ -58,6 +58,7 @@ public sealed class BmsSim
         {
             data[1] = (byte)((data[1] & 0xF0) | (Rolling & 0x0F));
             data[0] = Crc8.J1850Xor(data.AsSpan(1));     // FACT R06: CRC-8/SAE-J1850 có xorout (check 0x4B)
+            AdvanceRolling();                            // M1: RC tăng mỗi khung phát (BMS thật yêu cầu, nếu không -> loại khung)
         }
         return data;
     }

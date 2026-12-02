@@ -345,6 +345,23 @@ static int SelfTest(bool verbose = false)
     CHK(!EstopLogic.IsSafe(-1, 0x5A, -1), "E-STOP mất hết -> không an toàn");
     CHK(EstopLogic.IsLoopback(0xAA, 0xAA) && !EstopLogic.IsLoopback(0xAA, 0x55), "IsLoopback: echo==sent");
 
+    // === H1: timeout phase CHỜ -> ABORT (không giữ relay đóng mãi khi BMS không online) ===
+    var h1g = new SafetyGuard(new MockEstop(true)); h1g.Arm();
+    var h1do = new MockDigitalOut(); var h1pci = new Pci1734Do(h1do, h1g);
+    var h1orch = new StartOrchestrator(h1g, h1pci, h1do, new CanetPump(new MockCanPort(), h1g), new GuardedWriter(new MockWriter(), h1g),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, PhaseTimeoutMs = 100 });
+    var h1fb = new MockFeedback { BmsOnline = false, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };   // BMS KHÔNG online
+    long h1t = 0; for (int k = 0; k < 40 && h1orch.Phase != StartPhase.Aborted; k++) { h1orch.Advance(h1fb, h1t); h1t += 50; }
+    CHK(h1orch.Phase == StartPhase.Aborted && h1orch.Note.Contains("timeout") && !h1do.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)),
+        "H1: phase chờ BMS quá hạn -> ABORT tắt DO");
+
+    // === M1: Rolling Counter tăng mỗi khung (BMS thật loại khung nếu RC đứng) ===
+    var m1dbc = Dbc.Parse("BO_ 374 M176: 8 B\n SG_ V : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n");
+    var m1g = new SafetyGuard(new MockEstop(true)); m1g.Arm();
+    var m1sim = new BmsSim(m1dbc, new CanetPump(new MockCanPort(), m1g)) { Rolling = 0 };
+    var m1a = m1sim.Encode(m1dbc.ById(0x176)!); var m1b = m1sim.Encode(m1dbc.ById(0x176)!); var m1c = m1sim.Encode(m1dbc.ById(0x176)!);
+    CHK((m1a[1] & 0x0F) == 0 && (m1b[1] & 0x0F) == 1 && (m1c[1] & 0x0F) == 2, "M1: Rolling Counter tăng 0→1→2 giữa các khung");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
