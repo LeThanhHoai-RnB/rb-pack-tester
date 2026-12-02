@@ -1,0 +1,80 @@
+// WmsApi.cs — REST API cho WMS/MES kích hoạt & theo dõi chạy test (P4, thay NATS docking Haosen). CLEAN-ROOM.
+// In-box (HttpListener + System.Text.Json), KHÔNG NuGet. API-key cơ bản. Handle() thuần -> test offline.
+// AN TOÀN: /run/start chỉ ĐẶT yêu cầu; thực thi năng lượng đi qua executor (orchestrator + SafetyGuard) ->
+//   không có rig/E-STOP thì guard chặn. API KHÔNG tự phát lệnh tủ.
+using System.Net;
+using System.Text;
+using System.Text.Json;
+
+namespace RbCabinetHost;
+
+public sealed class StartReq { public string Model { get; set; } = ""; public string Flow { get; set; } = ""; public int Channel { get; set; } = 1; public string BarCode { get; set; } = ""; }
+public sealed class StopReq { public int Channel { get; set; } = 1; }
+
+public sealed class WmsApi
+{
+    private readonly IHisStore _his;
+    private readonly Func<StartReq, (bool ok, string runIdOrErr)> _onStart;
+    private readonly Func<int, bool> _onStop;
+    private readonly string? _apiKey;
+    private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
+
+    public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop, string? apiKey = null)
+    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; }
+
+    /// <summary>Xử lý 1 request (THUẦN — test offline). Trả (httpStatus, jsonBody).</summary>
+    public (int status, string json) Handle(string method, string path, string body, string? apiKey)
+    {
+        if (_apiKey != null && apiKey != _apiKey) return (401, "{\"error\":\"unauthorized\"}");
+        try
+        {
+            if (method == "GET" && path == "/api/status")
+                return Ok(new { app = "rb-cabinet-host", version = "wms-1", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count });
+            if (method == "GET" && path == "/api/runs")
+                return Ok(_his.ListRuns());
+            if (method == "GET" && path.StartsWith("/api/run/"))
+            {
+                var id = path["/api/run/".Length..];
+                var r = _his.GetRun(id);
+                return r != null ? Ok(r) : (404, "{\"error\":\"not found\"}");
+            }
+            if (method == "POST" && path == "/api/run/start")
+            {
+                var req = JsonSerializer.Deserialize<StartReq>(body, J) ?? new();
+                if (string.IsNullOrWhiteSpace(req.Model)) return (400, "{\"error\":\"model required\"}");
+                var (ok, res) = _onStart(req);
+                return ok ? Ok(new { runId = res, status = "started" }) : (409, JsonSerializer.Serialize(new { error = res }));
+            }
+            if (method == "POST" && path == "/api/run/stop")
+            {
+                var req = JsonSerializer.Deserialize<StopReq>(body, J) ?? new();
+                return Ok(new { ok = _onStop(req.Channel), channel = req.Channel });
+            }
+            return (404, "{\"error\":\"no route\"}");
+        }
+        catch (Exception e) { return (400, JsonSerializer.Serialize(new { error = e.Message })); }
+    }
+
+    private static (int, string) Ok(object o) => (200, JsonSerializer.Serialize(o));
+
+    /// <summary>Phục vụ HTTP tới khi ct hủy.</summary>
+    public async Task Serve(int port, CancellationToken ct)
+    {
+        using var http = new HttpListener();
+        http.Prefixes.Add($"http://localhost:{port}/");
+        try { http.Start(); }
+        catch (Exception e) { Console.WriteLine($"  WMS API lỗi mở ({e.Message})."); return; }
+        ct.Register(() => { try { http.Stop(); } catch { } });
+        while (!ct.IsCancellationRequested)
+        {
+            HttpListenerContext cx;
+            try { cx = await http.GetContextAsync(); } catch { break; }
+            string reqBody = ""; using (var sr = new StreamReader(cx.Request.InputStream, cx.Request.ContentEncoding)) reqBody = await sr.ReadToEndAsync();
+            var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"]);
+            var buf = Encoding.UTF8.GetBytes(json);
+            cx.Response.StatusCode = st; cx.Response.ContentType = "application/json; charset=utf-8"; cx.Response.ContentLength64 = buf.Length;
+            try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
+            cx.Response.Close();
+        }
+    }
+}

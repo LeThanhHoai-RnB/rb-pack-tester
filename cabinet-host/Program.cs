@@ -278,6 +278,24 @@ static int SelfTest()
     var fsi = StepInfo.FromStep(fstep, flim);
     CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
 
+    // 25. WmsApi routing + API-key (Handle thuần)
+    var wtmp = Path.Combine(Path.GetTempPath(), "rbwms-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var whs = new FileHisStore(wtmp);
+        var wapi = new WmsApi(whs, req => { var id = whs.StartRun(new RunRecord { Model = req.Model, Channel = req.Channel }); return (true, id); }, ch => true, "secret");
+        CHK(wapi.Handle("GET", "/api/status", "", null).status == 401, "WMS 401 khi thiếu key");
+        var (ws, wj) = wapi.Handle("GET", "/api/status", "", "secret");
+        CHK(ws == 200 && wj.Contains("rb-cabinet-host"), "WMS status 200");
+        CHK(wapi.Handle("POST", "/api/run/start", "{}", "secret").status == 400, "WMS start 400 thiếu model");
+        var (ss, sj) = wapi.Handle("POST", "/api/run/start", "{\"model\":\"VF3 CKD\",\"channel\":1}", "secret");
+        CHK(ss == 200 && sj.Contains("started"), "WMS start 200");
+        CHK(wapi.Handle("GET", "/api/runs", "", "secret").json.Contains("VF3 CKD"), "WMS runs list");
+        CHK(wapi.Handle("GET", "/api/run/nope", "", "secret").status == 404, "WMS run 404");
+        CHK(wapi.Handle("POST", "/api/run/stop", "{\"channel\":1}", "secret").status == 200, "WMS stop 200");
+    }
+    finally { try { Directory.Delete(wtmp, true); } catch { } }
+
     // 24. Ghép mảnh gdb LỚN (0x3101) qua SxRealtime.Scan — đường ReadLargeGdb dựa vào
     var bigPl = LogPayload(0x3101, "[NEXT]\n0003\n\n\n[SIZE]\n0002\n\n\n[RECORD]\n0000/A/B/0/t0/-------------------/0\n0001/C/D/0/t1/t2/1\n");
     int half = bigPl.Length / 2;
@@ -441,6 +459,28 @@ static int P2Demo()
     long hv = SignalCodec.UnpackRaw(m.Sig("HV")!, f.Data);
     Console.WriteLine($"  giải lại: I={iA:F1}A  U={uV:F1}V  HV={hv}");
     Console.WriteLine("\n== P2 demo xong: DBC khách nạp runtime, pack đúng, bơm qua guard ==");
+    return 0;
+}
+
+static async Task<int> WmsServe(string dir, int port, string? key, int secs)
+{
+    var his = new FileHisStore(dir);
+    (bool, string) OnStart(StartReq req)
+    {
+        // DEMO: ghi 1 run mô phỏng nền. THẬT: đi qua StartOrchestrator + SafetyGuard (chặn nếu không rig).
+        var id = his.StartRun(new RunRecord { Model = req.Model, Flow = req.Flow, Channel = req.Channel, BarCode = req.BarCode });
+        _ = Task.Run(() =>
+        {
+            for (int k = 0; k < 10; k++) his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = 0, StepName = "Charge", V = 350, I = 52, Soc = 20 + k });
+            his.EndRun(id, "Pass", DateTime.Now.ToString("o"));
+        });
+        return (true, id);
+    }
+    var api = new WmsApi(his, OnStart, ch => true, key);
+    Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · lưu {dir}");
+    Console.WriteLine("  GET /api/status · GET /api/runs · GET /api/run/{id} · POST /api/run/start · POST /api/run/stop");
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
+    await api.Serve(port, cts.Token);
     return 0;
 }
 
@@ -668,6 +708,14 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--wms"))
+{
+    int i = a.IndexOf("--wms");
+    string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-his");
+    int ki = a.IndexOf("--key");
+    string? key = ki >= 0 && ki + 1 < a.Count ? a[ki + 1] : null;
+    return await WmsServe(dir, IntArg(a, "--port", 8090), key, IntArg(a, "--secs", 120));
+}
 if (a.Contains("--run-demo"))        // phải kiểm TRƯỚC --dashboard (dùng --dashboard làm cờ con)
 {
     int i = a.IndexOf("--run-demo");
@@ -731,5 +779,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

@@ -95,6 +95,12 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 
+## Tích hợp ngoài: REST API cho WMS/MES (`WmsApi.cs` · `--wms`) — thay NATS docking Haosen
+- **In-box** (HttpListener + System.Text.Json, không NuGet), **API-key** (`X-API-Key`), `Handle()` thuần → test offline.
+- Endpoint: `GET /api/status` · `GET /api/runs` · `GET /api/run/{id}` · **`POST /api/run/start`** `{model,flow,channel,barCode}` · `POST /api/run/stop` `{channel}`.
+- **AN TOÀN**: `/run/start` chỉ ĐẶT yêu cầu; thực thi năng lượng đi qua executor (orchestrator + SafetyGuard) → không rig/E-STOP thì guard chặn. API không tự phát lệnh tủ.
+- Chạy: `--wms [dir] [--port N] [--key K]`. Verify selftest #25 (routing + 401/400/404) + live (401/200/start/runs).
+
 ## Demo chạy test ĐẦY ĐỦ (`--run-demo`) — ghép chuỗi executive
 - **`--run-demo [dir] [--dashboard]`**: nối **orchestrator** (thức BMS → FileStart) → **FlowRunner** (CC sạc→Rest→xả) → **HisData** (ghi mẫu/CSV) → **dashboard** (xem live), tất cả MOCK (không tủ).
 - Verify: orchestrator tới FileStart (BMS+ ON), flow Charge→Rest→Discharge **Pass**, ~39 mẫu ghi, ABORT tắt DO; `--dashboard` hiện kênh live (Demo=False, trạng thái+SOC theo bước).
