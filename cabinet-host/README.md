@@ -30,6 +30,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## Dashboard "phần xem" (`Dashboard.cs`) — hoàn tất
 > Thay màn giám sát HSBT. Web `--dashboard` (demo/thật), CHỈ ĐỌC. Cột: **Kênh · Trạng thái · V · A · T°C · Bước · Cảnh báo · Giới hạn**.
 - Live từ `0x1001` (status/V/I/**T**/**step** id/num/type+runtime) + **cảnh báo DC đã decode** (E52…) qua `DcAlarm.Decode` + **cửa sổ giới hạn** đọc 1 lần từ `0x3014` (SxGdb). Nhịp realtime + version + cờ BMS no-pack.
+- **D2 sparkline xu hướng V** mỗi kênh (SVG inline từ history 60 điểm).
 - Dùng **chỉ dữ liệu đã giải mã sẵn** (không khảo sát lại, không bịa — bỏ SOC vì chưa có nguồn khi không pack).
 - Chạy: `--dashboard --demo` (xem UI không cần tủ) · `--dashboard --monitor <ip>` (tủ, CHỈ ĐỌC). Verify UI qua demo + browser.
 - Dùng: `dotnet run --parse <udp-raw.bin>` (offline, verify) · `--monitor <ip>` · `--dashboard --monitor <ip>`.
@@ -138,6 +139,9 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - Endpoint: `GET /api/status` · `GET /api/runs` · `GET /api/run/{id}` · **`POST /api/run/start`** `{model,flow,channel,barCode}` · `POST /api/run/stop` `{channel}`.
 - **AN TOÀN**: `/run/start` chỉ ĐẶT yêu cầu; thực thi năng lượng đi qua executor (orchestrator + SafetyGuard) → không rig/E-STOP thì guard chặn. API không tự phát lệnh tủ.
 - Chạy: `--wms [dir] [--port N] [--key K]`. Verify selftest #25 (routing + 401/400/404) + live (401/200/start/runs).
+
+## Commissioning wizard (`Wizard.cs` · `--wizard`) — A2
+- Trang web nghiệm thu trạm tương tác (6 bước: self-test → E-STOP → relay → bơm BMS → chuỗi Start → 5 điểm đối chiếu), checkbox + ghi chú, **nút chạy self-test** (gọi `RigSelfTest`), lưu/nạp tiến độ. Song ngữ EN/VI. Verify selftest #46 + render.
 
 ## T&C — Test & Commissioning (`Tandc.cs`) — A1/A3/A4
 - **A1 self-test rig** (`RigSelfTest` · `--rig-selftest`): kiểm nhanh E-STOP/DO/CANET/guard (không xâm lấn) trước khi chạy.

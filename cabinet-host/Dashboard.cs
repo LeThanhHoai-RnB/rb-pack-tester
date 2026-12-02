@@ -10,7 +10,10 @@ namespace RbCabinetHost;
 public sealed class ChanRow { public int Ch { get; set; } public string Status { get; set; } = "—";
     public double V { get; set; } public double I { get; set; } public double T { get; set; }
     public string Step { get; set; } = "—"; public string Alarm { get; set; } = "—";
-    public string Limit { get; set; } = ""; }
+    public string Limit { get; set; } = "";
+    public List<double> VHist { get; set; } = new(); public List<double> SocHist { get; set; } = new();  // D2 xu hướng
+    public void Push(double v, double soc) { Add(VHist, v); Add(SocHist, soc); }
+    private static void Add(List<double> l, double x) { l.Add(x); if (l.Count > 60) l.RemoveAt(0); } }
 
 public sealed class SxState
 {
@@ -133,7 +136,7 @@ public static class Dashboard
                 {
                     var row = S.Channels.FirstOrDefault(x => x.Ch == c.Ch);
                     if (row == null) { row = new ChanRow { Ch = c.Ch }; S.Channels.Add(row); }
-                    row.Status = c.StatusName; row.V = c.V; row.I = c.I; row.T = c.T;
+                    row.Status = c.StatusName; row.V = c.V; row.I = c.I; row.T = c.T; row.Push(c.V, 0);
                     row.Step = $"{c.StepId}/{c.StepNum} t{c.StepType} {c.RunMs / 1000:F0}s";
                     var al = DcAlarm.Decode(c.DcAlarm).ToList();
                     row.Alarm = al.Count > 0 ? string.Join(", ", al) : "—";
@@ -154,6 +157,8 @@ public static class Dashboard
             var r = S.Channels.FirstOrDefault(x => x.Ch == ch);
             if (r == null) { r = new ChanRow { Ch = ch }; S.Channels.Add(r); }
             r.Status = status; r.V = v; r.I = i; r.T = t; r.Step = step; r.Alarm = alarm;
+            double soc = step.Contains("SOC=") && double.TryParse(new string(step.SkipWhile(c => c != '=').Skip(1).TakeWhile(char.IsDigit).ToArray()), out var sv) ? sv : 0;
+            r.Push(v, soc);
             S.RtCount++; S.LastRt = DateTime.Now.ToString("HH:mm:ss");
         }
     }
@@ -207,10 +212,10 @@ h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px s
 <script>
 const I18N={
  vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(CHỈ ĐỌC)",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
-  h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",
+  h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",h_trend:"Xu hướng V",
   s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
  en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(READ-ONLY)",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
-  h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",
+  h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",h_trend:"V trend",
   s_Charge:"Charge",s_Discharge:"Discharge",s_Shelve:"Rest",s_Rest:"Rest",s_Protect:"Protect",s_Pause:"Pause",s_Stop:"Stop",s_Complete:"Complete",s_ErrRestart:"Err/Restart",s_InQueue:"In queue",s_Disconnect:"Disconnect"}
  /* + thêm ngôn ngữ khác tại đây: sao chép khối "en", đổi _name + dịch giá trị. */
 };
@@ -225,10 +230,13 @@ async function tick(){let s=await (await fetch('/api/state')).json();
  conn.textContent=s.Connected?t('connected'):t('disconnected');conn.className=s.Connected?'ok':'no';
  rt.textContent=s.RtCount;hz.textContent=s.RtRateHz;last.textContent=s.LastRt;
  ver.textContent=t('ver')+': '+(s.Version||'—');note.textContent=s.Note;
- let h=`<tr><th>${t('h_ch')}<th>${t('h_st')}<th>V<th>A<th>T°C<th>${t('h_step')}<th>${t('h_al')}<th>${t('h_lim')}</tr>`;
+ let h=`<tr><th>${t('h_ch')}<th>${t('h_st')}<th>V<th>A<th>T°C<th>${t('h_step')}<th>${t('h_al')}<th>${t('h_lim')}<th>${t('h_trend')}</tr>`;
  for(let c of s.Channels){let sk='s_'+c.Status,st=t(sk)!==sk?t(sk):c.Status;let al=c.Alarm&&c.Alarm!=='—'?`<span class=no>${c.Alarm}</span>`:'—';
-  h+=`<tr><td>CH${c.Ch}<td>${st}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.T.toFixed(1)}<td>${c.Step}<td>${al}<td class=k>${c.Limit||'—'}</tr>`;}
+  h+=`<tr><td>CH${c.Ch}<td>${st}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.T.toFixed(1)}<td>${c.Step}<td>${al}<td class=k>${c.Limit||'—'}<td>${spark(c.VHist)}</tr>`;}
  ch.innerHTML=h;frames.textContent=(s.LastFrames||[]).join('\n');}
+function spark(arr){if(!arr||arr.length<2)return'<span class=k>—</span>';let w=90,h=24,mn=Math.min(...arr),mx=Math.max(...arr),rg=mx-mn||1;
+ let pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/rg*(h-2)-1).toFixed(1)}`).join(' ');
+ return `<svg width=${w} height=${h} style=vertical-align:middle><polyline fill=none stroke=#5fd38a stroke-width=1.5 points="${pts}"/></svg>`;}
 buildLang();applyStatic();tick();setInterval(tick,1000);
 </script></body></html>
 """;

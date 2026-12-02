@@ -392,6 +392,18 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 46. Wizard (A2) backend self-test + save/load
+    var wztmp = Path.Combine(Path.GetTempPath(), "rbwz-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var wz = new Wizard(wztmp);
+        CHK(wz.Handle("POST", "/api/selftest", null, "").body.Contains("allOk"), "Wizard self-test endpoint");
+        CHK(wz.Handle("GET", "/wizard", null, "").status == 200, "Wizard serve HTML");
+        wz.Handle("POST", "/api/wizard-save", "?name=rig1", "{\"0\":{\"done\":true}}");
+        CHK(wz.Handle("GET", "/api/wizard-load", "?name=rig1", "").body.Contains("done"), "Wizard save+load state");
+    }
+    finally { try { Directory.Delete(wztmp, true); } catch { } }
+
     // 45. SxWrite.AddStep (0x0202) encode từ flow — mã R04 (stepname/cutoff/StepParam)
     var astep = SxWrite.AddStep("G", 0, new List<TestStep> {
         new() { Name = "Charge", Mode = StepMode.CC, Current = 52,
@@ -975,6 +987,16 @@ if (a.Contains("--rig-selftest"))
 }
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
+if (a.Contains("--wizard"))
+{
+    int i = a.IndexOf("--wizard");
+    string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-wizard");
+    var wz = new Wizard(dir);
+    Console.WriteLine($"[wizard] http://localhost:{IntArg(a, "--port", 8092)}/  · lưu {dir}");
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 300)));
+    await wz.Serve(IntArg(a, "--port", 8092), cts.Token);
+    return 0;
+}
 if (a.Contains("--flow-editor"))
 {
     int i = a.IndexOf("--flow-editor");
