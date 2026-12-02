@@ -71,6 +71,7 @@ public sealed class CanetTcp : ICanPort, IDisposable
 {
     private readonly TcpClient _tcp = new();
     private NetworkStream? _ns;
+    private readonly List<byte> _rxBuf = new();
     private readonly ICanetCodec _codec;
     private readonly string _ip; private readonly int _port, _ch;
     public string Name { get; }
@@ -89,13 +90,14 @@ public sealed class CanetTcp : ICanPort, IDisposable
     {
         var outp = new List<(uint, byte[])>();
         if (_ns == null) return outp;
-        var buf = new List<byte>();
-        _tcp.ReceiveTimeout = 200;
+        var buf = _rxBuf;                                   // giữ phần khung dở giữa các lần gọi
         long end = Environment.TickCount64 + maxMs;
         var tmp = new byte[4096];
-        while (Environment.TickCount64 < end)
+        while (true)
         {
-            int n; try { n = _ns.Read(tmp, 0, tmp.Length); } catch { break; }   // timeout
+            // KHÔNG chặn: chỉ đọc khi có dữ liệu (để vòng phát rest-bus giữ đúng chu kỳ 10–20 ms)
+            if (!_ns.DataAvailable) { if (Environment.TickCount64 >= end) break; System.Threading.Thread.Yield(); continue; }   // Yield, không Sleep(1) (~15 ms trên Windows)
+            int n; try { n = _ns.Read(tmp, 0, tmp.Length); } catch { break; }
             if (n <= 0) break;
             for (int i = 0; i < n; i++) buf.Add(tmp[i]);
             int fs = _codec.FrameSize;

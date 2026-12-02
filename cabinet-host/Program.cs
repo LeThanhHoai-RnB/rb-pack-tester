@@ -1063,6 +1063,105 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
 #endif
 }
 
+// KẾT NỐI BMS ĐẦY ĐỦ theo trình tự sản xuất Haosen (không HV): mở relay -> crash-PWM (Victor) -> BMS+ -> 1,5s -> KL15
+// -> rest-bus VCU/GW (lấy từ pack-profile lúc chạy, KHÔNG nhúng) -> nghe bus 1 + bus 2 -> giải mã trạng thái BMS -> tắt.
+static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPath, string victorIp)
+{
+#if RB_DAQNAVI && RB_SERIAL
+    string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6";
+    int p1 = channel % 2 == 1 ? 4001 : 4003, p2 = p1 + 1;      // bus 1 điều khiển, bus 2 chỉ nghe (khảo sát trạm)
+    Console.WriteLine($"[rig-bms-connect] kênh {channel}: crash-PWM {victorIp} -> BMS+ -> 1,5s -> KL15 -> rest-bus {canIp}:{p1} + nghe :{p2}, {secs}s. KHÔNG HV/C1/Start.");
+    // rest-bus từ profile (JSON có chú thích)
+    var frames = new List<(uint id, int period, byte[] init, bool protect, string name)>();
+    try
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(profilePath),
+            new System.Text.Json.JsonDocumentOptions { CommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        System.Text.Json.JsonElement? rb = null;
+        void Find(System.Text.Json.JsonElement e)
+        {
+            if (rb != null) return;
+            if (e.ValueKind == System.Text.Json.JsonValueKind.Object)
+                foreach (var p in e.EnumerateObject()) { if (p.NameEquals("RestBus") && p.Value.ValueKind == System.Text.Json.JsonValueKind.Array) { rb = p.Value; return; } Find(p.Value); }
+            else if (e.ValueKind == System.Text.Json.JsonValueKind.Array) foreach (var x in e.EnumerateArray()) Find(x);
+        }
+        Find(doc.RootElement);
+        if (rb == null) { Console.WriteLine("  profile không có RestBus."); return 1; }
+        foreach (var f in rb.Value.EnumerateArray())
+        {
+            if (f.TryGetProperty("Enabled", out var en) && en.ValueKind == System.Text.Json.JsonValueKind.False) continue;
+            var init = f.GetProperty("InitHex").GetString()!.Split(' ', StringSplitOptions.RemoveEmptyEntries).Select(h => Convert.ToByte(h, 16)).ToArray();
+            bool prot = !(f.TryGetProperty("Protection", out var pr) && pr.GetString() == "none");
+            frames.Add((f.GetProperty("Id").GetUInt32(), f.GetProperty("PeriodMs").GetInt32(), init, prot, f.GetProperty("Name").GetString() ?? ""));
+        }
+    }
+    catch (Exception ex) { Console.WriteLine($"  LỖI đọc profile {profilePath}: {ex.Message}"); return 1; }
+    int crcOk = frames.Count(f => f.protect && f.init.Length == 8 && f.init[0] == Crc8.J1850Xor(f.init.AsSpan(1)));
+    Console.WriteLine($"  rest-bus: {frames.Count} khung; kiểm CRC byte0 của payload mẫu: {crcOk}/{frames.Count(f => f.protect)} khớp J1850-xorout");
+    Dbc? dbc = null; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch { Console.WriteLine("  (không đọc được DBC — chỉ in ID thô)"); }
+
+    Pci1734Daq dio;
+    try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message}"); return 1; }
+    using (dio)
+    using (var estop = new SerialEstop())
+    {
+        var guard = new SafetyGuard(estop); var pci = new Pci1734Do(dio, guard);
+        System.Threading.Thread.Sleep(300);
+        Console.WriteLine($"  B1 card={dio.Name}, E-STOP nhả/an toàn = {estop.EstopOk}; mở toàn bộ relay");
+        dio.AllZero();
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); return 2; }
+        VictorScpi? vic = null; VictorCrashSignal? crash = null;
+        using var bus1 = new CanetTcp(canIp, p1, 0); using var bus2 = new CanetTcp(canIp, p2, 0);
+        try
+        {
+            vic = new VictorScpi(victorIp, 8010);
+            if (vic.Connect()) { crash = new VictorCrashSignal(vic, 4.17, 12.0, 0.0, 87.0); Console.WriteLine($"  B2 crash-PWM 4,17Hz/12V/87%: đọc lại OUTP = {(crash.On() ? "ON" : "KHÔNG xác nhận")}"); }
+            else Console.WriteLine("  B2 KHÔNG nối Victor — tiếp tục (crash chỉ ảnh hưởng pha HV)");
+            bool c1 = bus1.Connect(4000), c2 = bus2.Connect(4000);
+            Console.WriteLine($"  B3 mount CAN: bus1 {canIp}:{p1} = {(c1 ? "OK" : "LỖI")}, bus2 :{p2} = {(c2 ? "OK" : "LỖI")}");
+            if (!c1) return 1;
+            pci.SetLine(channel, ChLine.BmsPower, true); Console.WriteLine("  B4 BMS+ ON, chờ 1,5 s");
+            System.Threading.Thread.Sleep(1500);
+            pci.SetLine(channel, ChLine.Kl15, true); Console.WriteLine("  B5 KL15 ON, bắt đầu rest-bus + nghe");
+            var due = new long[frames.Count]; var rc = new byte[frames.Count];
+            var seen1 = new SortedDictionary<uint, int>(); var seen2 = new SortedDictionary<uint, int>();
+            byte[]? last215 = null; long sent = 0, t0 = Environment.TickCount64, nextRep = 5000;
+            while (Environment.TickCount64 - t0 < secs * 1000L)
+            {
+                if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP MẤT an toàn -> dừng NGAY."); break; }
+                long now = Environment.TickCount64 - t0;
+                for (int i = 0; i < frames.Count; i++)
+                {
+                    if (now < due[i]) continue;
+                    var f = frames[i]; var d = (byte[])f.init.Clone();
+                    if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (rc[i] & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); rc[i] = (byte)((rc[i] + 1) % 15); }
+                    bus1.Send(f.id, d, f.id > 0x7FF); due[i] = now + f.period; sent++;
+                }
+                foreach (var fr in bus1.ReadFrames(1)) { seen1[fr.id] = seen1.GetValueOrDefault(fr.id) + 1; if (fr.id == 0x215) last215 = fr.data; }
+                if (c2) foreach (var fr in bus2.ReadFrames(1)) seen2[fr.id] = seen2.GetValueOrDefault(fr.id) + 1;
+                if (now >= nextRep) { Console.WriteLine($"    t={now / 1000}s: đã phát {sent}; bus1 nhận {seen1.Values.Sum()} khung/{seen1.Count} ID; bus2 nhận {seen2.Values.Sum()} khung/{seen2.Count} ID"); nextRep += 5000; }
+            }
+            Console.WriteLine($"  B6 KẾT QUẢ: phát {sent} khung rest-bus.");
+            Console.WriteLine($"     bus1 nhận {seen1.Values.Sum()} khung, ID: {(seen1.Count == 0 ? "(không)" : string.Join(" ", seen1.Select(k => $"0x{k.Key:X}×{k.Value}")))}");
+            Console.WriteLine($"     bus2 nhận {seen2.Values.Sum()} khung, ID: {(seen2.Count == 0 ? "(không)" : string.Join(" ", seen2.Take(30).Select(k => $"0x{k.Key:X}×{k.Value}")))}");
+            if (last215 != null && dbc?.ById(0x215) is { } m215)
+                Console.WriteLine("     0x215: " + string.Join(", ", m215.Signals.Where(s => s.Name.Contains("Sys_STS") || s.Name.Contains("HVIL") || s.Name.Contains("HVOnOff") || s.Name.Contains("IGN")).Select(s => $"{s.Name}={SignalCodec.UnpackPhys(s, last215):0}")));
+            else Console.WriteLine("     KHÔNG nhận 0x215 (trạng thái BMS) -> BMS chưa online.");
+        }
+        finally
+        {
+            try { pci.SetLine(channel, ChLine.Kl15, false); } catch { }
+            System.Threading.Thread.Sleep(1000);
+            dio.AllZero(); crash?.Off(); vic?.Dispose();
+            Console.WriteLine("  B7 KL15 OFF -> BMS+ OFF -> crash OFF; 32 DO = 0. [fail-safe]");
+        }
+    }
+    return 0;
+#else
+    Console.WriteLine("[rig-bms-connect] cần build -p:RbDaqnavi=true -p:RbSerial=true"); return 1;
+#endif
+}
+
 // Test Victor AFG trên rig: phát crash-PWM + ĐỌC LẠI (H19). KHÔNG cấp điện pack — chỉ ngõ ra máy phát.
 static int VictorCrash(string ip, int secs)
 {
@@ -1561,6 +1660,13 @@ if (a.Contains("--rig-wake"))
     int i = a.IndexOf("--rig-wake");
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigWake(ch, IntArg(a, "--secs", 8));
+}
+if (a.Contains("--rig-bms-connect"))
+{
+    int i = a.IndexOf("--rig-bms-connect");
+    int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
+    return RigBmsConnect(ch, IntArg(a, "--secs", 30), ArgVal(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json",
+        ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc", ArgVal(a, "--victor") ?? "10.227.234.3");
 }
 if (a.Contains("--rig-bms-scan"))
 {
