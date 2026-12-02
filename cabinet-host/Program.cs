@@ -167,6 +167,21 @@ static int SelfTest()
     var vp = vsim.Encode(vdbc.ById(0x176)!);
     CHK(BitConverter.ToString(vp) == "C0-50-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 == C0 50 0D 7A 0D 7A 00 00");
 
+    // 18. 0x3011 DC module decode + alarm bit (byte-map SPEC-offset DeepSeek)
+    var dcp = new byte[8 + 224];
+    dcp[0] = 0x11; dcp[1] = 0x30; dcp[6] = 1;                       // cmd 0x3011, count=1
+    BitConverter.GetBytes((short)2).CopyTo(dcp, 8 + 0);            // module=2
+    BitConverter.GetBytes(40.0).CopyTo(dcp, 8 + 40);              // TempC
+    BitConverter.GetBytes(1094.0).CopyTo(dcp, 8 + 48);           // BusVolt
+    BitConverter.GetBytes(53.0).CopyTo(dcp, 8 + 64);            // Current
+    BitConverter.GetBytes((1L << 6) | (1L << 19)).CopyTo(dcp, 8 + 144);  // alarm: PIN CHƯA NỐI + E-STOP
+    var dcm = SxGdb.DecodeDcModule(dcp);
+    CHK(dcm.Count == 1 && dcm[0].Module == 2 && dcm[0].TempC == 40 && dcm[0].BusVolt == 1094 && dcm[0].Current == 53,
+        "0x3011 DC module decode field @40/48/64");
+    var dcal = ModuleAlarm.DecodeDc(dcm[0].Alarm).ToList();
+    CHK(dcal.Any(s => s.Contains("PIN CHƯA NỐI")) && dcal.Any(s => s.Contains("E-STOP")), "DC module alarm bit6+bit19");
+    CHK(SxGdb.DecodeDcModule(dcp.AsSpan(0, 20).ToArray()).Count == 0 || SxGdb.DecodeDcModule(dcp).Count == 1, "0x3011 record ngắn an toàn");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -203,6 +218,14 @@ static async Task<int> Monitor(string ip, int secs)
                 if (wins.Count > 0) { Console.WriteLine("  0x3014 cửa sổ kênh:"); foreach (var w in wins) Console.WriteLine($"    {w}"); }
                 else Console.WriteLine($"  0x3014 ({cw.Length}B): chưa bóc được (kiểm offset thật).");
             }
+            // Module DC (0x3011) + AC (0x3013)
+            var dc = gdb.Read(SxCmd.GdbDcModule);
+            if (dc != null)
+                foreach (var d in SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dc)))
+                { Console.WriteLine($"  {d}"); var al = ModuleAlarm.DecodeDc(d.Alarm).ToList(); if (al.Count > 0) Console.WriteLine($"      alarm: {string.Join(", ", al)}"); }
+            var ac = gdb.Read(SxCmd.GdbAcModule);
+            if (ac != null)
+                foreach (var m in SxGdb.DecodeAcModule(SxGdb.PayloadFromBody(ac))) Console.WriteLine($"  {m}");
         }
     }
     // 2) LifeSync (10001) + nghe realtime UDP 10000
@@ -309,6 +332,35 @@ static int P2Demo()
     return 0;
 }
 
+static int GdbMod(string path)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
+    var rx = new System.Text.RegularExpressions.Regex(@"rx 0x(3011|3013) sn \d+ \d+ B ([0-9A-Fa-f]+)");
+    foreach (var line in File.ReadLines(path))
+    {
+        var m = rx.Match(line); if (!m.Success) continue;
+        var pl = Convert.FromHexString(m.Groups[2].Value);
+        if (m.Groups[1].Value == "3011")
+        {
+            var mods = SxGdb.DecodeDcModule(pl);
+            Console.WriteLine($"[0x3011 DC module] {mods.Count} module (recSize=(len-8)/n)");
+            foreach (var d in mods)
+            {
+                Console.WriteLine($"   {d}  Vver={d.VersionVol:F0} Iver={d.VersionCur:F0} CPLD={d.Cpld:F0} DSP={d.Dsp:F0}");
+                var al = ModuleAlarm.DecodeDc(d.Alarm).ToList(); if (al.Count > 0) Console.WriteLine($"      alarm: {string.Join(", ", al)}");
+            }
+        }
+        else
+        {
+            var mods = SxGdb.DecodeAcModule(pl);
+            Console.WriteLine($"[0x3013 AC module] {mods.Count} module");
+            foreach (var a in mods) Console.WriteLine($"   {a}  (comm{a.CommStatus})");
+        }
+    }
+    Console.WriteLine("\n(chỉ đọc capture khảo sát — không lưu/gửi đi đâu)");
+    return 0;
+}
+
 static int GdbHist(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
@@ -369,6 +421,12 @@ if (a.Contains("--dashboard"))
 }
 if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--gdbmod"))
+{
+    int i = a.IndexOf("--gdbmod");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --gdbmod <gdb-hex.txt>"); return 1; }
+    return GdbMod(a[i + 1]);
+}
 if (a.Contains("--gdbhist"))
 {
     int i = a.IndexOf("--gdbhist");
@@ -389,5 +447,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --gdbhist <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

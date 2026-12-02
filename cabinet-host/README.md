@@ -37,8 +37,14 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## DevGdb 0x3014 (`SxGdb.cs`) — cửa sổ kênh, TÁI DÙNG gdb-info.json (không re-derive)
 - Record 1202B: `[Id u16]` rồi **mảng double @ offset 2+k·8**. Values[0..5] = Vcao/Vthap/I+/I-/P+/P-.
 - **Verify** (selftest #7): CH1 bóc ra `[390,320,53,−53,21000,−21000]` **khớp** `A9-cabinet-probe/A1-100802/gdb-info-*.json`.
-- `0x3011/3013` (DC/AC module) = struct **kiểu hỗn hợp + vài trường INFERENCE** (JSON tự ghi chú) → **tham chiếu JSON**, không re-implement (tránh làm lại rnbc).
 - Monitor đọc 0x3014 sau version và in giới hạn mỗi kênh.
+
+## DevGdb 0x3011/3013 module (`SxGdb` + `--gdbmod`) — byte-map từ DWARF (SPEC-offset DeepSeek)
+- **0x3011 DC** (`DcModuleInfo` 224B): Module@0 · CommStatus@2 · WorkState@6 · versionVol@8 · versionCur@16 · CPLD@24 · DSP@32 · **TempC@40** · **BusVolt@48** · **Current@64** · BatteryVolt@72 · **Alarm@144 (i64, 48-bit)** · PortVolt@152.
+  - **SỬA gdb-info.json**: @8/@16 tên DWARF = `versionVol/versionCur` (KHÔNG phải VRating/IRating); định mức 1000V/150A đến từ `conf-dcdc/*.ini`, không từ record này.
+  - **Verify `--gdbmod` trên capture thật**: 4 DC module T=40°C, Vbus~1094, I=0, CPLD=1018, DSP=471, alarm=0 — khớp gdb-info.json. `ModuleAlarm.DecodeDc` (bit6=pin chưa nối, bit19=E-STOP, bit26=đảo cực…).
+- **0x3013 AC** (`AcModuleInfo`): Module@0 · CommStatus@2 · **analog[]@6** (gdb-info thấy ~41 value > 27 trong spec). Vdc=analog[4], Idc=analog[5] (thật ~1100V). **Alarm offset CHƯA CHỐT** (record >27 analog) → chưa bóc.
+- Selftest #18 verify DC field + alarm bit. Monitor đọc 0x3011/3013 sau 0x3014.
 
 ## DevGdb 0x3101/3102 lịch sử (`SxGdb` + `--gdbhist`) — đáp TEXT, XÁC MINH file thật
 - Header 12B: `cmd2 + ret4 + textLen4(LE) + pad2`, rồi TEXT. Đáp rất lớn (70–92KB) ⇒ **phân mảnh TCP** (như 0x1001): đọc LIVE cần ghép mảnh (xem "Còn lại").
@@ -74,7 +80,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **P2 chuỗi Start** (0x0401/0211/0202/0301 + map DBC 0x0105/0106): **chờ DeepSeek** map payload → ráp vào lớp GHI SinexcelClient.
 - **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
-- DevGdb còn: `0x3011/3013` (chờ DeepSeek map field). `0x1004` per-cell khi có pack (chờ capture).
+- DevGdb: `0x3011` DC **xong+verify**; `0x3013` AC analog xong, **alarm offset chờ chốt**. `0x1004` per-cell: có **spec struct** (`BmsCellData_tag` 8B {enable/caseNumber/caseIndex/value f32}, V/T tách khối) — chờ capture có pack để verify wire framing (bare concat vs keyed list).
 - **Đọc 0x3101/3102 LIVE**: cần ghép mảnh TCP cho đáp >64KB (decoder đã xong; hiện validate offline qua `--gdbhist`). Render GB2312 OperateName = tuỳ chọn (CodePages).
 - Mã `codeA/codeB` (0x3101) + `OpType` (0x3102): bảng ý nghĩa mã theo controller — **chờ DeepSeek/bảng mã** (cấu trúc đã đủ).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".

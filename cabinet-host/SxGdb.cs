@@ -117,4 +117,102 @@ public static class SxGdb
     }
 
     private static int Int(string s) => int.TryParse(s.Trim(), out var v) ? v : -1;
+
+    // ─────────────────────────────────────────────────────────────────────
+    // 0x3011 DcModuleInfo (224B) / 0x3013 AcModuleInfo (230B) — byte-map FACT từ DWARF/decomp
+    // (SPEC-offset DeepSeek). SỬA gdb-info.json: @8/@16 là versionVol/versionCur, KHÔNG phải VRating/IRating.
+    // Payload: [cmd u16][ret i32][count u16][records]. recordSize=(len-8)/count.
+    // ─────────────────────────────────────────────────────────────────────
+
+    public sealed class DcModule       // 0x3011 (offset trong record)
+    {
+        public int Module, CommStatus, WorkState;           // @0 i16 · @2 i32 · @6 i16
+        public double VersionVol, VersionCur, Cpld, Dsp;    // @8/@16/@24/@32
+        public double TempC, BusVolt, BatSoftVolt, Current, BatteryVolt, MainBusVolt;  // @40/48/56/64/72/80
+        public long Alarm;                                  // @144 i64 bitmask (DcModuleAlarm)
+        public double PortVolt;                             // @152
+        public override string ToString() =>
+            $"DC#{Module} st{WorkState} T={TempC:F0}°C Vbus={BusVolt:F0} I={Current:F0} Vbat={BatteryVolt:F0} alarm=0x{Alarm:X}";
+    }
+
+    public sealed class AcModule       // 0x3013
+    {
+        public int Module, CommStatus;                      // @0 i16 · @2 i32 (gộp trạng thái)
+        public double[] Analog = Array.Empty<double>();     // @6 double[] (gdb-info thấy ~41 value, NHIỀU hơn 27 trong spec)
+        // Alarm: offset CHƯA CHỐT (record thực > 27 analog) -> chưa bóc ở đây.
+        public double DcVolt => Analog.Length > 4 ? Analog[4] : 0;   // index 4
+        public double DcCurrent => Analog.Length > 5 ? Analog[5] : 0; // index 5
+        public override string ToString() => $"AC#{Module} comm{CommStatus} Vdc={DcVolt:F0} Idc={DcCurrent:F0} analog={Analog.Length}";
+    }
+
+    private static int RecCount(byte[] p, out int baseOff)
+    { baseOff = 8; return p.Length >= 8 ? BinaryPrimitives.ReadUInt16LittleEndian(p.AsSpan(6, 2)) : 0; }
+
+    public static List<DcModule> DecodeDcModule(byte[] payload)
+    {
+        var o = new List<DcModule>();
+        if (payload.Length < 8 || CmdOf(payload) != 0x3011) return o;
+        int count = RecCount(payload, out int b0); if (count <= 0) return o;
+        int rs = (payload.Length - 8) / count;
+        for (int r = 0; r < count; r++)
+        {
+            int b = b0 + r * rs; if (b + 160 > payload.Length) break;
+            double F(int o2) => BinaryPrimitives.ReadDoubleLittleEndian(payload.AsSpan(b + o2, 8));
+            o.Add(new DcModule
+            {
+                Module = BinaryPrimitives.ReadInt16LittleEndian(payload.AsSpan(b, 2)),
+                CommStatus = BinaryPrimitives.ReadInt32LittleEndian(payload.AsSpan(b + 2, 4)),
+                WorkState = BinaryPrimitives.ReadInt16LittleEndian(payload.AsSpan(b + 6, 2)),
+                VersionVol = F(8), VersionCur = F(16), Cpld = F(24), Dsp = F(32),
+                TempC = F(40), BusVolt = F(48), BatSoftVolt = F(56), Current = F(64),
+                BatteryVolt = F(72), MainBusVolt = F(80),
+                Alarm = BinaryPrimitives.ReadInt64LittleEndian(payload.AsSpan(b + 144, 8)),
+                PortVolt = F(152),
+            });
+        }
+        return o;
+    }
+
+    public static List<AcModule> DecodeAcModule(byte[] payload)
+    {
+        var o = new List<AcModule>();
+        if (payload.Length < 8 || CmdOf(payload) != 0x3013) return o;
+        int count = RecCount(payload, out int b0); if (count <= 0) return o;
+        int rs = (payload.Length - 8) / count;
+        int nAn = Math.Max(0, (rs - 6) / 8);               // số double analog thực theo record
+        for (int r = 0; r < count; r++)
+        {
+            int b = b0 + r * rs; if (b + 6 + nAn * 8 > payload.Length) break;
+            var an = new double[nAn];
+            for (int k = 0; k < nAn; k++) an[k] = BinaryPrimitives.ReadDoubleLittleEndian(payload.AsSpan(b + 6 + k * 8, 8));
+            o.Add(new AcModule
+            {
+                Module = BinaryPrimitives.ReadInt16LittleEndian(payload.AsSpan(b, 2)),
+                CommStatus = BinaryPrimitives.ReadInt32LittleEndian(payload.AsSpan(b + 2, 4)),
+                Analog = an,
+            });
+        }
+        return o;
+    }
+}
+
+/// <summary>Giải mã bitmask alarm MODULE (khác DcAlarm kênh). Bit từ interface_CAN/485 (SPEC-offset).</summary>
+public static class ModuleAlarm
+{
+    // DC 48-bit — chỉ đặt tên bit vận hành quan trọng; còn lại "DCbit{n}".
+    private static readonly Dictionary<int, string> Dc = new()
+    {
+        [0] = "母线过压", [1] = "母线欠压", [2] = "điện trở pin hở", [3] = "pin quá áp", [4] = "pin thiếu áp",
+        [5] = "pin quá dòng", [6] = "PIN CHƯA NỐI", [7] = "module quá nhiệt", [16] = "lỗi truyền thông hệ thống",
+        [17] = "khởi động thất bại", [19] = "E-STOP", [26] = "đảo cực dây áp", [29] = "kênh bất thường",
+        [30] = "sai ID dialcode", [43] = "chạm chéo kênh (串线)",
+    };
+    // AC 30-bit.
+    private static readonly Dictionary<int, string> Ac = new()
+    { [0] = "lưới quá áp", [2] = "lưới thiếu áp", [8] = "E-STOP", [9] = "chạm đất DC", [15] = "lỗi relay", [18] = "quá tải ra" };
+
+    public static IEnumerable<string> DecodeDc(long m) => Bits(m, 48, Dc);
+    public static IEnumerable<string> DecodeAc(long m) => Bits(m, 30, Ac);
+    private static IEnumerable<string> Bits(long m, int n, Dictionary<int, string> names)
+    { for (int i = 0; i < n; i++) if ((m & (1L << i)) != 0) yield return names.TryGetValue(i, out var s) ? $"{s}(bit{i})" : $"bit{i}"; }
 }
