@@ -1,24 +1,14 @@
-// EstopLogic.cs — Logic đánh giá E-STOP + CHỐNG LOOPBACK (thuần, build mọi cấu hình). CLEAN-ROOM Red-Blue.
-// Lý do: cổng serial bị cắm loopback (TX↔RX) sẽ echo lại mọi byte gửi. Với quy tắc cũ "đáp>0 = an toàn",
-// echo của query (vd 0x3F) bị hiểu nhầm là "E-STOP OK" -> guard ARM SAI -> energize dù KHÔNG có E-STOP thật.
-// Fix: mỗi lần poll, phát 1 byte NONCE; nếu bị echo lại y hệt (= loopback) -> KHÔNG BAO GIỜ coi là an toàn.
+// EstopLogic.cs — Logic đọc E-STOP đấu TRỰC TIẾP qua TX-RX của COM (thuần, build mọi cấu hình). CLEAN-ROOM Red-Blue.
+// XÁC MINH THỰC TẾ (02/12/2026, log echo+CTS/DSR/CD khi nhấn/nhả E-STOP trên COM5):
+//   E-STOP là 1 TIẾP ĐIỂM KHÔ đấu thẳng qua chân DATA TX↔RX (3↔2), KHÔNG qua board/MCU, KHÔNG dùng CTS/DSR/CD.
+//   - E-STOP NHẢ  (tiếp điểm NC ĐÓNG) -> TX chập RX -> byte gửi ĐƯỢC echo lại  => AN TOÀN.
+//   - E-STOP NHẤN (tiếp điểm HỞ) / đứt dây     -> KHÔNG echo                    => KHÔNG an toàn (fail-safe).
+// Phát 1 byte NONCE ngẫu nhiên mỗi lần đọc: echo đúng nonce = mạch E-STOP thông (nhả); lệch/không = hở (nhấn).
 namespace RbCabinetHost;
 
 public static class EstopLogic
 {
-    /// <summary>true = AN TOÀN (E-STOP nhả). Fail-safe nghiêm ngặt.
-    /// statusResp: byte đáp cho query E-STOP (-1 = không đáp).
-    /// nonceSent / nonceEcho: byte dò loopback đã gửi và byte nhận lại (-1 = không đáp).</summary>
-    public static bool IsSafe(int statusResp, byte nonceSent, int nonceEcho)
-    {
-        if (nonceEcho == nonceSent) return false;   // *** LOOPBACK/echo -> KHÔNG BAO GIỜ an toàn *** (FACT)
-        if (statusResp < 0) return false;            // không đáp status -> mất tín hiệu (fail-safe)
-        if (statusResp == 0) return false;           // 0 = E-STOP tác động / chưa sẵn sàng
-        return true;                                 // đáp hợp lệ, khác 0, KHÔNG loopback
-        // *** ĐỐI CHIẾU RIG ***: quy tắc status "an toàn" chính xác (vd ==1) theo mô-đun E-STOP thật;
-        // phần chống-loopback ở trên là FACT, độc lập giao thức.
-    }
-
-    /// <summary>Phát hiện loopback thuần: byte nhận == byte gửi.</summary>
-    public static bool IsLoopback(byte sent, int echo) => echo == sent;
+    /// <summary>true = AN TOÀN (E-STOP nhả). nonceSent: byte đã phát; nonceEcho: byte nhận lại (-1 = không đáp).
+    /// echo đúng nonce -> TX-RX thông -> E-STOP nhả -> an toàn; khác/không đáp -> hở/đứt -> KHÔNG an toàn.</summary>
+    public static bool IsSafe(byte nonceSent, int nonceEcho) => nonceEcho == nonceSent;
 }

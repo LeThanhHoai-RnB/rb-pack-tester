@@ -337,13 +337,11 @@ static int SelfTest(bool verbose = false)
     var pwire = ParallelWire.Cmd(new ParallelGroup(1, 2, 3), true);
     CHK(pwire.Length == 9 && pwire[0] == 1 && pwire[2] == 2 && pwire[^1] == 1, "ParallelWire.Cmd layout [master][count][slaves][on]");
 
-    // === An toàn E-STOP: CHỐNG LOOPBACK (echo nonce -> KHÔNG BAO GIỜ an toàn) ===
-    CHK(!EstopLogic.IsSafe(0x3F, 0x5A, 0x5A), "E-STOP loopback (echo nonce) -> KHÔNG an toàn (dù status trông OK)");
-    CHK(EstopLogic.IsSafe(0x01, 0x5A, 0x33), "E-STOP status hợp lệ + không echo -> an toàn");
-    CHK(!EstopLogic.IsSafe(0x00, 0x5A, 0x33), "E-STOP status 0 -> không an toàn");
-    CHK(!EstopLogic.IsSafe(-1, 0x5A, 0x33), "E-STOP không đáp status -> không an toàn (fail-safe)");
-    CHK(!EstopLogic.IsSafe(-1, 0x5A, -1), "E-STOP mất hết -> không an toàn");
-    CHK(EstopLogic.IsLoopback(0xAA, 0xAA) && !EstopLogic.IsLoopback(0xAA, 0x55), "IsLoopback: echo==sent");
+    // === E-STOP đấu TX-RX: echo đúng nonce = NHẢ (an toàn); khác/mất = NHẤN/đứt (fail-safe) ===
+    CHK(EstopLogic.IsSafe(0x5A, 0x5A), "E-STOP echo đúng nonce -> NHẢ = an toàn");
+    CHK(!EstopLogic.IsSafe(0x5A, -1), "E-STOP không echo (nhấn/đứt) -> KHÔNG an toàn [fail-safe]");
+    CHK(!EstopLogic.IsSafe(0x5A, 0x33), "E-STOP echo lệch nonce -> KHÔNG an toàn");
+    CHK(EstopLogic.IsSafe(0xA7, 0xA7) && !EstopLogic.IsSafe(0xA7, 0x00), "E-STOP nonce khác: echo đúng=an toàn, khác=không");
 
     // === H1: timeout phase CHỜ -> ABORT (không giữ relay đóng mãi khi BMS không online) ===
     var h1g = new SafetyGuard(new MockEstop(true)); h1g.Arm();
@@ -806,8 +804,8 @@ static int RigWake(int channel, int secs)
         var guard = new SafetyGuard(estop);
         var pci = new Pci1734Do(dio, guard);
         System.Threading.Thread.Sleep(300);   // chờ poll E-STOP COM5 có số đọc
-        Console.WriteLine($"  card={dio.Name}  E-STOP COM5 đọc được = {estop.EstopOk}{(estop.Loopback ? "  ⚠ LOOPBACK (cổng echo — KHÔNG phải E-STOP thật)" : "")}");
-        if (!guard.Arm()) { Console.WriteLine($"  KHÔNG ARM ({(estop.Loopback ? "COM5 loopback" : "E-STOP mất/không đọc được")}) -> KHÔNG bật relay. [fail-safe]"); return 2; }
+        Console.WriteLine($"  card={dio.Name}  E-STOP (echo TX-RX) nhả/an toàn = {estop.EstopOk}");
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP đang NHẤN / đứt dây / không echo) -> KHÔNG bật relay. [fail-safe]"); return 2; }
         try
         {
             pci.WakeBms(channel);

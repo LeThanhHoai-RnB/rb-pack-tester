@@ -8,24 +8,23 @@ using System.IO.Ports;
 
 namespace RbCabinetHost;
 
-/// <summary>Đọc E-STOP qua COM5 (query/response), poll nền 50 ms. IEstopSource cho SafetyGuard.</summary>
+/// <summary>Đọc E-STOP đấu TRỰC TIẾP qua TX-RX của COM, poll nền 50 ms. IEstopSource cho SafetyGuard.
+/// Cơ chế (xác minh thực tế): phát 1 byte nonce; echo lại = tiếp điểm NC đóng = E-STOP NHẢ = an toàn;
+/// không echo = tiếp điểm hở = E-STOP NHẤN / đứt dây = KHÔNG an toàn (fail-safe).</summary>
 public sealed class SerialEstop : IEstopSource, IDisposable
 {
     private readonly SerialPort _sp;
-    private readonly byte[] _query;          // *** ĐỐI CHIẾU RIG *** khung hỏi E-STOP
     private volatile bool _ok;
     private readonly Thread _poll;
     private volatile bool _run = true;
     private readonly Random _rng = new();
     public string Name { get; }
-    /// <summary>true nếu phát hiện cổng đang bị loopback/echo (KHÔNG phải E-STOP thật) — luôn coi là KHÔNG an toàn.</summary>
-    public bool Loopback { get; private set; }
 
-    public SerialEstop(string com = "COM5", int baud = 9600, byte[]? query = null)
+    public SerialEstop(string com = "COM5", int baud = 9600)
     {
         Name = com;
-        _query = query ?? new byte[] { 0x3F };            // '?' tạm — PHẢI đối chiếu khung thật
         _sp = new SerialPort(com, baud) { ReadTimeout = 150, WriteTimeout = 150 };
+        _sp.DtrEnable = true; _sp.RtsEnable = true;       // giữ line sẵn
         _sp.Open();
         _poll = new Thread(Loop) { IsBackground = true }; _poll.Start();
     }
@@ -38,21 +37,15 @@ public sealed class SerialEstop : IEstopSource, IDisposable
         {
             try
             {
-                // 1) đọc trạng thái E-STOP bằng query cấu hình
-                _sp.DiscardInBuffer(); _sp.Write(_query, 0, _query.Length);
-                int status = ReadOne();
-                // 2) DÒ LOOPBACK: phát 1 byte nonce ngẫu nhiên, nếu bị echo lại y hệt = cổng loopback (không phải E-STOP)
-                byte nonce = (byte)_rng.Next(1, 256);
+                byte nonce = (byte)_rng.Next(1, 256);     // nonce ngẫu nhiên: echo đúng = TX-RX thông
                 _sp.DiscardInBuffer(); _sp.Write(new[] { nonce }, 0, 1);
-                int echo = ReadOne();
-                Loopback = EstopLogic.IsLoopback(nonce, echo);
-                _ok = EstopLogic.IsSafe(status, nonce, echo);     // loopback/mất/0 -> false (fail-safe)
+                int echo; try { echo = _sp.ReadByte(); } catch { echo = -1; }
+                _ok = EstopLogic.IsSafe(nonce, echo);     // echo==nonce -> E-STOP nhả (an toàn); khác/mất -> nhấn/đứt (fail-safe)
             }
-            catch { Loopback = false; _ok = false; }              // timeout/lỗi = MẤT (fail-safe)
+            catch { _ok = false; }                        // lỗi cổng = MẤT (fail-safe)
             Thread.Sleep(50);
         }
     }
-    private int ReadOne() { try { return _sp.ReadByte(); } catch { return -1; } }
 
     public void Dispose() { _run = false; try { _poll.Join(300); } catch { } _ok = false; _sp.Dispose(); }
 }
