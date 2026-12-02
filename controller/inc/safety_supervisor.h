@@ -14,19 +14,27 @@
 #define SAFE_NUM_CHAN 3
 #endif
 
-/* mã lỗi an toàn (khác mã lỗi step) */
+/* mã lỗi an toàn (khác mã lỗi step).
+ * Nhóm 205–209/211 = ALARM MỨC-QUY-TRÌNH, tái hiện taxonomy [流程告警] của A9:
+ *   EPO故障 / 系统掉电 / 干接点断开 / 急停电压保护 / 网络断开 / 巡检掉线 — để báo lỗi
+ *   rõ ràng từng loại thay vì một cờ chung. (Wiring tín hiệu vào safety_input_t: follow-up.) */
 enum {
     SF_NONE = 0,
-    SF_EPO          = 201,  /* E-STOP nhấn */
-    SF_DOOR         = 202,  /* cửa tủ mở (interlock) */
-    SF_IMD_WARN     = 203,  /* cách điện thấp (cảnh báo) */
-    SF_IMD_TRIP     = 204,  /* cách điện tới hạn */
-    SF_FUSE         = 205,  /* cầu chì đứt */
-    SF_OVERV        = 210,  /* OV phần cứng (per ch, +ch) */
-    SF_OVERC        = 220,
-    SF_OVERT        = 230,
-    SF_CONTACTOR_WELD = 240,/* contactor dính/hàn (lệnh mở nhưng fb vẫn đóng) */
-    SF_WATCHDOG     = 250   /* mất nhịp giám sát */
+    SF_EPO            = 201,  /* E-STOP nhấn (EPO故障) */
+    SF_DOOR           = 202,  /* cửa tủ mở (interlock) */
+    SF_IMD_WARN       = 203,  /* cách điện thấp (cảnh báo) */
+    SF_IMD_TRIP       = 204,  /* cách điện tới hạn */
+    SF_FUSE           = 205,  /* cầu chì đứt */
+    SF_SYS_POWER_LOSS = 206,  /* mất nguồn hệ thống (系统掉电) — đường E-STOP cắt cứng */
+    SF_DRYCONTACT     = 207,  /* can-thiệp干接点断开 (chuỗi an toàn hở) */
+    SF_ESTOP_VOLT     = 208,  /* 急停电压保护 */
+    SF_NETWORK_DOWN   = 209,  /* mạng/giám sát đứt (网络断开) */
+    SF_OVERV          = 210,  /* OV phần cứng (per ch, +ch; dải 210–219) */
+    SF_OVERC          = 220,
+    SF_OVERT          = 230,
+    SF_CONTACTOR_WELD = 240,  /* contactor dính/hàn (lệnh mở nhưng fb vẫn đóng) */
+    SF_WATCHDOG       = 250,  /* mất nhịp giám sát */
+    SF_INSPECT_OFFLINE= 260   /* tuần tra module mất kết nối (巡检掉线) — ngoài dải per-ch */
 };
 
 typedef enum { SEV_NONE=0, SEV_WARN=1, SEV_TRIP=2 } safety_sev_t;
@@ -43,6 +51,12 @@ typedef struct {
     bool  contactor_cmd[SAFE_NUM_CHAN]; /* controller đã lệnh đóng? */
     bool  contactor_fb[SAFE_NUM_CHAN];  /* phản hồi aux thực tế */
     bool  wd_ok;                    /* nhịp giám sát còn sống */
+    /* --- alarm mức-quy-trình [流程告警] (A9): tín hiệu hệ thống, do safety_io đọc --- */
+    bool  sys_power_loss;           /* mất nguồn hệ thống (đường E-STOP cắt cứng) — HARD */
+    bool  drycontact_open;          /* chuỗi an toàn/干接点 hở — HARD */
+    bool  estop_voltage;            /* 急停电压保护 — HARD */
+    bool  network_down;             /* mạng/giám sát đứt — comms (tự phục hồi) */
+    bool  inspection_offline;       /* tuần tra module mất kết nối — comms (tự phục hồi) */
 } safety_input_t;
 
 /* ngưỡng cấu hình */

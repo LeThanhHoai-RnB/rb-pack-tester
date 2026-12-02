@@ -27,7 +27,8 @@ cd controller
 gcc -Iinc -I../firmware-bridge/inc src/step_engine.c test/test_step.c -o test_step && ./test_step
 gcc -Iinc -I../firmware-bridge/inc src/host_server.c src/step_engine.c test/test_wire.c -o test_wire && ./test_wire
 ```
-Kỳ vọng `test_step`: S1 đóng BMS+/KL15 rồi `ERR_BMS_TIMEOUT` + contactor mở; S2 tới RUN→DONE; S3 EPO→ERROR → `== PASS ==`.
+Kỳ vọng `test_step` (6 kịch bản): S1 đóng BMS+/KL15 rồi `ERR_BMS_TIMEOUT` + contactor mở; S2 tới RUN→DONE; S3 EPO→ERROR; **S4 DBC chưa sẵn sàng → `ERR_DBC_NOT_READY`**; **S5 CCCV (CC→CV) → DONE**; **S6 đấu ngược cực → `ERR_REVERSE_POLARITY`** → `== PASS ==`.
+> Gate vào bước mở rộng theo khảo sát A9 (DBC-ready + tuổi-khung BMS + cửa sổ áp/nhiệt Start + bus-ready) và chế độ CR/CCCV/CPCV — xem `controller/DESIGN-BASIS-A9.md`. Logic mới đã **cross-check C# → PASS** (gồm S4/S5).
 Kỳ vọng `test_wire`: `== PASS ==` (định dạng profile khớp host).
 
 Hoặc bằng CMake (chạy cả 2 test):
