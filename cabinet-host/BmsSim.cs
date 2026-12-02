@@ -4,12 +4,29 @@
 // Mọi phát khung qua SafetyGuard (CanetPump đã gate).
 namespace RbCabinetHost;
 
+/// <summary>CRC8 cho khung BMS VF3. SAE J1850 (poly 0x1D, init 0xFF, KHÔNG xorout).
+/// *** ỨNG VIÊN — CHƯA CHỐT *** (DBC không có); chốt bằng gb.bms/pt.bms hoặc trace CAN-FD thật.</summary>
+public static class Crc8
+{
+    public static byte J1850(ReadOnlySpan<byte> d)
+    {
+        int crc = 0xFF;
+        foreach (var b in d) { crc ^= b; for (int i = 0; i < 8; i++) crc = (crc & 0x80) != 0 ? ((crc << 1) ^ 0x1D) & 0xFF : (crc << 1) & 0xFF; }
+        return (byte)crc;
+    }
+}
+
 public sealed class BmsSim
 {
     private readonly Dbc _dbc;
     private readonly CanetPump _pump;
     // giá trị vật lý theo (msgId -> sigName -> phys). Thiếu = 0 (an toàn).
     private readonly Dictionary<uint, Dictionary<string, double>> _vals = new();
+
+    /// <summary>Khung VF3: Byte1[7:4]=Rolling Counter (0–14), Byte0=CRC8 trên Byte1..7.</summary>
+    public bool Vf3FrameGuard = true;
+    public byte Rolling;                    // tăng mỗi chu kỳ bơm (0..15)
+    public void AdvanceRolling() => Rolling = (byte)((Rolling + 1) & 0x0F);
 
     public BmsSim(Dbc dbc, CanetPump pump) { _dbc = dbc; _pump = pump; }
 
@@ -30,6 +47,11 @@ public sealed class BmsSim
         {
             double v = (d != null && d.TryGetValue(s.Name, out var x)) ? x : 0;
             SignalCodec.PackPhys(s, v, data);
+        }
+        if (Vf3FrameGuard && data.Length >= 2)   // RC @Byte1[7:4] rồi CRC @Byte0 (trên Byte1..7)
+        {
+            data[1] = (byte)((data[1] & 0x0F) | ((Rolling & 0x0F) << 4));
+            data[0] = Crc8.J1850(data.AsSpan(1));
         }
         return data;
     }

@@ -1,53 +1,54 @@
 // HwDrivers.cs — Driver THẬT dùng socket/stdlib (P1). CLEAN-ROOM Red-Blue.
 // Build MỌI NƠI (System.Net.Sockets in-box). CHỈ chạy/validate trên RIG có E-STOP, KHÔNG tủ vận hành.
 // Phần wire-format có ĐÁNH DẤU "ĐỐI CHIẾU RIG" là chỗ phải xác nhận với manual/thiết bị thật (đừng tin mù).
-using System.Net;
 using System.Net.Sockets;
 using System.Text;
 
 namespace RbCabinetHost;
 
 // ─────────────────────────────────────────────────────────────────────────
-// CANET (ZLG) — bơm khung CAN qua UDP. Khảo sát: CANET IP riêng :400x, PC UDP-bind 192.168.1.50,
-//   frame VF3 ID 11-bit, TỐC ĐỘ CAN do CANET tự cấu hình (PC KHÔNG đặt).
+// CANET (ZLG CANET-2E-U) — bơm khung CAN qua TCP (server mode, port 4001..4004).
+// XÁC MINH (RE DeepSeek + send_canet.py): 2× CANET 10.227.234.5/.6; khớp ".5:4003 -> 0x1004 kênh 2".
+// CAN-FD 500K/2M non-ISO; TỐC ĐỘ do CANET tự cấu hình (PC KHÔNG đặt). VF3 ID 29-bit (extended).
 // ─────────────────────────────────────────────────────────────────────────
 
-/// <summary>Mã hoá 1 khung CAN -> gói cho CANET. Tách interface để đổi 1 chỗ nếu model khác.</summary>
-public interface ICanetCodec { byte[] Encode(uint id, byte[] data, bool extended); }
+/// <summary>Mã hoá 1 khung CAN -> gói CANET. Tách interface để đổi 1 chỗ nếu model khác.</summary>
+public interface ICanetCodec { byte[] Encode(uint id, byte[] data, bool extended, int channel); }
 
-/// <summary>ZLG CANET gói cố định 13B (classic CAN). *** ĐỐI CHIẾU RIG *** với model CANET thật.
-/// Layout: [0]=info(bit7 EFF, bit6 RTR, low4=DLC) · [1..4]=ID big-endian · [5..12]=data(8).</summary>
-public sealed class ZlgCanetCodec : ICanetCodec
+/// <summary>ZLG CANET-2E-U (TCP) gói 14B: [0]=info(bit7 EFF/29-bit, bit6 RTR, low4 DLC)
+/// · [1]=channel(0/1) · [2..5]=ID 32-bit LITTLE-endian · [6..13]=data(8).</summary>
+public sealed class ZlgCanet2EU : ICanetCodec
 {
-    public byte[] Encode(uint id, byte[] data, bool extended)
+    public byte[] Encode(uint id, byte[] data, bool extended, int channel)
     {
         int dlc = Math.Min(data.Length, 8);
-        var f = new byte[13];
+        var f = new byte[14];
         f[0] = (byte)((extended ? 0x80 : 0) | (dlc & 0x0F));
-        f[1] = (byte)(id >> 24); f[2] = (byte)(id >> 16); f[3] = (byte)(id >> 8); f[4] = (byte)id;
-        Array.Copy(data, 0, f, 5, dlc);
+        f[1] = (byte)(channel & 0x01);
+        f[2] = (byte)id; f[3] = (byte)(id >> 8); f[4] = (byte)(id >> 16); f[5] = (byte)(id >> 24);
+        Array.Copy(data, 0, f, 6, dlc);
         return f;
     }
 }
 
-/// <summary>ICanPort thật: UDP tới CANET. localBind = 192.168.1.50 (khảo sát).</summary>
-public sealed class CanetUdp : ICanPort, IDisposable
+/// <summary>ICanPort thật: TCP tới CANET (server mode). Mỗi instance = 1 bus (channel cố định).</summary>
+public sealed class CanetTcp : ICanPort, IDisposable
 {
-    private readonly UdpClient _udp;
-    private readonly IPEndPoint _dst;
+    private readonly TcpClient _tcp = new();
+    private NetworkStream? _ns;
     private readonly ICanetCodec _codec;
+    private readonly string _ip; private readonly int _port, _ch;
     public string Name { get; }
 
-    public CanetUdp(string canetIp, int port, string? localBind = "192.168.1.50", ICanetCodec? codec = null)
-    {
-        _codec = codec ?? new ZlgCanetCodec();
-        _udp = localBind is null ? new UdpClient() : new UdpClient(new IPEndPoint(IPAddress.Parse(localBind), 0));
-        _dst = new IPEndPoint(IPAddress.Parse(canetIp), port);
-        Name = $"CANET {canetIp}:{port}";
-    }
-    public void Send(uint id, byte[] data, bool extended = false)   // VF3 pack = ID 11-bit
-    { var pkt = _codec.Encode(id, data, extended); _udp.Send(pkt, pkt.Length, _dst); }
-    public void Dispose() => _udp.Dispose();
+    public CanetTcp(string canetIp, int port, int channel = 0, ICanetCodec? codec = null)
+    { _ip = canetIp; _port = port; _ch = channel; _codec = codec ?? new ZlgCanet2EU(); Name = $"CANET {canetIp}:{port} ch{channel}"; }
+
+    public bool Connect(int timeoutMs = 2000)
+    { try { if (!_tcp.ConnectAsync(_ip, _port).Wait(timeoutMs)) return false; _ns = _tcp.GetStream(); return true; } catch { return false; } }
+
+    public void Send(uint id, byte[] data, bool extended = true)   // VF3 = ID 29-bit (extended)
+    { var pkt = _codec.Encode(id, data, extended, _ch); _ns?.Write(pkt, 0, pkt.Length); }
+    public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
 }
 
 // ─────────────────────────────────────────────────────────────────────────

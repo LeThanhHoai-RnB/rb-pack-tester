@@ -105,12 +105,12 @@ static int SelfTest()
     CHK(regs != null && regs[0] == 250 && regs[1] == 300, "Modbus ParseHolding bóc 2 reg");
     resp[8] ^= 0xFF; CHK(ModbusRtu.ParseHolding(resp) == null, "Modbus ParseHolding từ chối CRC sai");
 
-    // 12. ZLG CANET codec (encode VF3 ID 11-bit 0x215, DLC8)
-    var enc = new ZlgCanetCodec().Encode(0x215, new byte[8] { 1, 2, 3, 4, 5, 6, 7, 8 }, false);
-    CHK(enc.Length == 13 && enc[0] == 0x08 && enc[1] == 0 && enc[3] == 0x02 && enc[4] == 0x15 && enc[5] == 1 && enc[12] == 8,
-        "ZLG CANET encode 0x215 DLC8 (ĐỐI CHIẾU RIG)");
-    var encE = new ZlgCanetCodec().Encode(0x18FF50E5, new byte[] { 0xAA }, true);
-    CHK((encE[0] & 0x80) != 0 && (encE[0] & 0x0F) == 1, "ZLG CANET encode EFF bit + DLC");
+    // 12. ZLG CANET-2E-U codec 14B (ID little-endian + channel) — XÁC MINH qua RE
+    var enc = new ZlgCanet2EU().Encode(0x215, new byte[8] { 1, 2, 3, 4, 5, 6, 7, 8 }, false, 0);
+    CHK(enc.Length == 14 && enc[0] == 0x08 && enc[1] == 0 && enc[2] == 0x15 && enc[3] == 0x02
+        && enc[4] == 0 && enc[6] == 1 && enc[13] == 8, "ZLG CANET-2E-U encode 0x215 DLC8 (ID LE)");
+    var encE = new ZlgCanet2EU().Encode(0x18FF50E5, new byte[] { 0xAA }, true, 1);
+    CHK((encE[0] & 0x80) != 0 && (encE[0] & 0x0F) == 1 && encE[1] == 1 && encE[2] == 0xE5, "ZLG CANET EFF + channel + ID LE");
 
     // 13. DBC signal pack — Intel (@1) vector tự tính
     var si16 = new DbcSignal { StartBit = 0, Length = 16, LittleEndian = true };
@@ -134,7 +134,7 @@ static int SelfTest()
     var msg = dbc.ById(0x215);
     CHK(msg != null && msg.Name == "TestMsg" && msg.CycleMs == 50 && msg.Sig("Current") != null, "DBC parse BO_/SG_/cycle");
     var enc2 = new MockCanPort(); var g3 = new SafetyGuard(new MockEstop(true)); g3.Arm();
-    var pump2 = new CanetPump(enc2, g3); var sim = new BmsSim(dbc, pump2);
+    var pump2 = new CanetPump(enc2, g3); var sim = new BmsSim(dbc, pump2) { Vf3FrameGuard = false };
     sim.Set("TestMsg", "Current", 0.0); sim.Set("TestMsg", "Flag", 5);
     var pl = sim.Encode(msg!);
     CHK(Math.Abs(SignalCodec.UnpackPhys(msg!.Sig("Current")!, pl)) < 0.05 && pl[2] == 5, "BmsSim encode Current=0A(raw4000)+Flag=5");
@@ -157,6 +157,15 @@ static int SelfTest()
         && op.Records[0].OperateName == "MSG" && op.Records[0].ModuleNum == "065794"
         && op.Records[0].ModifiedValue == "0000000000", "0x3102 oplog decode (type/name/module/value)");
     CHK(SxGdb.DecodeHistory(LogPayload(0x3102, "[NEXT]\n0\n")) == null, "0x3101 từ chối payload sai cmd");
+
+    // 17. CRC8 J1850 (vector thật 0xB4) + BmsSim frame-guard (RC@Byte1 + CRC@Byte0) khớp spec DeepSeek
+    CHK(Crc8.J1850(Encoding.ASCII.GetBytes("123456789")) == 0xB4, "CRC8 J1850 vector 0xB4");
+    var vdbc = Dbc.Parse("BO_ 374 Msg176: 8 BMS\n SG_ HVPackVol : 23|16@0+ (0.1,0) [0|1000] \"V\" T\n SG_ HVLinkVol : 39|16@0+ (0.1,0) [0|1000] \"V\" T\n");
+    var ve = new MockCanPort(); var vg = new SafetyGuard(new MockEstop(true)); vg.Arm();
+    var vsim = new BmsSim(vdbc, new CanetPump(ve, vg)) { Rolling = 5 };   // Vf3FrameGuard mặc định bật
+    vsim.Set("Msg176", "HVPackVol", 345.0); vsim.Set("Msg176", "HVLinkVol", 345.0);
+    var vp = vsim.Encode(vdbc.ById(0x176)!);
+    CHK(BitConverter.ToString(vp) == "C0-50-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 == C0 50 0D 7A 0D 7A 00 00");
 
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
@@ -283,7 +292,8 @@ static int P2Demo()
                + "BA_ \"GenMsgCycleTime\" BO_ 533 50 ;\n";
     var d = Dbc.Parse(dbc);
     var es = new MockEstop(true); var g = new SafetyGuard(es); g.Arm();
-    var can = new MockCanPort(); var pump = new CanetPump(can, g); var sim = new BmsSim(d, pump);
+    var can = new MockCanPort(); var pump = new CanetPump(can, g);
+    var sim = new BmsSim(d, pump) { Vf3FrameGuard = false };   // DBC demo dùng byte0-1; VF3 guard xem selftest #17
     sim.Set("PackState", "HV", 0); sim.Set("PackState", "Current", 0); sim.Set("PackState", "Voltage", 350.0);
     int n = sim.RegisterAllCyclic();
     Console.WriteLine($"  đăng ký {n} message có chu kỳ; HV=Off, I=0 (khoá), U=350V");

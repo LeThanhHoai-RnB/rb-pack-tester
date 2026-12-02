@@ -24,7 +24,8 @@ dotnet build -c Release -p:RbSerial=true -p:RbDaqnavi=true
 ## ⚠ Điểm **ĐỐI CHIẾU RIG** (đã đánh dấu trong code — PHẢI xác nhận trước khi tin)
 1. **SerialEstop COM5** — khung *query* E-STOP và quy ước *byte phản hồi báo "mạch đóng"* là **tạm** (`0x3F`, resp>0). Bắt bằng logic analyzer/đọc tool hãng rồi chỉnh `query`/`IsSafe`. Baud tạm 9600.
 2. **Dwst5Modbus COM6** — địa chỉ thanh ghi nhiệt-ẩm + hệ số là **tạm** (0x0000..1, ×0.1, slave=1). Đối chiếu manual DWST5.
-3. **ZlgCanetCodec** — gói CANET 13B (classic) là layout **tài liệu chung**; xác nhận với *model CANET thật* (classic vs CAN-FD). Khảo sát: CANET IP riêng (vd `10.227.234.6`), port `400x` theo bus, VF3 = **ID 11-bit**, **tốc độ CAN do CANET tự cấu hình — PC KHÔNG đặt**.
+3. ~~ZlgCanetCodec~~ **ĐÃ CHỐT (RE DeepSeek)**: `CanetTcp` + `ZlgCanet2EU` — **TCP** server mode, 2× CANET `10.227.234.5/.6` port **4001–4004**, gói **14B** `[info][channel][ID 4B LE][data 8B]`, VF3 = **ID 29-bit**, CAN-FD 500K/2M non-ISO, **tốc độ do CANET tự cấu hình**. Còn kiểm trên rig: bơm cả **2 bus H+L** mỗi kênh.
+   - **Checksum/RC khung BMS**: Byte1[7:4]=rolling, Byte0=**CRC8 J1850 (ỨNG VIÊN — CHƯA CHỐT)**. Chốt bằng `gb.bms`/`pt.bms` hoặc trace CAN-FD thật (giao DeepSeek).
 4. **VictorScpi** — tập lệnh SCPI cụ thể (đặt áp/bật ra) theo model Victor; hiện mới có `*IDN?` an toàn. Đối chiếu manual.
 5. **Pci1734Daq** — chuỗi device `"PCI-1734,BID#0"` theo Navigator trên máy thật.
 
