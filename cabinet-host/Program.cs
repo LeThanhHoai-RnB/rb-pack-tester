@@ -923,7 +923,7 @@ static int RigWakeCan(int channel, int secs, string dbcPath, string canetIp, int
                 foreach (var fr in canet.ReadFrames(50)) { rxIds.Add(fr.id); rxCount++; }
             }
             Console.WriteLine($"  đã bơm {sent} khung; NHẬN {rxCount} khung về ({rxIds.Count} ID): {string.Join(" ", rxIds.Select(x => "0x" + x.ToString("X")))}");
-            if (rxCount == 0) Console.WriteLine("  (không khung nào về -> BMS chưa phát: thiếu cell/áp cell, hoặc tủ không đẩy về cổng này.)");
+            if (rxCount == 0) Console.WriteLine("  (0 khung về — CHƯA KẾT LUẬN nguyên nhân. Kiểm: relay có cấp 12V tới BMS; CANET đúng bitrate+forward-mode; bộ khung wake đúng; BMS đúng bus. KHÔNG mặc định 'thiếu cell'.)");
         }
         finally { dio.AllZero(); Console.WriteLine("  <<< relay OFF (32 DO = 0). [fail-safe]"); }
     }
