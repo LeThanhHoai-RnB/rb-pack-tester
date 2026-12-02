@@ -112,6 +112,34 @@ static int SelfTest()
     var encE = new ZlgCanetCodec().Encode(0x18FF50E5, new byte[] { 0xAA }, true);
     CHK((encE[0] & 0x80) != 0 && (encE[0] & 0x0F) == 1, "ZLG CANET encode EFF bit + DLC");
 
+    // 13. DBC signal pack — Intel (@1) vector tự tính
+    var si16 = new DbcSignal { StartBit = 0, Length = 16, LittleEndian = true };
+    var d8 = new byte[8]; SignalCodec.PackRaw(si16, 0x1234, d8);
+    CHK(d8[0] == 0x34 && d8[1] == 0x12 && SignalCodec.UnpackRaw(si16, d8) == 0x1234, "Intel pack 0x1234 LSB-first");
+    var sHi = new DbcSignal { StartBit = 8, Length = 8, LittleEndian = true };
+    SignalCodec.PackRaw(sHi, 0xAB, d8); CHK(d8[1] == 0xAB, "Intel pack @bit8");
+
+    // 14. Motorola (@0) sawtooth + signed
+    var sm = new DbcSignal { StartBit = 7, Length = 16, LittleEndian = false };
+    var dm = new byte[8]; SignalCodec.PackRaw(sm, 0x1234, dm);
+    CHK(dm[0] == 0x12 && dm[1] == 0x34 && SignalCodec.UnpackRaw(sm, dm) == 0x1234, "Motorola pack 0x1234 big-endian");
+    var sms = new DbcSignal { StartBit = 7, Length = 8, LittleEndian = false, Signed = true };
+    var dms = new byte[8]; SignalCodec.PackRaw(sms, -1, dms);
+    CHK(dms[0] == 0xFF && SignalCodec.UnpackRaw(sms, dms) == -1, "Motorola signed -1 round-trip");
+
+    // 15. Parse DBC tổng hợp + factor/offset + BmsSim bơm qua pump
+    string dbcTxt = "BO_ 533 TestMsg: 8 ECU\n SG_ Current : 0|16@1- (0.1,-400) [-400|400] \"A\" T\n"
+                  + " SG_ Flag : 16|8@1+ (1,0) [0|255] \"\" T\nBA_ \"GenMsgCycleTime\" BO_ 533 50 ;\n";
+    var dbc = Dbc.Parse(dbcTxt);
+    var msg = dbc.ById(0x215);
+    CHK(msg != null && msg.Name == "TestMsg" && msg.CycleMs == 50 && msg.Sig("Current") != null, "DBC parse BO_/SG_/cycle");
+    var enc2 = new MockCanPort(); var g3 = new SafetyGuard(new MockEstop(true)); g3.Arm();
+    var pump2 = new CanetPump(enc2, g3); var sim = new BmsSim(dbc, pump2);
+    sim.Set("TestMsg", "Current", 0.0); sim.Set("TestMsg", "Flag", 5);
+    var pl = sim.Encode(msg!);
+    CHK(Math.Abs(SignalCodec.UnpackPhys(msg!.Sig("Current")!, pl)) < 0.05 && pl[2] == 5, "BmsSim encode Current=0A(raw4000)+Flag=5");
+    CHK(sim.Register(new[] { ("TestMsg", 0) }) == 1 && pump2.Tick(0) == 1 && enc2.CountId(0x215) == 1, "BmsSim -> pump bơm 0x215");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -214,6 +242,45 @@ static int P1Demo()
     return 0;
 }
 
+static int DbcList(string path)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy DBC: {path}"); return 1; }
+    var dbc = Dbc.Parse(File.ReadAllText(path));
+    Console.WriteLine($"[dbc] {path}: {dbc.Messages.Count} message\n");
+    foreach (var m in dbc.Messages.OrderBy(x => x.Id))
+    {
+        Console.WriteLine($"  0x{m.Id:X3} {m.Name}  dlc={m.Dlc}  cycle={(m.CycleMs > 0 ? m.CycleMs + "ms" : "-")}  ({m.Signals.Count} sig)");
+        foreach (var s in m.Signals)
+            Console.WriteLine($"      {s.Name,-22} {s.StartBit}|{s.Length}@{(s.LittleEndian ? 1 : 0)}{(s.Signed ? "-" : "+")} *{s.Factor}{(s.Offset != 0 ? $"{s.Offset:+0;-0}" : "")} {s.Unit}");
+    }
+    Console.WriteLine("\n(chỉ đọc cấu trúc — KHÔNG lưu/gửi nội dung DBC khách đi đâu)");
+    return 0;
+}
+
+static int P2Demo()
+{
+    Console.WriteLine("[P2 demo] DBC engine -> BmsSim -> CanetPump (DBC TỔNG HỢP, không phải của khách)\n");
+    string dbc = "BO_ 533 PackState: 8 BMS\n SG_ Current : 0|16@1- (0.1,-400) [-400|400] \"A\" T\n"
+               + " SG_ Voltage : 16|16@1+ (0.1,0) [0|1000] \"V\" T\n SG_ HV : 32|1@1+ (1,0) [0|1] \"\" T\n"
+               + "BA_ \"GenMsgCycleTime\" BO_ 533 50 ;\n";
+    var d = Dbc.Parse(dbc);
+    var es = new MockEstop(true); var g = new SafetyGuard(es); g.Arm();
+    var can = new MockCanPort(); var pump = new CanetPump(can, g); var sim = new BmsSim(d, pump);
+    sim.Set("PackState", "HV", 0); sim.Set("PackState", "Current", 0); sim.Set("PackState", "Voltage", 350.0);
+    int n = sim.RegisterAllCyclic();
+    Console.WriteLine($"  đăng ký {n} message có chu kỳ; HV=Off, I=0 (khoá), U=350V");
+    pump.Tick(0);
+    var f = can.Sent[0];
+    Console.WriteLine($"  phát 0x{f.Id:X3}: {string.Join(" ", f.Data.Select(b => b.ToString("X2")))}");
+    var m = d.ById(0x215)!;
+    double iA = SignalCodec.UnpackPhys(m.Sig("Current")!, f.Data);
+    double uV = SignalCodec.UnpackPhys(m.Sig("Voltage")!, f.Data);
+    long hv = SignalCodec.UnpackRaw(m.Sig("HV")!, f.Data);
+    Console.WriteLine($"  giải lại: I={iA:F1}A  U={uV:F1}V  HV={hv}");
+    Console.WriteLine("\n== P2 demo xong: DBC khách nạp runtime, pack đúng, bơm qua guard ==");
+    return 0;
+}
+
 static int ParseFile(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
@@ -244,6 +311,13 @@ if (a.Contains("--dashboard"))
     return await Dashboard.Run(ip, IntArg(a, "--port", 8080), IntArg(a, "--secs", 120), demo);
 }
 if (a.Contains("--p1demo")) return P1Demo();
+if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--dbc"))
+{
+    int i = a.IndexOf("--dbc");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --dbc <file.dbc>"); return 1; }
+    return DbcList(a[i + 1]);
+}
 if (a.Contains("--parse"))
 {
     int i = a.IndexOf("--parse");
@@ -252,5 +326,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

@@ -49,8 +49,17 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - `Pci1734Daq` (DAQNavi, mở→32 DO=0) — cờ `-p:RbDaqnavi=true` + `Automation.BDaq.dll`.
 - **Codec thuần verify offline** (selftest #11-12): Modbus CRC (vector chuẩn 0x4B37) + ZLG encode. Clone build mặc định vẫn PASS.
 
+## P2 DBC engine (`Dbc.cs` · `BmsSim.cs`) — xong lớp engine
+> Nạp **DBC KHÁCH lúc chạy** (file ngoài) → pack signal → bơm qua CanetPump. **CLEAN-ROOM: KHÔNG nhúng DBC khách** vào source.
+- **Parser DBC chuẩn** (`Dbc.Parse`): BO_/SG_/GenMsgCycleTime; ID 11/29-bit; factor/offset/min/max/unit/signed.
+- **SignalCodec**: pack/unpack **Intel (@1 LSB-first)** + **Motorola (@0 sawtooth, startBit=MSB)** + signed sign-extend. Verify vector tự tính (selftest #13-14).
+- **BmsSim**: `Set(msg,sig,phys)` + `Register`/`RegisterAllCyclic` → payload sinh **lúc phát** (giá trị mới nhất), mặc định an toàn (HV off, I=0). Qua guard.
+- **Verify**: selftest #13-15 (bit-order, factor/offset, parse, bơm). Parser chạy **DBC khách thật: 99 msg / 848 sig**. Xem: `--p2demo` · liệt kê DBC khách: `--dbc <file>` (chỉ đọc).
+
 ## Còn lại
 - **Validate driver trên RIG**: chỉnh 5 điểm ĐỐI CHIẾU trong `DRIVERS.md`, nghiệm thu đánh thức BMS (`0x1004` thoát −1).
+- **P2 chuỗi Start** (0x0401/0211/0202/0301 + map DBC 0x0105/0106): **chờ DeepSeek** map payload → ráp vào lớp GHI SinexcelClient.
+- **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
 - DevGdb còn: `0x3011/3013` (chờ DeepSeek map field), `0x3101/3102` (lịch sử) nếu cần. `0x1004` per-cell khi có pack (chờ capture).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
