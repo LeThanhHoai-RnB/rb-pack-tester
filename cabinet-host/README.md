@@ -21,8 +21,13 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## Xác minh
 - `dotnet build`: **0 warning/error**. `--selftest`: **PASS** (codec vs khung thật, parse, chặn lệnh-ghi, alarm decode).
 
+## Realtime (`SxRealtime.cs`) — xác minh bằng CAPTURE THẬT (02/12/2026)
+- Envelope `[0xEF×8][len][08 sn .. cmdLo cmdHi][0xEE×2]` parse đúng trên khung thật 1416B/868B.
+- **Dispatch** cmd ở body[4–5] LE (họ 0x10xx): **0x1001** per-channel · **0x1002** aux · **0x1004** BMS · **0x1005** value.
+- **Phát hiện BMS không-pack**: cell = −1.0 (idle). Capture tủ nghỉ: BMS toàn −1, DBC `_0_0_0_0` (chưa map) — khớp cơ chế E52.
+
 ## P0 còn lại → rồi P1
-- **Giải mã field** gói realtime `0x1001` (bản ghi V8 ~497B: status/V/I/nhiệt/SOC/alarm…) + `0x1004` (BMS cell) — **cần 1 capture thật** để chốt offset (đừng đoán).
-- Giải mã đáp `0x3011/13/14/3020/3101/3102` (module/cửa sổ/version/lịch sử).
-- **Dashboard web** (stdlib .NET http) hiển thị realtime 4 kênh — hoàn tất P0 ("phần xem" của HSBT).
+- **Giải mã field analog** bản ghi `0x1001` (status/V/I/nhiệt/SOC/alarm per kênh) + cell `0x1004` — có capture local rồi, map offset cẩn thận (đừng đoán).
+- Giải mã đáp `0x3011/13/14/3101/3102` (module/cửa sổ/lịch sử). Version `0x3020` đã parse (chuỗi ASCII).
+- **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
 - **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.

@@ -35,6 +35,15 @@ static int SelfTest()
     var names = DcAlarm.Decode(mask).ToList();
     CHK(names.Any(n => n.Contains("E52")) && names.Any(n => n.Contains("mất nguồn")), "DcAlarm decode bit51+bit60");
 
+    // 6. Phân loại realtime (cấu trúc từ capture thật) + phát hiện BMS no-pack
+    byte[] rtHdr(byte sub) => new byte[] { 0x08, 0x2A, 0x01, 0x01, sub, 0x10, 0x04, 0x00 };
+    CHK(SxRealtime.Classify(rtHdr(0x01)) == RtKind.PerChannel, "classify 0x1001");
+    CHK(SxRealtime.Classify(rtHdr(0x02)) == RtKind.Aux,        "classify 0x1002");
+    CHK(SxRealtime.Classify(rtHdr(0x04)) == RtKind.Bms,        "classify 0x1004");
+    var bmsNo = rtHdr(0x04).Concat(BitConverter.GetBytes(-1.0)).Concat(BitConverter.GetBytes(-1.0)).ToArray();
+    var bmsYes = rtHdr(0x04).Concat(BitConverter.GetBytes(3.7)).Concat(BitConverter.GetBytes(3.65)).ToArray();
+    CHK(SxRealtime.BmsNoPack(bmsNo) && !SxRealtime.BmsNoPack(bmsYes), "BMS no-pack (cell -1.0)");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -75,7 +84,13 @@ static async Task<int> Monitor(string ip, int secs)
     var listen = life.Listen((src, dg) =>
     {
         n++;
-        if (n <= 20) Console.WriteLine($"  UDP realtime #{n} từ {src} ({dg.Length}B): {Hex(dg, 24)}");
+        if (n <= 25)
+        {
+            int used = SxFrame.TryParse(dg, out var b, out _);
+            var kind = used > 0 ? SxRealtime.Classify(b) : RtKind.Unknown;
+            string extra = kind == RtKind.Bms ? (SxRealtime.BmsNoPack(b) ? "  [KHÔNG pack: BMS=-1]" : "  [có pack]") : "";
+            Console.WriteLine($"  UDP #{n} {src} {dg.Length}B  {kind}{extra}");
+        }
     }, cts.Token);
     var ping = pinger.Ping(TimeSpan.FromSeconds(3), cts.Token);
     Console.WriteLine($"  …nghe realtime {secs}s (Ctrl+C để dừng sớm)");
