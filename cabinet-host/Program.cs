@@ -278,6 +278,20 @@ static int SelfTest()
     var fsi = StepInfo.FromStep(fstep, flim);
     CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
 
+    // 26. FlowEditor backend: validate(dry-run) + save + load + serve HTML
+    var etmp = Path.Combine(Path.GetTempPath(), "rbed-" + Guid.NewGuid().ToString("N")[..8]);
+    try
+    {
+        var ed = new FlowEditor(etmp);
+        string ef = "{\"name\":\"t\",\"steps\":[{\"name\":\"C\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":31,\"action\":\"Stop\"}]}]}";
+        CHK(ed.Handle("POST", "/api/validate", null, ef).body.Contains("Complete"), "FlowEditor validate dry-run Complete");
+        CHK(ed.Handle("POST", "/api/flow", "?name=t", ef).body.Contains("\"ok\":true"), "FlowEditor save");
+        CHK(ed.Handle("GET", "/api/flows", null, "").body.Contains("t"), "FlowEditor list");
+        CHK(ed.Handle("GET", "/api/flow", "?name=t", "").status == 200, "FlowEditor load");
+        CHK(ed.Handle("GET", "/editor", null, "").status == 200, "FlowEditor serve HTML");
+    }
+    finally { try { Directory.Delete(etmp, true); } catch { } }
+
     // 25. WmsApi routing + API-key (Handle thuần)
     var wtmp = Path.Combine(Path.GetTempPath(), "rbwms-" + Guid.NewGuid().ToString("N")[..8]);
     try
@@ -459,6 +473,15 @@ static int P2Demo()
     long hv = SignalCodec.UnpackRaw(m.Sig("HV")!, f.Data);
     Console.WriteLine($"  giải lại: I={iA:F1}A  U={uV:F1}V  HV={hv}");
     Console.WriteLine("\n== P2 demo xong: DBC khách nạp runtime, pack đúng, bơm qua guard ==");
+    return 0;
+}
+
+static async Task<int> FlowEditorServe(string dir, int port, int secs)
+{
+    var ed = new FlowEditor(dir);
+    Console.WriteLine($"[flow-editor] http://localhost:{port}/  · lưu quy trình vào {dir}");
+    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
+    await ed.Serve(port, cts.Token);
     return 0;
 }
 
@@ -708,6 +731,12 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--flow-editor"))
+{
+    int i = a.IndexOf("--flow-editor");
+    string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-flows");
+    return await FlowEditorServe(dir, IntArg(a, "--port", 8091), IntArg(a, "--secs", 300));
+}
 if (a.Contains("--wms"))
 {
     int i = a.IndexOf("--wms");
@@ -779,5 +808,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

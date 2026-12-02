@@ -95,6 +95,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **Verify** (selftest #21): CC→Rest→CC + Loop ×1 = 2 chu kỳ chạy tới Complete; cutoff Stop/JumpTo. Dry-run: `--flow flows/example.json`.
 - **Nạp bước xuống tủ** (0x0202 TransportStepData) = lớp GHI riêng — **chờ DeepSeek R03** (đuôi disasm 0x0202).
 
+## Flow editor UI (`FlowEditor.cs` · `--flow-editor`) — thay WorkBuildEdit Haosen
+- Trang web soạn quy trình: thêm/sửa/kéo bước (CC/CV/CP/CR/Rest/Loop) + setpoint + cutoff (mini-syntax `type ≥/≤ value action`), **song ngữ EN/VI**, JSON preview.
+- Backend (in-box): `GET /api/flows` · `GET/POST /api/flow?name=` (nạp/lưu) · `POST /api/validate` (**dry-run** FlowRunner). Lưu ra `<dir>/<name>.json` dùng được với `--flow`.
+- Chạy: `--flow-editor [dir] [--port N]`. Verify selftest #26 (validate/save/load/serve) + render thực tế.
+
 ## Tích hợp ngoài: REST API cho WMS/MES (`WmsApi.cs` · `--wms`) — thay NATS docking Haosen
 - **In-box** (HttpListener + System.Text.Json, không NuGet), **API-key** (`X-API-Key`), `Handle()` thuần → test offline.
 - Endpoint: `GET /api/status` · `GET /api/runs` · `GET /api/run/{id}` · **`POST /api/run/start`** `{model,flow,channel,barCode}` · `POST /api/run/stop` `{channel}`.
