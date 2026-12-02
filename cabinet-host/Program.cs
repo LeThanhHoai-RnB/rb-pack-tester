@@ -436,8 +436,15 @@ static int ShowProfile(string path, string? dbcPath)
         if (L.OcvBefore?.Has == true) Console.WriteLine($"  OCV trước: {L.OcvBefore} V · sau: {L.OcvAfter} V");
         if (L.Soc?.Has == true) Console.WriteLine($"  SOC: {L.Soc} % · đích: {L.SocTargetPct}%");
         if (L.CellV?.Has == true) Console.WriteLine($"  cell: {L.CellV} V · nhiệt: {L.TempC} °C · HVIL: {L.Hvil} V");
-        if (L.ChargeCurrentA.HasValue) Console.WriteLine($"  sạc: CC {L.ChargeCurrentA}A → CV {L.CvVolt}V · max {L.MaxSeconds}s · cap {L.NomCapAh}Ah");
-        if (string.Equals(L.Status, "pending", StringComparison.OrdinalIgnoreCase)) Console.WriteLine("  ⚠ CHỜ VINFAST XÁC NHẬN — không dùng chạy thật khi chưa chốt.");
+        if (L.ChargeCurrentA.HasValue)
+        {
+            string cut = L.ChargeMode == "CCCV" && L.CvVolt.HasValue ? $"→ CV {L.CvVolt}V" : $"→ cắt SOC {L.SocTargetPct}%";
+            Console.WriteLine($"  sạc: {L.ChargeMode ?? "CC"} {L.ChargeCurrentA}A {cut} · max {L.MaxSeconds}s · cách điện ≥{L.InsulationMinKohm}kΩ · cap {L.NomCapAh}Ah");
+        }
+        if (L.DischargeEnable == true) Console.WriteLine($"  xả EOL: {L.DischargeCurrentA}A → SOC {L.DischargeSocStop}%");
+        string st = L.Status.ToLowerInvariant();
+        if (st == "confirmed") Console.WriteLine("  ✓ VinFast ĐÃ XÁC NHẬN — dùng chạy thật được (model này).");
+        else if (st is "pending" or "sim-only") Console.WriteLine($"  ⚠ {L.Status.ToUpper()} — chỉ MÔ PHỎNG, chưa sạc pack thật khi chưa chốt.");
     }
     var sc = new StartConfig();
     if (prof.ApplyLimits(sc)) Console.WriteLine($"  → StartConfig OCV cửa sổ [{sc.OcvLow}–{sc.OcvHigh}] V");
