@@ -1225,7 +1225,7 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
 
 // KẾT NỐI BMS ĐẦY ĐỦ theo trình tự sản xuất Haosen (không HV): mở relay -> crash-PWM (Victor) -> BMS+ -> 1,5s -> KL15
 // -> rest-bus VCU/GW (lấy từ pack-profile lúc chạy, KHÔNG nhúng) -> nghe bus 1 + bus 2 -> giải mã trạng thái BMS -> tắt.
-static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPath, string victorIp)
+static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPath, string victorIp, bool scan = false)
 {
 #if RB_DAQNAVI && RB_SERIAL
     string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6";
@@ -1277,6 +1277,57 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
             vic = new VictorScpi(victorIp, 8010);
             if (vic.Connect()) { crash = new VictorCrashSignal(vic, 4.17, 12.0, 0.0, 87.0); Console.WriteLine($"  B2 crash-PWM 4,17Hz/12V/87%: đọc lại OUTP = {(crash.On() ? "ON" : "KHÔNG xác nhận")}"); }
             else Console.WriteLine("  B2 KHÔNG nối Victor — tiếp tục (crash chỉ ảnh hưởng pha HV)");
+            if (scan)
+            {   // QUÉT: cấp nguồn BMS 1 lần, mở cả 8 cổng CANET để NGHE, lần lượt PHÁT rest-bus trên từng cổng (secs giây/cổng).
+                // Nghe đồng thời mọi cổng: nếu 2 cổng chung 1 bus vật lý thì khung RB phát ra sẽ hiện ở cổng kia (= khung đã ra tới dây).
+                var eps = new[] { "10.227.234.5", "10.227.234.6" }.SelectMany(ip => new[] { 4001, 4002, 4003, 4004 }.Select(p => (ip, p))).ToArray();
+                var all = eps.Select(e => new CanetTcp(e.ip, e.p, 0)).ToArray();
+                try
+                {
+                    var ok = all.Select(c => c.Connect(3000)).ToArray();
+                    Console.WriteLine("  B3 mount 8 cổng: " + string.Join("  ", eps.Select((e, k) => $"{e.ip.Split('.')[3]}:{e.p}={(ok[k] ? "OK" : "LỖI")}")));
+                    pci.SetLine(channel, ChLine.BmsPower, true); Console.WriteLine("  B4 BMS+ ON, chờ 1,5 s");
+                    System.Threading.Thread.Sleep(1500);
+                    pci.SetLine(channel, ChLine.Kl15, true); Console.WriteLine($"  B5 KL15 ON, quét: phát {secs}s trên từng cổng, nghe cả 8");
+                    var tot = eps.Select(_ => new SortedDictionary<uint, int>()).ToArray();
+                    bool stop = false;
+                    void Listen(SortedDictionary<uint, int>[] win)
+                    {
+                        for (int k = 0; k < all.Length; k++)
+                            if (ok[k]) foreach (var fr in all[k].ReadFrames(1)) { win[k][fr.id] = win[k].GetValueOrDefault(fr.id) + 1; tot[k][fr.id] = tot[k].GetValueOrDefault(fr.id) + 1; }
+                    }
+                    {   // nghe 3 s trước khi phát gì: BMS có tự phát không?
+                        var w0 = eps.Select(_ => new SortedDictionary<uint, int>()).ToArray(); long tq = Environment.TickCount64;
+                        while (Environment.TickCount64 - tq < 3000 && guard.WriteAllowed()) Listen(w0);
+                        Console.WriteLine($"    (chưa phát) nghe 3s: {w0.Sum(w => w.Values.Sum())} khung");
+                    }
+                    for (int tx = 0; tx < all.Length && !stop; tx++)
+                    {
+                        if (!ok[tx]) { Console.WriteLine($"    TX {eps[tx].ip}:{eps[tx].p}: bỏ qua (không nối được)"); continue; }
+                        var win = eps.Select(_ => new SortedDictionary<uint, int>()).ToArray();
+                        var sDue = new long[frames.Count]; var sRc = new byte[frames.Count]; long sSent = 0, sT0 = Environment.TickCount64;
+                        while (Environment.TickCount64 - sT0 < secs * 1000L)
+                        {
+                            if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP MẤT an toàn -> dừng NGAY."); stop = true; break; }
+                            long now = Environment.TickCount64 - sT0;
+                            for (int i = 0; i < frames.Count; i++)
+                            {
+                                if (now < sDue[i]) continue;
+                                var f = frames[i]; var d = (byte[])f.init.Clone();
+                                if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (sRc[i] & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); sRc[i] = (byte)((sRc[i] + 1) & 0x0F); }
+                                all[tx].Send(f.id, d, f.id > 0x7FF); sDue[i] = now + f.period; sSent++;
+                            }
+                            Listen(win);
+                        }
+                        var hits = Enumerable.Range(0, all.Length).Where(k => win[k].Count > 0)
+                            .Select(k => $"{eps[k].ip.Split('.')[3]}:{eps[k].p} nhận {win[k].Values.Sum()} khung [{string.Join(" ", win[k].Take(12).Select(x => $"0x{x.Key:X}×{x.Value}"))}]").ToList();
+                        Console.WriteLine($"    TX {eps[tx].ip}:{eps[tx].p}: phát {sSent}; " + (hits.Count == 0 ? "KHÔNG cổng nào nhận gì" : string.Join(" | ", hits)));
+                    }
+                    Console.WriteLine($"  B6 KẾT QUẢ QUÉT: tổng nhận {tot.Sum(w => w.Values.Sum())} khung trên 8 cổng." + (tot.Any(w => w.ContainsKey(0x215)) ? " CÓ 0x215 (BMS online)." : " KHÔNG có 0x215."));
+                }
+                finally { foreach (var c in all) c.Dispose(); }
+                return 0;
+            }
             bool c1 = bus1.Connect(4000), c2 = bus2.Connect(4000);
             Console.WriteLine($"  B3 mount CAN: bus1 {canIp}:{p1} = {(c1 ? "OK" : "LỖI")}, bus2 :{p2} = {(c2 ? "OK" : "LỖI")}");
             if (!c1) return 1;
@@ -1826,7 +1877,7 @@ if (a.Contains("--rig-bms-connect"))
     int i = a.IndexOf("--rig-bms-connect");
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigBmsConnect(ch, IntArg(a, "--secs", 30), ArgVal(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json",
-        ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc", ArgVal(a, "--victor") ?? "10.227.234.3");
+        ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc", ArgVal(a, "--victor") ?? "10.227.234.3", a.Contains("--scan"));
 }
 if (a.Contains("--rig-bms-scan"))
 {
