@@ -242,6 +242,55 @@ static int SelfTest(bool verbose = false)
         "WMS executor Stop(1) -> orchestrator.Stop phát 0x0302 + gỡ đăng ký");
     CHK(!exec.IsRunning(1) && !exec.Stop(1) && !exec.Stop(2), "WMS executor Stop kênh không chạy -> false");
 
+    // === P0: lệnh điều khiển kênh 0x0303..0x0310 (ChannelControl) ===
+    var p0g = new SafetyGuard(new MockEstop(true)); p0g.Arm();
+    var p0wr = new MockWriter(); var p0cc = new ChannelControl(new GuardedWriter(p0wr, p0g));
+    p0cc.Pause(1); p0cc.Continue(1); p0cc.Jump(1, 5); p0cc.Reset(1); p0cc.MarkComplete(1); p0cc.ClearFault(1);
+    CHK(p0wr.Count((ushort)SxCmd.Pause) == 1 && p0wr.Count((ushort)SxCmd.Continue) == 1 && p0wr.Count((ushort)SxCmd.Jump) == 1
+        && p0wr.Count((ushort)SxCmd.ResetStep) == 1 && p0wr.Count((ushort)SxCmd.MarkComplete) == 1 && p0wr.Count((ushort)SxCmd.ClearFault) == 1,
+        "ChannelControl phát đủ 0x0303..0x0310");
+    var p0op = SxWrite.ChannelOp(2, 7);
+    CHK(p0op.Length == 4 && p0op[0] == 2 && p0op[2] == 7, "ChannelOp layout [ch=2][arg=7]");
+    var p0bc = SxWrite.SetBarcode(1, "VF3ABC");
+    CHK(p0bc.Length == 36 && BitConverter.ToInt32(p0bc, 0) == 1 && p0bc[4] == (byte)'V', "SetBarcode(0x0401) layout [ch][barcode]");
+    var p0g2 = new SafetyGuard(new MockEstop(true));   // chưa Arm -> chặn
+    var p0wr2 = new MockWriter(); var p0cc2 = new ChannelControl(new GuardedWriter(p0wr2, p0g2));
+    bool p0blk = false; try { p0cc2.Pause(1); } catch (SafetyBlockedException) { p0blk = true; }
+    CHK(p0blk && p0wr2.Count((ushort)SxCmd.Pause) == 0, "ChannelControl chặn khi chưa an toàn");
+
+    // === P0: đèn tháp SetTower (DO4-7) ===
+    var p0tg = new SafetyGuard(new MockEstop(true)); p0tg.Arm();
+    var p0tdo = new MockDigitalOut(); var p0tpci = new Pci1734Do(p0tdo, p0tg);
+    p0tpci.SetTower(true, false, true, true);
+    CHK(p0tdo.GetBit((int)Signal.Red) && !p0tdo.GetBit((int)Signal.Yellow) && p0tdo.GetBit((int)Signal.Green) && p0tdo.GetBit((int)Signal.Buzzer),
+        "SetTower set DO4-7 đúng");
+
+    // === P0: cổng cách điện thật (ngưỡng ≥50kΩ) ===
+    var p0ig = new SafetyGuard(new MockEstop(true)); p0ig.Arm();
+    var p0ido = new MockDigitalOut(); var p0ipci = new Pci1734Do(p0ido, p0ig);
+    var p0iorch = new StartOrchestrator(p0ig, p0ipci, p0ido, new CanetPump(new MockCanPort(), p0ig), new GuardedWriter(new MockWriter(), p0ig),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, InsulationMinKohm = 50 });
+    var p0ifb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368, InsulationKohm = 30 };
+    for (int k = 0; k < 20 && p0iorch.Phase != StartPhase.Error && p0iorch.Phase != StartPhase.Running; k++) p0iorch.Advance(p0ifb, 0);
+    CHK(p0iorch.Phase == StartPhase.Error, "cách điện 30<50kΩ -> Error (không vào bước)");
+
+    // === P0: barcode 0x0401 gửi trước FileStart ===
+    var p0bg = new SafetyGuard(new MockEstop(true)); p0bg.Arm();
+    var p0bdo = new MockDigitalOut(); var p0bpci = new Pci1734Do(p0bdo, p0bg); var p0bwr = new MockWriter();
+    var p0borch = new StartOrchestrator(p0bg, p0bpci, p0bdo, new CanetPump(new MockCanPort(), p0bg), new GuardedWriter(p0bwr, p0bg),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, BarCode = "VF3-0001" });
+    for (int k = 0; k < 20 && p0borch.Phase != StartPhase.Running; k++) p0borch.Advance(fb, 0);
+    CHK(p0bwr.Count((ushort)SxCmd.SetBarcode) == 1 && p0bwr.Count((ushort)SxCmd.FileStart) == 1, "barcode 0x0401 gửi trước FileStart");
+
+    // === P0: WMS executor Ctl (pause/continue/…) ===
+    var p0wg = new SafetyGuard(new MockEstop(true)); p0wg.Arm();
+    var p0wdo = new MockDigitalOut(); var p0wpci = new Pci1734Do(p0wdo, p0wg); var p0wwr = new MockWriter();
+    var p0worch = new StartOrchestrator(p0wg, p0wpci, p0wdo, new CanetPump(new MockCanPort(), p0wg), new GuardedWriter(p0wwr, p0wg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    for (int k = 0; k < 20 && p0worch.Phase != StartPhase.Running; k++) p0worch.Advance(fb, 0);
+    var p0exec = new CabinetExecutor(); p0exec.Register(1, p0worch, new ChannelControl(new GuardedWriter(p0wwr, p0wg)));
+    CHK(p0exec.Ctl("pause", 1, 0).ok && p0wwr.Count((ushort)SxCmd.Pause) == 1, "WMS Ctl pause -> 0x0303");
+    CHK(!p0exec.Ctl("pause", 2, 0).ok, "WMS Ctl kênh không có phiên -> false");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
@@ -649,7 +698,20 @@ static int RigIo(string device)
         }
         catch (Exception ex) { Console.WriteLine($"  '{dev}' -> {ex.Message}"); }
     }
-    Console.WriteLine("  => Không mở được card nào (card đang bị tiến trình khác giữ, hoặc số board khác).");
+    Console.WriteLine("  => Không mở được card nào.");
+    // Busy-hint: liệt kê tiến trình có thể đang giữ card (CHỈ ĐỌC — không dừng tiến trình nào).
+    try
+    {
+        var holders = System.Diagnostics.Process.GetProcesses()
+            .Where(p => System.Text.RegularExpressions.Regex.IsMatch(p.ProcessName,
+                "HSBT|BTS|SystemPlatform|aaEngine|Platform", System.Text.RegularExpressions.RegexOptions.IgnoreCase))
+            .Select(p => $"{p.ProcessName}(pid {p.Id})").Distinct().ToList();
+        if (holders.Count > 0)
+            Console.WriteLine($"  GỢI Ý: card có thể bị giữ bởi: {string.Join(", ", holders)} — đóng hẳn rồi thử lại.");
+        else
+            Console.WriteLine("  GỢI Ý: không thấy HSBT/SystemPlatform/BTS; kiểm số board hoặc đăng ký thiết bị DAQNavi (Navigator).");
+    }
+    catch { }
     return 1;
 #else
     Console.WriteLine("[rig-io] build KHÔNG có RB_DAQNAVI -> mock (build lại với -p:RbDaqnavi=true để lái card thật).");
@@ -828,7 +890,8 @@ static async Task<int> WmsServe(string dir, int port, string? key, int secs, str
         // DEMO: ghi 1 run mô phỏng nền + đăng ký 1 orchestrator mock cho kênh (để /stop phát 0x0302).
         //       THẬT: executor dựng orchestrator với device rig; mọi năng lượng qua SafetyGuard.
         var id = his.StartRun(new RunRecord { Model = req.Model, Flow = req.Flow, Channel = req.Channel, BarCode = req.BarCode });
-        exec.Register(req.Channel, WmsDemoOrchestrator(req.Channel));
+        var (orch, ctl) = WmsDemoOrchestrator(req.Channel);
+        exec.Register(req.Channel, orch, ctl);
         _ = Task.Run(() =>
         {
             for (int k = 0; k < 10 && exec.IsRunning(req.Channel); k++)
@@ -838,7 +901,7 @@ static async Task<int> WmsServe(string dir, int port, string? key, int secs, str
         return (true, id);
     }
     var auth = usersFile != null ? AuthService.Load(usersFile) : null;
-    var api = new WmsApi(his, OnStart, ch => exec.Stop(ch), key, auth);   // /stop -> executor.Stop(ch)
+    var api = new WmsApi(his, OnStart, ch => exec.Stop(ch), key, auth, exec.Ctl);   // /stop + ctl ops -> executor
     Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · auth={(auth != null ? "BẬT (X-Token)" : "tắt")} · lưu {dir}");
     Console.WriteLine("  GET /api/status · GET /api/runs · GET /api/run/{id} · POST /api/run/start · POST /api/run/stop");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
@@ -846,17 +909,17 @@ static async Task<int> WmsServe(string dir, int port, string? key, int secs, str
     return 0;
 }
 
-// Orchestrator MOCK cho WMS demo: đã ARM + tiến tới Running, để /stop phát 0x0302 êm. (THẬT: device rig.)
-static StartOrchestrator WmsDemoOrchestrator(int channel)
+// Orchestrator MOCK cho WMS demo: đã ARM + tiến tới Running, để /stop phát 0x0302 êm + ChannelControl (0x0303..0x0310). (THẬT: device rig.)
+static (StartOrchestrator orch, ChannelControl ctl) WmsDemoOrchestrator(int channel)
 {
     var es = new MockEstop(true); var g = new SafetyGuard(es); g.Arm();
     var dout = new MockDigitalOut(); var pci = new Pci1734Do(dout, g);
-    var o = new StartOrchestrator(g, pci, dout, new CanetPump(new MockCanPort(), g),
-                                  new GuardedWriter(new MockWriter(), g),
+    var gw = new GuardedWriter(new MockWriter(), g);
+    var o = new StartOrchestrator(g, pci, dout, new CanetPump(new MockCanPort(), g), gw,
                                   new StartConfig { Channel = channel, BmsPowerSettleMs = 0, StepGuid = "S", HistoryDb = "H" });
     var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
     for (int k = 0; k < 20 && o.Phase != StartPhase.Running; k++) o.Advance(fb, 0);
-    return o;
+    return (o, new ChannelControl(gw));
 }
 
 static async Task<int> RunDemo(string dir, bool withDash, int port, int secs)

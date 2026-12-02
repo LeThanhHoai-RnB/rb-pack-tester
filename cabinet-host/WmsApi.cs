@@ -10,6 +10,7 @@ namespace RbCabinetHost;
 
 public sealed class StartReq { public string Model { get; set; } = ""; public string Flow { get; set; } = ""; public int Channel { get; set; } = 1; public string BarCode { get; set; } = ""; }
 public sealed class StopReq { public int Channel { get; set; } = 1; }
+public sealed class CtlReq { public int Channel { get; set; } = 1; public int Arg { get; set; } }
 
 public sealed class LoginReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; }
 
@@ -18,12 +19,15 @@ public sealed class WmsApi
     private readonly IHisStore _his;
     private readonly Func<StartReq, (bool ok, string runIdOrErr)> _onStart;
     private readonly Func<int, bool> _onStop;
+    private readonly Func<string, int, int, (bool ok, string msg)>? _onCtl;   // op,channel,arg (pause/continue/jump/reset/clear/complete)
     private readonly string? _apiKey;
     private readonly AuthService? _auth;
+    private static readonly string[] CtlOps = { "pause", "continue", "jump", "reset", "clear", "complete" };
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
-    public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop, string? apiKey = null, AuthService? auth = null)
-    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; _auth = auth; }
+    public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop,
+                  string? apiKey = null, AuthService? auth = null, Func<string, int, int, (bool, string)>? onCtl = null)
+    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; _auth = auth; _onCtl = onCtl; }
 
     /// <summary>Xử lý 1 request (THUẦN — test offline). token = header X-Token (khi bật auth).</summary>
     public (int status, string json) Handle(string method, string path, string body, string? apiKey, string? token = null)
@@ -64,6 +68,16 @@ public sealed class WmsApi
                 var req = JsonSerializer.Deserialize<StopReq>(body, J) ?? new();
                 return Ok(new { ok = _onStop(req.Channel), channel = req.Channel });
             }
+            // Lệnh điều khiển kênh: POST /api/run/{pause|continue|jump|reset|clear|complete}
+            if (method == "POST" && path.StartsWith("/api/run/") && CtlOps.Contains(path["/api/run/".Length..]))
+            {
+                string op = path["/api/run/".Length..];
+                if (_auth != null && !_auth.Require(token, Role.Operator)) return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
+                if (_onCtl == null) return (501, "{\"error\":\"control chưa nối (rig)\"}");
+                var req = JsonSerializer.Deserialize<CtlReq>(body, J) ?? new();
+                var (ok, msg) = _onCtl(op, req.Channel, req.Arg);
+                return Ok(new { ok, op, channel = req.Channel, msg });
+            }
             return (404, "{\"error\":\"no route\"}");
         }
         catch (Exception e) { return (400, JsonSerializer.Serialize(new { error = e.Message })); }
@@ -100,8 +114,10 @@ public sealed class WmsApi
 public sealed class CabinetExecutor
 {
     private readonly Dictionary<int, StartOrchestrator> _running = new();
-    public void Register(int channel, StartOrchestrator o) { lock (_running) _running[channel] = o; }
-    public void Unregister(int channel) { lock (_running) _running.Remove(channel); }
+    private readonly Dictionary<int, ChannelControl> _ctl = new();
+    public void Register(int channel, StartOrchestrator o, ChannelControl? ctl = null)
+    { lock (_running) { _running[channel] = o; if (ctl != null) _ctl[channel] = ctl; } }
+    public void Unregister(int channel) { lock (_running) { _running.Remove(channel); _ctl.Remove(channel); } }
     public bool IsRunning(int channel) { lock (_running) return _running.ContainsKey(channel); }
 
     /// <summary>Dừng êm 1 kênh: có phiên → orchestrator.Stop() + gỡ đăng ký, trả true; không có → false.</summary>
@@ -110,5 +126,27 @@ public sealed class CabinetExecutor
         StartOrchestrator? o; lock (_running) _running.TryGetValue(channel, out o);
         if (o is null) return false;
         o.Stop("WMS /api/run/stop"); Unregister(channel); return true;
+    }
+
+    /// <summary>Lệnh điều khiển kênh (pause/continue/jump/reset/clear/complete) qua ChannelControl đã đăng ký.</summary>
+    public (bool ok, string msg) Ctl(string op, int channel, int arg)
+    {
+        ChannelControl? c; lock (_running) _ctl.TryGetValue(channel, out c);
+        if (c is null) return (false, $"kênh {channel} không có phiên");
+        try
+        {
+            switch (op)
+            {
+                case "pause": c.Pause(channel); break;
+                case "continue": c.Continue(channel); break;
+                case "jump": c.Jump(channel, arg); break;
+                case "reset": c.Reset(channel); break;
+                case "clear": c.ClearFault(channel); break;
+                case "complete": c.MarkComplete(channel); break;
+                default: return (false, $"op lạ: {op}");
+            }
+            return (true, op);
+        }
+        catch (Exception e) { return (false, e.Message); }
     }
 }

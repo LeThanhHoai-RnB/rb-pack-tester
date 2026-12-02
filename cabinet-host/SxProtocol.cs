@@ -24,6 +24,13 @@ public enum SxCmd : ushort
     // --- GHI (CẤM ở P0) ---
     FileStart       = 0x0301, // 🚫 ghi
     Stop            = 0x0302, // 🚫 ghi
+    Pause           = 0x0303, // 🚫 ghi (tạm dừng kênh)
+    Continue        = 0x0304, // 🚫 ghi (tiếp tục)
+    Jump            = 0x0305, // 🚫 ghi (nhảy bước)
+    ResetStep       = 0x0306, // 🚫 ghi (重置工艺 reset quy trình)
+    MarkComplete    = 0x030D, // 🚫 ghi (đánh dấu hoàn thành)
+    ClearFault      = 0x0310, // 🚫 ghi (xoá lỗi)
+    SetBarcode      = 0x0401, // 🚫 ghi (gán mã vạch pin cho kênh)
     MapDbcFile      = 0x0105, // 🚫 ghi
     MapDbcToCh      = 0x0106, // 🚫 ghi
     DrycontactCmd   = 0x050B, // 🚫 ghi (relay)
@@ -39,7 +46,7 @@ public static class SxReadable
     };
     public static bool IsWrite(ushort cmd) =>
         cmd is 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0308
-            or 0x030D or 0x0310 or 0x0105 or 0x0106 or 0x0108 or 0x050B
+            or 0x030D or 0x0310 or 0x0401 or 0x0105 or 0x0106 or 0x0108 or 0x050B
             or >= 0x3001 and <= 0x3002 or >= 0x3030 and <= 0x3033
             or 0x3105 or 0x3501 or 0x3502;
 }

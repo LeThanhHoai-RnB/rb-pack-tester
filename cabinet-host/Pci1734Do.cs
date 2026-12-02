@@ -36,6 +36,14 @@ public sealed class Pci1734Do
         _do.SetBit((int)s, on);
     }
 
+    /// <summary>Đặt cả tháp đèn + còi cùng lúc (vận hành: xanh=chạy, vàng=tạm dừng, đỏ+còi=lỗi). QUA guard.</summary>
+    public void SetTower(bool red, bool yellow, bool green, bool buzzer)
+    {
+        _guard.RequireWrite($"Tower R={(red?1:0)} Y={(yellow?1:0)} G={(green?1:0)} B={(buzzer?1:0)}");
+        _do.SetBit((int)Signal.Red, red); _do.SetBit((int)Signal.Yellow, yellow);
+        _do.SetBit((int)Signal.Green, green); _do.SetBit((int)Signal.Buzzer, buzzer);
+    }
+
     /// <summary>Đánh thức BMS 1 kênh = cấp BMS+ rồi KL15 (thứ tự an toàn). QUA guard.</summary>
     public void WakeBms(int ch)
     {

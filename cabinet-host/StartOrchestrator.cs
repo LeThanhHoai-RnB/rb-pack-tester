@@ -13,6 +13,7 @@ public interface ICabinetFeedback
     int SysSts { get; }       // BMS_Sys_STS (≥1 = sẵn sàng)
     int HvSts { get; }        // BMS_HV_Sts (0 off, 2 HV ON, 3 DC charge)
     double PackVolt { get; }  // OCV để so cửa sổ
+    double InsulationKohm { get; } // điện trở cách điện đo được (kΩ); <0 = chưa đo
 }
 
 public enum StartPhase
@@ -25,9 +26,10 @@ public enum StartPhase
 public sealed class StartConfig
 {
     public int Channel = 1;
-    public string StepGuid = "", HistoryDb = "";
+    public string StepGuid = "", HistoryDb = "", BarCode = "";
     public byte[] CanMap = Array.Empty<byte>();     // map kênh→bus CAN (0x0106)
     public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
+    public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
 }
 
@@ -71,7 +73,11 @@ public sealed class StartOrchestrator
                 case StartPhase.BmsOnline:
                     if (fb.HvilOk && fb.SysSts >= 1) Set("HVIL=0, Sys_STS ok", StartPhase.Insulation); break;
                 case StartPhase.Insulation:
-                    Set("đo cách điện (giả định ĐẠT trên rig)", StartPhase.PrechargeC1); break;   // đo thật = thiết bị rig
+                    if (fb.InsulationKohm < 0) break;   // chưa có số đo -> chờ thiết bị cách điện
+                    if (fb.InsulationKohm >= _c.InsulationMinKohm)
+                        Set($"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT", StartPhase.PrechargeC1);
+                    else Set($"cách điện {fb.InsulationKohm:F0}kΩ < {_c.InsulationMinKohm:F0} — DỪNG", StartPhase.Error);
+                    break;
                 case StartPhase.PrechargeC1:
                     _pci.SetLine(_c.Channel, ChLine.Contactor, true); Set("đóng C1 (tụ nạp)", StartPhase.HvRequested); break;
                 case StartPhase.HvRequested:
@@ -80,7 +86,12 @@ public sealed class StartOrchestrator
                     if (fb.HvSts >= 2) Set("HV ON", StartPhase.OcvChecked); break;
                 case StartPhase.OcvChecked:
                     if (fb.PackVolt >= _c.OcvLow && fb.PackVolt <= _c.OcvHigh)
-                    { _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel)); Set("FileStart (0x0301) đã phát", StartPhase.Started); }
+                    {
+                        if (!string.IsNullOrEmpty(_c.BarCode))
+                            _w.Send((ushort)SxCmd.SetBarcode, SxWrite.SetBarcode(_c.Channel, _c.BarCode));   // gán mã vạch trước Start
+                        _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel));
+                        Set("FileStart (0x0301) đã phát", StartPhase.Started);
+                    }
                     else Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break;
                 case StartPhase.Started:
                     Set("đang chạy (CC/CV)", StartPhase.Running); break;
@@ -120,4 +131,5 @@ public sealed class MockFeedback : ICabinetFeedback
     public int SysSts { get; set; }
     public int HvSts { get; set; }
     public double PackVolt { get; set; }
+    public double InsulationKohm { get; set; } = 100;   // mặc định ĐẠT cho test; thật = thiết bị đo
 }

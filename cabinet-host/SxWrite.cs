@@ -74,6 +74,25 @@ public static class SxWrite
         return p;
     }
 
+    // ── 0x0401 setBatBarcode — gán mã vạch pin cho kênh. Payload tạm: [channel int@0][barcode ascii[32]@4]. *** CHƯA CHỐT ***
+    public static byte[] SetBarcode(int channel, string barcode)
+    {
+        var p = new byte[4 + 32];
+        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(0, 4), channel);
+        Ascii(barcode, p, 4, 32);
+        return p;
+    }
+
+    // ── Lệnh điều khiển kênh 0x0303..0x0310 (Pause/Continue/Jump/Reset/MarkComplete/ClearFault) ──
+    //    Payload tạm: [channel short@0][arg short@2] (arg=bước đích cho Jump; 0 cho lệnh khác). *** framing CHƯA CHỐT ***
+    public static byte[] ChannelOp(short channel, short arg = 0)
+    {
+        var p = new byte[4];
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(0, 2), channel);
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2, 2), arg);
+        return p;
+    }
+
     // ── 0x0106 bindCanToChannel — FACT: channelNumber int@0 · can.number uchar@4 · can[64]@5 (payload 69B) ──
     public static byte[] BindCanToChannel(int channelNumber, byte[] can)
     {
@@ -167,4 +186,20 @@ public sealed class GuardedWriter
     private readonly ISxWriter _w; private readonly SafetyGuard _g;
     public GuardedWriter(ISxWriter w, SafetyGuard g) { _w = w; _g = g; }
     public void Send(ushort cmd, byte[] payload) { _g.RequireWrite($"WRITE 0x{cmd:X4}"); _w.Send(cmd, payload); }
+}
+
+/// <summary>Lệnh điều khiển kênh (Pause/Continue/Jump/Reset/MarkComplete/ClearFault) — mọi phát qua SafetyGuard.
+/// Bổ sung P0 (ngang Haosen action). Byte-layout 0x0303..0x0310 CHƯA CHỐT — đối chiếu capture/rig.</summary>
+public sealed class ChannelControl
+{
+    private readonly GuardedWriter _w;
+    public ChannelControl(GuardedWriter w) { _w = w; }
+    private void Op(SxCmd cmd, int channel, short arg = 0) => _w.Send((ushort)cmd, SxWrite.ChannelOp((short)channel, arg));
+
+    public void Pause(int channel)        => Op(SxCmd.Pause, channel);
+    public void Continue(int channel)     => Op(SxCmd.Continue, channel);
+    public void Jump(int channel, int toStep) => Op(SxCmd.Jump, channel, (short)toStep);
+    public void Reset(int channel)        => Op(SxCmd.ResetStep, channel);   // 重置工艺
+    public void MarkComplete(int channel) => Op(SxCmd.MarkComplete, channel);
+    public void ClearFault(int channel)   => Op(SxCmd.ClearFault, channel);
 }
