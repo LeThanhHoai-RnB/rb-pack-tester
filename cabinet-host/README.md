@@ -63,7 +63,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 ## P1 driver THẬT (`HwDrivers.cs` · `Pci1734Daq.cs` · `SerialDrivers.cs`) — khung xong, chờ RIG
 > Hiện thực interface P1 lên HW thật. **CHƯA validate** (cần rig có E-STOP). Chi tiết + checklist bring-up + điểm **ĐỐI CHIẾU RIG**: **`DRIVERS.md`**.
 - `CanetTcp` (:4001-4004, ZLG CANET-2E-U **14B TCP**, ID 29-bit LE + channel — chốt qua RE) · `VictorScpi` (TCP :8010) — build mặc định (in-box).
-- **BMS frame-guard** (`BmsSim`/`Crc8`): Byte1[7:4]=rolling counter, Byte0=**CRC8 J1850 (ứng viên, chờ chốt)**. Selftest #17 khớp vector thật `C0 50 0D 7A 0D 7A 00 00`.
+- **BMS frame-guard** (`BmsSim`/`Crc8`): **Byte1[3:0]=rolling counter (nibble THẤP — theo DBC gốc, RE DeepSeek R02)**, Byte0=**CRC8 J1850 (ứng viên)**. Selftest #17 vector `93 05 0D 7A 0D 7A 00 00`. **Tủ A9 KHÔNG kiểm Byte0** (E52 = timeout nhịp, không do checksum) — checksum chỉ cần cho pack thật; chốt bằng 1 trace CAN-FD.
 - `SerialEstop` COM5 (poll 50ms, fail-safe) · `Dwst5Modbus` COM6 (interlock) — cờ `-p:RbSerial=true`.
 - `Pci1734Daq` (DAQNavi, mở→32 DO=0) — cờ `-p:RbDaqnavi=true` + `Automation.BDaq.dll`.
 - **Codec thuần verify offline** (selftest #11-12): Modbus CRC (vector chuẩn 0x4B37) + ZLG encode. Clone build mặc định vẫn PASS.

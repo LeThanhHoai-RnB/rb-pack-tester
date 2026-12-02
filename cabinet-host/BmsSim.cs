@@ -23,7 +23,7 @@ public sealed class BmsSim
     // giá trị vật lý theo (msgId -> sigName -> phys). Thiếu = 0 (an toàn).
     private readonly Dictionary<uint, Dictionary<string, double>> _vals = new();
 
-    /// <summary>Khung VF3: Byte1[7:4]=Rolling Counter (0–14), Byte0=CRC8 trên Byte1..7.</summary>
+    /// <summary>Khung VF3: Byte1[3:0]=Rolling Counter (0–14, nibble THẤP — theo DBC gốc), Byte0=CRC8 trên Byte1..7.</summary>
     public bool Vf3FrameGuard = true;
     public byte Rolling;                    // tăng mỗi chu kỳ bơm (0..15)
     public void AdvanceRolling() => Rolling = (byte)((Rolling + 1) & 0x0F);
@@ -48,9 +48,9 @@ public sealed class BmsSim
             double v = (d != null && d.TryGetValue(s.Name, out var x)) ? x : 0;
             SignalCodec.PackPhys(s, v, data);
         }
-        if (Vf3FrameGuard && data.Length >= 2)   // RC @Byte1[7:4] rồi CRC @Byte0 (trên Byte1..7)
+        if (Vf3FrameGuard && data.Length >= 2)   // RC @Byte1[3:0] (nibble THẤP) rồi CRC @Byte0 (trên Byte1..7)
         {
-            data[1] = (byte)((data[1] & 0x0F) | ((Rolling & 0x0F) << 4));
+            data[1] = (byte)((data[1] & 0xF0) | (Rolling & 0x0F));
             data[0] = Crc8.J1850(data.AsSpan(1));
         }
         return data;

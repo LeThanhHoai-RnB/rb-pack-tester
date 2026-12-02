@@ -165,7 +165,7 @@ static int SelfTest()
     var vsim = new BmsSim(vdbc, new CanetPump(ve, vg)) { Rolling = 5 };   // Vf3FrameGuard mặc định bật
     vsim.Set("Msg176", "HVPackVol", 345.0); vsim.Set("Msg176", "HVLinkVol", 345.0);
     var vp = vsim.Encode(vdbc.ById(0x176)!);
-    CHK(BitConverter.ToString(vp) == "C0-50-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 == C0 50 0D 7A 0D 7A 00 00");
+    CHK(BitConverter.ToString(vp) == "93-05-0D-7A-0D-7A-00-00", "BmsSim frame-guard 0x176 rolling5 (RC nibble thấp) == 93 05 0D 7A 0D 7A 00 00");
 
     // 18. 0x3011 DC module decode + alarm bit (byte-map SPEC-offset DeepSeek)
     var dcp = new byte[8 + 224];
