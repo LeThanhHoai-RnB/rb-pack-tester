@@ -306,6 +306,24 @@ static int SelfTest(bool verbose = false)
     CHK(p1step[60] == 1 && BitConverter.ToInt32(p1step, 65) == 8, "0x0202 Pulse -> stepname 1 + param 8 (CHƯA CHỐT)");
     CHK(BitConverter.ToInt32(p1step, 134) == 6, "0x0202 cutoff Power -> code 6 (CHƯA CHỐT)");
 
+    // === P1: thiết bị phụ (đo cách điện / buồng nhiệt) + LiveFeedback ===
+    CHK(new MockInsulationMeter(75).ReadKohm() == 75, "MockInsulationMeter đọc kΩ");
+    byte[] mbBody = { 1, 0x03, 0x02, 0x00, 0x4B };   // đáp Modbus: 1 reg = 0x004B = 75
+    ushort mbCrc = ModbusRtu.Crc16(mbBody);
+    byte[] mbResp = mbBody.Concat(new[] { (byte)(mbCrc & 0xFF), (byte)(mbCrc >> 8) }).ToArray();
+    var insulMb = new InsulationMeterModbus(_ => mbResp, slave: 1, reg: 0, scaleKohmPerLsb: 1.0);
+    CHK(insulMb.ReadKohm() == 75, "InsulationMeterModbus parse holding -> 75kΩ");
+    var chamber = new MockThermalChamber(25); chamber.SetTempC(40);
+    CHK(chamber.ReadTempC() == 40, "ThermalChamber set/đọc °C");
+    // LiveFeedback nuôi cổng cách điện: 30kΩ < 50 -> orchestrator Error
+    var lfg = new SafetyGuard(new MockEstop(true)); lfg.Arm();
+    var lfdo = new MockDigitalOut(); var lfpci = new Pci1734Do(lfdo, lfg);
+    var lf = new LiveFeedback(new MockInsulationMeter(30)) { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+    var lforch = new StartOrchestrator(lfg, lfpci, lfdo, new CanetPump(new MockCanPort(), lfg), new GuardedWriter(new MockWriter(), lfg),
+        new StartConfig { Channel = 1, BmsPowerSettleMs = 0, InsulationMinKohm = 50 });
+    for (int k = 0; k < 20 && lforch.Phase != StartPhase.Error && lforch.Phase != StartPhase.Running; k++) lforch.Advance(lf, 0);
+    CHK(lforch.Phase == StartPhase.Error, "LiveFeedback cách điện 30kΩ -> orchestrator Error");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
