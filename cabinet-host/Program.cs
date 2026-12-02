@@ -392,6 +392,26 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 33. RigSelfTest (A1)
+    var rst = RigSelfTest.Run(new MockEstop(true), new MockDigitalOut(), new MockCanPort(), new SafetyGuard(new MockEstop(true)));
+    CHK(rst.Count == 4 && RigSelfTest.AllOk(rst), "RigSelfTest mock tất cả OK");
+    CHK(!RigSelfTest.AllOk(RigSelfTest.Run(dout: new MockDigitalOut(8))), "RigSelfTest DO<32 -> FAIL");
+
+    // 34. Calibration (A3)
+    var cal = new CalibrationSet(); cal.Set("ch1.V", 1.01, -0.5);
+    CHK(Math.Abs(cal.Apply("ch1.V", 100) - (100 * 1.01 - 0.5)) < 1e-9, "Calibration gain+offset");
+    CHK(cal.Apply("ch2.V", 100) == 100, "Calibration khoá chưa có -> raw");
+
+    // 35. TraceStore (A4) ghi + phát lại
+    var ttmp = Path.Combine(Path.GetTempPath(), "rbtr-" + Guid.NewGuid().ToString("N")[..8] + ".csv");
+    try
+    {
+        TraceStore.Record(ttmp, 0, new byte[] { 1, 2, 3 }); TraceStore.Record(ttmp, 100, new byte[] { 4, 5 });
+        var rep = TraceStore.Replay(ttmp).ToList();
+        CHK(rep.Count == 2 && rep[0].t == 0 && rep[0].data.Length == 3 && rep[1].data[0] == 4, "TraceStore ghi+phát lại");
+    }
+    finally { try { File.Delete(ttmp); } catch { } }
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -870,6 +890,13 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--rig-selftest"))
+{
+    Console.WriteLine("[rig-selftest] (MOCK — thật sẽ nối driver trên rig)");
+    var g = new SafetyGuard(new MockEstop(true));
+    foreach (var c in RigSelfTest.Run(new MockEstop(true), new MockDigitalOut(), new MockCanPort(), g)) Console.WriteLine("  " + c);
+    return 0;
+}
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
 if (a.Contains("--flow-editor"))

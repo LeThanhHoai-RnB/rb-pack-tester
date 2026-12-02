@@ -125,6 +125,11 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **AN TOÀN**: `/run/start` chỉ ĐẶT yêu cầu; thực thi năng lượng đi qua executor (orchestrator + SafetyGuard) → không rig/E-STOP thì guard chặn. API không tự phát lệnh tủ.
 - Chạy: `--wms [dir] [--port N] [--key K]`. Verify selftest #25 (routing + 401/400/404) + live (401/200/start/runs).
 
+## T&C — Test & Commissioning (`Tandc.cs`) — A1/A3/A4
+- **A1 self-test rig** (`RigSelfTest` · `--rig-selftest`): kiểm nhanh E-STOP/DO/CANET/guard (không xâm lấn) trước khi chạy.
+- **A3 calibration** (`CalibrationSet`): hiệu chuẩn cảm biến `raw·gain+offset` theo khoá (vd `ch1.V`), lưu/nạp JSON.
+- **A4 trace capture/replay** (`TraceStore`): ghi `tMs,hex` + phát lại (gỡ lỗi/chốt checksum). Verify selftest #33-35.
+
 ## Demo chạy test ĐẦY ĐỦ (`--run-demo`) — ghép chuỗi executive
 - **`--run-demo [dir] [--dashboard]`**: nối **orchestrator** (thức BMS → FileStart) → **FlowRunner** (CC sạc→Rest→xả) → **HisData** (ghi mẫu/CSV) → **dashboard** (xem live), tất cả MOCK (không tủ).
 - Verify: orchestrator tới FileStart (BMS+ ON), flow Charge→Rest→Discharge **Pass**, ~39 mẫu ghi, ABORT tắt DO; `--dashboard` hiện kênh live (Demo=False, trạng thái+SOC theo bước).
