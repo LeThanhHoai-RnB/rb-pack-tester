@@ -428,6 +428,57 @@ static int P2Demo()
     return 0;
 }
 
+static async Task<int> RunDemo(string dir, bool withDash, int port, int secs)
+{
+    Console.WriteLine($"[run-demo] Chuỗi ĐẦY ĐỦ: orchestrator → flow → HisData{(withDash ? " → dashboard" : "")} (MOCK, không tủ)\n");
+    var g = new SafetyGuard(new MockEstop(true)); g.Arm();
+    var odo = new MockDigitalOut(); var pci = new Pci1734Do(odo, g);
+    var pump = new CanetPump(new MockCanPort(), g);
+    var wr = new MockWriter(); var gw = new GuardedWriter(wr, g);
+    var orch = new StartOrchestrator(g, pci, odo, pump, gw, new StartConfig { Channel = 1, StepGuid = "S", HistoryDb = "H", BmsPowerSettleMs = 0, OcvLow = 356, OcvHigh = 380 });
+    var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+
+    Console.WriteLine("1) Đánh thức BMS + Start (orchestrator):");
+    long t = 0;
+    for (int k = 0; k < 20 && orch.Phase != StartPhase.Started; k++) { orch.Advance(fb, t); Console.WriteLine($"   - {orch.Note}"); t += 1000; }
+    if (orch.Phase != StartPhase.Started) { Console.WriteLine($"   DỪNG: {orch.Note}"); return 1; }
+    Console.WriteLine($"   FileStart phát: {wr.Count((ushort)SxCmd.FileStart)} khung · BMS+ DO={odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower))}\n");
+
+    var flow = TestFlow.Parse("{\"name\":\"VF3-CKD-demo\",\"steps\":["
+        + "{\"name\":\"Charge\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Ge\",\"value\":31,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Rest\",\"mode\":\"Rest\",\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":5,\"action\":\"Next\"}]},"
+        + "{\"name\":\"Discharge\",\"mode\":\"CC\",\"current\":-52,\"cutoffs\":[{\"type\":\"Soc\",\"cmp\":\"Le\",\"value\":25,\"action\":\"Stop\"}]}]}");
+    var store = new FileHisStore(dir);
+    var id = store.StartRun(new RunRecord { Model = "VF3 CKD", Flow = flow.Name, Channel = 1, BarCode = "DEMO" });
+    Dashboard.DemoMeta("DEMO run-demo (VF3 CKD)", "Chạy test mô phỏng chuỗi đầy đủ — CHỈ ĐỌC/mock.");
+    var http = withDash ? Dashboard.ServeOnly(port, secs) : Task.CompletedTask;
+    if (withDash) Console.WriteLine($"   dashboard: http://localhost:{port}/  (xem live)\n");
+
+    Console.WriteLine("2) Chạy flow + ghi lịch sử:");
+    var fr = new FlowRunner(flow); fr.Start(t); double soc = 20; int prev = -1;
+    while (fr.State == FlowState.Running && t < 1_000_000)
+    {
+        var sp = fr.Setpoint();
+        if (sp.mode is StepMode.CC or StepMode.CCCV) soc = Math.Clamp(soc + (sp.value > 0 ? 0.5 : -0.5), 0, 100);
+        double v = 350 + (soc - 30) * 0.5, cur = sp.value, temp = 25 + soc * 0.05;
+        string step = $"{fr.Current?.Name} SOC={soc:F0}%";
+        store.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.AddSeconds(t / 1000.0).ToString("o"), StepIndex = fr.StepIndex, StepName = fr.Current?.Name ?? "", V = v, I = cur, T = temp, Soc = soc });
+        Dashboard.DemoChannel(1, fr.Current?.Name ?? "", v, cur, temp, step);
+        if (fr.StepIndex != prev) { Console.WriteLine($"   - {fr.Note}  SOC={soc:F0}%"); prev = fr.StepIndex; }
+        t += 1000; fr.Tick(new StepMeas { Soc = soc, V = v, I = cur, T = temp }, t);
+        if (withDash) await Task.Delay(80);
+    }
+    string result = fr.State == FlowState.Complete ? "Pass" : "Fail";
+    store.EndRun(id, result, DateTime.Now.ToString("o"));
+    orch.Abort("flow xong — dừng an toàn");
+
+    Console.WriteLine($"\n3) Kết quả: {result} · run {id} · {store.SampleCount(id)} mẫu");
+    Console.WriteLine($"   samples.csv: {store.SamplesCsvPath(id)}");
+    Console.WriteLine($"   ABORT sau chạy: BMS+ DO={odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower))} (phải false)");
+    if (withDash) { Console.WriteLine($"\n   dashboard phục vụ thêm ~{secs}s…"); await http; }
+    return 0;
+}
+
 static int HisList(string dir)
 {
     var store = new FileHisStore(dir);
@@ -601,6 +652,12 @@ static int IntArg(List<string> a, string flag, int def)
 // ---- entry ----
 var a = args.ToList();
 if (a.Count == 0 || a.Contains("--selftest")) return SelfTest();
+if (a.Contains("--run-demo"))        // phải kiểm TRƯỚC --dashboard (dùng --dashboard làm cờ con)
+{
+    int i = a.IndexOf("--run-demo");
+    string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-his");
+    return await RunDemo(dir, a.Contains("--dashboard"), IntArg(a, "--port", 8080), IntArg(a, "--secs", 60));
+}
 if (a.Contains("--dashboard"))
 {
     string? ip = IpArg(a);
@@ -658,5 +715,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

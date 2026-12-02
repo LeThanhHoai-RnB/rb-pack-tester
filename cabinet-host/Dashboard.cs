@@ -144,6 +144,22 @@ public static class Dashboard
         }
     }
 
+    // ── Hook cho demo ghép chuỗi (RunDemo cập nhật trạng thái + phục vụ web) ──
+    public static void DemoMeta(string ver, string note)
+    { lock (Lock) { S.Connected = true; S.Demo = false; S.Version = ver; S.Note = note; } }
+    public static void DemoChannel(int ch, string status, double v, double i, double t, string step, string alarm = "—")
+    {
+        lock (Lock)
+        {
+            var r = S.Channels.FirstOrDefault(x => x.Ch == ch);
+            if (r == null) { r = new ChanRow { Ch = ch }; S.Channels.Add(r); }
+            r.Status = status; r.V = v; r.I = i; r.T = t; r.Step = step; r.Alarm = alarm;
+            S.RtCount++; S.LastRt = DateTime.Now.ToString("HH:mm:ss");
+        }
+    }
+    public static async Task ServeOnly(int port, int secs)
+    { using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs)); try { await Serve(port, cts.Token); } catch { } }
+
     private static async Task Serve(int port, CancellationToken ct)
     {
         using var http = new HttpListener();
