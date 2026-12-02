@@ -25,7 +25,13 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - Khung: `[0xEF×8][len@8][Ver@10][SN@11][Num@12][Idx@13][payload@14..]`. **Gói dài PHÂN MẢNH** (0x1001 ~1992B = 2 mảnh) → **ghép theo SN, Idx 1..Num** (`SxRealtime.Scan`).
 - **Dispatch** `0x1001` per-channel · `0x1002` aux · `0x1004` BMS · `0x1005` value.
 - **Decode1001** (offset port đúng parse-rt.ps1): ch/status/stepId/stepNum/stepType/stepRt/run/V/I/T/AC/DC alarm/alarmFlag. **BMS không-pack** = cell −1.0.
-- **Verify**: `--parse A9-cabinet-probe/estop2-*/udp-raw-*.bin` cho ra **KHỚP** `realtime-*.csv` đã giải mã sẵn (CH1/2/4 Complete 5/5, CH3 ErrRestart 1/0, BMS no-pack). Dashboard real-mode bóc kênh V/I/status live.
+- **Verify**: `--parse A9-cabinet-probe/estop2-*/udp-raw-*.bin` cho ra **KHỚP** `realtime-*.csv` đã giải mã sẵn (CH1/2/4 Complete 5/5, CH3 ErrRestart 1/0, BMS no-pack).
+
+## Dashboard "phần xem" (`Dashboard.cs`) — hoàn tất
+> Thay màn giám sát HSBT. Web `--dashboard` (demo/thật), CHỈ ĐỌC. Cột: **Kênh · Trạng thái · V · A · T°C · Bước · Cảnh báo · Giới hạn**.
+- Live từ `0x1001` (status/V/I/**T**/**step** id/num/type+runtime) + **cảnh báo DC đã decode** (E52…) qua `DcAlarm.Decode` + **cửa sổ giới hạn** đọc 1 lần từ `0x3014` (SxGdb). Nhịp realtime + version + cờ BMS no-pack.
+- Dùng **chỉ dữ liệu đã giải mã sẵn** (không khảo sát lại, không bịa — bỏ SOC vì chưa có nguồn khi không pack).
+- Chạy: `--dashboard --demo` (xem UI không cần tủ) · `--dashboard --monitor <ip>` (tủ, CHỈ ĐỌC). Verify UI qua demo + browser.
 - Dùng: `dotnet run --parse <udp-raw.bin>` (offline, verify) · `--monitor <ip>` · `--dashboard --monitor <ip>`.
 
 ## DevGdb 0x3014 (`SxGdb.cs`) — cửa sổ kênh, TÁI DÙNG gdb-info.json (không re-derive)

@@ -8,7 +8,9 @@ using System.Text.Json;
 namespace RbCabinetHost;
 
 public sealed class ChanRow { public int Ch { get; set; } public string Status { get; set; } = "—";
-    public double V { get; set; } public double I { get; set; } public double Soc { get; set; } }
+    public double V { get; set; } public double I { get; set; } public double T { get; set; }
+    public string Step { get; set; } = "—"; public string Alarm { get; set; } = "—";
+    public string Limit { get; set; } = ""; }
 
 public sealed class SxState
 {
@@ -59,7 +61,10 @@ public static class Dashboard
                 {
                     var r = S.Channels[c]; r.Status = st[c];
                     r.V = 350 + 70 * Math.Sin((t + c * 30) / 20.0); r.I = c == 3 ? 0 : 53;
-                    r.Soc = Math.Min(100, 30 + t / 5.0 + c);
+                    r.T = 25 + 8 * Math.Sin((t + c * 15) / 30.0);
+                    r.Step = $"{1 + (int)(t / 50) % 5}/5 t1 {t % 50}s";
+                    r.Alarm = c == 2 && (t / 30) % 2 == 0 ? "E52 (工步启动超时)" : "—";
+                    if (r.Limit.Length == 0) r.Limit = c == 2 ? "V -10–1100 · I -155–155" : "V 320–390 · I -53–53";
                 }
                 S.LastFrames.Insert(0, $"{S.LastRt}  demo 0x1001 ch{(t % 4) + 1} …");
                 if (S.LastFrames.Count > 8) S.LastFrames.RemoveAt(8);
@@ -77,6 +82,14 @@ public static class Dashboard
                 {
                     var b = gdb.Read(SxCmd.GdbVersion);
                     lock (Lock) { S.Connected = true; if (b != null) S.Version = AsciiOf(b); }
+                    var cw = gdb.Read(SxCmd.GdbChannelWin);     // cửa sổ giới hạn V/I/P từng kênh (0x3014)
+                    if (cw != null)
+                        lock (Lock)
+                            foreach (var w in SxGdb.DecodeChannelWindow(SxGdb.PayloadFromBody(cw)))
+                            {
+                                var row = S.Channels.FirstOrDefault(x => x.Ch == w.Id);
+                                if (row != null) row.Limit = $"V {w.Vlow:F0}–{w.Vhigh:F0} · I {w.Imin:F0}–{w.Imax:F0}";
+                            }
                 }
         }
         catch { }
@@ -120,10 +133,12 @@ public static class Dashboard
                 {
                     var row = S.Channels.FirstOrDefault(x => x.Ch == c.Ch);
                     if (row == null) { row = new ChanRow { Ch = c.Ch }; S.Channels.Add(row); }
-                    row.Status = c.StatusName; row.V = c.V; row.I = c.I;
-                    row.Soc = bms != null && SxRealtime.BmsNoPack(bms) ? 0 : row.Soc;
+                    row.Status = c.StatusName; row.V = c.V; row.I = c.I; row.T = c.T;
+                    row.Step = $"{c.StepId}/{c.StepNum} t{c.StepType} {c.RunMs / 1000:F0}s";
+                    var al = DcAlarm.Decode(c.DcAlarm).ToList();
+                    row.Alarm = al.Count > 0 ? string.Join(", ", al) : "—";
                 }
-                S.Note = "Thật — CHỈ ĐỌC. Kênh bóc từ 0x1001 (port parse-rt.ps1)." +
+                S.Note = "Thật — CHỈ ĐỌC. Kênh bóc từ 0x1001 (port parse-rt.ps1), giới hạn từ 0x3014." +
                          (bms != null && SxRealtime.BmsNoPack(bms) ? " BMS: KHÔNG pack." : "");
             }
         }
@@ -167,7 +182,7 @@ h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px s
 <h1>rb-cabinet-host — monitor tủ <span id=mode></span> <small class=k>(CHỈ ĐỌC)</small></h1>
 <div>Kết nối: <b id=conn>…</b> · Realtime: <b id=rt>0</b> gói · nhịp <b id=hz>0</b>Hz · <span id=last></span></div>
 <div class=k id=ver></div>
-<table id=ch><tr><th>Kênh<th>Trạng thái<th>V<th>A<th>SOC%</tr></table>
+<table id=ch><tr><th>Kênh<th>Trạng thái<th>V<th>A<th>T°C<th>Bước<th>Cảnh báo<th>Giới hạn (0x3014)</tr></table>
 <div class=k>Gói realtime gần nhất:</div><pre id=frames></pre>
 <div class=k id=note></div>
 <script>
@@ -176,8 +191,9 @@ async function tick(){let s=await (await fetch('/api/state')).json();
  conn.textContent=s.Connected?'ĐANG NỐI':'chưa nối';conn.className=s.Connected?'ok':'no';
  rt.textContent=s.RtCount;hz.textContent=s.RtRateHz;last.textContent=s.LastRt;
  ver.textContent='Version: '+(s.Version||'—');note.textContent=s.Note;
- let h='<tr><th>Kênh<th>Trạng thái<th>V<th>A<th>SOC%</tr>';
- for(let c of s.Channels)h+=`<tr><td>CH${c.Ch}<td>${c.Status}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.Soc.toFixed(0)}</tr>`;
+ let h='<tr><th>Kênh<th>Trạng thái<th>V<th>A<th>T°C<th>Bước<th>Cảnh báo<th>Giới hạn (0x3014)</tr>';
+ for(let c of s.Channels){let al=c.Alarm&&c.Alarm!=='—'?`<span class=no>${c.Alarm}</span>`:'—';
+  h+=`<tr><td>CH${c.Ch}<td>${c.Status}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.T.toFixed(1)}<td>${c.Step}<td>${al}<td class=k>${c.Limit||'—'}</tr>`;}
  ch.innerHTML=h;frames.textContent=(s.LastFrames||[]).join('\n');}
 tick();setInterval(tick,1000);
 </script></html>
