@@ -1,0 +1,157 @@
+// Dashboard.cs — Dashboard web CHỈ ĐỌC (P0) cho app thay Haosen. CLEAN-ROOM Red-Blue.
+// .NET HttpListener (stdlib). --demo: dữ liệu giả để xem UI không cần tủ.
+// Thật: đọc version (0x3020) + đếm/nhịp realtime UDP 10000 (giải mã field = P0 kế, cần capture).
+using System.Net;
+using System.Text;
+using System.Text.Json;
+
+namespace RbCabinetHost;
+
+public sealed class ChanRow { public int Ch { get; set; } public string Status { get; set; } = "—";
+    public double V { get; set; } public double I { get; set; } public double Soc { get; set; } }
+
+public sealed class SxState
+{
+    public bool Connected { get; set; }
+    public bool Demo { get; set; }
+    public string Ip { get; set; } = "";
+    public string Version { get; set; } = "";
+    public long RtCount { get; set; }
+    public double RtRateHz { get; set; }
+    public string LastRt { get; set; } = "—";
+    public List<ChanRow> Channels { get; set; } = new();
+    public List<string> LastFrames { get; set; } = new();
+    public string Note { get; set; } = "";
+}
+
+public static class Dashboard
+{
+    private static readonly SxState S = new();
+    private static readonly object Lock = new();
+    private static long _rtWindowStart, _rtWindowCount;
+
+    public static async Task<int> Run(string? ip, int port, int secs, bool demo)
+    {
+        S.Demo = demo; S.Ip = ip ?? "";
+        for (int c = 0; c < 4; c++) S.Channels.Add(new ChanRow { Ch = c + 1 });
+        S.Note = demo ? "DEMO — dữ liệu giả, không nối tủ."
+                      : "Thật — CHỈ ĐỌC. Giải mã field realtime (0x1001/0x1004) là P0 kế, cần capture để chốt offset.";
+
+        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
+        var bg = demo ? DemoLoop(cts.Token) : RealLoop(ip ?? "192.168.1.20", cts.Token);
+        var http = Serve(port, cts.Token);
+        Console.WriteLine($"[dashboard] http://localhost:{port}/  ({(demo ? "DEMO" : "tủ " + ip)}) — {secs}s");
+        try { await Task.WhenAll(bg, http); } catch { }
+        return 0;
+    }
+
+    private static async Task DemoLoop(CancellationToken ct)
+    {
+        var rnd = new Random(1); string[] st = { "Charge", "Charge", "Rest", "Complete" };
+        long t = 0;
+        while (!ct.IsCancellationRequested)
+        {
+            lock (Lock)
+            {
+                S.Connected = true; S.Version = "DEMO M2587KDp241Up4.60-C8-S";
+                S.RtCount = ++t; S.RtRateHz = 10; S.LastRt = DateTime.Now.ToString("HH:mm:ss");
+                for (int c = 0; c < 4; c++)
+                {
+                    var r = S.Channels[c]; r.Status = st[c];
+                    r.V = 350 + 70 * Math.Sin((t + c * 30) / 20.0); r.I = c == 3 ? 0 : 53;
+                    r.Soc = Math.Min(100, 30 + t / 5.0 + c);
+                }
+                S.LastFrames.Insert(0, $"{S.LastRt}  demo 0x1001 ch{(t % 4) + 1} …");
+                if (S.LastFrames.Count > 8) S.LastFrames.RemoveAt(8);
+            }
+            try { await Task.Delay(100, ct); } catch { break; }
+        }
+    }
+
+    private static async Task RealLoop(string ip, CancellationToken ct)
+    {
+        try
+        {
+            using (var gdb = new SxTcp())
+                if (gdb.Connect(ip, 10004))
+                {
+                    var b = gdb.Read(SxCmd.GdbVersion);
+                    lock (Lock) { S.Connected = true; if (b != null) S.Version = AsciiOf(b); }
+                }
+        }
+        catch { }
+        _rtWindowStart = Environment.TickCount64;
+        using var pinger = new SxLifesyncPinger(); pinger.Connect(ip);
+        using var life = new SxLifesync(10000);
+        var ping = pinger.Ping(TimeSpan.FromSeconds(3), ct);
+        var listen = life.Listen((src, dg) =>
+        {
+            lock (Lock)
+            {
+                S.Connected = true; S.RtCount++; _rtWindowCount++;
+                long now = Environment.TickCount64;
+                if (now - _rtWindowStart >= 1000)
+                { S.RtRateHz = Math.Round(_rtWindowCount * 1000.0 / (now - _rtWindowStart), 1);
+                  _rtWindowStart = now; _rtWindowCount = 0; }
+                S.LastRt = DateTime.Now.ToString("HH:mm:ss");
+                S.LastFrames.Insert(0, $"{S.LastRt}  {src} {dg.Length}B {HexOf(dg, 16)}");
+                if (S.LastFrames.Count > 8) S.LastFrames.RemoveAt(8);
+            }
+        }, ct);
+        try { await Task.WhenAll(ping, listen); } catch { }
+    }
+
+    private static async Task Serve(int port, CancellationToken ct)
+    {
+        using var http = new HttpListener();
+        http.Prefixes.Add($"http://localhost:{port}/");
+        try { http.Start(); }
+        catch (Exception e) { Console.WriteLine($"  HttpListener lỗi ({e.Message}). Thử port khác hoặc quyền URL ACL."); return; }
+        ct.Register(() => { try { http.Stop(); } catch { } });
+        while (!ct.IsCancellationRequested)
+        {
+            HttpListenerContext cx;
+            try { cx = await http.GetContextAsync(); } catch { break; }
+            string body; string ctype = "text/html; charset=utf-8";
+            if (cx.Request.Url?.AbsolutePath == "/api/state")
+            { lock (Lock) body = JsonSerializer.Serialize(S); ctype = "application/json"; }
+            else body = Html;
+            var buf = Encoding.UTF8.GetBytes(body);
+            cx.Response.ContentType = ctype; cx.Response.ContentLength64 = buf.Length;
+            try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
+            cx.Response.Close();
+        }
+    }
+
+    private static string AsciiOf(byte[] b)
+    { var sb = new StringBuilder(); var r = new StringBuilder();
+      void f() { if (r.Length >= 4) { sb.Append(r); sb.Append(' '); } r.Clear(); }
+      foreach (var c in b) { if (c >= 0x20 && c < 0x7F) r.Append((char)c); else f(); } f();
+      return sb.ToString().Trim(); }
+    private static string HexOf(byte[] b, int m)
+        => string.Join(" ", b.Take(m).Select(x => x.ToString("X2")));
+
+    private const string Html = """
+<!doctype html><html lang=vi><meta charset=utf-8><title>rb-cabinet-host</title>
+<style>body{font:14px system-ui;margin:16px;background:#0b0f14;color:#dce3ea}
+h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #2a3340;padding:4px 10px}
+.k{color:#8aa0b4}.ok{color:#5fd38a}.no{color:#e0776a}pre{background:#121923;padding:8px;border-radius:6px;white-space:pre-wrap}</style>
+<h1>rb-cabinet-host — monitor tủ <span id=mode></span> <small class=k>(CHỈ ĐỌC)</small></h1>
+<div>Kết nối: <b id=conn>…</b> · Realtime: <b id=rt>0</b> gói · nhịp <b id=hz>0</b>Hz · <span id=last></span></div>
+<div class=k id=ver></div>
+<table id=ch><tr><th>Kênh<th>Trạng thái<th>V<th>A<th>SOC%</tr></table>
+<div class=k>Gói realtime gần nhất:</div><pre id=frames></pre>
+<div class=k id=note></div>
+<script>
+async function tick(){let s=await (await fetch('/api/state')).json();
+ mode.textContent=s.Demo?'[DEMO]':s.Ip;
+ conn.textContent=s.Connected?'ĐANG NỐI':'chưa nối';conn.className=s.Connected?'ok':'no';
+ rt.textContent=s.RtCount;hz.textContent=s.RtRateHz;last.textContent=s.LastRt;
+ ver.textContent='Version: '+(s.Version||'—');note.textContent=s.Note;
+ let h='<tr><th>Kênh<th>Trạng thái<th>V<th>A<th>SOC%</tr>';
+ for(let c of s.Channels)h+=`<tr><td>CH${c.Ch}<td>${c.Status}<td>${c.V.toFixed(1)}<td>${c.I.toFixed(1)}<td>${c.Soc.toFixed(0)}</tr>`;
+ ch.innerHTML=h;frames.textContent=(s.LastFrames||[]).join('\n');}
+tick();setInterval(tick,1000);
+</script></html>
+""";
+}

@@ -1,0 +1,28 @@
+# rb-cabinet-host — App PC thay HSBT/BTS (Haosen) cho tủ Sinexcel hiện có
+
+> **CLEAN-ROOM Red-Blue.** Giao thức tái hiện từ đặc tả **đã khảo sát** (interoperability), KHÔNG chép code Sinexcel/Haosen. Kiến trúc tổng: `../HAOSEN-REPLACEMENT-ARCH.md`.
+> **AN TOÀN:** P0 **CHỈ ĐỌC** — không hiện thực lệnh GHI nào. Lệnh ghi (Start/relay/map DBC) sẽ chỉ bật ở P1+ **trên RIG có E-STOP**, không bao giờ tủ vận hành.
+
+## Trạng thái = **P0 (nền)** — xong & verify
+- **Frame codec Sinexcel** (`SxProtocol.cs`): `[0xEF×8][len u16][body][0xEE×2]`, body đọc `[00][sn][01][01][cmdLo][cmdHi][00][00]`. **Verify byte-exact** với khung `0x3020` đọc thật trên tủ A9.
+- **Bề mặt lệnh** (enum `SxCmd` từ `A9-controller-feature-map`): 10001 (LifeSync/DeviceInfo…), 10004 DevGdb (0x3011/13/14/3020/3101/3102/3019). Lệnh GHI đánh dấu + **chặn dựng khung** (`SxReadable.IsWrite`).
+- **Trạng thái kênh** (`ChannelStatus`) + **giải mã DC alarm** (`DcAlarm`: bit51=E52, bit60=mất nguồn…).
+- **Transport** (`SxClient.cs`): `SxTcp` (đọc khung 10001/10004) + `SxLifesync` (nghe UDP 10000) + `SxLifesyncPinger` (nhịp LifeSync).
+- **Monitor** (`Program.cs`): đọc version + nghe realtime, in hex + chuỗi ASCII.
+
+## Chạy
+```bash
+cd cabinet-host
+dotnet run -c Release --selftest              # kiểm codec (KHÔNG cần tủ) -> == PASS ==
+dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe realtime (CHỈ ĐỌC)
+```
+> `--monitor` phải chạy trên máy nối được link tủ (Ethernet 2 = 192.168.1.50 ↔ tủ .20). An toàn: chỉ gửi khung ĐỌC + nghe UDP.
+
+## Xác minh
+- `dotnet build`: **0 warning/error**. `--selftest`: **PASS** (codec vs khung thật, parse, chặn lệnh-ghi, alarm decode).
+
+## P0 còn lại → rồi P1
+- **Giải mã field** gói realtime `0x1001` (bản ghi V8 ~497B: status/V/I/nhiệt/SOC/alarm…) + `0x1004` (BMS cell) — **cần 1 capture thật** để chốt offset (đừng đoán).
+- Giải mã đáp `0x3011/13/14/3020/3101/3102` (module/cửa sổ/version/lịch sử).
+- **Dashboard web** (stdlib .NET http) hiển thị realtime 4 kênh — hoàn tất P0 ("phần xem" của HSBT).
+- **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.

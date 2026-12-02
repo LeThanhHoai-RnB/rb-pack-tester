@@ -43,3 +43,7 @@ cad/**/prog.txt
 cad/**/*.log
 cad/**/drc.json
 cad/**/drc.txt
+
+# .NET build output
+bin/
+obj/

@@ -1,0 +1,117 @@
+// SxProtocol.cs — Khung + bề mặt lệnh Sinexcel (tủ A9). CLEAN-ROOM Red-Blue.
+// Tái hiện giao thức từ đặc tả đã KHẢO SÁT (interoperability) — KHÔNG chép code Sinexcel/Haosen.
+// Wire-format khung (đã xác minh bằng khung 0x3020 đọc thật trên tủ):
+//   [0xEF ×8][len u16 LE = body+trailer][body...][0xEE ×2]
+//   body yêu-cầu-đọc: [0x00][sn][0x01][0x01][cmdLo][cmdHi][0x00][0x00]
+namespace RbCabinetHost;
+
+/// <summary>Bề mặt lệnh (từ A9-controller-feature-map). GHI = nguy hiểm, P0 KHÔNG hiện thực.</summary>
+public enum SxCmd : ushort
+{
+    // --- TCP 10001 ---
+    LifeSync        = 0x0000, // nhịp 3s -> tủ đẩy realtime UDP 10000
+    TimeSync        = 0x0001,
+    ReadDeviceInfo  = 0x0801,
+    ReadAcLevel     = 0x0806,
+    // --- TCP 10004 (DevGdb, ĐỌC) ---
+    GdbDcModule     = 0x3011,
+    GdbAcModule     = 0x3013,
+    GdbChannelWin   = 0x3014, // cửa sổ áp/dòng/công suất từng kênh
+    GdbVersion      = 0x3020,
+    GdbHistory      = 0x3101,
+    GdbOpLog        = 0x3102,
+    GdbContinueMod  = 0x3019,
+    // --- GHI (CẤM ở P0) ---
+    FileStart       = 0x0301, // 🚫 ghi
+    Stop            = 0x0302, // 🚫 ghi
+    MapDbcFile      = 0x0105, // 🚫 ghi
+    MapDbcToCh      = 0x0106, // 🚫 ghi
+    DrycontactCmd   = 0x050B, // 🚫 ghi (relay)
+}
+
+/// <summary>Các lệnh chỉ-đọc được phép ở P0.</summary>
+public static class SxReadable
+{
+    public static readonly SxCmd[] Gdb =
+    {
+        SxCmd.GdbVersion, SxCmd.GdbDcModule, SxCmd.GdbAcModule,
+        SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbContinueMod,
+    };
+    public static bool IsWrite(ushort cmd) =>
+        cmd is 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0308
+            or 0x030D or 0x0310 or 0x0105 or 0x0106 or 0x0108 or 0x050B
+            or >= 0x3001 and <= 0x3002 or >= 0x3030 and <= 0x3033
+            or 0x3105 or 0x3501 or 0x3502;
+}
+
+/// <summary>Trạng thái kênh (realtime status).</summary>
+public enum ChannelStatus
+{
+    Disconnect = 0, Charge = 1, Discharge = 2, Shelve = 3, Protect = 4,
+    Pause = 5, Stop = 6, Complete = 7, ErrRestart = 8, InQueue = 9,
+    WaitTempDebug = 67, Other = 255,
+}
+
+/// <summary>Khung Sinexcel: dựng yêu cầu ĐỌC + tách khung từ luồng byte.</summary>
+public static class SxFrame
+{
+    public const byte HDR = 0xEF, TRL = 0xEE;
+    public const int  HDR_N = 8, TRL_N = 2;
+
+    /// <summary>Dựng khung YÊU CẦU ĐỌC cho 1 lệnh gdb/devinfo (chỉ-đọc).</summary>
+    public static byte[] BuildRead(ushort cmd, byte sn)
+    {
+        if (SxReadable.IsWrite(cmd))
+            throw new InvalidOperationException($"P0 chỉ-đọc: từ chối dựng khung GHI 0x{cmd:X4}");
+        byte[] body = { 0x00, sn, 0x01, 0x01, (byte)(cmd & 0xFF), (byte)(cmd >> 8), 0x00, 0x00 };
+        var f = new byte[HDR_N + 2 + body.Length + TRL_N];
+        int i = 0;
+        for (int k = 0; k < HDR_N; k++) f[i++] = HDR;
+        int len = body.Length + TRL_N;              // len = body + trailer
+        f[i++] = (byte)(len & 0xFF); f[i++] = (byte)(len >> 8);
+        Array.Copy(body, 0, f, i, body.Length); i += body.Length;
+        f[i++] = TRL; f[i] = TRL;
+        return f;
+    }
+
+    /// <summary>Lấy cmd (u16 LE) từ body yêu-cầu/đáp (byte 4-5). -1 nếu body ngắn.</summary>
+    public static int CmdOf(byte[] body) => body.Length >= 6 ? body[4] | (body[5] << 8) : -1;
+
+    /// <summary>Tách 1 khung từ buffer tại offset off. Trả độ dài khung đã đọc (0 nếu chưa đủ/không khớp).</summary>
+    public static int TryParse(ReadOnlySpan<byte> buf, out byte[] body, out bool trailerOk)
+    {
+        body = Array.Empty<byte>(); trailerOk = false;
+        if (buf.Length < HDR_N + 2 + TRL_N) return 0;
+        for (int k = 0; k < HDR_N; k++) if (buf[k] != HDR) return -1; // không phải khung
+        int len = buf[HDR_N] | (buf[HDR_N + 1] << 8);
+        int total = HDR_N + 2 + len;                 // len gồm body+trailer
+        if (buf.Length < total) return 0;            // chưa đủ byte
+        int bodyLen = len - TRL_N;
+        body = buf.Slice(HDR_N + 2, bodyLen).ToArray();
+        trailerOk = buf[total - 2] == TRL && buf[total - 1] == TRL;
+        return total;
+    }
+}
+
+/// <summary>DC alarm bitmask -> tên sự kiện (mã = 117 + bit). Từ A9-controller-feature-map §5.</summary>
+public static class DcAlarm
+{
+    private static readonly Dictionary<int, string> Names = new()
+    {
+        [8]  = "电池未接入 (pin chưa nối)",
+        [19] = "启动失败 (start failed)",
+        [51] = "工步启动超时 (E52 step-start overtime)",
+        [55] = "干接点断开 (drycontact open)",
+        [56] = "EPO",
+        [58] = "DBC离线 (DBC offline)",
+        [60] = "系统掉电 (mất nguồn)",
+        [63] = "设备通讯故障 (comm fault)",
+    };
+    public static string Name(int bit) => Names.TryGetValue(bit, out var n) ? n : $"bit{bit} (mã {117 + bit})";
+
+    /// <summary>Liệt kê các bit đang bật trong bitmask 64-bit.</summary>
+    public static IEnumerable<string> Decode(long mask)
+    {
+        for (int b = 0; b < 64; b++) if ((mask & (1L << b)) != 0) yield return Name(b);
+    }
+}
