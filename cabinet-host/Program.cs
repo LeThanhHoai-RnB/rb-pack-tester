@@ -802,6 +802,48 @@ static int RigWake(int channel, int secs)
 #endif
 }
 
+// Chẩn đoán E-STOP COM5 (ĐỌC-ONLY): tìm giao thức Nuvoton — nghe thụ động + thử query + poll để xem byte đổi khi nhấn/nhả.
+static int EstopCheck(string com, int baud)
+{
+#if RB_SERIAL
+    System.IO.Ports.SerialPort sp;
+    try { sp = new System.IO.Ports.SerialPort(com, baud) { ReadTimeout = 250 }; sp.Open(); }
+    catch (Exception e) { Console.WriteLine($"[estop-check] mở {com}@{baud} LỖI: {e.Message}"); return 1; }
+    using (sp)
+    {
+        Console.WriteLine($"[estop-check] {com}@{baud} — CHỈ ĐỌC. Trong lúc chạy hãy NHẤN rồi NHẢ E-STOP để xem byte đổi.");
+        // 1) nghe thụ động 2s (thiết bị có tự đẩy không)
+        var buf = new List<byte>(); var sw = System.Diagnostics.Stopwatch.StartNew();
+        while (sw.ElapsedMilliseconds < 2000) { try { buf.Add((byte)sp.ReadByte()); } catch { } }
+        Console.WriteLine(buf.Count > 0 ? $"1) tự đẩy: {BitConverter.ToString(buf.Take(32).ToArray())}" : "1) không tự đẩy (cần query)");
+        // 2) thử vài khung query
+        byte[][] qs = { new byte[] { 0x3F }, new byte[] { 0x0D }, new byte[] { 0x01, 0x03, 0x00, 0x00, 0x00, 0x01 } };
+        foreach (var q in qs)
+        {
+            try
+            {
+                sp.DiscardInBuffer(); sp.Write(q, 0, q.Length); System.Threading.Thread.Sleep(120);
+                var r = new List<byte>(); try { while (true) r.Add((byte)sp.ReadByte()); } catch { }
+                Console.WriteLine($"2) query {BitConverter.ToString(q)} -> {(r.Count > 0 ? BitConverter.ToString(r.ToArray()) : "(không đáp)")}");
+            }
+            catch (Exception e) { Console.WriteLine($"2) query {BitConverter.ToString(q)} lỗi: {e.Message}"); }
+        }
+        // 3) poll 8s để xem byte đổi theo trạng thái E-STOP
+        Console.WriteLine("3) poll 8s (query 0x3F mỗi 500ms) — NHẤN/NHẢ E-STOP:");
+        sw.Restart();
+        while (sw.ElapsedMilliseconds < 8000)
+        {
+            try { sp.DiscardInBuffer(); sp.Write(new byte[] { 0x3F }, 0, 1); int b = sp.ReadByte(); Console.WriteLine($"   t={sw.ElapsedMilliseconds,4}ms resp=0x{b:X2}"); }
+            catch { Console.WriteLine($"   t={sw.ElapsedMilliseconds,4}ms (không đáp)"); }
+            System.Threading.Thread.Sleep(500);
+        }
+        return 0;
+    }
+#else
+    Console.WriteLine("[estop-check] cần build -p:RbSerial=true"); return 1;
+#endif
+}
+
 static void PrintDecoded(List<SxMessage> msgs)
 {
     foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
@@ -1246,6 +1288,7 @@ if (a.Contains("--rig-wake"))
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigWake(ch, IntArg(a, "--secs", 8));
 }
+if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
 if (a.Contains("--wizard"))
