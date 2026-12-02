@@ -767,6 +767,41 @@ static int RigIo(string device)
 #endif
 }
 
+// Đánh thức BMS 1 kênh = BẬT BMS+ (DO2) + KL15 (DO3) qua card THẬT, CÓ E-STOP gate (COM5). KHÔNG HV/contactor/Start.
+// Guard không ARM được (E-STOP mất/không đọc) -> KHÔNG bật relay. Hết giờ hoặc E-STOP -> tắt toàn bộ DO (fail-safe).
+static int RigWake(int channel, int secs)
+{
+#if RB_DAQNAVI && RB_SERIAL
+    Console.WriteLine($"[rig-wake] kênh {channel}: chỉ BMS+/KL15 (điện áp thấp), KHÔNG HV/contactor. Giữ {secs}s, E-STOP bất kỳ lúc nào.");
+    Pci1734Daq dio;
+    try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message} (SystemPlatform/HSBT còn giữ?)"); return 1; }
+    using (dio)
+    using (var estop = new SerialEstop())
+    {
+        var guard = new SafetyGuard(estop);
+        var pci = new Pci1734Do(dio, guard);
+        System.Threading.Thread.Sleep(300);   // chờ poll E-STOP COM5 có số đọc
+        Console.WriteLine($"  card={dio.Name}  E-STOP COM5 đọc được = {estop.EstopOk}");
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP mất/không đọc được) -> KHÔNG bật relay. [fail-safe]"); return 2; }
+        try
+        {
+            pci.WakeBms(channel);
+            Console.WriteLine($"  >>> BMS+ (DO{Pci1734Do.BitOf(channel, ChLine.BmsPower)}) + KL15 (DO{Pci1734Do.BitOf(channel, ChLine.Kl15)}) = ON. Nghe CANET song song…");
+            for (int t = 0; t < secs * 10; t++)
+            {
+                if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP/guard MẤT an toàn -> tắt relay NGAY."); break; }
+                System.Threading.Thread.Sleep(100);
+            }
+        }
+        finally { dio.AllZero(); Console.WriteLine("  <<< relay OFF (toàn bộ 32 DO = 0). [fail-safe]"); }
+    }
+    return 0;
+#else
+    Console.WriteLine("[rig-wake] cần build: -p:RbDaqnavi=true -p:RbSerial=true (card PCI-1734 + E-STOP COM5).");
+    return 1;
+#endif
+}
+
 static void PrintDecoded(List<SxMessage> msgs)
 {
     foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
@@ -1204,6 +1239,12 @@ if (a.Contains("--rig-io"))
 {
     int i = a.IndexOf("--rig-io");
     return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
+}
+if (a.Contains("--rig-wake"))
+{
+    int i = a.IndexOf("--rig-wake");
+    int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
+    return RigWake(ch, IntArg(a, "--secs", 8));
 }
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
