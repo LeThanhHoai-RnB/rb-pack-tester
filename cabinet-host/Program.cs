@@ -324,6 +324,19 @@ static int SelfTest(bool verbose = false)
     for (int k = 0; k < 20 && lforch.Phase != StartPhase.Error && lforch.Phase != StartPhase.Running; k++) lforch.Advance(lf, 0);
     CHK(lforch.Phase == StartPhase.Error, "LiveFeedback cách điện 30kΩ -> orchestrator Error");
 
+    // === P1: song song kênh (Parallel) ===
+    var pgr = new ParallelGroup(1, 2, 3);
+    CHK(pgr.Count == 3 && Math.Abs(pgr.PerChannelCurrent(150) - 50) < 1e-9, "ParallelGroup gộp 3 kênh, chia dòng 150->50/kênh");
+    var pmg = new ParallelManager(); pmg.Parallel(1, 2);
+    CHK(pmg.InUse(1) && pmg.InUse(2) && pmg.GroupOf(2)?.Master == 1, "ParallelManager tạo nhóm + tra kênh");
+    bool pxThrow = false; try { pmg.Parallel(2, 3); } catch (InvalidOperationException) { pxThrow = true; }
+    CHK(pxThrow, "ParallelManager chặn kênh đã thuộc nhóm khác");
+    CHK(pmg.UnParallel(1) && !pmg.InUse(2), "ParallelManager UnParallel gỡ nhóm");
+    bool pvThrow = false; try { _ = new ParallelGroup(1, 1); } catch (ArgumentException) { pvThrow = true; }
+    CHK(pvThrow, "ParallelGroup chặn master nằm trong slave");
+    var pwire = ParallelWire.Cmd(new ParallelGroup(1, 2, 3), true);
+    CHK(pwire.Length == 9 && pwire[0] == 1 && pwire[2] == 2 && pwire[^1] == 1, "ParallelWire.Cmd layout [master][count][slaves][on]");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";
