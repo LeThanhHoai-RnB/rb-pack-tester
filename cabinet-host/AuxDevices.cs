@@ -62,4 +62,41 @@ public sealed class LiveFeedback : ICabinetFeedback
     public int HvSts { get; set; }
     public double PackVolt { get; set; }
     public double InsulationKohm => _insul.ReadKohm();   // đọc trực tiếp từ máy đo
+
+    /// <summary>B4: bóc realtime TỦ (0x1001 áp kênh + 0x1004 có pack) -> BmsOnline + PackVolt.
+    /// buf = buffer realtime (UDP 10000 hoặc ReadLargeGdb). channel 1-based.</summary>
+    public void UpdateRealtime(byte[] buf, int channel)
+    {
+        var msgs = SxRealtime.Scan(buf).ToList();
+        var ch = msgs.Where(m => m.Cmd == 0x1001).SelectMany(SxRealtime.Decode1001).LastOrDefault(c => c.Ch == channel);
+        if (ch != null) PackVolt = ch.V;                       // OCV/áp kênh
+        var bms = msgs.LastOrDefault(m => m.Cmd == 0x1004);
+        if (bms != null) BmsOnline = !SxRealtime.BmsNoPack(bms);   // 0x1004 thoát -1 (có cell) = BMS online
+    }
+
+    /// <summary>B4: giải mã tín hiệu BMS từ khung CAN đọc về (CANET) qua DBC khách -> HvilOk/SysSts/HvSts.
+    /// Tên tín hiệu lấy từ pack-profile (CLEAN-ROOM, không nhúng). frames = (id,data) từ CanetTcp.ReadFrames.</summary>
+    public void UpdateFromBms(Dbc dbc, IEnumerable<(uint id, byte[] data)> frames, BmsFeedbackMap map)
+    {
+        foreach (var (id, data) in frames)
+        {
+            var m = dbc.Messages.FirstOrDefault(x => x.Id == id); if (m == null) continue;
+            foreach (var s in m.Signals)
+            {
+                double v = SignalCodec.UnpackPhys(s, data);
+                if (s.Name == map.HvilSignal) HvilOk = Math.Abs(v - map.HvilOkValue) < 0.5;
+                else if (s.Name == map.SysStsSignal) SysSts = (int)Math.Round(v);
+                else if (s.Name == map.HvStsSignal) HvSts = (int)Math.Round(v);
+            }
+        }
+    }
+}
+
+/// <summary>Ánh xạ tín hiệu BMS (DBC) -> field phản hồi orchestrator. Tên từ pack-profile (CLEAN-ROOM).</summary>
+public sealed class BmsFeedbackMap
+{
+    public string? HvilSignal;      // vd BMS_HVIL_STS (0=Closed=OK)
+    public string? SysStsSignal;    // vd BMS_Sys_STS (≥1 sẵn sàng)
+    public string? HvStsSignal;     // vd BMS_HV_Sts (2=HV ON)
+    public double HvilOkValue = 0;  // giá trị HVIL coi là OK (0 = Closed)
 }

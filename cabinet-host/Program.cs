@@ -639,6 +639,22 @@ static int SelfTest(bool verbose = false)
     CHK(a4orch.Phase == StartPhase.HvOn && a4can.Sent.Any(f => f.Id == 512 && f.Data.Length > 0 && f.Data[0] == 1),
         "A4: HvReq=1 set vào khung VCU (0x200) bơm qua CAN");
 
+    // 52. B4: LiveFeedback bóc realtime THẬT (0x1004 online + 0x1001 áp) + giải mã BMS CAN (HVIL/Sys/HV)
+    var lfb = new LiveFeedback(new MockInsulationMeter(100));
+    lfb.UpdateRealtime(Frame(8, 1, 1, 1, new byte[] { 0x04, 0x10 }.Concat(BitConverter.GetBytes(3.65)).ToArray()), 1);
+    CHK(lfb.BmsOnline, "B4: 0x1004 có cell (3.65) -> BmsOnline=true (thoát -1)");
+    lfb.UpdateRealtime(Frame(8, 2, 1, 1, new byte[] { 0x04, 0x10 }.Concat(BitConverter.GetBytes(-1.0)).ToArray()), 1);
+    CHK(!lfb.BmsOnline, "B4: 0x1004 cell=-1 -> BmsOnline=false (không pack)");
+    var rt1001 = new byte[258]; rt1001[0] = 0x01; rt1001[1] = 0x10; rt1001[2] = 1;   // cmd 0x1001 + n=1
+    BitConverter.GetBytes((short)1).CopyTo(rt1001, 4);                                 // Ch=1 @o+0
+    BitConverter.GetBytes(368.0).CopyTo(rt1001, 50);                                   // V @o+46
+    lfb.UpdateRealtime(Frame(8, 3, 1, 1, rt1001), 1);
+    CHK(Math.Abs(lfb.PackVolt - 368) < 0.5, "B4: 0x1001 kênh 1 -> PackVolt=368V");
+    var bdbc = Dbc.Parse("BO_ 533 BmsSt: 8 BMS\n SG_ Hvil : 0|2@1+ (1,0) [0|3] \"\" VCU\n SG_ Sys : 8|4@1+ (1,0) [0|15] \"\" VCU\n SG_ Hv : 16|4@1+ (1,0) [0|15] \"\" VCU\n");
+    var bmap = new BmsFeedbackMap { HvilSignal = "Hvil", SysStsSignal = "Sys", HvStsSignal = "Hv", HvilOkValue = 0 };
+    lfb.UpdateFromBms(bdbc, new (uint, byte[])[] { (533u, new byte[] { 0x00, 0x01, 0x02, 0, 0, 0, 0, 0 }) }, bmap);
+    CHK(lfb.HvilOk && lfb.SysSts == 1 && lfb.HvSts == 2, "B4: giải mã BMS CAN -> HvilOk + SysSts=1 + HvSts=2");
+
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
     var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
     CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");
