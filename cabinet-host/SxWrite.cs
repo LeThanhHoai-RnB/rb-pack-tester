@@ -122,21 +122,27 @@ public static class SxWrite
     //    *** CHỜ R06 ***: Cutoff SOC = Cell cutoff 0x00040000|sub (number=dbc/valueType=box/value=index) — sub nào=SOC chưa chốt.
     private static int StepNameCode(TestStep s) => s.Mode switch
     {
-        StepMode.CC => s.Current >= 0 ? 1 : 5,   // 1=CC nạp · 5=CC xả
+        StepMode.CC => s.Current >= 0 ? 1 : 5,   // 1=CC nạp · 5=CC xả (FACT R04)
         StepMode.CV => 2, StepMode.CP => 3, StepMode.CR => 4, StepMode.CCCV => 14, StepMode.Rest => 10,
+        // P1 — mã CHƯA CHỐT (chờ R0x/capture): tạm ánh xạ theo base gần nhất.
+        StepMode.Pulse => s.Current >= 0 ? 1 : 5, StepMode.Dcir => s.Current >= 0 ? 1 : 5,
+        StepMode.PackCccv => 14, StepMode.Cpcv => 2,
         _ => 10,                                  // Loop: tủ lặp qua cyclenum — tạm REST (TODO R05)
     };
     private static (int type, double? val) StepParamOf(TestStep s) => s.Mode switch
     {
-        StepMode.CC or StepMode.CCCV => (8, Math.Abs(s.Current)),  // 8=充电电流 (INF R04)
-        StepMode.CV => (7, s.Voltage), StepMode.CP => (4, s.Power), _ => (0, null),
+        StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (8, Math.Abs(s.Current)),  // 8=充电电流 (INF R04)
+        StepMode.CV or StepMode.Cpcv => (7, s.Voltage), StepMode.CP => (4, s.Power), _ => (0, null),
     };
     private static int CutoffTypeCode(CutoffType t) => t switch
     {
-        CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3,
+        CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3,   // FACT R04
         CutoffType.Capacity => 4, CutoffType.CellVMax or CutoffType.CellVMin => 10,
-        CutoffType.Soc => 0x00040001,     // SOC = Cell/DBC cutoff high16=4, sub=1 (XÁC MINH test.flow: tín hiệu BMS_SocActual_EST msg 0x215). dbc/box/index điền từ DBC lúc chạy (chờ chốt wire-layout).
-        CutoffType.Temp => 12, _ => 1,
+        CutoffType.Soc => 0x00040001,     // SOC = Cell/DBC cutoff high16=4, sub=1 (XÁC MINH test.flow: BMS_SocActual_EST 0x215). dbc/box/index chờ wire-layout.
+        CutoffType.Temp => 12,
+        // P1 — mã CHƯA CHỐT (chờ R0x/capture): năng lượng/công suất/−ΔV/nội trở.
+        CutoffType.Energy => 5, CutoffType.Power => 6, CutoffType.DeltaVNeg => 7, CutoffType.Dcir => 8,
+        _ => 1,
     };
     private static double CutoffWire(Cutoff c) => c.Type == CutoffType.Time ? c.Value * 1000.0 : c.Value;   // Time: s->ms
 

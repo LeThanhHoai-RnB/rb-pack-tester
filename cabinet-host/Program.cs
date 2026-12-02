@@ -291,6 +291,21 @@ static int SelfTest(bool verbose = false)
     CHK(p0exec.Ctl("pause", 1, 0).ok && p0wwr.Count((ushort)SxCmd.Pause) == 1, "WMS Ctl pause -> 0x0303");
     CHK(!p0exec.Ctl("pause", 2, 0).ok, "WMS Ctl kênh không có phiên -> false");
 
+    // === P1: cutoff mới (energy/power/−ΔV/DCIR) — logic engine ===
+    CHK(new Cutoff { Type = CutoffType.Energy, Cmp = Cmp.Ge, Value = 40 }.Met(new StepMeas { EnergyWh = 50 }), "cutoff Energy ≥ ngưỡng");
+    CHK(new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 }.Met(new StepMeas { V = 400, I = 52 }), "cutoff Power |V*I| ≥");
+    CHK(new Cutoff { Type = CutoffType.DeltaVNeg, Cmp = Cmp.Ge, Value = 0.03 }.Met(new StepMeas { DvNeg = 0.05 }), "cutoff −ΔV ≥");
+    CHK(new Cutoff { Type = CutoffType.Dcir, Cmp = Cmp.Le, Value = 100 }.Met(new StepMeas { Dcir = 80 }), "cutoff DCIR ≤");
+    var p1f = TestFlow.Parse("{\"steps\":[{\"name\":\"CC\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Energy\",\"cmp\":\"Ge\",\"value\":40,\"action\":\"Stop\"}]}]}");
+    var p1r = new FlowRunner(p1f); p1r.Start(0); p1r.Tick(new StepMeas { EnergyWh = 50 }, 1000);
+    CHK(p1r.State == FlowState.Complete, "FlowRunner cắt theo Energy -> Complete");
+
+    // === P1: step mode mới encode 0x0202 (mã CHƯA CHỐT) ===
+    var p1step = SxWrite.AddStep("G", 0, new List<TestStep> { new() { Name = "Pulse", Mode = StepMode.Pulse, Current = 52,
+        Cutoffs = { new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 } } } });
+    CHK(p1step[60] == 1 && BitConverter.ToInt32(p1step, 65) == 8, "0x0202 Pulse -> stepname 1 + param 8 (CHƯA CHỐT)");
+    CHK(BitConverter.ToInt32(p1step, 134) == 6, "0x0202 cutoff Power -> code 6 (CHƯA CHỐT)");
+
     // 20. PackProfile parse + limits -> StartConfig + Apply(dbc,sim)
     var pj = "{\"model\":\"Example\",\"frameGuard\":\"none\",\"limits\":{\"ocvBefore\":{\"min\":356,\"max\":380},\"chargeCurrentA\":52,\"status\":\"pending\"},"
            + "\"signals\":[{\"msg\":\"TestMsg\",\"sig\":\"Current\",\"value\":0}],\"pump\":[{\"msg\":\"TestMsg\",\"cycleMs\":50}]}";

@@ -9,10 +9,11 @@ using System.Text.Json.Serialization;
 namespace RbCabinetHost;
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
-public enum StepMode { Rest, CC, CV, CP, CR, CCCV, Loop }
+public enum StepMode { Rest, CC, CV, CP, CR, CCCV, Loop, Pulse, Dcir, PackCccv, Cpcv }   // P1: thêm Pulse/DCIR/Pack CC-CV/CP-CV
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
-public enum CutoffType { Time, Voltage, Current, Capacity, Soc, Temp, CellVMax, CellVMin }
+public enum CutoffType { Time, Voltage, Current, Capacity, Soc, Temp, CellVMax, CellVMin,
+                         Energy, Power, DeltaVNeg, Dcir }   // P1: năng lượng/công suất/−ΔV/nội trở
 
 [JsonConverter(typeof(JsonStringEnumConverter))]
 public enum Cmp { Ge, Le }
@@ -24,6 +25,7 @@ public enum CutoffAction { Next, Stop, JumpTo }
 public struct StepMeas
 {
     public double V, I, T, CapacityAh, Soc, CellVMax, CellVMin;
+    public double EnergyWh, DvNeg, Dcir;   // P1: năng lượng tích luỹ (Wh), −ΔV (V tụt khỏi đỉnh), nội trở (mΩ)
     public long StepMs;
 }
 
@@ -47,6 +49,10 @@ public sealed class Cutoff
             CutoffType.Temp => m.T,
             CutoffType.CellVMax => m.CellVMax,
             CutoffType.CellVMin => m.CellVMin,
+            CutoffType.Energy => m.EnergyWh,
+            CutoffType.Power => Math.Abs(m.V * m.I),
+            CutoffType.DeltaVNeg => m.DvNeg,          // V tụt khỏi đỉnh (dương) — cắt sạc khi ≥ ngưỡng
+            CutoffType.Dcir => m.Dcir,
             _ => 0,
         };
         return Cmp == Cmp.Ge ? x >= Value : x <= Value;
@@ -129,8 +135,8 @@ public sealed class FlowRunner
         var s = Current;
         return s?.Mode switch
         {
-            StepMode.CC or StepMode.CCCV => (s.Mode, s.Current),
-            StepMode.CV => (s.Mode, s.Voltage),
+            StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (s.Mode, s.Current),
+            StepMode.CV or StepMode.Cpcv => (s.Mode, s.Voltage),
             StepMode.CP => (s.Mode, s.Power),
             _ => (s?.Mode ?? StepMode.Rest, 0),
         };
