@@ -392,6 +392,16 @@ static int SelfTest()
     CHK(Math.Abs(dp2.Soc) < 0.01, "DynamicPack xả -> SOC giảm về 0");
     CHK(Math.Abs(dp.CellV - dp.PackV / 112) < 1e-9, "DynamicPack cellV = packV/cells");
 
+    // 45. SxWrite.AddStep (0x0202) encode từ flow — mã R04 (stepname/cutoff/StepParam)
+    var astep = SxWrite.AddStep("G", 0, new List<TestStep> {
+        new() { Name = "Charge", Mode = StepMode.CC, Current = 52,
+                Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Cmp = Cmp.Ge, Value = 390 } } } });
+    CHK(astep[0] == (byte)'G' && BitConverter.ToInt32(astep, 48) == 1, "0x0202 header (guid+count)");
+    CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 65) == 8 && BitConverter.ToDouble(astep, 77) == 52,
+        "0x0202 step: stepname=1(CC) + StepParam type=8 value=52");
+    CHK(astep[133] == 1 && BitConverter.ToInt32(astep, 134) == 2 && astep[138] == 0 && BitConverter.ToDouble(astep, 160) == 390,
+        "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390");
+
     // 41. Report (A5) + 42 DbcDiff (B3) + 43 Anomaly (D5) + 44 Crc variants (B2)
     var arep = Report.Acceptance(new RunRecord { Id = "r1", Model = "VF3 CKD", Channel = 1 }, new PassFailResult { Pass = true, Reasons = { "đạt" } }, 10);
     CHK(arep.Contains("PASS") && arep.Contains("VF3 CKD"), "Report nghiệm thu PASS");

@@ -88,6 +88,51 @@ public static class SxWrite
         return p;
     }
 
+    // ── 0x0202 addStep — encode bước từ flow. Cấu trúc R03 + MÃ R04 (stepname/cutoff type/cmp).
+    //    *** CHỜ R05 ***: mã Cutoff SOC (nhóm Cell high16=4), StepParam.type chính xác, cmp nibble — đánh dấu INF.
+    private static int StepNameCode(TestStep s) => s.Mode switch
+    {
+        StepMode.CC => s.Current >= 0 ? 1 : 5,   // 1=CC nạp · 5=CC xả
+        StepMode.CV => 2, StepMode.CP => 3, StepMode.CR => 4, StepMode.CCCV => 14, StepMode.Rest => 10,
+        _ => 10,                                  // Loop: tủ lặp qua cyclenum — tạm REST (TODO R05)
+    };
+    private static (int type, double? val) StepParamOf(TestStep s) => s.Mode switch
+    {
+        StepMode.CC or StepMode.CCCV => (8, Math.Abs(s.Current)),  // 8=充电电流 (INF R04)
+        StepMode.CV => (7, s.Voltage), StepMode.CP => (4, s.Power), _ => (0, null),
+    };
+    private static int CutoffTypeCode(CutoffType t) => t switch
+    {
+        CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3,
+        CutoffType.Capacity => 4, CutoffType.CellVMax or CutoffType.CellVMin => 10,
+        CutoffType.Soc => 0x00040000,     // *** CHỜ R05 ***: SOC = nhóm Cell high16=4 (tạm)
+        CutoffType.Temp => 12, _ => 1,
+    };
+    private static double CutoffWire(Cutoff c) => c.Type == CutoffType.Time ? c.Value * 1000.0 : c.Value;   // Time: s->ms
+
+    public static byte[] AddStep(string flowGuid, int flowNameCode, List<TestStep> steps)
+    {
+        var p = new List<byte>();
+        void I32(int v) { p.Add((byte)v); p.Add((byte)(v >> 8)); p.Add((byte)(v >> 16)); p.Add((byte)(v >> 24)); }
+        void F64(double v) => p.AddRange(BitConverter.GetBytes(v));
+        void AsciiN(string s, int n) { var b = Encoding.ASCII.GetBytes(s); for (int i = 0; i < n; i++) p.Add(i < b.Length ? b[i] : (byte)0); }
+        void Param(int type, double? val) { I32(val.HasValue ? 1 : 0); I32(type); F64(1.0); if (val.HasValue) F64(val.Value); }
+
+        AsciiN(flowGuid, 40); I32(1); I32(flowNameCode); I32(steps.Count);     // header
+        int idx = 1;
+        foreach (var s in steps)
+        {
+            I32(idx++); I32(0); p.Add((byte)StepNameCode(s));                   // stepnum, reserved, stepname
+            var (ptype, pval) = StepParamOf(s); Param(ptype, pval);            // StepParam1
+            for (int k = 0; k < 3; k++) Param(0, null);                        // StepParam2-4 rỗng
+            p.Add((byte)s.Cutoffs.Count);
+            foreach (var c in s.Cutoffs)
+            { I32(CutoffTypeCode(c.Type)); p.Add((byte)(c.Cmp == Cmp.Le ? 1 : 0)); p.Add((byte)c.JumpTo); I32(0); I32(1); I32(0); F64(1.0); F64(CutoffWire(c)); }
+            I32(0); p.Add(0); I32(0);                                          // cyclenum, recordcondnum, ext.count
+        }
+        return p.ToArray();
+    }
+
     // ── 0x050B DrycontactCmd (relay BMS+/KL15) — framing CHƯA CHỐT (DrycontactID chờ Instructions.ins).
     //    Tạm: [channel short@0][id short@2][state byte@4]. *** ĐỐI CHIẾU RIG ***
     public static byte[] Drycontact(short channel, short id, bool on)
