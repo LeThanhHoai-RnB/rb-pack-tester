@@ -1023,6 +1023,29 @@ static int VictorCrash(string ip, int secs)
     return 0;
 }
 
+// Chẩn đoán CANET forward: nghe RAW + dump hex. Dùng khi có pack để biết CANET có đẩy khung về client không
+// và framing thật (so với giả định 14B ZLG). Chỉ đọc — không cấp điện, không bơm.
+static int CanetListen(string ip, int port, int secs)
+{
+    Console.WriteLine($"[canet-listen] {ip}:{port} — nghe RAW {secs}s (chỉ đọc). Dump hex byte nhận.");
+    using var c = new System.Net.Sockets.TcpClient();
+    try { if (!c.ConnectAsync(ip, port).Wait(2000)) { Console.WriteLine("  KHÔNG nối (timeout) — cổng đóng / client-mode / đã có client giữ?"); return 1; } }
+    catch (Exception ex) { Console.WriteLine($"  KHÔNG nối: {ex.Message}"); return 1; }
+    c.ReceiveTimeout = 500; var ns = c.GetStream(); var tmp = new byte[4096];
+    long t0 = Environment.TickCount64, total = 0; int f14 = 0;
+    while (Environment.TickCount64 - t0 < secs * 1000L)
+    {
+        int n; try { n = ns.Read(tmp, 0, tmp.Length); } catch { continue; }   // timeout -> thử tiếp
+        if (n <= 0) continue;
+        total += n; f14 += n / 14;
+        Console.WriteLine($"  +{n}B: {BitConverter.ToString(tmp, 0, Math.Min(n, 56))}{(n > 56 ? "…" : "")}");
+    }
+    Console.WriteLine(total == 0
+        ? $"  TỔNG 0 byte -> CANET KHÔNG đẩy gì về client (mode TX-only / bitrate lệch / bus im). So với ZCANPRO 500k."
+        : $"  TỔNG {total} byte (~{f14} khung nếu 14B). Kiểm framing so khối 14B ZLG [info|ch|id4|data8].");
+    return 0;
+}
+
 static void PrintDecoded(List<SxMessage> msgs)
 {
     foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
@@ -1480,6 +1503,7 @@ if (a.Contains("--rig-wake"))
     return RigWake(ch, IntArg(a, "--secs", 8));
 }
 if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10));
+if (a.Contains("--canet-listen")) return CanetListen(ArgVal(a, "--canet-listen") ?? "10.227.234.5", IntArg(a, "--port", 4001), IntArg(a, "--secs", 10));
 if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
 if (a.Contains("--license-genkey") || a.Contains("--license-sign") || a.Contains("--license-check")) return LicenseCli(a);
 if (a.Contains("--auth-hash")) return AuthHash(a);
