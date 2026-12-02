@@ -36,6 +36,7 @@ public sealed class Cutoff
     public double Value { get; set; }
     public CutoffAction Action { get; set; } = CutoffAction.Next;
     public int JumpTo { get; set; }           // chỉ dùng khi Action=JumpTo
+    public int SignalKey { get; set; }        // cắt theo tín hiệu BMS (Soc): khoá tín hiệu trong bảng DBC của tủ; 0 = RB tự cắt trên PC
 
     public bool Met(in StepMeas m)
     {

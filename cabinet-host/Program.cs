@@ -252,7 +252,11 @@ static int SelfTest(bool verbose = false)
     var p0op = SxWrite.ChannelOp(2, 7);
     CHK(p0op.Length == 4 && p0op[0] == 2 && p0op[2] == 7, "ChannelOp layout [ch=2][arg=7]");
     var p0bc = SxWrite.SetBarcode(1, "VF3ABC");
-    CHK(p0bc.Length == 36 && BitConverter.ToInt32(p0bc, 0) == 1 && p0bc[4] == (byte)'V', "SetBarcode(0x0401) layout [ch][barcode]");
+    CHK(p0bc.Length == 132 && BitConverter.ToInt16(p0bc, 0) == 1 && BitConverter.ToInt16(p0bc, 2) == 1 && p0bc[4] == (byte)'V' && p0bc[10] == 0,
+        "SetBarcode(0x0401) layout [chNumber i16][chId i16][barcode 128]");
+    var p0dc = SxWrite.Drycontact(3, 7, true);
+    CHK(p0dc.Length == 10 && BitConverter.ToInt16(p0dc, 0) == 1 && BitConverter.ToInt16(p0dc, 2) == 3 && BitConverter.ToInt16(p0dc, 4) == 7 && BitConverter.ToInt32(p0dc, 6) == 1,
+        "Drycontact(0x050B) layout [chNumber][chMap][id i16][action i32] = 10 byte");
     var p0g2 = new SafetyGuard(new MockEstop(true));   // chưa Arm -> chặn
     var p0wr2 = new MockWriter(); var p0cc2 = new ChannelControl(new GuardedWriter(p0wr2, p0g2));
     bool p0blk = false; try { p0cc2.Pause(1); } catch (SafetyBlockedException) { p0blk = true; }
@@ -303,7 +307,7 @@ static int SelfTest(bool verbose = false)
     // === P1: step mode mới encode 0x0202 (mã CHƯA CHỐT) ===
     var p1step = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "Pulse", Mode = StepMode.Pulse, Current = 52,
         Cutoffs = { new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 } } } });
-    CHK(p1step[60] == 10 && BitConverter.ToInt32(p1step, 65) == 8 && BitConverter.ToDouble(p1step, 77) == 52, "0x0202 Pulse -> stepname=10 + param type=8 value=52");
+    CHK(p1step[60] == 10 && BitConverter.ToInt32(p1step, 65) == 0 && BitConverter.ToDouble(p1step, 69) == 1.0 && BitConverter.ToDouble(p1step, 77) == 52, "0x0202 Pulse -> stepname=10 + param type=0 radio=1 value=52");
     CHK(p1step[133] == 0, "0x0202 cutoff Power (PC-only) -> KHÔNG nạp tủ (cond.number=0, sau 4 param)");
 
     // === P1: thiết bị phụ (đo cách điện / buồng nhiệt) + LiveFeedback ===
@@ -562,8 +566,21 @@ static int SelfTest(bool verbose = false)
         "0x0202 header StepCount/startId/StepLen=1");
     CHK(BitConverter.ToInt32(astep, 52) == 1 && BitConverter.ToInt32(astep, 56) == 117,
         "0x0202 step: stepId=1 + bodyLen=117 (4 param)");
-    CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 65) == 8 && BitConverter.ToDouble(astep, 77) == 52,
-        "0x0202 step: stepname=1(CC) + StepParam type=8 value=52");
+    CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 61) == 1 && BitConverter.ToInt32(astep, 65) == 0 && BitConverter.ToDouble(astep, 69) == 1.0 && BitConverter.ToDouble(astep, 77) == 52,
+        "0x0202 step: stepname=1(CC) + StepParam len=1 type=0 radio=1.0 value=52 (khớp file quy trình thật)");
+    // Cắt SOC theo tín hiệu BMS: đúng giá trị của file quy trình thật (khoá 135173, ">= 40", "hoặc", bước kế)
+    var socStep = SxWrite.AddStep("G", 1, new List<TestStep> {
+        new() { Name = "Charge", Mode = StepMode.CC, Current = 52,
+                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40, SignalKey = 135173 } } } });
+    CHK(socStep[133] == 1 && BitConverter.ToInt32(socStep, 134) == 0x21005 && socStep[138] == 0x13 && socStep[139] == 0 && BitConverter.ToInt32(socStep, 140) == 0
+        && BitConverter.ToInt32(socStep, 144) == 1 && BitConverter.ToInt32(socStep, 148) == 0 && BitConverter.ToDouble(socStep, 152) == 1.0 && BitConverter.ToDouble(socStep, 160) == 40,
+        "0x0202 cắt SOC: cutType=khoá tín hiệu 0x21005, optType=0x13, value{1,0,1.0,40}");
+    var socLe = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "Dis", Mode = StepMode.CC, Current = -52,
+                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Le, Value = 38, SignalKey = 135173 } } } });
+    CHK(socLe[138] == 0x14, "0x0202 cắt SOC '<=' -> optType=0x14");
+    var socNoKey = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "C", Mode = StepMode.CC, Current = 52,
+                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 31 } } } });
+    CHK(socNoKey[133] == 0, "0x0202 cắt SOC chưa có khoá tín hiệu -> KHÔNG nạp tủ (RB tự cắt PC-side)");
     CHK(astep[133] == 1 && BitConverter.ToInt32(astep, 134) == 2 && astep[138] == 0 && BitConverter.ToDouble(astep, 160) == 390,
         "0x0202 cutoff: type=2(Voltage) cmp=0(≥) value=390 (sau 4 param)");
 

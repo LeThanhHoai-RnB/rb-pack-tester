@@ -76,10 +76,10 @@ public static class SxWrite
 
     // ── 0x0401 setBatBarcode — gán mã vạch pin cho kênh. Payload tạm: [channel int@0][barcode ascii[32]@4]. *** CHƯA CHỐT ***
     public static byte[] SetBarcode(int channel, string barcode)
-    {
-        var p = new byte[4 + 32];
-        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(0, 4), channel);
-        Ascii(barcode, p, 4, 32);
+    {   // channelNumber(i16) + N × { chId(i16) + barcode[128] } — tủ nói định dạng Haosen (128 byte), không phải 32 byte của Sinexcel.
+        var p = new byte[2 + 2 + 128];
+        BinaryPrimitives.WriteInt16LittleEndian(p, 1); BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2), (short)channel);
+        Ascii(barcode, p, 4, 128);
         return p;
     }
 
@@ -144,16 +144,16 @@ public static class SxWrite
             _ => 11,
         };
     }
-    // type = StepValueUnit.type: 8=充电电流 (verify R04). LƯU Ý Haosen: (type&1)==1 → value ghi (long).
-    //   RB giữ GHI double cho mọi type (CC type=8 chẵn → double, ĐÃ XÁC MINH). type lẻ (CV=7) chờ capture rig
-    //   để chốt long/scaling; hiện ghi double (không cắt cụt). CV/CP type là INF, chưa verify.
+    // StepValueUnit tham số bước: Haosen dựng từ chuỗi STEPPARAM bằng len=1, type=0, radio=1.0, value f64
+    //   (đối chiếu file quy trình thật: bước CC sạc có STEPPARAM1 = "52" -> 52.0 A). type=1 (ghi i64) chỉ dùng cho
+    //   bước tham số-biến (VALUEPARAM) — RB không dùng. Slot 1..3 (áp CV của CCCV…) CHƯA có mẫu thật -> để rỗng.
     private static (int type, double? val) StepParamOf(TestStep s) => s.Mode switch
     {
-        StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (8, Math.Abs(s.Current)),
-        StepMode.CV or StepMode.Cpcv => (7, s.Voltage), StepMode.CP => (4, s.Power), _ => (0, null),
+        StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (0, Math.Abs(s.Current)),
+        StepMode.CV or StepMode.Cpcv => (0, s.Voltage), StepMode.CP => (0, s.Power), _ => (0, null),
     };
     /// <summary>cutType wire (CutTypes). Trả null = cutoff CHỈ đánh giá PC-side (tủ không có loại này) → không nạp tủ.</summary>
-    private static int? CutoffTypeCode(CutoffType t) => t switch
+    private static int? CutoffTypeCode(Cutoff c) => c.Type switch
     {
         CutoffType.Time => 1, CutoffType.Voltage => 2, CutoffType.Current => 3, CutoffType.Capacity => 4,
         CutoffType.Energy => 5,                            // CutTypeENG
@@ -161,7 +161,9 @@ public static class SxWrite
         CutoffType.CellVMax => 18,                         // SỬA: cũ 10 (CutTypeSMV)
         CutoffType.CellVMin => 19,                         // SỬA: cũ 10 (CutTypeSNV)
         CutoffType.DeltaVNeg => 10,                        // SỬA: cũ 7 (CutTypeDeltaV)
-        CutoffType.Soc => 0x00040001,                      // SOC: composite (high16=4) — chờ capture 0x0202 thật để chốt sub/box/index.
+        // SOC/tín hiệu BMS: cutType = KHOÁ TÍN HIỆU của bảng DBC đã nạp vào tủ (file thật: tín hiệu SOC -> 135173 = 0x21005).
+        //   Khoá phụ thuộc bảng DBC của trạm nên lấy từ cấu hình (Cutoff.SignalKey). Chưa có khoá -> RB tự cắt PC-side.
+        CutoffType.Soc => c.SignalKey != 0 ? c.SignalKey : null,
         CutoffType.Power or CutoffType.Dcir => null,       // tủ không có CutType Power/DCIR → RB tự cắt PC-side.
         _ => 1,
     };
@@ -186,13 +188,16 @@ public static class SxWrite
             body.Add(StepNameCode(s));
             var (ptype, pval) = StepParamOf(s);
             Param(ptype, pval); Param(0, null); Param(0, null); Param(0, null);   // ĐÚNG 4 StepValueUnit (slot0 chính + 3 rỗng) — đường gửi dùng new[4]
-            var cuts = s.Cutoffs.Where(c => CutoffTypeCode(c.Type) is not null).ToList();   // bỏ cutoff PC-only
+            var cuts = s.Cutoffs.Where(c => CutoffTypeCode(c) is not null).ToList();   // bỏ cutoff PC-only
             body.Add((byte)cuts.Count);
             foreach (var c in cuts)
             {
                 byte jumpTpye = c.Action switch { CutoffAction.Stop => 1, CutoffAction.JumpTo => 3, _ => 0 };  // Next0/Stop1/Goto3
                 int cutStepId = c.Action == CutoffAction.JumpTo ? c.JumpTo : 0;                               // đích goto
-                I32(CutoffTypeCode(c.Type)!.Value); body.Add((byte)(c.Cmp == Cmp.Le ? 1 : 0)); body.Add(jumpTpye);
+                // optType: cắt thường (thời gian/áp/dòng/dung lượng) Haosen để 0 — tủ tự suy chiều theo loại bước.
+                //   Cắt theo tín hiệu BMS: nibble thấp = phép so (3 ">=", 4 "<="), nibble cao = logic (1 "hoặc").
+                byte optType = c.Type == CutoffType.Soc ? (byte)(0x10 | (c.Cmp == Cmp.Le ? 4 : 3)) : (byte)0;
+                I32(CutoffTypeCode(c)!.Value); body.Add(optType); body.Add(jumpTpye);
                 I32(cutStepId); I32(1); I32(0); F64(1.0); F64(CutoffWire(c));   // value{len=1,type=0→double,radio=1.0,val}
             }
             I32(0); body.Add(0); I32(0);                                       // cycNumber, records.number, advCount
@@ -201,10 +206,15 @@ public static class SxWrite
         return outp.ToArray();
     }
 
-    // ── 0x050B DrycontactCmd (relay BMS+/KL15) — framing CHƯA CHỐT (DrycontactID chờ Instructions.ins).
-    //    Tạm: [channel short@0][id short@2][state byte@4]. *** ĐỐI CHIẾU RIG ***
+    // ── 0x050B DrycontactCmd: chNumber(i16) + chMap[i16×N] + DrycontactID(i16) + Action(i32) (theo bộ đóng gói Haosen).
+    //    Ý nghĩa DrycontactID / Action CHƯA đối chiếu trên tủ thật.
     public static byte[] Drycontact(short channel, short id, bool on)
-    { var p = new byte[5]; BinaryPrimitives.WriteInt16LittleEndian(p, channel); BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2), id); p[4] = (byte)(on ? 1 : 0); return p; }
+    {
+        var p = new byte[2 + 2 + 2 + 4];
+        BinaryPrimitives.WriteInt16LittleEndian(p, 1); BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2), channel);
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(4), id); BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(6), on ? 1 : 0);
+        return p;
+    }
 }
 
 /// <summary>Transport GHI tới tủ — mọi phát qua SafetyGuard. Mock cho test; thật = SxTcp 10001.</summary>

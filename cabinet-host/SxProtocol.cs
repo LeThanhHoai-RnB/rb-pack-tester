@@ -20,7 +20,7 @@ public enum SxCmd : ushort
     GdbVersion      = 0x3020,
     GdbHistory      = 0x3101,
     GdbOpLog        = 0x3102,
-    GdbContinueMod  = 0x3019,
+    GdbDeviceCfg  = 0x3019,
     // --- GHI (CẤM ở P0) ---
     SetStepInfo     = 0x0201, // 🚫 ghi (giới hạn bảo vệ 1 bước)
     AddStep         = 0x0202, // 🚫 ghi (nạp recipe bước xuống tủ)
@@ -44,7 +44,7 @@ public static class SxReadable
     public static readonly SxCmd[] Gdb =
     {
         SxCmd.GdbVersion, SxCmd.GdbDcModule, SxCmd.GdbAcModule,
-        SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbContinueMod,
+        SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbDeviceCfg,
     };
     public static bool IsWrite(ushort cmd) =>
         cmd is 0x0201 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0308

@@ -199,13 +199,25 @@ public static class SxGdb
 /// <summary>Giải mã bitmask alarm MODULE (khác DcAlarm kênh). Bit từ interface_CAN/485 (SPEC-offset).</summary>
 public static class ModuleAlarm
 {
-    // DC 48-bit — chỉ đặt tên bit vận hành quan trọng; còn lại "DCbit{n}".
+    // DC 64-bit (bit b <-> mã D00(b+2) của tủ; bảng đầy đủ, áp dụng khi phiên bản giao thức < 10).
     private static readonly Dictionary<int, string> Dc = new()
     {
-        [0] = "母线过压", [1] = "母线欠压", [2] = "điện trở pin hở", [3] = "pin quá áp", [4] = "pin thiếu áp",
-        [5] = "pin quá dòng", [6] = "PIN CHƯA NỐI", [7] = "module quá nhiệt", [16] = "lỗi truyền thông hệ thống",
-        [17] = "khởi động thất bại", [19] = "E-STOP", [26] = "đảo cực dây áp", [29] = "kênh bất thường",
-        [30] = "sai ID dialcode", [43] = "chạm chéo kênh (串线)",
+        [0] = "bus quá áp", [1] = "bus thiếu áp", [2] = "relay pin hở mạch", [3] = "pin quá áp",
+        [4] = "pin thiếu áp", [5] = "pin quá dòng", [6] = "PIN CHƯA NỐI", [7] = "module quá nhiệt",
+        [8] = "BUS khởi động mềm lỗi", [9] = "lỗi truyền thông song song", [10] = "lỗi máy kề", [11] = "lỗi nguồn phụ",
+        [12] = "lỗi quạt", [13] = "relay BUS chập", [14] = "relay BUS hở", [15] = "relay pin chập",
+        [16] = "lỗi truyền thông hệ thống", [17] = "khởi động thất bại", [18] = "khởi tạo module lỗi", [19] = "E-STOP",
+        [20] = "cấu hình module sai", [21] = "bus quá dòng", [22] = "dây dòng đấu ngược", [23] = "dây dòng đứt",
+        [24] = "dòng 3 pha lệch", [25] = "cấu hình chế độ tuỳ biến lỗi", [26] = "dây áp đấu ngược", [27] = "cổng vào quá áp",
+        [28] = "cổng vào thiếu áp", [29] = "kênh bất thường", [30] = "sai ID dialcode", [31] = "biến áp quá nhiệt",
+        [32] = "cell quá áp", [33] = "cell thiếu áp", [34] = "bảo vệ quá nhiệt", [35] = "bảo vệ nhiệt thấp",
+        [36] = "dây áp đứt", [37] = "chưa nạp bootloader", [38] = "xu hướng áp pin bất thường", [39] = "dòng âm bất thường",
+        [40] = "lỗi không rõ", [41] = "chia sẻ kênh lỗi", [42] = "máy làm mát nước offline", [43] = "cảnh báo máy làm mát nước",
+        [44] = "cảnh báo buồng nhiệt", [45] = "lỗi không rõ", [46] = "thiết bị ngoại vi offline", [47] = "trạng thái luồng bất thường",
+        [48] = "lỗi bộ đồng xử lý", [49] = "đo giãn nở offline", [50] = "áp lực offline", [51] = "QUÁ HẠN KHỞI ĐỘNG BƯỚC",
+        [52] = "chạm chéo kênh (串线)", [53] = "cảnh báo tổng dung lượng", [54] = "bảo vệ áp dừng khẩn", [55] = "TIẾP ĐIỂM KHÔ HỞ",
+        [56] = "lỗi EPO", [57] = "buồng nhiệt/làm mát offline", [58] = "DBC OFFLINE", [59] = "ripple offline",
+        [60] = "hệ thống mất điện", [61] = "bộ đệm máy trung gian đầy", [62] = "mất kết nối tuần kiểm", [63] = "lỗi truyền thông thiết bị",
     };
     // AC 30-bit.
     private static readonly Dictionary<int, string> Ac = new()
