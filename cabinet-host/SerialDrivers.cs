@@ -16,7 +16,10 @@ public sealed class SerialEstop : IEstopSource, IDisposable
     private volatile bool _ok;
     private readonly Thread _poll;
     private volatile bool _run = true;
+    private readonly Random _rng = new();
     public string Name { get; }
+    /// <summary>true nếu phát hiện cổng đang bị loopback/echo (KHÔNG phải E-STOP thật) — luôn coi là KHÔNG an toàn.</summary>
+    public bool Loopback { get; private set; }
 
     public SerialEstop(string com = "COM5", int baud = 9600, byte[]? query = null)
     {
@@ -33,14 +36,23 @@ public sealed class SerialEstop : IEstopSource, IDisposable
     {
         while (_run)
         {
-            try { _sp.DiscardInBuffer(); _sp.Write(_query, 0, _query.Length);
-                  int b = _sp.ReadByte(); _ok = IsSafe(b); }      // có phản hồi hợp lệ = an toàn
-            catch { _ok = false; }                                // timeout/lỗi = MẤT (fail-safe)
+            try
+            {
+                // 1) đọc trạng thái E-STOP bằng query cấu hình
+                _sp.DiscardInBuffer(); _sp.Write(_query, 0, _query.Length);
+                int status = ReadOne();
+                // 2) DÒ LOOPBACK: phát 1 byte nonce ngẫu nhiên, nếu bị echo lại y hệt = cổng loopback (không phải E-STOP)
+                byte nonce = (byte)_rng.Next(1, 256);
+                _sp.DiscardInBuffer(); _sp.Write(new[] { nonce }, 0, 1);
+                int echo = ReadOne();
+                Loopback = EstopLogic.IsLoopback(nonce, echo);
+                _ok = EstopLogic.IsSafe(status, nonce, echo);     // loopback/mất/0 -> false (fail-safe)
+            }
+            catch { Loopback = false; _ok = false; }              // timeout/lỗi = MẤT (fail-safe)
             Thread.Sleep(50);
         }
     }
-    // *** ĐỐI CHIẾU RIG ***: byte/giá trị phản hồi báo "mạch E-STOP đóng". Tạm: khác 0 = an toàn.
-    private static bool IsSafe(int resp) => resp > 0;
+    private int ReadOne() { try { return _sp.ReadByte(); } catch { return -1; } }
 
     public void Dispose() { _run = false; try { _poll.Join(300); } catch { } _ok = false; _sp.Dispose(); }
 }
