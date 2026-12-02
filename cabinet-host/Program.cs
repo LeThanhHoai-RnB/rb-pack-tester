@@ -140,6 +140,24 @@ static int SelfTest()
     CHK(Math.Abs(SignalCodec.UnpackPhys(msg!.Sig("Current")!, pl)) < 0.05 && pl[2] == 5, "BmsSim encode Current=0A(raw4000)+Flag=5");
     CHK(sim.Register(new[] { ("TestMsg", 0) }) == 1 && pump2.Tick(0) == 1 && enc2.CountId(0x215) == 1, "BmsSim -> pump bơm 0x215");
 
+    // 16. Log 0x3101/3102 decode (dữ liệu tổng hợp)
+    byte[] LogPayload(ushort cmd, string text)
+    {
+        var t = Encoding.ASCII.GetBytes(text); var p = new byte[12 + t.Length];
+        p[0] = (byte)cmd; p[1] = (byte)(cmd >> 8); BitConverter.GetBytes((uint)t.Length).CopyTo(p, 6); t.CopyTo(p, 12); return p;
+    }
+    var hist = SxGdb.DecodeHistory(LogPayload(0x3101,
+        "[NEXT]\n0003\n\n\n[SIZE]\n0002\n\n\n[RECORD]\n0000/A/B/0/2026-01-01 00:00:00/-------------------/0\n0001/C/D/0/2026-01-01 00:01:00/2026-01-01 00:02:00/1\n"));
+    CHK(hist != null && hist.Next == 3 && hist.Size == 2 && hist.Records.Count == 2
+        && hist.Records[0].CodeA == "A" && hist.Records[0].Open && !hist.Records[1].Open && hist.Records[1].Flag == "1",
+        "0x3101 history decode (next/size/open/flag)");
+    var op = SxGdb.DecodeOpLog(LogPayload(0x3102,
+        "[NEXT]\n0001\n\n\n[SIZE]\n0001\n\n\n[RECORD]\n0000/2026-05-21 18:29:58/0060/MSG/065794/0000000000/0000000000\n"));
+    CHK(op != null && op.Next == 1 && op.Records.Count == 1 && op.Records[0].OpType == "0060"
+        && op.Records[0].OperateName == "MSG" && op.Records[0].ModuleNum == "065794"
+        && op.Records[0].ModifiedValue == "0000000000", "0x3102 oplog decode (type/name/module/value)");
+    CHK(SxGdb.DecodeHistory(LogPayload(0x3102, "[NEXT]\n0\n")) == null, "0x3101 từ chối payload sai cmd");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -281,6 +299,35 @@ static int P2Demo()
     return 0;
 }
 
+static int GdbHist(string path)
+{
+    if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
+    var rx = new System.Text.RegularExpressions.Regex(@"rx 0x(3101|3102) sn \d+ \d+ B ([0-9A-Fa-f]+)");
+    int hit = 0;
+    foreach (var line in File.ReadLines(path))
+    {
+        var m = rx.Match(line); if (!m.Success) continue;
+        hit++;
+        var pl = Convert.FromHexString(m.Groups[2].Value);
+        if (m.Groups[1].Value == "3101")
+        {
+            var g = SxGdb.DecodeHistory(pl); if (g == null) { Console.WriteLine("  0x3101: không bóc được"); continue; }
+            Console.WriteLine($"[0x3101 lịch sử] next={g.Next} size={g.Size} records={g.Records.Count}");
+            foreach (var r in g.Records.Take(3)) Console.WriteLine($"   #{r.Index} A={r.CodeA} B={r.CodeB} {r.Start} -> {(r.Open ? "(đang mở)" : r.End)} flag={r.Flag}");
+            var last = g.Records.LastOrDefault(); if (last != null) Console.WriteLine($"   ... #{last.Index} {last.Start} flag={last.Flag}");
+        }
+        else
+        {
+            var g = SxGdb.DecodeOpLog(pl); if (g == null) { Console.WriteLine("  0x3102: không bóc được"); continue; }
+            Console.WriteLine($"[0x3102 đổi tham số] next={g.Next} size={g.Size} records={g.Records.Count}  (OperateName=GB2312, hiện raw)");
+            foreach (var r in g.Records.Take(3)) Console.WriteLine($"   #{r.Index} {r.Time} type={r.OpType} module={r.ModuleNum} raw={r.RawValue} -> mod={r.ModifiedValue}");
+        }
+    }
+    if (hit == 0) Console.WriteLine("  không thấy rx 0x3101/0x3102 trong file.");
+    Console.WriteLine("\n(chỉ đọc capture khảo sát — không lưu/gửi đi đâu)");
+    return 0;
+}
+
 static int ParseFile(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
@@ -312,6 +359,12 @@ if (a.Contains("--dashboard"))
 }
 if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--p2demo")) return P2Demo();
+if (a.Contains("--gdbhist"))
+{
+    int i = a.IndexOf("--gdbhist");
+    if (i + 1 >= a.Count) { Console.WriteLine("dùng: --gdbhist <gdb-hex.txt>"); return 1; }
+    return GdbHist(a[i + 1]);
+}
 if (a.Contains("--dbc"))
 {
     int i = a.IndexOf("--dbc");
@@ -326,5 +379,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --p2demo | --dbc <file> | --gdbhist <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

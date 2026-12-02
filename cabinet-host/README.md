@@ -40,6 +40,12 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - `0x3011/3013` (DC/AC module) = struct **kiểu hỗn hợp + vài trường INFERENCE** (JSON tự ghi chú) → **tham chiếu JSON**, không re-implement (tránh làm lại rnbc).
 - Monitor đọc 0x3014 sau version và in giới hạn mỗi kênh.
 
+## DevGdb 0x3101/3102 lịch sử (`SxGdb` + `--gdbhist`) — đáp TEXT, XÁC MINH file thật
+- Header 12B: `cmd2 + ret4 + textLen4(LE) + pad2`, rồi TEXT. Đáp rất lớn (70–92KB) ⇒ **phân mảnh TCP** (như 0x1001): đọc LIVE cần ghép mảnh (xem "Còn lại").
+- **0x3101 lịch sử chạy**: `[NEXT]/[SIZE]/[RECORD]`, record `idx/codeA/codeB/codeC/start/end/flag` (end=`---`/trống = đang mở). Verify: file thật **next=877, 876 bản ghi**.
+- **0x3102 nhật ký đổi tham số**: `[NEXT]/[SIZE]` + dòng tiêu đề cột, record `index/OperateTime/OpearateType/OperateName/ModuleNum/RawValue/ModifiedValue` (tên gốc tủ). **OperateName = GB2312** (giữ raw; render tiếng Trung cần CodePages — tuỳ chọn). Verify: file thật **1000 bản ghi**.
+- Verify offline: `--gdbhist <gdb-hex.txt>` (chỉ đọc capture khảo sát). Selftest #16 dùng dữ liệu tổng hợp.
+
 ## P1 (nền) — Device I/O + E-STOP guard (lệnh-GHI, FAIL-SAFE) — xong lớp logic
 > **CHƯA chạy tủ thật.** Chỉ validate MOCK offline. Lệnh-ghi tới tủ chỉ bật trên **RIG có E-STOP nối dây**, KHÔNG tủ vận hành.
 - **SafetyGuard** (`SafetyGuard.cs`): cổng cho mọi lệnh-ghi. FAIL-SAFE 3 điều kiện (ARM chủ động + E-STOP còn + interlock ok). Mất E-STOP giữa chừng = **TRIP chốt** (phải Reset). Lỗi đọc E-STOP = coi như mất. Trên clone (không COM5) chặn hết — đúng thiết kế.
@@ -67,6 +73,8 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - **P2 chuỗi Start** (0x0401/0211/0202/0301 + map DBC 0x0105/0106): **chờ DeepSeek** map payload → ráp vào lớp GHI SinexcelClient.
 - **DBC engine**: chọn tập ID BMS VF3 cần bơm (từ DBC khách) + giá trị đánh thức đúng — chốt trên rig khi thử thật.
 - **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
-- DevGdb còn: `0x3011/3013` (chờ DeepSeek map field), `0x3101/3102` (lịch sử) nếu cần. `0x1004` per-cell khi có pack (chờ capture).
+- DevGdb còn: `0x3011/3013` (chờ DeepSeek map field). `0x1004` per-cell khi có pack (chờ capture).
+- **Đọc 0x3101/3102 LIVE**: cần ghép mảnh TCP cho đáp >64KB (decoder đã xong; hiện validate offline qua `--gdbhist`). Render GB2312 OperateName = tuỳ chọn (CodePages).
+- Mã `codeA/codeB` (0x3101) + `OpType` (0x3102): bảng ý nghĩa mã theo controller — **chờ DeepSeek/bảng mã** (cấu trúc đã đủ).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
 - **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.
