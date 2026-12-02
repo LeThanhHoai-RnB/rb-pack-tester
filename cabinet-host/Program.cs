@@ -1003,6 +1003,62 @@ static int RigWakeCan(int channel, int secs, string dbcPath, string canetIp, int
 #endif
 }
 
+// QUÉT BMS trên cả 8 cổng CAN: cấp BMS+/KL15 1 LẦN rồi bơm rest-bus + nghe từng cổng (.5/.6 × 4001-4004)
+// để tìm cổng BMS thật phát về. KHÔNG HV. Nguồn 12V BMS từ tủ điều khiển (không cần tủ AC→DC).
+static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
+{
+#if RB_DAQNAVI && RB_SERIAL
+    Console.WriteLine($"[rig-bms-scan] kênh {channel}: BMS+/KL15 ON, quét 8 cổng CAN, bơm rest-bus + nghe mỗi cổng {secsPerPort}s. KHÔNG HV. E-STOP bất kỳ lúc nào.");
+    Dbc dbc; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
+    Pci1734Daq dio;
+    try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message} (SystemPlatform/HSBT còn giữ?)"); return 1; }
+    using (dio)
+    using (var estop = new SerialEstop())
+    {
+        var guard = new SafetyGuard(estop);
+        var pci = new Pci1734Do(dio, guard);
+        System.Threading.Thread.Sleep(300);
+        Console.WriteLine($"  card={dio.Name}  E-STOP (echo TX-RX) nhả/an toàn = {estop.EstopOk}");
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP nhấn/đứt/không echo) -> KHÔNG bật relay. [fail-safe]"); return 2; }
+        try
+        {
+            pci.WakeBms(channel);
+            Console.WriteLine($"  >>> BMS+ (DO{Pci1734Do.BitOf(channel, ChLine.BmsPower)}) + KL15 (DO{Pci1734Do.BitOf(channel, ChLine.Kl15)}) = ON. Chờ 2s cho BMS boot…");
+            System.Threading.Thread.Sleep(2000);
+            (string ip, int port)[] ports = {
+                ("10.227.234.5",4001),("10.227.234.5",4002),("10.227.234.5",4003),("10.227.234.5",4004),
+                ("10.227.234.6",4001),("10.227.234.6",4002),("10.227.234.6",4003),("10.227.234.6",4004) };
+            int hit = 0;
+            foreach (var (ip, port) in ports)
+            {
+                if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP MẤT an toàn -> dừng quét."); break; }
+                try
+                {
+                    using var canet = new CanetTcp(ip, port, 0);
+                    if (!canet.Connect(1500)) { Console.WriteLine($"  {ip}:{port} = KHÔNG nối (cổng đóng/đã có client)"); continue; }
+                    var pump = new CanetPump(canet, guard); var sim = new BmsSim(dbc, pump); sim.RegisterAllCyclic();
+                    var rxIds = new SortedSet<uint>(); long rx = 0, sent = 0, t0 = Environment.TickCount64;
+                    while (Environment.TickCount64 - t0 < secsPerPort * 1000L)
+                    {
+                        if (!guard.WriteAllowed()) break;
+                        sent += pump.Tick(Environment.TickCount64 - t0);
+                        foreach (var fr in canet.ReadFrames(50)) { rxIds.Add(fr.id); rx++; }
+                    }
+                    if (rx > 0) hit++;
+                    Console.WriteLine($"  {ip}:{port} = bơm {sent}, NHẬN {rx} khung ({rxIds.Count} ID){(rxIds.Count > 0 ? " <<< CÓ BMS: " + string.Join(" ", rxIds.Take(12).Select(x => "0x" + x.ToString("X"))) : "")}");
+                }
+                catch (Exception ex) { Console.WriteLine($"  {ip}:{port} = LỖI: {ex.GetType().Name} {ex.Message.Split('.')[0]} (CANET reset/mode khác?)"); }
+            }
+            Console.WriteLine(hit > 0 ? $"  => {hit} cổng NHẬN được khung BMS." : "  => KHÔNG cổng nào nhận (BMS chưa phát: không-cell/wake/bitrate CANET, hoặc BMS+ chưa cấp 12V thật tới BMS).");
+        }
+        finally { dio.AllZero(); Console.WriteLine("  <<< relay OFF (32 DO = 0). [fail-safe]"); }
+    }
+    return 0;
+#else
+    Console.WriteLine("[rig-bms-scan] cần build -p:RbDaqnavi=true -p:RbSerial=true"); return 1;
+#endif
+}
+
 // Test Victor AFG trên rig: phát crash-PWM + ĐỌC LẠI (H19). KHÔNG cấp điện pack — chỉ ngõ ra máy phát.
 static int VictorCrash(string ip, int secs)
 {
@@ -1501,6 +1557,12 @@ if (a.Contains("--rig-wake"))
     int i = a.IndexOf("--rig-wake");
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigWake(ch, IntArg(a, "--secs", 8));
+}
+if (a.Contains("--rig-bms-scan"))
+{
+    int i = a.IndexOf("--rig-bms-scan");
+    int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
+    return RigBmsScan(ch, IntArg(a, "--secs", 3), ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc");
 }
 if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10));
 if (a.Contains("--canet-listen")) return CanetListen(ArgVal(a, "--canet-listen") ?? "10.227.234.5", IntArg(a, "--port", 4001), IntArg(a, "--secs", 10));
