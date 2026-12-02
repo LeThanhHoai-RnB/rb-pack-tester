@@ -1035,7 +1035,7 @@ static int RigBmsScan(int channel, int secsPerPort, string dbcPath)
                 try
                 {
                     using var canet = new CanetTcp(ip, port, 0);
-                    if (!canet.Connect(1500)) { Console.WriteLine($"  {ip}:{port} = KHÔNG nối (cổng đóng/đã có client)"); continue; }
+                    if (!canet.Connect(4000)) { Console.WriteLine($"  {ip}:{port} = KHÔNG nối sau 4s (cổng đóng/đã có client)"); continue; }   // 4003 nhận chậm ~2s (thực đo)
                     var pump = new CanetPump(canet, guard); var sim = new BmsSim(dbc, pump); sim.RegisterAllCyclic();
                     var rxIds = new SortedSet<uint>(); long rx = 0, sent = 0, t0 = Environment.TickCount64;
                     while (Environment.TickCount64 - t0 < secsPerPort * 1000L)
