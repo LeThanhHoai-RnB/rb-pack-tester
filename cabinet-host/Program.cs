@@ -60,6 +60,40 @@ static int SelfTest()
         "0x3014 DecodeChannelWindow CH1 khớp gdb-info.json");
     CHK(SxGdb.DecodeChannelWindow(pay.ToArray().AsSpan(0, 20).ToArray()).Count == 0, "0x3014 record ngắn -> rỗng");
 
+    // 8. SafetyGuard FAIL-SAFE (P1)
+    var es = new MockEstop(false);
+    var g = new SafetyGuard(es);
+    bool blk = false; try { g.RequireWrite("x"); } catch (SafetyBlockedException) { blk = true; }
+    CHK(blk && g.State == SafetyState.Disarmed, "guard: disarmed -> RequireWrite ném");
+    CHK(!g.Arm() && g.State == SafetyState.Tripped, "guard: Arm khi E-STOP mất -> TRIP");
+    es.EstopOk = true;
+    CHK(!g.Arm(), "guard: còn TRIP thì Arm fail tới khi Reset");
+    CHK(g.Reset() && g.Arm() && g.WriteAllowed(), "guard: Reset+Arm (E-STOP ok) -> cho ghi");
+    es.EstopOk = false;
+    CHK(!g.WriteAllowed() && g.State == SafetyState.Tripped, "guard: mất E-STOP khi đang Armed -> TRIP chốt");
+
+    // 9. Pci1734Do map DO + gating
+    CHK(Pci1734Do.BitOf(1, ChLine.Contactor) == 0 && Pci1734Do.BitOf(3, ChLine.Contactor) == 16
+        && Pci1734Do.BitOf(4, ChLine.Kl15) == 27 && (int)Signal.Buzzer == 7, "Pci1734 map DO khớp khảo sát");
+    var es2 = new MockEstop(true); var g2 = new SafetyGuard(es2);
+    var mdo = new MockDigitalOut(); var pci = new Pci1734Do(mdo, g2);
+    bool blk2 = false; try { pci.SetLine(2, ChLine.Relay, true); } catch (SafetyBlockedException) { blk2 = true; }
+    CHK(blk2 && !mdo.GetBit(9), "Pci1734: chưa ARM -> SetLine bị chặn, DO không đổi");
+    g2.Arm(); pci.WakeBms(3);
+    CHK(mdo.GetBit(18) && mdo.GetBit(19), "Pci1734: WakeBms ch3 bật BMS+(18)+KL15(19)");
+    pci.DropChannel(3);
+    CHK(!mdo.GetBit(16) && !mdo.GetBit(18) && !mdo.GetBit(19), "Pci1734: DropChannel hạ hết kênh");
+
+    // 10. CanetPump nhịp + gating (đồng hồ ảo)
+    var mcan = new MockCanPort(); var pump = new CanetPump(mcan, g2);
+    pump.Add(0x1826F456, 50, () => new byte[8]);
+    pump.Add(0x182756F4, 100, () => new byte[8]);
+    g2.Disarm();
+    CHK(pump.Tick(0) == 0 && mcan.Sent.Count == 0, "CanetPump: chưa ARM -> không bơm");
+    g2.Arm();
+    CHK(pump.Tick(0) == 2, "CanetPump: t=0 bơm cả 2 ID");
+    CHK(pump.Tick(60) == 1 && mcan.CountId(0x1826F456) == 2, "CanetPump: t=60 chỉ ID 50ms tới hạn");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
@@ -131,6 +165,37 @@ static void PrintDecoded(List<SxMessage> msgs)
     if (bms != null) Console.WriteLine($"  0x1004 BMS: {(SxRealtime.BmsNoPack(bms) ? "KHÔNG pack (cell=-1)" : "có pack")}");
 }
 
+static int P1Demo()
+{
+    Console.WriteLine("[P1 demo] Device I/O + E-STOP guard (MOCK — không nối tủ/HW)\n");
+    var es = new MockEstop(ok: false);
+    var g = new SafetyGuard(es);
+    var mdo = new MockDigitalOut(); var pci = new Pci1734Do(mdo, g);
+    var mcan = new MockCanPort(); var pump = new CanetPump(mcan, g);
+    foreach (var id in new uint[] { 0x1826F456, 0x182756F4, 0x1C0656F4 }) pump.Add(id, 50, () => new byte[8]);
+
+    void Try(string what, Action a) { try { a(); Console.WriteLine($"  OK   {what}"); } catch (SafetyBlockedException ex) { Console.WriteLine($"  CHẶN {what}: {ex.Message}"); } }
+
+    Console.WriteLine($"1) E-STOP MẤT (clone không có COM5). state={g.State}");
+    Try("WakeBms ch3", () => pci.WakeBms(3));
+    Console.WriteLine($"   Tick CAN -> {pump.Tick(0)} khung (đúng kỳ vọng: 0)\n");
+
+    Console.WriteLine("2) Nối rig, E-STOP đóng + ARM:");
+    es.EstopOk = true; g.Reset(); bool armed = g.Arm();
+    Console.WriteLine($"   Arm={armed} state={g.State}");
+    Try("WakeBms ch3", () => pci.WakeBms(3));
+    Console.WriteLine($"   DO18(BMS+)={mdo.GetBit(18)} DO19(KL15)={mdo.GetBit(19)}");
+    Console.WriteLine($"   Tick CAN t=0 -> {pump.Tick(0)} khung · t=60 -> {pump.Tick(60)} khung\n");
+
+    Console.WriteLine("3) NHẤN E-STOP giữa chừng (mô phỏng sự cố):");
+    es.EstopOk = false;
+    Console.WriteLine($"   state={g.State} (TRIP chốt) · lý do: {g.LastReason}");
+    Try("WakeBms ch4", () => pci.WakeBms(4));
+    Console.WriteLine($"   Tick CAN -> {pump.Tick(120)} khung (dừng bơm — fail-safe)");
+    Console.WriteLine("\n== P1 demo xong: mọi lệnh-ghi fail-safe qua SafetyGuard ==");
+    return 0;
+}
+
 static int ParseFile(string path)
 {
     if (!File.Exists(path)) { Console.WriteLine($"không thấy file: {path}"); return 1; }
@@ -160,6 +225,7 @@ if (a.Contains("--dashboard"))
     bool demo = a.Contains("--demo") || ip is null;
     return await Dashboard.Run(ip, IntArg(a, "--port", 8080), IntArg(a, "--secs", 120), demo);
 }
+if (a.Contains("--p1demo")) return P1Demo();
 if (a.Contains("--parse"))
 {
     int i = a.IndexOf("--parse");
@@ -168,5 +234,5 @@ if (a.Contains("--parse"))
 }
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --p1demo | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
 return 0;

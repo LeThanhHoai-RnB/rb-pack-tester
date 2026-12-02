@@ -34,8 +34,17 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 - `0x3011/3013` (DC/AC module) = struct **kiểu hỗn hợp + vài trường INFERENCE** (JSON tự ghi chú) → **tham chiếu JSON**, không re-implement (tránh làm lại rnbc).
 - Monitor đọc 0x3014 sau version và in giới hạn mỗi kênh.
 
-## P0 còn lại → rồi P1
-- **Giải mã field analog** bản ghi `0x1001` — ĐÃ port từ parse-rt.ps1 (xong). Cell `0x1004` no-pack detect (xong).
-- `0x3014` cửa sổ kênh (xong, verify). Version `0x3020` (xong). Còn: `0x3101/3102` (lịch sử/oplog) nếu cần.
+## P1 (nền) — Device I/O + E-STOP guard (lệnh-GHI, FAIL-SAFE) — xong lớp logic
+> **CHƯA chạy tủ thật.** Chỉ validate MOCK offline. Lệnh-ghi tới tủ chỉ bật trên **RIG có E-STOP nối dây**, KHÔNG tủ vận hành.
+- **SafetyGuard** (`SafetyGuard.cs`): cổng cho mọi lệnh-ghi. FAIL-SAFE 3 điều kiện (ARM chủ động + E-STOP còn + interlock ok). Mất E-STOP giữa chừng = **TRIP chốt** (phải Reset). Lỗi đọc E-STOP = coi như mất. Trên clone (không COM5) chặn hết — đúng thiết kế.
+- **Device I/O interface + mock** (`DeviceIo.cs`): `IDigitalOut` (PCI-1734 32 DO) · `ICanPort` (CANET) · `IEstopSource` (COM5) → test logic **không cần HW**. Driver thật hiện thực interface ở lớp riêng (Advantech PC).
+- **Pci1734Do** (`Pci1734Do.cs`): map DO theo khảo sát (ch base=(ch-1)*8: C1/R1/BMS+/KL15; đèn DO4-7). `WakeBms`/`DropChannel`/`SetSignal` — **mọi set qua guard**.
+- **CanetPump** (`CanetPump.cs`): bơm ID BMS theo nhịp (đồng hồ ảo → test offline) để đánh thức pack. **CLEAN-ROOM: không nhúng DBC khách** — payload nạp từ ngoài lúc chạy. Qua guard.
+- **Verify** (selftest #8-10): guard fail-safe/trip-latch · map DO (ch3 C1=16, ch4 KL15=27) + gating · nhịp bơm. Xem luồng: `dotnet run --p1demo`.
+
+## Còn lại
+- **P1 driver THẬT** (cần Advantech PC + rig): `Pci1734` DAQNavi · `Canet` socket 400x CAN-FD · `VictorScpi` · `SerialEstop` COM5 · `Dwst5Modbus` COM6 (interlock).
+- **P2** (RIG có E-STOP): DBC engine + chuỗi Start (0x0401/0211/0202/0301 — **chờ DeepSeek map payload**) + 1 kênh CC/CV tới cutoff.
+- DevGdb còn: `0x3011/3013` (chờ DeepSeek map field), `0x3101/3102` (lịch sử) nếu cần. `0x1004` per-cell khi có pack (chờ capture).
 - **Dashboard** nối realtime đã-giải-mã (hiện mới hiện kind + no-pack) → hoàn tất "phần xem".
 - **P1** (RIG có E-STOP): Pci1734Do (DAQNavi) + CANET bơm BMS + Victor + E-STOP guard.
