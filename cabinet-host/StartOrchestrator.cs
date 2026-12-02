@@ -19,7 +19,7 @@ public enum StartPhase
 {
     Idle, RelaysOpen, DbcMapped, BmsPowered, Kl15On, BmsWaking, BmsOnline,
     Insulation, PrechargeC1, HvRequested, HvOn, OcvChecked, Started, Running,
-    Aborted, Error,
+    Aborted, Stopped, Error,
 }
 
 public sealed class StartConfig
@@ -50,7 +50,7 @@ public sealed class StartOrchestrator
     /// <summary>Tiến 1 bước nếu đủ điều kiện. nowMs = đồng hồ (cho chờ 1,5s). Trả Phase hiện tại.</summary>
     public StartPhase Advance(ICabinetFeedback fb, long nowMs)
     {
-        if (Phase is StartPhase.Aborted or StartPhase.Error or StartPhase.Running) return Phase;
+        if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.Error or StartPhase.Running) return Phase;
         if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
         try
         {
@@ -90,12 +90,23 @@ public sealed class StartOrchestrator
         return Phase;
     }
 
-    /// <summary>Dừng an toàn chủ động / do sự cố: tắt DO TRỰC TIẾP (không qua guard) + dừng bơm.</summary>
+    /// <summary>Dừng KHẨN do sự cố/E-STOP: tắt DO TRỰC TIẾP (không qua guard) + dừng bơm. OFF luôn an toàn.</summary>
     public void Abort(string why)
     {
         _pump.Reset();
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "ABORT: " + why; Phase = StartPhase.Aborted;
+    }
+
+    /// <summary>Dừng ÊM chủ động (vận hành): phát lệnh Stop 0x0302 tới tủ (qua guard, để tủ ramp-down),
+    /// rồi mở relay + dừng bơm. Khác Abort (khẩn, bypass guard). Nếu guard chặn → vẫn mở relay fail-safe.</summary>
+    public void Stop(string why = "dừng chủ động")
+    {
+        try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
+        catch (SafetyBlockedException) { /* guard chặn — vẫn mở relay bên dưới */ }
+        _pump.Reset();
+        for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
+        Note = "STOP: " + why; Phase = StartPhase.Stopped;
     }
 
     private void Set(string note, StartPhase next) { Note = note; Phase = next; }

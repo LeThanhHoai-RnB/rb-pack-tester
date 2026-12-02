@@ -64,6 +64,16 @@ public static class SxWrite
         return p;
     }
 
+    // ── 0x0302 FileStop (dừng êm 1+ kênh đang chạy, ĐỐI của FileStart) — framing CHƯA CHỐT.
+    //    Tạm theo đuôi FileStart: [channelnumber short@0][channel[] @2]. *** ĐỐI CHIẾU RIG/capture ***
+    public static byte[] FileStop(params short[] channels)
+    {
+        var p = new byte[2 + 2 * channels.Length];
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(0, 2), (short)channels.Length);
+        for (int i = 0; i < channels.Length; i++) BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(2 + i * 2, 2), channels[i]);
+        return p;
+    }
+
     // ── 0x0106 bindCanToChannel — FACT: channelNumber int@0 · can.number uchar@4 · can[64]@5 (payload 69B) ──
     public static byte[] BindCanToChannel(int channelNumber, byte[] can)
     {

@@ -207,6 +207,22 @@ static int SelfTest(bool verbose = false)
         "orchestrator tới Running + phát FileStart + map DBC");
     CHK(odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && odo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "orchestrator bật BMS+/KL15");
 
+    // Stop ÊM (0x0302): phát lệnh dừng qua guard + mở relay + phase Stopped
+    orch.Stop("vận hành dừng");
+    CHK(orch.Phase == StartPhase.Stopped && owr.Count((ushort)SxCmd.Stop) == 1, "orchestrator Stop êm -> phát 0x0302 + phase Stopped");
+    CHK(!odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && !odo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "Stop êm -> mở relay BMS+/KL15");
+    var fstop = SxWrite.FileStop(3);
+    CHK(fstop.Length == 4 && fstop[0] == 1 && fstop[2] == 3, "SxWrite.FileStop(0x0302) layout [count=1][ch=3]");
+    // Stop khi guard ĐÃ TRIP: không phát được 0x0302 nhưng VẪN mở relay (fail-safe)
+    var seOk = new MockEstop(true); var sg = new SafetyGuard(seOk); sg.Arm();
+    var sdo = new MockDigitalOut(); var spci = new Pci1734Do(sdo, sg); var swr = new MockWriter();
+    var sorch = new StartOrchestrator(sg, spci, sdo, new CanetPump(new MockCanPort(), sg), new GuardedWriter(swr, sg), new StartConfig { Channel = 1, BmsPowerSettleMs = 0 });
+    sorch.Advance(fb, 0); sorch.Advance(fb, 0); sorch.Advance(fb, 0);   // bật BMS+
+    seOk.EstopOk = false;                                               // E-STOP mất -> guard chặn ghi
+    sorch.Stop("dừng khi mất an toàn");
+    CHK(sorch.Phase == StartPhase.Stopped && swr.Count((ushort)SxCmd.Stop) == 0 && !sdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)),
+        "Stop khi guard trip -> KHÔNG phát 0x0302 nhưng vẫn mở relay");
+
     // E-STOP trip giữa chừng -> ABORT: tắt DO
     var oes2 = new MockEstop(true); var og2 = new SafetyGuard(oes2); og2.Arm();
     var odo2 = new MockDigitalOut(); var opci2 = new Pci1734Do(odo2, og2);
@@ -574,6 +590,32 @@ static async Task<int> Monitor(string ip, int secs)
     var msgs = SxRealtime.Scan(capBuf).ToList();
     Console.WriteLine($"  {n} datagram -> {msgs.Count} message (đã ghép mảnh).");
     PrintDecoded(msgs);
+    return 0;
+}
+
+// Chẩn đoán CHỈ ĐỌC: dump RAW + độ dài từng lệnh DevGdb (soi vì sao 0x3011/3014 rỗng khi idle).
+static int GdbProbe(string ip)
+{
+    Console.WriteLine($"[gdbprobe CHỈ ĐỌC] tủ {ip} 10004 — dump raw từng lệnh (không gửi lệnh ghi)");
+    using var gdb = new SxTcp();
+    if (!gdb.Connect(ip, 10004)) { Console.WriteLine("  KHÔNG kết nối 10004."); return 1; }
+    (string name, SxCmd cmd)[] cmds = {
+        ("0x3020 Version", SxCmd.GdbVersion), ("0x3011 DcModule", SxCmd.GdbDcModule),
+        ("0x3013 AcModule", SxCmd.GdbAcModule), ("0x3014 ChannelWin", SxCmd.GdbChannelWin),
+    };
+    foreach (var (name, cmd) in cmds)
+    {
+        var body = gdb.Read(cmd);
+        if (body is null) { Console.WriteLine($"  {name}: null (timeout — tủ không đáp)"); continue; }
+        var pl = SxGdb.PayloadFromBody(body);
+        int ret = body.Length >= 4 ? BitConverter.ToInt16(body, 2) : -1;
+        Console.WriteLine($"  {name}: body={body.Length}B ret={ret} payload={pl.Length}B");
+        Console.WriteLine($"    body hex: {Hex(body)}");
+        if (pl.Length > 0 && pl.Length <= 64) Console.WriteLine($"    payload : {Hex(pl)}");
+    }
+    // Thử đọc lớn (phòng trường hợp module phân mảnh như 0x3101)
+    var big = gdb.ReadLargeGdb(SxCmd.GdbDcModule);
+    Console.WriteLine($"  0x3011 ReadLargeGdb: {(big is null ? "null" : big.Length + "B payload")}");
     return 0;
 }
 
@@ -1081,6 +1123,8 @@ if (a.Contains("--parse"))
     if (i + 1 >= a.Count) { Console.WriteLine("dùng: --parse <udp-raw.bin>"); return 1; }
     return ParseFile(a[i + 1]);
 }
+if (a.Contains("--gdbprobe"))
+    return GdbProbe(IpArg(a) ?? "192.168.1.20");
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
 Console.WriteLine("dùng: --selftest | --run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
