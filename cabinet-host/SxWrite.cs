@@ -88,8 +88,9 @@ public static class SxWrite
         return p;
     }
 
-    // ── 0x0202 addStep — encode bước từ flow. Cấu trúc R03 + MÃ R04 (stepname/cutoff type/cmp).
-    //    *** CHỜ R05 ***: mã Cutoff SOC (nhóm Cell high16=4), StepParam.type chính xác, cmp nibble — đánh dấu INF.
+    // ── 0x0202 addStep — encode bước từ flow. Cấu trúc R03 + MÃ R04/R05 (ĐÃ XÁC NHẬN FACT):
+    //    stepname 1=CC nạp/5=CC xả (btstep001.dat), StepParam.type=8=充电电流, cmp 0=≥/1=≤ (cutoffCondition).
+    //    *** CHỜ R06 ***: Cutoff SOC = Cell cutoff 0x00040000|sub (number=dbc/valueType=box/value=index) — sub nào=SOC chưa chốt.
     private static int StepNameCode(TestStep s) => s.Mode switch
     {
         StepMode.CC => s.Current >= 0 ? 1 : 5,   // 1=CC nạp · 5=CC xả
