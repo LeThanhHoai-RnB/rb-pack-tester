@@ -28,7 +28,7 @@ public sealed class ProfileResult
 }
 
 /// <summary>Khoảng [min,max] (có thể khuyết 1 đầu).</summary>
-public sealed class Range { public double? Min { get; set; } public double? Max { get; set; }
+public sealed class NumRange { public double? Min { get; set; } public double? Max { get; set; }
     public bool Has => Min.HasValue || Max.HasValue; public override string ToString() => $"{Min?.ToString() ?? "?"}–{Max?.ToString() ?? "?"}"; }
 
 /// <summary>Giới hạn/ngưỡng vận hành 1 model pack (từ SOR/VinFast). Status: confirmed|pending.</summary>
@@ -37,20 +37,20 @@ public sealed class PackLimits
     public string? Structure { get; set; }     // "122S3P LFP 52Ah"
     public string? Dbc { get; set; }           // "V2.0.0 (2025-07-28)"
     public string Status { get; set; } = "pending";
-    public Range? OcvBefore { get; set; }      // cửa sổ OCV trước sạc
-    public Range? OcvAfter { get; set; }
-    public Range? Soc { get; set; }            // %
-    public Range? CellV { get; set; }
-    public Range? TempC { get; set; }
-    public Range? PackV { get; set; }
+    public NumRange? OcvBefore { get; set; }      // cửa sổ OCV trước sạc
+    public NumRange? OcvAfter { get; set; }
+    public NumRange? Soc { get; set; }            // %
+    public NumRange? CellV { get; set; }
+    public NumRange? TempC { get; set; }
+    public NumRange? PackV { get; set; }
     public double? ChargeCurrentA { get; set; }
     public string? ChargeMode { get; set; }        // "CC" (cắt theo SOC) | "CCCV"
     public double? CvVolt { get; set; }            // chỉ dùng khi CCCV
     public double? SocTargetPct { get; set; }      // SOC dừng sạc
-    public Range? SocAfter { get; set; }           // SOC sau sạc (cửa sổ control)
+    public NumRange? SocAfter { get; set; }           // SOC sau sạc (cửa sổ control)
     public double? MaxSeconds { get; set; }
     public double? InsulationMinKohm { get; set; }
-    public Range? Hvil { get; set; }
+    public NumRange? Hvil { get; set; }
     public double? NomCapAh { get; set; }
     // Xả EOL (option)
     public bool? DischargeEnable { get; set; }

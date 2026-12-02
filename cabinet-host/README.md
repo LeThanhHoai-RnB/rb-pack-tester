@@ -77,7 +77,7 @@ dotnet run -c Release --monitor 192.168.1.20 --secs 15   # đọc 0x3020 + nghe 
 
 ## P2 lớp GHI — chuỗi Start (`SxWrite.cs` · `StartOrchestrator.cs`) — xong FSM, chờ rig
 > **NGUY HIỂM — lệnh năng lượng/Start tới tủ.** Mọi phát qua `GuardedWriter`+SafetyGuard. **CHỈ chạy trên RIG có E-STOP.** Hiện validate MOCK offline.
-- **SxWrite** (encoder): `BuildWrite` khung GHI `[EF×8][len][00 sn 01 01][cmd][payload][EE×2]`. Encoder **byte-exact FACT** (SPEC-offset DeepSeek/DWARF): `FileStart` 0x0301 (stepguid[40]@0·stepnum@40·historydb[40]@44·channel[]@84), `BindCanToChannel` 0x0106. `Drycontact` 0x050B + `0x0105/0x0401/0x0211/0x0202` framing **CHƯA CHỐT** (chờ decomp) — chưa nối.
+- **SxWrite** (encoder): `BuildWrite` khung GHI `[EF×8][len][00 sn 01 01][cmd][payload][EE×2]`. Encoder **byte-exact FACT** (SPEC-offset DeepSeek/DWARF): `FileStart` 0x0301, `BindCanToChannel` 0x0106, **`SetStepInfo` 0x0201 (384B POD — giới hạn bảo vệ bước: V/I/P/temp lower-upper @112..224)**; `StepInfo.FromStep(TestStep, PackLimits)` dựng từ flow + hồ sơ pack. `Drycontact` 0x050B header + `0x0105/0x0401/0x0211/0x0202` **đuôi CHƯA CHỐT** (chờ DeepSeek R03).
 - **StartOrchestrator** (FSM): mở relay → map DBC(0x0106) → BMS+ → chờ 1,5s → KL15 → bơm BMS → chờ BMS online + HVIL/Sys_STS → cách điện → C1 → HvReq → chờ HV ON → **so OCV [356–380V]** → `FileStart(0x0301)`. **E-STOP trip bất kỳ lúc nào → ABORT: tắt DO trực tiếp** (bypass guard, OFF luôn an toàn) + dừng bơm.
 - **Verify** (selftest #19): FileStart byte-exact; GuardedWriter chặn khi chưa ARM; orchestrator tới Running (phát FileStart+map DBC, bật BMS+/KL15); E-STOP giữa chừng → ABORT tắt DO.
 

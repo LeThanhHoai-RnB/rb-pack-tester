@@ -7,6 +7,29 @@ using System.Text;
 
 namespace RbCabinetHost;
 
+/// <summary>Giới hạn bảo vệ 1 bước (0x0201). Dựng từ TestStep + giới hạn pack đã xác nhận.</summary>
+public sealed class StepInfo
+{
+    public string Guid = "", Creator = "RB", Remark = "";
+    public long ProtectAllow = 0;
+    public double VoltageLower, VoltageUpper, CurrentLower, CurrentUpper;
+    public double DischargeCapUpper, ChargeCapUpper, PowerLower, PowerUpper;
+    public double AuxVoltageLower, AuxVoltageUpper, AuxTempLower, AuxTempUpper, AuxVoltageDiff;
+    public double BatTempLower, BatTempUpper;
+
+    /// <summary>Dựng StepInfo từ 1 bước flow + giới hạn pack (PackLimits). Clean-room: giá trị từ hồ sơ runtime.</summary>
+    public static StepInfo FromStep(TestStep step, PackLimits? lim, string guid = "")
+    {
+        var s = new StepInfo { Guid = guid, Remark = step.Name };
+        if (lim?.PackV is { } pv) { s.VoltageLower = pv.Min ?? 0; s.VoltageUpper = pv.Max ?? 0; }
+        double ic = lim?.ChargeCurrentA ?? Math.Abs(step.Current);
+        s.CurrentLower = -ic; s.CurrentUpper = ic;
+        if (lim?.CellV is { } cv) { s.AuxVoltageLower = cv.Min ?? 0; s.AuxVoltageUpper = cv.Max ?? 0; }
+        if (lim?.TempC is { } t) { s.BatTempLower = t.Min ?? 0; s.BatTempUpper = t.Max ?? 0; }
+        return s;
+    }
+}
+
 public static class SxWrite
 {
     /// <summary>Dựng khung GHI đầy đủ (EF…EE) cho 1 lệnh + payload. Primitive nguy hiểm — chỉ gọi qua SxWriter.</summary>
@@ -48,6 +71,20 @@ public static class SxWrite
         BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(0, 4), channelNumber);
         p[4] = (byte)Math.Min(can.Length, 64);
         Array.Copy(can, 0, p, 5, Math.Min(can.Length, 64));
+        return p;
+    }
+
+    // ── 0x0201 setStepInfo (StepInfo 384B POD — FACT đầy đủ, SPEC-offset §2.3): giới hạn bảo vệ 1 bước.
+    public static byte[] SetStepInfo(StepInfo s)
+    {
+        var p = new byte[384];
+        Ascii(s.Guid, p, 0, 40); Ascii(s.Creator, p, 40, 32); Ascii(s.Remark, p, 72, 32);
+        BinaryPrimitives.WriteInt64LittleEndian(p.AsSpan(104, 8), s.ProtectAllow);
+        void D(int o, double v) => BinaryPrimitives.WriteDoubleLittleEndian(p.AsSpan(o, 8), v);
+        D(112, s.VoltageLower); D(120, s.VoltageUpper); D(128, s.CurrentLower); D(136, s.CurrentUpper);
+        D(144, s.DischargeCapUpper); D(152, s.ChargeCapUpper); D(160, s.PowerLower); D(168, s.PowerUpper);
+        D(176, s.AuxVoltageLower); D(184, s.AuxVoltageUpper); D(192, s.AuxTempLower); D(200, s.AuxTempUpper);
+        D(208, s.AuxVoltageDiff); D(216, s.BatTempLower); D(224, s.BatTempUpper);
         return p;
     }
 

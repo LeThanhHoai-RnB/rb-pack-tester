@@ -250,6 +250,17 @@ static int SelfTest()
     var r2 = new FlowRunner(f2); r2.Start(0); r2.Tick(new StepMeas(), 2000);
     CHK(r2.State == FlowState.Complete, "cutoff Action=Stop -> Complete");
 
+    // 22. SxWrite.SetStepInfo (0x0201, 384B POD) byte layout + FromStep
+    var si = new StepInfo { Guid = "S", VoltageLower = 187, VoltageUpper = 473, CurrentLower = -52, CurrentUpper = 52, BatTempLower = 16, BatTempUpper = 36 };
+    var sip = SxWrite.SetStepInfo(si);
+    double RD(byte[] b, int o) => BitConverter.ToDouble(b, o);
+    CHK(sip.Length == 384 && sip[0] == (byte)'S' && RD(sip, 112) == 187 && RD(sip, 120) == 473
+        && RD(sip, 128) == -52 && RD(sip, 136) == 52 && RD(sip, 216) == 16 && RD(sip, 224) == 36, "0x0201 SetStepInfo layout @112/120/128/136/216/224");
+    var fstep = new TestStep { Name = "Charge", Mode = StepMode.CC, Current = 52 };
+    var flim = new PackLimits { PackV = new NumRange { Min = 187, Max = 473 }, ChargeCurrentA = 52, TempC = new NumRange { Min = 16, Max = 36 } };
+    var fsi = StepInfo.FromStep(fstep, flim);
+    CHK(fsi.VoltageUpper == 473 && fsi.CurrentUpper == 52 && fsi.CurrentLower == -52 && fsi.BatTempUpper == 36, "StepInfo.FromStep map giới hạn");
+
     Console.WriteLine(fails == 0 ? "== PASS ==" : $"== {fails} FAIL ==");
     return fails == 0 ? 0 : 1;
 }
