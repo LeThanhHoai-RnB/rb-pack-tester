@@ -867,6 +867,51 @@ static int EstopCheck(string com, int baud)
 #endif
 }
 
+// Wake CÓ GIỚI HẠN: relay BMS+/KL15 + BƠM 28 khung CAN (giả BMS) qua CANET thật + nghe đáp.
+// KHÔNG cách điện/C1/HvReq/FileStart (tránh HV vào kênh trống). E-STOP gate + fail-safe OFF.
+static int RigWakeCan(int channel, int secs, string dbcPath, string canetIp, int canetPort)
+{
+#if RB_DAQNAVI && RB_SERIAL
+    Console.WriteLine($"[rig-wake-can] kênh {channel}: relay BMS+/KL15 + bơm CAN qua CANET {canetIp}:{canetPort}. KHÔNG HV/contactor/FileStart. Giữ {secs}s, E-STOP bất kỳ lúc nào.");
+    Pci1734Daq dio;
+    try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message}"); return 1; }
+    using (dio)
+    using (var estop = new SerialEstop())
+    {
+        var guard = new SafetyGuard(estop);
+        var pci = new Pci1734Do(dio, guard);
+        System.Threading.Thread.Sleep(300);
+        Console.WriteLine($"  E-STOP (echo TX-RX) nhả/an toàn = {estop.EstopOk}");
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP nhấn/đứt) -> KHÔNG bật relay/bơm. [fail-safe]"); return 2; }
+        Dbc dbc; try { dbc = Dbc.Parse(File.ReadAllText(dbcPath)); } catch (Exception ex) { Console.WriteLine($"  LỖI đọc DBC {dbcPath}: {ex.Message}"); return 1; }
+        using var canet = new CanetTcp(canetIp, canetPort, 0);
+        if (!canet.Connect()) { Console.WriteLine($"  KHÔNG nối CANET {canetIp}:{canetPort}."); return 1; }
+        var pump = new CanetPump(canet, guard);
+        var sim = new BmsSim(dbc, pump);
+        int nreg = sim.RegisterAllCyclic();
+        Console.WriteLine($"  đăng ký {nreg} ID BMS (chu kỳ) từ DBC {System.IO.Path.GetFileName(dbcPath)}");
+        try
+        {
+            pci.WakeBms(channel);
+            Console.WriteLine($"  >>> BMS+ (DO{Pci1734Do.BitOf(channel, ChLine.BmsPower)}) + KL15 (DO{Pci1734Do.BitOf(channel, ChLine.Kl15)}) = ON; bắt đầu bơm CAN + nghe đáp…");
+            var rxIds = new SortedSet<uint>(); long rxCount = 0, sent = 0, t0 = Environment.TickCount64;
+            while (Environment.TickCount64 - t0 < secs * 1000L)
+            {
+                if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP/guard MẤT an toàn -> dừng bơm NGAY."); break; }
+                sent += pump.Tick(Environment.TickCount64 - t0);
+                foreach (var fr in canet.ReadFrames(50)) { rxIds.Add(fr.id); rxCount++; }
+            }
+            Console.WriteLine($"  đã bơm {sent} khung; NHẬN {rxCount} khung về ({rxIds.Count} ID): {string.Join(" ", rxIds.Select(x => "0x" + x.ToString("X")))}");
+            if (rxCount == 0) Console.WriteLine("  (không khung nào về -> BMS chưa phát: thiếu cell/áp cell, hoặc tủ không đẩy về cổng này.)");
+        }
+        finally { dio.AllZero(); Console.WriteLine("  <<< relay OFF (32 DO = 0). [fail-safe]"); }
+    }
+    return 0;
+#else
+    Console.WriteLine("[rig-wake-can] cần build -p:RbDaqnavi=true -p:RbSerial=true"); return 1;
+#endif
+}
+
 static void PrintDecoded(List<SxMessage> msgs)
 {
     foreach (var g in msgs.GroupBy(m => m.Cmd).OrderBy(g => g.Key))
@@ -1288,6 +1333,11 @@ static int IntArg(List<string> a, string flag, int def)
     int i = a.IndexOf(flag);
     return (i >= 0 && i + 1 < a.Count && int.TryParse(a[i + 1], out var v)) ? v : def;
 }
+static string? ArgVal(List<string> a, string flag)
+{
+    int i = a.IndexOf(flag);
+    return (i >= 0 && i + 1 < a.Count && !a[i + 1].StartsWith("--")) ? a[i + 1] : null;
+}
 
 // ---- entry ----
 try { Console.OutputEncoding = System.Text.Encoding.UTF8; } catch { }   // hiện chữ Hán oplog đúng
@@ -1304,6 +1354,13 @@ if (a.Contains("--rig-io"))
 {
     int i = a.IndexOf("--rig-io");
     return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
+}
+if (a.Contains("--rig-wake-can"))
+{
+    int i = a.IndexOf("--rig-wake-can");
+    int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var cc) ? cc : 1;
+    string dbc = ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
+    return RigWakeCan(ch, IntArg(a, "--secs", 15), dbc, ArgVal(a, "--canet") ?? "10.227.234.5", IntArg(a, "--port", 4001));
 }
 if (a.Contains("--rig-wake"))
 {

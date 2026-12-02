@@ -41,7 +41,8 @@ public sealed class CanetPump
             if (nowMs < s.NextDueMs) continue;
             _guard.RequireWrite($"CAN 0x{s.Id:X}");    // chặt: đổi trạng thái giữa chừng vẫn an toàn
             byte[] d; try { d = s.Payload() ?? Array.Empty<byte>(); } catch { continue; }
-            _can.Send(s.Id, d);
+            _can.Send(s.Id, d, s.Id > 0x7FF);          // ID ≤0x7FF = standard 11-bit; >0x7FF = extended 29-bit
+
             s.NextDueMs = nowMs + s.PeriodMs;
             sent++;
         }

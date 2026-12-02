@@ -48,6 +48,34 @@ public sealed class CanetTcp : ICanPort, IDisposable
 
     public void Send(uint id, byte[] data, bool extended = true)   // VF3 = ID 29-bit (extended)
     { var pkt = _codec.Encode(id, data, extended, _ch); _ns?.Write(pkt, 0, pkt.Length); }
+
+    /// <summary>Đọc khung CAN tủ/BMS đẩy về (ZLG forward bus -> client) trong maxMs. Trả (id, data) đã bóc.</summary>
+    public List<(uint id, byte[] data)> ReadFrames(int maxMs)
+    {
+        var outp = new List<(uint, byte[])>();
+        if (_ns == null) return outp;
+        var buf = new List<byte>();
+        _tcp.ReceiveTimeout = 200;
+        long end = Environment.TickCount64 + maxMs;
+        var tmp = new byte[4096];
+        while (Environment.TickCount64 < end)
+        {
+            int n; try { n = _ns.Read(tmp, 0, tmp.Length); } catch { break; }   // timeout
+            if (n <= 0) break;
+            for (int i = 0; i < n; i++) buf.Add(tmp[i]);
+            while (buf.Count >= 14)
+            {
+                int dlc = buf[0] & 0x0F;
+                uint id = (uint)(buf[2] | (buf[3] << 8) | (buf[4] << 16) | (buf[5] << 24));
+                var data = new byte[Math.Min(dlc, 8)];
+                for (int k = 0; k < data.Length; k++) data[k] = buf[6 + k];
+                outp.Add((id, data));
+                buf.RemoveRange(0, 14);
+            }
+        }
+        return outp;
+    }
+
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
 }
 
