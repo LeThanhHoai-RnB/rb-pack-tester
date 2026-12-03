@@ -75,6 +75,9 @@ static int SelfTest(bool verbose = false)
     // 9. Pci1734Do map DO + gating
     CHK(Pci1734Do.BitOf(1, ChLine.Contactor) == 0 && Pci1734Do.BitOf(3, ChLine.Contactor) == 16
         && Pci1734Do.BitOf(4, ChLine.Kl15) == 27 && (int)Signal.Buzzer == 7, "Pci1734 map DO khớp khảo sát");
+    CHK(Pci1734Do.DescribeBit(2) == "BMS+ ch1" && Pci1734Do.DescribeBit(16) == "C1 contactor ch3"
+        && Pci1734Do.DescribeBit(4) == "đèn ĐỎ" && Pci1734Do.DescribeBit(7) == "CÒI"
+        && Pci1734Do.DescribeBit(12) == "(kỳ vọng KHÔNG dùng)", "DescribeBit nhãn DO-walk (R23 mục 1)");
     var es2 = new MockEstop(true); var g2 = new SafetyGuard(es2);
     var mdo = new MockDigitalOut(); var pci = new Pci1734Do(mdo, g2);
     bool blk2 = false; try { pci.SetLine(2, ChLine.Relay, true); } catch (SafetyBlockedException) { blk2 = true; }
@@ -1090,6 +1093,41 @@ static int RigWake(int channel, int secs)
 #endif
 }
 
+// DO-walk: bật/tắt TỪNG DO (0..31) một, in nhãn kỳ vọng để vận hành xác nhận (R23 mục 1).
+// CHỈ đặc tính — công suất PHẢI tắt (tủ A2 off / không pack / không HV). E-STOP gate; hết/ mất E-STOP -> AllZero.
+static int RigDoWalk(int secPerDo)
+{
+#if RB_DAQNAVI && RB_SERIAL
+    Console.WriteLine($"[rig-do-walk] bật/tắt TỪNG DO (0..31), {secPerDo}s mỗi cái. CHỈ đặc tính — ĐẢM BẢO công suất TẮT (A2 off/không pack/không HV). E-STOP bất kỳ lúc nào.");
+    Pci1734Daq dio;
+    try { dio = new Pci1734Daq(); } catch (Exception ex) { Console.WriteLine($"  LỖI mở card: {ex.Message} (SystemPlatform/HSBT còn giữ?)"); return 1; }
+    using (dio)
+    using (var estop = new SerialEstop())
+    {
+        var guard = new SafetyGuard(estop);
+        System.Threading.Thread.Sleep(300);   // chờ poll E-STOP COM5
+        Console.WriteLine($"  card={dio.Name}  E-STOP (echo TX-RX) nhả/an toàn = {estop.EstopOk}");
+        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP nhấn/đứt dây/không echo) -> KHÔNG chạy. [fail-safe]"); return 2; }
+        try
+        {
+            for (int bit = 0; bit < dio.Count; bit++)
+            {
+                if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP/guard MẤT an toàn -> dừng NGAY."); break; }
+                Console.WriteLine($"  >>> DO{bit,2} = ON   | kỳ vọng: {Pci1734Do.DescribeBit(bit)}   (xác nhận: click relay / đèn / đo thông mạch)");
+                dio.SetBit(bit, true);
+                for (int t = 0; t < secPerDo * 10; t++) { if (!guard.WriteAllowed()) break; System.Threading.Thread.Sleep(100); }
+                dio.SetBit(bit, false);
+            }
+        }
+        finally { dio.AllZero(); Console.WriteLine("  <<< tất cả 32 DO = 0. [fail-safe]"); }
+    }
+    return 0;
+#else
+    Console.WriteLine("[rig-do-walk] cần build: -p:RbDaqnavi=true -p:RbSerial=true (card PCI-1734 + E-STOP COM5).");
+    return 1;
+#endif
+}
+
 // Chẩn đoán E-STOP COM5 (ĐỌC-ONLY): tìm giao thức Nuvoton — nghe thụ động + thử query + poll để xem byte đổi khi nhấn/nhả.
 static int EstopCheck(string com, int baud)
 {
@@ -1881,6 +1919,8 @@ if (a.Contains("--rig-wake-can"))
     string dbc = ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
     return RigWakeCan(ch, IntArg(a, "--secs", 15), dbc, ArgVal(a, "--canet") ?? "10.227.234.5", IntArg(a, "--port", 4001));
 }
+if (a.Contains("--rig-do-walk"))
+    return RigDoWalk(IntArg(a, "--secs", 2));
 if (a.Contains("--rig-wake"))
 {
     int i = a.IndexOf("--rig-wake");
@@ -2009,5 +2049,5 @@ if (a.Contains("--gdbprobe"))
     return GdbProbe(IpArg(a) ?? "192.168.1.20");
 if (a.Contains("--monitor"))
     return await Monitor(IpArg(a) ?? "192.168.1.20", IntArg(a, "--secs", 15));
-Console.WriteLine("dùng: --selftest | --console [dir] [--port N] |--run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N]");
+Console.WriteLine("dùng: --selftest | --console [dir] [--port N] |--run-demo [dir] [--dashboard] | --wms [dir] [--port N] [--key K] [--users <f>] | --auth-hash <name> <role> <pass> [f] | --flow-editor [dir] [--port N] | --p1demo | --p2demo | --flow <json> | --his [dir] | --his-demo [dir] | --dbc <file> | --bms-profile <json> [--dbc <f>] | --gdbhist <file> | --gdbmod <file> | --parse <bin> | --monitor <ip> [--secs N] | --dashboard [--monitor <ip>] [--demo] [--port N] [--secs N] | --rig-do-walk [--secs N]");
 return 0;

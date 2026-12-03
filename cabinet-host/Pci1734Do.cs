@@ -22,6 +22,19 @@ public sealed class Pci1734Do
         return (ch - 1) * 8 + (int)line;
     }
 
+    /// <summary>Nhãn KỲ VỌNG của 1 bit DO (0..31) theo khảo sát HAOSEN-REPLACEMENT-ARCH §2.2 — CHƯA CHỐT, dùng để
+    /// đối chiếu khi chạy DO-walk trên rig (bài R23 mục 1). Khối ch1 (DO4-7) = đèn/còi; DO8+ lline 4-7 kỳ vọng KHÔNG dùng.</summary>
+    public static string DescribeBit(int bit)
+    {
+        if ((uint)bit > 31) return $"DO{bit} (ngoài 0..31)";
+        int ch = bit / 8 + 1, r = bit % 8;
+        if (r <= 3)
+            return $"{r switch { 0 => "C1 contactor", 1 => "R1 relay", 2 => "BMS+", 3 => "KL15", _ => "?" }} ch{ch}";
+        if (bit <= 7)
+            return (Signal)bit switch { Signal.Red => "đèn ĐỎ", Signal.Yellow => "đèn VÀNG", Signal.Green => "đèn XANH", Signal.Buzzer => "CÒI", _ => "?" };
+        return "(kỳ vọng KHÔNG dùng)";
+    }
+
     /// <summary>Đặt 1 đường (C1/R1/BMS+/KL15) của kênh. QUA guard.</summary>
     public void SetLine(int ch, ChLine line, bool on)
     {
