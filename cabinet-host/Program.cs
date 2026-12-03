@@ -607,15 +607,18 @@ static int SelfTest(bool verbose = false)
         "0x0202 step: stepId=1 + bodyLen=117 (4 param)");
     CHK(astep[60] == 1 && BitConverter.ToInt32(astep, 61) == 1 && BitConverter.ToInt32(astep, 65) == 0 && BitConverter.ToDouble(astep, 69) == 1.0 && BitConverter.ToDouble(astep, 77) == 52,
         "0x0202 step: stepname=1(CC) + StepParam len=1 type=0 radio=1.0 value=52 (khớp file quy trình thật)");
-    // Cắt SOC theo tín hiệu BMS: đúng giá trị của file quy trình thật (khoá 135173, ">= 40", "hoặc", bước kế)
+    // Khoá tín hiệu DBC tính ĐỘNG từ canaddr/ver/id (không hard-code) — VF3 SocActual_EST = 135173 (0x21005)
+    CHK(SxWrite.DbcSignalKey(0x10001, 0, 5) == 135173 && SxWrite.DbcSignalKey(0x10001, 0, 5) == 0x21005, "DbcSignalKey(canaddr,ver,id) -> 135173 (công thức WorkBuildEdit.cs:9646)");
+    int vf3SocKey = SxWrite.DbcSignalKey(0x10001, 0, 5);
+    // Cắt SOC theo tín hiệu BMS: đúng giá trị của file quy trình thật (khoá tính động, ">= 40", "hoặc", bước kế)
     var socStep = SxWrite.AddStep("G", 1, new List<TestStep> {
         new() { Name = "Charge", Mode = StepMode.CC, Current = 52,
-                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40, SignalKey = 135173 } } } });
+                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40, SignalKey = vf3SocKey } } } });
     CHK(socStep[133] == 1 && BitConverter.ToInt32(socStep, 134) == 0x21005 && socStep[138] == 0x13 && socStep[139] == 0 && BitConverter.ToInt32(socStep, 140) == 0
         && BitConverter.ToInt32(socStep, 144) == 1 && BitConverter.ToInt32(socStep, 148) == 0 && BitConverter.ToDouble(socStep, 152) == 1.0 && BitConverter.ToDouble(socStep, 160) == 40,
         "0x0202 cắt SOC: cutType=khoá tín hiệu 0x21005, optType=0x13, value{1,0,1.0,40}");
     var socLe = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "Dis", Mode = StepMode.CC, Current = -52,
-                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Le, Value = 38, SignalKey = 135173 } } } });
+                Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Le, Value = 38, SignalKey = vf3SocKey } } } });
     CHK(socLe[138] == 0x14, "0x0202 cắt SOC '<=' -> optType=0x14");
     var socNoKey = SxWrite.AddStep("G", 1, new List<TestStep> { new() { Name = "C", Mode = StepMode.CC, Current = 52,
                 Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 31 } } } });

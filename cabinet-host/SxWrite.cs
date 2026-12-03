@@ -172,6 +172,13 @@ public static class SxWrite
         StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv => (0, Math.Abs(s.Current)),
         StepMode.CV or StepMode.Cpcv => (0, s.Voltage), StepMode.CP => (0, s.Power), _ => (0, null),
     };
+
+    /// <summary>Khoá tín hiệu DBC = cutType của cutoff theo tín hiệu BMS (0x0202). CÔNG THỨC HAOSEN (WorkBuildEdit.cs:9646 — đã kiểm chéo):
+    ///   key = ((ver==0?2:1)&lt;&lt;16) | ((canaddr&amp;0xF)&lt;&lt;12) | DBCSignals.id.
+    ///   canaddr/ver/id lấy từ bảng DBC đã nạp của TRẠM (ĐỘNG — không hằng số). VF3 SocActual_EST(canaddr 0x10001, ver 0, id 5) = 135173 (0x21005).</summary>
+    public static int DbcSignalKey(int canaddr, int ver, int id)
+        => ((ver == 0 ? 2 : 1) << 16) | ((canaddr & 0xF) << 12) | id;
+
     /// <summary>cutType wire (CutTypes). Trả null = cutoff CHỈ đánh giá PC-side (tủ không có loại này) → không nạp tủ.</summary>
     private static int? CutoffTypeCode(Cutoff c) => c.Type switch
     {
