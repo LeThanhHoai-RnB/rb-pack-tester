@@ -22,8 +22,9 @@ public sealed class Pci1734Do
         return (ch - 1) * 8 + (int)line;
     }
 
-    /// <summary>Nhãn KỲ VỌNG của 1 bit DO (0..31) theo khảo sát HAOSEN-REPLACEMENT-ARCH §2.2 — CHƯA CHỐT, dùng để
-    /// đối chiếu khi chạy DO-walk trên rig (bài R23 mục 1). Khối ch1 (DO4-7) = đèn/còi; DO8+ lline 4-7 kỳ vọng KHÔNG dùng.</summary>
+    /// <summary>Nhãn KỲ VỌNG của 1 bit DO (0..31) để đối chiếu khi chạy DO-walk trên rig (R23 mục 1).
+    /// Nguồn: MongoDB TestDB.Instruction (tên IDO&lt;n&gt;.CH..) — kỳ vọng, CHỜ CONFIRM vật lý.
+    /// Mỗi kênh base (ch−1)×8: +0 C1 · +1 R1 · +2 BMS+ · +3 KL15. DO4-7 đèn/còi. DO12-15 = B1-B4 (relay B). DO20-23/28-31 chưa thấy.</summary>
     public static string DescribeBit(int bit)
     {
         if ((uint)bit > 31) return $"DO{bit} (ngoài 0..31)";
@@ -32,7 +33,8 @@ public sealed class Pci1734Do
             return $"{r switch { 0 => "C1 contactor", 1 => "R1 relay", 2 => "BMS+", 3 => "KL15", _ => "?" }} ch{ch}";
         if (bit <= 7)
             return (Signal)bit switch { Signal.Red => "đèn ĐỎ", Signal.Yellow => "đèn VÀNG", Signal.Green => "đèn XANH", Signal.Buzzer => "CÒI", _ => "?" };
-        return "(kỳ vọng KHÔNG dùng)";
+        if (bit is >= 12 and <= 15) return $"B{bit - 11} (relay B)";   // DO12-15 = B1-B4 (R23: MongoDB Instruction)
+        return "(chưa thấy trong code — kỳ vọng KHÔNG dùng)";
     }
 
     /// <summary>Đặt 1 đường (C1/R1/BMS+/KL15) của kênh. QUA guard.</summary>

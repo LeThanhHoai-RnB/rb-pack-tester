@@ -77,7 +77,8 @@ static int SelfTest(bool verbose = false)
         && Pci1734Do.BitOf(4, ChLine.Kl15) == 27 && (int)Signal.Buzzer == 7, "Pci1734 map DO khớp khảo sát");
     CHK(Pci1734Do.DescribeBit(2) == "BMS+ ch1" && Pci1734Do.DescribeBit(16) == "C1 contactor ch3"
         && Pci1734Do.DescribeBit(4) == "đèn ĐỎ" && Pci1734Do.DescribeBit(7) == "CÒI"
-        && Pci1734Do.DescribeBit(12) == "(kỳ vọng KHÔNG dùng)", "DescribeBit nhãn DO-walk (R23 mục 1)");
+        && Pci1734Do.DescribeBit(12) == "B1 (relay B)" && Pci1734Do.DescribeBit(15) == "B4 (relay B)"
+        && Pci1734Do.DescribeBit(20).StartsWith("(chưa thấy"), "DescribeBit nhãn DO-walk (R23 mục 1)");
     var es2 = new MockEstop(true); var g2 = new SafetyGuard(es2);
     var mdo = new MockDigitalOut(); var pci = new Pci1734Do(mdo, g2);
     bool blk2 = false; try { pci.SetLine(2, ChLine.Relay, true); } catch (SafetyBlockedException) { blk2 = true; }
