@@ -1,0 +1,148 @@
+==============================================================================
+UNIT: Bo1 ELE11007071AA (0003088)
+==============================================================================
+
+0x215  [02 1C 41 18 AA C8 22 00]
+   Checksum_0x215               raw=2
+   Rolling_Counter_0x215        raw=12
+   BMS_SOE                      raw=34     val=17 %
+   BMS_HWCrash_Sts              raw=0      val=0 
+   BMS_HVIL_STS                 raw=1      val=1 
+   BMS_IGN_Sts                  raw=0      val=0 
+   BMS_Sys_STS                  raw=6      val=6 
+   BMS_HVOnOff_STS              raw=0      val=0 
+   BMS_Balance_STS              raw=0      val=0 
+   BMS_SocActual_EST            raw=170    val=17 percent
+   BMS_BatBalance_ERR           raw=1      val=1 
+   BMS_ISU_Status               raw=0      val=0 
+   BMS_ERR_LEV                  raw=4      val=4 
+   BMS_SOH                      raw=200    val=100 %
+   BMS_HV_Sts                   raw=0      val=0 
+
+0x5E0  [1B 0C 80 0C 80 0C 80 16]
+   BMS_Voltage_FrameNumber      raw=27     val=27 
+   BMS_Voltage_Value1           raw=3200   val=3200 
+   BMS_Voltage_Value2           raw=3200   val=3200 
+   BMS_Voltage_Value3           raw=3200   val=3200 
+   softwore_version             raw=22     val=22 
+
+0x513  [13 00 00 00 00 00 00 00]
+
+0x125  [BA F8 FF FF FF FF FF FF]
+   Checksum_0x125               raw=186
+   Rolling_Counter_0x125        raw=8
+   BMS_AllowDischgCurr          raw=65535  val=6553.5 A
+   BMS_AllowDischgCurrPeak      raw=65535  val=6553.5 A
+
+0x5E4  [CB 0D 00 2B 64 11 11 11]
+==============================================================================
+UNIT: Bo2 MGreen (ELE11007097HA-01)
+==============================================================================
+
+0x215  [5E 19 40 1F FF 04 00 00]
+   Checksum_0x215               raw=94
+   Rolling_Counter_0x215        raw=9
+   BMS_SOE                      raw=0      val=0 %
+   BMS_HWCrash_Sts              raw=0      val=0 
+   BMS_HVIL_STS                 raw=0      val=0 
+   BMS_IGN_Sts                  raw=0      val=0 
+   BMS_Sys_STS                  raw=7      val=7 
+   BMS_HVOnOff_STS              raw=0      val=0 
+   BMS_Balance_STS              raw=0      val=0 
+   BMS_SocActual_EST            raw=1023   val=102.3 percent
+   BMS_BatBalance_ERR           raw=1      val=1 
+   BMS_ISU_Status               raw=0      val=0 
+   BMS_ERR_LEV                  raw=4      val=4 
+   BMS_SOH                      raw=4      val=2 %
+   BMS_HV_Sts                   raw=0      val=0 
+
+0x5E0  [19 00 00 00 00 00 00 38]
+   BMS_Voltage_FrameNumber      raw=25     val=25 
+   BMS_Voltage_Value1           raw=0      val=0 
+   BMS_Voltage_Value2           raw=0      val=0 
+   BMS_Voltage_Value3           raw=0      val=0 
+   softwore_version             raw=56     val=56 
+
+0x513  [13 10 00 20 00 00 00 00]
+
+0x125  [03 F2 FF FF 80 00 80 00]
+   Checksum_0x125               raw=3
+   Rolling_Counter_0x125        raw=2
+   BMS_AllowDischgCurr          raw=65535  val=6553.5 A
+   BMS_AllowDischgCurrPeak      raw=32768  val=3276.8 A
+
+0x5E4  [CC EB A2 80 00 00 00 FF]
+==============================================================================
+UNIT: Bo3 VF3 (ELE11007107HA-01)
+==============================================================================
+
+0x215  [06 19 41 1C 00 00 00 00]
+   Checksum_0x215               raw=6
+   Rolling_Counter_0x215        raw=9
+   BMS_SOE                      raw=0      val=0 %
+   BMS_HWCrash_Sts              raw=0      val=0 
+   BMS_HVIL_STS                 raw=1      val=1 
+   BMS_IGN_Sts                  raw=0      val=0 
+   BMS_Sys_STS                  raw=7      val=7 
+   BMS_HVOnOff_STS              raw=0      val=0 
+   BMS_Balance_STS              raw=0      val=0 
+   BMS_SocActual_EST            raw=0      val=0 percent
+   BMS_BatBalance_ERR           raw=1      val=1 
+   BMS_ISU_Status               raw=0      val=0 
+   BMS_ERR_LEV                  raw=4      val=4 
+   BMS_SOH                      raw=0      val=0 %
+   BMS_HV_Sts                   raw=0      val=0 
+
+0x5E0  [19 00 00 00 00 00 00 34]
+   BMS_Voltage_FrameNumber      raw=25     val=25 
+   BMS_Voltage_Value1           raw=0      val=0 
+   BMS_Voltage_Value2           raw=0      val=0 
+   BMS_Voltage_Value3           raw=0      val=0 
+   softwore_version             raw=52     val=52 
+
+0x513  [13 10 00 20 00 00 00 00]
+
+0x125  [9C F2 00 00 00 00 FF FF]
+   Checksum_0x125               raw=156
+   Rolling_Counter_0x125        raw=2
+   BMS_AllowDischgCurr          raw=0      val=0 A
+   BMS_AllowDischgCurrPeak      raw=0      val=0 A
+
+0x5E4  [CC EB A2 80 00 00 00 FF]
+==============================================================================
+UNIT: Bo4 ELE11007071AA CKD (2100086)
+==============================================================================
+
+0x215  [DC 5C 41 18 AA C8 22 00]
+   Checksum_0x215               raw=220
+   Rolling_Counter_0x215        raw=12
+   BMS_SOE                      raw=34     val=17 %
+   BMS_HWCrash_Sts              raw=0      val=0 
+   BMS_HVIL_STS                 raw=1      val=1 
+   BMS_IGN_Sts                  raw=1      val=1 
+   BMS_Sys_STS                  raw=6      val=6 
+   BMS_HVOnOff_STS              raw=0      val=0 
+   BMS_Balance_STS              raw=0      val=0 
+   BMS_SocActual_EST            raw=170    val=17 percent
+   BMS_BatBalance_ERR           raw=1      val=1 
+   BMS_ISU_Status               raw=0      val=0 
+   BMS_ERR_LEV                  raw=4      val=4 
+   BMS_SOH                      raw=200    val=100 %
+   BMS_HV_Sts                   raw=0      val=0 
+
+0x5E0  [1B 0C 80 0C 80 0C 80 16]
+   BMS_Voltage_FrameNumber      raw=27     val=27 
+   BMS_Voltage_Value1           raw=3200   val=3200 
+   BMS_Voltage_Value2           raw=3200   val=3200 
+   BMS_Voltage_Value3           raw=3200   val=3200 
+   softwore_version             raw=22     val=22 
+
+0x513  [13 00 00 00 00 00 00 00]
+
+0x125  [BA F8 FF FF FF FF FF FF]
+   Checksum_0x125               raw=186
+   Rolling_Counter_0x125        raw=8
+   BMS_AllowDischgCurr          raw=65535  val=6553.5 A
+   BMS_AllowDischgCurrPeak      raw=65535  val=6553.5 A
+
+0x5E4  [CB 0D 00 2B 64 11 11 11]

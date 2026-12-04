@@ -1,0 +1,113 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+10001f60 <main+0x1480>:
+10001f60:	f7fe be6f 	b.w	10000c42 <main+0x162>
+10001f64:	4c59      	ldr	r4, [pc, #356]	@ (100020cc <main+0x15ec>)
+10001f66:	485a      	ldr	r0, [pc, #360]	@ (100020d0 <main+0x15f0>)
+10001f68:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+10001f6c:	f008 fa02 	bl	1000a374 <iprintf>
+10001f70:	2300      	movs	r3, #0
+10001f72:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+10001f76:	f7fe be5b 	b.w	10000c30 <main+0x150>
+10001f7a:	4c54      	ldr	r4, [pc, #336]	@ (100020cc <main+0x15ec>)
+10001f7c:	4854      	ldr	r0, [pc, #336]	@ (100020d0 <main+0x15f0>)
+10001f7e:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+10001f82:	f008 f9f7 	bl	1000a374 <iprintf>
+10001f86:	2300      	movs	r3, #0
+10001f88:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+10001f8c:	f7fe be47 	b.w	10000c1e <main+0x13e>
+10001f90:	4c4c      	ldr	r4, [pc, #304]	@ (100020c4 <main+0x15e4>)
+10001f92:	4852      	ldr	r0, [pc, #328]	@ (100020dc <main+0x15fc>)
+10001f94:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+10001f98:	f008 f9ec 	bl	1000a374 <iprintf>
+10001f9c:	2300      	movs	r3, #0
+10001f9e:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+10001fa2:	f7fe be33 	b.w	10000c0c <main+0x12c>
+10001fa6:	4c49      	ldr	r4, [pc, #292]	@ (100020cc <main+0x15ec>)
+10001fa8:	484d      	ldr	r0, [pc, #308]	@ (100020e0 <main+0x1600>)
+10001faa:	f8d4 109c 	ldr.w	r1, [r4, #156]	@ 0x9c
+10001fae:	f008 f9e1 	bl	1000a374 <iprintf>
+10001fb2:	f8c4 609c 	str.w	r6, [r4, #156]	@ 0x9c
+10001fb6:	f7fe be23 	b.w	10000c00 <main+0x120>
+10001fba:	484a      	ldr	r0, [pc, #296]	@ (100020e4 <main+0x1604>)
+10001fbc:	f007 fabe 	bl	1000953c <VIRT_UART_Init>
+10001fc0:	2800      	cmp	r0, #0
+10001fc2:	d144      	bne.n	1000204e <main+0x156e>
+10001fc4:	4a48      	ldr	r2, [pc, #288]	@ (100020e8 <main+0x1608>)
+10001fc6:	4847      	ldr	r0, [pc, #284]	@ (100020e4 <main+0x1604>)
+10001fc8:	2100      	movs	r1, #0
+10001fca:	f007 fac9 	bl	10009560 <VIRT_UART_RegisterCallback>
+10001fce:	2800      	cmp	r0, #0
+10001fd0:	d165      	bne.n	1000209e <main+0x15be>
+10001fd2:	4846      	ldr	r0, [pc, #280]	@ (100020ec <main+0x160c>)
+10001fd4:	f007 fab2 	bl	1000953c <VIRT_UART_Init>
+10001fd8:	2800      	cmp	r0, #0
+10001fda:	d15c      	bne.n	10002096 <main+0x15b6>
+10001fdc:	4a44      	ldr	r2, [pc, #272]	@ (100020f0 <main+0x1610>)
+10001fde:	4843      	ldr	r0, [pc, #268]	@ (100020ec <main+0x160c>)
+10001fe0:	2100      	movs	r1, #0
+10001fe2:	f007 fabd 	bl	10009560 <VIRT_UART_RegisterCallback>
+10001fe6:	2800      	cmp	r0, #0
+10001fe8:	d151      	bne.n	1000208e <main+0x15ae>
+10001fea:	4842      	ldr	r0, [pc, #264]	@ (100020f4 <main+0x1614>)
+10001fec:	f007 faa6 	bl	1000953c <VIRT_UART_Init>
+10001ff0:	2800      	cmp	r0, #0
+10001ff2:	d148      	bne.n	10002086 <main+0x15a6>
+10001ff4:	4a40      	ldr	r2, [pc, #256]	@ (100020f8 <main+0x1618>)
+10001ff6:	483f      	ldr	r0, [pc, #252]	@ (100020f4 <main+0x1614>)
+10001ff8:	2100      	movs	r1, #0
+10001ffa:	f007 fab1 	bl	10009560 <VIRT_UART_RegisterCallback>
+10001ffe:	2800      	cmp	r0, #0
+10002000:	d13d      	bne.n	1000207e <main+0x159e>
+10002002:	483e      	ldr	r0, [pc, #248]	@ (100020fc <main+0x161c>)
+10002004:	f007 fa9a 	bl	1000953c <VIRT_UART_Init>
+10002008:	2800      	cmp	r0, #0
+1000200a:	d134      	bne.n	10002076 <main+0x1596>
+1000200c:	4a3c      	ldr	r2, [pc, #240]	@ (10002100 <main+0x1620>)
+1000200e:	483b      	ldr	r0, [pc, #236]	@ (100020fc <main+0x161c>)
+10002010:	2100      	movs	r1, #0
+10002012:	f007 faa5 	bl	10009560 <VIRT_UART_RegisterCallback>
+10002016:	bb50      	cbnz	r0, 1000206e <main+0x158e>
+10002018:	483a      	ldr	r0, [pc, #232]	@ (10002104 <main+0x1624>)
+1000201a:	f007 fa8f 	bl	1000953c <VIRT_UART_Init>
+1000201e:	bb10      	cbnz	r0, 10002066 <main+0x1586>
+10002020:	4a39      	ldr	r2, [pc, #228]	@ (10002108 <main+0x1628>)
+10002022:	4838      	ldr	r0, [pc, #224]	@ (10002104 <main+0x1624>)
+10002024:	2100      	movs	r1, #0
+10002026:	f007 fa9b 	bl	10009560 <VIRT_UART_RegisterCallback>
+1000202a:	b9c0      	cbnz	r0, 1000205e <main+0x157e>
+1000202c:	4837      	ldr	r0, [pc, #220]	@ (1000210c <main+0x162c>)
+1000202e:	f007 fa85 	bl	1000953c <VIRT_UART_Init>
+10002032:	b980      	cbnz	r0, 10002056 <main+0x1576>
+10002034:	4a36      	ldr	r2, [pc, #216]	@ (10002110 <main+0x1630>)
+10002036:	4835      	ldr	r0, [pc, #212]	@ (1000210c <main+0x162c>)
+10002038:	2100      	movs	r1, #0
+1000203a:	f007 fa91 	bl	10009560 <VIRT_UART_RegisterCallback>
+1000203e:	2800      	cmp	r0, #0
+10002040:	f43e ad84 	beq.w	10000b4c <main+0x6c>
+10002044:	4833      	ldr	r0, [pc, #204]	@ (10002114 <main+0x1634>)
+10002046:	f008 fa1b 	bl	1000a480 <puts>
+1000204a:	f7fe bd7f 	b.w	10000b4c <main+0x6c>
+1000204e:	4832      	ldr	r0, [pc, #200]	@ (10002118 <main+0x1638>)
+10002050:	f008 fa16 	bl	1000a480 <puts>
+10002054:	e7b6      	b.n	10001fc4 <main+0x14e4>
+10002056:	4831      	ldr	r0, [pc, #196]	@ (1000211c <main+0x163c>)
+10002058:	f008 fa12 	bl	1000a480 <puts>
+1000205c:	e7ea      	b.n	10002034 <main+0x1554>
+1000205e:	4830      	ldr	r0, [pc, #192]	@ (10002120 <main+0x1640>)
+10002060:	f008 fa0e 	bl	1000a480 <puts>
+10002064:	e7e2      	b.n	1000202c <main+0x154c>
+10002066:	482f      	ldr	r0, [pc, #188]	@ (10002124 <main+0x1644>)
+10002068:	f008 fa0a 	bl	1000a480 <puts>
+1000206c:	e7d8      	b.n	10002020 <main+0x1540>
+1000206e:	482e      	ldr	r0, [pc, #184]	@ (10002128 <main+0x1648>)
+10002070:	f008 fa06 	bl	1000a480 <puts>
+10002074:	e7d0      	b.n	10002018 <main+0x1538>
+10002076:	482d      	ldr	r0, [pc, #180]	@ (1000212c <main+0x164c>)
+10002078:	f008 fa02 	bl	1000a480 <puts>
+1000207c:	e7c6      	b.n	1000200c <main+0x152c>
+1000207e:	482c      	ldr	r0, [pc, #176]	@ (10002130 <main+0x1650>)

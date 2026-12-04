@@ -1,0 +1,6414 @@
+{
+ "EditMessage": [
+  {
+   "name": "Edit_New",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "Edit_Open",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "Edit_Save",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "Edit_SaveAs",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "Edit_Cut",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "Edit_Copy",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "Edit_Paste",
+   "value": 6,
+   "desc": null
+  },
+  {
+   "name": "Edit_Insert",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "Edit_del",
+   "value": 8,
+   "desc": null
+  },
+  {
+   "name": "Edit_Clear",
+   "value": 9,
+   "desc": null
+  },
+  {
+   "name": "Edit_Check",
+   "value": 10,
+   "desc": null
+  },
+  {
+   "name": "Edit_Print",
+   "value": 11,
+   "desc": null
+  },
+  {
+   "name": "Edit_HideGlableWnd",
+   "value": 12,
+   "desc": null
+  },
+  {
+   "name": "Edit_HideOutputWnd",
+   "value": 13,
+   "desc": null
+  },
+  {
+   "name": "Edit_UpdataUI",
+   "value": 14,
+   "desc": null
+  },
+  {
+   "name": "Edit_UpdataFormUI",
+   "value": 15,
+   "desc": null
+  },
+  {
+   "name": "Edit_ReadyUpdata",
+   "value": 16,
+   "desc": null
+  },
+  {
+   "name": "Set_DBCFile",
+   "value": 17,
+   "desc": null
+  },
+  {
+   "name": "Set_ProtectParam",
+   "value": 18,
+   "desc": null
+  },
+  {
+   "name": "Set_CostomParam",
+   "value": 19,
+   "desc": null
+  },
+  {
+   "name": "Edit_SaveServer",
+   "value": 20,
+   "desc": null
+  },
+  {
+   "name": "Edit_UpDateServer",
+   "value": 21,
+   "desc": null
+  },
+  {
+   "name": "Edit_CopyHParam",
+   "value": 22,
+   "desc": null
+  },
+  {
+   "name": "Edit_PasteHParam",
+   "value": 23,
+   "desc": null
+  },
+  {
+   "name": "Edit_SaveJosn",
+   "value": 24,
+   "desc": null
+  }
+ ],
+ "WorkStepErrType": [
+  {
+   "name": "WorkStepErrNone",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "WorkStepErrErr",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "WorkStepErrWarring",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "WorkStepErrNotify",
+   "value": 3,
+   "desc": null
+  }
+ ],
+ "CopyType": [
+  {
+   "name": "SingleProtect",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "Incubator",
+   "value": 1,
+   "desc": null
+  }
+ ],
+ "WorkTypes": [
+  {
+   "name": "WorkTypeStandy",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCC",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCVC",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPC",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCVC",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCD",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCVD",
+   "value": 6,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPD",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCVD",
+   "value": 8,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCRD",
+   "value": 9,
+   "desc": null
+  },
+  {
+   "name": "WorkPulse",
+   "value": 10,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeAbeyance",
+   "value": 11,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCycle",
+   "value": 12,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCustom1",
+   "value": 13,
+   "desc": null
+  },
+  {
+   "name": "WorkSlop",
+   "value": 14,
+   "desc": null
+  },
+  {
+   "name": "WorkPackCCCV",
+   "value": 15,
+   "desc": null
+  },
+  {
+   "name": "WorkCondition",
+   "value": 16,
+   "desc": null
+  },
+  {
+   "name": "WorkDCIR",
+   "value": 17,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCRC",
+   "value": 18,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeIf",
+   "value": 19,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeElse",
+   "value": 20,
+   "desc": null
+  },
+  {
+   "name": "WorkTypePause",
+   "value": 21,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeInstruction",
+   "value": 22,
+   "desc": null
+  },
+  {
+   "name": "WorkIncubTemp",
+   "value": 23,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPVC",
+   "value": 24,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPVD",
+   "value": 25,
+   "desc": null
+  },
+  {
+   "name": "WorkThirdDevice",
+   "value": 28,
+   "desc": null
+  },
+  {
+   "name": "WorkIncubTemp2",
+   "value": 29,
+   "desc": null
+  },
+  {
+   "name": "MultiWorkCondition",
+   "value": 27,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeEnd",
+   "value": 255,
+   "desc": null
+  }
+ ],
+ "WorkTypeValue": [
+  {
+   "name": "WorkTypeStandy",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeAbeyance",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCycle",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "WorkTypePause",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeInstruction",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCC",
+   "value": 17,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCVC",
+   "value": 18,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPC",
+   "value": 19,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCVC",
+   "value": 20,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCRC",
+   "value": 21,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCD",
+   "value": 33,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCVD",
+   "value": 34,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPD",
+   "value": 35,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCCVD",
+   "value": 36,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCRD",
+   "value": 37,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCustom1",
+   "value": 48,
+   "desc": null
+  },
+  {
+   "name": "WorkPulse",
+   "value": 49,
+   "desc": null
+  },
+  {
+   "name": "WorkSlop",
+   "value": 50,
+   "desc": null
+  },
+  {
+   "name": "WorkCondition",
+   "value": 51,
+   "desc": null
+  },
+  {
+   "name": "WorkDCIR",
+   "value": 52,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeIf",
+   "value": 65,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeElse",
+   "value": 66,
+   "desc": null
+  },
+  {
+   "name": "WorkIncubTemp",
+   "value": 67,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPVC",
+   "value": 68,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeCPVD",
+   "value": 69,
+   "desc": null
+  },
+  {
+   "name": "MultiWorkCondition",
+   "value": 70,
+   "desc": null
+  },
+  {
+   "name": "WorkThirdDevice",
+   "value": 71,
+   "desc": null
+  },
+  {
+   "name": "WorkIncubTemp2",
+   "value": 72,
+   "desc": null
+  },
+  {
+   "name": "WorkTypeEnd",
+   "value": 255,
+   "desc": null
+  }
+ ],
+ "CutofTypeValue": [
+  {
+   "name": "CutofTypeValueTime",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueV",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueI",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueC",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSV",
+   "value": 240,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueE",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueVDiff",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSUV",
+   "value": 6,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSDV",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueUTemp",
+   "value": 8,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDTemp",
+   "value": 9,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueTDiff",
+   "value": 20,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDeltaV",
+   "value": 10,
+   "desc": null
+  },
+  {
+   "name": "CutTypeDelayProtect",
+   "value": 12,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSimpleCap",
+   "value": 16,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueVoltUpper",
+   "value": 21,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueVoltLower",
+   "value": 19,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueOutVolDiff",
+   "value": 18,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSingelCycCap",
+   "value": 54,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycSingelChargeCap",
+   "value": 55,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycSingelDischargeCap",
+   "value": 56,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSingelCycEng",
+   "value": 57,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSingelCycChargeEng",
+   "value": 58,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSingelCycDischargeEng",
+   "value": 59,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSumCap",
+   "value": 60,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSumTime",
+   "value": 61,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDischargeVolt",
+   "value": 62,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDischargeCurr",
+   "value": 63,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDischargePower",
+   "value": 64,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChargeCap",
+   "value": 65,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChargeEng",
+   "value": 67,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycChargeVHR",
+   "value": 69,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCycChargeLastOnVHR",
+   "value": 70,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueSocCalculate",
+   "value": 71,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCurrentLayer",
+   "value": 76,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueCurrentStep",
+   "value": 77,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueIncubatorTemp",
+   "value": 65537,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueIncubatorHum",
+   "value": 983042,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillCurrentTemperature",
+   "value": 1048579,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillCurrentFlow",
+   "value": 16777221,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePulseCount",
+   "value": 241,
+   "desc": null
+  },
+  {
+   "name": "ExpandCycleCapacityRetention",
+   "value": 74,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillOutTemperature",
+   "value": 1048596,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValuePositiveTestValue",
+   "value": 1077249,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueNegativeTestValue",
+   "value": 1077250,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueDirectCoolerMode",
+   "value": 1048620,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueTdTmpSet",
+   "value": 1048597,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueTdHumSet",
+   "value": 1048598,
+   "desc": null
+  },
+  {
+   "name": "CutofTypeValueChillSetFlow",
+   "value": 1048613,
+   "desc": null
+  }
+ ],
+ "CutoffReturnValue": [
+  {
+   "name": "CutoffNext",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "CutoffStop",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "CutoffProtect",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "CutoffGoto",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "CutoffCon",
+   "value": 4,
+   "desc": null
+  }
+ ],
+ "UintTypeValue": [
+  {
+   "name": "UintTypet",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "UintTypeV",
+   "value": 16,
+   "desc": null
+  },
+  {
+   "name": "UintTypeI",
+   "value": 32,
+   "desc": null
+  },
+  {
+   "name": "UintTypeC",
+   "value": 48,
+   "desc": null
+  },
+  {
+   "name": "UintTypeE",
+   "value": 64,
+   "desc": null
+  },
+  {
+   "name": "UintTypeP",
+   "value": 80,
+   "desc": null
+  },
+  {
+   "name": "UintTypeR",
+   "value": 96,
+   "desc": null
+  },
+  {
+   "name": "UintTypeT",
+   "value": 112,
+   "desc": null
+  },
+  {
+   "name": "UintTypePr",
+   "value": 240,
+   "desc": null
+  },
+  {
+   "name": "UintTypeF",
+   "value": 160,
+   "desc": null
+  }
+ ],
+ "WorkingConditionTypes": [
+  {
+   "name": "WorkingConditionCC",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "WorkingConditionCV",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "WorkingConditionMT",
+   "value": 2,
+   "desc": null
+  }
+ ],
+ "EnumActionPermission": [
+  {
+   "name": "NotNeed",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_10001"
+  },
+  {
+   "name": "ConectDevice",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_10002"
+  },
+  {
+   "name": "EditStep",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_10003"
+  },
+  {
+   "name": "StepJump",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_10004"
+  },
+  {
+   "name": "StepStart",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_10005"
+  },
+  {
+   "name": "StepPause",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_10006"
+  },
+  {
+   "name": "StepContinue",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_10007"
+  },
+  {
+   "name": "StepStop",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_10008"
+  },
+  {
+   "name": "ClearFault",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_10009"
+  },
+  {
+   "name": "OpenChannelData",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_10010"
+  },
+  {
+   "name": "GetChannelInfo",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_10011"
+  },
+  {
+   "name": "AddDevice",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_10012"
+  },
+  {
+   "name": "DeleteDevice",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_10013"
+  },
+  {
+   "name": "UpdateDeviceInfo",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_10014"
+  },
+  {
+   "name": "ProtectSet",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_10015"
+  },
+  {
+   "name": "ConfigHisTranRate",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_10016"
+  },
+  {
+   "name": "AuxConfig",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_10017"
+  },
+  {
+   "name": "UserManager",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_10018"
+  },
+  {
+   "name": "ParallelAdd",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_10019"
+  },
+  {
+   "name": "ParallelRemove",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_10020"
+  },
+  {
+   "name": "ChannelDetailedInfo",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_10021"
+  },
+  {
+   "name": "MapBarcode",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_10022"
+  },
+  {
+   "name": "SetACLevel",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_10030"
+  },
+  {
+   "name": "LoaderStepFile",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_10023"
+  },
+  {
+   "name": "QuickStartup",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_10024"
+  },
+  {
+   "name": "ExitSystem",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_10026"
+  },
+  {
+   "name": "SetDeviceInfo",
+   "value": 26,
+   "desc": "璁剧疆璁惧�囦俊鎭�"
+  },
+  {
+   "name": "ModfiyUserPasswd",
+   "value": 27,
+   "desc": "淇�鏀瑰瘑鐮�"
+  },
+  {
+   "name": "MapTemBox",
+   "value": 28,
+   "desc": "鏄犲皠娓╃��"
+  },
+  {
+   "name": "RemoveCell",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_10027"
+  },
+  {
+   "name": "FileStart",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_10028"
+  },
+  {
+   "name": "Polar",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_10029"
+  },
+  {
+   "name": "LightVoice",
+   "value": 32,
+   "desc": "瀹屾垚鍚庡０鍏夋彁閱�"
+  },
+  {
+   "name": "ClearLightVoice",
+   "value": 33,
+   "desc": "娓呴櫎瀹屾垚澹板厜鎻愮ず"
+  },
+  {
+   "name": "ClearVoice",
+   "value": 34,
+   "desc": "鍛婅�︽秷闊�"
+  },
+  {
+   "name": "SetEmergencyStopVol",
+   "value": 35,
+   "desc": "璁剧疆鎬ュ仠鐢靛帇涓婁笅闄�"
+  },
+  {
+   "name": "SetIdleAlarm",
+   "value": 36,
+   "desc": "璁剧疆闂叉椂鍛婅��"
+  },
+  {
+   "name": "SetCycleModel",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_10031"
+  },
+  {
+   "name": "SetMessageInfoConfig",
+   "value": 38,
+   "desc": "璁剧疆娑堟伅闃熷垪鏈嶅姟鍙傛暟"
+  },
+  {
+   "name": "SetChargeRatioConfig",
+   "value": 39,
+   "desc": "璁剧疆鎷撳睍寰�鐜�鍏呭叆姣斾繚鎶や笂涓嬮檺"
+  },
+  {
+   "name": "SetCapacityChangeConfig",
+   "value": 40,
+   "desc": "璁剧疆鎷撳睍寰�鐜�瀹归噺淇濇寔鐜囧拰瀹归噺琛板噺鐜囦繚鎶�"
+  },
+  {
+   "name": "SetAutoParallel",
+   "value": 41,
+   "desc": "璁剧疆鑷�鍔ㄥ苟鑱斾娇鑳藉拰鑷�鍔ㄥ苟鑱旈槇鍊�"
+  },
+  {
+   "name": "SetComplete",
+   "value": 42,
+   "desc": "鏍囪�板畬鎴�"
+  },
+  {
+   "name": "SetCycleCalAction",
+   "value": 43,
+   "desc": "璁剧疆鍛ㄦ湡鍗曠嫭璁＄畻"
+  },
+  {
+   "name": "AgvAndIoBindChannel",
+   "value": 44,
+   "desc": "Agv鍜孖o缁戝畾閫氶亾"
+  },
+  {
+   "name": "InputBarCode",
+   "value": 45,
+   "desc": "褰曞叆鏉＄爜"
+  }
+ ],
+ "EnmuControl": [
+  {
+   "name": "Null",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_20001"
+  },
+  {
+   "name": "Start",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_20002"
+  },
+  {
+   "name": "QuickStart",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_20003"
+  },
+  {
+   "name": "Stop",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_20004"
+  },
+  {
+   "name": "FileStart",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_20028"
+  },
+  {
+   "name": "Pause",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_20005"
+  },
+  {
+   "name": "Continue",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_20006"
+  },
+  {
+   "name": "ClearFault",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_20007"
+  },
+  {
+   "name": "ParallelAdd",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_20008"
+  },
+  {
+   "name": "ParallelRemove",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_20009"
+  },
+  {
+   "name": "Jump",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_20010"
+  },
+  {
+   "name": "MapBarcode",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_20011"
+  },
+  {
+   "name": "MapAndRun",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_20012"
+  },
+  {
+   "name": "AdjustAux",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_20013"
+  },
+  {
+   "name": "LigthOn",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_20014"
+  },
+  {
+   "name": "LigthOff",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_20015"
+  },
+  {
+   "name": "other",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_20016"
+  },
+  {
+   "name": "MapTemBox",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_20017"
+  },
+  {
+   "name": "RemoveCell",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_20018"
+  },
+  {
+   "name": "Polar",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_20019"
+  },
+  {
+   "name": "VoiceLight",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_20020"
+  },
+  {
+   "name": "SetACLevel",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_20021"
+  },
+  {
+   "name": "AppPause",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_20022"
+  },
+  {
+   "name": "SetComplete",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_20023"
+  },
+  {
+   "name": "ConfigureDeliveryChannel",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_21024"
+  },
+  {
+   "name": "ReadConfigureDeliveryChannel",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_21025"
+  }
+ ],
+ "EnumDataItem": [
+  {
+   "name": "Volt",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_30001"
+  },
+  {
+   "name": "Current",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_30002"
+  },
+  {
+   "name": "DisChargeVolt",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_30018"
+  },
+  {
+   "name": "DisChargeCurr",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_30019"
+  },
+  {
+   "name": "DisChargePower",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_30020"
+  },
+  {
+   "name": "Temp",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_30003"
+  },
+  {
+   "name": "Capacity",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_30004"
+  },
+  {
+   "name": "Energy",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_30005"
+  },
+  {
+   "name": "Power",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_30006"
+  },
+  {
+   "name": "Resistance",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_30007"
+  },
+  {
+   "name": "StepTime",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_30008"
+  },
+  {
+   "name": "RunTime",
+   "value": 11,
+   "desc": "杩愯�屾椂闂�"
+  },
+  {
+   "name": "SumVoltRate",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_30017"
+  },
+  {
+   "name": "CycChagerCapacity",
+   "value": 13,
+   "desc": "绱�璁″厖鐢靛�归噺"
+  },
+  {
+   "name": "CycDischagerCapacity",
+   "value": 14,
+   "desc": "绱�璁℃斁鐢靛�归噺"
+  },
+  {
+   "name": "CycChagerEnergy",
+   "value": 15,
+   "desc": "绱�璁″厖鐢佃兘閲�"
+  },
+  {
+   "name": "CycDischagerEnergy",
+   "value": 16,
+   "desc": "绱�璁℃斁鐢佃兘閲�"
+  },
+  {
+   "name": "incubatorTemp",
+   "value": 17,
+   "desc": "娓╃�辨俯搴�"
+  },
+  {
+   "name": "incubatorHum",
+   "value": 18,
+   "desc": "娓╃�辨箍搴�"
+  },
+  {
+   "name": "ChillerSate",
+   "value": 19,
+   "desc": "姘村喎鏈虹姸鎬�"
+  },
+  {
+   "name": "ChillerSetFlow",
+   "value": 20,
+   "desc": "姘村喎鏈鸿�惧畾娴侀噺"
+  },
+  {
+   "name": "ChillSetTemperature",
+   "value": 21,
+   "desc": "姘村喎鏈鸿�惧畾娓╁害"
+  },
+  {
+   "name": "ChillSetSuperHeat",
+   "value": 22,
+   "desc": "姘村喎鏈鸿�惧畾杩囩儹搴�"
+  },
+  {
+   "name": "ChillSetSuperCool",
+   "value": 23,
+   "desc": "姘村喎鏈鸿�惧畾杩囧喎搴�"
+  },
+  {
+   "name": "ChillerCycModel",
+   "value": 24,
+   "desc": "姘村喎鏈烘ā寮�"
+  },
+  {
+   "name": "ChillerCurrentFlow",
+   "value": 25,
+   "desc": "姘村喎鏈哄綋鍓嶆祦閲�"
+  },
+  {
+   "name": "ChillerCurrentTemperature",
+   "value": 26,
+   "desc": "姘村喎鏈哄綋鍓嶆俯搴�"
+  },
+  {
+   "name": "ChillerRetrurnTemperature",
+   "value": 27,
+   "desc": "姘村喎鏈哄洖姘存俯搴�"
+  },
+  {
+   "name": "ChillerOutletPressure",
+   "value": 28,
+   "desc": "姘村喎鏈哄嚭姘村帇鍔�"
+  },
+  {
+   "name": "ChillerReturnPressure",
+   "value": 29,
+   "desc": "姘村喎鏈哄洖姘村帇鍔�"
+  },
+  {
+   "name": "ChillerCondensationTemperature",
+   "value": 30,
+   "desc": "鍐峰嚌娓╁害"
+  },
+  {
+   "name": "ChillerSuperheat",
+   "value": 31,
+   "desc": "鍒跺喎杩囩儹搴�"
+  },
+  {
+   "name": "ChillerSupercooling",
+   "value": 32,
+   "desc": "鍒跺喎杩囧喎搴�"
+  },
+  {
+   "name": "DirectCoolerHeatingSupercooling",
+   "value": 33,
+   "desc": "鍒剁儹杩囧喎搴�"
+  },
+  {
+   "name": "DirectCoolerHeatingSuperheat",
+   "value": 34,
+   "desc": "鍒剁儹杩囩儹搴�"
+  },
+  {
+   "name": "ChillerBeforeValvePressure",
+   "value": 35,
+   "desc": "闃�鍓嶅帇鍔�"
+  },
+  {
+   "name": "ChillerOpeningOfExpansionValve",
+   "value": 36,
+   "desc": "鑶ㄨ儉闃�寮�搴�"
+  },
+  {
+   "name": "Frequency",
+   "value": 37,
+   "desc": "閾炬尝棰戠巼"
+  },
+  {
+   "name": "Amplitude",
+   "value": 38,
+   "desc": "閾炬尝骞呭��"
+  },
+  {
+   "name": "ChargeCap",
+   "value": 39,
+   "desc": "鍏呯數瀹归噺"
+  },
+  {
+   "name": "DischargeCap",
+   "value": 40,
+   "desc": "鏀剧數瀹归噺"
+  },
+  {
+   "name": "ChargeEng",
+   "value": 41,
+   "desc": "鍏呯數鑳介噺"
+  },
+  {
+   "name": "DischargeEng",
+   "value": 42,
+   "desc": "鏀剧數鑳介噺"
+  },
+  {
+   "name": "SocCalculate",
+   "value": 43,
+   "desc": "SOC璁＄畻鍊�"
+  },
+  {
+   "name": "PauseMeg",
+   "value": 44,
+   "desc": "鎵嬪姩鏆傚仠"
+  },
+  {
+   "name": "CylinderState",
+   "value": 45,
+   "desc": "姘旂几鐘舵��"
+  },
+  {
+   "name": "CylinderControl",
+   "value": 46,
+   "desc": "姘旂几鎺у埗"
+  },
+  {
+   "name": "PauseTime",
+   "value": 47,
+   "desc": "鏆傚仠鏃堕棿"
+  },
+  {
+   "name": "DCalarm",
+   "value": 48,
+   "desc": "DC鍛婅�︿俊鎭�"
+  },
+  {
+   "name": "BarCode",
+   "value": 49,
+   "desc": "鏉＄爜"
+  },
+  {
+   "name": "StepFileName",
+   "value": 50,
+   "desc": "宸ヨ壓鍚嶇О"
+  },
+  {
+   "name": "IncubatorSetTemp",
+   "value": 51,
+   "desc": "娓╃�辫�惧畾娓╁害"
+  },
+  {
+   "name": "IncubatorSetHum",
+   "value": 52,
+   "desc": "娓╃�辫�惧畾婀垮害"
+  },
+  {
+   "name": "ChillSetPower",
+   "value": 53,
+   "desc": "姘村喎鏈鸿�惧畾鍔熺巼"
+  },
+  {
+   "name": "ChillSetPressure",
+   "value": 54,
+   "desc": "姘村喎鏈鸿�惧畾鍘嬪姏"
+  },
+  {
+   "name": "SizingJudge",
+   "value": 55,
+   "desc": "鍒嗛�夊垽鏂�"
+  },
+  {
+   "name": "Notes",
+   "value": 56,
+   "desc": "澶囨敞"
+  },
+  {
+   "name": "MulVoltage",
+   "value": 57,
+   "desc": "澶氳矾鐢靛帇鍊�"
+  },
+  {
+   "name": "KeyVoltage",
+   "value": 58,
+   "desc": "涓囩敤琛ㄧ數鍘嬪��"
+  },
+  {
+   "name": "AppointmentPauseMeg",
+   "value": 59,
+   "desc": "棰勭害鏆傚仠鍘熷洜"
+  },
+  {
+   "name": "ChillerPower",
+   "value": 60,
+   "desc": "姘村喎鏈哄姛鐜�"
+  },
+  {
+   "name": "IncubatorSubTemp1",
+   "value": 61,
+   "desc": "娓╃�辫緟鍔╂俯搴�1"
+  },
+  {
+   "name": "IncubatorSubTemp2",
+   "value": 62,
+   "desc": "娓╃�辫緟鍔╂俯搴�2"
+  },
+  {
+   "name": "IncubatorSubTemp3",
+   "value": 63,
+   "desc": "娓╃�辫緟鍔╂俯搴�3"
+  },
+  {
+   "name": "IncubatorSubTemp4",
+   "value": 64,
+   "desc": "娓╃�辫緟鍔╂俯搴�4"
+  },
+  {
+   "name": "ChillerMessage",
+   "value": 65,
+   "desc": "姘村喎鏈哄憡璀︿俊鎭�"
+  },
+  {
+   "name": "ChillerOutTemp",
+   "value": 66,
+   "desc": "姘村喎鏈哄嚭姘村彛娓╁害"
+  },
+  {
+   "name": "IncubatorState",
+   "value": 67,
+   "desc": "娓╃�辩姸鎬�"
+  },
+  {
+   "name": "IncubatorModel",
+   "value": 68,
+   "desc": "娓╃�辨ā寮�"
+  },
+  {
+   "name": "MulPressure",
+   "value": 69,
+   "desc": "澶氳矾鍘嬪姏鍊�"
+  },
+  {
+   "name": "RelaySts",
+   "value": 70,
+   "desc": "缁х數鍣ㄧ姸鎬�"
+  },
+  {
+   "name": "PositiveTestVolt",
+   "value": 71,
+   "desc": "姝ｆ瀬娴嬭瘯鐢靛帇"
+  },
+  {
+   "name": "PositiveTestResistance",
+   "value": 72,
+   "desc": "姝ｆ瀬娴嬭瘯鐢甸樆"
+  },
+  {
+   "name": "PositiveTestTime",
+   "value": 73,
+   "desc": "姝ｆ瀬娴嬭瘯鏃堕棿"
+  },
+  {
+   "name": "PositiveTestValue",
+   "value": 74,
+   "desc": "姝ｆ瀬娴嬭瘯缁撴灉"
+  },
+  {
+   "name": "NegativeTestVolt",
+   "value": 75,
+   "desc": "璐熸瀬娴嬭瘯鐢靛帇"
+  },
+  {
+   "name": "NegativeTestResistance",
+   "value": 76,
+   "desc": "璐熸瀬娴嬭瘯鐢甸樆"
+  },
+  {
+   "name": "NegativeTestTime",
+   "value": 77,
+   "desc": "璐熸瀬娴嬭瘯鏃堕棿"
+  },
+  {
+   "name": "NegativeTestValue",
+   "value": 78,
+   "desc": "璐熸瀬娴嬭瘯缁撴灉"
+  },
+  {
+   "name": "AGVCurrentTestSts",
+   "value": 79,
+   "desc": "AGV鐘舵��"
+  },
+  {
+   "name": "IncubatorAlarmSts",
+   "value": 80,
+   "desc": "娓╃�卞憡璀︾姸鎬�"
+  },
+  {
+   "name": "IncubatorSetAirPressure",
+   "value": 81,
+   "desc": "娓╃�辫�惧畾姘斿帇"
+  },
+  {
+   "name": "IncubatorReadAirPressure",
+   "value": 82,
+   "desc": "娓╃�辨皵鍘�"
+  },
+  {
+   "name": "StateChangeTime",
+   "value": 83,
+   "desc": "鐘舵�佸彉鏇存椂闂�"
+  },
+  {
+   "name": "SetDirectCoolerEntranceTemperature",
+   "value": 84,
+   "desc": "璁惧畾鍒跺喎鐢垫睜鍖呭叆鍙ｆ俯搴�"
+  },
+  {
+   "name": "SetDirectCoolerCoolingSuperCool",
+   "value": 85,
+   "desc": "璁惧畾鍒跺喎杩囧喎搴�"
+  },
+  {
+   "name": "SetDirectCoolerCoolingSuperheat",
+   "value": 86,
+   "desc": "璁惧畾鍒跺喎杩囩儹搴�"
+  },
+  {
+   "name": "SetDirectCoolerHeatingSuperCool",
+   "value": 87,
+   "desc": "璁惧畾鍒剁儹杩囧喎搴�"
+  },
+  {
+   "name": "SetDirectCoolerHeatingSuperheat",
+   "value": 88,
+   "desc": "璁惧畾鍒剁儹杩囩儹搴�"
+  },
+  {
+   "name": "SetCoolingMassFlow",
+   "value": 89,
+   "desc": "璁惧畾鍒跺喎閲�"
+  },
+  {
+   "name": "SetDirectCoolerMode",
+   "value": 90,
+   "desc": "璁惧畾鐩村喎鏈烘ā寮�"
+  },
+  {
+   "name": "SetHeatingEntranceTemperature",
+   "value": 91,
+   "desc": "璁惧畾鍒剁儹鐢垫睜鍖呭叆鍙ｆ俯搴�"
+  },
+  {
+   "name": "DirectCoolerDryness",
+   "value": 92,
+   "desc": "鐩村喎鏈哄共搴�"
+  },
+  {
+   "name": "DirectCoolOutTemperature",
+   "value": 93,
+   "desc": "鐢垫睜鍖呭嚭鍙ｆ俯搴�"
+  },
+  {
+   "name": "DirectCoolOutPressure",
+   "value": 94,
+   "desc": "鐢垫睜鍖呭嚭鍙ｅ帇鍔�"
+  },
+  {
+   "name": "DirectCoolInletTemperature",
+   "value": 95,
+   "desc": "鐢垫睜鍖呭叆鍙ｆ俯搴�"
+  },
+  {
+   "name": "DirectCoolInletPressure",
+   "value": 96,
+   "desc": "鐢垫睜鍖呭叆鍙ｅ帇鍔�"
+  },
+  {
+   "name": "DirectBeforeValueTemperature",
+   "value": 97,
+   "desc": "闃�鍓嶆俯搴�"
+  },
+  {
+   "name": "SetHeatingMassFlow",
+   "value": 98,
+   "desc": "璁惧畾鍒剁儹閲�"
+  },
+  {
+   "name": "SetCoolingPackEnterTemp",
+   "value": 99,
+   "desc": "璁惧畾鍒跺喎鐢垫睜鍖呭叆鍙ｆ俯搴�"
+  },
+  {
+   "name": "SetHeatingPackEnterTemp",
+   "value": 100,
+   "desc": "璁惧畾鍒剁儹鐢垫睜鍖呭叆鍙ｆ俯搴�"
+  },
+  {
+   "name": "SetCoolingColdModelFlow",
+   "value": 101,
+   "desc": "璁惧畾鍒跺喎鍐峰獟娴侀噺"
+  },
+  {
+   "name": "SetHeatingColdModelFlow",
+   "value": 102,
+   "desc": "璁惧畾鍒剁儹鍐峰獟娴侀噺"
+  },
+  {
+   "name": "SetCoolingCondensationPressure",
+   "value": 103,
+   "desc": "璁惧畾闃�鍓嶅帇鍔�"
+  },
+  {
+   "name": "DirectCoolerMode",
+   "value": 104,
+   "desc": "鐩村喎鏈哄喎鐑�妯″紡"
+  }
+ ],
+ "SmallValueIndex": [
+  {
+   "name": "Volt",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_40001"
+  },
+  {
+   "name": "Current",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_40002"
+  },
+  {
+   "name": "Capacity",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_40003"
+  },
+  {
+   "name": "Temp",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_40004"
+  },
+  {
+   "name": "Time",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_40006"
+  },
+  {
+   "name": "RunTime",
+   "value": 5,
+   "desc": "杩愯�屾椂闂�"
+  }
+ ],
+ "EnumEvent": [
+  {
+   "name": "E0",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_50001"
+  },
+  {
+   "name": "E1",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_50002"
+  },
+  {
+   "name": "E2",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_50003"
+  },
+  {
+   "name": "E3",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_50004"
+  },
+  {
+   "name": "E4",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_50005"
+  },
+  {
+   "name": "E5",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_50006"
+  },
+  {
+   "name": "E6",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_50007"
+  },
+  {
+   "name": "E7",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_50008"
+  },
+  {
+   "name": "E8",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_50009"
+  },
+  {
+   "name": "E9",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_50010"
+  },
+  {
+   "name": "E10",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_50011"
+  },
+  {
+   "name": "E11",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_50012"
+  },
+  {
+   "name": "E12",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_50013"
+  },
+  {
+   "name": "E13",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_50014"
+  },
+  {
+   "name": "E14",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_50015"
+  },
+  {
+   "name": "E15",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_50016"
+  },
+  {
+   "name": "E16",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_50017"
+  },
+  {
+   "name": "E17",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_50018"
+  },
+  {
+   "name": "E18",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_50019"
+  },
+  {
+   "name": "E19",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_50020"
+  },
+  {
+   "name": "E20",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_50021"
+  },
+  {
+   "name": "E21",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_50022"
+  },
+  {
+   "name": "E22",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_50023"
+  },
+  {
+   "name": "E23",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_50024"
+  },
+  {
+   "name": "E24",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_50025"
+  },
+  {
+   "name": "E25",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_50026"
+  },
+  {
+   "name": "E26",
+   "value": 26,
+   "desc": "CommonLib_EmunDescription_50027"
+  },
+  {
+   "name": "E27",
+   "value": 27,
+   "desc": "CommonLib_EmunDescription_50028"
+  },
+  {
+   "name": "E28",
+   "value": 28,
+   "desc": "CommonLib_EmunDescription_50029"
+  },
+  {
+   "name": "E29",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_50030"
+  },
+  {
+   "name": "E30",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_50031"
+  },
+  {
+   "name": "E31",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_50032"
+  },
+  {
+   "name": "E32",
+   "value": 32,
+   "desc": "CommonLib_EmunDescription_50033"
+  },
+  {
+   "name": "E33",
+   "value": 33,
+   "desc": "CommonLib_EmunDescription_50034"
+  },
+  {
+   "name": "E34",
+   "value": 34,
+   "desc": "CommonLib_EmunDescription_50035"
+  },
+  {
+   "name": "E35",
+   "value": 35,
+   "desc": "CommonLib_EmunDescription_50036"
+  },
+  {
+   "name": "E36",
+   "value": 36,
+   "desc": "CommonLib_EmunDescription_50037"
+  },
+  {
+   "name": "E37",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_50038"
+  },
+  {
+   "name": "E38",
+   "value": 38,
+   "desc": "CommonLib_EmunDescription_50039"
+  },
+  {
+   "name": "E39",
+   "value": 39,
+   "desc": "CommonLib_EmunDescription_50040"
+  },
+  {
+   "name": "E40",
+   "value": 40,
+   "desc": "CommonLib_EmunDescription_50041"
+  },
+  {
+   "name": "E41",
+   "value": 41,
+   "desc": "CommonLib_EmunDescription_50042"
+  },
+  {
+   "name": "E42",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_50043"
+  },
+  {
+   "name": "E43",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_50044"
+  },
+  {
+   "name": "E44",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_50045"
+  },
+  {
+   "name": "E45",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_50046"
+  },
+  {
+   "name": "E46",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_50047"
+  },
+  {
+   "name": "E47",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_50048"
+  },
+  {
+   "name": "E48",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_50049"
+  },
+  {
+   "name": "E49",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_50050"
+  },
+  {
+   "name": "E50",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_50051"
+  },
+  {
+   "name": "E51",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_50052"
+  },
+  {
+   "name": "E52",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_50053"
+  },
+  {
+   "name": "E53",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_50054"
+  },
+  {
+   "name": "E54",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_50055"
+  },
+  {
+   "name": "E55",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_50056"
+  },
+  {
+   "name": "E56",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_50057"
+  },
+  {
+   "name": "E57",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_50058"
+  },
+  {
+   "name": "E58",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_50059"
+  },
+  {
+   "name": "E59",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_50060"
+  },
+  {
+   "name": "E60",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_50061"
+  },
+  {
+   "name": "E61",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_50062"
+  },
+  {
+   "name": "E62",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_50063"
+  },
+  {
+   "name": "E63",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_50064"
+  },
+  {
+   "name": "E64",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_50065"
+  },
+  {
+   "name": "E65",
+   "value": 65,
+   "desc": "CommonLib_EmunDescription_50066"
+  },
+  {
+   "name": "E66",
+   "value": 66,
+   "desc": "CommonLib_EmunDescription_50067"
+  },
+  {
+   "name": "E67",
+   "value": 67,
+   "desc": "CommonLib_EmunDescription_50068"
+  },
+  {
+   "name": "E68",
+   "value": 68,
+   "desc": "CommonLib_EmunDescription_50069"
+  },
+  {
+   "name": "E69",
+   "value": 69,
+   "desc": "CommonLib_EmunDescription_50071"
+  },
+  {
+   "name": "E71",
+   "value": 71,
+   "desc": "CommonLib_EmunDescription_50073"
+  },
+  {
+   "name": "E72",
+   "value": 72,
+   "desc": "CommonLib_EmunDescription_50074"
+  },
+  {
+   "name": "E73",
+   "value": 73,
+   "desc": "CommonLib_EmunDescription_50075"
+  },
+  {
+   "name": "E74",
+   "value": 74,
+   "desc": "CommonLib_EmunDescription_50076"
+  },
+  {
+   "name": "E75",
+   "value": 75,
+   "desc": "CommonLib_EmunDescription_50082"
+  },
+  {
+   "name": "E76",
+   "value": 76,
+   "desc": "CommonLib_EmunDescription_50078"
+  },
+  {
+   "name": "E77",
+   "value": 77,
+   "desc": "CommonLib_EmunDescription_50079"
+  },
+  {
+   "name": "E78",
+   "value": 78,
+   "desc": "CommonLib_EmunDescription_50080"
+  },
+  {
+   "name": "E79",
+   "value": 79,
+   "desc": "CommonLib_EmunDescription_50077"
+  },
+  {
+   "name": "E80",
+   "value": 80,
+   "desc": "CommonLib_EmunDescription_50081"
+  },
+  {
+   "name": "E81",
+   "value": 81,
+   "desc": "CommonLib_EmunDescription_50083"
+  },
+  {
+   "name": "E82",
+   "value": 82,
+   "desc": "CommonLib_EmunDescription_50084"
+  },
+  {
+   "name": "E83",
+   "value": 83,
+   "desc": "CommonLib_EmunDescription_50085"
+  },
+  {
+   "name": "E84",
+   "value": 84,
+   "desc": "CommonLib_EmunDescription_50086"
+  },
+  {
+   "name": "E90",
+   "value": 85,
+   "desc": "CommonLib_EmunDescription_50087"
+  },
+  {
+   "name": "E89",
+   "value": 89,
+   "desc": "CommonLib_EmunDescription_50088"
+  },
+  {
+   "name": "E91",
+   "value": 90,
+   "desc": "CommonLib_EmunDescription_50089"
+  }
+ ],
+ "EnglishEnumEvent": [
+  {
+   "name": "E0",
+   "value": 0,
+   "desc": "Invalid"
+  },
+  {
+   "name": "E1",
+   "value": 1,
+   "desc": "Complete"
+  },
+  {
+   "name": "E2",
+   "value": 2,
+   "desc": "Start"
+  },
+  {
+   "name": "E3",
+   "value": 3,
+   "desc": "Pause"
+  },
+  {
+   "name": "E4",
+   "value": 4,
+   "desc": "Continue"
+  },
+  {
+   "name": "E5",
+   "value": 5,
+   "desc": "Stop"
+  },
+  {
+   "name": "E6",
+   "value": 6,
+   "desc": "Jump"
+  },
+  {
+   "name": "E7",
+   "value": 7,
+   "desc": "Power off"
+  },
+  {
+   "name": "E8",
+   "value": 8,
+   "desc": "Power on"
+  },
+  {
+   "name": "E9",
+   "value": 9,
+   "desc": "Communication fault of median computer"
+  },
+  {
+   "name": "E10",
+   "value": 10,
+   "desc": "Communication recovery of median computer"
+  },
+  {
+   "name": "E11",
+   "value": 11,
+   "desc": "median computer restart"
+  },
+  {
+   "name": "E12",
+   "value": 12,
+   "desc": "median cache full"
+  },
+  {
+   "name": "E13",
+   "value": 13,
+   "desc": "The voltage of the auxiliary channel can not exceed the lower limit value."
+  },
+  {
+   "name": "E14",
+   "value": 14,
+   "desc": "The voltage of the auxiliary channel can not exceed the upper limit value."
+  },
+  {
+   "name": "E15",
+   "value": 15,
+   "desc": "The temperature  of the auxiliary channel can not exceed the lower limit value."
+  },
+  {
+   "name": "E16",
+   "value": 16,
+   "desc": "The temperature  of the auxiliary channel can not exceed the upper limit value."
+  },
+  {
+   "name": "E17",
+   "value": 17,
+   "desc": "System state is error"
+  },
+  {
+   "name": "E18",
+   "value": 18,
+   "desc": "DC communication failure"
+  },
+  {
+   "name": "E19",
+   "value": 19,
+   "desc": "AC communication failure"
+  },
+  {
+   "name": "E20",
+   "value": 20,
+   "desc": "DC fault"
+  },
+  {
+   "name": "E21",
+   "value": 21,
+   "desc": "AC fault"
+  },
+  {
+   "name": "E22",
+   "value": 22,
+   "desc": "step cut-off"
+  },
+  {
+   "name": "E23",
+   "value": 23,
+   "desc": "Patrol drop protection"
+  },
+  {
+   "name": "E24",
+   "value": 24,
+   "desc": "Auxiliary channel voltage difference overlimit"
+  },
+  {
+   "name": "E25",
+   "value": 25,
+   "desc": "Protection of net charge capacity"
+  },
+  {
+   "name": "E26",
+   "value": 26,
+   "desc": "protection of discharge net capacity "
+  },
+  {
+   "name": "E27",
+   "value": 27,
+   "desc": "Upper limit protection of charge capacity"
+  },
+  {
+   "name": "E28",
+   "value": 28,
+   "desc": "Upper limit protection of discharge capacity"
+  },
+  {
+   "name": "E29",
+   "value": 29,
+   "desc": "Switch board off-line"
+  },
+  {
+   "name": "E30",
+   "value": 30,
+   "desc": "BMS off-line"
+  },
+  {
+   "name": "E31",
+   "value": 31,
+   "desc": "HL off-line"
+  },
+  {
+   "name": "E32",
+   "value": 32,
+   "desc": "Step protection"
+  },
+  {
+   "name": "E33",
+   "value": 33,
+   "desc": "Step End"
+  },
+  {
+   "name": "E34",
+   "value": 34,
+   "desc": "Cell voltage mutation protection"
+  },
+  {
+   "name": "E35",
+   "value": 35,
+   "desc": "Cell temperature mutation protection"
+  },
+  {
+   "name": "E36",
+   "value": 36,
+   "desc": "Process recovery"
+  },
+  {
+   "name": "E37",
+   "value": 37,
+   "desc": "Document continuation"
+  },
+  {
+   "name": "E38",
+   "value": 38,
+   "desc": "Limit follow"
+  },
+  {
+   "name": "E39",
+   "value": 39,
+   "desc": "Chain wave generator failure"
+  },
+  {
+   "name": "E40",
+   "value": 40,
+   "desc": "Chain wave frequency over diff"
+  },
+  {
+   "name": "E41",
+   "value": 41,
+   "desc": "Chain wave amplitude over diff"
+  },
+  {
+   "name": "E42",
+   "value": 42,
+   "desc": "Dry contact disconnection"
+  },
+  {
+   "name": "E43",
+   "value": 43,
+   "desc": "Emergency stop voltage protection"
+  },
+  {
+   "name": "E44",
+   "value": 44,
+   "desc": "Network off-line protection"
+  },
+  {
+   "name": "E45",
+   "value": 45,
+   "desc": "P off-line protection"
+  },
+  {
+   "name": "E46",
+   "value": 46,
+   "desc": "Sum capacity protection"
+  },
+  {
+   "name": "E47",
+   "value": 47,
+   "desc": "Alarm Record"
+  },
+  {
+   "name": "E48",
+   "value": 48,
+   "desc": "Idle Record"
+  },
+  {
+   "name": "E49",
+   "value": 49,
+   "desc": "Seton Protection"
+  },
+  {
+   "name": "E50",
+   "value": 50,
+   "desc": "Order Pause"
+  },
+  {
+   "name": "E51",
+   "value": 51,
+   "desc": "Exp off-line protection"
+  },
+  {
+   "name": "E52",
+   "value": 52,
+   "desc": "Step start overtime"
+  },
+  {
+   "name": "E53",
+   "value": 53,
+   "desc": "Protection lose efficacy"
+  },
+  {
+   "name": "E54",
+   "value": 54,
+   "desc": "Switch Change Fail"
+  },
+  {
+   "name": "E55",
+   "value": 55,
+   "desc": "Switch Off"
+  },
+  {
+   "name": "E56",
+   "value": 56,
+   "desc": "CV current reverse protection"
+  }
+ ],
+ "EnumState": [
+  {
+   "name": "Disconnect",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_60001"
+  },
+  {
+   "name": "Charge",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_60002"
+  },
+  {
+   "name": "Discharge",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_60003"
+  },
+  {
+   "name": "Shelve",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_60004"
+  },
+  {
+   "name": "Protect",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_60005"
+  },
+  {
+   "name": "Pause",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_60006"
+  },
+  {
+   "name": "Stop",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_60007"
+  },
+  {
+   "name": "Complete",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_60008"
+  },
+  {
+   "name": "ErrRestart",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_60012"
+  },
+  {
+   "name": "InQueue",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_60013"
+  },
+  {
+   "name": "WaitTempDebug",
+   "value": 67,
+   "desc": "CommonLib_EmunDescription_60011"
+  },
+  {
+   "name": "Other",
+   "value": 255,
+   "desc": "CommonLib_EmunDescription_60009"
+  }
+ ],
+ "EnumAuxColor": [
+  {
+   "name": "upper",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_70001"
+  },
+  {
+   "name": "lower",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_70002"
+  },
+  {
+   "name": "none",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_70003"
+  },
+  {
+   "name": "Reverse",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_70004"
+  },
+  {
+   "name": "max",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_70005"
+  },
+  {
+   "name": "min",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_70006"
+  }
+ ],
+ "EnumPillarState": [
+  {
+   "name": "Normal",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_80001"
+  },
+  {
+   "name": "Abnormal",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_80001"
+  }
+ ],
+ "EnumStepFlag": [
+  {
+   "name": "BT_STEP_CONVERT_TIMEUP",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_b0001"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOLTAGE",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_b0002"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_b0003"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CAPACITY",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_b0004"
+  },
+  {
+   "name": "BT_STEP_CONVERT_ENERGY",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_b0005"
+  },
+  {
+   "name": "BT_STEP_CONVERT_TEMPERATURE",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_b0006"
+  },
+  {
+   "name": "BT_STEP_CONVERT_NETCAPACITY",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_b0007"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_UPPER",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_b0008"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_LOWER",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_b0009"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELTA_V",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_b000A"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELTA_DELTA",
+   "value": 11,
+   "desc": "鐢靛帇绐佸彉"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELAY",
+   "value": 12,
+   "desc": "寤舵椂淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_CONCHANGE",
+   "value": 13,
+   "desc": "鐢靛帇杩炵画鍙樺寲淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT_CONCHANGE",
+   "value": 14,
+   "desc": "鐢垫祦杩炵画鍙樺寲淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_VOERDIFF",
+   "value": 15,
+   "desc": "鐢靛帇瓒呭樊淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT_VOERDIFF",
+   "value": 16,
+   "desc": "鐢垫祦瓒呭樊淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_CHANGE",
+   "value": 17,
+   "desc": "鐢靛帇娉㈠姩淇濇姢"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_OUTDIFF",
+   "value": 18,
+   "desc": "澶栭儴鐢靛帇宸�"
+  },
+  {
+   "name": "BT_STEP_CONVERT_POWER",
+   "value": 19,
+   "desc": "鍔熺巼"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL",
+   "value": 20,
+   "desc": "鐢靛帇姝ｅ�為噺"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DCIR",
+   "value": 21,
+   "desc": "鍐呴樆"
+  },
+  {
+   "name": "CutofTypeValueCyc1Times",
+   "value": 22,
+   "desc": "绗�1灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCycT2imes",
+   "value": 23,
+   "desc": "绗�2灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc3Times",
+   "value": 24,
+   "desc": "绗�3灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc4Times",
+   "value": 25,
+   "desc": "绗�4灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc5Times",
+   "value": 26,
+   "desc": "绗�5灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc",
+   "value": 76,
+   "desc": "寰�鐜�"
+  },
+  {
+   "name": "CutofTypeValueCyc6Times",
+   "value": 78,
+   "desc": "绗�6灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc7Times",
+   "value": 79,
+   "desc": "绗�7灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc8Times",
+   "value": 80,
+   "desc": "绗�8灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc9Times",
+   "value": 81,
+   "desc": "绗�9灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc10Times",
+   "value": 82,
+   "desc": "绗�10灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc11Times",
+   "value": 83,
+   "desc": "绗�11灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc12Times",
+   "value": 84,
+   "desc": "绗�12灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc13Times",
+   "value": 85,
+   "desc": "绗�13灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc14Times",
+   "value": 86,
+   "desc": "绗�14灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc15Times",
+   "value": 87,
+   "desc": "绗�15灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc16Times",
+   "value": 88,
+   "desc": "绗�16灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc17Times",
+   "value": 89,
+   "desc": "绗�17灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc18Times",
+   "value": 90,
+   "desc": "绗�18灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc19Times",
+   "value": 91,
+   "desc": "绗�19灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc20Times",
+   "value": 92,
+   "desc": "绗�20灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc21Times",
+   "value": 93,
+   "desc": "绗�21灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc22Times",
+   "value": 94,
+   "desc": "绗�22灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc23Times",
+   "value": 95,
+   "desc": "绗�23灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc24Times",
+   "value": 96,
+   "desc": "绗�24灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc25Times",
+   "value": 97,
+   "desc": "绗�25灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc26Times",
+   "value": 98,
+   "desc": "绗�26灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc27Times",
+   "value": 99,
+   "desc": "绗�27灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc28Times",
+   "value": 100,
+   "desc": "绗�28灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc29Times",
+   "value": 101,
+   "desc": "绗�29灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCyc30Times",
+   "value": 102,
+   "desc": "绗�30灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueCapRatio",
+   "value": 103,
+   "desc": "瀹归噺鍏呮斁姣�"
+  },
+  {
+   "name": "CutofTypeValueEnergyRatio",
+   "value": 104,
+   "desc": "鑳介噺鍏呮斁姣�"
+  },
+  {
+   "name": "CutofTypeValueCycTimes",
+   "value": 105,
+   "desc": "褰撳墠灞傚惊鐜�娆℃暟"
+  },
+  {
+   "name": "CutofTypeValueTimeS",
+   "value": 106,
+   "desc": "鏃堕棿S"
+  },
+  {
+   "name": "CutofTypeValueTotalTimeS",
+   "value": 107,
+   "desc": "鎬绘椂闂碨"
+  },
+  {
+   "name": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "desc": "鍏呯數绱�璁″�归噺"
+  },
+  {
+   "name": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "desc": "鏀剧數绱�璁″�归噺"
+  },
+  {
+   "name": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "desc": "鍏呯數绱�璁¤兘閲�"
+  },
+  {
+   "name": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "desc": "鏀剧數绱�璁¤兘閲�"
+  },
+  {
+   "name": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "desc": "寰�鐜�宸ユ�ユ椂闂村樊"
+  },
+  {
+   "name": "CutofTypeValueCycCap",
+   "value": 54,
+   "desc": "鍗曟�″惊鐜�瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueOneCycChargeCap",
+   "value": 55,
+   "desc": "鍗曟�″惊鐜�鍏呯數瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueOneCycDischargeCap",
+   "value": 56,
+   "desc": "鍗曟�″惊鐜�鏀剧數瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueOneCycEng",
+   "value": 57,
+   "desc": "鍗曟�″惊鐜�鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueOneCycchargeEng",
+   "value": 58,
+   "desc": "鍗曟�″惊鐜�鍏呯數鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueOneCycDisChargeEng",
+   "value": 59,
+   "desc": "鍗曟�″惊鐜�鏀剧數鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueSumCap",
+   "value": 60,
+   "desc": "鎬诲�归噺淇濇姢"
+  },
+  {
+   "name": "CutofTypeValueSumTime",
+   "value": 61,
+   "desc": "鎬绘椂闂�"
+  },
+  {
+   "name": "CutofTypeValueChargeVolt",
+   "value": 62,
+   "desc": "鏀剧數鍙ｇ數鍘�"
+  },
+  {
+   "name": "CutofTypeValueChargeCurr",
+   "value": 63,
+   "desc": "鏀剧數鍙ｇ數娴�"
+  },
+  {
+   "name": "CutofTypeValueChargePower",
+   "value": 64,
+   "desc": "鏀剧數鍙ｅ姛鐜�"
+  },
+  {
+   "name": "CutofTypeValueChargeCap",
+   "value": 65,
+   "desc": "鍏呯數瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "desc": "鏀剧數瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueChargeEng",
+   "value": 67,
+   "desc": "鍏呯數鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "desc": "鏀剧數鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueCycChargeVHR",
+   "value": 69,
+   "desc": "寰�鐜�瀹归噺淇濇寔鐜�"
+  },
+  {
+   "name": "CutofTypeValueCycChargeLastOnVHR",
+   "value": 70,
+   "desc": "寰�鐜�瀹归噺杩炵画鍙樺寲鐜囦繚鎶�"
+  },
+  {
+   "name": "CutofTypeValueSocCalculate",
+   "value": 71,
+   "desc": "SOC璁＄畻鍊�"
+  },
+  {
+   "name": "CutofTypeValueCycTime",
+   "value": 252,
+   "desc": "寰�鐜�鏃堕棿"
+  },
+  {
+   "name": "CutofTypeValueCycCapacity",
+   "value": 253,
+   "desc": "寰�鐜�瀹归噺"
+  },
+  {
+   "name": "CutofTypeValueCycEng",
+   "value": 254,
+   "desc": "寰�鐜�鑳介噺"
+  },
+  {
+   "name": "CutofTypeValueIncubatorTemp",
+   "value": 1048577,
+   "desc": "娓╃�辨俯搴�"
+  },
+  {
+   "name": "CutofTypeValueIncubatorHum",
+   "value": 1048578,
+   "desc": "娓╃�辨箍搴�"
+  },
+  {
+   "name": "CutofTypeValueCurrentTemperature",
+   "value": 1048579,
+   "desc": "姘村喎鏈哄綋鍓嶆俯搴�"
+  },
+  {
+   "name": "CutofTypeValueOutTemperature",
+   "value": 1048596,
+   "desc": "姘村喎鏈哄嚭姘村彛娓╁害"
+  },
+  {
+   "name": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "desc": "姘村喎鏈哄洖姘村彛娓╁害"
+  },
+  {
+   "name": "CutofTypeValueChillCurrentFlow",
+   "value": 1048581,
+   "desc": "姘村喎鏈烘祦閲�"
+  },
+  {
+   "name": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "desc": "姘村喎鏈哄嚭姘村彛鍘嬪姏"
+  },
+  {
+   "name": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "desc": "姘村喎鏈哄洖姘村彛鍘嬪姏"
+  },
+  {
+   "name": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "desc": "绗�涓�涓�鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "desc": "绗�浜屼釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "desc": "绗�涓変釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "desc": "绗�鍥涗釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "desc": "绗�浜斾釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "desc": "绗�鍏�涓�鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "desc": "绗�涓冧釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "desc": "绗�鍏�涓�鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "desc": "绗�涔濅釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "desc": "绗�鍗佷釜鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "desc": "绗�鍗佷竴涓�鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "desc": "绗�鍗佷簩涓�鍘嬪姏鐐�"
+  },
+  {
+   "name": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "desc": "澶氳矾鐢靛帇鍊�"
+  },
+  {
+   "name": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "desc": "涓囩敤琛ㄧ數鍘嬪��"
+  },
+  {
+   "name": "BT_STEP_CONVERT_SPECIAL_FINISHED",
+   "value": 255,
+   "desc": "CommonLib_EmunDescription_b00FF"
+  },
+  {
+   "name": "ExpandCycleCapacityRetention",
+   "value": 74,
+   "desc": "鎷撳睍寰�鐜�瀹归噺淇濇寔鐜�"
+  },
+  {
+   "name": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "desc": "娓╁害閲囬泦浠�鏈�楂樻俯搴�"
+  },
+  {
+   "name": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "desc": "娓╁害閲囬泦浠�鏈�浣庢俯搴�"
+  },
+  {
+   "name": "CutofTypeValuePositiveTestValue",
+   "value": 1077249,
+   "desc": "缁濈紭妫�娴嬩华姝ｆ瀬缁撴灉"
+  },
+  {
+   "name": "NEWCutofTypeValueMulTempMax",
+   "value": 327696,
+   "desc": "鏂扮増娓╁害閲囬泦浠�鏈�楂樻俯搴�"
+  },
+  {
+   "name": "CutofTypeValueNegativeTestValue",
+   "value": 1077250,
+   "desc": "缁濈紭妫�娴嬩华璐熸瀬缁撴灉"
+  },
+  {
+   "name": "CutofThridDevControl",
+   "value": 1380097,
+   "desc": "绗�涓夋柟澶栬�捐仈鍔�"
+  },
+  {
+   "name": "NEWCutofTypeValueMulTempMin",
+   "value": 327697,
+   "desc": "鏂扮増娓╁害閲囬泦浠�鏈�浣庢俯搴�"
+  },
+  {
+   "name": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "desc": "姘村喎鏈哄唴寰�鐜�娉佃繍琛岀姸鎬�"
+  },
+  {
+   "name": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "desc": "姘村喎鏈哄�栧惊鐜�娉佃繍琛岀姸鎬�"
+  },
+  {
+   "name": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "desc": "姘村喎鏈鸿�惧畾娓╁害"
+  }
+ ],
+ "EnglishEnumStepFlag": [
+  {
+   "name": "BT_STEP_CONVERT_TIMEUP",
+   "value": 1,
+   "desc": "Time has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOLTAGE",
+   "value": 2,
+   "desc": "Voltage has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT",
+   "value": 3,
+   "desc": "Current has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_CAPACITY",
+   "value": 4,
+   "desc": "Capacity has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_ENERGY",
+   "value": 5,
+   "desc": "Energy has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_TEMPERATURE",
+   "value": 6,
+   "desc": "Temperature has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_NETCAPACITY",
+   "value": 7,
+   "desc": "Net capacity has end."
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_UPPER",
+   "value": 8,
+   "desc": "Upper limit of voltage"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_LOWER",
+   "value": 9,
+   "desc": "Lower limit of voltage "
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELTA_V",
+   "value": 10,
+   "desc": "Negative increment of voltage"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELTA_DELTA",
+   "value": 11,
+   "desc": "Voltage sudden change protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DELAY",
+   "value": 12,
+   "desc": "Delay protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_CONCHANGE",
+   "value": 13,
+   "desc": "Voltage continuous change protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT_CONCHANGE",
+   "value": 14,
+   "desc": "Current continuous change protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_VOERDIFF",
+   "value": 15,
+   "desc": "Voltage over difference protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_CURRENT_VOERDIFF",
+   "value": 16,
+   "desc": "Current over difference protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_CHANGE",
+   "value": 17,
+   "desc": "Voltage fluctuation protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL_OUTDIFF",
+   "value": 18,
+   "desc": "External voltage difference protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_POWER",
+   "value": 19,
+   "desc": "Power protection"
+  },
+  {
+   "name": "BT_STEP_CONVERT_VOL",
+   "value": 20,
+   "desc": "Positive increment of voltage"
+  },
+  {
+   "name": "BT_STEP_CONVERT_DCIR",
+   "value": 21,
+   "desc": "DCIR"
+  },
+  {
+   "name": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "desc": "Accumulative charge capacity protection"
+  },
+  {
+   "name": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "desc": "Accumulative discharge capacity protection"
+  },
+  {
+   "name": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "desc": "Accumulative charge energy protection"
+  },
+  {
+   "name": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "desc": "Accumulative discharge energy protection"
+  },
+  {
+   "name": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "desc": "Circulating working step time difference protection"
+  },
+  {
+   "name": "CutofTypeValueCycCap",
+   "value": 54,
+   "desc": "Single cycle capacity protection"
+  },
+  {
+   "name": "CutofTypeValueOneCycChargeCap",
+   "value": 55,
+   "desc": "Single cycle charge capacity protection"
+  },
+  {
+   "name": "CutofTypeValueOneCycDischargeCap",
+   "value": 56,
+   "desc": "Single cycle discharge capacity protection"
+  },
+  {
+   "name": "CutofTypeValueOneCycEng",
+   "value": 57,
+   "desc": "Single cycle energy protection"
+  },
+  {
+   "name": "CutofTypeValueOneCycchargeEng",
+   "value": 58,
+   "desc": "Single cycle charge energy protection"
+  },
+  {
+   "name": "CutofTypeValueOneCycDisChargeEng",
+   "value": 59,
+   "desc": "Single cycle discharge energy protection"
+  },
+  {
+   "name": "CutofTypeValueSumCap",
+   "value": 60,
+   "desc": "Sum capacity protection"
+  },
+  {
+   "name": "CutofTypeValueSumTime",
+   "value": 61,
+   "desc": "Sumtime protection"
+  },
+  {
+   "name": "CutofTypeValueChargeVolt",
+   "value": 62,
+   "desc": "DischargeVolt"
+  },
+  {
+   "name": "CutofTypeValueChargeCurr",
+   "value": 63,
+   "desc": "DischargeCurr"
+  },
+  {
+   "name": "CutofTypeValueChargePower",
+   "value": 64,
+   "desc": "DischargePower"
+  },
+  {
+   "name": "CutofTypeValueChargeCap",
+   "value": 65,
+   "desc": "ChargeCap"
+  },
+  {
+   "name": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "desc": "DischargeCap"
+  },
+  {
+   "name": "CutofTypeValueChargeEng",
+   "value": 67,
+   "desc": "ChargeEng"
+  },
+  {
+   "name": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "desc": "DischargeEng"
+  },
+  {
+   "name": "CutofTypeValueSocCalculate",
+   "value": 69,
+   "desc": "SOC calculated value"
+  },
+  {
+   "name": "CutofTypeValueCycTime",
+   "value": 252,
+   "desc": "Cycle time"
+  },
+  {
+   "name": "CutofTypeValueCycCapacity",
+   "value": 253,
+   "desc": "Cycle capacity"
+  },
+  {
+   "name": "CutofTypeValueCycEng",
+   "value": 254,
+   "desc": "Cycle energy"
+  },
+  {
+   "name": "CutofTypeValueIncubatorTemp",
+   "value": 1048577,
+   "desc": "IncubatorTemp"
+  },
+  {
+   "name": "CutofTypeValueIncubatorHum",
+   "value": 1048578,
+   "desc": "IncubatorHum"
+  },
+  {
+   "name": "CutofTypeValueChillCurrentTemperature",
+   "value": 1048579,
+   "desc": "ChillCurrentTemperature"
+  },
+  {
+   "name": "CutofTypeValueChillOutTemperature",
+   "value": 1048596,
+   "desc": "ChillOutTemperature"
+  },
+  {
+   "name": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "desc": "ChillReturnTemperature"
+  },
+  {
+   "name": "CutofTypeValueChillCurrentFlow",
+   "value": 1048581,
+   "desc": "ChillCurrentFlow"
+  },
+  {
+   "name": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "desc": "ChillOutletPressure"
+  },
+  {
+   "name": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "desc": "ChilReturnPressure"
+  },
+  {
+   "name": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "desc": "CutofTypeValuePressure1"
+  },
+  {
+   "name": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "desc": "CutofTypeValuePressure2"
+  },
+  {
+   "name": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "desc": "CutofTypeValuePressure3"
+  },
+  {
+   "name": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "desc": "CutofTypeValuePressure4"
+  },
+  {
+   "name": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "desc": "CutofTypeValuePressure5"
+  },
+  {
+   "name": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "desc": "CutofTypeValuePressure6"
+  },
+  {
+   "name": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "desc": "CutofTypeValuePressure7"
+  },
+  {
+   "name": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "desc": "CutofTypeValuePressure8"
+  },
+  {
+   "name": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "desc": "CutofTypeValuePressure9"
+  },
+  {
+   "name": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "desc": "CutofTypeValuePressure10"
+  },
+  {
+   "name": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "desc": "CutofTypeValuePressure11"
+  },
+  {
+   "name": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "desc": "CutofTypeValuePressure12"
+  },
+  {
+   "name": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "desc": "CutofTypeValueMulVoltage"
+  },
+  {
+   "name": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "desc": "CutofTypeValueKeyVoltage"
+  },
+  {
+   "name": "CutofTypeValueVoltagerise",
+   "value": 4718593,
+   "desc": " CutofTypeValueVoltagerise"
+  },
+  {
+   "name": "CutofTypeValueVoltagedrop",
+   "value": 4784129,
+   "desc": "CutofTypeValueVoltagedrop"
+  },
+  {
+   "name": "BT_STEP_CONVERT_SPECIAL_FINISHED",
+   "value": 255,
+   "desc": "Special step is completed."
+  },
+  {
+   "name": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "desc": "CutofTypeValueMulTempMax"
+  },
+  {
+   "name": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "desc": "CutofTypeValueMulTempMin"
+  },
+  {
+   "name": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "desc": "CutofTypeValueInnerLoopState"
+  },
+  {
+   "name": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "desc": "CutofTypeValueOutsideLoopState"
+  },
+  {
+   "name": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "desc": "CutofTypeValueChillSetTemperature"
+  }
+ ],
+ "DCAlarmTypes": [
+  {
+   "name": "bit0",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_D0001"
+  },
+  {
+   "name": "bit1",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_D0002"
+  },
+  {
+   "name": "bit2",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_D0003"
+  },
+  {
+   "name": "bit3",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_D0004"
+  },
+  {
+   "name": "bit4",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_D0005"
+  },
+  {
+   "name": "bit5",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_D0006"
+  },
+  {
+   "name": "bit6",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_D0007"
+  },
+  {
+   "name": "bit7",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_D0008"
+  },
+  {
+   "name": "bit8",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_D0009"
+  },
+  {
+   "name": "bit9",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_D0010"
+  },
+  {
+   "name": "bit10",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_D0011"
+  },
+  {
+   "name": "bit11",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_D0012"
+  },
+  {
+   "name": "bit12",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_D0013"
+  },
+  {
+   "name": "bit13",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_D0014"
+  },
+  {
+   "name": "bit14",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_D0015"
+  },
+  {
+   "name": "bit15",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_D0016"
+  },
+  {
+   "name": "bit16",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_D0017"
+  },
+  {
+   "name": "bit17",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_D0018"
+  },
+  {
+   "name": "bit18",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_D0019"
+  },
+  {
+   "name": "bit19",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_D0020"
+  },
+  {
+   "name": "bit20",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_D0021"
+  },
+  {
+   "name": "bit21",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_D0022"
+  },
+  {
+   "name": "bit22",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_D0023"
+  },
+  {
+   "name": "bit23",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_D0024"
+  },
+  {
+   "name": "bit24",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_D0025"
+  },
+  {
+   "name": "bit25",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_D0026"
+  },
+  {
+   "name": "bit26",
+   "value": 26,
+   "desc": "CommonLib_EmunDescription_D0027"
+  },
+  {
+   "name": "bit27",
+   "value": 27,
+   "desc": "CommonLib_EmunDescription_D0028"
+  },
+  {
+   "name": "bit28",
+   "value": 28,
+   "desc": "CommonLib_EmunDescription_D0029"
+  },
+  {
+   "name": "bit29",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_D0030"
+  },
+  {
+   "name": "bit30",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_D0031"
+  },
+  {
+   "name": "bit31",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_D0032"
+  },
+  {
+   "name": "bit32",
+   "value": 32,
+   "desc": "CommonLib_EmunDescription_D0033"
+  },
+  {
+   "name": "bit33",
+   "value": 33,
+   "desc": "CommonLib_EmunDescription_D0034"
+  },
+  {
+   "name": "bit34",
+   "value": 34,
+   "desc": "CommonLib_EmunDescription_D0035"
+  },
+  {
+   "name": "bit35",
+   "value": 35,
+   "desc": "CommonLib_EmunDescription_D0036"
+  },
+  {
+   "name": "bit36",
+   "value": 36,
+   "desc": "CommonLib_EmunDescription_D0037"
+  },
+  {
+   "name": "bit37",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_D0038"
+  },
+  {
+   "name": "bit38",
+   "value": 38,
+   "desc": "CommonLib_EmunDescription_D0039"
+  },
+  {
+   "name": "bit39",
+   "value": 39,
+   "desc": "CommonLib_EmunDescription_D0040"
+  },
+  {
+   "name": "bit40",
+   "value": 40,
+   "desc": "CommonLib_EmunDescription_D0041"
+  },
+  {
+   "name": "bit41",
+   "value": 41,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit42",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_D0043"
+  },
+  {
+   "name": "bit43",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_D0044"
+  },
+  {
+   "name": "bit44",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_D0045"
+  },
+  {
+   "name": "bit45",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_D0046"
+  },
+  {
+   "name": "bit46",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_D0047"
+  },
+  {
+   "name": "bit47",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_D0048"
+  },
+  {
+   "name": "bit48",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_D0049"
+  },
+  {
+   "name": "bit49",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_D0050"
+  },
+  {
+   "name": "bit50",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_D0051"
+  },
+  {
+   "name": "bit51",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_D0052"
+  },
+  {
+   "name": "bit52",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_D0053"
+  },
+  {
+   "name": "bit53",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_D0054"
+  },
+  {
+   "name": "bit54",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_D0055"
+  },
+  {
+   "name": "bit55",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_D0056"
+  },
+  {
+   "name": "bit56",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_D0057"
+  },
+  {
+   "name": "bit57",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_D0058"
+  },
+  {
+   "name": "bit58",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_D0059"
+  },
+  {
+   "name": "bit59",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_D0060"
+  },
+  {
+   "name": "bit60",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_D0061"
+  },
+  {
+   "name": "bit61",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_D0062"
+  },
+  {
+   "name": "bit62",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_D0063"
+  },
+  {
+   "name": "bit63",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_D0064"
+  },
+  {
+   "name": "bit64",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_D0065"
+  }
+ ],
+ "DCAlarmTypes2": [
+  {
+   "name": "bit0",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_D0001"
+  },
+  {
+   "name": "bit1",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_D0002"
+  },
+  {
+   "name": "bit2",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_D0003"
+  },
+  {
+   "name": "bit3",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_D0004"
+  },
+  {
+   "name": "bit4",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_D0005"
+  },
+  {
+   "name": "bit5",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_D0006"
+  },
+  {
+   "name": "bit6",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_D0007"
+  },
+  {
+   "name": "bit7",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_D0008"
+  },
+  {
+   "name": "bit8",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_D0009"
+  },
+  {
+   "name": "bit9",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_D0010"
+  },
+  {
+   "name": "bit10",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_D0011"
+  },
+  {
+   "name": "bit11",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_D0012"
+  },
+  {
+   "name": "bit12",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_D0013"
+  },
+  {
+   "name": "bit13",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_D0014"
+  },
+  {
+   "name": "bit14",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_D0015"
+  },
+  {
+   "name": "bit15",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_D0016"
+  },
+  {
+   "name": "bit16",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_D0017"
+  },
+  {
+   "name": "bit17",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_D0018"
+  },
+  {
+   "name": "bit18",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_D0019"
+  },
+  {
+   "name": "bit19",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_D0020"
+  },
+  {
+   "name": "bit20",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_D0021"
+  },
+  {
+   "name": "bit21",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_D0022"
+  },
+  {
+   "name": "bit22",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_D0023"
+  },
+  {
+   "name": "bit23",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_D0024"
+  },
+  {
+   "name": "bit24",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_D0025"
+  },
+  {
+   "name": "bit25",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_D0026"
+  },
+  {
+   "name": "bit26",
+   "value": 26,
+   "desc": "CommonLib_EmunDescription_D0027"
+  },
+  {
+   "name": "bit27",
+   "value": 27,
+   "desc": "CommonLib_EmunDescription_D0028"
+  },
+  {
+   "name": "bit28",
+   "value": 28,
+   "desc": "CommonLib_EmunDescription_D0029"
+  },
+  {
+   "name": "bit29",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_D0030"
+  },
+  {
+   "name": "bit30",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_D0031"
+  },
+  {
+   "name": "bit31",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_D0032"
+  },
+  {
+   "name": "bit32",
+   "value": 32,
+   "desc": "CommonLib_EmunDescription_D0033"
+  },
+  {
+   "name": "bit33",
+   "value": 33,
+   "desc": "CommonLib_EmunDescription_D0034"
+  },
+  {
+   "name": "bit34",
+   "value": 34,
+   "desc": "CommonLib_EmunDescription_D0035"
+  },
+  {
+   "name": "bit35",
+   "value": 35,
+   "desc": "CommonLib_EmunDescription_D0036"
+  },
+  {
+   "name": "bit36",
+   "value": 36,
+   "desc": "CommonLib_EmunDescription_D0037"
+  },
+  {
+   "name": "bit37",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_D0038"
+  },
+  {
+   "name": "bit38",
+   "value": 38,
+   "desc": "CommonLib_EmunDescription_D0039"
+  },
+  {
+   "name": "bit39",
+   "value": 39,
+   "desc": "CommonLib_EmunDescription_D0040"
+  },
+  {
+   "name": "bit40",
+   "value": 40,
+   "desc": "CommonLib_EmunDescription_D0041"
+  },
+  {
+   "name": "bit41",
+   "value": 41,
+   "desc": "CommonLib_EmunDescription_D20042"
+  },
+  {
+   "name": "bit42",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_D20043"
+  },
+  {
+   "name": "bit43",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_D20044"
+  },
+  {
+   "name": "bit44",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_D20045"
+  },
+  {
+   "name": "bit45",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_D20046"
+  },
+  {
+   "name": "bit46",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_D20047"
+  },
+  {
+   "name": "bit47",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_D20048"
+  },
+  {
+   "name": "bit48",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_D20049"
+  },
+  {
+   "name": "bit49",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit50",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit51",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit52",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit53",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit54",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit55",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit56",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit57",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit58",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit59",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit60",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit61",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit62",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit63",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_D0042"
+  },
+  {
+   "name": "bit64",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_D0042"
+  }
+ ],
+ "ACAlarmTypes": [
+  {
+   "name": "bit0",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_A0001"
+  },
+  {
+   "name": "bit1",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_A0002"
+  },
+  {
+   "name": "bit2",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_A0003"
+  },
+  {
+   "name": "bit3",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_A0004"
+  },
+  {
+   "name": "bit4",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_A0005"
+  },
+  {
+   "name": "bit5",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_A0006"
+  },
+  {
+   "name": "bit6",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_A0007"
+  },
+  {
+   "name": "bit7",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_A0008"
+  },
+  {
+   "name": "bit8",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_A0009"
+  },
+  {
+   "name": "bit9",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_A0010"
+  },
+  {
+   "name": "bit10",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_A0011"
+  },
+  {
+   "name": "bit11",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_A0012"
+  },
+  {
+   "name": "bit12",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_A0013"
+  },
+  {
+   "name": "bit13",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_A0014"
+  },
+  {
+   "name": "bit14",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_A0015"
+  },
+  {
+   "name": "bit15",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_A0016"
+  },
+  {
+   "name": "bit16",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_A0017"
+  },
+  {
+   "name": "bit17",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_A0018"
+  },
+  {
+   "name": "bit18",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_A0019"
+  },
+  {
+   "name": "bit19",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_A0020"
+  },
+  {
+   "name": "bit20",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_A0021"
+  },
+  {
+   "name": "bit21",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_A0022"
+  },
+  {
+   "name": "bit22",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_A0023"
+  },
+  {
+   "name": "bit23",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_A0024"
+  },
+  {
+   "name": "bit24",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_A0025"
+  },
+  {
+   "name": "bit25",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_A0026"
+  },
+  {
+   "name": "bit26",
+   "value": 26,
+   "desc": "CommonLib_EmunDescription_A0027"
+  },
+  {
+   "name": "bit27",
+   "value": 27,
+   "desc": "CommonLib_EmunDescription_A0028"
+  },
+  {
+   "name": "bit28",
+   "value": 28,
+   "desc": "CommonLib_EmunDescription_A0029"
+  },
+  {
+   "name": "bit29",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_A0030"
+  },
+  {
+   "name": "bit30",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_A0031"
+  },
+  {
+   "name": "bit31",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_A0032"
+  },
+  {
+   "name": "bit32",
+   "value": 32,
+   "desc": "CommonLib_EmunDescription_A0033"
+  },
+  {
+   "name": "bit33",
+   "value": 33,
+   "desc": "CommonLib_EmunDescription_A0034"
+  },
+  {
+   "name": "bit34",
+   "value": 34,
+   "desc": "CommonLib_EmunDescription_A0035"
+  },
+  {
+   "name": "bit35",
+   "value": 35,
+   "desc": "CommonLib_EmunDescription_A0036"
+  },
+  {
+   "name": "bit36",
+   "value": 36,
+   "desc": "CommonLib_EmunDescription_A0037"
+  },
+  {
+   "name": "bit37",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_A0038"
+  },
+  {
+   "name": "bit38",
+   "value": 38,
+   "desc": "CommonLib_EmunDescription_A0039"
+  },
+  {
+   "name": "bit39",
+   "value": 39,
+   "desc": "CommonLib_EmunDescription_A0040"
+  },
+  {
+   "name": "bit40",
+   "value": 40,
+   "desc": "CommonLib_EmunDescription_A0041"
+  },
+  {
+   "name": "bit41",
+   "value": 41,
+   "desc": "CommonLib_EmunDescription_A0042"
+  },
+  {
+   "name": "bit42",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_A0043"
+  },
+  {
+   "name": "bit43",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_A0044"
+  },
+  {
+   "name": "bit44",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_A0045"
+  },
+  {
+   "name": "bit45",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_A0046"
+  },
+  {
+   "name": "bit46",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_A0047"
+  },
+  {
+   "name": "bit47",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_A0048"
+  },
+  {
+   "name": "bit48",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_A0049"
+  },
+  {
+   "name": "bit49",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_A0050"
+  },
+  {
+   "name": "bit50",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_A0051"
+  },
+  {
+   "name": "bit51",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_A0052"
+  },
+  {
+   "name": "bit52",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_A0053"
+  },
+  {
+   "name": "bit53",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_A0054"
+  },
+  {
+   "name": "bit54",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_A0055"
+  },
+  {
+   "name": "bit55",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_A0056"
+  },
+  {
+   "name": "bit56",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_A0057"
+  },
+  {
+   "name": "bit57",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_A0058"
+  },
+  {
+   "name": "bit58",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_A0059"
+  },
+  {
+   "name": "bit59",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_A0060"
+  },
+  {
+   "name": "bit60",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_A0061"
+  },
+  {
+   "name": "bit61",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_A0062"
+  },
+  {
+   "name": "bit62",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_A0063"
+  },
+  {
+   "name": "bit63",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_A0064"
+  },
+  {
+   "name": "bit64",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_A0065"
+  }
+ ],
+ "ACAlarmTypesCan": [
+  {
+   "name": "bit0",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_A0001"
+  },
+  {
+   "name": "bit1",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_A0066"
+  },
+  {
+   "name": "bit2",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_A0067"
+  },
+  {
+   "name": "bit3",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_A0068"
+  },
+  {
+   "name": "bit4",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_A0069"
+  },
+  {
+   "name": "bit5",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_A0070"
+  },
+  {
+   "name": "bit6",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_A0071"
+  },
+  {
+   "name": "bit7",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_A0072"
+  },
+  {
+   "name": "bit8",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_A0073"
+  },
+  {
+   "name": "bit9",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_A0074"
+  },
+  {
+   "name": "bit10",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_A0075"
+  },
+  {
+   "name": "bit11",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_A0076"
+  },
+  {
+   "name": "bit12",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_A0077"
+  },
+  {
+   "name": "bit13",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_A0078"
+  },
+  {
+   "name": "bit14",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_A0079"
+  },
+  {
+   "name": "bit15",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_A0080"
+  },
+  {
+   "name": "bit16",
+   "value": 16,
+   "desc": "CommonLib_EmunDescription_A0081"
+  },
+  {
+   "name": "bit17",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_A0082"
+  },
+  {
+   "name": "bit18",
+   "value": 18,
+   "desc": "CommonLib_EmunDescription_A0083"
+  },
+  {
+   "name": "bit19",
+   "value": 19,
+   "desc": "CommonLib_EmunDescription_A0084"
+  },
+  {
+   "name": "bit20",
+   "value": 20,
+   "desc": "CommonLib_EmunDescription_A0085"
+  },
+  {
+   "name": "bit21",
+   "value": 21,
+   "desc": "CommonLib_EmunDescription_A0086"
+  },
+  {
+   "name": "bit22",
+   "value": 22,
+   "desc": "CommonLib_EmunDescription_A0087"
+  },
+  {
+   "name": "bit23",
+   "value": 23,
+   "desc": "CommonLib_EmunDescription_A0088"
+  },
+  {
+   "name": "bit24",
+   "value": 24,
+   "desc": "CommonLib_EmunDescription_A0089"
+  },
+  {
+   "name": "bit25",
+   "value": 25,
+   "desc": "CommonLib_EmunDescription_A0090"
+  },
+  {
+   "name": "bit26",
+   "value": 26,
+   "desc": "CommonLib_EmunDescription_A0091"
+  },
+  {
+   "name": "bit27",
+   "value": 27,
+   "desc": "CommonLib_EmunDescription_A0092"
+  },
+  {
+   "name": "bit28",
+   "value": 28,
+   "desc": "CommonLib_EmunDescription_A0033"
+  },
+  {
+   "name": "bit29",
+   "value": 29,
+   "desc": "CommonLib_EmunDescription_A0033"
+  },
+  {
+   "name": "bit30",
+   "value": 30,
+   "desc": "CommonLib_EmunDescription_A0033"
+  },
+  {
+   "name": "bit31",
+   "value": 31,
+   "desc": "CommonLib_EmunDescription_A0032"
+  },
+  {
+   "name": "bit32",
+   "value": 32,
+   "desc": "CommonLib_EmunDescription_A0033"
+  },
+  {
+   "name": "bit33",
+   "value": 33,
+   "desc": "CommonLib_EmunDescription_A0034"
+  },
+  {
+   "name": "bit34",
+   "value": 34,
+   "desc": "CommonLib_EmunDescription_A0035"
+  },
+  {
+   "name": "bit35",
+   "value": 35,
+   "desc": "CommonLib_EmunDescription_A0036"
+  },
+  {
+   "name": "bit36",
+   "value": 36,
+   "desc": "CommonLib_EmunDescription_A0037"
+  },
+  {
+   "name": "bit37",
+   "value": 37,
+   "desc": "CommonLib_EmunDescription_A0038"
+  },
+  {
+   "name": "bit38",
+   "value": 38,
+   "desc": "CommonLib_EmunDescription_A0039"
+  },
+  {
+   "name": "bit39",
+   "value": 39,
+   "desc": "CommonLib_EmunDescription_A0040"
+  },
+  {
+   "name": "bit40",
+   "value": 40,
+   "desc": "CommonLib_EmunDescription_A0041"
+  },
+  {
+   "name": "bit41",
+   "value": 41,
+   "desc": "CommonLib_EmunDescription_A0042"
+  },
+  {
+   "name": "bit42",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_A0043"
+  },
+  {
+   "name": "bit43",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_A0044"
+  },
+  {
+   "name": "bit44",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_A0045"
+  },
+  {
+   "name": "bit45",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_A0046"
+  },
+  {
+   "name": "bit46",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_A0047"
+  },
+  {
+   "name": "bit47",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_A0048"
+  },
+  {
+   "name": "bit48",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_A0049"
+  },
+  {
+   "name": "bit49",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_A0050"
+  },
+  {
+   "name": "bit50",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_A0051"
+  },
+  {
+   "name": "bit51",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_A0052"
+  },
+  {
+   "name": "bit52",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_A0053"
+  },
+  {
+   "name": "bit53",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_A0054"
+  },
+  {
+   "name": "bit54",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_A0055"
+  },
+  {
+   "name": "bit55",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_A0056"
+  },
+  {
+   "name": "bit56",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_A0057"
+  },
+  {
+   "name": "bit57",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_A0058"
+  },
+  {
+   "name": "bit58",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_A0059"
+  },
+  {
+   "name": "bit59",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_A0060"
+  },
+  {
+   "name": "bit60",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_A0061"
+  },
+  {
+   "name": "bit61",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_A0062"
+  },
+  {
+   "name": "bit62",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_A0063"
+  },
+  {
+   "name": "bit63",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_A0064"
+  },
+  {
+   "name": "bit64",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_A0065"
+  }
+ ],
+ "MDAlarmTypes": [
+  {
+   "name": "bit41",
+   "value": 42,
+   "desc": "CommonLib_EmunDescription_M0041"
+  },
+  {
+   "name": "bit42",
+   "value": 43,
+   "desc": "CommonLib_EmunDescription_M0042"
+  },
+  {
+   "name": "bit43",
+   "value": 44,
+   "desc": "CommonLib_EmunDescription_M0043"
+  },
+  {
+   "name": "bit44",
+   "value": 45,
+   "desc": "CommonLib_EmunDescription_M0044"
+  },
+  {
+   "name": "bit45",
+   "value": 46,
+   "desc": "CommonLib_EmunDescription_M0045"
+  },
+  {
+   "name": "bit46",
+   "value": 47,
+   "desc": "CommonLib_EmunDescription_M0046"
+  },
+  {
+   "name": "bit47",
+   "value": 48,
+   "desc": "CommonLib_EmunDescription_M0047"
+  },
+  {
+   "name": "bit48",
+   "value": 49,
+   "desc": "CommonLib_EmunDescription_M0048"
+  },
+  {
+   "name": "bit49",
+   "value": 50,
+   "desc": "CommonLib_EmunDescription_M0049"
+  },
+  {
+   "name": "bit50",
+   "value": 51,
+   "desc": "CommonLib_EmunDescription_M0050"
+  },
+  {
+   "name": "bit51",
+   "value": 52,
+   "desc": "CommonLib_EmunDescription_M0051"
+  },
+  {
+   "name": "bit52",
+   "value": 53,
+   "desc": "CommonLib_EmunDescription_M0052"
+  },
+  {
+   "name": "bit53",
+   "value": 54,
+   "desc": "CommonLib_EmunDescription_M0053"
+  },
+  {
+   "name": "bit54",
+   "value": 55,
+   "desc": "CommonLib_EmunDescription_M0054"
+  },
+  {
+   "name": "bit55",
+   "value": 56,
+   "desc": "CommonLib_EmunDescription_M0055"
+  },
+  {
+   "name": "bit56",
+   "value": 57,
+   "desc": "CommonLib_EmunDescription_M0056"
+  },
+  {
+   "name": "bit57",
+   "value": 58,
+   "desc": "CommonLib_EmunDescription_M0057"
+  },
+  {
+   "name": "bit58",
+   "value": 59,
+   "desc": "CommonLib_EmunDescription_M0058"
+  },
+  {
+   "name": "bit59",
+   "value": 60,
+   "desc": "CommonLib_EmunDescription_M0059"
+  },
+  {
+   "name": "bit60",
+   "value": 61,
+   "desc": "CommonLib_EmunDescription_M0060"
+  },
+  {
+   "name": "bit61",
+   "value": 62,
+   "desc": "CommonLib_EmunDescription_M0061"
+  },
+  {
+   "name": "bit62",
+   "value": 63,
+   "desc": "CommonLib_EmunDescription_M0062"
+  },
+  {
+   "name": "bit63",
+   "value": 64,
+   "desc": "CommonLib_EmunDescription_M0063"
+  }
+ ],
+ "ReturnCodeState": [],
+ "ParamSystemTypes": [
+  {
+   "name": "SystemParam",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "AuxParam",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "BmsParam",
+   "value": 2,
+   "desc": null
+  },
+  {
+   "name": "CustomParam",
+   "value": 3,
+   "desc": null
+  },
+  {
+   "name": "UserParam",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "OtherDevParam",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "ValueParam",
+   "value": 6,
+   "desc": null
+  },
+  {
+   "name": "Pressure2",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "Pressure3",
+   "value": 8,
+   "desc": null
+  },
+  {
+   "name": "Pressure",
+   "value": 9,
+   "desc": null
+  },
+  {
+   "name": "Vol",
+   "value": 10,
+   "desc": null
+  },
+  {
+   "name": "Temp",
+   "value": 11,
+   "desc": null
+  },
+  {
+   "name": "Expansion",
+   "value": 12,
+   "desc": null
+  },
+  {
+   "name": "Matrix",
+   "value": 13,
+   "desc": null
+  },
+  {
+   "name": "Cylinder",
+   "value": 18,
+   "desc": null
+  },
+  {
+   "name": "GeneralThridDev",
+   "value": 20,
+   "desc": null
+  },
+  {
+   "name": "StanderThridDev",
+   "value": 21,
+   "desc": null
+  }
+ ],
+ "ActionCode": [
+  {
+   "name": "Success",
+   "value": 0,
+   "desc": "CommonLib_EmunDescription_00001"
+  },
+  {
+   "name": "Not_Login",
+   "value": 1,
+   "desc": "CommonLib_EmunDescription_00002"
+  },
+  {
+   "name": "Access_Refuse",
+   "value": 2,
+   "desc": "CommonLib_EmunDescription_00003"
+  },
+  {
+   "name": "User_Not_Exist",
+   "value": 3,
+   "desc": "CommonLib_EmunDescription_00004"
+  },
+  {
+   "name": "User_Is_Existed",
+   "value": 4,
+   "desc": "CommonLib_EmunDescription_00005"
+  },
+  {
+   "name": "Device_Is_Existed",
+   "value": 5,
+   "desc": "CommonLib_EmunDescription_00006"
+  },
+  {
+   "name": "Device_Not_Exist",
+   "value": 6,
+   "desc": "CommonLib_EmunDescription_00007"
+  },
+  {
+   "name": "Device_Is_Failed",
+   "value": 7,
+   "desc": "CommonLib_EmunDescription_00008"
+  },
+  {
+   "name": "Device_Remove_Error",
+   "value": 8,
+   "desc": "CommonLib_EmunDescription_00009"
+  },
+  {
+   "name": "Invalid_Passowd",
+   "value": 9,
+   "desc": "CommonLib_EmunDescription_00010"
+  },
+  {
+   "name": "DB_Error",
+   "value": 10,
+   "desc": "CommonLib_EmunDescription_00011"
+  },
+  {
+   "name": "File_Open_Error",
+   "value": 11,
+   "desc": "CommonLib_EmunDescription_00012"
+  },
+  {
+   "name": "Device_Not_Active",
+   "value": 12,
+   "desc": "CommonLib_EmunDescription_00013"
+  },
+  {
+   "name": "Exe_Not_Exist",
+   "value": 13,
+   "desc": "CommonLib_EmunDescription_00014"
+  },
+  {
+   "name": "Set_DevName_Fial",
+   "value": 14,
+   "desc": "CommonLib_EmunDescription_00015"
+  },
+  {
+   "name": "Expoert_Fial",
+   "value": 15,
+   "desc": "CommonLib_EmunDescription_00016"
+  },
+  {
+   "name": "Chennel_Invalid",
+   "value": 16,
+   "desc": "閫氶亾鏃犳晥锛�"
+  },
+  {
+   "name": "S999",
+   "value": 17,
+   "desc": "CommonLib_EmunDescription_00053"
+  },
+  {
+   "name": "S0",
+   "value": 100,
+   "desc": "CommonLib_EmunDescription_00017"
+  },
+  {
+   "name": "S1",
+   "value": 101,
+   "desc": "CommonLib_EmunDescription_00018"
+  },
+  {
+   "name": "S2",
+   "value": 102,
+   "desc": "CommonLib_EmunDescription_00019"
+  },
+  {
+   "name": "S3",
+   "value": 103,
+   "desc": "CommonLib_EmunDescription_00020"
+  },
+  {
+   "name": "S4",
+   "value": 104,
+   "desc": "CommonLib_EmunDescription_00021"
+  },
+  {
+   "name": "S5",
+   "value": 105,
+   "desc": "CommonLib_EmunDescription_00022"
+  },
+  {
+   "name": "S6",
+   "value": 106,
+   "desc": "CommonLib_EmunDescription_00023"
+  },
+  {
+   "name": "S7",
+   "value": 107,
+   "desc": "CommonLib_EmunDescription_00024"
+  },
+  {
+   "name": "S8",
+   "value": 108,
+   "desc": "CommonLib_EmunDescription_00025"
+  },
+  {
+   "name": "S9",
+   "value": 109,
+   "desc": "CommonLib_EmunDescription_00026"
+  },
+  {
+   "name": "S10",
+   "value": 110,
+   "desc": "CommonLib_EmunDescription_00027"
+  },
+  {
+   "name": "S11",
+   "value": 111,
+   "desc": "CommonLib_EmunDescription_00028"
+  },
+  {
+   "name": "S12",
+   "value": 112,
+   "desc": "CommonLib_EmunDescription_00029"
+  },
+  {
+   "name": "S13",
+   "value": 113,
+   "desc": "CommonLib_EmunDescription_00030"
+  },
+  {
+   "name": "S14",
+   "value": 114,
+   "desc": "CommonLib_EmunDescription_00031"
+  },
+  {
+   "name": "S15",
+   "value": 115,
+   "desc": "CommonLib_EmunDescription_00032"
+  },
+  {
+   "name": "S16",
+   "value": 116,
+   "desc": "CommonLib_EmunDescription_00033"
+  },
+  {
+   "name": "S17",
+   "value": 117,
+   "desc": "CommonLib_EmunDescription_00034"
+  },
+  {
+   "name": "S18",
+   "value": 118,
+   "desc": "CommonLib_EmunDescription_00035"
+  },
+  {
+   "name": "S19",
+   "value": 119,
+   "desc": "CommonLib_EmunDescription_00036"
+  },
+  {
+   "name": "S20",
+   "value": 120,
+   "desc": "CommonLib_EmunDescription_00037"
+  },
+  {
+   "name": "S21",
+   "value": 121,
+   "desc": "CommonLib_EmunDescription_00038"
+  },
+  {
+   "name": "S22",
+   "value": 122,
+   "desc": "CommonLib_EmunDescription_00039"
+  },
+  {
+   "name": "S23",
+   "value": 123,
+   "desc": "CommonLib_EmunDescription_00040"
+  },
+  {
+   "name": "S24",
+   "value": 124,
+   "desc": "CommonLib_EmunDescription_00041"
+  },
+  {
+   "name": "S25",
+   "value": 125,
+   "desc": "CommonLib_EmunDescription_00042"
+  },
+  {
+   "name": "S26",
+   "value": 126,
+   "desc": "CommonLib_EmunDescription_00043"
+  },
+  {
+   "name": "S27",
+   "value": 127,
+   "desc": "CommonLib_EmunDescription_00044"
+  },
+  {
+   "name": "S28",
+   "value": 128,
+   "desc": "CommonLib_EmunDescription_00045"
+  },
+  {
+   "name": "S29",
+   "value": 129,
+   "desc": "CommonLib_EmunDescription_00046"
+  },
+  {
+   "name": "S30",
+   "value": 130,
+   "desc": "CommonLib_EmunDescription_00047"
+  },
+  {
+   "name": "S31",
+   "value": 131,
+   "desc": "CommonLib_EmunDescription_00048"
+  },
+  {
+   "name": "S33",
+   "value": 133,
+   "desc": "CommonLib_EmunDescription_00049"
+  },
+  {
+   "name": "S34",
+   "value": 134,
+   "desc": "CommonLib_EmunDescription_00050"
+  },
+  {
+   "name": "S35",
+   "value": 135,
+   "desc": "CommonLib_EmunDescription_00051"
+  },
+  {
+   "name": "S36",
+   "value": 136,
+   "desc": "CommonLib_EmunDescription_00052"
+  },
+  {
+   "name": "S37",
+   "value": 137,
+   "desc": "CommonLib_EmunDescription_00054"
+  },
+  {
+   "name": "S38",
+   "value": 138,
+   "desc": "CommonLib_EmunDescription_00055"
+  },
+  {
+   "name": "S39",
+   "value": 139,
+   "desc": "CommonLib_EmunDescription_00056"
+  },
+  {
+   "name": "S40",
+   "value": 140,
+   "desc": "CommonLib_EmunDescription_00057"
+  },
+  {
+   "name": "S41",
+   "value": 141,
+   "desc": "CommonLib_EmunDescription_00058"
+  },
+  {
+   "name": "S42",
+   "value": 142,
+   "desc": "CommonLib_EmunDescription_00059"
+  },
+  {
+   "name": "S43",
+   "value": 143,
+   "desc": "CommonLib_EmunDescription_00060"
+  },
+  {
+   "name": "Null",
+   "value": 1000,
+   "desc": "CommonLib_EmunDescription_01000"
+  },
+  {
+   "name": "S1001",
+   "value": 1001,
+   "desc": "CommonLib_EmunDescription_01001"
+  },
+  {
+   "name": "S1002",
+   "value": 1002,
+   "desc": "CommonLib_EmunDescription_01002"
+  },
+  {
+   "name": "Step_Exceed_ChanelRange",
+   "value": 1003,
+   "desc": "璇ュ伐鑹鸿秴杩囪�惧�囬噺绋�"
+  },
+  {
+   "name": "S1004",
+   "value": 1004,
+   "desc": "CommonLib_EmunDescription_01004"
+  }
+ ],
+ "MsoTriState": [
+  {
+   "name": "msoTrue",
+   "value": -1,
+   "desc": null
+  },
+  {
+   "name": "msoFalse",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "msoCTrue",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "msoTriStateToggle",
+   "value": -3,
+   "desc": null
+  },
+  {
+   "name": "msoTriStateMixed",
+   "value": -2,
+   "desc": null
+  }
+ ],
+ "XlBordersIndex": [
+  {
+   "name": "xlInsideHorizontal",
+   "value": 12,
+   "desc": null
+  },
+  {
+   "name": "xlInsideVertical",
+   "value": 11,
+   "desc": null
+  },
+  {
+   "name": "xlDiagonalDown",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "xlDiagonalUp",
+   "value": 6,
+   "desc": null
+  },
+  {
+   "name": "xlEdgeBottom",
+   "value": 9,
+   "desc": null
+  },
+  {
+   "name": "xlEdgeLeft",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "xlEdgeRight",
+   "value": 10,
+   "desc": null
+  },
+  {
+   "name": "xlEdgeTop",
+   "value": 8,
+   "desc": null
+  }
+ ],
+ "XlHAlign": [
+  {
+   "name": "xlHAlignCenter",
+   "value": -4108,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignCenterAcrossSelection",
+   "value": 7,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignDistributed",
+   "value": -4117,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignFill",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignGeneral",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignJustify",
+   "value": -4130,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignLeft",
+   "value": -4131,
+   "desc": null
+  },
+  {
+   "name": "xlHAlignRight",
+   "value": -4152,
+   "desc": null
+  }
+ ],
+ "XlLineStyle": [
+  {
+   "name": "xlContinuous",
+   "value": 1,
+   "desc": null
+  },
+  {
+   "name": "xlDash",
+   "value": -4115,
+   "desc": null
+  },
+  {
+   "name": "xlDashDot",
+   "value": 4,
+   "desc": null
+  },
+  {
+   "name": "xlDashDotDot",
+   "value": 5,
+   "desc": null
+  },
+  {
+   "name": "xlDot",
+   "value": -4118,
+   "desc": null
+  },
+  {
+   "name": "xlDouble",
+   "value": -4119,
+   "desc": null
+  },
+  {
+   "name": "xlSlantDashDot",
+   "value": 13,
+   "desc": null
+  },
+  {
+   "name": "xlLineStyleNone",
+   "value": -4142,
+   "desc": null
+  }
+ ],
+ "XlRgbColor": [
+  {
+   "name": "rgbAliceBlue",
+   "value": 16775408,
+   "desc": null
+  },
+  {
+   "name": "rgbAntiqueWhite",
+   "value": 14150650,
+   "desc": null
+  },
+  {
+   "name": "rgbAqua",
+   "value": 16776960,
+   "desc": null
+  },
+  {
+   "name": "rgbAquamarine",
+   "value": 13959039,
+   "desc": null
+  },
+  {
+   "name": "rgbAzure",
+   "value": 16777200,
+   "desc": null
+  },
+  {
+   "name": "rgbBeige",
+   "value": 14480885,
+   "desc": null
+  },
+  {
+   "name": "rgbBisque",
+   "value": 12903679,
+   "desc": null
+  },
+  {
+   "name": "rgbBlack",
+   "value": 0,
+   "desc": null
+  },
+  {
+   "name": "rgbBlanchedAlmond",
+   "value": 13495295,
+   "desc": null
+  },
+  {
+   "name": "rgbBlue",
+   "value": 16711680,
+   "desc": null
+  },
+  {
+   "name": "rgbBlueViolet",
+   "value": 14822282,
+   "desc": null
+  },
+  {
+   "name": "rgbBrown",
+   "value": 2763429,
+   "desc": null
+  },
+  {
+   "name": "rgbBurlyWood",
+   "value": 8894686,
+   "desc": null
+  },
+  {
+   "name": "rgbCadetBlue",
+   "value": 10526303,
+   "desc": null
+  },
+  {
+   "name": "rgbChartreuse",
+   "value": 65407,
+   "desc": null
+  },
+  {
+   "name": "rgbCoral",
+   "value": 5275647,
+   "desc": null
+  },
+  {
+   "name": "rgbCornflowerBlue",
+   "value": 15570276,
+   "desc": null
+  },
+  {
+   "name": "rgbCornsilk",
+   "value": 14481663,
+   "desc": null
+  },
+  {
+   "name": "rgbCrimson",
+   "value": 3937500,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkBlue",
+   "value": 9109504,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkCyan",
+   "value": 9145088,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkGoldenrod",
+   "value": 755384,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkGreen",
+   "value": 25600,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkGray",
+   "value": 11119017,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkGrey",
+   "value": 11119017,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkKhaki",
+   "value": 7059389,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkMagenta",
+   "value": 9109643,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkOliveGreen",
+   "value": 3107669,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkOrange",
+   "value": 36095,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkOrchid",
+   "value": 13382297,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkRed",
+   "value": 139,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkSalmon",
+   "value": 8034025,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkSeaGreen",
+   "value": 9419919,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkSlateBlue",
+   "value": 9125192,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkSlateGray",
+   "value": 5197615,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkSlateGrey",
+   "value": 5197615,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkTurquoise",
+   "value": 13749760,
+   "desc": null
+  },
+  {
+   "name": "rgbDarkViolet",
+   "value": 13828244,
+   "desc": null
+  },
+  {
+   "name": "rgbDeepPink",
+   "value": 9639167,
+   "desc": null
+  },
+  {
+   "name": "rgbDeepSkyBlue",
+   "value": 16760576,
+   "desc": null
+  },
+  {
+   "name": "rgbDimGray",
+   "value": 6908265,
+   "desc": null
+  },
+  {
+   "name": "rgbDimGrey",
+   "value": 6908265,
+   "desc": null
+  },
+  {
+   "name": "rgbDodgerBlue",
+   "value": 16748574,
+   "desc": null
+  },
+  {
+   "name": "rgbFireBrick",
+   "value": 2237106,
+   "desc": null
+  },
+  {
+   "name": "rgbFloralWhite",
+   "value": 15792895,
+   "desc": null
+  },
+  {
+   "name": "rgbForestGreen",
+   "value": 2263842,
+   "desc": null
+  },
+  {
+   "name": "rgbFuchsia",
+   "value": 16711935,
+   "desc": null
+  },
+  {
+   "name": "rgbGainsboro",
+   "value": 14474460,
+   "desc": null
+  },
+  {
+   "name": "rgbGhostWhite",
+   "value": 16775416,
+   "desc": null
+  },
+  {
+   "name": "rgbGold",
+   "value": 55295,
+   "desc": null
+  },
+  {
+   "name": "rgbGoldenrod",
+   "value": 2139610,
+   "desc": null
+  },
+  {
+   "name": "rgbGray",
+   "value": 8421504,
+   "desc": null
+  },
+  {
+   "name": "rgbGreen",
+   "value": 32768,
+   "desc": null
+  },
+  {
+   "name": "rgbGrey",
+   "value": 8421504,
+   "desc": null
+  },
+  {
+   "name": "rgbGreenYellow",
+   "value": 3145645,
+   "desc": null
+  },
+  {
+   "name": "rgbHoneydew",
+   "value": 15794160,
+   "desc": null
+  },
+  {
+   "name": "rgbHotPink",
+   "value": 11823615,
+   "desc": null
+  },
+  {
+   "name": "rgbIndianRed",
+   "value": 6053069,
+   "desc": null
+  },
+  {
+   "name": "rgbIndigo",
+   "value": 8519755,
+   "desc": null
+  },
+  {
+   "name": "rgbIvory",
+   "value": 15794175,
+   "desc": null
+  },
+  {
+   "name": "rgbKhaki",
+   "value": 9234160,
+   "desc": null
+  },
+  {
+   "name": "rgbLavender",
+   "value": 16443110,
+   "desc": null
+  },
+  {
+   "name": "rgbLavenderBlush",
+   "value": 16118015,
+   "desc": null
+  },
+  {
+   "name": "rgbLawnGreen",
+   "value": 64636,
+   "desc": null
+  },
+  {
+   "name": "rgbLemonChiffon",
+   "value": 13499135,
+   "desc": null
+  },
+  {
+   "name": "rgbLightBlue",
+   "value": 15128749,
+   "desc": null
+  },
+  {
+   "name": "rgbLightCoral",
+   "value": 8421616,
+   "desc": null
+  },
+  {
+   "name": "rgbLightCyan",
+   "value": 9145088,
+   "desc": null
+  },
+  {
+   "name": "rgbLightGoldenrodYellow",
+   "value": 13826810,
+   "desc": null
+  },
+  {
+   "name": "rgbLightGray",
+   "value": 13882323,
+   "desc": null
+  },
+  {
+   "name": "rgbLightGreen",
+   "value": 9498256,
+   "desc": null
+  },
+  {
+   "name": "rgbLightGrey",
+   "value": 13882323,
+   "desc": null
+  },
+  {
+   "name": "rgbLightPink",
+   "value": 12695295,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSalmon",
+   "value": 8036607,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSeaGreen",
+   "value": 11186720,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSkyBlue",
+   "value": 16436871,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSlateGray",
+   "value": 10061943,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSlateGrey",
+   "value": 10061943,
+   "desc": null
+  },
+  {
+   "name": "rgbLightSteelBlue",
+   "value": 14599344,
+   "desc": null
+  },
+  {
+   "name": "rgbLightYellow",
+   "value": 14745599,
+   "desc": null
+  },
+  {
+   "name": "rgbLime",
+   "value": 65280,
+   "desc": null
+  },
+  {
+   "name": "rgbLimeGreen",
+   "value": 3329330,
+   "desc": null
+  },
+  {
+   "name": "rgbLinen",
+   "value": 15134970,
+   "desc": null
+  },
+  {
+   "name": "rgbMaroon",
+   "value": 128,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumAquamarine",
+   "value": 11206502,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumBlue",
+   "value": 13434880,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumOrchid",
+   "value": 13850042,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumPurple",
+   "value": 14381203,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumSeaGreen",
+   "value": 7451452,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumSlateBlue",
+   "value": 15624315,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumSpringGreen",
+   "value": 10156544,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumTurquoise",
+   "value": 13422920,
+   "desc": null
+  },
+  {
+   "name": "rgbMediumVioletRed",
+   "value": 8721863,
+   "desc": null
+  },
+  {
+   "name": "rgbMidnightBlue",
+   "value": 7346457,
+   "desc": null
+  },
+  {
+   "name": "rgbMintCream",
+   "value": 16449525,
+   "desc": null
+  },
+  {
+   "name": "rgbMistyRose",
+   "value": 14804223,
+   "desc": null
+  },
+  {
+   "name": "rgbMoccasin",
+   "value": 11920639,
+   "desc": null
+  },
+  {
+   "name": "rgbNavajoWhite",
+   "value": 11394815,
+   "desc": null
+  },
+  {
+   "name": "rgbNavy",
+   "value": 8388608,
+   "desc": null
+  },
+  {
+   "name": "rgbNavyBlue",
+   "value": 8388608,
+   "desc": null
+  },
+  {
+   "name": "rgbOldLace",
+   "value": 15136253,
+   "desc": null
+  },
+  {
+   "name": "rgbOlive",
+   "value": 32896,
+   "desc": null
+  },
+  {
+   "name": "rgbOliveDrab",
+   "value": 2330219,
+   "desc": null
+  },
+  {
+   "name": "rgbOrange",
+   "value": 42495,
+   "desc": null
+  },
+  {
+   "name": "rgbOrangeRed",
+   "value": 17919,
+   "desc": null
+  },
+  {
+   "name": "rgbOrchid",
+   "value": 14053594,
+   "desc": null
+  },
+  {
+   "name": "rgbPaleGoldenrod",
+   "value": 7071982,
+   "desc": null
+  },
+  {
+   "name": "rgbPaleGreen",
+   "value": 10025880,
+   "desc": null
+  },
+  {
+   "name": "rgbPaleTurquoise",
+   "value": 15658671,
+   "desc": null
+  },
+  {
+   "name": "rgbPaleVioletRed",
+   "value": 9662683,
+   "desc": null
+  },
+  {
+   "name": "rgbPapayaWhip",
+   "value": 14020607,
+   "desc": null
+  },
+  {
+   "name": "rgbPeachPuff",
+   "value": 12180223,
+   "desc": null
+  },
+  {
+   "name": "rgbPeru",
+   "value": 4163021,
+   "desc": null
+  },
+  {
+   "name": "rgbPink",
+   "value": 13353215,
+   "desc": null
+  },
+  {
+   "name": "rgbPlum",
+   "value": 14524637,
+   "desc": null
+  },
+  {
+   "name": "rgbPowderBlue",
+   "value": 15130800,
+   "desc": null
+  },
+  {
+   "name": "rgbPurple",
+   "value": 8388736,
+   "desc": null
+  },
+  {
+   "name": "rgbRed",
+   "value": 255,
+   "desc": null
+  },
+  {
+   "name": "rgbRosyBrown",
+   "value": 9408444,
+   "desc": null
+  },
+  {
+   "name": "rgbRoyalBlue",
+   "value": 14772545,
+   "desc": null
+  },
+  {
+   "name": "rgbSalmon",
+   "value": 7504122,
+   "desc": null
+  },
+  {
+   "name": "rgbSandyBrown",
+   "value": 6333684,
+   "desc": null
+  },
+  {
+   "name": "rgbSeaGreen",
+   "value": 5737262,
+   "desc": null
+  },
+  {
+   "name": "rgbSeashell",
+   "value": 15660543,
+   "desc": null
+  },
+  {
+   "name": "rgbSienna",
+   "value": 2970272,
+   "desc": null
+  },
+  {
+   "name": "rgbSilver",
+   "value": 12632256,
+   "desc": null
+  },
+  {
+   "name": "rgbSkyBlue",
+   "value": 15453831,
+   "desc": null
+  },
+  {
+   "name": "rgbSlateBlue",
+   "value": 13458026,
+   "desc": null
+  },
+  {
+   "name": "rgbSlateGray",
+   "value": 9470064,
+   "desc": null
+  },
+  {
+   "name": "rgbSlateGrey",
+   "value": 9470064,
+   "desc": null
+  },
+  {
+   "name": "rgbSnow",
+   "value": 16448255,
+   "desc": null
+  },
+  {
+   "name": "rgbSpringGreen",
+   "value": 8388352,
+   "desc": null
+  },
+  {
+   "name": "rgbSteelBlue",
+   "value": 11829830,
+   "desc": null
+  },
+  {
+   "name": "rgbTan",
+   "value": 9221330,
+   "desc": null
+  },
+  {
+   "name": "rgbTeal",
+   "value": 8421376,
+   "desc": null
+  },
+  {
+   "name": "rgbThistle",
+   "value": 14204888,
+   "desc": null
+  },
+  {
+   "name": "rgbTomato",
+   "value": 4678655,
+   "desc": null
+  },
+  {
+   "name": "rgbTurquoise",
+   "value": 13688896,
+   "desc": null
+  },
+  {
+   "name": "rgbYellow",
+   "value": 65535,
+   "desc": null
+  },
+  {
+   "name": "rgbYellowGreen",
+   "value": 3329434,
+   "desc": null
+  },
+  {
+   "name": "rgbViolet",
+   "value": 15631086,
+   "desc": null
+  },
+  {
+   "name": "rgbWheat",
+   "value": 11788021,
+   "desc": null
+  },
+  {
+   "name": "rgbWhite",
+   "value": 16777215,
+   "desc": null
+  },
+  {
+   "name": "rgbWhiteSmoke",
+   "value": 16119285,
+   "desc": null
+  }
+ ],
+ "XlVAlign": [
+  {
+   "name": "xlVAlignBottom",
+   "value": -4107,
+   "desc": null
+  },
+  {
+   "name": "xlVAlignCenter",
+   "value": -4108,
+   "desc": null
+  },
+  {
+   "name": "xlVAlignDistributed",
+   "value": -4117,
+   "desc": null
+  },
+  {
+   "name": "xlVAlignJustify",
+   "value": -4130,
+   "desc": null
+  },
+  {
+   "name": "xlVAlignTop",
+   "value": -4160,
+   "desc": null
+  }
+ ]
+}

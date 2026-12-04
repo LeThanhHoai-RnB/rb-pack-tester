@@ -1,0 +1,351 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+100041ec <HAL_FDCAN_Init>:
+100041ec:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+100041f0:	b099      	sub	sp, #100	@ 0x64
+100041f2:	4604      	mov	r4, r0
+100041f4:	4946      	ldr	r1, [pc, #280]	@ (10004310 <HAL_FDCAN_Init+0x124>)
+100041f6:	224c      	movs	r2, #76	@ 0x4c
+100041f8:	a805      	add	r0, sp, #20
+100041fa:	f005 fcc1 	bl	10009b80 <memcpy>
+100041fe:	2c00      	cmp	r4, #0
+10004200:	f000 81c4 	beq.w	1000458c <HAL_FDCAN_Init+0x3a0>
+10004204:	4a43      	ldr	r2, [pc, #268]	@ (10004314 <HAL_FDCAN_Init+0x128>)
+10004206:	6823      	ldr	r3, [r4, #0]
+10004208:	4293      	cmp	r3, r2
+1000420a:	bf04      	itt	eq
+1000420c:	f502 7280 	addeq.w	r2, r2, #256	@ 0x100
+10004210:	6062      	streq	r2, [r4, #4]
+10004212:	f894 2098 	ldrb.w	r2, [r4, #152]	@ 0x98
+10004216:	f002 01ff 	and.w	r1, r2, #255	@ 0xff
+1000421a:	2a00      	cmp	r2, #0
+1000421c:	d071      	beq.n	10004302 <HAL_FDCAN_Init+0x116>
+1000421e:	699a      	ldr	r2, [r3, #24]
+10004220:	f022 0210 	bic.w	r2, r2, #16
+10004224:	619a      	str	r2, [r3, #24]
+10004226:	f7ff fb57 	bl	100038d8 <HAL_GetTick>
+1000422a:	4605      	mov	r5, r0
+1000422c:	e004      	b.n	10004238 <HAL_FDCAN_Init+0x4c>
+1000422e:	f7ff fb53 	bl	100038d8 <HAL_GetTick>
+10004232:	1b40      	subs	r0, r0, r5
+10004234:	280a      	cmp	r0, #10
+10004236:	d857      	bhi.n	100042e8 <HAL_FDCAN_Init+0xfc>
+10004238:	6823      	ldr	r3, [r4, #0]
+1000423a:	699a      	ldr	r2, [r3, #24]
+1000423c:	0711      	lsls	r1, r2, #28
+1000423e:	d4f6      	bmi.n	1000422e <HAL_FDCAN_Init+0x42>
+10004240:	699a      	ldr	r2, [r3, #24]
+10004242:	f042 0201 	orr.w	r2, r2, #1
+10004246:	619a      	str	r2, [r3, #24]
+10004248:	f7ff fb46 	bl	100038d8 <HAL_GetTick>
+1000424c:	4605      	mov	r5, r0
+1000424e:	e004      	b.n	1000425a <HAL_FDCAN_Init+0x6e>
+10004250:	f7ff fb42 	bl	100038d8 <HAL_GetTick>
+10004254:	1b40      	subs	r0, r0, r5
+10004256:	280a      	cmp	r0, #10
+10004258:	d846      	bhi.n	100042e8 <HAL_FDCAN_Init+0xfc>
+1000425a:	6823      	ldr	r3, [r4, #0]
+1000425c:	699a      	ldr	r2, [r3, #24]
+1000425e:	07d2      	lsls	r2, r2, #31
+10004260:	d5f6      	bpl.n	10004250 <HAL_FDCAN_Init+0x64>
+10004262:	699a      	ldr	r2, [r3, #24]
+10004264:	f042 0202 	orr.w	r2, r2, #2
+10004268:	619a      	str	r2, [r3, #24]
+1000426a:	7c22      	ldrb	r2, [r4, #16]
+1000426c:	2a01      	cmp	r2, #1
+1000426e:	699a      	ldr	r2, [r3, #24]
+10004270:	bf0c      	ite	eq
+10004272:	f022 0240 	biceq.w	r2, r2, #64	@ 0x40
+10004276:	f042 0240 	orrne.w	r2, r2, #64	@ 0x40
+1000427a:	619a      	str	r2, [r3, #24]
+1000427c:	7c62      	ldrb	r2, [r4, #17]
+1000427e:	2a01      	cmp	r2, #1
+10004280:	699a      	ldr	r2, [r3, #24]
+10004282:	bf0c      	ite	eq
+10004284:	f442 4280 	orreq.w	r2, r2, #16384	@ 0x4000
+10004288:	f422 4280 	bicne.w	r2, r2, #16384	@ 0x4000
+1000428c:	619a      	str	r2, [r3, #24]
+1000428e:	7ca2      	ldrb	r2, [r4, #18]
+10004290:	2a01      	cmp	r2, #1
+10004292:	699a      	ldr	r2, [r3, #24]
+10004294:	bf0c      	ite	eq
+10004296:	f422 5280 	biceq.w	r2, r2, #4096	@ 0x1000
+1000429a:	f442 5280 	orrne.w	r2, r2, #4096	@ 0x1000
+1000429e:	619a      	str	r2, [r3, #24]
+100042a0:	699a      	ldr	r2, [r3, #24]
+100042a2:	68a0      	ldr	r0, [r4, #8]
+100042a4:	68e1      	ldr	r1, [r4, #12]
+100042a6:	f422 7240 	bic.w	r2, r2, #768	@ 0x300
+100042aa:	4302      	orrs	r2, r0
+100042ac:	619a      	str	r2, [r3, #24]
+100042ae:	699a      	ldr	r2, [r3, #24]
+100042b0:	f022 02a4 	bic.w	r2, r2, #164	@ 0xa4
+100042b4:	619a      	str	r2, [r3, #24]
+100042b6:	691a      	ldr	r2, [r3, #16]
+100042b8:	2901      	cmp	r1, #1
+100042ba:	f022 0210 	bic.w	r2, r2, #16
+100042be:	611a      	str	r2, [r3, #16]
+100042c0:	d02a      	beq.n	10004318 <HAL_FDCAN_Init+0x12c>
+100042c2:	b369      	cbz	r1, 10004320 <HAL_FDCAN_Init+0x134>
+100042c4:	2902      	cmp	r1, #2
+100042c6:	699a      	ldr	r2, [r3, #24]
+100042c8:	f000 8187 	beq.w	100045da <HAL_FDCAN_Init+0x3ee>
+100042cc:	f042 0280 	orr.w	r2, r2, #128	@ 0x80
+100042d0:	619a      	str	r2, [r3, #24]
+100042d2:	691a      	ldr	r2, [r3, #16]
+100042d4:	2903      	cmp	r1, #3
+100042d6:	f042 0210 	orr.w	r2, r2, #16
+100042da:	611a      	str	r2, [r3, #16]
+100042dc:	d120      	bne.n	10004320 <HAL_FDCAN_Init+0x134>
+100042de:	699a      	ldr	r2, [r3, #24]
+100042e0:	f042 0220 	orr.w	r2, r2, #32
+100042e4:	619a      	str	r2, [r3, #24]
+100042e6:	e01b      	b.n	10004320 <HAL_FDCAN_Init+0x134>
+100042e8:	f8d4 309c 	ldr.w	r3, [r4, #156]	@ 0x9c
+100042ec:	2203      	movs	r2, #3
+100042ee:	f043 0301 	orr.w	r3, r3, #1
+100042f2:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+100042f6:	2001      	movs	r0, #1
+100042f8:	f884 2098 	strb.w	r2, [r4, #152]	@ 0x98
+100042fc:	b019      	add	sp, #100	@ 0x64
+100042fe:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+10004302:	f884 1099 	strb.w	r1, [r4, #153]	@ 0x99
+10004306:	4620      	mov	r0, r4
+10004308:	f7fb fffa 	bl	10000300 <HAL_FDCAN_MspInit>
+1000430c:	6823      	ldr	r3, [r4, #0]
+1000430e:	e786      	b.n	1000421e <HAL_FDCAN_Init+0x32>
+10004310:	1000ad30 	.word	0x1000ad30
+10004314:	4400e000 	.word	0x4400e000
+10004318:	699a      	ldr	r2, [r3, #24]
+1000431a:	f042 0204 	orr.w	r2, r2, #4
+1000431e:	619a      	str	r2, [r3, #24]
+10004320:	e9d4 1206 	ldrd	r1, r2, [r4, #24]
+10004324:	3a01      	subs	r2, #1
+10004326:	3901      	subs	r1, #1
+10004328:	0212      	lsls	r2, r2, #8
+1000432a:	ea42 6241 	orr.w	r2, r2, r1, lsl #25
+1000432e:	6a21      	ldr	r1, [r4, #32]
+10004330:	3901      	subs	r1, #1
+10004332:	430a      	orrs	r2, r1
+10004334:	6961      	ldr	r1, [r4, #20]
+10004336:	3901      	subs	r1, #1
+10004338:	ea42 4201 	orr.w	r2, r2, r1, lsl #16
+1000433c:	f5b0 7f40 	cmp.w	r0, #768	@ 0x300
+10004340:	61da      	str	r2, [r3, #28]
+10004342:	d10e      	bne.n	10004362 <HAL_FDCAN_Init+0x176>
+10004344:	e9d4 020b 	ldrd	r0, r2, [r4, #44]	@ 0x2c
+10004348:	6aa1      	ldr	r1, [r4, #40]	@ 0x28
+1000434a:	3a01      	subs	r2, #1
+1000434c:	3801      	subs	r0, #1
+1000434e:	0112      	lsls	r2, r2, #4
+10004350:	3901      	subs	r1, #1
+10004352:	ea42 2200 	orr.w	r2, r2, r0, lsl #8
+10004356:	430a      	orrs	r2, r1
+10004358:	6a61      	ldr	r1, [r4, #36]	@ 0x24
+1000435a:	3901      	subs	r1, #1
+1000435c:	ea42 4201 	orr.w	r2, r2, r1, lsl #16
+10004360:	60da      	str	r2, [r3, #12]
+10004362:	f8d4 8060 	ldr.w	r8, [r4, #96]	@ 0x60
+10004366:	f1b8 0f00 	cmp.w	r8, #0
+1000436a:	d005      	beq.n	10004378 <HAL_FDCAN_Init+0x18c>
+1000436c:	f8d3 20c0 	ldr.w	r2, [r3, #192]	@ 0xc0
+10004370:	6e61      	ldr	r1, [r4, #100]	@ 0x64
+10004372:	430a      	orrs	r2, r1
+10004374:	f8c3 20c0 	str.w	r2, [r3, #192]	@ 0xc0
+10004378:	6de0      	ldr	r0, [r4, #92]	@ 0x5c
+1000437a:	eb18 0f00 	cmn.w	r8, r0
+1000437e:	f040 8109 	bne.w	10004594 <HAL_FDCAN_Init+0x3a8>
+10004382:	6ea2      	ldr	r2, [r4, #104]	@ 0x68
+10004384:	9201      	str	r2, [sp, #4]
+10004386:	e9d4 a510 	ldrd	sl, r5, [r4, #64]	@ 0x40
+1000438a:	f1ba 0f00 	cmp.w	sl, #0
+1000438e:	d00b      	beq.n	100043a8 <HAL_FDCAN_Init+0x1bc>
+10004390:	a918      	add	r1, sp, #96	@ 0x60
+10004392:	eb01 0185 	add.w	r1, r1, r5, lsl #2
+10004396:	f8d3 20bc 	ldr.w	r2, [r3, #188]	@ 0xbc
+1000439a:	f851 1c4c 	ldr.w	r1, [r1, #-76]
+1000439e:	f022 0207 	bic.w	r2, r2, #7
+100043a2:	430a      	orrs	r2, r1
+100043a4:	f8c3 20bc 	str.w	r2, [r3, #188]	@ 0xbc
+100043a8:	e9d4 9612 	ldrd	r9, r6, [r4, #72]	@ 0x48
+100043ac:	f1b9 0f00 	cmp.w	r9, #0
+100043b0:	d00c      	beq.n	100043cc <HAL_FDCAN_Init+0x1e0>
+100043b2:	a918      	add	r1, sp, #96	@ 0x60
+100043b4:	eb01 0186 	add.w	r1, r1, r6, lsl #2
+100043b8:	f8d3 20bc 	ldr.w	r2, [r3, #188]	@ 0xbc
+100043bc:	f851 1c4c 	ldr.w	r1, [r1, #-76]
+100043c0:	f022 0270 	bic.w	r2, r2, #112	@ 0x70
+100043c4:	ea42 1201 	orr.w	r2, r2, r1, lsl #4
+100043c8:	f8c3 20bc 	str.w	r2, [r3, #188]	@ 0xbc
+100043cc:	e9d4 2714 	ldrd	r2, r7, [r4, #80]	@ 0x50
+100043d0:	b16a      	cbz	r2, 100043ee <HAL_FDCAN_Init+0x202>
+100043d2:	f10d 0c60 	add.w	ip, sp, #96	@ 0x60
+100043d6:	eb0c 0c87 	add.w	ip, ip, r7, lsl #2
+100043da:	f8d3 10bc 	ldr.w	r1, [r3, #188]	@ 0xbc
+100043de:	f85c cc4c 	ldr.w	ip, [ip, #-76]
+100043e2:	f421 61e0 	bic.w	r1, r1, #1792	@ 0x700
+100043e6:	ea41 210c 	orr.w	r1, r1, ip, lsl #8
+100043ea:	f8c3 10bc 	str.w	r1, [r3, #188]	@ 0xbc
+100043ee:	497d      	ldr	r1, [pc, #500]	@ (100045e4 <HAL_FDCAN_Init+0x3f8>)
+100043f0:	428b      	cmp	r3, r1
+100043f2:	f000 80e9 	beq.w	100045c8 <HAL_FDCAN_Init+0x3dc>
+100043f6:	fb06 fc09 	mul.w	ip, r6, r9
+100043fa:	f04f 0101 	mov.w	r1, #1
+100043fe:	2600      	movs	r6, #0
+10004400:	f8c4 609c 	str.w	r6, [r4, #156]	@ 0x9c
+10004404:	f884 1098 	strb.w	r1, [r4, #152]	@ 0x98
+10004408:	f8d3 1084 	ldr.w	r1, [r3, #132]	@ 0x84
+1000440c:	f8c4 6094 	str.w	r6, [r4, #148]	@ 0x94
+10004410:	fb07 f202 	mul.w	r2, r7, r2
+10004414:	4f74      	ldr	r7, [pc, #464]	@ (100045e8 <HAL_FDCAN_Init+0x3fc>)
+10004416:	9202      	str	r2, [sp, #8]
+10004418:	6b62      	ldr	r2, [r4, #52]	@ 0x34
+1000441a:	f8d4 e038 	ldr.w	lr, [r4, #56]	@ 0x38
+1000441e:	4039      	ands	r1, r7
+10004420:	ea41 0182 	orr.w	r1, r1, r2, lsl #2
+10004424:	f8c3 1084 	str.w	r1, [r3, #132]	@ 0x84
+10004428:	f8d3 1084 	ldr.w	r1, [r3, #132]	@ 0x84
+1000442c:	f421 017f 	bic.w	r1, r1, #16711680	@ 0xff0000
+10004430:	ea41 410e 	orr.w	r1, r1, lr, lsl #16
+10004434:	f8c3 1084 	str.w	r1, [r3, #132]	@ 0x84
+10004438:	f8d3 1088 	ldr.w	r1, [r3, #136]	@ 0x88
+1000443c:	ea01 0b07 	and.w	fp, r1, r7
+10004440:	eb02 010e 	add.w	r1, r2, lr
+10004444:	f102 5288 	add.w	r2, r2, #285212672	@ 0x11000000
+10004448:	ea4b 0b81 	orr.w	fp, fp, r1, lsl #2
+1000444c:	f502 4288 	add.w	r2, r2, #17408	@ 0x4400
+10004450:	f8c3 b088 	str.w	fp, [r3, #136]	@ 0x88
+10004454:	0092      	lsls	r2, r2, #2
+10004456:	f8d3 b088 	ldr.w	fp, [r3, #136]	@ 0x88
+1000445a:	9200      	str	r2, [sp, #0]
+1000445c:	eb02 0e8e 	add.w	lr, r2, lr, lsl #2
+10004460:	4672      	mov	r2, lr
+10004462:	f8d4 e03c 	ldr.w	lr, [r4, #60]	@ 0x3c
+10004466:	9203      	str	r2, [sp, #12]
+10004468:	f42b 0b7f 	bic.w	fp, fp, #16711680	@ 0xff0000
+1000446c:	ea4b 4b0e 	orr.w	fp, fp, lr, lsl #16
+10004470:	f8c3 b088 	str.w	fp, [r3, #136]	@ 0x88
+10004474:	f8d3 b0a0 	ldr.w	fp, [r3, #160]	@ 0xa0
+10004478:	eb01 014e 	add.w	r1, r1, lr, lsl #1
+1000447c:	ea0b 0b07 	and.w	fp, fp, r7
+10004480:	ea4b 0b81 	orr.w	fp, fp, r1, lsl #2
+10004484:	f8c3 b0a0 	str.w	fp, [r3, #160]	@ 0xa0
+10004488:	f8d3 b0a0 	ldr.w	fp, [r3, #160]	@ 0xa0
+1000448c:	f42b 0bfe 	bic.w	fp, fp, #8323072	@ 0x7f0000
+10004490:	fb05 f50a 	mul.w	r5, r5, sl
+10004494:	ea4b 4a0a 	orr.w	sl, fp, sl, lsl #16
+10004498:	f8c3 a0a0 	str.w	sl, [r3, #160]	@ 0xa0
+1000449c:	f8d3 a0b0 	ldr.w	sl, [r3, #176]	@ 0xb0
+100044a0:	4429      	add	r1, r5
+100044a2:	ea0a 0a07 	and.w	sl, sl, r7
+100044a6:	ea4a 0a81 	orr.w	sl, sl, r1, lsl #2
+100044aa:	f8c3 a0b0 	str.w	sl, [r3, #176]	@ 0xb0
+100044ae:	f8d3 a0b0 	ldr.w	sl, [r3, #176]	@ 0xb0
+100044b2:	f42a 0afe 	bic.w	sl, sl, #8323072	@ 0x7f0000
+100044b6:	ea4a 4909 	orr.w	r9, sl, r9, lsl #16
+100044ba:	f8c3 90b0 	str.w	r9, [r3, #176]	@ 0xb0
+100044be:	f8d3 90ac 	ldr.w	r9, [r3, #172]	@ 0xac
+100044c2:	4461      	add	r1, ip
+100044c4:	ea09 0907 	and.w	r9, r9, r7
+100044c8:	ea49 0981 	orr.w	r9, r9, r1, lsl #2
+100044cc:	f8c3 90ac 	str.w	r9, [r3, #172]	@ 0xac
+100044d0:	f8d3 90f0 	ldr.w	r9, [r3, #240]	@ 0xf0
+100044d4:	eb02 0ece 	add.w	lr, r2, lr, lsl #3
+100044d8:	9a02      	ldr	r2, [sp, #8]
+100044da:	ea09 0907 	and.w	r9, r9, r7
+100044de:	4411      	add	r1, r2
+100044e0:	ea49 0981 	orr.w	r9, r9, r1, lsl #2
+100044e4:	f8c3 90f0 	str.w	r9, [r3, #240]	@ 0xf0
+100044e8:	f8d3 b0f0 	ldr.w	fp, [r3, #240]	@ 0xf0
+100044ec:	f8d4 9058 	ldr.w	r9, [r4, #88]	@ 0x58
+100044f0:	f42b 1b7c 	bic.w	fp, fp, #4128768	@ 0x3f0000
+100044f4:	ea4b 4b09 	orr.w	fp, fp, r9, lsl #16
+100044f8:	f8c3 b0f0 	str.w	fp, [r3, #240]	@ 0xf0
+100044fc:	f8d3 b0c0 	ldr.w	fp, [r3, #192]	@ 0xc0
+10004500:	eb01 0149 	add.w	r1, r1, r9, lsl #1
+10004504:	ea0b 0707 	and.w	r7, fp, r7
+10004508:	ea47 0781 	orr.w	r7, r7, r1, lsl #2
+1000450c:	f8c3 70c0 	str.w	r7, [r3, #192]	@ 0xc0
+10004510:	f8d3 10c0 	ldr.w	r1, [r3, #192]	@ 0xc0
+10004514:	f421 117c 	bic.w	r1, r1, #4128768	@ 0x3f0000
+10004518:	ea41 4100 	orr.w	r1, r1, r0, lsl #16
+1000451c:	f8c3 10c0 	str.w	r1, [r3, #192]	@ 0xc0
+10004520:	f8d3 70c0 	ldr.w	r7, [r3, #192]	@ 0xc0
+10004524:	9901      	ldr	r1, [sp, #4]
+10004526:	eb0e 0585 	add.w	r5, lr, r5, lsl #2
+1000452a:	eb05 0c8c 	add.w	ip, r5, ip, lsl #2
+1000452e:	eb0c 0a82 	add.w	sl, ip, r2, lsl #2
+10004532:	f027 577c 	bic.w	r7, r7, #1056964608	@ 0x3f000000
+10004536:	eb0a 09c9 	add.w	r9, sl, r9, lsl #3
+1000453a:	fb01 f000 	mul.w	r0, r1, r0
+1000453e:	ea47 6708 	orr.w	r7, r7, r8, lsl #24
+10004542:	f8c3 70c0 	str.w	r7, [r3, #192]	@ 0xc0
+10004546:	9a03      	ldr	r2, [sp, #12]
+10004548:	4b28      	ldr	r3, [pc, #160]	@ (100045ec <HAL_FDCAN_Init+0x400>)
+1000454a:	eb09 0080 	add.w	r0, r9, r0, lsl #2
+1000454e:	fb01 f108 	mul.w	r1, r1, r8
+10004552:	eb00 0181 	add.w	r1, r0, r1, lsl #2
+10004556:	e9c4 2e1c 	strd	r2, lr, [r4, #112]	@ 0x70
+1000455a:	4299      	cmp	r1, r3
+1000455c:	9a00      	ldr	r2, [sp, #0]
+1000455e:	f8c4 0088 	str.w	r0, [r4, #136]	@ 0x88
+10004562:	e9c4 5c1e 	strd	r5, ip, [r4, #120]	@ 0x78
+10004566:	e9c4 a920 	strd	sl, r9, [r4, #128]	@ 0x80
+1000456a:	66e2      	str	r2, [r4, #108]	@ 0x6c
+1000456c:	f8c4 1090 	str.w	r1, [r4, #144]	@ 0x90
+10004570:	d81f      	bhi.n	100045b2 <HAL_FDCAN_Init+0x3c6>
+10004572:	428a      	cmp	r2, r1
+10004574:	d206      	bcs.n	10004584 <HAL_FDCAN_Init+0x398>
+10004576:	9a00      	ldr	r2, [sp, #0]
+10004578:	f842 6b04 	str.w	r6, [r2], #4
+1000457c:	f8d4 3090 	ldr.w	r3, [r4, #144]	@ 0x90
+10004580:	429a      	cmp	r2, r3
+10004582:	d3f9      	bcc.n	10004578 <HAL_FDCAN_Init+0x38c>
+10004584:	2000      	movs	r0, #0
+10004586:	b019      	add	sp, #100	@ 0x64
+10004588:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+1000458c:	2001      	movs	r0, #1
+1000458e:	b019      	add	sp, #100	@ 0x64
+10004590:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+10004594:	6ea1      	ldr	r1, [r4, #104]	@ 0x68
+10004596:	9101      	str	r1, [sp, #4]
+10004598:	ad18      	add	r5, sp, #96	@ 0x60
+1000459a:	eb05 0181 	add.w	r1, r5, r1, lsl #2
+1000459e:	f8d3 20c8 	ldr.w	r2, [r3, #200]	@ 0xc8
+100045a2:	f851 1c4c 	ldr.w	r1, [r1, #-76]
+100045a6:	f022 0207 	bic.w	r2, r2, #7
+100045aa:	430a      	orrs	r2, r1
+100045ac:	f8c3 20c8 	str.w	r2, [r3, #200]	@ 0xc8
+100045b0:	e6e9      	b.n	10004386 <HAL_FDCAN_Init+0x19a>
+100045b2:	f8d4 309c 	ldr.w	r3, [r4, #156]	@ 0x9c
+100045b6:	2203      	movs	r2, #3
+100045b8:	f043 0320 	orr.w	r3, r3, #32
+100045bc:	f8c4 309c 	str.w	r3, [r4, #156]	@ 0x9c
+100045c0:	2001      	movs	r0, #1
+100045c2:	f884 2098 	strb.w	r2, [r4, #152]	@ 0x98
+100045c6:	e699      	b.n	100042fc <HAL_FDCAN_Init+0x110>
+100045c8:	f8d4 c004 	ldr.w	ip, [r4, #4]
+100045cc:	f8dc 1008 	ldr.w	r1, [ip, #8]
+100045d0:	f021 0103 	bic.w	r1, r1, #3
+100045d4:	f8cc 1008 	str.w	r1, [ip, #8]
+100045d8:	e70d      	b.n	100043f6 <HAL_FDCAN_Init+0x20a>
+100045da:	f042 0220 	orr.w	r2, r2, #32
+100045de:	619a      	str	r2, [r3, #24]
+100045e0:	e69e      	b.n	10004320 <HAL_FDCAN_Init+0x134>
+100045e2:	bf00      	nop
+100045e4:	4400e000 	.word	0x4400e000
+100045e8:	ffff0003 	.word	0xffff0003
+100045ec:	440137fc 	.word	0x440137fc
+
+100045f0 <HAL_FDCAN_Start>:
+100045f0:	f890 2098 	ldrb.w	r2, [r0, #152]	@ 0x98
+100045f4:	2a01      	cmp	r2, #1
+100045f6:	4603      	mov	r3, r0
+100045f8:	d007      	beq.n	1000460a <HAL_FDCAN_Start+0x1a>
+100045fa:	f8d0 209c 	ldr.w	r2, [r0, #156]	@ 0x9c
+100045fe:	Address 0x100045fe is out of bounds.
+

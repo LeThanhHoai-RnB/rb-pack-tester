@@ -1,0 +1,158 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+1000113c <main+0x65c>:
+1000113c:	4b60      	ldr	r3, [pc, #384]	@ (100012c0 <main+0x7e0>)
+1000113e:	f899 5000 	ldrb.w	r5, [r9]
+10001142:	781e      	ldrb	r6, [r3, #0]
+10001144:	4a5d      	ldr	r2, [pc, #372]	@ (100012bc <main+0x7dc>)
+10001146:	1b76      	subs	r6, r6, r5
+10001148:	b2f6      	uxtb	r6, r6
+1000114a:	701e      	strb	r6, [r3, #0]
+1000114c:	7813      	ldrb	r3, [r2, #0]
+1000114e:	441d      	add	r5, r3
+10001150:	b2ed      	uxtb	r5, r5
+10001152:	7015      	strb	r5, [r2, #0]
+10001154:	2e00      	cmp	r6, #0
+10001156:	d1ce      	bne.n	100010f6 <main+0x616>
+10001158:	4b5d      	ldr	r3, [pc, #372]	@ (100012d0 <main+0x7f0>)
+1000115a:	781b      	ldrb	r3, [r3, #0]
+1000115c:	b14b      	cbz	r3, 10001172 <main+0x692>
+1000115e:	2b01      	cmp	r3, #1
+10001160:	f040 8216 	bne.w	10001590 <main+0xab0>
+10001164:	4b5b      	ldr	r3, [pc, #364]	@ (100012d4 <main+0x7f4>)
+10001166:	f893 3081 	ldrb.w	r3, [r3, #129]	@ 0x81
+1000116a:	2b01      	cmp	r3, #1
+1000116c:	b2dc      	uxtb	r4, r3
+1000116e:	f000 8385 	beq.w	1000187c <main+0xd9c>
+10001172:	4959      	ldr	r1, [pc, #356]	@ (100012d8 <main+0x7f8>)
+10001174:	4a59      	ldr	r2, [pc, #356]	@ (100012dc <main+0x7fc>)
+10001176:	780b      	ldrb	r3, [r1, #0]
+10001178:	7812      	ldrb	r2, [r2, #0]
+1000117a:	4293      	cmp	r3, r2
+1000117c:	bf38      	it	cc
+1000117e:	4613      	movcc	r3, r2
+10001180:	700b      	strb	r3, [r1, #0]
+10001182:	b362      	cbz	r2, 100011de <main+0x6fe>
+10001184:	4b56      	ldr	r3, [pc, #344]	@ (100012e0 <main+0x800>)
+10001186:	4c57      	ldr	r4, [pc, #348]	@ (100012e4 <main+0x804>)
+10001188:	7819      	ldrb	r1, [r3, #0]
+1000118a:	4d57      	ldr	r5, [pc, #348]	@ (100012e8 <main+0x808>)
+1000118c:	e013      	b.n	100011b6 <main+0x6d6>
+1000118e:	4854      	ldr	r0, [pc, #336]	@ (100012e0 <main+0x800>)
+10001190:	4a56      	ldr	r2, [pc, #344]	@ (100012ec <main+0x80c>)
+10001192:	7801      	ldrb	r1, [r0, #0]
+10001194:	4e51      	ldr	r6, [pc, #324]	@ (100012dc <main+0x7fc>)
+10001196:	3101      	adds	r1, #1
+10001198:	b2c9      	uxtb	r1, r1
+1000119a:	fba2 c201 	umull	ip, r2, r2, r1
+1000119e:	7833      	ldrb	r3, [r6, #0]
+100011a0:	0912      	lsrs	r2, r2, #4
+100011a2:	eb02 0242 	add.w	r2, r2, r2, lsl #1
+100011a6:	3b01      	subs	r3, #1
+100011a8:	eba1 01c2 	sub.w	r1, r1, r2, lsl #3
+100011ac:	b2db      	uxtb	r3, r3
+100011ae:	b2c9      	uxtb	r1, r1
+100011b0:	7033      	strb	r3, [r6, #0]
+100011b2:	7001      	strb	r1, [r0, #0]
+100011b4:	b19b      	cbz	r3, 100011de <main+0x6fe>
+100011b6:	4b4e      	ldr	r3, [pc, #312]	@ (100012f0 <main+0x810>)
+100011b8:	f44f 72c8 	mov.w	r2, #400	@ 0x190
+100011bc:	fb02 3101 	mla	r1, r2, r1, r3
+100011c0:	4620      	mov	r0, r4
+100011c2:	f008 fcdd 	bl	10009b80 <memcpy>
+100011c6:	f44f 72c8 	mov.w	r2, #400	@ 0x190
+100011ca:	4621      	mov	r1, r4
+100011cc:	4628      	mov	r0, r5
+100011ce:	f008 f9cd 	bl	1000956c <VIRT_UART_Transmit>
+100011d2:	2800      	cmp	r0, #0
+100011d4:	d0db      	beq.n	1000118e <main+0x6ae>
+100011d6:	4a47      	ldr	r2, [pc, #284]	@ (100012f4 <main+0x814>)
+100011d8:	6813      	ldr	r3, [r2, #0]
+100011da:	3301      	adds	r3, #1
+100011dc:	6013      	str	r3, [r2, #0]
+100011de:	4b46      	ldr	r3, [pc, #280]	@ (100012f8 <main+0x818>)
+100011e0:	781b      	ldrb	r3, [r3, #0]
+100011e2:	b14b      	cbz	r3, 100011f8 <main+0x718>
+100011e4:	2b01      	cmp	r3, #1
+100011e6:	f040 81e8 	bne.w	100015ba <main+0xada>
+100011ea:	4b44      	ldr	r3, [pc, #272]	@ (100012fc <main+0x81c>)
+100011ec:	f893 3081 	ldrb.w	r3, [r3, #129]	@ 0x81
+100011f0:	2b01      	cmp	r3, #1
+100011f2:	b2dc      	uxtb	r4, r3
+100011f4:	f000 824c 	beq.w	10001690 <main+0xbb0>
+100011f8:	4941      	ldr	r1, [pc, #260]	@ (10001300 <main+0x820>)
+100011fa:	4a42      	ldr	r2, [pc, #264]	@ (10001304 <main+0x824>)
+100011fc:	780b      	ldrb	r3, [r1, #0]
+100011fe:	7812      	ldrb	r2, [r2, #0]
+10001200:	4293      	cmp	r3, r2
+10001202:	bf38      	it	cc
+10001204:	4613      	movcc	r3, r2
+10001206:	700b      	strb	r3, [r1, #0]
+10001208:	b362      	cbz	r2, 10001264 <main+0x784>
+1000120a:	4b3f      	ldr	r3, [pc, #252]	@ (10001308 <main+0x828>)
+1000120c:	4c3f      	ldr	r4, [pc, #252]	@ (1000130c <main+0x82c>)
+1000120e:	7819      	ldrb	r1, [r3, #0]
+10001210:	4d3f      	ldr	r5, [pc, #252]	@ (10001310 <main+0x830>)
+10001212:	e013      	b.n	1000123c <main+0x75c>
+10001214:	483c      	ldr	r0, [pc, #240]	@ (10001308 <main+0x828>)
+10001216:	4a35      	ldr	r2, [pc, #212]	@ (100012ec <main+0x80c>)
+10001218:	7801      	ldrb	r1, [r0, #0]
+1000121a:	4e3a      	ldr	r6, [pc, #232]	@ (10001304 <main+0x824>)
+1000121c:	3101      	adds	r1, #1
+1000121e:	b2c9      	uxtb	r1, r1
+10001220:	fba2 c201 	umull	ip, r2, r2, r1
+10001224:	7833      	ldrb	r3, [r6, #0]
+10001226:	0912      	lsrs	r2, r2, #4
+10001228:	eb02 0242 	add.w	r2, r2, r2, lsl #1
+1000122c:	3b01      	subs	r3, #1
+1000122e:	eba1 01c2 	sub.w	r1, r1, r2, lsl #3
+10001232:	b2db      	uxtb	r3, r3
+10001234:	b2c9      	uxtb	r1, r1
+10001236:	7033      	strb	r3, [r6, #0]
+10001238:	7001      	strb	r1, [r0, #0]
+1000123a:	b19b      	cbz	r3, 10001264 <main+0x784>
+1000123c:	4b35      	ldr	r3, [pc, #212]	@ (10001314 <main+0x834>)
+1000123e:	f44f 72c8 	mov.w	r2, #400	@ 0x190
+10001242:	fb02 3101 	mla	r1, r2, r1, r3
+10001246:	4620      	mov	r0, r4
+10001248:	f008 fc9a 	bl	10009b80 <memcpy>
+1000124c:	f44f 72c8 	mov.w	r2, #400	@ 0x190
+10001250:	4621      	mov	r1, r4
+10001252:	4628      	mov	r0, r5
+10001254:	f008 f98a 	bl	1000956c <VIRT_UART_Transmit>
+10001258:	2800      	cmp	r0, #0
+1000125a:	d0db      	beq.n	10001214 <main+0x734>
+1000125c:	4a25      	ldr	r2, [pc, #148]	@ (100012f4 <main+0x814>)
+1000125e:	6813      	ldr	r3, [r2, #0]
+10001260:	3301      	adds	r3, #1
+10001262:	6013      	str	r3, [r2, #0]
+10001264:	4b2c      	ldr	r3, [pc, #176]	@ (10001318 <main+0x838>)
+10001266:	781b      	ldrb	r3, [r3, #0]
+10001268:	b14b      	cbz	r3, 1000127e <main+0x79e>
+1000126a:	2b01      	cmp	r3, #1
+1000126c:	f040 8166 	bne.w	1000153c <main+0xa5c>
+10001270:	4b2a      	ldr	r3, [pc, #168]	@ (1000131c <main+0x83c>)
+10001272:	f893 3081 	ldrb.w	r3, [r3, #129]	@ 0x81
+10001276:	2b01      	cmp	r3, #1
+10001278:	b2dc      	uxtb	r4, r3
+1000127a:	f000 825c 	beq.w	10001736 <main+0xc56>
+1000127e:	4928      	ldr	r1, [pc, #160]	@ (10001320 <main+0x840>)
+10001280:	4a28      	ldr	r2, [pc, #160]	@ (10001324 <main+0x844>)
+10001282:	780b      	ldrb	r3, [r1, #0]
+10001284:	7812      	ldrb	r2, [r2, #0]
+10001286:	4293      	cmp	r3, r2
+10001288:	bf38      	it	cc
+1000128a:	4613      	movcc	r3, r2
+1000128c:	700b      	strb	r3, [r1, #0]
+1000128e:	2a00      	cmp	r2, #0
+10001290:	d07a      	beq.n	10001388 <main+0x8a8>
+10001292:	4b25      	ldr	r3, [pc, #148]	@ (10001328 <main+0x848>)
+10001294:	4c25      	ldr	r4, [pc, #148]	@ (1000132c <main+0x84c>)
+10001296:	7819      	ldrb	r1, [r3, #0]
+10001298:	4d25      	ldr	r5, [pc, #148]	@ (10001330 <main+0x850>)
+1000129a:	e061      	b.n	10001360 <main+0x880>
+1000129c:	10020298 	.word	0x10020298

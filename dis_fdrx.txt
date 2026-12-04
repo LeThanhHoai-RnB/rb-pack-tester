@@ -1,0 +1,60 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+100014a0 <main+0x9c0>:
+100014a0:	4a6a      	ldr	r2, [pc, #424]	@ (1000164c <main+0xb6c>)
+100014a2:	681b      	ldr	r3, [r3, #0]
+100014a4:	6013      	str	r3, [r2, #0]
+100014a6:	e461      	b.n	10000d6c <main+0x28c>
+100014a8:	4b69      	ldr	r3, [pc, #420]	@ (10001650 <main+0xb70>)
+100014aa:	f893 c000 	ldrb.w	ip, [r3]
+100014ae:	2346      	movs	r3, #70	@ 0x46
+100014b0:	fb03 f30c 	mul.w	r3, r3, ip
+100014b4:	5cfa      	ldrb	r2, [r7, r3]
+100014b6:	f002 0201 	and.w	r2, r2, #1
+100014ba:	54fa      	strb	r2, [r7, r3]
+100014bc:	e506      	b.n	10000ecc <main+0x3ec>
+100014be:	4d65      	ldr	r5, [pc, #404]	@ (10001654 <main+0xb74>)
+100014c0:	4865      	ldr	r0, [pc, #404]	@ (10001658 <main+0xb78>)
+100014c2:	f8d5 109c 	ldr.w	r1, [r5, #156]	@ 0x9c
+100014c6:	f008 ff55 	bl	1000a374 <iprintf>
+100014ca:	f8c5 409c 	str.w	r4, [r5, #156]	@ 0x9c
+100014ce:	e4dd      	b.n	10000e8c <main+0x3ac>
+100014d0:	4b62      	ldr	r3, [pc, #392]	@ (1000165c <main+0xb7c>)
+100014d2:	f10c 0c01 	add.w	ip, ip, #1
+100014d6:	f883 c000 	strb.w	ip, [r3]
+100014da:	e4d7      	b.n	10000e8c <main+0x3ac>
+100014dc:	4b60      	ldr	r3, [pc, #384]	@ (10001660 <main+0xb80>)
+100014de:	f893 c000 	ldrb.w	ip, [r3]
+100014e2:	2346      	movs	r3, #70	@ 0x46
+100014e4:	fb03 f30c 	mul.w	r3, r3, ip
+100014e8:	f81a 2003 	ldrb.w	r2, [sl, r3]
+100014ec:	f002 0201 	and.w	r2, r2, #1
+100014f0:	f80a 2003 	strb.w	r2, [sl, r3]
+100014f4:	e5bb      	b.n	1000106e <main+0x58e>
+100014f6:	4d5b      	ldr	r5, [pc, #364]	@ (10001664 <main+0xb84>)
+100014f8:	485b      	ldr	r0, [pc, #364]	@ (10001668 <main+0xb88>)
+100014fa:	f8d5 109c 	ldr.w	r1, [r5, #156]	@ 0x9c
+100014fe:	f008 ff39 	bl	1000a374 <iprintf>
+10001502:	f8c5 409c 	str.w	r4, [r5, #156]	@ 0x9c
+10001506:	e591      	b.n	1000102c <main+0x54c>
+10001508:	4b58      	ldr	r3, [pc, #352]	@ (1000166c <main+0xb8c>)
+1000150a:	f10c 0c01 	add.w	ip, ip, #1
+1000150e:	f883 c000 	strb.w	ip, [r3]
+10001512:	e58b      	b.n	1000102c <main+0x54c>
+10001514:	4a3a      	ldr	r2, [pc, #232]	@ (10001600 <main+0xb20>)
+10001516:	6813      	ldr	r3, [r2, #0]
+10001518:	3301      	adds	r3, #1
+1000151a:	6013      	str	r3, [r2, #0]
+1000151c:	e54a      	b.n	10000fb4 <main+0x4d4>
+1000151e:	4a38      	ldr	r2, [pc, #224]	@ (10001600 <main+0xb20>)
+10001520:	6813      	ldr	r3, [r2, #0]
+10001522:	3301      	adds	r3, #1
+10001524:	6013      	str	r3, [r2, #0]
+10001526:	e617      	b.n	10001158 <main+0x678>
+10001528:	4b51      	ldr	r3, [pc, #324]	@ (10001670 <main+0xb90>)
+1000152a:	f502 727a 	add.w	r2, r2, #1000	@ 0x3e8
+1000152e:	601a      	str	r2, [r3, #0]

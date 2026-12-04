@@ -1,0 +1,123 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+10008e2c <rpmsg_create_ept>:
+10008e2c:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+10008e30:	2800      	cmp	r0, #0
+10008e32:	f000 8092 	beq.w	10008f5a <rpmsg_create_ept+0x12e>
+10008e36:	460e      	mov	r6, r1
+10008e38:	461c      	mov	r4, r3
+10008e3a:	f101 0758 	add.w	r7, r1, #88	@ 0x58
+10008e3e:	4605      	mov	r5, r0
+10008e40:	2300      	movs	r3, #0
+10008e42:	2101      	movs	r1, #1
+10008e44:	f3bf 8f5b 	dmb	ish
+10008e48:	e857 0f00 	ldrex	r0, [r7]
+10008e4c:	4298      	cmp	r0, r3
+10008e4e:	bf04      	itt	eq
+10008e50:	e847 1c00 	strexeq	ip, r1, [r7]
+10008e54:	f1bc 0f00 	cmpeq.w	ip, #0
+10008e58:	4603      	mov	r3, r0
+10008e5a:	f3bf 8f5b 	dmb	ish
+10008e5e:	d1f1      	bne.n	10008e44 <rpmsg_create_ept+0x18>
+10008e60:	1c60      	adds	r0, r4, #1
+10008e62:	d01d      	beq.n	10008ea0 <rpmsg_create_ept+0x74>
+10008e64:	f5b4 6f80 	cmp.w	r4, #1024	@ 0x400
+10008e68:	d339      	bcc.n	10008ede <rpmsg_create_ept+0xb2>
+10008e6a:	f5a4 6380 	sub.w	r3, r4, #1024	@ 0x400
+10008e6e:	2b7f      	cmp	r3, #127	@ 0x7f
+10008e70:	f106 0048 	add.w	r0, r6, #72	@ 0x48
+10008e74:	d873      	bhi.n	10008f5e <rpmsg_create_ept+0x132>
+10008e76:	ea4f 1c53 	mov.w	ip, r3, lsr #5
+10008e7a:	f003 031f 	and.w	r3, r3, #31
+10008e7e:	f850 e02c 	ldr.w	lr, [r0, ip, lsl #2]
+10008e82:	fa2e f803 	lsr.w	r8, lr, r3
+10008e86:	f018 0f01 	tst.w	r8, #1
+10008e8a:	d054      	beq.n	10008f36 <rpmsg_create_ept+0x10a>
+10008e8c:	4c35      	ldr	r4, [pc, #212]	@ (10008f64 <rpmsg_create_ept+0x138>)
+10008e8e:	f3bf 8f5b 	dmb	ish
+10008e92:	2300      	movs	r3, #0
+10008e94:	603b      	str	r3, [r7, #0]
+10008e96:	f3bf 8f5b 	dmb	ish
+10008e9a:	4620      	mov	r0, r4
+10008e9c:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+10008ea0:	f106 0148 	add.w	r1, r6, #72	@ 0x48
+10008ea4:	f04f 0e00 	mov.w	lr, #0
+10008ea8:	e004      	b.n	10008eb4 <rpmsg_create_ept+0x88>
+10008eaa:	f10e 0e01 	add.w	lr, lr, #1
+10008eae:	f1be 0f80 	cmp.w	lr, #128	@ 0x80
+10008eb2:	d0eb      	beq.n	10008e8c <rpmsg_create_ept+0x60>
+10008eb4:	ea4f 135e 	mov.w	r3, lr, lsr #5
+10008eb8:	f00e 081f 	and.w	r8, lr, #31
+10008ebc:	f851 0023 	ldr.w	r0, [r1, r3, lsl #2]
+10008ec0:	eb01 0c83 	add.w	ip, r1, r3, lsl #2
+10008ec4:	fa20 f308 	lsr.w	r3, r0, r8
+10008ec8:	07db      	lsls	r3, r3, #31
+10008eca:	d4ee      	bmi.n	10008eaa <rpmsg_create_ept+0x7e>
+10008ecc:	2301      	movs	r3, #1
+10008ece:	fa03 f808 	lsl.w	r8, r3, r8
+10008ed2:	ea48 0000 	orr.w	r0, r8, r0
+10008ed6:	f50e 6480 	add.w	r4, lr, #1024	@ 0x400
+10008eda:	f8cc 0000 	str.w	r0, [ip]
+10008ede:	4922      	ldr	r1, [pc, #136]	@ (10008f68 <rpmsg_create_ept+0x13c>)
+10008ee0:	4628      	mov	r0, r5
+10008ee2:	2a00      	cmp	r2, #0
+10008ee4:	bf18      	it	ne
+10008ee6:	4611      	movne	r1, r2
+10008ee8:	2220      	movs	r2, #32
+10008eea:	f001 faf5 	bl	1000a4d8 <strncpy>
+10008eee:	6872      	ldr	r2, [r6, #4]
+10008ef0:	63aa      	str	r2, [r5, #56]	@ 0x38
+10008ef2:	9a06      	ldr	r2, [sp, #24]
+10008ef4:	62aa      	str	r2, [r5, #40]	@ 0x28
+10008ef6:	9a07      	ldr	r2, [sp, #28]
+10008ef8:	62ea      	str	r2, [r5, #44]	@ 0x2c
+10008efa:	f105 0334 	add.w	r3, r5, #52	@ 0x34
+10008efe:	9a08      	ldr	r2, [sp, #32]
+10008f00:	626c      	str	r4, [r5, #36]	@ 0x24
+10008f02:	632a      	str	r2, [r5, #48]	@ 0x30
+10008f04:	622e      	str	r6, [r5, #32]
+10008f06:	636e      	str	r6, [r5, #52]	@ 0x34
+10008f08:	6073      	str	r3, [r6, #4]
+10008f0a:	6baa      	ldr	r2, [r5, #56]	@ 0x38
+10008f0c:	2100      	movs	r1, #0
+10008f0e:	6013      	str	r3, [r2, #0]
+10008f10:	f3bf 8f5b 	dmb	ish
+10008f14:	6039      	str	r1, [r7, #0]
+10008f16:	f3bf 8f5b 	dmb	ish
+10008f1a:	782c      	ldrb	r4, [r5, #0]
+10008f1c:	2c00      	cmp	r4, #0
+10008f1e:	d0bc      	beq.n	10008e9a <rpmsg_create_ept+0x6e>
+10008f20:	f896 4074 	ldrb.w	r4, [r6, #116]	@ 0x74
+10008f24:	2c00      	cmp	r4, #0
+10008f26:	d0b8      	beq.n	10008e9a <rpmsg_create_ept+0x6e>
+10008f28:	6aab      	ldr	r3, [r5, #40]	@ 0x28
+10008f2a:	3301      	adds	r3, #1
+10008f2c:	d009      	beq.n	10008f42 <rpmsg_create_ept+0x116>
+10008f2e:	460c      	mov	r4, r1
+10008f30:	4620      	mov	r0, r4
+10008f32:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+10008f36:	4099      	lsls	r1, r3
+10008f38:	ea41 010e 	orr.w	r1, r1, lr
+10008f3c:	f840 102c 	str.w	r1, [r0, ip, lsl #2]
+10008f40:	e7cd      	b.n	10008ede <rpmsg_create_ept+0xb2>
+10008f42:	4628      	mov	r0, r5
+10008f44:	f7ff ff16 	bl	10008d74 <rpmsg_send_ns_message>
+10008f48:	4604      	mov	r4, r0
+10008f4a:	2800      	cmp	r0, #0
+10008f4c:	d0a5      	beq.n	10008e9a <rpmsg_create_ept+0x6e>
+10008f4e:	4628      	mov	r0, r5
+10008f50:	f7ff fec8 	bl	10008ce4 <rpmsg_unregister_endpoint>
+10008f54:	4620      	mov	r0, r4
+10008f56:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+10008f5a:	4c04      	ldr	r4, [pc, #16]	@ (10008f6c <rpmsg_create_ept+0x140>)
+10008f5c:	e79d      	b.n	10008e9a <rpmsg_create_ept+0x6e>
+10008f5e:	4c03      	ldr	r4, [pc, #12]	@ (10008f6c <rpmsg_create_ept+0x140>)
+10008f60:	e795      	b.n	10008e8e <rpmsg_create_ept+0x62>
+10008f62:	bf00      	nop
+10008f64:	fffff829 	.word	0xfffff829
+10008f68:	1000b110 	.word	0x1000b110
+10008f6c:	fffff82d 	.word	0xfffff82d

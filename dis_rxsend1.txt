@@ -1,0 +1,169 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+10000f90 <main+0x4b0>:
+10000f90:	faed 2800 			@ <UNDEFINED> instruction: 0xfaed2800
+10000f94:	f040 82be 	bne.w	10001514 <main+0xa34>
+10000f98:	4b16      	ldr	r3, [pc, #88]	@ (10000ff4 <main+0x514>)
+10000f9a:	f89b 5000 	ldrb.w	r5, [fp]
+10000f9e:	781e      	ldrb	r6, [r3, #0]
+10000fa0:	4a13      	ldr	r2, [pc, #76]	@ (10000ff0 <main+0x510>)
+10000fa2:	1b76      	subs	r6, r6, r5
+10000fa4:	b2f6      	uxtb	r6, r6
+10000fa6:	701e      	strb	r6, [r3, #0]
+10000fa8:	7813      	ldrb	r3, [r2, #0]
+10000faa:	441d      	add	r5, r3
+10000fac:	b2ed      	uxtb	r5, r5
+10000fae:	7015      	strb	r5, [r2, #0]
+10000fb0:	2e00      	cmp	r6, #0
+10000fb2:	d1ce      	bne.n	10000f52 <main+0x472>
+10000fb4:	4813      	ldr	r0, [pc, #76]	@ (10001004 <main+0x524>)
+10000fb6:	2140      	movs	r1, #64	@ 0x40
+10000fb8:	f003 fca2 	bl	10004900 <HAL_FDCAN_GetRxFifoFillLevel>
+10000fbc:	4606      	mov	r6, r0
+10000fbe:	2800      	cmp	r0, #0
+10000fc0:	f000 808b 	beq.w	100010da <main+0x5fa>
+10000fc4:	f8df 8040 	ldr.w	r8, [pc, #64]	@ 10001008 <main+0x528>
+10000fc8:	e032      	b.n	10001030 <main+0x550>
+10000fca:	bf00      	nop
+10000fcc:	100201f8 	.word	0x100201f8
+10000fd0:	1000b244 	.word	0x1000b244
+10000fd4:	100249bc 	.word	0x100249bc
+10000fd8:	1002497c 	.word	0x1002497c
+10000fdc:	10036494 	.word	0x10036494
+10000fe0:	100249c0 	.word	0x100249c0
+10000fe4:	10024979 	.word	0x10024979
+10000fe8:	1002037e 	.word	0x1002037e
+10000fec:	100249bc 	.word	0x100249bc
+10000ff0:	100249e8 	.word	0x100249e8
+10000ff4:	10024978 	.word	0x10024978
+10000ff8:	1002497a 	.word	0x1002497a
+10000ffc:	1003649c 	.word	0x1003649c
+10001000:	100370b0 	.word	0x100370b0
+10001004:	10020298 	.word	0x10020298
+10001008:	10029054 	.word	0x10029054
+1000100c:	4da3      	ldr	r5, [pc, #652]	@ (1000129c <main+0x7bc>)
+1000100e:	f8d5 409c 	ldr.w	r4, [r5, #156]	@ 0x9c
+10001012:	f414 7480 	ands.w	r4, r4, #256	@ 0x100
+10001016:	f000 826e 	beq.w	100014f6 <main+0xa16>
+1000101a:	48a1      	ldr	r0, [pc, #644]	@ (100012a0 <main+0x7c0>)
+1000101c:	f009 fa30 	bl	1000a480 <puts>
+10001020:	f8d5 309c 	ldr.w	r3, [r5, #156]	@ 0x9c
+10001024:	f423 7380 	bic.w	r3, r3, #256	@ 0x100
+10001028:	f8c5 309c 	str.w	r3, [r5, #156]	@ 0x9c
+1000102c:	3e01      	subs	r6, #1
+1000102e:	d054      	beq.n	100010da <main+0x5fa>
+10001030:	4a9c      	ldr	r2, [pc, #624]	@ (100012a4 <main+0x7c4>)
+10001032:	489a      	ldr	r0, [pc, #616]	@ (1000129c <main+0x7bc>)
+10001034:	7813      	ldrb	r3, [r2, #0]
+10001036:	42b3      	cmp	r3, r6
+10001038:	bf38      	it	cc
+1000103a:	4633      	movcc	r3, r6
+1000103c:	7013      	strb	r3, [r2, #0]
+1000103e:	2140      	movs	r1, #64	@ 0x40
+10001040:	4a99      	ldr	r2, [pc, #612]	@ (100012a8 <main+0x7c8>)
+10001042:	4643      	mov	r3, r8
+10001044:	f003 fb6a 	bl	1000471c <HAL_FDCAN_GetRxMessage>
+10001048:	2800      	cmp	r0, #0
+1000104a:	d1df      	bne.n	1000100c <main+0x52c>
+1000104c:	4a97      	ldr	r2, [pc, #604]	@ (100012ac <main+0x7cc>)
+1000104e:	6813      	ldr	r3, [r2, #0]
+10001050:	3301      	adds	r3, #1
+10001052:	6013      	str	r3, [r2, #0]
+10001054:	4b94      	ldr	r3, [pc, #592]	@ (100012a8 <main+0x7c8>)
+10001056:	699b      	ldr	r3, [r3, #24]
+10001058:	2b00      	cmp	r3, #0
+1000105a:	f040 823f 	bne.w	100014dc <main+0x9fc>
+1000105e:	4a94      	ldr	r2, [pc, #592]	@ (100012b0 <main+0x7d0>)
+10001060:	f892 c000 	ldrb.w	ip, [r2]
+10001064:	2246      	movs	r2, #70	@ 0x46
+10001066:	fb02 f20c 	mul.w	r2, r2, ip
+1000106a:	f80a 3002 	strb.w	r3, [sl, r2]
+1000106e:	4b8e      	ldr	r3, [pc, #568]	@ (100012a8 <main+0x7c8>)
+10001070:	f8df e2c0 	ldr.w	lr, [pc, #704]	@ 10001334 <main+0x854>
+10001074:	8819      	ldrh	r1, [r3, #0]
+10001076:	681a      	ldr	r2, [r3, #0]
+10001078:	2446      	movs	r4, #70	@ 0x46
+1000107a:	fb04 f40c 	mul.w	r4, r4, ip
+1000107e:	eb0a 0304 	add.w	r3, sl, r4
+10001082:	ba49      	rev16	r1, r1
+10001084:	8099      	strh	r1, [r3, #4]
+10001086:	498b      	ldr	r1, [pc, #556]	@ (100012b4 <main+0x7d4>)
+10001088:	440c      	add	r4, r1
+1000108a:	2100      	movs	r1, #0
+1000108c:	7059      	strb	r1, [r3, #1]
+1000108e:	0e11      	lsrs	r1, r2, #24
+10001090:	0c12      	lsrs	r2, r2, #16
+10001092:	7099      	strb	r1, [r3, #2]
+10001094:	70da      	strb	r2, [r3, #3]
+10001096:	4675      	mov	r5, lr
+10001098:	cd0f      	ldmia	r5!, {r0, r1, r2, r3}
+1000109a:	60e3      	str	r3, [r4, #12]
+1000109c:	4b86      	ldr	r3, [pc, #536]	@ (100012b8 <main+0x7d8>)
+1000109e:	6020      	str	r0, [r4, #0]
+100010a0:	429d      	cmp	r5, r3
+100010a2:	f104 0410 	add.w	r4, r4, #16
+100010a6:	f10e 0e10 	add.w	lr, lr, #16
+100010aa:	f844 1c0c 	str.w	r1, [r4, #-12]
+100010ae:	f844 2c08 	str.w	r2, [r4, #-8]
+100010b2:	d1f0      	bne.n	10001096 <main+0x5b6>
+100010b4:	4b7e      	ldr	r3, [pc, #504]	@ (100012b0 <main+0x7d0>)
+100010b6:	f10c 0c01 	add.w	ip, ip, #1
+100010ba:	fa5f fc8c 	uxtb.w	ip, ip
+100010be:	f883 c000 	strb.w	ip, [r3]
+100010c2:	4b7e      	ldr	r3, [pc, #504]	@ (100012bc <main+0x7dc>)
+100010c4:	781b      	ldrb	r3, [r3, #0]
+100010c6:	459c      	cmp	ip, r3
+100010c8:	f000 821e 	beq.w	10001508 <main+0xa28>
+100010cc:	4a7c      	ldr	r2, [pc, #496]	@ (100012c0 <main+0x7e0>)
+100010ce:	7813      	ldrb	r3, [r2, #0]
+100010d0:	3e01      	subs	r6, #1
+100010d2:	f103 0301 	add.w	r3, r3, #1
+100010d6:	7013      	strb	r3, [r2, #0]
+100010d8:	d1aa      	bne.n	10001030 <main+0x550>
+100010da:	4a7a      	ldr	r2, [pc, #488]	@ (100012c4 <main+0x7e4>)
+100010dc:	4978      	ldr	r1, [pc, #480]	@ (100012c0 <main+0x7e0>)
+100010de:	7813      	ldrb	r3, [r2, #0]
+100010e0:	780e      	ldrb	r6, [r1, #0]
+100010e2:	42b3      	cmp	r3, r6
+100010e4:	bf38      	it	cc
+100010e6:	4633      	movcc	r3, r6
+100010e8:	7013      	strb	r3, [r2, #0]
+100010ea:	2e00      	cmp	r6, #0
+100010ec:	d034      	beq.n	10001158 <main+0x678>
+100010ee:	4b73      	ldr	r3, [pc, #460]	@ (100012bc <main+0x7dc>)
+100010f0:	781d      	ldrb	r5, [r3, #0]
+100010f2:	f04f 0846 	mov.w	r8, #70	@ 0x46
+100010f6:	4b74      	ldr	r3, [pc, #464]	@ (100012c8 <main+0x7e8>)
+100010f8:	3d01      	subs	r5, #1
+100010fa:	2401      	movs	r4, #1
+100010fc:	1929      	adds	r1, r5, r4
+100010fe:	b2c9      	uxtb	r1, r1
+10001100:	4618      	mov	r0, r3
+10001102:	2246      	movs	r2, #70	@ 0x46
+10001104:	fb08 a101 	mla	r1, r8, r1, sl
+10001108:	f008 fd3a 	bl	10009b80 <memcpy>
+1000110c:	42a6      	cmp	r6, r4
+1000110e:	4603      	mov	r3, r0
+10001110:	f8c9 4000 	str.w	r4, [r9]
+10001114:	f103 0346 	add.w	r3, r3, #70	@ 0x46
+10001118:	d903      	bls.n	10001122 <main+0x642>
+1000111a:	3401      	adds	r4, #1
+1000111c:	2c08      	cmp	r4, #8
+1000111e:	d1ed      	bne.n	100010fc <main+0x61c>
+10001120:	2407      	movs	r4, #7
+10001122:	eb04 0484 	add.w	r4, r4, r4, lsl #2
+10001126:	ebc4 04c4 	rsb	r4, r4, r4, lsl #3
+1000112a:	0062      	lsls	r2, r4, #1
+1000112c:	4966      	ldr	r1, [pc, #408]	@ (100012c8 <main+0x7e8>)
+1000112e:	4867      	ldr	r0, [pc, #412]	@ (100012cc <main+0x7ec>)
+10001130:	b292      	uxth	r2, r2
+10001132:	f008 fa1b 	bl	1000956c <VIRT_UART_Transmit>
+10001136:	2800      	cmp	r0, #0
+10001138:	f040 81f1 	bne.w	1000151e <main+0xa3e>
+1000113c:	4b60      	ldr	r3, [pc, #384]	@ (100012c0 <main+0x7e0>)
+1000113e:	Address 0x1000113e is out of bounds.
+

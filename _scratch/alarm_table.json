@@ -1,0 +1,7683 @@
+{
+ "EditMessage": [
+  {
+   "member": "Edit_New",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Open",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Save",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_SaveAs",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Cut",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Copy",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Paste",
+   "value": 6,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Insert",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_del",
+   "value": 8,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Clear",
+   "value": 9,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Check",
+   "value": 10,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_Print",
+   "value": 11,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_HideGlableWnd",
+   "value": 12,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_HideOutputWnd",
+   "value": 13,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_UpdataUI",
+   "value": 14,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_UpdataFormUI",
+   "value": 15,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_ReadyUpdata",
+   "value": 16,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Set_DBCFile",
+   "value": 17,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Set_ProtectParam",
+   "value": 18,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Set_CostomParam",
+   "value": 19,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_SaveServer",
+   "value": 20,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_UpDateServer",
+   "value": 21,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_CopyHParam",
+   "value": 22,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_PasteHParam",
+   "value": 23,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Edit_SaveJosn",
+   "value": 24,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "WorkStepErrType": [
+  {
+   "member": "WorkStepErrNone",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkStepErrErr",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkStepErrWarring",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkStepErrNotify",
+   "value": 3,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "CopyType": [
+  {
+   "member": "SingleProtect",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Incubator",
+   "value": 1,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "WorkTypes": [
+  {
+   "member": "WorkTypeStandy",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCC",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCVC",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPC",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCVC",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCD",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCVD",
+   "value": 6,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPD",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCVD",
+   "value": 8,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCRD",
+   "value": 9,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkPulse",
+   "value": 10,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeAbeyance",
+   "value": 11,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCycle",
+   "value": 12,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCustom1",
+   "value": 13,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkSlop",
+   "value": 14,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkPackCCCV",
+   "value": 15,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkCondition",
+   "value": 16,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkDCIR",
+   "value": 17,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCRC",
+   "value": 18,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeIf",
+   "value": 19,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeElse",
+   "value": 20,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypePause",
+   "value": 21,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeInstruction",
+   "value": 22,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkIncubTemp",
+   "value": 23,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPVC",
+   "value": 24,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPVD",
+   "value": 25,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkThirdDevice",
+   "value": 28,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkIncubTemp2",
+   "value": 29,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "MultiWorkCondition",
+   "value": 27,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeEnd",
+   "value": 255,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "WorkTypeValue": [
+  {
+   "member": "WorkTypeStandy",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeAbeyance",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCycle",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypePause",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeInstruction",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCC",
+   "value": 17,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCVC",
+   "value": 18,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPC",
+   "value": 19,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCVC",
+   "value": 20,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCRC",
+   "value": 21,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCD",
+   "value": 33,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCVD",
+   "value": 34,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPD",
+   "value": 35,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCCVD",
+   "value": 36,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCRD",
+   "value": 37,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCustom1",
+   "value": 48,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkPulse",
+   "value": 49,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkSlop",
+   "value": 50,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkCondition",
+   "value": 51,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkDCIR",
+   "value": 52,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeIf",
+   "value": 65,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeElse",
+   "value": 66,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkIncubTemp",
+   "value": 67,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPVC",
+   "value": 68,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeCPVD",
+   "value": 69,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "MultiWorkCondition",
+   "value": 70,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkThirdDevice",
+   "value": 71,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkIncubTemp2",
+   "value": 72,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkTypeEnd",
+   "value": 255,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "CutofTypeValue": [
+  {
+   "member": "CutofTypeValueTime",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueV",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueI",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueC",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSV",
+   "value": 240,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueE",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueVDiff",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSUV",
+   "value": 6,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSDV",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueUTemp",
+   "value": 8,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDTemp",
+   "value": 9,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueTDiff",
+   "value": 20,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDeltaV",
+   "value": 10,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutTypeDelayProtect",
+   "value": 12,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSimpleCap",
+   "value": 16,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueVoltUpper",
+   "value": 21,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueVoltLower",
+   "value": 19,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOutVolDiff",
+   "value": 18,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSingelCycCap",
+   "value": 54,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycSingelChargeCap",
+   "value": 55,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycSingelDischargeCap",
+   "value": 56,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSingelCycEng",
+   "value": 57,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSingelCycChargeEng",
+   "value": 58,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSingelCycDischargeEng",
+   "value": 59,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumCap",
+   "value": 60,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumTime",
+   "value": 61,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDischargeVolt",
+   "value": 62,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDischargeCurr",
+   "value": 63,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDischargePower",
+   "value": 64,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeCap",
+   "value": 65,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeEng",
+   "value": 67,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeVHR",
+   "value": 69,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeLastOnVHR",
+   "value": 70,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSocCalculate",
+   "value": 71,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCurrentLayer",
+   "value": 76,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCurrentStep",
+   "value": 77,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorTemp",
+   "value": 65537,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorHum",
+   "value": 983042,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillCurrentTemperature",
+   "value": 1048579,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillCurrentFlow",
+   "value": 16777221,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePulseCount",
+   "value": 241,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "ExpandCycleCapacityRetention",
+   "value": 74,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillOutTemperature",
+   "value": 1048596,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePositiveTestValue",
+   "value": 1077249,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueNegativeTestValue",
+   "value": 1077250,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDirectCoolerMode",
+   "value": 1048620,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueTdTmpSet",
+   "value": 1048597,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueTdHumSet",
+   "value": 1048598,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillSetFlow",
+   "value": 1048613,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "CutoffReturnValue": [
+  {
+   "member": "CutoffNext",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutoffStop",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutoffProtect",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutoffGoto",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CutoffCon",
+   "value": 4,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "UintTypeValue": [
+  {
+   "member": "UintTypet",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeV",
+   "value": 16,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeI",
+   "value": 32,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeC",
+   "value": 48,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeE",
+   "value": 64,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeP",
+   "value": 80,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeR",
+   "value": 96,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeT",
+   "value": 112,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypePr",
+   "value": 240,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UintTypeF",
+   "value": 160,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "WorkingConditionTypes": [
+  {
+   "member": "WorkingConditionCC",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkingConditionCV",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "WorkingConditionMT",
+   "value": 2,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "EnumActionPermission": [
+  {
+   "member": "NotNeed",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_10001",
+   "name": "无需权限"
+  },
+  {
+   "member": "ConectDevice",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_10002",
+   "name": "设备连接"
+  },
+  {
+   "member": "EditStep",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_10003",
+   "name": "编辑工步"
+  },
+  {
+   "member": "StepJump",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_10004",
+   "name": "跳转"
+  },
+  {
+   "member": "StepStart",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_10005",
+   "name": "启动"
+  },
+  {
+   "member": "StepPause",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_10006",
+   "name": "暂停"
+  },
+  {
+   "member": "StepContinue",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_10007",
+   "name": "继续"
+  },
+  {
+   "member": "StepStop",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_10008",
+   "name": "停止"
+  },
+  {
+   "member": "ClearFault",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_10009",
+   "name": "清除故障"
+  },
+  {
+   "member": "OpenChannelData",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_10010",
+   "name": "打开通道数据"
+  },
+  {
+   "member": "GetChannelInfo",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_10011",
+   "name": "读通道信息"
+  },
+  {
+   "member": "AddDevice",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_10012",
+   "name": "添加设备"
+  },
+  {
+   "member": "DeleteDevice",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_10013",
+   "name": "删除设备"
+  },
+  {
+   "member": "UpdateDeviceInfo",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_10014",
+   "name": "更改设备信息"
+  },
+  {
+   "member": "ProtectSet",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_10015",
+   "name": "修改保护值"
+  },
+  {
+   "member": "ConfigHisTranRate",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_10016",
+   "name": "设置历史数据上送频率"
+  },
+  {
+   "member": "AuxConfig",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_10017",
+   "name": "映射辅助通道"
+  },
+  {
+   "member": "UserManager",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_10018",
+   "name": "账户管理"
+  },
+  {
+   "member": "ParallelAdd",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_10019",
+   "name": "通道并联"
+  },
+  {
+   "member": "ParallelRemove",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_10020",
+   "name": "解除并联"
+  },
+  {
+   "member": "ChannelDetailedInfo",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_10021",
+   "name": "详细数据"
+  },
+  {
+   "member": "MapBarcode",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_10022",
+   "name": "映射条形码"
+  },
+  {
+   "member": "SetACLevel",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_10030",
+   "name": "设置AC等级切换"
+  },
+  {
+   "member": "LoaderStepFile",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_10023",
+   "name": "加载工步"
+  },
+  {
+   "member": "QuickStartup",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_10024",
+   "name": "快速启动"
+  },
+  {
+   "member": "ExitSystem",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_10026",
+   "name": "关闭系统"
+  },
+  {
+   "member": "SetDeviceInfo",
+   "value": 26,
+   "key": "璁剧疆璁惧�囦俊鎭�",
+   "name": ""
+  },
+  {
+   "member": "ModfiyUserPasswd",
+   "value": 27,
+   "key": "淇�鏀瑰瘑鐮�",
+   "name": ""
+  },
+  {
+   "member": "MapTemBox",
+   "value": 28,
+   "key": "鏄犲皠娓╃��",
+   "name": ""
+  },
+  {
+   "member": "RemoveCell",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_10027",
+   "name": "移除单体"
+  },
+  {
+   "member": "FileStart",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_10028",
+   "name": "文件续接"
+  },
+  {
+   "member": "Polar",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_10029",
+   "name": "电池极性"
+  },
+  {
+   "member": "LightVoice",
+   "value": 32,
+   "key": "瀹屾垚鍚庡０鍏夋彁閱�",
+   "name": ""
+  },
+  {
+   "member": "ClearLightVoice",
+   "value": 33,
+   "key": "娓呴櫎瀹屾垚澹板厜鎻愮ず",
+   "name": ""
+  },
+  {
+   "member": "ClearVoice",
+   "value": 34,
+   "key": "鍛婅�︽秷闊�",
+   "name": ""
+  },
+  {
+   "member": "SetEmergencyStopVol",
+   "value": 35,
+   "key": "璁剧疆鎬ュ仠鐢靛帇涓婁笅闄�",
+   "name": ""
+  },
+  {
+   "member": "SetIdleAlarm",
+   "value": 36,
+   "key": "璁剧疆闂叉椂鍛婅��",
+   "name": ""
+  },
+  {
+   "member": "SetCycleModel",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_10031",
+   "name": "设置循环嵌套模式"
+  },
+  {
+   "member": "SetMessageInfoConfig",
+   "value": 38,
+   "key": "璁剧疆娑堟伅闃熷垪鏈嶅姟鍙傛暟",
+   "name": ""
+  },
+  {
+   "member": "SetChargeRatioConfig",
+   "value": 39,
+   "key": "璁剧疆鎷撳睍寰�鐜�鍏呭叆姣斾繚鎶や笂涓嬮檺",
+   "name": ""
+  },
+  {
+   "member": "SetCapacityChangeConfig",
+   "value": 40,
+   "key": "璁剧疆鎷撳睍寰�鐜�瀹归噺淇濇寔鐜囧拰瀹归噺琛板噺鐜囦繚鎶�",
+   "name": ""
+  },
+  {
+   "member": "SetAutoParallel",
+   "value": 41,
+   "key": "璁剧疆鑷�鍔ㄥ苟鑱斾娇鑳藉拰鑷�鍔ㄥ苟鑱旈槇鍊�",
+   "name": ""
+  },
+  {
+   "member": "SetComplete",
+   "value": 42,
+   "key": "鏍囪�板畬鎴�",
+   "name": ""
+  },
+  {
+   "member": "SetCycleCalAction",
+   "value": 43,
+   "key": "璁剧疆鍛ㄦ湡鍗曠嫭璁＄畻",
+   "name": ""
+  },
+  {
+   "member": "AgvAndIoBindChannel",
+   "value": 44,
+   "key": "Agv鍜孖o缁戝畾閫氶亾",
+   "name": ""
+  },
+  {
+   "member": "InputBarCode",
+   "value": 45,
+   "key": "褰曞叆鏉＄爜",
+   "name": ""
+  }
+ ],
+ "EnmuControl": [
+  {
+   "member": "Null",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_20001",
+   "name": "空"
+  },
+  {
+   "member": "Start",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_20002",
+   "name": ""
+  },
+  {
+   "member": "QuickStart",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_20003",
+   "name": ""
+  },
+  {
+   "member": "Stop",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_20004",
+   "name": ""
+  },
+  {
+   "member": "FileStart",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_20028",
+   "name": ""
+  },
+  {
+   "member": "Pause",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_20005",
+   "name": ""
+  },
+  {
+   "member": "Continue",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_20006",
+   "name": ""
+  },
+  {
+   "member": "ClearFault",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_20007",
+   "name": ""
+  },
+  {
+   "member": "ParallelAdd",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_20008",
+   "name": "设置并联"
+  },
+  {
+   "member": "ParallelRemove",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_20009",
+   "name": ""
+  },
+  {
+   "member": "Jump",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_20010",
+   "name": ""
+  },
+  {
+   "member": "MapBarcode",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_20011",
+   "name": ""
+  },
+  {
+   "member": "MapAndRun",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_20012",
+   "name": "映射条形码并启动"
+  },
+  {
+   "member": "AdjustAux",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_20013",
+   "name": "校准单体"
+  },
+  {
+   "member": "LigthOn",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_20014",
+   "name": "电灯"
+  },
+  {
+   "member": "LigthOff",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_20015",
+   "name": "闭灯"
+  },
+  {
+   "member": "other",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_20016",
+   "name": "其他"
+  },
+  {
+   "member": "MapTemBox",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_20017",
+   "name": "映射温箱"
+  },
+  {
+   "member": "RemoveCell",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_20018",
+   "name": ""
+  },
+  {
+   "member": "Polar",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_20019",
+   "name": ""
+  },
+  {
+   "member": "VoiceLight",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_20020",
+   "name": "完成后声光提醒"
+  },
+  {
+   "member": "SetACLevel",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_20021",
+   "name": "AC等级切换"
+  },
+  {
+   "member": "AppPause",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_20022",
+   "name": ""
+  },
+  {
+   "member": "SetComplete",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_20023",
+   "name": "标记完成"
+  },
+  {
+   "member": "ConfigureDeliveryChannel",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_21024",
+   "name": "下发通道配置"
+  },
+  {
+   "member": "ReadConfigureDeliveryChannel",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_21025",
+   "name": "读取第三方设备信息"
+  }
+ ],
+ "EnumDataItem": [
+  {
+   "member": "Volt",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_30001",
+   "name": "电压"
+  },
+  {
+   "member": "Current",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_30002",
+   "name": "电流"
+  },
+  {
+   "member": "DisChargeVolt",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_30018",
+   "name": "放电口电压"
+  },
+  {
+   "member": "DisChargeCurr",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_30019",
+   "name": "放电口电流"
+  },
+  {
+   "member": "DisChargePower",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_30020",
+   "name": "放电口功率"
+  },
+  {
+   "member": "Temp",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_30003",
+   "name": "电池温度"
+  },
+  {
+   "member": "Capacity",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_30004",
+   "name": "容量"
+  },
+  {
+   "member": "Energy",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_30005",
+   "name": "能量"
+  },
+  {
+   "member": "Power",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_30006",
+   "name": "功率"
+  },
+  {
+   "member": "Resistance",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_30007",
+   "name": "内阻"
+  },
+  {
+   "member": "StepTime",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_30008",
+   "name": "工步时间"
+  },
+  {
+   "member": "RunTime",
+   "value": 11,
+   "key": "杩愯�屾椂闂�",
+   "name": ""
+  },
+  {
+   "member": "SumVoltRate",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_30017",
+   "name": "总电压误差比"
+  },
+  {
+   "member": "CycChagerCapacity",
+   "value": 13,
+   "key": "绱�璁″厖鐢靛�归噺",
+   "name": ""
+  },
+  {
+   "member": "CycDischagerCapacity",
+   "value": 14,
+   "key": "绱�璁℃斁鐢靛�归噺",
+   "name": ""
+  },
+  {
+   "member": "CycChagerEnergy",
+   "value": 15,
+   "key": "绱�璁″厖鐢佃兘閲�",
+   "name": ""
+  },
+  {
+   "member": "CycDischagerEnergy",
+   "value": 16,
+   "key": "绱�璁℃斁鐢佃兘閲�",
+   "name": ""
+  },
+  {
+   "member": "incubatorTemp",
+   "value": 17,
+   "key": "娓╃�辨俯搴�",
+   "name": ""
+  },
+  {
+   "member": "incubatorHum",
+   "value": 18,
+   "key": "娓╃�辨箍搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerSate",
+   "value": 19,
+   "key": "姘村喎鏈虹姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "ChillerSetFlow",
+   "value": 20,
+   "key": "姘村喎鏈鸿�惧畾娴侀噺",
+   "name": ""
+  },
+  {
+   "member": "ChillSetTemperature",
+   "value": 21,
+   "key": "姘村喎鏈鸿�惧畾娓╁害",
+   "name": ""
+  },
+  {
+   "member": "ChillSetSuperHeat",
+   "value": 22,
+   "key": "姘村喎鏈鸿�惧畾杩囩儹搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillSetSuperCool",
+   "value": 23,
+   "key": "姘村喎鏈鸿�惧畾杩囧喎搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerCycModel",
+   "value": 24,
+   "key": "姘村喎鏈烘ā寮�",
+   "name": ""
+  },
+  {
+   "member": "ChillerCurrentFlow",
+   "value": 25,
+   "key": "姘村喎鏈哄綋鍓嶆祦閲�",
+   "name": ""
+  },
+  {
+   "member": "ChillerCurrentTemperature",
+   "value": 26,
+   "key": "姘村喎鏈哄綋鍓嶆俯搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerRetrurnTemperature",
+   "value": 27,
+   "key": "姘村喎鏈哄洖姘存俯搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerOutletPressure",
+   "value": 28,
+   "key": "姘村喎鏈哄嚭姘村帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "ChillerReturnPressure",
+   "value": 29,
+   "key": "姘村喎鏈哄洖姘村帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "ChillerCondensationTemperature",
+   "value": 30,
+   "key": "鍐峰嚌娓╁害",
+   "name": ""
+  },
+  {
+   "member": "ChillerSuperheat",
+   "value": 31,
+   "key": "鍒跺喎杩囩儹搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerSupercooling",
+   "value": 32,
+   "key": "鍒跺喎杩囧喎搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolerHeatingSupercooling",
+   "value": 33,
+   "key": "鍒剁儹杩囧喎搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolerHeatingSuperheat",
+   "value": 34,
+   "key": "鍒剁儹杩囩儹搴�",
+   "name": ""
+  },
+  {
+   "member": "ChillerBeforeValvePressure",
+   "value": 35,
+   "key": "闃�鍓嶅帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "ChillerOpeningOfExpansionValve",
+   "value": 36,
+   "key": "鑶ㄨ儉闃�寮�搴�",
+   "name": ""
+  },
+  {
+   "member": "Frequency",
+   "value": 37,
+   "key": "閾炬尝棰戠巼",
+   "name": ""
+  },
+  {
+   "member": "Amplitude",
+   "value": 38,
+   "key": "閾炬尝骞呭��",
+   "name": ""
+  },
+  {
+   "member": "ChargeCap",
+   "value": 39,
+   "key": "鍏呯數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "DischargeCap",
+   "value": 40,
+   "key": "鏀剧數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "ChargeEng",
+   "value": 41,
+   "key": "鍏呯數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "DischargeEng",
+   "value": 42,
+   "key": "鏀剧數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "SocCalculate",
+   "value": 43,
+   "key": "SOC璁＄畻鍊�",
+   "name": ""
+  },
+  {
+   "member": "PauseMeg",
+   "value": 44,
+   "key": "鎵嬪姩鏆傚仠",
+   "name": ""
+  },
+  {
+   "member": "CylinderState",
+   "value": 45,
+   "key": "姘旂几鐘舵��",
+   "name": ""
+  },
+  {
+   "member": "CylinderControl",
+   "value": 46,
+   "key": "姘旂几鎺у埗",
+   "name": ""
+  },
+  {
+   "member": "PauseTime",
+   "value": 47,
+   "key": "鏆傚仠鏃堕棿",
+   "name": ""
+  },
+  {
+   "member": "DCalarm",
+   "value": 48,
+   "key": "DC鍛婅�︿俊鎭�",
+   "name": ""
+  },
+  {
+   "member": "BarCode",
+   "value": 49,
+   "key": "鏉＄爜",
+   "name": ""
+  },
+  {
+   "member": "StepFileName",
+   "value": 50,
+   "key": "宸ヨ壓鍚嶇О",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSetTemp",
+   "value": 51,
+   "key": "娓╃�辫�惧畾娓╁害",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSetHum",
+   "value": 52,
+   "key": "娓╃�辫�惧畾婀垮害",
+   "name": ""
+  },
+  {
+   "member": "ChillSetPower",
+   "value": 53,
+   "key": "姘村喎鏈鸿�惧畾鍔熺巼",
+   "name": ""
+  },
+  {
+   "member": "ChillSetPressure",
+   "value": 54,
+   "key": "姘村喎鏈鸿�惧畾鍘嬪姏",
+   "name": ""
+  },
+  {
+   "member": "SizingJudge",
+   "value": 55,
+   "key": "鍒嗛�夊垽鏂�",
+   "name": ""
+  },
+  {
+   "member": "Notes",
+   "value": 56,
+   "key": "澶囨敞",
+   "name": ""
+  },
+  {
+   "member": "MulVoltage",
+   "value": 57,
+   "key": "澶氳矾鐢靛帇鍊�",
+   "name": ""
+  },
+  {
+   "member": "KeyVoltage",
+   "value": 58,
+   "key": "涓囩敤琛ㄧ數鍘嬪��",
+   "name": ""
+  },
+  {
+   "member": "AppointmentPauseMeg",
+   "value": 59,
+   "key": "棰勭害鏆傚仠鍘熷洜",
+   "name": ""
+  },
+  {
+   "member": "ChillerPower",
+   "value": 60,
+   "key": "姘村喎鏈哄姛鐜�",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSubTemp1",
+   "value": 61,
+   "key": "娓╃�辫緟鍔╂俯搴�1",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSubTemp2",
+   "value": 62,
+   "key": "娓╃�辫緟鍔╂俯搴�2",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSubTemp3",
+   "value": 63,
+   "key": "娓╃�辫緟鍔╂俯搴�3",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSubTemp4",
+   "value": 64,
+   "key": "娓╃�辫緟鍔╂俯搴�4",
+   "name": ""
+  },
+  {
+   "member": "ChillerMessage",
+   "value": 65,
+   "key": "姘村喎鏈哄憡璀︿俊鎭�",
+   "name": ""
+  },
+  {
+   "member": "ChillerOutTemp",
+   "value": 66,
+   "key": "姘村喎鏈哄嚭姘村彛娓╁害",
+   "name": ""
+  },
+  {
+   "member": "IncubatorState",
+   "value": 67,
+   "key": "娓╃�辩姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "IncubatorModel",
+   "value": 68,
+   "key": "娓╃�辨ā寮�",
+   "name": ""
+  },
+  {
+   "member": "MulPressure",
+   "value": 69,
+   "key": "澶氳矾鍘嬪姏鍊�",
+   "name": ""
+  },
+  {
+   "member": "RelaySts",
+   "value": 70,
+   "key": "缁х數鍣ㄧ姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "PositiveTestVolt",
+   "value": 71,
+   "key": "姝ｆ瀬娴嬭瘯鐢靛帇",
+   "name": ""
+  },
+  {
+   "member": "PositiveTestResistance",
+   "value": 72,
+   "key": "姝ｆ瀬娴嬭瘯鐢甸樆",
+   "name": ""
+  },
+  {
+   "member": "PositiveTestTime",
+   "value": 73,
+   "key": "姝ｆ瀬娴嬭瘯鏃堕棿",
+   "name": ""
+  },
+  {
+   "member": "PositiveTestValue",
+   "value": 74,
+   "key": "姝ｆ瀬娴嬭瘯缁撴灉",
+   "name": ""
+  },
+  {
+   "member": "NegativeTestVolt",
+   "value": 75,
+   "key": "璐熸瀬娴嬭瘯鐢靛帇",
+   "name": ""
+  },
+  {
+   "member": "NegativeTestResistance",
+   "value": 76,
+   "key": "璐熸瀬娴嬭瘯鐢甸樆",
+   "name": ""
+  },
+  {
+   "member": "NegativeTestTime",
+   "value": 77,
+   "key": "璐熸瀬娴嬭瘯鏃堕棿",
+   "name": ""
+  },
+  {
+   "member": "NegativeTestValue",
+   "value": 78,
+   "key": "璐熸瀬娴嬭瘯缁撴灉",
+   "name": ""
+  },
+  {
+   "member": "AGVCurrentTestSts",
+   "value": 79,
+   "key": "AGV鐘舵��",
+   "name": ""
+  },
+  {
+   "member": "IncubatorAlarmSts",
+   "value": 80,
+   "key": "娓╃�卞憡璀︾姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "IncubatorSetAirPressure",
+   "value": 81,
+   "key": "娓╃�辫�惧畾姘斿帇",
+   "name": ""
+  },
+  {
+   "member": "IncubatorReadAirPressure",
+   "value": 82,
+   "key": "娓╃�辨皵鍘�",
+   "name": ""
+  },
+  {
+   "member": "StateChangeTime",
+   "value": 83,
+   "key": "鐘舵�佸彉鏇存椂闂�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerEntranceTemperature",
+   "value": 84,
+   "key": "璁惧畾鍒跺喎鐢垫睜鍖呭叆鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerCoolingSuperCool",
+   "value": 85,
+   "key": "璁惧畾鍒跺喎杩囧喎搴�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerCoolingSuperheat",
+   "value": 86,
+   "key": "璁惧畾鍒跺喎杩囩儹搴�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerHeatingSuperCool",
+   "value": 87,
+   "key": "璁惧畾鍒剁儹杩囧喎搴�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerHeatingSuperheat",
+   "value": 88,
+   "key": "璁惧畾鍒剁儹杩囩儹搴�",
+   "name": ""
+  },
+  {
+   "member": "SetCoolingMassFlow",
+   "value": 89,
+   "key": "璁惧畾鍒跺喎閲�",
+   "name": ""
+  },
+  {
+   "member": "SetDirectCoolerMode",
+   "value": 90,
+   "key": "璁惧畾鐩村喎鏈烘ā寮�",
+   "name": ""
+  },
+  {
+   "member": "SetHeatingEntranceTemperature",
+   "value": 91,
+   "key": "璁惧畾鍒剁儹鐢垫睜鍖呭叆鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolerDryness",
+   "value": 92,
+   "key": "鐩村喎鏈哄共搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolOutTemperature",
+   "value": 93,
+   "key": "鐢垫睜鍖呭嚭鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolOutPressure",
+   "value": 94,
+   "key": "鐢垫睜鍖呭嚭鍙ｅ帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolInletTemperature",
+   "value": 95,
+   "key": "鐢垫睜鍖呭叆鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolInletPressure",
+   "value": 96,
+   "key": "鐢垫睜鍖呭叆鍙ｅ帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "DirectBeforeValueTemperature",
+   "value": 97,
+   "key": "闃�鍓嶆俯搴�",
+   "name": ""
+  },
+  {
+   "member": "SetHeatingMassFlow",
+   "value": 98,
+   "key": "璁惧畾鍒剁儹閲�",
+   "name": ""
+  },
+  {
+   "member": "SetCoolingPackEnterTemp",
+   "value": 99,
+   "key": "璁惧畾鍒跺喎鐢垫睜鍖呭叆鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "SetHeatingPackEnterTemp",
+   "value": 100,
+   "key": "璁惧畾鍒剁儹鐢垫睜鍖呭叆鍙ｆ俯搴�",
+   "name": ""
+  },
+  {
+   "member": "SetCoolingColdModelFlow",
+   "value": 101,
+   "key": "璁惧畾鍒跺喎鍐峰獟娴侀噺",
+   "name": ""
+  },
+  {
+   "member": "SetHeatingColdModelFlow",
+   "value": 102,
+   "key": "璁惧畾鍒剁儹鍐峰獟娴侀噺",
+   "name": ""
+  },
+  {
+   "member": "SetCoolingCondensationPressure",
+   "value": 103,
+   "key": "璁惧畾闃�鍓嶅帇鍔�",
+   "name": ""
+  },
+  {
+   "member": "DirectCoolerMode",
+   "value": 104,
+   "key": "鐩村喎鏈哄喎鐑�妯″紡",
+   "name": ""
+  }
+ ],
+ "SmallValueIndex": [
+  {
+   "member": "Volt",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_40001",
+   "name": ""
+  },
+  {
+   "member": "Current",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_40002",
+   "name": ""
+  },
+  {
+   "member": "Capacity",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_40003",
+   "name": ""
+  },
+  {
+   "member": "Temp",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_40004",
+   "name": "温度"
+  },
+  {
+   "member": "Time",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_40006",
+   "name": "时间"
+  },
+  {
+   "member": "RunTime",
+   "value": 5,
+   "key": "杩愯�屾椂闂�",
+   "name": ""
+  }
+ ],
+ "EnumEvent": [
+  {
+   "member": "E0",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_50001",
+   "name": "无效"
+  },
+  {
+   "member": "E1",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_50002",
+   "name": "完成"
+  },
+  {
+   "member": "E2",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_50003",
+   "name": ""
+  },
+  {
+   "member": "E3",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_50004",
+   "name": ""
+  },
+  {
+   "member": "E4",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_50005",
+   "name": ""
+  },
+  {
+   "member": "E5",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_50006",
+   "name": ""
+  },
+  {
+   "member": "E6",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_50007",
+   "name": ""
+  },
+  {
+   "member": "E7",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_50008",
+   "name": "断电"
+  },
+  {
+   "member": "E8",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_50009",
+   "name": "上电"
+  },
+  {
+   "member": "E9",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_50010",
+   "name": "中位机通讯故障"
+  },
+  {
+   "member": "E10",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_50011",
+   "name": "中位机通讯恢复"
+  },
+  {
+   "member": "E11",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_50012",
+   "name": "中位机重启"
+  },
+  {
+   "member": "E12",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_50013",
+   "name": ""
+  },
+  {
+   "member": "E13",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_50014",
+   "name": "辅助通道电压超下限"
+  },
+  {
+   "member": "E14",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_50015",
+   "name": "辅助通道电压超上限"
+  },
+  {
+   "member": "E15",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_50016",
+   "name": "辅助通道温度超下限"
+  },
+  {
+   "member": "E16",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_50017",
+   "name": "辅助通道温度超上限"
+  },
+  {
+   "member": "E17",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_50018",
+   "name": "系统状态错误"
+  },
+  {
+   "member": "E18",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_50019",
+   "name": ""
+  },
+  {
+   "member": "E19",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_50020",
+   "name": ""
+  },
+  {
+   "member": "E20",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_50021",
+   "name": ""
+  },
+  {
+   "member": "E21",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_50022",
+   "name": ""
+  },
+  {
+   "member": "E22",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_50023",
+   "name": "工步截止"
+  },
+  {
+   "member": "E23",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_50024",
+   "name": "巡检掉线保护"
+  },
+  {
+   "member": "E24",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_50025",
+   "name": "辅助通道电压差超限"
+  },
+  {
+   "member": "E25",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_50026",
+   "name": "充电净容量保护"
+  },
+  {
+   "member": "E26",
+   "value": 26,
+   "key": "CommonLib_EmunDescription_50027",
+   "name": "放电净容量保护"
+  },
+  {
+   "member": "E27",
+   "value": 27,
+   "key": "CommonLib_EmunDescription_50028",
+   "name": "充电容量上限保护"
+  },
+  {
+   "member": "E28",
+   "value": 28,
+   "key": "CommonLib_EmunDescription_50029",
+   "name": "放电容量上限保护"
+  },
+  {
+   "member": "E29",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_50030",
+   "name": "转接板离线"
+  },
+  {
+   "member": "E30",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_50031",
+   "name": "BMS离线"
+  },
+  {
+   "member": "E31",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_50032",
+   "name": "温箱/水冷离线"
+  },
+  {
+   "member": "E32",
+   "value": 32,
+   "key": "CommonLib_EmunDescription_50033",
+   "name": "工步保护"
+  },
+  {
+   "member": "E33",
+   "value": 33,
+   "key": "CommonLib_EmunDescription_50034",
+   "name": "工步结束"
+  },
+  {
+   "member": "E34",
+   "value": 34,
+   "key": "CommonLib_EmunDescription_50035",
+   "name": "单体电压突变保护"
+  },
+  {
+   "member": "E35",
+   "value": 35,
+   "key": "CommonLib_EmunDescription_50036",
+   "name": "单体温度突变保护"
+  },
+  {
+   "member": "E36",
+   "value": 36,
+   "key": "CommonLib_EmunDescription_50037",
+   "name": "流程恢复"
+  },
+  {
+   "member": "E37",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_50038",
+   "name": ""
+  },
+  {
+   "member": "E38",
+   "value": 38,
+   "key": "CommonLib_EmunDescription_50039",
+   "name": "限值跟随"
+  },
+  {
+   "member": "E39",
+   "value": 39,
+   "key": "CommonLib_EmunDescription_50040",
+   "name": "链波发生器故障"
+  },
+  {
+   "member": "E40",
+   "value": 40,
+   "key": "CommonLib_EmunDescription_50041",
+   "name": "链波频率超差保护"
+  },
+  {
+   "member": "E41",
+   "value": 41,
+   "key": "CommonLib_EmunDescription_50042",
+   "name": "链波幅值超差保护"
+  },
+  {
+   "member": "E42",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_50043",
+   "name": ""
+  },
+  {
+   "member": "E43",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_50044",
+   "name": "急停电压保护"
+  },
+  {
+   "member": "E44",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_50045",
+   "name": "网络离线保护"
+  },
+  {
+   "member": "E45",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_50046",
+   "name": "压力离线保护"
+  },
+  {
+   "member": "E46",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_50047",
+   "name": "总容量保护"
+  },
+  {
+   "member": "E47",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_50048",
+   "name": "告警记录"
+  },
+  {
+   "member": "E48",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_50049",
+   "name": "闲时记录"
+  },
+  {
+   "member": "E49",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_50050",
+   "name": "串线保护"
+  },
+  {
+   "member": "E50",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_50051",
+   "name": "预约暂停"
+  },
+  {
+   "member": "E51",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_50052",
+   "name": "膨胀位移监测离线保护"
+  },
+  {
+   "member": "E52",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_50053",
+   "name": "工步启动超时"
+  },
+  {
+   "member": "E53",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_50054",
+   "name": "流程保护失效"
+  },
+  {
+   "member": "E54",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_50055",
+   "name": "批次切换开关故障"
+  },
+  {
+   "member": "E55",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_50056",
+   "name": "批次切换开关断开"
+  },
+  {
+   "member": "E56",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_50057",
+   "name": "CV电流反向变化保护"
+  },
+  {
+   "member": "E57",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_50058",
+   "name": "充电电压负增量保护"
+  },
+  {
+   "member": "E58",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_50059",
+   "name": "充电电压正增量保护"
+  },
+  {
+   "member": "E59",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_50060",
+   "name": "使用未赋值的变量"
+  },
+  {
+   "member": "E60",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_50061",
+   "name": "干接点离线保护"
+  },
+  {
+   "member": "E61",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_50062",
+   "name": "数据不变保护"
+  },
+  {
+   "member": "E62",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_50063",
+   "name": "重置工艺"
+  },
+  {
+   "member": "E63",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_50064",
+   "name": "第三方外设离线保护"
+  },
+  {
+   "member": "E64",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_50065",
+   "name": "容量衰减率保护(%)"
+  },
+  {
+   "member": "E65",
+   "value": 65,
+   "key": "CommonLib_EmunDescription_50066",
+   "name": "充入比保护(%)"
+  },
+  {
+   "member": "E66",
+   "value": 66,
+   "key": "CommonLib_EmunDescription_50067",
+   "name": "手动跳转"
+  },
+  {
+   "member": "E67",
+   "value": 67,
+   "key": "CommonLib_EmunDescription_50068",
+   "name": "变化趋势保护"
+  },
+  {
+   "member": "E68",
+   "value": 68,
+   "key": "CommonLib_EmunDescription_50069",
+   "name": "单次循环充电上限保护"
+  },
+  {
+   "member": "E69",
+   "value": 69,
+   "key": "CommonLib_EmunDescription_50071",
+   "name": "单次循环放电上限保护"
+  },
+  {
+   "member": "E71",
+   "value": 71,
+   "key": "CommonLib_EmunDescription_50073",
+   "name": "DBC数据校验错误"
+  },
+  {
+   "member": "E72",
+   "value": 72,
+   "key": "CommonLib_EmunDescription_50074",
+   "name": "共享通道失败"
+  },
+  {
+   "member": "E73",
+   "value": 73,
+   "key": "CommonLib_EmunDescription_50075",
+   "name": "温箱故障"
+  },
+  {
+   "member": "E74",
+   "value": 74,
+   "key": "CommonLib_EmunDescription_50076",
+   "name": "水冷机故障"
+  },
+  {
+   "member": "E75",
+   "value": 75,
+   "key": "CommonLib_EmunDescription_50082",
+   "name": "手动标记完成"
+  },
+  {
+   "member": "E76",
+   "value": 76,
+   "key": "CommonLib_EmunDescription_50078",
+   "name": "外设管理进程离线"
+  },
+  {
+   "member": "E77",
+   "value": 77,
+   "key": "CommonLib_EmunDescription_50079",
+   "name": "全局流量延时保护"
+  },
+  {
+   "member": "E78",
+   "value": 78,
+   "key": "CommonLib_EmunDescription_50080",
+   "name": "全局进水温度延时保护"
+  },
+  {
+   "member": "E79",
+   "value": 79,
+   "key": "CommonLib_EmunDescription_50077",
+   "name": "水冷机离线"
+  },
+  {
+   "member": "E80",
+   "value": 80,
+   "key": "CommonLib_EmunDescription_50081",
+   "name": "多工况编号错误"
+  },
+  {
+   "member": "E81",
+   "value": 81,
+   "key": "CommonLib_EmunDescription_50083",
+   "name": "外设动作"
+  },
+  {
+   "member": "E82",
+   "value": 82,
+   "key": "CommonLib_EmunDescription_50084",
+   "name": "信号发送"
+  },
+  {
+   "member": "E83",
+   "value": 83,
+   "key": "CommonLib_EmunDescription_50085",
+   "name": "参数设置"
+  },
+  {
+   "member": "E84",
+   "value": 84,
+   "key": "CommonLib_EmunDescription_50086",
+   "name": "中位机告警"
+  },
+  {
+   "member": "E90",
+   "value": 85,
+   "key": "CommonLib_EmunDescription_50087",
+   "name": "暂停截止"
+  },
+  {
+   "member": "E89",
+   "value": 89,
+   "key": "CommonLib_EmunDescription_50088",
+   "name": "用户变量设置"
+  },
+  {
+   "member": "E91",
+   "value": 90,
+   "key": "CommonLib_EmunDescription_50089",
+   "name": "特殊工步DC未上传数据"
+  }
+ ],
+ "EnglishEnumEvent": [
+  {
+   "member": "E0",
+   "value": 0,
+   "key": "Invalid",
+   "name": ""
+  },
+  {
+   "member": "E1",
+   "value": 1,
+   "key": "Complete",
+   "name": ""
+  },
+  {
+   "member": "E2",
+   "value": 2,
+   "key": "Start",
+   "name": ""
+  },
+  {
+   "member": "E3",
+   "value": 3,
+   "key": "Pause",
+   "name": ""
+  },
+  {
+   "member": "E4",
+   "value": 4,
+   "key": "Continue",
+   "name": ""
+  },
+  {
+   "member": "E5",
+   "value": 5,
+   "key": "Stop",
+   "name": ""
+  },
+  {
+   "member": "E6",
+   "value": 6,
+   "key": "Jump",
+   "name": ""
+  },
+  {
+   "member": "E7",
+   "value": 7,
+   "key": "Power off",
+   "name": ""
+  },
+  {
+   "member": "E8",
+   "value": 8,
+   "key": "Power on",
+   "name": ""
+  },
+  {
+   "member": "E9",
+   "value": 9,
+   "key": "Communication fault of median computer",
+   "name": ""
+  },
+  {
+   "member": "E10",
+   "value": 10,
+   "key": "Communication recovery of median computer",
+   "name": ""
+  },
+  {
+   "member": "E11",
+   "value": 11,
+   "key": "median computer restart",
+   "name": ""
+  },
+  {
+   "member": "E12",
+   "value": 12,
+   "key": "median cache full",
+   "name": ""
+  },
+  {
+   "member": "E13",
+   "value": 13,
+   "key": "The voltage of the auxiliary channel can not exceed the lower limit value.",
+   "name": ""
+  },
+  {
+   "member": "E14",
+   "value": 14,
+   "key": "The voltage of the auxiliary channel can not exceed the upper limit value.",
+   "name": ""
+  },
+  {
+   "member": "E15",
+   "value": 15,
+   "key": "The temperature  of the auxiliary channel can not exceed the lower limit value.",
+   "name": ""
+  },
+  {
+   "member": "E16",
+   "value": 16,
+   "key": "The temperature  of the auxiliary channel can not exceed the upper limit value.",
+   "name": ""
+  },
+  {
+   "member": "E17",
+   "value": 17,
+   "key": "System state is error",
+   "name": ""
+  },
+  {
+   "member": "E18",
+   "value": 18,
+   "key": "DC communication failure",
+   "name": ""
+  },
+  {
+   "member": "E19",
+   "value": 19,
+   "key": "AC communication failure",
+   "name": ""
+  },
+  {
+   "member": "E20",
+   "value": 20,
+   "key": "DC fault",
+   "name": ""
+  },
+  {
+   "member": "E21",
+   "value": 21,
+   "key": "AC fault",
+   "name": ""
+  },
+  {
+   "member": "E22",
+   "value": 22,
+   "key": "step cut-off",
+   "name": ""
+  },
+  {
+   "member": "E23",
+   "value": 23,
+   "key": "Patrol drop protection",
+   "name": ""
+  },
+  {
+   "member": "E24",
+   "value": 24,
+   "key": "Auxiliary channel voltage difference overlimit",
+   "name": ""
+  },
+  {
+   "member": "E25",
+   "value": 25,
+   "key": "Protection of net charge capacity",
+   "name": ""
+  },
+  {
+   "member": "E26",
+   "value": 26,
+   "key": "protection of discharge net capacity ",
+   "name": ""
+  },
+  {
+   "member": "E27",
+   "value": 27,
+   "key": "Upper limit protection of charge capacity",
+   "name": ""
+  },
+  {
+   "member": "E28",
+   "value": 28,
+   "key": "Upper limit protection of discharge capacity",
+   "name": ""
+  },
+  {
+   "member": "E29",
+   "value": 29,
+   "key": "Switch board off-line",
+   "name": ""
+  },
+  {
+   "member": "E30",
+   "value": 30,
+   "key": "BMS off-line",
+   "name": ""
+  },
+  {
+   "member": "E31",
+   "value": 31,
+   "key": "HL off-line",
+   "name": ""
+  },
+  {
+   "member": "E32",
+   "value": 32,
+   "key": "Step protection",
+   "name": ""
+  },
+  {
+   "member": "E33",
+   "value": 33,
+   "key": "Step End",
+   "name": ""
+  },
+  {
+   "member": "E34",
+   "value": 34,
+   "key": "Cell voltage mutation protection",
+   "name": ""
+  },
+  {
+   "member": "E35",
+   "value": 35,
+   "key": "Cell temperature mutation protection",
+   "name": ""
+  },
+  {
+   "member": "E36",
+   "value": 36,
+   "key": "Process recovery",
+   "name": ""
+  },
+  {
+   "member": "E37",
+   "value": 37,
+   "key": "Document continuation",
+   "name": ""
+  },
+  {
+   "member": "E38",
+   "value": 38,
+   "key": "Limit follow",
+   "name": ""
+  },
+  {
+   "member": "E39",
+   "value": 39,
+   "key": "Chain wave generator failure",
+   "name": ""
+  },
+  {
+   "member": "E40",
+   "value": 40,
+   "key": "Chain wave frequency over diff",
+   "name": ""
+  },
+  {
+   "member": "E41",
+   "value": 41,
+   "key": "Chain wave amplitude over diff",
+   "name": ""
+  },
+  {
+   "member": "E42",
+   "value": 42,
+   "key": "Dry contact disconnection",
+   "name": ""
+  },
+  {
+   "member": "E43",
+   "value": 43,
+   "key": "Emergency stop voltage protection",
+   "name": ""
+  },
+  {
+   "member": "E44",
+   "value": 44,
+   "key": "Network off-line protection",
+   "name": ""
+  },
+  {
+   "member": "E45",
+   "value": 45,
+   "key": "P off-line protection",
+   "name": ""
+  },
+  {
+   "member": "E46",
+   "value": 46,
+   "key": "Sum capacity protection",
+   "name": ""
+  },
+  {
+   "member": "E47",
+   "value": 47,
+   "key": "Alarm Record",
+   "name": ""
+  },
+  {
+   "member": "E48",
+   "value": 48,
+   "key": "Idle Record",
+   "name": ""
+  },
+  {
+   "member": "E49",
+   "value": 49,
+   "key": "Seton Protection",
+   "name": ""
+  },
+  {
+   "member": "E50",
+   "value": 50,
+   "key": "Order Pause",
+   "name": ""
+  },
+  {
+   "member": "E51",
+   "value": 51,
+   "key": "Exp off-line protection",
+   "name": ""
+  },
+  {
+   "member": "E52",
+   "value": 52,
+   "key": "Step start overtime",
+   "name": ""
+  },
+  {
+   "member": "E53",
+   "value": 53,
+   "key": "Protection lose efficacy",
+   "name": ""
+  },
+  {
+   "member": "E54",
+   "value": 54,
+   "key": "Switch Change Fail",
+   "name": ""
+  },
+  {
+   "member": "E55",
+   "value": 55,
+   "key": "Switch Off",
+   "name": ""
+  },
+  {
+   "member": "E56",
+   "value": 56,
+   "key": "CV current reverse protection",
+   "name": ""
+  }
+ ],
+ "EnumState": [
+  {
+   "member": "Disconnect",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_60001",
+   "name": "离线"
+  },
+  {
+   "member": "Charge",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_60002",
+   "name": "充电"
+  },
+  {
+   "member": "Discharge",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_60003",
+   "name": "放电"
+  },
+  {
+   "member": "Shelve",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_60004",
+   "name": "搁置"
+  },
+  {
+   "member": "Protect",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_60005",
+   "name": "保护"
+  },
+  {
+   "member": "Pause",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_60006",
+   "name": ""
+  },
+  {
+   "member": "Stop",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_60007",
+   "name": ""
+  },
+  {
+   "member": "Complete",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_60008",
+   "name": ""
+  },
+  {
+   "member": "ErrRestart",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_60012",
+   "name": "重启"
+  },
+  {
+   "member": "InQueue",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_60013",
+   "name": "队列中"
+  },
+  {
+   "member": "WaitTempDebug",
+   "value": 67,
+   "key": "CommonLib_EmunDescription_60011",
+   "name": "等待温箱温度调节"
+  },
+  {
+   "member": "Other",
+   "value": 255,
+   "key": "CommonLib_EmunDescription_60009",
+   "name": ""
+  }
+ ],
+ "EnumAuxColor": [
+  {
+   "member": "upper",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_70001",
+   "name": "上限"
+  },
+  {
+   "member": "lower",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_70002",
+   "name": "下限"
+  },
+  {
+   "member": "none",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_70003",
+   "name": "正常"
+  },
+  {
+   "member": "Reverse",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_70004",
+   "name": "反接"
+  },
+  {
+   "member": "max",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_70005",
+   "name": "最大值"
+  },
+  {
+   "member": "min",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_70006",
+   "name": "最小值"
+  }
+ ],
+ "EnumPillarState": [
+  {
+   "member": "Normal",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_80001",
+   "name": ""
+  },
+  {
+   "member": "Abnormal",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_80001",
+   "name": ""
+  }
+ ],
+ "EnumStepFlag": [
+  {
+   "member": "BT_STEP_CONVERT_TIMEUP",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_b0001",
+   "name": "时间截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOLTAGE",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_b0002",
+   "name": "电压截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_b0003",
+   "name": "电流截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_CAPACITY",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_b0004",
+   "name": "容量截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_ENERGY",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_b0005",
+   "name": "能量截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_TEMPERATURE",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_b0006",
+   "name": "温度截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_NETCAPACITY",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_b0007",
+   "name": "净容量截止"
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_UPPER",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_b0008",
+   "name": "电压上限"
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_LOWER",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_b0009",
+   "name": "电压下限"
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELTA_V",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_b000A",
+   "name": "电压负增量"
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELTA_DELTA",
+   "value": 11,
+   "key": "鐢靛帇绐佸彉",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELAY",
+   "value": 12,
+   "key": "寤舵椂淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_CONCHANGE",
+   "value": 13,
+   "key": "鐢靛帇杩炵画鍙樺寲淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT_CONCHANGE",
+   "value": 14,
+   "key": "鐢垫祦杩炵画鍙樺寲淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_VOERDIFF",
+   "value": 15,
+   "key": "鐢靛帇瓒呭樊淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT_VOERDIFF",
+   "value": 16,
+   "key": "鐢垫祦瓒呭樊淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_CHANGE",
+   "value": 17,
+   "key": "鐢靛帇娉㈠姩淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_OUTDIFF",
+   "value": 18,
+   "key": "澶栭儴鐢靛帇宸�",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_POWER",
+   "value": 19,
+   "key": "鍔熺巼",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL",
+   "value": 20,
+   "key": "鐢靛帇姝ｅ�為噺",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DCIR",
+   "value": 21,
+   "key": "鍐呴樆",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc1Times",
+   "value": 22,
+   "key": "绗�1灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycT2imes",
+   "value": 23,
+   "key": "绗�2灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc3Times",
+   "value": 24,
+   "key": "绗�3灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc4Times",
+   "value": 25,
+   "key": "绗�4灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc5Times",
+   "value": 26,
+   "key": "绗�5灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc",
+   "value": 76,
+   "key": "寰�鐜�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc6Times",
+   "value": 78,
+   "key": "绗�6灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc7Times",
+   "value": 79,
+   "key": "绗�7灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc8Times",
+   "value": 80,
+   "key": "绗�8灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc9Times",
+   "value": 81,
+   "key": "绗�9灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc10Times",
+   "value": 82,
+   "key": "绗�10灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc11Times",
+   "value": 83,
+   "key": "绗�11灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc12Times",
+   "value": 84,
+   "key": "绗�12灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc13Times",
+   "value": 85,
+   "key": "绗�13灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc14Times",
+   "value": 86,
+   "key": "绗�14灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc15Times",
+   "value": 87,
+   "key": "绗�15灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc16Times",
+   "value": 88,
+   "key": "绗�16灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc17Times",
+   "value": 89,
+   "key": "绗�17灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc18Times",
+   "value": 90,
+   "key": "绗�18灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc19Times",
+   "value": 91,
+   "key": "绗�19灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc20Times",
+   "value": 92,
+   "key": "绗�20灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc21Times",
+   "value": 93,
+   "key": "绗�21灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc22Times",
+   "value": 94,
+   "key": "绗�22灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc23Times",
+   "value": 95,
+   "key": "绗�23灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc24Times",
+   "value": 96,
+   "key": "绗�24灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc25Times",
+   "value": 97,
+   "key": "绗�25灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc26Times",
+   "value": 98,
+   "key": "绗�26灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc27Times",
+   "value": 99,
+   "key": "绗�27灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc28Times",
+   "value": 100,
+   "key": "绗�28灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc29Times",
+   "value": 101,
+   "key": "绗�29灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCyc30Times",
+   "value": 102,
+   "key": "绗�30灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCapRatio",
+   "value": 103,
+   "key": "瀹归噺鍏呮斁姣�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueEnergyRatio",
+   "value": 104,
+   "key": "鑳介噺鍏呮斁姣�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTimes",
+   "value": 105,
+   "key": "褰撳墠灞傚惊鐜�娆℃暟",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueTimeS",
+   "value": 106,
+   "key": "鏃堕棿S",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueTotalTimeS",
+   "value": 107,
+   "key": "鎬绘椂闂碨",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "key": "鍏呯數绱�璁″�归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "key": "鏀剧數绱�璁″�归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "key": "鍏呯數绱�璁¤兘閲�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "key": "鏀剧數绱�璁¤兘閲�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "key": "寰�鐜�宸ユ�ユ椂闂村樊",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycCap",
+   "value": 54,
+   "key": "鍗曟�″惊鐜�瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycChargeCap",
+   "value": 55,
+   "key": "鍗曟�″惊鐜�鍏呯數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycDischargeCap",
+   "value": 56,
+   "key": "鍗曟�″惊鐜�鏀剧數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycEng",
+   "value": 57,
+   "key": "鍗曟�″惊鐜�鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycchargeEng",
+   "value": 58,
+   "key": "鍗曟�″惊鐜�鍏呯數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycDisChargeEng",
+   "value": 59,
+   "key": "鍗曟�″惊鐜�鏀剧數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumCap",
+   "value": 60,
+   "key": "鎬诲�归噺淇濇姢",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumTime",
+   "value": 61,
+   "key": "鎬绘椂闂�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeVolt",
+   "value": 62,
+   "key": "鏀剧數鍙ｇ數鍘�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeCurr",
+   "value": 63,
+   "key": "鏀剧數鍙ｇ數娴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargePower",
+   "value": 64,
+   "key": "鏀剧數鍙ｅ姛鐜�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeCap",
+   "value": 65,
+   "key": "鍏呯數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "key": "鏀剧數瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeEng",
+   "value": 67,
+   "key": "鍏呯數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "key": "鏀剧數鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeVHR",
+   "value": 69,
+   "key": "寰�鐜�瀹归噺淇濇寔鐜�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeLastOnVHR",
+   "value": 70,
+   "key": "寰�鐜�瀹归噺杩炵画鍙樺寲鐜囦繚鎶�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSocCalculate",
+   "value": 71,
+   "key": "SOC璁＄畻鍊�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTime",
+   "value": 252,
+   "key": "寰�鐜�鏃堕棿",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycCapacity",
+   "value": 253,
+   "key": "寰�鐜�瀹归噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycEng",
+   "value": 254,
+   "key": "寰�鐜�鑳介噺",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorTemp",
+   "value": 1048577,
+   "key": "娓╃�辨俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorHum",
+   "value": 1048578,
+   "key": "娓╃�辨箍搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCurrentTemperature",
+   "value": 1048579,
+   "key": "姘村喎鏈哄綋鍓嶆俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOutTemperature",
+   "value": 1048596,
+   "key": "姘村喎鏈哄嚭姘村彛娓╁害",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "key": "姘村喎鏈哄洖姘村彛娓╁害",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillCurrentFlow",
+   "value": 1048581,
+   "key": "姘村喎鏈烘祦閲�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "key": "姘村喎鏈哄嚭姘村彛鍘嬪姏",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "key": "姘村喎鏈哄洖姘村彛鍘嬪姏",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "key": "绗�涓�涓�鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "key": "绗�浜屼釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "key": "绗�涓変釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "key": "绗�鍥涗釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "key": "绗�浜斾釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "key": "绗�鍏�涓�鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "key": "绗�涓冧釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "key": "绗�鍏�涓�鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "key": "绗�涔濅釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "key": "绗�鍗佷釜鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "key": "绗�鍗佷竴涓�鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "key": "绗�鍗佷簩涓�鍘嬪姏鐐�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "key": "澶氳矾鐢靛帇鍊�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "key": "涓囩敤琛ㄧ數鍘嬪��",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_SPECIAL_FINISHED",
+   "value": 255,
+   "key": "CommonLib_EmunDescription_b00FF",
+   "name": "特殊工步执行完毕"
+  },
+  {
+   "member": "ExpandCycleCapacityRetention",
+   "value": 74,
+   "key": "鎷撳睍寰�鐜�瀹归噺淇濇寔鐜�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "key": "娓╁害閲囬泦浠�鏈�楂樻俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "key": "娓╁害閲囬泦浠�鏈�浣庢俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePositiveTestValue",
+   "value": 1077249,
+   "key": "缁濈紭妫�娴嬩华姝ｆ瀬缁撴灉",
+   "name": ""
+  },
+  {
+   "member": "NEWCutofTypeValueMulTempMax",
+   "value": 327696,
+   "key": "鏂扮増娓╁害閲囬泦浠�鏈�楂樻俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueNegativeTestValue",
+   "value": 1077250,
+   "key": "缁濈紭妫�娴嬩华璐熸瀬缁撴灉",
+   "name": ""
+  },
+  {
+   "member": "CutofThridDevControl",
+   "value": 1380097,
+   "key": "绗�涓夋柟澶栬�捐仈鍔�",
+   "name": ""
+  },
+  {
+   "member": "NEWCutofTypeValueMulTempMin",
+   "value": 327697,
+   "key": "鏂扮増娓╁害閲囬泦浠�鏈�浣庢俯搴�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "key": "姘村喎鏈哄唴寰�鐜�娉佃繍琛岀姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "key": "姘村喎鏈哄�栧惊鐜�娉佃繍琛岀姸鎬�",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "key": "姘村喎鏈鸿�惧畾娓╁害",
+   "name": ""
+  }
+ ],
+ "EnglishEnumStepFlag": [
+  {
+   "member": "BT_STEP_CONVERT_TIMEUP",
+   "value": 1,
+   "key": "Time has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOLTAGE",
+   "value": 2,
+   "key": "Voltage has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT",
+   "value": 3,
+   "key": "Current has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CAPACITY",
+   "value": 4,
+   "key": "Capacity has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_ENERGY",
+   "value": 5,
+   "key": "Energy has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_TEMPERATURE",
+   "value": 6,
+   "key": "Temperature has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_NETCAPACITY",
+   "value": 7,
+   "key": "Net capacity has end.",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_UPPER",
+   "value": 8,
+   "key": "Upper limit of voltage",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_LOWER",
+   "value": 9,
+   "key": "Lower limit of voltage ",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELTA_V",
+   "value": 10,
+   "key": "Negative increment of voltage",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELTA_DELTA",
+   "value": 11,
+   "key": "Voltage sudden change protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DELAY",
+   "value": 12,
+   "key": "Delay protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_CONCHANGE",
+   "value": 13,
+   "key": "Voltage continuous change protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT_CONCHANGE",
+   "value": 14,
+   "key": "Current continuous change protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_VOERDIFF",
+   "value": 15,
+   "key": "Voltage over difference protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_CURRENT_VOERDIFF",
+   "value": 16,
+   "key": "Current over difference protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_CHANGE",
+   "value": 17,
+   "key": "Voltage fluctuation protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL_OUTDIFF",
+   "value": 18,
+   "key": "External voltage difference protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_POWER",
+   "value": 19,
+   "key": "Power protection",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_VOL",
+   "value": 20,
+   "key": "Positive increment of voltage",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_DCIR",
+   "value": 21,
+   "key": "DCIR",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeCap",
+   "value": 49,
+   "key": "Accumulative charge capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeCap",
+   "value": 50,
+   "key": "Accumulative discharge capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycChargeEng",
+   "value": 51,
+   "key": "Accumulative charge energy protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycDischargeEng",
+   "value": 52,
+   "key": "Accumulative discharge energy protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTimeDiff",
+   "value": 53,
+   "key": "Circulating working step time difference protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycCap",
+   "value": 54,
+   "key": "Single cycle capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycChargeCap",
+   "value": 55,
+   "key": "Single cycle charge capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycDischargeCap",
+   "value": 56,
+   "key": "Single cycle discharge capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycEng",
+   "value": 57,
+   "key": "Single cycle energy protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycchargeEng",
+   "value": 58,
+   "key": "Single cycle charge energy protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOneCycDisChargeEng",
+   "value": 59,
+   "key": "Single cycle discharge energy protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumCap",
+   "value": 60,
+   "key": "Sum capacity protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSumTime",
+   "value": 61,
+   "key": "Sumtime protection",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeVolt",
+   "value": 62,
+   "key": "DischargeVolt",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeCurr",
+   "value": 63,
+   "key": "DischargeCurr",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargePower",
+   "value": 64,
+   "key": "DischargePower",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeCap",
+   "value": 65,
+   "key": "ChargeCap",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeCap",
+   "value": 66,
+   "key": "DischargeCap",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChargeEng",
+   "value": 67,
+   "key": "ChargeEng",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueDisChargeEng",
+   "value": 68,
+   "key": "DischargeEng",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueSocCalculate",
+   "value": 69,
+   "key": "SOC calculated value",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycTime",
+   "value": 252,
+   "key": "Cycle time",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycCapacity",
+   "value": 253,
+   "key": "Cycle capacity",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueCycEng",
+   "value": 254,
+   "key": "Cycle energy",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorTemp",
+   "value": 1048577,
+   "key": "IncubatorTemp",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueIncubatorHum",
+   "value": 1048578,
+   "key": "IncubatorHum",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillCurrentTemperature",
+   "value": 1048579,
+   "key": "ChillCurrentTemperature",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillOutTemperature",
+   "value": 1048596,
+   "key": "ChillOutTemperature",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillReturnTemperature",
+   "value": 1048580,
+   "key": "ChillReturnTemperature",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillCurrentFlow",
+   "value": 1048581,
+   "key": "ChillCurrentFlow",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillOutletPressure",
+   "value": 1048582,
+   "key": "ChillOutletPressure",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChilReturnPressure",
+   "value": 1048583,
+   "key": "ChilReturnPressure",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure1",
+   "value": 1048584,
+   "key": "CutofTypeValuePressure1",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure2",
+   "value": 1048585,
+   "key": "CutofTypeValuePressure2",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure3",
+   "value": 1048586,
+   "key": "CutofTypeValuePressure3",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure4",
+   "value": 1048587,
+   "key": "CutofTypeValuePressure4",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure5",
+   "value": 1048588,
+   "key": "CutofTypeValuePressure5",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure6",
+   "value": 1048589,
+   "key": "CutofTypeValuePressure6",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure7",
+   "value": 1048590,
+   "key": "CutofTypeValuePressure7",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure8",
+   "value": 1048591,
+   "key": "CutofTypeValuePressure8",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure9",
+   "value": 1048592,
+   "key": "CutofTypeValuePressure9",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure10",
+   "value": 1048593,
+   "key": "CutofTypeValuePressure10",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure11",
+   "value": 1048594,
+   "key": "CutofTypeValuePressure11",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValuePressure12",
+   "value": 1048595,
+   "key": "CutofTypeValuePressure12",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulVoltage",
+   "value": 1048656,
+   "key": "CutofTypeValueMulVoltage",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueKeyVoltage",
+   "value": 1048672,
+   "key": "CutofTypeValueKeyVoltage",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueVoltagerise",
+   "value": 4718593,
+   "key": " CutofTypeValueVoltagerise",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueVoltagedrop",
+   "value": 4784129,
+   "key": "CutofTypeValueVoltagedrop",
+   "name": ""
+  },
+  {
+   "member": "BT_STEP_CONVERT_SPECIAL_FINISHED",
+   "value": 255,
+   "key": "Special step is completed.",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMax",
+   "value": 1069057,
+   "key": "CutofTypeValueMulTempMax",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueMulTempMin",
+   "value": 1069058,
+   "key": "CutofTypeValueMulTempMin",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueInnerLoopState",
+   "value": 1048618,
+   "key": "CutofTypeValueInnerLoopState",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueOutsideLoopState",
+   "value": 1048619,
+   "key": "CutofTypeValueOutsideLoopState",
+   "name": ""
+  },
+  {
+   "member": "CutofTypeValueChillSetTemperature",
+   "value": 1048614,
+   "key": "CutofTypeValueChillSetTemperature",
+   "name": ""
+  }
+ ],
+ "DCAlarmTypes": [
+  {
+   "member": "bit0",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_D0001",
+   "name": "无"
+  },
+  {
+   "member": "bit1",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_D0002",
+   "name": "母线过压"
+  },
+  {
+   "member": "bit2",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_D0003",
+   "name": "母线欠压"
+  },
+  {
+   "member": "bit3",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_D0004",
+   "name": "电池继电器开路故障"
+  },
+  {
+   "member": "bit4",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_D0005",
+   "name": "电池过压"
+  },
+  {
+   "member": "bit5",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_D0006",
+   "name": "电池欠压"
+  },
+  {
+   "member": "bit6",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_D0007",
+   "name": "电池过流"
+  },
+  {
+   "member": "bit7",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_D0008",
+   "name": "电池未接入"
+  },
+  {
+   "member": "bit8",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_D0009",
+   "name": "模块过热"
+  },
+  {
+   "member": "bit9",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_D0010",
+   "name": "BUS软启动失败"
+  },
+  {
+   "member": "bit10",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_D0011",
+   "name": "并机通讯故障"
+  },
+  {
+   "member": "bit11",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_D0012",
+   "name": "邻机故障"
+  },
+  {
+   "member": "bit12",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_D0013",
+   "name": "辅助电源故障"
+  },
+  {
+   "member": "bit13",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_D0014",
+   "name": "风扇故障"
+  },
+  {
+   "member": "bit14",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_D0015",
+   "name": "BUS继电器短路故障"
+  },
+  {
+   "member": "bit15",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_D0016",
+   "name": "BUS继电器开路故障"
+  },
+  {
+   "member": "bit16",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_D0017",
+   "name": "电池继电器短路故障"
+  },
+  {
+   "member": "bit17",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_D0018",
+   "name": "系统通讯故障"
+  },
+  {
+   "member": "bit18",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_D0019",
+   "name": "启动失败"
+  },
+  {
+   "member": "bit19",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_D0020",
+   "name": "模块初始化失败"
+  },
+  {
+   "member": "bit20",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_D0021",
+   "name": "紧急停机"
+  },
+  {
+   "member": "bit21",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_D0022",
+   "name": "模块配置错误"
+  },
+  {
+   "member": "bit22",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_D0023",
+   "name": "母线过流"
+  },
+  {
+   "member": "bit23",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_D0024",
+   "name": "电流线反接"
+  },
+  {
+   "member": "bit24",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_D0025",
+   "name": "电流线断路"
+  },
+  {
+   "member": "bit25",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_D0026",
+   "name": "模块三相电流不平衡"
+  },
+  {
+   "member": "bit26",
+   "value": 26,
+   "key": "CommonLib_EmunDescription_D0027",
+   "name": "自定义工作模式配置失败"
+  },
+  {
+   "member": "bit27",
+   "value": 27,
+   "key": "CommonLib_EmunDescription_D0028",
+   "name": "电压线反接"
+  },
+  {
+   "member": "bit28",
+   "value": 28,
+   "key": "CommonLib_EmunDescription_D0029",
+   "name": "输入端口过压"
+  },
+  {
+   "member": "bit29",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_D0030",
+   "name": "输入端口欠压"
+  },
+  {
+   "member": "bit30",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_D0031",
+   "name": "通道异常"
+  },
+  {
+   "member": "bit31",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_D0032",
+   "name": "ID拨码错误"
+  },
+  {
+   "member": "bit32",
+   "value": 32,
+   "key": "CommonLib_EmunDescription_D0033",
+   "name": "变压器过温"
+  },
+  {
+   "member": "bit33",
+   "value": 33,
+   "key": "CommonLib_EmunDescription_D0034",
+   "name": "单体过压"
+  },
+  {
+   "member": "bit34",
+   "value": 34,
+   "key": "CommonLib_EmunDescription_D0035",
+   "name": "单体欠压"
+  },
+  {
+   "member": "bit35",
+   "value": 35,
+   "key": "CommonLib_EmunDescription_D0036",
+   "name": "过温保护"
+  },
+  {
+   "member": "bit36",
+   "value": 36,
+   "key": "CommonLib_EmunDescription_D0037",
+   "name": "低温保护"
+  },
+  {
+   "member": "bit37",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_D0038",
+   "name": "电压线断路"
+  },
+  {
+   "member": "bit38",
+   "value": 38,
+   "key": "CommonLib_EmunDescription_D0039",
+   "name": "引导程序未烧录"
+  },
+  {
+   "member": "bit39",
+   "value": 39,
+   "key": "CommonLib_EmunDescription_D0040",
+   "name": "电池电压趋势异常"
+  },
+  {
+   "member": "bit40",
+   "value": 40,
+   "key": "CommonLib_EmunDescription_D0041",
+   "name": "负电流异常"
+  },
+  {
+   "member": "bit41",
+   "value": 41,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit42",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_D0043",
+   "name": ""
+  },
+  {
+   "member": "bit43",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_D0044",
+   "name": ""
+  },
+  {
+   "member": "bit44",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_D0045",
+   "name": "水冷机告警"
+  },
+  {
+   "member": "bit45",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_D0046",
+   "name": "温箱告警"
+  },
+  {
+   "member": "bit46",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_D0047",
+   "name": ""
+  },
+  {
+   "member": "bit47",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_D0048",
+   "name": "外设离线"
+  },
+  {
+   "member": "bit48",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_D0049",
+   "name": "线程状态异常"
+  },
+  {
+   "member": "bit49",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_D0050",
+   "name": "协处理器故障"
+  },
+  {
+   "member": "bit50",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_D0051",
+   "name": "膨胀位移监测离线"
+  },
+  {
+   "member": "bit51",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_D0052",
+   "name": "压力离线"
+  },
+  {
+   "member": "bit52",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_D0053",
+   "name": ""
+  },
+  {
+   "member": "bit53",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_D0054",
+   "name": "串线告警"
+  },
+  {
+   "member": "bit54",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_D0055",
+   "name": "总容量告警"
+  },
+  {
+   "member": "bit55",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_D0056",
+   "name": ""
+  },
+  {
+   "member": "bit56",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_D0057",
+   "name": ""
+  },
+  {
+   "member": "bit57",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_D0058",
+   "name": "EPO故障"
+  },
+  {
+   "member": "bit58",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_D0059",
+   "name": ""
+  },
+  {
+   "member": "bit59",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_D0060",
+   "name": "DBC离线"
+  },
+  {
+   "member": "bit60",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_D0061",
+   "name": "涟波离线"
+  },
+  {
+   "member": "bit61",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_D0062",
+   "name": "系统掉电"
+  },
+  {
+   "member": "bit62",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_D0063",
+   "name": "中位机缓存满"
+  },
+  {
+   "member": "bit63",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_D0064",
+   "name": ""
+  },
+  {
+   "member": "bit64",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_D0065",
+   "name": "设备通讯故障"
+  }
+ ],
+ "DCAlarmTypes2": [
+  {
+   "member": "bit0",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_D0001",
+   "name": "无"
+  },
+  {
+   "member": "bit1",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_D0002",
+   "name": "母线过压"
+  },
+  {
+   "member": "bit2",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_D0003",
+   "name": "母线欠压"
+  },
+  {
+   "member": "bit3",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_D0004",
+   "name": "电池继电器开路故障"
+  },
+  {
+   "member": "bit4",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_D0005",
+   "name": "电池过压"
+  },
+  {
+   "member": "bit5",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_D0006",
+   "name": "电池欠压"
+  },
+  {
+   "member": "bit6",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_D0007",
+   "name": "电池过流"
+  },
+  {
+   "member": "bit7",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_D0008",
+   "name": "电池未接入"
+  },
+  {
+   "member": "bit8",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_D0009",
+   "name": "模块过热"
+  },
+  {
+   "member": "bit9",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_D0010",
+   "name": "BUS软启动失败"
+  },
+  {
+   "member": "bit10",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_D0011",
+   "name": "并机通讯故障"
+  },
+  {
+   "member": "bit11",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_D0012",
+   "name": "邻机故障"
+  },
+  {
+   "member": "bit12",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_D0013",
+   "name": "辅助电源故障"
+  },
+  {
+   "member": "bit13",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_D0014",
+   "name": "风扇故障"
+  },
+  {
+   "member": "bit14",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_D0015",
+   "name": "BUS继电器短路故障"
+  },
+  {
+   "member": "bit15",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_D0016",
+   "name": "BUS继电器开路故障"
+  },
+  {
+   "member": "bit16",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_D0017",
+   "name": "电池继电器短路故障"
+  },
+  {
+   "member": "bit17",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_D0018",
+   "name": "系统通讯故障"
+  },
+  {
+   "member": "bit18",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_D0019",
+   "name": "启动失败"
+  },
+  {
+   "member": "bit19",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_D0020",
+   "name": "模块初始化失败"
+  },
+  {
+   "member": "bit20",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_D0021",
+   "name": "紧急停机"
+  },
+  {
+   "member": "bit21",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_D0022",
+   "name": "模块配置错误"
+  },
+  {
+   "member": "bit22",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_D0023",
+   "name": "母线过流"
+  },
+  {
+   "member": "bit23",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_D0024",
+   "name": "电流线反接"
+  },
+  {
+   "member": "bit24",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_D0025",
+   "name": "电流线断路"
+  },
+  {
+   "member": "bit25",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_D0026",
+   "name": "模块三相电流不平衡"
+  },
+  {
+   "member": "bit26",
+   "value": 26,
+   "key": "CommonLib_EmunDescription_D0027",
+   "name": "自定义工作模式配置失败"
+  },
+  {
+   "member": "bit27",
+   "value": 27,
+   "key": "CommonLib_EmunDescription_D0028",
+   "name": "电压线反接"
+  },
+  {
+   "member": "bit28",
+   "value": 28,
+   "key": "CommonLib_EmunDescription_D0029",
+   "name": "输入端口过压"
+  },
+  {
+   "member": "bit29",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_D0030",
+   "name": "输入端口欠压"
+  },
+  {
+   "member": "bit30",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_D0031",
+   "name": "通道异常"
+  },
+  {
+   "member": "bit31",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_D0032",
+   "name": "ID拨码错误"
+  },
+  {
+   "member": "bit32",
+   "value": 32,
+   "key": "CommonLib_EmunDescription_D0033",
+   "name": "变压器过温"
+  },
+  {
+   "member": "bit33",
+   "value": 33,
+   "key": "CommonLib_EmunDescription_D0034",
+   "name": "单体过压"
+  },
+  {
+   "member": "bit34",
+   "value": 34,
+   "key": "CommonLib_EmunDescription_D0035",
+   "name": "单体欠压"
+  },
+  {
+   "member": "bit35",
+   "value": 35,
+   "key": "CommonLib_EmunDescription_D0036",
+   "name": "过温保护"
+  },
+  {
+   "member": "bit36",
+   "value": 36,
+   "key": "CommonLib_EmunDescription_D0037",
+   "name": "低温保护"
+  },
+  {
+   "member": "bit37",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_D0038",
+   "name": "电压线断路"
+  },
+  {
+   "member": "bit38",
+   "value": 38,
+   "key": "CommonLib_EmunDescription_D0039",
+   "name": "引导程序未烧录"
+  },
+  {
+   "member": "bit39",
+   "value": 39,
+   "key": "CommonLib_EmunDescription_D0040",
+   "name": "电池电压趋势异常"
+  },
+  {
+   "member": "bit40",
+   "value": 40,
+   "key": "CommonLib_EmunDescription_D0041",
+   "name": "负电流异常"
+  },
+  {
+   "member": "bit41",
+   "value": 41,
+   "key": "CommonLib_EmunDescription_D20042",
+   "name": "电池过功率"
+  },
+  {
+   "member": "bit42",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_D20043",
+   "name": "工况时间异常"
+  },
+  {
+   "member": "bit43",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_D20044",
+   "name": "主从机电池电压不一致"
+  },
+  {
+   "member": "bit44",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_D20045",
+   "name": "通道串线保护"
+  },
+  {
+   "member": "bit45",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_D20046",
+   "name": "校准异常"
+  },
+  {
+   "member": "bit46",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_D20047",
+   "name": "输出电流异常"
+  },
+  {
+   "member": "bit47",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_D20048",
+   "name": "ADC异常"
+  },
+  {
+   "member": "bit48",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_D20049",
+   "name": "软件逻辑异常"
+  },
+  {
+   "member": "bit49",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit50",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit51",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit52",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit53",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit54",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit55",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit56",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit57",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit58",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit59",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit60",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit61",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit62",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit63",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  },
+  {
+   "member": "bit64",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_D0042",
+   "name": "未知故障"
+  }
+ ],
+ "ACAlarmTypes": [
+  {
+   "member": "bit0",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_A0001",
+   "name": ""
+  },
+  {
+   "member": "bit1",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_A0002",
+   "name": "电网过压"
+  },
+  {
+   "member": "bit2",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_A0003",
+   "name": "电网频率异常"
+  },
+  {
+   "member": "bit3",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_A0004",
+   "name": "电网欠压"
+  },
+  {
+   "member": "bit4",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_A0005",
+   "name": "逆变器孤岛"
+  },
+  {
+   "member": "bit5",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_A0006",
+   "name": "直流输入过压"
+  },
+  {
+   "member": "bit6",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_A0007",
+   "name": "直流无输入"
+  },
+  {
+   "member": "bit7",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_A0008",
+   "name": "电网反序"
+  },
+  {
+   "member": "bit8",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_A0009",
+   "name": ""
+  },
+  {
+   "member": "bit9",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_A0010",
+   "name": ""
+  },
+  {
+   "member": "bit10",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_A0011",
+   "name": "直流接地故障"
+  },
+  {
+   "member": "bit11",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_A0012",
+   "name": "直流电压低"
+  },
+  {
+   "member": "bit12",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_A0013",
+   "name": "母线电压异常"
+  },
+  {
+   "member": "bit13",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_A0014",
+   "name": "逆变器过温"
+  },
+  {
+   "member": "bit14",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_A0015",
+   "name": ""
+  },
+  {
+   "member": "bit15",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_A0016",
+   "name": ""
+  },
+  {
+   "member": "bit16",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_A0017",
+   "name": "继电器故障"
+  },
+  {
+   "member": "bit17",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_A0018",
+   "name": "Eeprom读取故障"
+  },
+  {
+   "member": "bit18",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_A0019",
+   "name": "平衡电路异常"
+  },
+  {
+   "member": "bit19",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_A0020",
+   "name": "输出过载"
+  },
+  {
+   "member": "bit20",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_A0021",
+   "name": "保险故障"
+  },
+  {
+   "member": "bit21",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_A0022",
+   "name": "监控参数设置故障"
+  },
+  {
+   "member": "bit22",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_A0023",
+   "name": "软启动失败"
+  },
+  {
+   "member": "bit23",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_A0024",
+   "name": "内部通信失败"
+  },
+  {
+   "member": "bit24",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_A0025",
+   "name": "输出接地故障"
+  },
+  {
+   "member": "bit25",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_A0026",
+   "name": "二极管过温"
+  },
+  {
+   "member": "bit26",
+   "value": 26,
+   "key": "CommonLib_EmunDescription_A0027",
+   "name": ""
+  },
+  {
+   "member": "bit27",
+   "value": 27,
+   "key": "CommonLib_EmunDescription_A0028",
+   "name": "机架功能异常"
+  },
+  {
+   "member": "bit28",
+   "value": 28,
+   "key": "CommonLib_EmunDescription_A0029",
+   "name": "BIPV电网逆流"
+  },
+  {
+   "member": "bit29",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_A0030",
+   "name": "防雷器故障"
+  },
+  {
+   "member": "bit30",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_A0031",
+   "name": "逆变电压锁定失败"
+  },
+  {
+   "member": "bit31",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_A0032",
+   "name": "预留"
+  },
+  {
+   "member": "bit32",
+   "value": 32,
+   "key": "CommonLib_EmunDescription_A0033",
+   "name": ""
+  },
+  {
+   "member": "bit33",
+   "value": 33,
+   "key": "CommonLib_EmunDescription_A0034",
+   "name": ""
+  },
+  {
+   "member": "bit34",
+   "value": 34,
+   "key": "CommonLib_EmunDescription_A0035",
+   "name": ""
+  },
+  {
+   "member": "bit35",
+   "value": 35,
+   "key": "CommonLib_EmunDescription_A0036",
+   "name": ""
+  },
+  {
+   "member": "bit36",
+   "value": 36,
+   "key": "CommonLib_EmunDescription_A0037",
+   "name": ""
+  },
+  {
+   "member": "bit37",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_A0038",
+   "name": ""
+  },
+  {
+   "member": "bit38",
+   "value": 38,
+   "key": "CommonLib_EmunDescription_A0039",
+   "name": ""
+  },
+  {
+   "member": "bit39",
+   "value": 39,
+   "key": "CommonLib_EmunDescription_A0040",
+   "name": ""
+  },
+  {
+   "member": "bit40",
+   "value": 40,
+   "key": "CommonLib_EmunDescription_A0041",
+   "name": ""
+  },
+  {
+   "member": "bit41",
+   "value": 41,
+   "key": "CommonLib_EmunDescription_A0042",
+   "name": ""
+  },
+  {
+   "member": "bit42",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_A0043",
+   "name": ""
+  },
+  {
+   "member": "bit43",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_A0044",
+   "name": ""
+  },
+  {
+   "member": "bit44",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_A0045",
+   "name": ""
+  },
+  {
+   "member": "bit45",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_A0046",
+   "name": ""
+  },
+  {
+   "member": "bit46",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_A0047",
+   "name": ""
+  },
+  {
+   "member": "bit47",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_A0048",
+   "name": ""
+  },
+  {
+   "member": "bit48",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_A0049",
+   "name": ""
+  },
+  {
+   "member": "bit49",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_A0050",
+   "name": ""
+  },
+  {
+   "member": "bit50",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_A0051",
+   "name": ""
+  },
+  {
+   "member": "bit51",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_A0052",
+   "name": ""
+  },
+  {
+   "member": "bit52",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_A0053",
+   "name": ""
+  },
+  {
+   "member": "bit53",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_A0054",
+   "name": ""
+  },
+  {
+   "member": "bit54",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_A0055",
+   "name": ""
+  },
+  {
+   "member": "bit55",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_A0056",
+   "name": ""
+  },
+  {
+   "member": "bit56",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_A0057",
+   "name": ""
+  },
+  {
+   "member": "bit57",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_A0058",
+   "name": ""
+  },
+  {
+   "member": "bit58",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_A0059",
+   "name": ""
+  },
+  {
+   "member": "bit59",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_A0060",
+   "name": ""
+  },
+  {
+   "member": "bit60",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_A0061",
+   "name": ""
+  },
+  {
+   "member": "bit61",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_A0062",
+   "name": ""
+  },
+  {
+   "member": "bit62",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_A0063",
+   "name": ""
+  },
+  {
+   "member": "bit63",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_A0064",
+   "name": ""
+  },
+  {
+   "member": "bit64",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_A0065",
+   "name": ""
+  }
+ ],
+ "ACAlarmTypesCan": [
+  {
+   "member": "bit0",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_A0001",
+   "name": ""
+  },
+  {
+   "member": "bit1",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_A0066",
+   "name": "交流电压过压"
+  },
+  {
+   "member": "bit2",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_A0067",
+   "name": "交流电压欠压"
+  },
+  {
+   "member": "bit3",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_A0068",
+   "name": "交流频率异常"
+  },
+  {
+   "member": "bit4",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_A0069",
+   "name": "交流电流异常"
+  },
+  {
+   "member": "bit5",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_A0070",
+   "name": "交流反序"
+  },
+  {
+   "member": "bit6",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_A0071",
+   "name": "直流母线过压"
+  },
+  {
+   "member": "bit7",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_A0072",
+   "name": "15v电源故障"
+  },
+  {
+   "member": "bit8",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_A0073",
+   "name": ""
+  },
+  {
+   "member": "bit9",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_A0074",
+   "name": ""
+  },
+  {
+   "member": "bit10",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_A0075",
+   "name": "24v电源故障"
+  },
+  {
+   "member": "bit11",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_A0076",
+   "name": "直流继电器开路"
+  },
+  {
+   "member": "bit12",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_A0077",
+   "name": "直流继电器短路"
+  },
+  {
+   "member": "bit13",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_A0078",
+   "name": "直流母线过流"
+  },
+  {
+   "member": "bit14",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_A0079",
+   "name": "IGBT过温"
+  },
+  {
+   "member": "bit15",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_A0080",
+   "name": "交流软启动失败"
+  },
+  {
+   "member": "bit16",
+   "value": 16,
+   "key": "CommonLib_EmunDescription_A0081",
+   "name": ""
+  },
+  {
+   "member": "bit17",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_A0082",
+   "name": "内部通讯故障"
+  },
+  {
+   "member": "bit18",
+   "value": 18,
+   "key": "CommonLib_EmunDescription_A0083",
+   "name": "Eeprom读取失败"
+  },
+  {
+   "member": "bit19",
+   "value": 19,
+   "key": "CommonLib_EmunDescription_A0084",
+   "name": "直流软启动失败"
+  },
+  {
+   "member": "bit20",
+   "value": 20,
+   "key": "CommonLib_EmunDescription_A0085",
+   "name": "输入电压不平衡"
+  },
+  {
+   "member": "bit21",
+   "value": 21,
+   "key": "CommonLib_EmunDescription_A0086",
+   "name": "交流过载"
+  },
+  {
+   "member": "bit22",
+   "value": 22,
+   "key": "CommonLib_EmunDescription_A0087",
+   "name": "交流保险故障"
+  },
+  {
+   "member": "bit23",
+   "value": 23,
+   "key": "CommonLib_EmunDescription_A0088",
+   "name": "直流母线欠压"
+  },
+  {
+   "member": "bit24",
+   "value": 24,
+   "key": "CommonLib_EmunDescription_A0089",
+   "name": "故障记录写入失败"
+  },
+  {
+   "member": "bit25",
+   "value": 25,
+   "key": "CommonLib_EmunDescription_A0090",
+   "name": "输入锁相失败"
+  },
+  {
+   "member": "bit26",
+   "value": 26,
+   "key": "CommonLib_EmunDescription_A0091",
+   "name": "ID拨码异常"
+  },
+  {
+   "member": "bit27",
+   "value": 27,
+   "key": "CommonLib_EmunDescription_A0092",
+   "name": "系统主机故障"
+  },
+  {
+   "member": "bit28",
+   "value": 28,
+   "key": "CommonLib_EmunDescription_A0033",
+   "name": ""
+  },
+  {
+   "member": "bit29",
+   "value": 29,
+   "key": "CommonLib_EmunDescription_A0033",
+   "name": ""
+  },
+  {
+   "member": "bit30",
+   "value": 30,
+   "key": "CommonLib_EmunDescription_A0033",
+   "name": ""
+  },
+  {
+   "member": "bit31",
+   "value": 31,
+   "key": "CommonLib_EmunDescription_A0032",
+   "name": "预留"
+  },
+  {
+   "member": "bit32",
+   "value": 32,
+   "key": "CommonLib_EmunDescription_A0033",
+   "name": ""
+  },
+  {
+   "member": "bit33",
+   "value": 33,
+   "key": "CommonLib_EmunDescription_A0034",
+   "name": ""
+  },
+  {
+   "member": "bit34",
+   "value": 34,
+   "key": "CommonLib_EmunDescription_A0035",
+   "name": ""
+  },
+  {
+   "member": "bit35",
+   "value": 35,
+   "key": "CommonLib_EmunDescription_A0036",
+   "name": ""
+  },
+  {
+   "member": "bit36",
+   "value": 36,
+   "key": "CommonLib_EmunDescription_A0037",
+   "name": ""
+  },
+  {
+   "member": "bit37",
+   "value": 37,
+   "key": "CommonLib_EmunDescription_A0038",
+   "name": ""
+  },
+  {
+   "member": "bit38",
+   "value": 38,
+   "key": "CommonLib_EmunDescription_A0039",
+   "name": ""
+  },
+  {
+   "member": "bit39",
+   "value": 39,
+   "key": "CommonLib_EmunDescription_A0040",
+   "name": ""
+  },
+  {
+   "member": "bit40",
+   "value": 40,
+   "key": "CommonLib_EmunDescription_A0041",
+   "name": ""
+  },
+  {
+   "member": "bit41",
+   "value": 41,
+   "key": "CommonLib_EmunDescription_A0042",
+   "name": ""
+  },
+  {
+   "member": "bit42",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_A0043",
+   "name": ""
+  },
+  {
+   "member": "bit43",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_A0044",
+   "name": ""
+  },
+  {
+   "member": "bit44",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_A0045",
+   "name": ""
+  },
+  {
+   "member": "bit45",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_A0046",
+   "name": ""
+  },
+  {
+   "member": "bit46",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_A0047",
+   "name": ""
+  },
+  {
+   "member": "bit47",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_A0048",
+   "name": ""
+  },
+  {
+   "member": "bit48",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_A0049",
+   "name": ""
+  },
+  {
+   "member": "bit49",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_A0050",
+   "name": ""
+  },
+  {
+   "member": "bit50",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_A0051",
+   "name": ""
+  },
+  {
+   "member": "bit51",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_A0052",
+   "name": ""
+  },
+  {
+   "member": "bit52",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_A0053",
+   "name": ""
+  },
+  {
+   "member": "bit53",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_A0054",
+   "name": ""
+  },
+  {
+   "member": "bit54",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_A0055",
+   "name": ""
+  },
+  {
+   "member": "bit55",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_A0056",
+   "name": ""
+  },
+  {
+   "member": "bit56",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_A0057",
+   "name": ""
+  },
+  {
+   "member": "bit57",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_A0058",
+   "name": ""
+  },
+  {
+   "member": "bit58",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_A0059",
+   "name": ""
+  },
+  {
+   "member": "bit59",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_A0060",
+   "name": ""
+  },
+  {
+   "member": "bit60",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_A0061",
+   "name": ""
+  },
+  {
+   "member": "bit61",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_A0062",
+   "name": ""
+  },
+  {
+   "member": "bit62",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_A0063",
+   "name": ""
+  },
+  {
+   "member": "bit63",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_A0064",
+   "name": ""
+  },
+  {
+   "member": "bit64",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_A0065",
+   "name": ""
+  }
+ ],
+ "MDAlarmTypes": [
+  {
+   "member": "bit41",
+   "value": 42,
+   "key": "CommonLib_EmunDescription_M0041",
+   "name": ""
+  },
+  {
+   "member": "bit42",
+   "value": 43,
+   "key": "CommonLib_EmunDescription_M0042",
+   "name": ""
+  },
+  {
+   "member": "bit43",
+   "value": 44,
+   "key": "CommonLib_EmunDescription_M0043",
+   "name": ""
+  },
+  {
+   "member": "bit44",
+   "value": 45,
+   "key": "CommonLib_EmunDescription_M0044",
+   "name": ""
+  },
+  {
+   "member": "bit45",
+   "value": 46,
+   "key": "CommonLib_EmunDescription_M0045",
+   "name": "UDS配置告警"
+  },
+  {
+   "member": "bit46",
+   "value": 47,
+   "key": "CommonLib_EmunDescription_M0046",
+   "name": ""
+  },
+  {
+   "member": "bit47",
+   "value": 48,
+   "key": "CommonLib_EmunDescription_M0047",
+   "name": ""
+  },
+  {
+   "member": "bit48",
+   "value": 49,
+   "key": "CommonLib_EmunDescription_M0048",
+   "name": ""
+  },
+  {
+   "member": "bit49",
+   "value": 50,
+   "key": "CommonLib_EmunDescription_M0049",
+   "name": "膨胀力离线"
+  },
+  {
+   "member": "bit50",
+   "value": 51,
+   "key": "CommonLib_EmunDescription_M0050",
+   "name": ""
+  },
+  {
+   "member": "bit51",
+   "value": 52,
+   "key": "CommonLib_EmunDescription_M0051",
+   "name": ""
+  },
+  {
+   "member": "bit52",
+   "value": 53,
+   "key": "CommonLib_EmunDescription_M0052",
+   "name": ""
+  },
+  {
+   "member": "bit53",
+   "value": 54,
+   "key": "CommonLib_EmunDescription_M0053",
+   "name": ""
+  },
+  {
+   "member": "bit54",
+   "value": 55,
+   "key": "CommonLib_EmunDescription_M0054",
+   "name": ""
+  },
+  {
+   "member": "bit55",
+   "value": 56,
+   "key": "CommonLib_EmunDescription_M0055",
+   "name": ""
+  },
+  {
+   "member": "bit56",
+   "value": 57,
+   "key": "CommonLib_EmunDescription_M0056",
+   "name": ""
+  },
+  {
+   "member": "bit57",
+   "value": 58,
+   "key": "CommonLib_EmunDescription_M0057",
+   "name": ""
+  },
+  {
+   "member": "bit58",
+   "value": 59,
+   "key": "CommonLib_EmunDescription_M0058",
+   "name": ""
+  },
+  {
+   "member": "bit59",
+   "value": 60,
+   "key": "CommonLib_EmunDescription_M0059",
+   "name": "链波离线"
+  },
+  {
+   "member": "bit60",
+   "value": 61,
+   "key": "CommonLib_EmunDescription_M0060",
+   "name": ""
+  },
+  {
+   "member": "bit61",
+   "value": 62,
+   "key": "CommonLib_EmunDescription_M0061",
+   "name": ""
+  },
+  {
+   "member": "bit62",
+   "value": 63,
+   "key": "CommonLib_EmunDescription_M0062",
+   "name": ""
+  },
+  {
+   "member": "bit63",
+   "value": 64,
+   "key": "CommonLib_EmunDescription_M0063",
+   "name": "/放电净容量保护温箱离线链波频率超差链波幅值超差网络异常保护膨胀力离线保护儁bts_G"
+  }
+ ],
+ "ReturnCodeState": [],
+ "ParamSystemTypes": [
+  {
+   "member": "SystemParam",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "AuxParam",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "BmsParam",
+   "value": 2,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "CustomParam",
+   "value": 3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "UserParam",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "OtherDevParam",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "ValueParam",
+   "value": 6,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Pressure2",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Pressure3",
+   "value": 8,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Pressure",
+   "value": 9,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Vol",
+   "value": 10,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Temp",
+   "value": 11,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Expansion",
+   "value": 12,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Matrix",
+   "value": 13,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "Cylinder",
+   "value": 18,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "GeneralThridDev",
+   "value": 20,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "StanderThridDev",
+   "value": 21,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "ActionCode": [
+  {
+   "member": "Success",
+   "value": 0,
+   "key": "CommonLib_EmunDescription_00001",
+   "name": "操作成功！"
+  },
+  {
+   "member": "Not_Login",
+   "value": 1,
+   "key": "CommonLib_EmunDescription_00002",
+   "name": "用户未登录！"
+  },
+  {
+   "member": "Access_Refuse",
+   "value": 2,
+   "key": "CommonLib_EmunDescription_00003",
+   "name": "当前用户无操作权限！"
+  },
+  {
+   "member": "User_Not_Exist",
+   "value": 3,
+   "key": "CommonLib_EmunDescription_00004",
+   "name": "用户不存在！"
+  },
+  {
+   "member": "User_Is_Existed",
+   "value": 4,
+   "key": "CommonLib_EmunDescription_00005",
+   "name": "用户已存在！"
+  },
+  {
+   "member": "Device_Is_Existed",
+   "value": 5,
+   "key": "CommonLib_EmunDescription_00006",
+   "name": "设备地址或设备号已存在！"
+  },
+  {
+   "member": "Device_Not_Exist",
+   "value": 6,
+   "key": "CommonLib_EmunDescription_00007",
+   "name": "设备不存在！"
+  },
+  {
+   "member": "Device_Is_Failed",
+   "value": 7,
+   "key": "CommonLib_EmunDescription_00008",
+   "name": "设备连接失败！"
+  },
+  {
+   "member": "Device_Remove_Error",
+   "value": 8,
+   "key": "CommonLib_EmunDescription_00009",
+   "name": "删除设备失败！"
+  },
+  {
+   "member": "Invalid_Passowd",
+   "value": 9,
+   "key": "CommonLib_EmunDescription_00010",
+   "name": "用户密码错误！"
+  },
+  {
+   "member": "DB_Error",
+   "value": 10,
+   "key": "CommonLib_EmunDescription_00011",
+   "name": "内部通讯失败！"
+  },
+  {
+   "member": "File_Open_Error",
+   "value": 11,
+   "key": "CommonLib_EmunDescription_00012",
+   "name": "文件读取失败！"
+  },
+  {
+   "member": "Device_Not_Active",
+   "value": 12,
+   "key": "CommonLib_EmunDescription_00013",
+   "name": "设备离线！"
+  },
+  {
+   "member": "Exe_Not_Exist",
+   "value": 13,
+   "key": "CommonLib_EmunDescription_00014",
+   "name": "执行文件打开失败！"
+  },
+  {
+   "member": "Set_DevName_Fial",
+   "value": 14,
+   "key": "CommonLib_EmunDescription_00015",
+   "name": "设置设备号失败！"
+  },
+  {
+   "member": "Expoert_Fial",
+   "value": 15,
+   "key": "CommonLib_EmunDescription_00016",
+   "name": "导出失败！"
+  },
+  {
+   "member": "Chennel_Invalid",
+   "value": 16,
+   "key": "閫氶亾鏃犳晥锛�",
+   "name": ""
+  },
+  {
+   "member": "S999",
+   "value": 17,
+   "key": "CommonLib_EmunDescription_00053",
+   "name": "路径加BDA文件名称长度不能超过248个字符"
+  },
+  {
+   "member": "S0",
+   "value": 100,
+   "key": "CommonLib_EmunDescription_00017",
+   "name": "命令执行成功"
+  },
+  {
+   "member": "S1",
+   "value": 101,
+   "key": "CommonLib_EmunDescription_00018",
+   "name": "设备忙"
+  },
+  {
+   "member": "S2",
+   "value": 102,
+   "key": "CommonLib_EmunDescription_00019",
+   "name": "参数范围错误"
+  },
+  {
+   "member": "S3",
+   "value": 103,
+   "key": "CommonLib_EmunDescription_00020",
+   "name": "控制方式错误：请将中位机（监控屏）设置为远程模式"
+  },
+  {
+   "member": "S4",
+   "value": 104,
+   "key": "CommonLib_EmunDescription_00021",
+   "name": "工步文件错误"
+  },
+  {
+   "member": "S5",
+   "value": 105,
+   "key": "CommonLib_EmunDescription_00022",
+   "name": "流程控制错误：请尝试先执行停止工步后再启动"
+  },
+  {
+   "member": "S6",
+   "value": 106,
+   "key": "CommonLib_EmunDescription_00023",
+   "name": "通道并联错误"
+  },
+  {
+   "member": "S7",
+   "value": 107,
+   "key": "CommonLib_EmunDescription_00024",
+   "name": "解除并联错误"
+  },
+  {
+   "member": "S8",
+   "value": 108,
+   "key": "CommonLib_EmunDescription_00025",
+   "name": "辅助通道未开启"
+  },
+  {
+   "member": "S9",
+   "value": 109,
+   "key": "CommonLib_EmunDescription_00026",
+   "name": "中位机缓冲满"
+  },
+  {
+   "member": "S10",
+   "value": 110,
+   "key": "CommonLib_EmunDescription_00027",
+   "name": "DC通讯故障"
+  },
+  {
+   "member": "S11",
+   "value": 111,
+   "key": "CommonLib_EmunDescription_00028",
+   "name": "AC通讯故障"
+  },
+  {
+   "member": "S12",
+   "value": 112,
+   "key": "CommonLib_EmunDescription_00029",
+   "name": "DC故障"
+  },
+  {
+   "member": "S13",
+   "value": 113,
+   "key": "CommonLib_EmunDescription_00030",
+   "name": "AC故障"
+  },
+  {
+   "member": "S14",
+   "value": 114,
+   "key": "CommonLib_EmunDescription_00031",
+   "name": "FLASH写入错误"
+  },
+  {
+   "member": "S15",
+   "value": 115,
+   "key": "CommonLib_EmunDescription_00032",
+   "name": "通道号错误"
+  },
+  {
+   "member": "S16",
+   "value": 116,
+   "key": "CommonLib_EmunDescription_00033",
+   "name": "系统类型错误"
+  },
+  {
+   "member": "S17",
+   "value": 117,
+   "key": "CommonLib_EmunDescription_00034",
+   "name": "内部错误"
+  },
+  {
+   "member": "S18",
+   "value": 118,
+   "key": "CommonLib_EmunDescription_00035",
+   "name": "功能未支持"
+  },
+  {
+   "member": "S19",
+   "value": 119,
+   "key": "CommonLib_EmunDescription_00036",
+   "name": "无权限"
+  },
+  {
+   "member": "S20",
+   "value": 120,
+   "key": "CommonLib_EmunDescription_00037",
+   "name": "数据报文不连续"
+  },
+  {
+   "member": "S21",
+   "value": 121,
+   "key": "CommonLib_EmunDescription_00038",
+   "name": "设置成功需要重新连接设备"
+  },
+  {
+   "member": "S22",
+   "value": 122,
+   "key": "CommonLib_EmunDescription_00039",
+   "name": "设置失败"
+  },
+  {
+   "member": "S23",
+   "value": 123,
+   "key": "CommonLib_EmunDescription_00040",
+   "name": "文件校验失败"
+  },
+  {
+   "member": "S24",
+   "value": 124,
+   "key": "CommonLib_EmunDescription_00041",
+   "name": "DBC文件不匹配"
+  },
+  {
+   "member": "S25",
+   "value": 125,
+   "key": "CommonLib_EmunDescription_00042",
+   "name": "设备不匹配"
+  },
+  {
+   "member": "S26",
+   "value": 126,
+   "key": "CommonLib_EmunDescription_00043",
+   "name": "文件已存在"
+  },
+  {
+   "member": "S27",
+   "value": 127,
+   "key": "CommonLib_EmunDescription_00044",
+   "name": "系统已断电"
+  },
+  {
+   "member": "S28",
+   "value": 128,
+   "key": "CommonLib_EmunDescription_00045",
+   "name": "干接点断开"
+  },
+  {
+   "member": "S29",
+   "value": 129,
+   "key": "CommonLib_EmunDescription_00046",
+   "name": "SD卡不存在"
+  },
+  {
+   "member": "S30",
+   "value": 130,
+   "key": "CommonLib_EmunDescription_00047",
+   "name": "辅助通道未映射"
+  },
+  {
+   "member": "S31",
+   "value": 131,
+   "key": "CommonLib_EmunDescription_00048",
+   "name": "干接点故障"
+  },
+  {
+   "member": "S33",
+   "value": 133,
+   "key": "CommonLib_EmunDescription_00049",
+   "name": "存在通道未处于待机"
+  },
+  {
+   "member": "S34",
+   "value": 134,
+   "key": "CommonLib_EmunDescription_00050",
+   "name": "闲时记录功能未关闭"
+  },
+  {
+   "member": "S35",
+   "value": 135,
+   "key": "CommonLib_EmunDescription_00051",
+   "name": "历史数据传输未完成"
+  },
+  {
+   "member": "S36",
+   "value": 136,
+   "key": "CommonLib_EmunDescription_00052",
+   "name": "变量赋值错误"
+  },
+  {
+   "member": "S37",
+   "value": 137,
+   "key": "CommonLib_EmunDescription_00054",
+   "name": "矩阵错误"
+  },
+  {
+   "member": "S38",
+   "value": 138,
+   "key": "CommonLib_EmunDescription_00055",
+   "name": "干接点错误"
+  },
+  {
+   "member": "S39",
+   "value": 139,
+   "key": "CommonLib_EmunDescription_00056",
+   "name": "充入比保护错误"
+  },
+  {
+   "member": "S40",
+   "value": 140,
+   "key": "CommonLib_EmunDescription_00057",
+   "name": "拓展循环容量变化率错误"
+  },
+  {
+   "member": "S41",
+   "value": 141,
+   "key": "CommonLib_EmunDescription_00058",
+   "name": "拓展循环容量保持率错误"
+  },
+  {
+   "member": "S42",
+   "value": 142,
+   "key": "CommonLib_EmunDescription_00059",
+   "name": "转接板透传未使能"
+  },
+  {
+   "member": "S43",
+   "value": 143,
+   "key": "CommonLib_EmunDescription_00060",
+   "name": "通讯协议不匹配"
+  },
+  {
+   "member": "Null",
+   "value": 1000,
+   "key": "CommonLib_EmunDescription_01000",
+   "name": "错误的响应"
+  },
+  {
+   "member": "S1001",
+   "value": 1001,
+   "key": "CommonLib_EmunDescription_01001",
+   "name": "通信异常"
+  },
+  {
+   "member": "S1002",
+   "value": 1002,
+   "key": "CommonLib_EmunDescription_01002",
+   "name": "超时未响应"
+  },
+  {
+   "member": "Step_Exceed_ChanelRange",
+   "value": 1003,
+   "key": "璇ュ伐鑹鸿秴杩囪�惧�囬噺绋�",
+   "name": ""
+  },
+  {
+   "member": "S1004",
+   "value": 1004,
+   "key": "CommonLib_EmunDescription_01004",
+   "name": "中位机版本不支持单工步高级保护条件中单条件进行多次第三方联动的功能"
+  }
+ ],
+ "MsoTriState": [
+  {
+   "member": "msoTrue",
+   "value": -1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "msoFalse",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "msoCTrue",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "msoTriStateToggle",
+   "value": -3,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "msoTriStateMixed",
+   "value": -2,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "XlBordersIndex": [
+  {
+   "member": "xlInsideHorizontal",
+   "value": 12,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlInsideVertical",
+   "value": 11,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDiagonalDown",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDiagonalUp",
+   "value": 6,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlEdgeBottom",
+   "value": 9,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlEdgeLeft",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlEdgeRight",
+   "value": 10,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlEdgeTop",
+   "value": 8,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "XlHAlign": [
+  {
+   "member": "xlHAlignCenter",
+   "value": -4108,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignCenterAcrossSelection",
+   "value": 7,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignDistributed",
+   "value": -4117,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignFill",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignGeneral",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignJustify",
+   "value": -4130,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignLeft",
+   "value": -4131,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlHAlignRight",
+   "value": -4152,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "XlLineStyle": [
+  {
+   "member": "xlContinuous",
+   "value": 1,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDash",
+   "value": -4115,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDashDot",
+   "value": 4,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDashDotDot",
+   "value": 5,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDot",
+   "value": -4118,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlDouble",
+   "value": -4119,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlSlantDashDot",
+   "value": 13,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlLineStyleNone",
+   "value": -4142,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "XlRgbColor": [
+  {
+   "member": "rgbAliceBlue",
+   "value": 16775408,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbAntiqueWhite",
+   "value": 14150650,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbAqua",
+   "value": 16776960,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbAquamarine",
+   "value": 13959039,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbAzure",
+   "value": 16777200,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBeige",
+   "value": 14480885,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBisque",
+   "value": 12903679,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBlack",
+   "value": 0,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBlanchedAlmond",
+   "value": 13495295,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBlue",
+   "value": 16711680,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBlueViolet",
+   "value": 14822282,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBrown",
+   "value": 2763429,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbBurlyWood",
+   "value": 8894686,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbCadetBlue",
+   "value": 10526303,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbChartreuse",
+   "value": 65407,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbCoral",
+   "value": 5275647,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbCornflowerBlue",
+   "value": 15570276,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbCornsilk",
+   "value": 14481663,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbCrimson",
+   "value": 3937500,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkBlue",
+   "value": 9109504,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkCyan",
+   "value": 9145088,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkGoldenrod",
+   "value": 755384,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkGreen",
+   "value": 25600,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkGray",
+   "value": 11119017,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkGrey",
+   "value": 11119017,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkKhaki",
+   "value": 7059389,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkMagenta",
+   "value": 9109643,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkOliveGreen",
+   "value": 3107669,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkOrange",
+   "value": 36095,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkOrchid",
+   "value": 13382297,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkRed",
+   "value": 139,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkSalmon",
+   "value": 8034025,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkSeaGreen",
+   "value": 9419919,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkSlateBlue",
+   "value": 9125192,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkSlateGray",
+   "value": 5197615,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkSlateGrey",
+   "value": 5197615,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkTurquoise",
+   "value": 13749760,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDarkViolet",
+   "value": 13828244,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDeepPink",
+   "value": 9639167,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDeepSkyBlue",
+   "value": 16760576,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDimGray",
+   "value": 6908265,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDimGrey",
+   "value": 6908265,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbDodgerBlue",
+   "value": 16748574,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbFireBrick",
+   "value": 2237106,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbFloralWhite",
+   "value": 15792895,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbForestGreen",
+   "value": 2263842,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbFuchsia",
+   "value": 16711935,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGainsboro",
+   "value": 14474460,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGhostWhite",
+   "value": 16775416,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGold",
+   "value": 55295,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGoldenrod",
+   "value": 2139610,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGray",
+   "value": 8421504,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGreen",
+   "value": 32768,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGrey",
+   "value": 8421504,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbGreenYellow",
+   "value": 3145645,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbHoneydew",
+   "value": 15794160,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbHotPink",
+   "value": 11823615,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbIndianRed",
+   "value": 6053069,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbIndigo",
+   "value": 8519755,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbIvory",
+   "value": 15794175,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbKhaki",
+   "value": 9234160,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLavender",
+   "value": 16443110,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLavenderBlush",
+   "value": 16118015,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLawnGreen",
+   "value": 64636,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLemonChiffon",
+   "value": 13499135,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightBlue",
+   "value": 15128749,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightCoral",
+   "value": 8421616,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightCyan",
+   "value": 9145088,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightGoldenrodYellow",
+   "value": 13826810,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightGray",
+   "value": 13882323,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightGreen",
+   "value": 9498256,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightGrey",
+   "value": 13882323,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightPink",
+   "value": 12695295,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSalmon",
+   "value": 8036607,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSeaGreen",
+   "value": 11186720,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSkyBlue",
+   "value": 16436871,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSlateGray",
+   "value": 10061943,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSlateGrey",
+   "value": 10061943,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightSteelBlue",
+   "value": 14599344,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLightYellow",
+   "value": 14745599,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLime",
+   "value": 65280,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLimeGreen",
+   "value": 3329330,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbLinen",
+   "value": 15134970,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMaroon",
+   "value": 128,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumAquamarine",
+   "value": 11206502,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumBlue",
+   "value": 13434880,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumOrchid",
+   "value": 13850042,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumPurple",
+   "value": 14381203,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumSeaGreen",
+   "value": 7451452,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumSlateBlue",
+   "value": 15624315,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumSpringGreen",
+   "value": 10156544,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumTurquoise",
+   "value": 13422920,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMediumVioletRed",
+   "value": 8721863,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMidnightBlue",
+   "value": 7346457,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMintCream",
+   "value": 16449525,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMistyRose",
+   "value": 14804223,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbMoccasin",
+   "value": 11920639,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbNavajoWhite",
+   "value": 11394815,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbNavy",
+   "value": 8388608,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbNavyBlue",
+   "value": 8388608,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOldLace",
+   "value": 15136253,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOlive",
+   "value": 32896,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOliveDrab",
+   "value": 2330219,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOrange",
+   "value": 42495,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOrangeRed",
+   "value": 17919,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbOrchid",
+   "value": 14053594,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPaleGoldenrod",
+   "value": 7071982,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPaleGreen",
+   "value": 10025880,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPaleTurquoise",
+   "value": 15658671,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPaleVioletRed",
+   "value": 9662683,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPapayaWhip",
+   "value": 14020607,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPeachPuff",
+   "value": 12180223,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPeru",
+   "value": 4163021,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPink",
+   "value": 13353215,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPlum",
+   "value": 14524637,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPowderBlue",
+   "value": 15130800,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbPurple",
+   "value": 8388736,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbRed",
+   "value": 255,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbRosyBrown",
+   "value": 9408444,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbRoyalBlue",
+   "value": 14772545,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSalmon",
+   "value": 7504122,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSandyBrown",
+   "value": 6333684,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSeaGreen",
+   "value": 5737262,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSeashell",
+   "value": 15660543,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSienna",
+   "value": 2970272,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSilver",
+   "value": 12632256,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSkyBlue",
+   "value": 15453831,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSlateBlue",
+   "value": 13458026,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSlateGray",
+   "value": 9470064,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSlateGrey",
+   "value": 9470064,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSnow",
+   "value": 16448255,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSpringGreen",
+   "value": 8388352,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbSteelBlue",
+   "value": 11829830,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbTan",
+   "value": 9221330,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbTeal",
+   "value": 8421376,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbThistle",
+   "value": 14204888,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbTomato",
+   "value": 4678655,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbTurquoise",
+   "value": 13688896,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbYellow",
+   "value": 65535,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbYellowGreen",
+   "value": 3329434,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbViolet",
+   "value": 15631086,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbWheat",
+   "value": 11788021,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbWhite",
+   "value": 16777215,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "rgbWhiteSmoke",
+   "value": 16119285,
+   "key": null,
+   "name": ""
+  }
+ ],
+ "XlVAlign": [
+  {
+   "member": "xlVAlignBottom",
+   "value": -4107,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlVAlignCenter",
+   "value": -4108,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlVAlignDistributed",
+   "value": -4117,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlVAlignJustify",
+   "value": -4130,
+   "key": null,
+   "name": ""
+  },
+  {
+   "member": "xlVAlignTop",
+   "value": -4160,
+   "key": null,
+   "name": ""
+  }
+ ]
+}

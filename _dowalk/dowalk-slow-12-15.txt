@@ -1,0 +1,11 @@
+﻿PCI-1734 Ports=4 DO=32 range 12..15 ms=10000
+ALL ZERO (safe).
+>>> DO12 (port 1 bit 4) = ON  [Success]  @ 09:39:05
+    DO12 = OFF [Success]  @ 09:39:15
+>>> DO13 (port 1 bit 5) = ON  [Success]  @ 09:39:15
+    DO13 = OFF [Success]  @ 09:39:25
+>>> DO14 (port 1 bit 6) = ON  [Success]  @ 09:39:26
+    DO14 = OFF [Success]  @ 09:39:36
+>>> DO15 (port 1 bit 7) = ON  [Success]  @ 09:39:36
+    DO15 = OFF [Success]  @ 09:39:46
+DONE. ALL ZERO.

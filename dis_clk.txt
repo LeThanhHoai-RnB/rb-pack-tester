@@ -1,0 +1,97 @@
+﻿
+C:\Users\h\Desktop\A9-KHAO-SAT-TONG-HOP\controller-full\lib\firmware\CH-D7_CM4.elf:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+100009e8 <SystemClock_Config>:
+100009e8:	b500      	push	{lr}
+100009ea:	b0d3      	sub	sp, #332	@ 0x14c
+100009ec:	f44f 728a 	mov.w	r2, #276	@ 0x114
+100009f0:	2100      	movs	r1, #0
+100009f2:	a80d      	add	r0, sp, #52	@ 0x34
+100009f4:	f009 f8d2 	bl	10009b9c <memset>
+100009f8:	2230      	movs	r2, #48	@ 0x30
+100009fa:	2100      	movs	r1, #0
+100009fc:	a801      	add	r0, sp, #4
+100009fe:	f009 f8cd 	bl	10009b9c <memset>
+10000a02:	f004 fcc9 	bl	10005398 <HAL_PWR_EnableBkUpAccess>
+10000a06:	f04f 42a0 	mov.w	r2, #1342177280	@ 0x50000000
+10000a0a:	2101      	movs	r1, #1
+10000a0c:	f8d2 3140 	ldr.w	r3, [r2, #320]	@ 0x140
+10000a10:	f023 0330 	bic.w	r3, r3, #48	@ 0x30
+10000a14:	f043 0320 	orr.w	r3, r3, #32
+10000a18:	f8c2 3140 	str.w	r3, [r2, #320]	@ 0x140
+10000a1c:	2202      	movs	r2, #2
+10000a1e:	e9cd 2125 	strd	r2, r1, [sp, #148]	@ 0x94
+10000a22:	e9cd 2134 	strd	r2, r1, [sp, #208]	@ 0xd0
+10000a26:	e9cd 110f 	strd	r1, r1, [sp, #60]	@ 0x3c
+10000a2a:	9144      	str	r1, [sp, #272]	@ 0x110
+10000a2c:	2164      	movs	r1, #100	@ 0x64
+10000a2e:	9146      	str	r1, [sp, #280]	@ 0x118
+10000a30:	2103      	movs	r1, #3
+10000a32:	9129      	str	r1, [sp, #164]	@ 0xa4
+10000a34:	9138      	str	r1, [sp, #224]	@ 0xe0
+10000a36:	2106      	movs	r1, #6
+10000a38:	9139      	str	r1, [sp, #228]	@ 0xe4
+10000a3a:	9145      	str	r1, [sp, #276]	@ 0x114
+10000a3c:	f44f 7180 	mov.w	r1, #256	@ 0x100
+10000a40:	910e      	str	r1, [sp, #56]	@ 0x38
+10000a42:	2110      	movs	r1, #16
+10000a44:	2007      	movs	r0, #7
+10000a46:	9111      	str	r1, [sp, #68]	@ 0x44
+10000a48:	2142      	movs	r1, #66	@ 0x42
+10000a4a:	2300      	movs	r3, #0
+10000a4c:	e9cd 222a 	strd	r2, r2, [sp, #168]	@ 0xa8
+10000a50:	900d      	str	r0, [sp, #52]	@ 0x34
+10000a52:	9227      	str	r2, [sp, #156]	@ 0x9c
+10000a54:	923a      	str	r2, [sp, #232]	@ 0xe8
+10000a56:	9243      	str	r2, [sp, #268]	@ 0x10c
+10000a58:	9128      	str	r1, [sp, #160]	@ 0xa0
+10000a5a:	2204      	movs	r2, #4
+10000a5c:	2168      	movs	r1, #104	@ 0x68
+10000a5e:	a80d      	add	r0, sp, #52	@ 0x34
+10000a60:	e9cd 332d 	strd	r3, r3, [sp, #180]	@ 0xb4
+10000a64:	e9cd 333b 	strd	r3, r3, [sp, #236]	@ 0xec
+10000a68:	9312      	str	r3, [sp, #72]	@ 0x48
+10000a6a:	9316      	str	r3, [sp, #88]	@ 0x58
+10000a6c:	933d      	str	r3, [sp, #244]	@ 0xf4
+10000a6e:	9236      	str	r2, [sp, #216]	@ 0xd8
+10000a70:	9137      	str	r1, [sp, #220]	@ 0xdc
+10000a72:	e9cd 2247 	strd	r2, r2, [sp, #284]	@ 0x11c
+10000a76:	e9cd 2349 	strd	r2, r3, [sp, #292]	@ 0x124
+10000a7a:	e9cd 334b 	strd	r3, r3, [sp, #300]	@ 0x12c
+10000a7e:	f004 ffa9 	bl	100059d4 <HAL_RCC_OscConfig>
+10000a82:	b9d8      	cbnz	r0, 10000abc <SystemClock_Config+0xd4>
+10000a84:	20fe      	movs	r0, #254	@ 0xfe
+10000a86:	9001      	str	r0, [sp, #4]
+10000a88:	2003      	movs	r0, #3
+10000a8a:	2301      	movs	r3, #1
+10000a8c:	2202      	movs	r2, #2
+10000a8e:	2100      	movs	r1, #0
+10000a90:	9006      	str	r0, [sp, #24]
+10000a92:	a801      	add	r0, sp, #4
+10000a94:	e9cd 2104 	strd	r2, r1, [sp, #16]
+10000a98:	e9cd 1307 	strd	r1, r3, [sp, #28]
+10000a9c:	e9cd 2309 	strd	r2, r3, [sp, #36]	@ 0x24
+10000aa0:	e9cd 330b 	strd	r3, r3, [sp, #44]	@ 0x2c
+10000aa4:	f005 fa28 	bl	10005ef8 <HAL_RCC_ClockConfig>
+10000aa8:	b978      	cbnz	r0, 10000aca <SystemClock_Config+0xe2>
+10000aaa:	f04f 42a0 	mov.w	r2, #1342177280	@ 0x50000000
+10000aae:	6c53      	ldr	r3, [r2, #68]	@ 0x44
+10000ab0:	f023 033f 	bic.w	r3, r3, #63	@ 0x3f
+10000ab4:	6453      	str	r3, [r2, #68]	@ 0x44
+10000ab6:	b053      	add	sp, #332	@ 0x14c
+10000ab8:	f85d fb04 	ldr.w	pc, [sp], #4
+10000abc:	4906      	ldr	r1, [pc, #24]	@ (10000ad8 <SystemClock_Config+0xf0>)
+10000abe:	4807      	ldr	r0, [pc, #28]	@ (10000adc <SystemClock_Config+0xf4>)
+10000ac0:	f44f 629f 	mov.w	r2, #1272	@ 0x4f8
+10000ac4:	f009 fc56 	bl	1000a374 <iprintf>
+10000ac8:	e7dc      	b.n	10000a84 <SystemClock_Config+0x9c>
+10000aca:	4903      	ldr	r1, [pc, #12]	@ (10000ad8 <SystemClock_Config+0xf0>)
+10000acc:	4803      	ldr	r0, [pc, #12]	@ (10000adc <SystemClock_Config+0xf4>)
+10000ace:	f240 520a 	movw	r2, #1290	@ 0x50a
+10000ad2:	f009 fc4f 	bl	1000a374 <iprintf>
+10000ad6:	e7e8      	b.n	10000aaa <SystemClock_Config+0xc2>
+10000ad8:	1000aec0 	.word	0x1000aec0
+10000adc:	1000aedc 	.word	0x1000aedc

@@ -1,0 +1,2571 @@
+﻿==================== addBtStep (Cutoff convert) [0x6055c-0x613a4] ====================
+
+controller-full\lib\libmodbus.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+0006055c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE>:
+   6055c:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+   60560:	ed2d 8b02 	vpush	{d8}
+   60564:	b0ab      	sub	sp, #172	@ 0xac
+   60566:	2900      	cmp	r1, #0
+   60568:	f000 8606 	beq.w	61178 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc1c>
+   6056c:	f649 53ca 	movw	r3, #40394	@ 0x9dca
+   60570:	4682      	mov	sl, r0
+   60572:	5cc3      	ldrb	r3, [r0, r3]
+   60574:	460d      	mov	r5, r1
+   60576:	2b01      	cmp	r3, #1
+   60578:	f24a 032c 	movw	r3, #41004	@ 0xa02c
+   6057c:	58c3      	ldr	r3, [r0, r3]
+   6057e:	f000 832d 	beq.w	60bdc <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x680>
+   60582:	2b01      	cmp	r3, #1
+   60584:	f040 852f 	bne.w	60fe6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa8a>
+   60588:	f24a 0334 	movw	r3, #41012	@ 0xa034
+   6058c:	f85a 3003 	ldr.w	r3, [sl, r3]
+   60590:	3b01      	subs	r3, #1
+   60592:	2b01      	cmp	r3, #1
+   60594:	f240 832e 	bls.w	60bf4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x698>
+   60598:	f24a 0330 	movw	r3, #41008	@ 0xa030
+   6059c:	f81a b003 	ldrb.w	fp, [sl, r3]
+   605a0:	f1bb 0f00 	cmp.w	fp, #0
+   605a4:	f000 8522 	beq.w	60fec <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa90>
+   605a8:	2300      	movs	r3, #0
+   605aa:	2208      	movs	r2, #8
+   605ac:	2115      	movs	r1, #21
+   605ae:	4628      	mov	r0, r5
+   605b0:	f7ca ecc4 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   605b4:	2300      	movs	r3, #0
+   605b6:	2208      	movs	r2, #8
+   605b8:	2119      	movs	r1, #25
+   605ba:	4628      	mov	r0, r5
+   605bc:	eefc 7bc0 	vcvt.u32.f64	s15, d0
+   605c0:	edcd 7a1d 	vstr	s15, [sp, #116]	@ 0x74
+   605c4:	f89d 4074 	ldrb.w	r4, [sp, #116]	@ 0x74
+   605c8:	f7ca ecb8 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   605cc:	2c02      	cmp	r4, #2
+   605ce:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   605d2:	ee10 3a10 	vmov	r3, s0
+   605d6:	b29a      	uxth	r2, r3
+   605d8:	9224      	str	r2, [sp, #144]	@ 0x90
+   605da:	f200 83eb 	bhi.w	60db4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x858>
+   605de:	f649 53ca 	movw	r3, #40394	@ 0x9dca
+   605e2:	f81a 3003 	ldrb.w	r3, [sl, r3]
+   605e6:	42a3      	cmp	r3, r4
+   605e8:	f040 83e4 	bne.w	60db4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x858>
+   605ec:	1e53      	subs	r3, r2, #1
+   605ee:	4614      	mov	r4, r2
+   605f0:	2b01      	cmp	r3, #1
+   605f2:	f200 83df 	bhi.w	60db4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x858>
+   605f6:	2300      	movs	r3, #0
+   605f8:	2208      	movs	r2, #8
+   605fa:	2117      	movs	r1, #23
+   605fc:	4628      	mov	r0, r5
+   605fe:	f7ca ec9e 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60602:	2336      	movs	r3, #54	@ 0x36
+   60604:	fb03 f304 	mul.w	r3, r3, r4
+   60608:	f8df 2b8c 	ldr.w	r2, [pc, #2956]	@ 61198 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc3c>
+   6060c:	241b      	movs	r4, #27
+   6060e:	f44f 5134 	mov.w	r1, #11520	@ 0x2d00
+   60612:	447a      	add	r2, pc
+   60614:	f2c0 1131 	movt	r1, #305	@ 0x131
+   60618:	3220      	adds	r2, #32
+   6061a:	331b      	adds	r3, #27
+   6061c:	9225      	str	r2, [sp, #148]	@ 0x94
+   6061e:	f44f 6210 	mov.w	r2, #2304	@ 0x900
+   60622:	931f      	str	r3, [sp, #124]	@ 0x7c
+   60624:	f2c0 023d 	movt	r2, #61	@ 0x3d
+   60628:	f44f 43a2 	mov.w	r3, #20736	@ 0x5100
+   6062c:	9223      	str	r2, [sp, #140]	@ 0x8c
+   6062e:	f2c0 2325 	movt	r3, #549	@ 0x225
+   60632:	9122      	str	r1, [sp, #136]	@ 0x88
+   60634:	9321      	str	r3, [sp, #132]	@ 0x84
+   60636:	eeb0 8b40 	vmov.f64	d8, d0
+   6063a:	4650      	mov	r0, sl
+   6063c:	f7c9 e8b2 	blx	297a4 <_ZN6modbus9BtProcess16createBtStepItemEv@plt>
+   60640:	f640 0248 	movw	r2, #2120	@ 0x848
+   60644:	2100      	movs	r1, #0
+   60646:	9027      	str	r0, [sp, #156]	@ 0x9c
+   60648:	f7c7 ef3c 	blx	284c4 <memset@plt+0x4>
+   6064c:	2300      	movs	r3, #0
+   6064e:	2208      	movs	r2, #8
+   60650:	4621      	mov	r1, r4
+   60652:	4628      	mov	r0, r5
+   60654:	f7ca ec72 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60658:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   6065c:	ee10 3a10 	vmov	r3, s0
+   60660:	b29e      	uxth	r6, r3
+   60662:	2e00      	cmp	r6, #0
+   60664:	f000 8396 	beq.w	60d94 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x838>
+   60668:	2e01      	cmp	r6, #1
+   6066a:	f000 8298 	beq.w	60b9e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x642>
+   6066e:	f64a 3330 	movw	r3, #43824	@ 0xab30
+   60672:	f64a 3720 	movw	r7, #43808	@ 0xab20
+   60676:	eb0a 0203 	add.w	r2, sl, r3
+   6067a:	eb0a 0907 	add.w	r9, sl, r7
+   6067e:	f85a 0003 	ldr.w	r0, [sl, r3]
+   60682:	68d1      	ldr	r1, [r2, #12]
+   60684:	f8d9 300c 	ldr.w	r3, [r9, #12]
+   60688:	9220      	str	r2, [sp, #128]	@ 0x80
+   6068a:	1ac9      	subs	r1, r1, r3
+   6068c:	6852      	ldr	r2, [r2, #4]
+   6068e:	f85a 3007 	ldr.w	r3, [sl, r7]
+   60692:	1a80      	subs	r0, r0, r2
+   60694:	f8d9 7008 	ldr.w	r7, [r9, #8]
+   60698:	1089      	asrs	r1, r1, #2
+   6069a:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   6069c:	3901      	subs	r1, #1
+   6069e:	1aff      	subs	r7, r7, r3
+   606a0:	1080      	asrs	r0, r0, #2
+   606a2:	eb00 13c1 	add.w	r3, r0, r1, lsl #7
+   606a6:	8016      	strh	r6, [r2, #0]
+   606a8:	eb03 03a7 	add.w	r3, r3, r7, asr #2
+   606ac:	429e      	cmp	r6, r3
+   606ae:	f240 8363 	bls.w	60d78 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x81c>
+   606b2:	2300      	movs	r3, #0
+   606b4:	1ca1      	adds	r1, r4, #2
+   606b6:	2208      	movs	r2, #8
+   606b8:	4628      	mov	r0, r5
+   606ba:	f7ca ec40 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   606be:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   606c2:	ee10 3a10 	vmov	r3, s0
+   606c6:	fa1f f883 	uxth.w	r8, r3
+   606ca:	f1b8 0f05 	cmp.w	r8, #5
+   606ce:	d907      	bls.n	606e0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x184>
+   606d0:	f1a8 030b 	sub.w	r3, r8, #11
+   606d4:	f1b8 0ff0 	cmp.w	r8, #240	@ 0xf0
+   606d8:	bf18      	it	ne
+   606da:	2b03      	cmpne	r3, #3
+   606dc:	f200 8464 	bhi.w	60fa8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa4c>
+   606e0:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   606e2:	2300      	movs	r3, #0
+   606e4:	1d21      	adds	r1, r4, #4
+   606e6:	2202      	movs	r2, #2
+   606e8:	4628      	mov	r0, r5
+   606ea:	f8a6 8002 	strh.w	r8, [r6, #2]
+   606ee:	f649 5690 	movw	r6, #40336	@ 0x9d90
+   606f2:	f7ca ec24 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   606f6:	f85a 3006 	ldr.w	r3, [sl, r6]
+   606fa:	eefd 7bc0 	vcvt.s32.f64	s15, d0
+   606fe:	ee17 7a90 	vmov	r7, s15
+   60702:	2b00      	cmp	r3, #0
+   60704:	f040 8186 	bne.w	60a14 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4b8>
+   60708:	f507 2343 	add.w	r3, r7, #798720	@ 0xc3000
+   6070c:	f44f 42d4 	mov.w	r2, #27136	@ 0x6a00
+   60710:	f503 63a0 	add.w	r3, r3, #1280	@ 0x500
+   60714:	f2c0 0218 	movt	r2, #24
+   60718:	4293      	cmp	r3, r2
+   6071a:	f200 8189 	bhi.w	60a30 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4d4>
+   6071e:	9827      	ldr	r0, [sp, #156]	@ 0x9c
+   60720:	2300      	movs	r3, #0
+   60722:	f104 0108 	add.w	r1, r4, #8
+   60726:	2202      	movs	r2, #2
+   60728:	6107      	str	r7, [r0, #16]
+   6072a:	4628      	mov	r0, r5
+   6072c:	f7ca ec06 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60730:	f85a 3006 	ldr.w	r3, [sl, r6]
+   60734:	2b02      	cmp	r3, #2
+   60736:	eefd 7bc0 	vcvt.s32.f64	s15, d0
+   6073a:	ee17 7a90 	vmov	r7, s15
+   6073e:	d10a      	bne.n	60756 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x1fa>
+   60740:	f507 23c3 	add.w	r3, r7, #399360	@ 0x61800
+   60744:	f44f 5254 	mov.w	r2, #13568	@ 0x3500
+   60748:	f503 7320 	add.w	r3, r3, #640	@ 0x280
+   6074c:	f2c0 020c 	movt	r2, #12
+   60750:	4293      	cmp	r3, r2
+   60752:	f200 8406 	bhi.w	60f62 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa06>
+   60756:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   60758:	f104 010c 	add.w	r1, r4, #12
+   6075c:	2300      	movs	r3, #0
+   6075e:	2202      	movs	r2, #2
+   60760:	4628      	mov	r0, r5
+   60762:	6337      	str	r7, [r6, #48]	@ 0x30
+   60764:	f7ca ebea 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60768:	f104 0110 	add.w	r1, r4, #16
+   6076c:	2300      	movs	r3, #0
+   6076e:	2208      	movs	r2, #8
+   60770:	4628      	mov	r0, r5
+   60772:	eefd 7bc0 	vcvt.s32.f64	s15, d0
+   60776:	ee17 6a90 	vmov	r6, s15
+   6077a:	f7ca ebe0 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   6077e:	2300      	movs	r3, #0
+   60780:	4628      	mov	r0, r5
+   60782:	f104 0112 	add.w	r1, r4, #18
+   60786:	2208      	movs	r2, #8
+   60788:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   6078c:	ee10 7a10 	vmov	r7, s0
+   60790:	f7ca ebd4 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60794:	f1b8 0ff0 	cmp.w	r8, #240	@ 0xf0
+   60798:	b2bf      	uxth	r7, r7
+   6079a:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   6079e:	ee10 3a10 	vmov	r3, s0
+   607a2:	b298      	uxth	r0, r3
+   607a4:	d018      	beq.n	607d8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x27c>
+   607a6:	2e00      	cmp	r6, #0
+   607a8:	bfd8      	it	le
+   607aa:	2f00      	cmple	r7, #0
+   607ac:	f040 8150 	bne.w	60a50 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4f4>
+   607b0:	2800      	cmp	r0, #0
+   607b2:	f000 8154 	beq.w	60a5e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x502>
+   607b6:	f5b0 7f7a 	cmp.w	r0, #1000	@ 0x3e8
+   607ba:	f200 8150 	bhi.w	60a5e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x502>
+   607be:	f649 5394 	movw	r3, #40340	@ 0x9d94
+   607c2:	f85a 3003 	ldr.w	r3, [sl, r3]
+   607c6:	2b04      	cmp	r3, #4
+   607c8:	dd06      	ble.n	607d8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x27c>
+   607ca:	230a      	movs	r3, #10
+   607cc:	fb03 f306 	mul.w	r3, r3, r6
+   607d0:	f5b3 7f7a 	cmp.w	r3, #1000	@ 0x3e8
+   607d4:	f2c0 8143 	blt.w	60a5e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x502>
+   607d8:	f8dd c09c 	ldr.w	ip, [sp, #156]	@ 0x9c
+   607dc:	2300      	movs	r3, #0
+   607de:	f104 0114 	add.w	r1, r4, #20
+   607e2:	2208      	movs	r2, #8
+   607e4:	e9cc 6710 	strd	r6, r7, [ip, #64]	@ 0x40
+   607e8:	f8cc 0048 	str.w	r0, [ip, #72]	@ 0x48
+   607ec:	4628      	mov	r0, r5
+   607ee:	f7ca eba6 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   607f2:	eefc 7bc0 	vcvt.u32.f64	s15, d0
+   607f6:	ee17 3a90 	vmov	r3, s15
+   607fa:	b29e      	uxth	r6, r3
+   607fc:	2e3f      	cmp	r6, #63	@ 0x3f
+   607fe:	f200 82dc 	bhi.w	60dba <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x85e>
+   60802:	9827      	ldr	r0, [sp, #156]	@ 0x9c
+   60804:	f104 0116 	add.w	r1, r4, #22
+   60808:	2300      	movs	r3, #0
+   6080a:	2204      	movs	r2, #4
+   6080c:	f8a0 604c 	strh.w	r6, [r0, #76]	@ 0x4c
+   60810:	4628      	mov	r0, r5
+   60812:	f7ca eb94 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60816:	eefc 7bc0 	vcvt.u32.f64	s15, d0
+   6081a:	edcd 7a1d 	vstr	s15, [sp, #116]	@ 0x74
+   6081e:	f89d 6074 	ldrb.w	r6, [sp, #116]	@ 0x74
+   60822:	2e01      	cmp	r6, #1
+   60824:	f200 8298 	bhi.w	60d58 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7fc>
+   60828:	9827      	ldr	r0, [sp, #156]	@ 0x9c
+   6082a:	2300      	movs	r3, #0
+   6082c:	f104 0117 	add.w	r1, r4, #23
+   60830:	2204      	movs	r2, #4
+   60832:	f880 604e 	strb.w	r6, [r0, #78]	@ 0x4e
+   60836:	4628      	mov	r0, r5
+   60838:	f7ca eb80 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   6083c:	f649 53ca 	movw	r3, #40394	@ 0x9dca
+   60840:	f81a 3003 	ldrb.w	r3, [sl, r3]
+   60844:	eefc 7bc0 	vcvt.u32.f64	s15, d0
+   60848:	ee17 6a90 	vmov	r6, s15
+   6084c:	f016 06ff 	ands.w	r6, r6, #255	@ 0xff
+   60850:	bf0c      	ite	eq
+   60852:	2001      	moveq	r0, #1
+   60854:	2000      	movne	r0, #0
+   60856:	2b01      	cmp	r3, #1
+   60858:	bf0c      	ite	eq
+   6085a:	2000      	moveq	r0, #0
+   6085c:	f000 0001 	andne.w	r0, r0, #1
+   60860:	2800      	cmp	r0, #0
+   60862:	f040 8279 	bne.w	60d58 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7fc>
+   60866:	f8dd e09c 	ldr.w	lr, [sp, #156]	@ 0x9c
+   6086a:	4607      	mov	r7, r0
+   6086c:	4603      	mov	r3, r0
+   6086e:	2101      	movs	r1, #1
+   60870:	e9cd 001d 	strd	r0, r0, [sp, #116]	@ 0x74
+   60874:	f8ce 6050 	str.w	r6, [lr, #80]	@ 0x50
+   60878:	e002      	b.n	60880 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x324>
+   6087a:	2b1f      	cmp	r3, #31
+   6087c:	d016      	beq.n	608ac <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x350>
+   6087e:	3301      	adds	r3, #1
+   60880:	fa01 f203 	lsl.w	r2, r1, r3
+   60884:	43b2      	bics	r2, r6
+   60886:	d1f8      	bne.n	6087a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x31e>
+   60888:	2b04      	cmp	r3, #4
+   6088a:	d008      	beq.n	6089e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x342>
+   6088c:	2b05      	cmp	r3, #5
+   6088e:	d008      	beq.n	608a2 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x346>
+   60890:	2b06      	cmp	r3, #6
+   60892:	d008      	beq.n	608a6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x34a>
+   60894:	2b07      	cmp	r3, #7
+   60896:	d1f0      	bne.n	6087a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x31e>
+   60898:	f8cd b074 	str.w	fp, [sp, #116]	@ 0x74
+   6089c:	e7ef      	b.n	6087e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x322>
+   6089e:	4658      	mov	r0, fp
+   608a0:	e7ed      	b.n	6087e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x322>
+   608a2:	465f      	mov	r7, fp
+   608a4:	e7eb      	b.n	6087e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x322>
+   608a6:	f8cd b078 	str.w	fp, [sp, #120]	@ 0x78
+   608aa:	e7e8      	b.n	6087e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x322>
+   608ac:	9b1d      	ldr	r3, [sp, #116]	@ 0x74
+   608ae:	4303      	orrs	r3, r0
+   608b0:	d006      	beq.n	608c0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x364>
+   608b2:	f642 1358 	movw	r3, #10584	@ 0x2958
+   608b6:	f85a 3003 	ldr.w	r3, [sl, r3]
+   608ba:	2b00      	cmp	r3, #0
+   608bc:	f000 8361 	beq.w	60f82 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa26>
+   608c0:	f1b8 0ff0 	cmp.w	r8, #240	@ 0xf0
+   608c4:	f04f 0300 	mov.w	r3, #0
+   608c8:	f000 80de 	beq.w	60a88 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x52c>
+   608cc:	f104 0118 	add.w	r1, r4, #24
+   608d0:	2202      	movs	r2, #2
+   608d2:	4628      	mov	r0, r5
+   608d4:	f7ca eb32 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   608d8:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   608da:	2300      	movs	r3, #0
+   608dc:	f104 011c 	add.w	r1, r4, #28
+   608e0:	2202      	movs	r2, #2
+   608e2:	4628      	mov	r0, r5
+   608e4:	65f3      	str	r3, [r6, #92]	@ 0x5c
+   608e6:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   608ea:	ed86 0a16 	vstr	s0, [r6, #88]	@ 0x58
+   608ee:	f7ca eb26 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   608f2:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   608f4:	f104 0120 	add.w	r1, r4, #32
+   608f8:	2300      	movs	r3, #0
+   608fa:	2202      	movs	r2, #2
+   608fc:	4628      	mov	r0, r5
+   608fe:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   60902:	eeb8 0bc0 	vcvt.f64.s32	d0, s0
+   60906:	ed86 0b18 	vstr	d0, [r6, #96]	@ 0x60
+   6090a:	f7ca eb18 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   6090e:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   60910:	f104 0124 	add.w	r1, r4, #36	@ 0x24
+   60914:	2300      	movs	r3, #0
+   60916:	2202      	movs	r2, #2
+   60918:	4628      	mov	r0, r5
+   6091a:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   6091e:	eeb8 0bc0 	vcvt.f64.s32	d0, s0
+   60922:	ed86 0b1a 	vstr	d0, [r6, #104]	@ 0x68
+   60926:	f7ca eb0a 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   6092a:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   6092c:	2300      	movs	r3, #0
+   6092e:	f104 0128 	add.w	r1, r4, #40	@ 0x28
+   60932:	461a      	mov	r2, r3
+   60934:	4628      	mov	r0, r5
+   60936:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   6093a:	ee10 ca10 	vmov	ip, s0
+   6093e:	ee80 cb10 	vdup.32	d0, ip
+   60942:	efa0 0090 	vshr.s64	d0, d0, #32
+   60946:	ed86 0b1c 	vstr	d0, [r6, #112]	@ 0x70
+   6094a:	f7ca eaf8 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   6094e:	9b27      	ldr	r3, [sp, #156]	@ 0x9c
+   60950:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   60954:	ee10 2a10 	vmov	r2, s0
+   60958:	f8a3 2078 	strh.w	r2, [r3, #120]	@ 0x78
+   6095c:	2f00      	cmp	r7, #0
+   6095e:	f040 814c 	bne.w	60bfa <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x69e>
+   60962:	9b1e      	ldr	r3, [sp, #120]	@ 0x78
+   60964:	2b00      	cmp	r3, #0
+   60966:	f040 811e 	bne.w	60ba6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x64a>
+   6096a:	2300      	movs	r3, #0
+   6096c:	f104 0134 	add.w	r1, r4, #52	@ 0x34
+   60970:	461a      	mov	r2, r3
+   60972:	4628      	mov	r0, r5
+   60974:	f7ca eae2 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60978:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   6097a:	991d      	ldr	r1, [sp, #116]	@ 0x74
+   6097c:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   60980:	ee10 3a10 	vmov	r3, s0
+   60984:	b21b      	sxth	r3, r3
+   60986:	f8a2 308c 	strh.w	r3, [r2, #140]	@ 0x8c
+   6098a:	b1a9      	cbz	r1, 609b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x45c>
+   6098c:	f64a 21b4 	movw	r1, #43700	@ 0xaab4
+   60990:	f06f 4000 	mvn.w	r0, #2147483648	@ 0x80000000
+   60994:	f85a 1001 	ldr.w	r1, [sl, r1]
+   60998:	4281      	cmp	r1, r0
+   6099a:	d002      	beq.n	609a2 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x446>
+   6099c:	4299      	cmp	r1, r3
+   6099e:	f340 8336 	ble.w	6100e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xab2>
+   609a2:	f64a 21b8 	movw	r1, #43704	@ 0xaab8
+   609a6:	f06f 4000 	mvn.w	r0, #2147483648	@ 0x80000000
+   609aa:	f85a 1001 	ldr.w	r1, [sl, r1]
+   609ae:	4281      	cmp	r1, r0
+   609b0:	d002      	beq.n	609b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x45c>
+   609b2:	4299      	cmp	r1, r3
+   609b4:	f280 834e 	bge.w	61054 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xaf8>
+   609b8:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   609bc:	3018      	adds	r0, #24
+   609be:	6a02      	ldr	r2, [r0, #32]
+   609c0:	6983      	ldr	r3, [r0, #24]
+   609c2:	3a04      	subs	r2, #4
+   609c4:	4293      	cmp	r3, r2
+   609c6:	f000 8105 	beq.w	60bd4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x678>
+   609ca:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   609cc:	f843 2b04 	str.w	r2, [r3], #4
+   609d0:	6183      	str	r3, [r0, #24]
+   609d2:	f649 53ac 	movw	r3, #40364	@ 0x9dac
+   609d6:	f81a 3003 	ldrb.w	r3, [sl, r3]
+   609da:	2b00      	cmp	r3, #0
+   609dc:	f040 8090 	bne.w	60b00 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x5a4>
+   609e0:	9b1f      	ldr	r3, [sp, #124]	@ 0x7c
+   609e2:	3436      	adds	r4, #54	@ 0x36
+   609e4:	42a3      	cmp	r3, r4
+   609e6:	f47f ae28 	bne.w	6063a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xde>
+   609ea:	eebc 8bc8 	vcvt.u32.f64	s16, d8
+   609ee:	f24a 2218 	movw	r2, #41496	@ 0xa218
+   609f2:	f83a 3002 	ldrh.w	r3, [sl, r2]
+   609f6:	9924      	ldr	r1, [sp, #144]	@ 0x90
+   609f8:	f8dd 8080 	ldr.w	r8, [sp, #128]	@ 0x80
+   609fc:	4419      	add	r1, r3
+   609fe:	b28b      	uxth	r3, r1
+   60a00:	f82a 3002 	strh.w	r3, [sl, r2]
+   60a04:	ee18 1a10 	vmov	r1, s16
+   60a08:	b289      	uxth	r1, r1
+   60a0a:	4299      	cmp	r1, r3
+   60a0c:	f000 81e5 	beq.w	60dda <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x87e>
+   60a10:	2400      	movs	r4, #0
+   60a12:	e033      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60a14:	2b01      	cmp	r3, #1
+   60a16:	f000 80d3 	beq.w	60bc0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x664>
+   60a1a:	2b02      	cmp	r3, #2
+   60a1c:	f47f ae7f 	bne.w	6071e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x1c2>
+   60a20:	9a23      	ldr	r2, [sp, #140]	@ 0x8c
+   60a22:	f507 13f4 	add.w	r3, r7, #1998848	@ 0x1e8000
+   60a26:	f503 6390 	add.w	r3, r3, #1152	@ 0x480
+   60a2a:	4293      	cmp	r3, r2
+   60a2c:	f67f ae77 	bls.w	6071e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x1c2>
+   60a30:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60a34:	308c      	adds	r0, #140	@ 0x8c
+   60a36:	6a02      	ldr	r2, [r0, #32]
+   60a38:	6983      	ldr	r3, [r0, #24]
+   60a3a:	3a04      	subs	r2, #4
+   60a3c:	4293      	cmp	r3, r2
+   60a3e:	f000 8284 	beq.w	60f4a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x9ee>
+   60a42:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60a44:	f06f 0407 	mvn.w	r4, #7
+   60a48:	f843 2b04 	str.w	r2, [r3], #4
+   60a4c:	6183      	str	r3, [r0, #24]
+   60a4e:	e015      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60a50:	9b21      	ldr	r3, [sp, #132]	@ 0x84
+   60a52:	f5b7 7f7a 	cmp.w	r7, #1000	@ 0x3e8
+   60a56:	bfd8      	it	le
+   60a58:	429e      	cmple	r6, r3
+   60a5a:	f77f aeac 	ble.w	607b6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x25a>
+   60a5e:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60a62:	308c      	adds	r0, #140	@ 0x8c
+   60a64:	6a02      	ldr	r2, [r0, #32]
+   60a66:	6983      	ldr	r3, [r0, #24]
+   60a68:	3a04      	subs	r2, #4
+   60a6a:	4293      	cmp	r3, r2
+   60a6c:	f000 8273 	beq.w	60f56 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x9fa>
+   60a70:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60a72:	f06f 0408 	mvn.w	r4, #8
+   60a76:	f843 2b04 	str.w	r2, [r3], #4
+   60a7a:	6183      	str	r3, [r0, #24]
+   60a7c:	4620      	mov	r0, r4
+   60a7e:	b02b      	add	sp, #172	@ 0xac
+   60a80:	ecbd 8b02 	vpop	{d8}
+   60a84:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   60a88:	f104 0118 	add.w	r1, r4, #24
+   60a8c:	2208      	movs	r2, #8
+   60a8e:	4628      	mov	r0, r5
+   60a90:	f7ca ea54 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60a94:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   60a96:	f104 011a 	add.w	r1, r4, #26
+   60a9a:	2300      	movs	r3, #0
+   60a9c:	2208      	movs	r2, #8
+   60a9e:	4628      	mov	r0, r5
+   60aa0:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   60aa4:	ed86 0a24 	vstr	s0, [r6, #144]	@ 0x90
+   60aa8:	f7ca ea48 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60aac:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   60aae:	f104 011c 	add.w	r1, r4, #28
+   60ab2:	2300      	movs	r3, #0
+   60ab4:	2208      	movs	r2, #8
+   60ab6:	4628      	mov	r0, r5
+   60ab8:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   60abc:	ee10 7a10 	vmov	r7, s0
+   60ac0:	f8a6 7094 	strh.w	r7, [r6, #148]	@ 0x94
+   60ac4:	f7ca ea3a 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60ac8:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60aca:	f8d2 3090 	ldr.w	r3, [r2, #144]	@ 0x90
+   60ace:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   60ad2:	ee10 1a10 	vmov	r1, s0
+   60ad6:	f8a2 1096 	strh.w	r1, [r2, #150]	@ 0x96
+   60ada:	2b00      	cmp	r3, #0
+   60adc:	f000 8274 	beq.w	60fc8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa6c>
+   60ae0:	f50a 402a 	add.w	r0, sl, #43520	@ 0xaa00
+   60ae4:	2301      	movs	r3, #1
+   60ae6:	f8a2 3098 	strh.w	r3, [r2, #152]	@ 0x98
+   60aea:	30f0      	adds	r0, #240	@ 0xf0
+   60aec:	6a01      	ldr	r1, [r0, #32]
+   60aee:	6983      	ldr	r3, [r0, #24]
+   60af0:	3904      	subs	r1, #4
+   60af2:	428b      	cmp	r3, r1
+   60af4:	f000 8118 	beq.w	60d28 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7cc>
+   60af8:	f843 2b04 	str.w	r2, [r3], #4
+   60afc:	6183      	str	r3, [r0, #24]
+   60afe:	e75b      	b.n	609b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x45c>
+   60b00:	9f27      	ldr	r7, [sp, #156]	@ 0x9c
+   60b02:	f649 5cc8 	movw	ip, #40392	@ 0x9dc8
+   60b06:	f8df 1694 	ldr.w	r1, [pc, #1684]	@ 6119c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc40>
+   60b0a:	f8df 0694 	ldr.w	r0, [pc, #1684]	@ 611a0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc44>
+   60b0e:	f8b7 2098 	ldrh.w	r2, [r7, #152]	@ 0x98
+   60b12:	4479      	add	r1, pc
+   60b14:	883b      	ldrh	r3, [r7, #0]
+   60b16:	4478      	add	r0, pc
+   60b18:	921b      	str	r2, [sp, #108]	@ 0x6c
+   60b1a:	f8b7 2096 	ldrh.w	r2, [r7, #150]	@ 0x96
+   60b1e:	921a      	str	r2, [sp, #104]	@ 0x68
+   60b20:	f8b7 2094 	ldrh.w	r2, [r7, #148]	@ 0x94
+   60b24:	9219      	str	r2, [sp, #100]	@ 0x64
+   60b26:	f8d7 2090 	ldr.w	r2, [r7, #144]	@ 0x90
+   60b2a:	9218      	str	r2, [sp, #96]	@ 0x60
+   60b2c:	f9b7 208c 	ldrsh.w	r2, [r7, #140]	@ 0x8c
+   60b30:	9217      	str	r2, [sp, #92]	@ 0x5c
+   60b32:	f8d7 2088 	ldr.w	r2, [r7, #136]	@ 0x88
+   60b36:	9216      	str	r2, [sp, #88]	@ 0x58
+   60b38:	edd7 0b20 	vldr	d16, [r7, #128]	@ 0x80
+   60b3c:	edcd 0b14 	vstr	d16, [sp, #80]	@ 0x50
+   60b40:	f8b7 207a 	ldrh.w	r2, [r7, #122]	@ 0x7a
+   60b44:	9213      	str	r2, [sp, #76]	@ 0x4c
+   60b46:	f9b7 2078 	ldrsh.w	r2, [r7, #120]	@ 0x78
+   60b4a:	9212      	str	r2, [sp, #72]	@ 0x48
+   60b4c:	edd7 0b1c 	vldr	d16, [r7, #112]	@ 0x70
+   60b50:	edcd 0b10 	vstr	d16, [sp, #64]	@ 0x40
+   60b54:	edd7 0b1a 	vldr	d16, [r7, #104]	@ 0x68
+   60b58:	edcd 0b0e 	vstr	d16, [sp, #56]	@ 0x38
+   60b5c:	edd7 0b18 	vldr	d16, [r7, #96]	@ 0x60
+   60b60:	edcd 0b0c 	vstr	d16, [sp, #48]	@ 0x30
+   60b64:	edd7 0b16 	vldr	d16, [r7, #88]	@ 0x58
+   60b68:	edcd 0b0a 	vstr	d16, [sp, #40]	@ 0x28
+   60b6c:	6d3a      	ldr	r2, [r7, #80]	@ 0x50
+   60b6e:	9208      	str	r2, [sp, #32]
+   60b70:	f897 204e 	ldrb.w	r2, [r7, #78]	@ 0x4e
+   60b74:	9207      	str	r2, [sp, #28]
+   60b76:	f8b7 604c 	ldrh.w	r6, [r7, #76]	@ 0x4c
+   60b7a:	f83a 200c 	ldrh.w	r2, [sl, ip]
+   60b7e:	9606      	str	r6, [sp, #24]
+   60b80:	6cbe      	ldr	r6, [r7, #72]	@ 0x48
+   60b82:	9605      	str	r6, [sp, #20]
+   60b84:	6c7e      	ldr	r6, [r7, #68]	@ 0x44
+   60b86:	9604      	str	r6, [sp, #16]
+   60b88:	6c3e      	ldr	r6, [r7, #64]	@ 0x40
+   60b8a:	9603      	str	r6, [sp, #12]
+   60b8c:	6b3e      	ldr	r6, [r7, #48]	@ 0x30
+   60b8e:	9602      	str	r6, [sp, #8]
+   60b90:	693e      	ldr	r6, [r7, #16]
+   60b92:	9601      	str	r6, [sp, #4]
+   60b94:	887e      	ldrh	r6, [r7, #2]
+   60b96:	9600      	str	r6, [sp, #0]
+   60b98:	f7c6 ef76 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   60b9c:	e720      	b.n	609e0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x484>
+   60b9e:	4650      	mov	r0, sl
+   60ba0:	f7c9 e900 	blx	29da4 <_ZN6modbus9BtProcess13clearStepItemEv@plt>
+   60ba4:	e563      	b.n	6066e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x112>
+   60ba6:	2300      	movs	r3, #0
+   60ba8:	f104 0130 	add.w	r1, r4, #48	@ 0x30
+   60bac:	2202      	movs	r2, #2
+   60bae:	4628      	mov	r0, r5
+   60bb0:	f7ca e9c4 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60bb4:	9b27      	ldr	r3, [sp, #156]	@ 0x9c
+   60bb6:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   60bba:	ed83 0a22 	vstr	s0, [r3, #136]	@ 0x88
+   60bbe:	e6d4      	b.n	6096a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x40e>
+   60bc0:	9a22      	ldr	r2, [sp, #136]	@ 0x88
+   60bc2:	f44f 43b4 	mov.w	r3, #23040	@ 0x5a00
+   60bc6:	f2c0 2362 	movt	r3, #610	@ 0x262
+   60bca:	18ba      	adds	r2, r7, r2
+   60bcc:	429a      	cmp	r2, r3
+   60bce:	f67f ada6 	bls.w	6071e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x1c2>
+   60bd2:	e72d      	b.n	60a30 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4d4>
+   60bd4:	a927      	add	r1, sp, #156	@ 0x9c
+   60bd6:	f7c6 ecfa 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60bda:	e6fa      	b.n	609d2 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x476>
+   60bdc:	2b01      	cmp	r3, #1
+   60bde:	f43f acd3 	beq.w	60588 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x2c>
+   60be2:	2b00      	cmp	r3, #0
+   60be4:	f040 81ff 	bne.w	60fe6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa8a>
+   60be8:	f24a 0334 	movw	r3, #41012	@ 0xa034
+   60bec:	58c3      	ldr	r3, [r0, r3]
+   60bee:	2b01      	cmp	r3, #1
+   60bf0:	f43f acd2 	beq.w	60598 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x3c>
+   60bf4:	f06f 0402 	mvn.w	r4, #2
+   60bf8:	e740      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60bfa:	f104 012a 	add.w	r1, r4, #42	@ 0x2a
+   60bfe:	2300      	movs	r3, #0
+   60c00:	2208      	movs	r2, #8
+   60c02:	4628      	mov	r0, r5
+   60c04:	f7ca e99a 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60c08:	9e27      	ldr	r6, [sp, #156]	@ 0x9c
+   60c0a:	2300      	movs	r3, #0
+   60c0c:	2202      	movs	r2, #2
+   60c0e:	4628      	mov	r0, r5
+   60c10:	f104 012c 	add.w	r1, r4, #44	@ 0x2c
+   60c14:	eebc 0bc0 	vcvt.u32.f64	s0, d0
+   60c18:	ee10 7a10 	vmov	r7, s0
+   60c1c:	f8a6 707a 	strh.w	r7, [r6, #122]	@ 0x7a
+   60c20:	f7ca e98c 	blx	2af3c <_ZN6modbus14ModbustcpFrame7getDataEiii@plt>
+   60c24:	f8dd e09c 	ldr.w	lr, [sp, #156]	@ 0x9c
+   60c28:	f8be 007a 	ldrh.w	r0, [lr, #122]	@ 0x7a
+   60c2c:	f8be 3000 	ldrh.w	r3, [lr]
+   60c30:	4283      	cmp	r3, r0
+   60c32:	eebd 0bc0 	vcvt.s32.f64	s0, d0
+   60c36:	ee10 2a10 	vmov	r2, s0
+   60c3a:	ee80 2b10 	vdup.32	d0, r2
+   60c3e:	efa0 0090 	vshr.s64	d0, d0, #32
+   60c42:	ed8e 0b20 	vstr	d0, [lr, #128]	@ 0x80
+   60c46:	f0c0 81f7 	bcc.w	61038 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xadc>
+   60c4a:	f50a 412b 	add.w	r1, sl, #43776	@ 0xab00
+   60c4e:	f64a 3604 	movw	r6, #43780	@ 0xab04
+   60c52:	f64a 23f8 	movw	r3, #43768	@ 0xaaf8
+   60c56:	f64a 3208 	movw	r2, #43784	@ 0xab08
+   60c5a:	f85a 7006 	ldr.w	r7, [sl, r6]
+   60c5e:	6809      	ldr	r1, [r1, #0]
+   60c60:	f85a 3003 	ldr.w	r3, [sl, r3]
+   60c64:	f85a 6002 	ldr.w	r6, [sl, r2]
+   60c68:	e009      	b.n	60c7e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x722>
+   60c6a:	6812      	ldr	r2, [r2, #0]
+   60c6c:	8812      	ldrh	r2, [r2, #0]
+   60c6e:	4282      	cmp	r2, r0
+   60c70:	d05e      	beq.n	60d30 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7d4>
+   60c72:	4299      	cmp	r1, r3
+   60c74:	bf04      	itt	eq
+   60c76:	f857 3f04 	ldreq.w	r3, [r7, #4]!
+   60c7a:	f503 7100 	addeq.w	r1, r3, #512	@ 0x200
+   60c7e:	429e      	cmp	r6, r3
+   60c80:	461a      	mov	r2, r3
+   60c82:	f103 0304 	add.w	r3, r3, #4
+   60c86:	d1f0      	bne.n	60c6a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x70e>
+   60c88:	f50a 261c 	add.w	r6, sl, #638976	@ 0x9c000
+   60c8c:	4607      	mov	r7, r0
+   60c8e:	f506 7cac 	add.w	ip, r6, #344	@ 0x158
+   60c92:	9028      	str	r0, [sp, #160]	@ 0xa0
+   60c94:	f8d6 315c 	ldr.w	r3, [r6, #348]	@ 0x15c
+   60c98:	4661      	mov	r1, ip
+   60c9a:	b163      	cbz	r3, 60cb6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x75a>
+   60c9c:	691a      	ldr	r2, [r3, #16]
+   60c9e:	4290      	cmp	r0, r2
+   60ca0:	bfd6      	itet	le
+   60ca2:	4619      	movle	r1, r3
+   60ca4:	68db      	ldrgt	r3, [r3, #12]
+   60ca6:	689b      	ldrle	r3, [r3, #8]
+   60ca8:	2b00      	cmp	r3, #0
+   60caa:	d1f7      	bne.n	60c9c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x740>
+   60cac:	4561      	cmp	r1, ip
+   60cae:	d002      	beq.n	60cb6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x75a>
+   60cb0:	690b      	ldr	r3, [r1, #16]
+   60cb2:	4298      	cmp	r0, r3
+   60cb4:	da10      	bge.n	60cd8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x77c>
+   60cb6:	f8df 24ec 	ldr.w	r2, [pc, #1260]	@ 611a4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc48>
+   60cba:	ab29      	add	r3, sp, #164	@ 0xa4
+   60cbc:	a826      	add	r0, sp, #152	@ 0x98
+   60cbe:	9000      	str	r0, [sp, #0]
+   60cc0:	447a      	add	r2, pc
+   60cc2:	f506 70aa 	add.w	r0, r6, #340	@ 0x154
+   60cc6:	3220      	adds	r2, #32
+   60cc8:	af28      	add	r7, sp, #160	@ 0xa0
+   60cca:	9729      	str	r7, [sp, #164]	@ 0xa4
+   60ccc:	f7c7 ef20 	blx	28b10 <_ZNSt8_Rb_treeIiSt4pairIKixESt10_Select1stIS2_ESt4lessIiESaIS2_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOiEESD_IJEEEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EDpOT_@plt>
+   60cd0:	9b27      	ldr	r3, [sp, #156]	@ 0x9c
+   60cd2:	f8b3 707a 	ldrh.w	r7, [r3, #122]	@ 0x7a
+   60cd6:	4601      	mov	r1, r0
+   60cd8:	ffc7 0e1f 	vmov.i8	d16, #255	@ 0xff
+   60cdc:	f8d6 3174 	ldr.w	r3, [r6, #372]	@ 0x174
+   60ce0:	f506 70b8 	add.w	r0, r6, #368	@ 0x170
+   60ce4:	edc1 0b06 	vstr	d16, [r1, #24]
+   60ce8:	4601      	mov	r1, r0
+   60cea:	9728      	str	r7, [sp, #160]	@ 0xa0
+   60cec:	b163      	cbz	r3, 60d08 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7ac>
+   60cee:	691a      	ldr	r2, [r3, #16]
+   60cf0:	4297      	cmp	r7, r2
+   60cf2:	bfd6      	itet	le
+   60cf4:	4619      	movle	r1, r3
+   60cf6:	68db      	ldrgt	r3, [r3, #12]
+   60cf8:	689b      	ldrle	r3, [r3, #8]
+   60cfa:	2b00      	cmp	r3, #0
+   60cfc:	d1f7      	bne.n	60cee <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x792>
+   60cfe:	4281      	cmp	r1, r0
+   60d00:	d002      	beq.n	60d08 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7ac>
+   60d02:	690b      	ldr	r3, [r1, #16]
+   60d04:	429f      	cmp	r7, r3
+   60d06:	da0a      	bge.n	60d1e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7c2>
+   60d08:	f506 70b6 	add.w	r0, r6, #364	@ 0x16c
+   60d0c:	aa26      	add	r2, sp, #152	@ 0x98
+   60d0e:	ab29      	add	r3, sp, #164	@ 0xa4
+   60d10:	9200      	str	r2, [sp, #0]
+   60d12:	9a25      	ldr	r2, [sp, #148]	@ 0x94
+   60d14:	ae28      	add	r6, sp, #160	@ 0xa0
+   60d16:	9629      	str	r6, [sp, #164]	@ 0xa4
+   60d18:	f7c7 eefa 	blx	28b10 <_ZNSt8_Rb_treeIiSt4pairIKixESt10_Select1stIS2_ESt4lessIiESaIS2_EE22_M_emplace_hint_uniqueIJRKSt21piecewise_construct_tSt5tupleIJOiEESD_IJEEEEESt17_Rb_tree_iteratorIS2_ESt23_Rb_tree_const_iteratorIS2_EDpOT_@plt>
+   60d1c:	4601      	mov	r1, r0
+   60d1e:	ffc7 0e1f 	vmov.i8	d16, #255	@ 0xff
+   60d22:	edc1 0b06 	vstr	d16, [r1, #24]
+   60d26:	e61c      	b.n	60962 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x406>
+   60d28:	a927      	add	r1, sp, #156	@ 0x9c
+   60d2a:	f7c6 ec50 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60d2e:	e643      	b.n	609b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x45c>
+   60d30:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60d34:	308c      	adds	r0, #140	@ 0x8c
+   60d36:	6a02      	ldr	r2, [r0, #32]
+   60d38:	6983      	ldr	r3, [r0, #24]
+   60d3a:	3a04      	subs	r2, #4
+   60d3c:	4293      	cmp	r3, r2
+   60d3e:	f000 812f 	beq.w	60fa0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa44>
+   60d42:	f843 eb04 	str.w	lr, [r3], #4
+   60d46:	6183      	str	r3, [r0, #24]
+   60d48:	f06f 0423 	mvn.w	r4, #35	@ 0x23
+   60d4c:	4620      	mov	r0, r4
+   60d4e:	b02b      	add	sp, #172	@ 0xac
+   60d50:	ecbd 8b02 	vpop	{d8}
+   60d54:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+   60d58:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60d5c:	308c      	adds	r0, #140	@ 0x8c
+   60d5e:	6a02      	ldr	r2, [r0, #32]
+   60d60:	6983      	ldr	r3, [r0, #24]
+   60d62:	3a04      	subs	r2, #4
+   60d64:	4293      	cmp	r3, r2
+   60d66:	f000 8144 	beq.w	60ff2 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa96>
+   60d6a:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60d6c:	f06f 040a 	mvn.w	r4, #10
+   60d70:	f843 2b04 	str.w	r2, [r3], #4
+   60d74:	6183      	str	r3, [r0, #24]
+   60d76:	e681      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60d78:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60d7c:	308c      	adds	r0, #140	@ 0x8c
+   60d7e:	6a01      	ldr	r1, [r0, #32]
+   60d80:	6983      	ldr	r3, [r0, #24]
+   60d82:	3904      	subs	r1, #4
+   60d84:	428b      	cmp	r3, r1
+   60d86:	f000 81a3 	beq.w	610d0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb74>
+   60d8a:	f843 2b04 	str.w	r2, [r3], #4
+   60d8e:	2400      	movs	r4, #0
+   60d90:	6183      	str	r3, [r0, #24]
+   60d92:	e673      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60d94:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60d98:	308c      	adds	r0, #140	@ 0x8c
+   60d9a:	6a02      	ldr	r2, [r0, #32]
+   60d9c:	6983      	ldr	r3, [r0, #24]
+   60d9e:	3a04      	subs	r2, #4
+   60da0:	4293      	cmp	r3, r2
+   60da2:	f000 8189 	beq.w	610b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb5c>
+   60da6:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60da8:	f06f 0405 	mvn.w	r4, #5
+   60dac:	f843 2b04 	str.w	r2, [r3], #4
+   60db0:	6183      	str	r3, [r0, #24]
+   60db2:	e663      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60db4:	f06f 0404 	mvn.w	r4, #4
+   60db8:	e660      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60dba:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60dbe:	308c      	adds	r0, #140	@ 0x8c
+   60dc0:	6a02      	ldr	r2, [r0, #32]
+   60dc2:	6983      	ldr	r3, [r0, #24]
+   60dc4:	3a04      	subs	r2, #4
+   60dc6:	4293      	cmp	r3, r2
+   60dc8:	f000 8170 	beq.w	610ac <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb50>
+   60dcc:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60dce:	f06f 0409 	mvn.w	r4, #9
+   60dd2:	f843 2b04 	str.w	r2, [r3], #4
+   60dd6:	6183      	str	r3, [r0, #24]
+   60dd8:	e650      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60dda:	f8d9 400c 	ldr.w	r4, [r9, #12]
+   60dde:	f64a 3330 	movw	r3, #43824	@ 0xab30
+   60de2:	f8d8 000c 	ldr.w	r0, [r8, #12]
+   60de6:	f64a 3520 	movw	r5, #43808	@ 0xab20
+   60dea:	f8d8 6004 	ldr.w	r6, [r8, #4]
+   60dee:	1b00      	subs	r0, r0, r4
+   60df0:	f85a 3003 	ldr.w	r3, [sl, r3]
+   60df4:	f85a e005 	ldr.w	lr, [sl, r5]
+   60df8:	1080      	asrs	r0, r0, #2
+   60dfa:	1b9b      	subs	r3, r3, r6
+   60dfc:	941d      	str	r4, [sp, #116]	@ 0x74
+   60dfe:	3801      	subs	r0, #1
+   60e00:	f8d9 4008 	ldr.w	r4, [r9, #8]
+   60e04:	109b      	asrs	r3, r3, #2
+   60e06:	eb03 13c0 	add.w	r3, r3, r0, lsl #7
+   60e0a:	eba4 040e 	sub.w	r4, r4, lr
+   60e0e:	eb03 03a4 	add.w	r3, r3, r4, asr #2
+   60e12:	4299      	cmp	r1, r3
+   60e14:	f47f adfc 	bne.w	60a10 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4b4>
+   60e18:	f50a 432b 	add.w	r3, sl, #43776	@ 0xab00
+   60e1c:	f64a 20f8 	movw	r0, #43768	@ 0xaaf8
+   60e20:	f85a 7000 	ldr.w	r7, [sl, r0]
+   60e24:	f64a 3104 	movw	r1, #43780	@ 0xab04
+   60e28:	6818      	ldr	r0, [r3, #0]
+   60e2a:	f50a 4b2b 	add.w	fp, sl, #43776	@ 0xab00
+   60e2e:	f85a 1001 	ldr.w	r1, [sl, r1]
+   60e32:	f10b 0b24 	add.w	fp, fp, #36	@ 0x24
+   60e36:	f64a 3308 	movw	r3, #43784	@ 0xab08
+   60e3a:	9720      	str	r7, [sp, #128]	@ 0x80
+   60e3c:	4681      	mov	r9, r0
+   60e3e:	f85a 6003 	ldr.w	r6, [sl, r3]
+   60e42:	9021      	str	r0, [sp, #132]	@ 0x84
+   60e44:	eb0a 0302 	add.w	r3, sl, r2
+   60e48:	911f      	str	r1, [sp, #124]	@ 0x7c
+   60e4a:	9322      	str	r3, [sp, #136]	@ 0x88
+   60e4c:	911e      	str	r1, [sp, #120]	@ 0x78
+   60e4e:	42be      	cmp	r6, r7
+   60e50:	f000 8172 	beq.w	61138 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xbdc>
+   60e54:	f857 1b04 	ldr.w	r1, [r7], #4
+   60e58:	f8dd c07c 	ldr.w	ip, [sp, #124]	@ 0x7c
+   60e5c:	e9dd 3520 	ldrd	r3, r5, [sp, #128]	@ 0x80
+   60e60:	f8b1 8098 	ldrh.w	r8, [r1, #152]	@ 0x98
+   60e64:	e021      	b.n	60eaa <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x94e>
+   60e66:	f853 2b04 	ldr.w	r2, [r3], #4
+   60e6a:	880c      	ldrh	r4, [r1, #0]
+   60e6c:	8810      	ldrh	r0, [r2, #0]
+   60e6e:	4284      	cmp	r4, r0
+   60e70:	d915      	bls.n	60e9e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x942>
+   60e72:	f8b1 4094 	ldrh.w	r4, [r1, #148]	@ 0x94
+   60e76:	f8b2 0094 	ldrh.w	r0, [r2, #148]	@ 0x94
+   60e7a:	4284      	cmp	r4, r0
+   60e7c:	d80f      	bhi.n	60e9e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x942>
+   60e7e:	f8b1 4096 	ldrh.w	r4, [r1, #150]	@ 0x96
+   60e82:	f8b2 0096 	ldrh.w	r0, [r2, #150]	@ 0x96
+   60e86:	4284      	cmp	r4, r0
+   60e88:	d309      	bcc.n	60e9e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x942>
+   60e8a:	f8b2 2098 	ldrh.w	r2, [r2, #152]	@ 0x98
+   60e8e:	4542      	cmp	r2, r8
+   60e90:	f102 0201 	add.w	r2, r2, #1
+   60e94:	bf24      	itt	cs
+   60e96:	fa1f f882 	uxthcs.w	r8, r2
+   60e9a:	f8a1 8098 	strhcs.w	r8, [r1, #152]	@ 0x98
+   60e9e:	429d      	cmp	r5, r3
+   60ea0:	bf04      	itt	eq
+   60ea2:	f85c 3f04 	ldreq.w	r3, [ip, #4]!
+   60ea6:	f503 7500 	addeq.w	r5, r3, #512	@ 0x200
+   60eaa:	429e      	cmp	r6, r3
+   60eac:	d1db      	bne.n	60e66 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x90a>
+   60eae:	f1b8 0f1e 	cmp.w	r8, #30
+   60eb2:	f200 813e 	bhi.w	61132 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xbd6>
+   60eb6:	880a      	ldrh	r2, [r1, #0]
+   60eb8:	f8b1 3096 	ldrh.w	r3, [r1, #150]	@ 0x96
+   60ebc:	3a01      	subs	r2, #1
+   60ebe:	4293      	cmp	r3, r2
+   60ec0:	f040 8160 	bne.w	61184 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc28>
+   60ec4:	9a22      	ldr	r2, [sp, #136]	@ 0x88
+   60ec6:	f8b1 1094 	ldrh.w	r1, [r1, #148]	@ 0x94
+   60eca:	8812      	ldrh	r2, [r2, #0]
+   60ecc:	4291      	cmp	r1, r2
+   60ece:	f080 808d 	bcs.w	60fec <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa90>
+   60ed2:	4293      	cmp	r3, r2
+   60ed4:	f080 8153 	bcs.w	6117e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc22>
+   60ed8:	f8db 2000 	ldr.w	r2, [fp]
+   60edc:	3901      	subs	r1, #1
+   60ede:	ebae 0202 	sub.w	r2, lr, r2
+   60ee2:	1092      	asrs	r2, r2, #2
+   60ee4:	1888      	adds	r0, r1, r2
+   60ee6:	f100 808e 	bmi.w	61006 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xaaa>
+   60eea:	287f      	cmp	r0, #127	@ 0x7f
+   60eec:	bfd4      	ite	le
+   60eee:	eb0e 0181 	addle.w	r1, lr, r1, lsl #2
+   60ef2:	11c1      	asrgt	r1, r0, #7
+   60ef4:	dd06      	ble.n	60f04 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x9a8>
+   60ef6:	9c1d      	ldr	r4, [sp, #116]	@ 0x74
+   60ef8:	eba0 10c1 	sub.w	r0, r0, r1, lsl #7
+   60efc:	f854 1021 	ldr.w	r1, [r4, r1, lsl #2]
+   60f00:	eb01 0180 	add.w	r1, r1, r0, lsl #2
+   60f04:	6809      	ldr	r1, [r1, #0]
+   60f06:	8849      	ldrh	r1, [r1, #2]
+   60f08:	29f0      	cmp	r1, #240	@ 0xf0
+   60f0a:	f000 813e 	beq.w	6118a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc2e>
+   60f0e:	3b01      	subs	r3, #1
+   60f10:	189a      	adds	r2, r3, r2
+   60f12:	d474      	bmi.n	60ffe <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xaa2>
+   60f14:	2a7f      	cmp	r2, #127	@ 0x7f
+   60f16:	bfd4      	ite	le
+   60f18:	eb0e 0383 	addle.w	r3, lr, r3, lsl #2
+   60f1c:	11d3      	asrgt	r3, r2, #7
+   60f1e:	dd06      	ble.n	60f2e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x9d2>
+   60f20:	991d      	ldr	r1, [sp, #116]	@ 0x74
+   60f22:	eba2 12c3 	sub.w	r2, r2, r3, lsl #7
+   60f26:	f851 3023 	ldr.w	r3, [r1, r3, lsl #2]
+   60f2a:	eb03 0382 	add.w	r3, r3, r2, lsl #2
+   60f2e:	681b      	ldr	r3, [r3, #0]
+   60f30:	885b      	ldrh	r3, [r3, #2]
+   60f32:	2bf0      	cmp	r3, #240	@ 0xf0
+   60f34:	f000 80d1 	beq.w	610da <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb7e>
+   60f38:	45b9      	cmp	r9, r7
+   60f3a:	d188      	bne.n	60e4e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x8f2>
+   60f3c:	9b1e      	ldr	r3, [sp, #120]	@ 0x78
+   60f3e:	f853 7f04 	ldr.w	r7, [r3, #4]!
+   60f42:	f507 7900 	add.w	r9, r7, #512	@ 0x200
+   60f46:	931e      	str	r3, [sp, #120]	@ 0x78
+   60f48:	e781      	b.n	60e4e <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x8f2>
+   60f4a:	a927      	add	r1, sp, #156	@ 0x9c
+   60f4c:	f06f 0407 	mvn.w	r4, #7
+   60f50:	f7c6 eb3c 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60f54:	e592      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60f56:	a927      	add	r1, sp, #156	@ 0x9c
+   60f58:	f06f 0408 	mvn.w	r4, #8
+   60f5c:	f7c6 eb36 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60f60:	e58c      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60f62:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60f66:	308c      	adds	r0, #140	@ 0x8c
+   60f68:	6a02      	ldr	r2, [r0, #32]
+   60f6a:	6983      	ldr	r3, [r0, #24]
+   60f6c:	3a04      	subs	r2, #4
+   60f6e:	4293      	cmp	r3, r2
+   60f70:	f000 8096 	beq.w	610a0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb44>
+   60f74:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60f76:	f06f 0414 	mvn.w	r4, #20
+   60f7a:	f843 2b04 	str.w	r2, [r3], #4
+   60f7e:	6183      	str	r3, [r0, #24]
+   60f80:	e57c      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60f82:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60f86:	308c      	adds	r0, #140	@ 0x8c
+   60f88:	6a02      	ldr	r2, [r0, #32]
+   60f8a:	6983      	ldr	r3, [r0, #24]
+   60f8c:	3a04      	subs	r2, #4
+   60f8e:	4293      	cmp	r3, r2
+   60f90:	f000 8098 	beq.w	610c4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb68>
+   60f94:	f843 eb04 	str.w	lr, [r3], #4
+   60f98:	f06f 0422 	mvn.w	r4, #34	@ 0x22
+   60f9c:	6183      	str	r3, [r0, #24]
+   60f9e:	e56d      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60fa0:	a927      	add	r1, sp, #156	@ 0x9c
+   60fa2:	f7c6 eb14 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60fa6:	e6cf      	b.n	60d48 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x7ec>
+   60fa8:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60fac:	308c      	adds	r0, #140	@ 0x8c
+   60fae:	6a02      	ldr	r2, [r0, #32]
+   60fb0:	6983      	ldr	r3, [r0, #24]
+   60fb2:	3a04      	subs	r2, #4
+   60fb4:	4293      	cmp	r3, r2
+   60fb6:	f000 8097 	beq.w	610e8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb8c>
+   60fba:	9a27      	ldr	r2, [sp, #156]	@ 0x9c
+   60fbc:	f06f 0406 	mvn.w	r4, #6
+   60fc0:	f843 2b04 	str.w	r2, [r3], #4
+   60fc4:	6183      	str	r3, [r0, #24]
+   60fc6:	e559      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60fc8:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   60fcc:	308c      	adds	r0, #140	@ 0x8c
+   60fce:	6a01      	ldr	r1, [r0, #32]
+   60fd0:	6983      	ldr	r3, [r0, #24]
+   60fd2:	3904      	subs	r1, #4
+   60fd4:	428b      	cmp	r3, r1
+   60fd6:	f000 808d 	beq.w	610f4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb98>
+   60fda:	f843 2b04 	str.w	r2, [r3], #4
+   60fde:	f06f 040b 	mvn.w	r4, #11
+   60fe2:	6183      	str	r3, [r0, #24]
+   60fe4:	e54a      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60fe6:	f06f 0401 	mvn.w	r4, #1
+   60fea:	e547      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60fec:	f06f 0413 	mvn.w	r4, #19
+   60ff0:	e544      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60ff2:	a927      	add	r1, sp, #156	@ 0x9c
+   60ff4:	f06f 040a 	mvn.w	r4, #10
+   60ff8:	f7c6 eae8 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   60ffc:	e53e      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   60ffe:	43d3      	mvns	r3, r2
+   61000:	ea6f 13d3 	mvn.w	r3, r3, lsr #7
+   61004:	e78c      	b.n	60f20 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x9c4>
+   61006:	43c1      	mvns	r1, r0
+   61008:	ea6f 11d1 	mvn.w	r1, r1, lsr #7
+   6100c:	e773      	b.n	60ef6 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x99a>
+   6100e:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   61012:	308c      	adds	r0, #140	@ 0x8c
+   61014:	6a01      	ldr	r1, [r0, #32]
+   61016:	6983      	ldr	r3, [r0, #24]
+   61018:	3904      	subs	r1, #4
+   6101a:	428b      	cmp	r3, r1
+   6101c:	f000 8085 	beq.w	6112a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xbce>
+   61020:	f843 2b04 	str.w	r2, [r3], #4
+   61024:	6183      	str	r3, [r0, #24]
+   61026:	f649 53ac 	movw	r3, #40364	@ 0x9dac
+   6102a:	f81a 3003 	ldrb.w	r3, [sl, r3]
+   6102e:	2b00      	cmp	r3, #0
+   61030:	d166      	bne.n	61100 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xba4>
+   61032:	f06f 0424 	mvn.w	r4, #36	@ 0x24
+   61036:	e521      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61038:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   6103c:	308c      	adds	r0, #140	@ 0x8c
+   6103e:	6a02      	ldr	r2, [r0, #32]
+   61040:	6983      	ldr	r3, [r0, #24]
+   61042:	3a04      	subs	r2, #4
+   61044:	4293      	cmp	r3, r2
+   61046:	d0ab      	beq.n	60fa0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xa44>
+   61048:	f843 eb04 	str.w	lr, [r3], #4
+   6104c:	f06f 0423 	mvn.w	r4, #35	@ 0x23
+   61050:	6183      	str	r3, [r0, #24]
+   61052:	e513      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61054:	f50a 402b 	add.w	r0, sl, #43776	@ 0xab00
+   61058:	308c      	adds	r0, #140	@ 0x8c
+   6105a:	6a01      	ldr	r1, [r0, #32]
+   6105c:	6983      	ldr	r3, [r0, #24]
+   6105e:	3904      	subs	r1, #4
+   61060:	428b      	cmp	r3, r1
+   61062:	d03d      	beq.n	610e0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb84>
+   61064:	f843 2b04 	str.w	r2, [r3], #4
+   61068:	6183      	str	r3, [r0, #24]
+   6106a:	f649 53ac 	movw	r3, #40364	@ 0x9dac
+   6106e:	f81a 3003 	ldrb.w	r3, [sl, r3]
+   61072:	2b00      	cmp	r3, #0
+   61074:	d0dd      	beq.n	61032 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xad6>
+   61076:	f64a 22b8 	movw	r2, #43704	@ 0xaab8
+   6107a:	9b27      	ldr	r3, [sp, #156]	@ 0x9c
+   6107c:	f85a 0002 	ldr.w	r0, [sl, r2]
+   61080:	f649 52c8 	movw	r2, #40392	@ 0x9dc8
+   61084:	f83a 2002 	ldrh.w	r2, [sl, r2]
+   61088:	f06f 0424 	mvn.w	r4, #36	@ 0x24
+   6108c:	f9b3 308c 	ldrsh.w	r3, [r3, #140]	@ 0x8c
+   61090:	4945      	ldr	r1, [pc, #276]	@ (611a8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc4c>)
+   61092:	9000      	str	r0, [sp, #0]
+   61094:	4845      	ldr	r0, [pc, #276]	@ (611ac <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc50>)
+   61096:	4479      	add	r1, pc
+   61098:	4478      	add	r0, pc
+   6109a:	f7c6 ecf6 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   6109e:	e4ed      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610a0:	a927      	add	r1, sp, #156	@ 0x9c
+   610a2:	f06f 0414 	mvn.w	r4, #20
+   610a6:	f7c6 ea92 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610aa:	e4e7      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610ac:	a927      	add	r1, sp, #156	@ 0x9c
+   610ae:	f06f 0409 	mvn.w	r4, #9
+   610b2:	f7c6 ea8c 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610b6:	e4e1      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610b8:	a927      	add	r1, sp, #156	@ 0x9c
+   610ba:	f06f 0405 	mvn.w	r4, #5
+   610be:	f7c6 ea86 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610c2:	e4db      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610c4:	a927      	add	r1, sp, #156	@ 0x9c
+   610c6:	f06f 0422 	mvn.w	r4, #34	@ 0x22
+   610ca:	f7c6 ea80 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610ce:	e4d5      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610d0:	a927      	add	r1, sp, #156	@ 0x9c
+   610d2:	2400      	movs	r4, #0
+   610d4:	f7c6 ea7a 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610d8:	e4d0      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610da:	f06f 0412 	mvn.w	r4, #18
+   610de:	e4cd      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610e0:	a927      	add	r1, sp, #156	@ 0x9c
+   610e2:	f7c6 ea74 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610e6:	e7c0      	b.n	6106a <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xb0e>
+   610e8:	a927      	add	r1, sp, #156	@ 0x9c
+   610ea:	f06f 0406 	mvn.w	r4, #6
+   610ee:	f7c6 ea6e 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610f2:	e4c3      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   610f4:	a927      	add	r1, sp, #156	@ 0x9c
+   610f6:	f06f 040b 	mvn.w	r4, #11
+   610fa:	f7c6 ea68 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   610fe:	e4bd      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61100:	f64a 22b4 	movw	r2, #43700	@ 0xaab4
+   61104:	9b27      	ldr	r3, [sp, #156]	@ 0x9c
+   61106:	f85a 0002 	ldr.w	r0, [sl, r2]
+   6110a:	f649 52c8 	movw	r2, #40392	@ 0x9dc8
+   6110e:	f83a 2002 	ldrh.w	r2, [sl, r2]
+   61112:	f06f 0424 	mvn.w	r4, #36	@ 0x24
+   61116:	f9b3 308c 	ldrsh.w	r3, [r3, #140]	@ 0x8c
+   6111a:	4925      	ldr	r1, [pc, #148]	@ (611b0 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc54>)
+   6111c:	9000      	str	r0, [sp, #0]
+   6111e:	4825      	ldr	r0, [pc, #148]	@ (611b4 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc58>)
+   61120:	4479      	add	r1, pc
+   61122:	4478      	add	r0, pc
+   61124:	f7c6 ecb0 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   61128:	e4a8      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   6112a:	a927      	add	r1, sp, #156	@ 0x9c
+   6112c:	f7c6 ea4e 	blx	275cc <_ZNSt5dequeIPN6modbus10BtStepItemESaIS2_EE16_M_push_back_auxIJRKS2_EEEvDpOT_@plt>
+   61130:	e779      	b.n	61026 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xaca>
+   61132:	f06f 040c 	mvn.w	r4, #12
+   61136:	e4a1      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61138:	4650      	mov	r0, sl
+   6113a:	f7c7 ee50 	blx	28ddc <_ZN6modbus9BtProcess10saveBtStepEv@plt>
+   6113e:	4604      	mov	r4, r0
+   61140:	bb30      	cbnz	r0, 61190 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc34>
+   61142:	f649 53ac 	movw	r3, #40364	@ 0x9dac
+   61146:	f24a 0031 	movw	r0, #41009	@ 0xa031
+   6114a:	f81a 2003 	ldrb.w	r2, [sl, r3]
+   6114e:	f64a 3140 	movw	r1, #43840	@ 0xab40
+   61152:	2301      	movs	r3, #1
+   61154:	f80a 3000 	strb.w	r3, [sl, r0]
+   61158:	f80a 3001 	strb.w	r3, [sl, r1]
+   6115c:	2a00      	cmp	r2, #0
+   6115e:	f43f ac57 	beq.w	60a10 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x4b4>
+   61162:	4915      	ldr	r1, [pc, #84]	@ (611b8 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc5c>)
+   61164:	f649 53c8 	movw	r3, #40392	@ 0x9dc8
+   61168:	4814      	ldr	r0, [pc, #80]	@ (611bc <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0xc60>)
+   6116a:	f83a 2003 	ldrh.w	r2, [sl, r3]
+   6116e:	4479      	add	r1, pc
+   61170:	4478      	add	r0, pc
+   61172:	f7c6 ec8a 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   61176:	e481      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61178:	f04f 34ff 	mov.w	r4, #4294967295
+   6117c:	e47e      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   6117e:	f06f 0410 	mvn.w	r4, #16
+   61182:	e47b      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61184:	f06f 040e 	mvn.w	r4, #14
+   61188:	e478      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   6118a:	f06f 0411 	mvn.w	r4, #17
+   6118e:	e475      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61190:	f06f 041e 	mvn.w	r4, #30
+   61194:	e472      	b.n	60a7c <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE+0x520>
+   61196:	bf00      	nop
+   61198:	00044102 	.word	0x00044102
+   6119c:	0003f93e 	.word	0x0003f93e
+   611a0:	0003fa16 	.word	0x0003fa16
+   611a4:	00043a54 	.word	0x00043a54
+   611a8:	0003f3ba 	.word	0x0003f3ba
+   611ac:	0003f444 	.word	0x0003f444
+   611b0:	0003f330 	.word	0x0003f330
+   611b4:	0003f36a 	.word	0x0003f36a
+   611b8:	0003f2e2 	.word	0x0003f2e2
+   611bc:	0003f560 	.word	0x0003f560
+
+000611c0 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE>:
+   611c0:	2900      	cmp	r1, #0
+   611c2:	f000 80e4 	beq.w	6138e <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1ce>
+   611c6:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+   611ca:	4605      	mov	r5, r0
+   611cc:	4608      	mov	r0, r1
+   611ce:	460e      	mov	r6, r1
+   611d0:	f7c8 eadc 	blx	2978c <_ZN6modbus14ModbustcpFrame6getFunEv@plt>
+   611d4:	4607      	mov	r7, r0
+   611d6:	4630      	mov	r0, r6
+   611d8:	f7c7 edb6 	blx	28d48 <_ZN6modbus14ModbustcpFrame5getIdEv@plt>
+   611dc:	4604      	mov	r4, r0
+   611de:	4630      	mov	r0, r6
+   611e0:	f7c8 e89e 	blx	29320 <_ZN6modbus14ModbustcpFrame5getNrEv@plt>
+   611e4:	f642 1350 	movw	r3, #10576	@ 0x2950
+   611e8:	58eb      	ldr	r3, [r5, r3]
+   611ea:	f649 51c8 	movw	r1, #40392	@ 0x9dc8
+   611ee:	5a69      	ldrh	r1, [r5, r1]
+   611f0:	2200      	movs	r2, #0
+   611f2:	f8d3 c000 	ldr.w	ip, [r3]
+   611f6:	f501 7180 	add.w	r1, r1, #256	@ 0x100
+   611fa:	4680      	mov	r8, r0
+   611fc:	4618      	mov	r0, r3
+   611fe:	f8dc 3014 	ldr.w	r3, [ip, #20]
+   61202:	4798      	blx	r3
+   61204:	2801      	cmp	r0, #1
+   61206:	d064      	beq.n	612d2 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x112>
+   61208:	f649 5398 	movw	r3, #40344	@ 0x9d98
+   6120c:	58ea      	ldr	r2, [r5, r3]
+   6120e:	b1fa      	cbz	r2, 61250 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x90>
+   61210:	f5a4 6135 	sub.w	r1, r4, #2896	@ 0xb50
+   61214:	295f      	cmp	r1, #95	@ 0x5f
+   61216:	f200 80b4 	bhi.w	61382 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c2>
+   6121a:	2f10      	cmp	r7, #16
+   6121c:	bf08      	it	eq
+   6121e:	f1b8 0f04 	cmpeq.w	r8, #4
+   61222:	f040 80ae 	bne.w	61382 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c2>
+   61226:	f011 0303 	ands.w	r3, r1, #3
+   6122a:	f040 80aa 	bne.w	61382 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c2>
+   6122e:	f5a4 6436 	sub.w	r4, r4, #2912	@ 0xb60
+   61232:	2c07      	cmp	r4, #7
+   61234:	bf9c      	itt	ls
+   61236:	f505 221c 	addls.w	r2, r5, #638976	@ 0x9c000
+   6123a:	f8c2 3184 	strls.w	r3, [r2, #388]	@ 0x184
+   6123e:	f200 80a0 	bhi.w	61382 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c2>
+   61242:	4628      	mov	r0, r5
+   61244:	1089      	asrs	r1, r1, #2
+   61246:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   6124a:	2200      	movs	r2, #0
+   6124c:	f7c8 b970 	b.w	29530 <_ZN6modbus9BtProcess7controlEii@plt>
+   61250:	f1a7 0710 	sub.w	r7, r7, #16
+   61254:	f5b4 6f30 	cmp.w	r4, #2816	@ 0xb00
+   61258:	bf08      	it	eq
+   6125a:	f1b8 0f15 	cmpeq.w	r8, #21
+   6125e:	fab7 f787 	clz	r7, r7
+   61262:	f505 211c 	add.w	r1, r5, #638976	@ 0x9c000
+   61266:	bf0c      	ite	eq
+   61268:	2001      	moveq	r0, #1
+   6126a:	2000      	movne	r0, #0
+   6126c:	097f      	lsrs	r7, r7, #5
+   6126e:	f8c1 2184 	str.w	r2, [r1, #388]	@ 0x184
+   61272:	4207      	tst	r7, r0
+   61274:	d173      	bne.n	6135e <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x19e>
+   61276:	f5a4 6135 	sub.w	r1, r4, #2896	@ 0xb50
+   6127a:	295f      	cmp	r1, #95	@ 0x5f
+   6127c:	f240 808a 	bls.w	61394 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1d4>
+   61280:	f5b4 6f3b 	cmp.w	r4, #2992	@ 0xbb0
+   61284:	bf14      	ite	ne
+   61286:	2200      	movne	r2, #0
+   61288:	f007 0201 	andeq.w	r2, r7, #1
+   6128c:	2a00      	cmp	r2, #0
+   6128e:	d043      	beq.n	61318 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x158>
+   61290:	f1b8 0f05 	cmp.w	r8, #5
+   61294:	d069      	beq.n	6136a <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1aa>
+   61296:	f5b4 6f62 	cmp.w	r4, #3616	@ 0xe20
+   6129a:	bf08      	it	eq
+   6129c:	f1b8 0f06 	cmpeq.w	r8, #6
+   612a0:	bf0c      	ite	eq
+   612a2:	2401      	moveq	r4, #1
+   612a4:	2400      	movne	r4, #0
+   612a6:	4222      	tst	r2, r4
+   612a8:	d010      	beq.n	612cc <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10c>
+   612aa:	4631      	mov	r1, r6
+   612ac:	4628      	mov	r0, r5
+   612ae:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   612b2:	f7c6 ba3d 	b.w	27730 <_ZN6modbus9BtProcess16calibrateChannelEPNS_14ModbustcpFrameE@plt>
+   612b6:	f5b4 6f60 	cmp.w	r4, #3584	@ 0xe00
+   612ba:	bf14      	ite	ne
+   612bc:	2200      	movne	r2, #0
+   612be:	f007 0201 	andeq.w	r2, r7, #1
+   612c2:	2a00      	cmp	r2, #0
+   612c4:	d03b      	beq.n	6133e <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x17e>
+   612c6:	f1b8 0f05 	cmp.w	r8, #5
+   612ca:	d054      	beq.n	61376 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1b6>
+   612cc:	2001      	movs	r0, #1
+   612ce:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+   612d2:	f5a4 6336 	sub.w	r3, r4, #2912	@ 0xb60
+   612d6:	2b07      	cmp	r3, #7
+   612d8:	d856      	bhi.n	61388 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c8>
+   612da:	2f10      	cmp	r7, #16
+   612dc:	bf08      	it	eq
+   612de:	f1b8 0f04 	cmpeq.w	r8, #4
+   612e2:	bf0c      	ite	eq
+   612e4:	2701      	moveq	r7, #1
+   612e6:	2700      	movne	r7, #0
+   612e8:	d14e      	bne.n	61388 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c8>
+   612ea:	07a2      	lsls	r2, r4, #30
+   612ec:	d14c      	bne.n	61388 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1c8>
+   612ee:	f649 5298 	movw	r2, #40344	@ 0x9d98
+   612f2:	f5a4 6135 	sub.w	r1, r4, #2896	@ 0xb50
+   612f6:	58aa      	ldr	r2, [r5, r2]
+   612f8:	2a00      	cmp	r2, #0
+   612fa:	d194      	bne.n	61226 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x66>
+   612fc:	f5a4 6135 	sub.w	r1, r4, #2896	@ 0xb50
+   61300:	f505 201c 	add.w	r0, r5, #638976	@ 0x9c000
+   61304:	295f      	cmp	r1, #95	@ 0x5f
+   61306:	f8c0 2184 	str.w	r2, [r0, #388]	@ 0x184
+   6130a:	d8b9      	bhi.n	61280 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0xc0>
+   6130c:	078b      	lsls	r3, r1, #30
+   6130e:	bf18      	it	ne
+   61310:	f04f 30ff 	movne.w	r0, #4294967295
+   61314:	d1db      	bne.n	612ce <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10e>
+   61316:	e794      	b.n	61242 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x82>
+   61318:	f5b4 6f40 	cmp.w	r4, #3072	@ 0xc00
+   6131c:	bf14      	ite	ne
+   6131e:	2200      	movne	r2, #0
+   61320:	f007 0201 	andeq.w	r2, r7, #1
+   61324:	2a00      	cmp	r2, #0
+   61326:	d0c6      	beq.n	612b6 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0xf6>
+   61328:	f1a8 0822 	sub.w	r8, r8, #34	@ 0x22
+   6132c:	f1b8 0f1b 	cmp.w	r8, #27
+   61330:	d8cc      	bhi.n	612cc <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10c>
+   61332:	4631      	mov	r1, r6
+   61334:	4628      	mov	r0, r5
+   61336:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   6133a:	f7c6 b8fd 	b.w	27538 <_ZN6modbus9BtProcess9addBtStepEPNS_14ModbustcpFrameE@plt>
+   6133e:	f5b4 6f61 	cmp.w	r4, #3600	@ 0xe10
+   61342:	bf14      	ite	ne
+   61344:	2200      	movne	r2, #0
+   61346:	f007 0201 	andeq.w	r2, r7, #1
+   6134a:	b342      	cbz	r2, 6139e <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1de>
+   6134c:	f1b8 0f09 	cmp.w	r8, #9
+   61350:	d1bc      	bne.n	612cc <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10c>
+   61352:	4631      	mov	r1, r6
+   61354:	4628      	mov	r0, r5
+   61356:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   6135a:	f7c7 b9eb 	b.w	28734 <_ZN6modbus9BtProcess10setChannelEPNS_14ModbustcpFrameE@plt>
+   6135e:	4631      	mov	r1, r6
+   61360:	4628      	mov	r0, r5
+   61362:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   61366:	f7c6 b859 	b.w	2741c <_ZN6modbus9BtProcess15setBtProtectionEPNS_14ModbustcpFrameE@plt>
+   6136a:	4631      	mov	r1, r6
+   6136c:	4628      	mov	r0, r5
+   6136e:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   61372:	f7c9 b833 	b.w	2a3dc <_ZN6modbus9BtProcess4jumpEPNS_14ModbustcpFrameE@plt>
+   61376:	4631      	mov	r1, r6
+   61378:	4628      	mov	r0, r5
+   6137a:	e8bd 41f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, lr}
+   6137e:	f7c6 b98d 	b.w	2769c <_ZN6modbus9BtProcess13switchChannelEPNS_14ModbustcpFrameE@plt>
+   61382:	f06f 0016 	mvn.w	r0, #22
+   61386:	e7a2      	b.n	612ce <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10e>
+   61388:	f06f 0015 	mvn.w	r0, #21
+   6138c:	e79f      	b.n	612ce <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x10e>
+   6138e:	f04f 30ff 	mov.w	r0, #4294967295
+   61392:	4770      	bx	lr
+   61394:	f1b8 0f04 	cmp.w	r8, #4
+   61398:	d101      	bne.n	6139e <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x1de>
+   6139a:	2f00      	cmp	r7, #0
+   6139c:	d1b6      	bne.n	6130c <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0x14c>
+   6139e:	463a      	mov	r2, r7
+   613a0:	e779      	b.n	61296 <_ZN6modbus9BtProcess7settingEPNS_14ModbustcpFrameE+0xd6>
+   613a2:	bf00      	nop
+
+==================== setStep TAIL [0x76780-0x77800] ====================
+
+controller-full\lib\libmodbus.so:     file format elf32-littlearm
+
+
+Disassembly of section .text:
+
+00076780 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x3c8>:
+   76780:	f8db 3030 	ldrgt.w	r3, [fp, #48]	@ 0x30
+   76784:	f043 0302 	orrgt.w	r3, r3, #2
+   76788:	f8cb 3030 	strgt.w	r3, [fp, #48]	@ 0x30
+   7678c:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   7678e:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   76792:	2b00      	cmp	r3, #0
+   76794:	f43f aebb 	beq.w	7650e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x156>
+   76798:	f8db 0030 	ldr.w	r0, [fp, #48]	@ 0x30
+   7679c:	4642      	mov	r2, r8
+   7679e:	f8bb 3000 	ldrh.w	r3, [fp]
+   767a2:	491e      	ldr	r1, [pc, #120]	@ (7681c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x464>)
+   767a4:	9000      	str	r0, [sp, #0]
+   767a6:	481e      	ldr	r0, [pc, #120]	@ (76820 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x468>)
+   767a8:	4479      	add	r1, pc
+   767aa:	4478      	add	r0, pc
+   767ac:	f7b1 e96c 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   767b0:	f8da 0004 	ldr.w	r0, [sl, #4]
+   767b4:	1f03      	subs	r3, r0, #4
+   767b6:	f1a0 0218 	sub.w	r2, r0, #24
+   767ba:	f023 0304 	bic.w	r3, r3, #4
+   767be:	4601      	mov	r1, r0
+   767c0:	2b00      	cmp	r3, #0
+   767c2:	bf18      	it	ne
+   767c4:	2a01      	cmpne	r2, #1
+   767c6:	f63f ae6f 	bhi.w	764a8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf0>
+   767ca:	f8da 3020 	ldr.w	r3, [sl, #32]
+   767ce:	b2db      	uxtb	r3, r3
+   767d0:	f88b 3020 	strb.w	r3, [fp, #32]
+   767d4:	2b00      	cmp	r3, #0
+   767d6:	f001 838f 	beq.w	77ef8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1b40>
+   767da:	f8da 302c 	ldr.w	r3, [sl, #44]	@ 0x2c
+   767de:	681b      	ldr	r3, [r3, #0]
+   767e0:	f8cb 3030 	str.w	r3, [fp, #48]	@ 0x30
+   767e4:	f8da 2024 	ldr.w	r2, [sl, #36]	@ 0x24
+   767e8:	4601      	mov	r1, r0
+   767ea:	f8da 3028 	ldr.w	r3, [sl, #40]	@ 0x28
+   767ee:	e9cb 230a 	strd	r2, r3, [fp, #40]	@ 0x28
+   767f2:	e659      	b.n	764a8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf0>
+   767f4:	f3af 8000 	nop.w
+   767f8:	00000000 	.word	0x00000000
+   767fc:	408f4000 	.word	0x408f4000
+   76800:	00000000 	.word	0x00000000
+   76804:	412e8480 	.word	0x412e8480
+   76808:	00000000 	.word	0x00000000
+   7680c:	3cb00000 	.word	0x3cb00000
+   76810:	00048c30 	.word	0x00048c30
+   76814:	0002eb6e 	.word	0x0002eb6e
+   76818:	0002ebb4 	.word	0x0002ebb4
+   7681c:	0002e994 	.word	0x0002e994
+   76820:	0002f01a 	.word	0x0002f01a
+   76824:	2815      	cmp	r0, #21
+   76826:	f000 809b 	beq.w	76960 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x5a8>
+   7682a:	280c      	cmp	r0, #12
+   7682c:	f000 8388 	beq.w	76f40 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xb88>
+   76830:	280d      	cmp	r0, #13
+   76832:	f000 8095 	beq.w	76960 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x5a8>
+   76836:	280a      	cmp	r0, #10
+   76838:	f000 83f9 	beq.w	7702e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xc76>
+   7683c:	280e      	cmp	r0, #14
+   7683e:	f000 852d 	beq.w	7729c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xee4>
+   76842:	2810      	cmp	r0, #16
+   76844:	f000 85d7 	beq.w	773f6 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x103e>
+   76848:	281b      	cmp	r0, #27
+   7684a:	f040 87ba 	bne.w	777c2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x140a>
+   7684e:	f8da 2008 	ldr.w	r2, [sl, #8]
+   76852:	2102      	movs	r1, #2
+   76854:	f8cb 1234 	str.w	r1, [fp, #564]	@ 0x234
+   76858:	2a00      	cmp	r2, #0
+   7685a:	f341 8042 	ble.w	778e2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x152a>
+   7685e:	f8da 101c 	ldr.w	r1, [sl, #28]
+   76862:	2900      	cmp	r1, #0
+   76864:	f341 803d 	ble.w	778e2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x152a>
+   76868:	f8da 3018 	ldr.w	r3, [sl, #24]
+   7686c:	2001      	movs	r0, #1
+   7686e:	ed93 0b00 	vldr	d0, [r3]
+   76872:	f7b2 ea06 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   76876:	f8da 1020 	ldr.w	r1, [sl, #32]
+   7687a:	f8da 2024 	ldr.w	r2, [sl, #36]	@ 0x24
+   7687e:	b2c9      	uxtb	r1, r1
+   76880:	f88b 0230 	strb.w	r0, [fp, #560]	@ 0x230
+   76884:	f8da 3028 	ldr.w	r3, [sl, #40]	@ 0x28
+   76888:	f88b 123c 	strb.w	r1, [fp, #572]	@ 0x23c
+   7688c:	e9cb 2392 	strd	r2, r3, [fp, #584]	@ 0x248
+   76890:	2900      	cmp	r1, #0
+   76892:	f001 820a 	beq.w	77caa <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x18f2>
+   76896:	f8da 502c 	ldr.w	r5, [sl, #44]	@ 0x2c
+   7689a:	f8db 0240 	ldr.w	r0, [fp, #576]	@ 0x240
+   7689e:	682d      	ldr	r5, [r5, #0]
+   768a0:	f8cb 5250 	str.w	r5, [fp, #592]	@ 0x250
+   768a4:	e9cd 5000 	strd	r5, r0, [sp]
+   768a8:	48d5      	ldr	r0, [pc, #852]	@ (76c00 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x848>)
+   768aa:	4478      	add	r0, pc
+   768ac:	f7b1 e8ec 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   768b0:	f8da 3030 	ldr.w	r3, [sl, #48]	@ 0x30
+   768b4:	2b00      	cmp	r3, #0
+   768b6:	f341 835f 	ble.w	77f78 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1bc0>
+   768ba:	f8da 2034 	ldr.w	r2, [sl, #52]	@ 0x34
+   768be:	b2d2      	uxtb	r2, r2
+   768c0:	f88b 2254 	strb.w	r2, [fp, #596]	@ 0x254
+   768c4:	2a00      	cmp	r2, #0
+   768c6:	f001 833d 	beq.w	77f44 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1b8c>
+   768ca:	f8da 2040 	ldr.w	r2, [sl, #64]	@ 0x40
+   768ce:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   768d0:	6811      	ldr	r1, [r2, #0]
+   768d2:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   768d6:	f8cb 1260 	str.w	r1, [fp, #608]	@ 0x260
+   768da:	2b00      	cmp	r3, #0
+   768dc:	f041 8524 	bne.w	78328 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1f70>
+   768e0:	f8da 6038 	ldr.w	r6, [sl, #56]	@ 0x38
+   768e4:	f8da 703c 	ldr.w	r7, [sl, #60]	@ 0x3c
+   768e8:	e9cb 6796 	strd	r6, r7, [fp, #600]	@ 0x258
+   768ec:	2b00      	cmp	r3, #0
+   768ee:	f041 8320 	bne.w	77f32 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1b7a>
+   768f2:	48c4      	ldr	r0, [pc, #784]	@ (76c04 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x84c>)
+   768f4:	f8da 1044 	ldr.w	r1, [sl, #68]	@ 0x44
+   768f8:	4478      	add	r0, pc
+   768fa:	f7b1 e8c6 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   768fe:	f8da 3044 	ldr.w	r3, [sl, #68]	@ 0x44
+   76902:	2b00      	cmp	r3, #0
+   76904:	f340 8759 	ble.w	777ba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1402>
+   76908:	f8da 2048 	ldr.w	r2, [sl, #72]	@ 0x48
+   7690c:	f8da 004c 	ldr.w	r0, [sl, #76]	@ 0x4c
+   76910:	f8da 1050 	ldr.w	r1, [sl, #80]	@ 0x50
+   76914:	f002 0501 	and.w	r5, r2, #1
+   76918:	f3c2 0240 	ubfx	r2, r2, #1, #1
+   7691c:	f88b 5270 	strb.w	r5, [fp, #624]	@ 0x270
+   76920:	f88b 228c 	strb.w	r2, [fp, #652]	@ 0x28c
+   76924:	e9cb 01a0 	strd	r0, r1, [fp, #640]	@ 0x280
+   76928:	f8da 3054 	ldr.w	r3, [sl, #84]	@ 0x54
+   7692c:	2d00      	cmp	r5, #0
+   7692e:	f001 83a5 	beq.w	7807c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1cc4>
+   76932:	681b      	ldr	r3, [r3, #0]
+   76934:	f8cb 3288 	str.w	r3, [fp, #648]	@ 0x288
+   76938:	e9db 679e 	ldrd	r6, r7, [fp, #632]	@ 0x278
+   7693c:	e9cd 0100 	strd	r0, r1, [sp]
+   76940:	4629      	mov	r1, r5
+   76942:	f8db 3288 	ldr.w	r3, [fp, #648]	@ 0x288
+   76946:	48b0      	ldr	r0, [pc, #704]	@ (76c08 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x850>)
+   76948:	e9cd 6704 	strd	r6, r7, [sp, #16]
+   7694c:	4478      	add	r0, pc
+   7694e:	9302      	str	r3, [sp, #8]
+   76950:	f7b1 e89a 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   76954:	f8da 1004 	ldr.w	r1, [sl, #4]
+   76958:	e5a6      	b.n	764a8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf0>
+   7695a:	23f1      	movs	r3, #241	@ 0xf1
+   7695c:	f8ab 3002 	strh.w	r3, [fp, #2]
+   76960:	efc0 0010 	vmov.i32	d16, #0	@ 0x00000000
+   76964:	f89a 1058 	ldrb.w	r1, [sl, #88]	@ 0x58
+   76968:	f06f 4300 	mvn.w	r3, #2147483648	@ 0x80000000
+   7696c:	2200      	movs	r2, #0
+   7696e:	f8cb 31f0 	str.w	r3, [fp, #496]	@ 0x1f0
+   76972:	edcb 0b7a 	vstr	d16, [fp, #488]	@ 0x1e8
+   76976:	f8cb 31f8 	str.w	r3, [fp, #504]	@ 0x1f8
+   7697a:	f8cb 31f4 	str.w	r3, [fp, #500]	@ 0x1f4
+   7697e:	edcb 0b20 	vstr	d16, [fp, #128]	@ 0x80
+   76982:	e9cb 337f 	strd	r3, r3, [fp, #508]	@ 0x1fc
+   76986:	f8ab 207a 	strh.w	r2, [fp, #122]	@ 0x7a
+   7698a:	f88b 2290 	strb.w	r2, [fp, #656]	@ 0x290
+   7698e:	2900      	cmp	r1, #0
+   76990:	f000 814a 	beq.w	76c28 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x870>
+   76994:	9808      	ldr	r0, [sp, #32]
+   76996:	4616      	mov	r6, r2
+   76998:	499c      	ldr	r1, [pc, #624]	@ (76c0c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x854>)
+   7699a:	4657      	mov	r7, sl
+   7699c:	4a9c      	ldr	r2, [pc, #624]	@ (76c10 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x858>)
+   7699e:	4605      	mov	r5, r0
+   769a0:	4b9c      	ldr	r3, [pc, #624]	@ (76c14 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x85c>)
+   769a2:	5841      	ldr	r1, [r0, r1]
+   769a4:	ed9f 8b94 	vldr	d8, [pc, #592]	@ 76bf8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x840>
+   769a8:	910e      	str	r1, [sp, #56]	@ 0x38
+   769aa:	5880      	ldr	r0, [r0, r2]
+   769ac:	900f      	str	r0, [sp, #60]	@ 0x3c
+   769ae:	58eb      	ldr	r3, [r5, r3]
+   769b0:	9414      	str	r4, [sp, #80]	@ 0x50
+   769b2:	4634      	mov	r4, r6
+   769b4:	e9cd 9815 	strd	r9, r8, [sp, #84]	@ 0x54
+   769b8:	9310      	str	r3, [sp, #64]	@ 0x40
+   769ba:	4b97      	ldr	r3, [pc, #604]	@ (76c18 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x860>)
+   769bc:	447b      	add	r3, pc
+   769be:	930c      	str	r3, [sp, #48]	@ 0x30
+   769c0:	4b96      	ldr	r3, [pc, #600]	@ (76c1c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x864>)
+   769c2:	447b      	add	r3, pc
+   769c4:	9312      	str	r3, [sp, #72]	@ 0x48
+   769c6:	e05a      	b.n	76a7e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6c6>
+   769c8:	f240 1e1b 	movw	lr, #283	@ 0x11b
+   769cc:	fb0e ae05 	mla	lr, lr, r5, sl
+   769d0:	f8de 1059 	ldr.w	r1, [lr, #89]	@ 0x59
+   769d4:	2901      	cmp	r1, #1
+   769d6:	f040 80f3 	bne.w	76bc0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x808>
+   769da:	f997 c16e 	ldrsb.w	ip, [r7, #366]	@ 0x16e
+   769de:	f8de e062 	ldr.w	lr, [lr, #98]	@ 0x62
+   769e2:	f1bc 0f00 	cmp.w	ip, #0
+   769e6:	f040 80ef 	bne.w	76bc8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x810>
+   769ea:	f1be 0f01 	cmp.w	lr, #1
+   769ee:	f000 80eb 	beq.w	76bc8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x810>
+   769f2:	f020 0802 	bic.w	r8, r0, #2
+   769f6:	2805      	cmp	r0, #5
+   769f8:	bf18      	it	ne
+   769fa:	f1b8 0f01 	cmpne.w	r8, #1
+   769fe:	f040 80e3 	bne.w	76bc8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x810>
+   76a02:	b2f6      	uxtb	r6, r6
+   76a04:	2e01      	cmp	r6, #1
+   76a06:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76a0a:	d80a      	bhi.n	76a22 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x66a>
+   76a0c:	f106 38ff 	add.w	r8, r6, #4294967295
+   76a10:	45a8      	cmp	r8, r5
+   76a12:	f340 82b8 	ble.w	76f86 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xbce>
+   76a16:	f897 828e 	ldrb.w	r8, [r7, #654]	@ 0x28e
+   76a1a:	f1b8 0f01 	cmp.w	r8, #1
+   76a1e:	f240 82b2 	bls.w	76f86 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xbce>
+   76a22:	f240 181b 	movw	r8, #283	@ 0x11b
+   76a26:	445b      	add	r3, fp
+   76a28:	fb08 a505 	mla	r5, r8, r5, sl
+   76a2c:	f102 0815 	add.w	r8, r2, #21
+   76a30:	f8a3 129a 	strh.w	r1, [r3, #666]	@ 0x29a
+   76a34:	0c09      	lsrs	r1, r1, #16
+   76a36:	f883 029d 	strb.w	r0, [r3, #669]	@ 0x29d
+   76a3a:	ea4f 1848 	mov.w	r8, r8, lsl #5
+   76a3e:	f883 c29e 	strb.w	ip, [r3, #670]	@ 0x29e
+   76a42:	eb0b 0008 	add.w	r0, fp, r8
+   76a46:	f8a3 1298 	strh.w	r1, [r3, #664]	@ 0x298
+   76a4a:	3201      	adds	r2, #1
+   76a4c:	f8d5 116f 	ldr.w	r1, [r5, #367]	@ 0x16f
+   76a50:	f8c0 e004 	str.w	lr, [r0, #4]
+   76a54:	f84b 1008 	str.w	r1, [fp, r8]
+   76a58:	f8d5 0066 	ldr.w	r0, [r5, #102]	@ 0x66
+   76a5c:	f8d5 106a 	ldr.w	r1, [r5, #106]	@ 0x6a
+   76a60:	e9c3 01aa 	strd	r0, r1, [r3, #680]	@ 0x2a8
+   76a64:	f8d5 006e 	ldr.w	r0, [r5, #110]	@ 0x6e
+   76a68:	f8d5 1072 	ldr.w	r1, [r5, #114]	@ 0x72
+   76a6c:	f88b 2290 	strb.w	r2, [fp, #656]	@ 0x290
+   76a70:	e9c3 01ac 	strd	r0, r1, [r3, #688]	@ 0x2b0
+   76a74:	42b4      	cmp	r4, r6
+   76a76:	f207 171b 	addw	r7, r7, #283	@ 0x11b
+   76a7a:	f280 80d1 	bge.w	76c20 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x868>
+   76a7e:	f240 1c1b 	movw	ip, #283	@ 0x11b
+   76a82:	f8da 1000 	ldr.w	r1, [sl]
+   76a86:	fb0c ac04 	mla	ip, ip, r4, sl
+   76a8a:	9e0e      	ldr	r6, [sp, #56]	@ 0x38
+   76a8c:	4625      	mov	r5, r4
+   76a8e:	3401      	adds	r4, #1
+   76a90:	980c      	ldr	r0, [sp, #48]	@ 0x30
+   76a92:	f10c 0358 	add.w	r3, ip, #88	@ 0x58
+   76a96:	4622      	mov	r2, r4
+   76a98:	f8dc 806e 	ldr.w	r8, [ip, #110]	@ 0x6e
+   76a9c:	9308      	str	r3, [sp, #32]
+   76a9e:	f8dc 9072 	ldr.w	r9, [ip, #114]	@ 0x72
+   76aa2:	f8dc 3059 	ldr.w	r3, [ip, #89]	@ 0x59
+   76aa6:	e9cd 8906 	strd	r8, r9, [sp, #24]
+   76aaa:	f10c 0868 	add.w	r8, ip, #104	@ 0x68
+   76aae:	f997 9173 	ldrsb.w	r9, [r7, #371]	@ 0x173
+   76ab2:	fa0f fe83 	sxth.w	lr, r3
+   76ab6:	141b      	asrs	r3, r3, #16
+   76ab8:	f856 6029 	ldr.w	r6, [r6, r9, lsl #2]
+   76abc:	9604      	str	r6, [sp, #16]
+   76abe:	f8dc c16f 	ldr.w	ip, [ip, #367]	@ 0x16f
+   76ac2:	9e0f      	ldr	r6, [sp, #60]	@ 0x3c
+   76ac4:	f8cd c00c 	str.w	ip, [sp, #12]
+   76ac8:	f997 c16e 	ldrsb.w	ip, [r7, #366]	@ 0x16e
+   76acc:	f856 602c 	ldr.w	r6, [r6, ip, lsl #2]
+   76ad0:	9602      	str	r6, [sp, #8]
+   76ad2:	9e10      	ldr	r6, [sp, #64]	@ 0x40
+   76ad4:	f997 c05d 	ldrsb.w	ip, [r7, #93]	@ 0x5d
+   76ad8:	f856 602c 	ldr.w	r6, [r6, ip, lsl #2]
+   76adc:	e9cd e600 	strd	lr, r6, [sp]
+   76ae0:	f7b0 efd2 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   76ae4:	9b08      	ldr	r3, [sp, #32]
+   76ae6:	f8d3 1001 	ldr.w	r1, [r3, #1]
+   76aea:	f3c1 4607 	ubfx	r6, r1, #16, #8
+   76aee:	f1a6 030a 	sub.w	r3, r6, #10
+   76af2:	b289      	uxth	r1, r1
+   76af4:	2b01      	cmp	r3, #1
+   76af6:	d96a      	bls.n	76bce <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x816>
+   76af8:	2e01      	cmp	r6, #1
+   76afa:	bf0c      	ite	eq
+   76afc:	ea4f 3821 	moveq.w	r8, r1, asr #12
+   76b00:	f04f 0800 	movne.w	r8, #0
+   76b04:	4631      	mov	r1, r6
+   76b06:	980a      	ldr	r0, [sp, #40]	@ 0x28
+   76b08:	4642      	mov	r2, r8
+   76b0a:	f7b2 e974 	blx	28df4 <_ZN6modbus16BtProcessHandler17checkDeviceEnableEii@plt>
+   76b0e:	f89b 2290 	ldrb.w	r2, [fp, #656]	@ 0x290
+   76b12:	f997 6173 	ldrsb.w	r6, [r7, #371]	@ 0x173
+   76b16:	f997 005d 	ldrsb.w	r0, [r7, #93]	@ 0x5d
+   76b1a:	0153      	lsls	r3, r2, #5
+   76b1c:	eb0b 0103 	add.w	r1, fp, r3
+   76b20:	f881 629c 	strb.w	r6, [r1, #668]	@ 0x29c
+   76b24:	2800      	cmp	r0, #0
+   76b26:	f47f af4f 	bne.w	769c8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x610>
+   76b2a:	f240 161b 	movw	r6, #283	@ 0x11b
+   76b2e:	fb06 a605 	mla	r6, r6, r5, sl
+   76b32:	f8d6 0059 	ldr.w	r0, [r6, #89]	@ 0x59
+   76b36:	1403      	asrs	r3, r0, #16
+   76b38:	2b04      	cmp	r3, #4
+   76b3a:	f000 81a5 	beq.w	76e88 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xad0>
+   76b3e:	2801      	cmp	r0, #1
+   76b40:	f000 81c5 	beq.w	76ece <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xb16>
+   76b44:	2802      	cmp	r0, #2
+   76b46:	f000 818c 	beq.w	76e62 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xaaa>
+   76b4a:	2803      	cmp	r0, #3
+   76b4c:	f000 81d9 	beq.w	76f02 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xb4a>
+   76b50:	2804      	cmp	r0, #4
+   76b52:	f000 8222 	beq.w	76f9a <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xbe2>
+   76b56:	2805      	cmp	r0, #5
+   76b58:	f000 8236 	beq.w	76fc8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xc10>
+   76b5c:	2806      	cmp	r0, #6
+   76b5e:	d02c      	beq.n	76bba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x802>
+   76b60:	2807      	cmp	r0, #7
+   76b62:	f000 83f6 	beq.w	77352 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf9a>
+   76b66:	2808      	cmp	r0, #8
+   76b68:	f000 82fb 	beq.w	77162 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xdaa>
+   76b6c:	2809      	cmp	r0, #9
+   76b6e:	f000 8413 	beq.w	77398 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xfe0>
+   76b72:	280a      	cmp	r0, #10
+   76b74:	f000 84e2 	beq.w	7753c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1184>
+   76b78:	280b      	cmp	r0, #11
+   76b7a:	f000 86e4 	beq.w	77946 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x158e>
+   76b7e:	280c      	cmp	r0, #12
+   76b80:	f000 874d 	beq.w	77a1e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1666>
+   76b84:	280d      	cmp	r0, #13
+   76b86:	f000 87a1 	beq.w	77acc <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1714>
+   76b8a:	280e      	cmp	r0, #14
+   76b8c:	f000 8776 	beq.w	77a7c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x16c4>
+   76b90:	280f      	cmp	r0, #15
+   76b92:	f001 8061 	beq.w	77c58 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x18a0>
+   76b96:	2810      	cmp	r0, #16
+   76b98:	f001 8035 	beq.w	77c06 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x184e>
+   76b9c:	2811      	cmp	r0, #17
+   76b9e:	f001 8009 	beq.w	77bb4 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x17fc>
+   76ba2:	2835      	cmp	r0, #53	@ 0x35
+   76ba4:	f000 87da 	beq.w	77b5c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x17a4>
+   76ba8:	2846      	cmp	r0, #70	@ 0x46
+   76baa:	f001 835b 	beq.w	78264 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1eac>
+   76bae:	2848      	cmp	r0, #72	@ 0x48
+   76bb0:	f001 8301 	beq.w	781b6 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1dfe>
+   76bb4:	2849      	cmp	r0, #73	@ 0x49
+   76bb6:	f001 83c9 	beq.w	7834c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1f94>
+   76bba:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76bbe:	e759      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76bc0:	f8de e062 	ldr.w	lr, [lr, #98]	@ 0x62
+   76bc4:	f997 c16e 	ldrsb.w	ip, [r7, #366]	@ 0x16e
+   76bc8:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76bcc:	e729      	b.n	76a22 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x66a>
+   76bce:	f8d8 300a 	ldr.w	r3, [r8, #10]
+   76bd2:	f8d8 2006 	ldr.w	r2, [r8, #6]
+   76bd6:	9812      	ldr	r0, [sp, #72]	@ 0x48
+   76bd8:	ee07 3a90 	vmov	s15, r3
+   76bdc:	f3c2 2307 	ubfx	r3, r2, #8, #8
+   76be0:	fa5f f882 	uxtb.w	r8, r2
+   76be4:	0c12      	lsrs	r2, r2, #16
+   76be6:	eef7 0ae7 	vcvt.f64.f32	d16, s15
+   76bea:	9200      	str	r2, [sp, #0]
+   76bec:	4642      	mov	r2, r8
+   76bee:	edcd 0b02 	vstr	d16, [sp, #8]
+   76bf2:	f7b0 ef4a 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   76bf6:	e785      	b.n	76b04 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x74c>
+   76bf8:	00000000 	.word	0x00000000
+   76bfc:	412e8480 	.word	0x412e8480
+   76c00:	0002ebd2 	.word	0x0002ebd2
+   76c04:	0002eb0c 	.word	0x0002eb0c
+   76c08:	0002ead8 	.word	0x0002ead8
+   76c0c:	000015bc 	.word	0x000015bc
+   76c10:	00001588 	.word	0x00001588
+   76c14:	00001564 	.word	0x00001564
+   76c18:	0002ee38 	.word	0x0002ee38
+   76c1c:	0002ee9a 	.word	0x0002ee9a
+   76c20:	e9dd 4914 	ldrd	r4, r9, [sp, #80]	@ 0x50
+   76c24:	f8dd 8058 	ldr.w	r8, [sp, #88]	@ 0x58
+   76c28:	f50a 5211 	add.w	r2, sl, #9280	@ 0x2440
+   76c2c:	f50d 66df 	add.w	r6, sp, #1784	@ 0x6f8
+   76c30:	4696      	mov	lr, r2
+   76c32:	4613      	mov	r3, r2
+   76c34:	322f      	adds	r2, #47	@ 0x2f
+   76c36:	3338      	adds	r3, #56	@ 0x38
+   76c38:	4677      	mov	r7, lr
+   76c3a:	3733      	adds	r7, #51	@ 0x33
+   76c3c:	6812      	ldr	r2, [r2, #0]
+   76c3e:	4675      	mov	r5, lr
+   76c40:	f8de 000e 	ldr.w	r0, [lr, #14]
+   76c44:	353c      	adds	r5, #60	@ 0x3c
+   76c46:	f8de 1012 	ldr.w	r1, [lr, #18]
+   76c4a:	9208      	str	r2, [sp, #32]
+   76c4c:	681b      	ldr	r3, [r3, #0]
+   76c4e:	f8de 2016 	ldr.w	r2, [lr, #22]
+   76c52:	930c      	str	r3, [sp, #48]	@ 0x30
+   76c54:	f8de 301a 	ldr.w	r3, [lr, #26]
+   76c58:	683f      	ldr	r7, [r7, #0]
+   76c5a:	9709      	str	r7, [sp, #36]	@ 0x24
+   76c5c:	682d      	ldr	r5, [r5, #0]
+   76c5e:	c60f      	stmia	r6!, {r0, r1, r2, r3}
+   76c60:	f242 426e 	movw	r2, #9326	@ 0x246e
+   76c64:	f242 4377 	movw	r3, #9335	@ 0x2477
+   76c68:	f8de 001e 	ldr.w	r0, [lr, #30]
+   76c6c:	f8de 1022 	ldr.w	r1, [lr, #34]	@ 0x22
+   76c70:	f81a 7003 	ldrb.w	r7, [sl, r3]
+   76c74:	f81a c002 	ldrb.w	ip, [sl, r2]
+   76c78:	f8de 302a 	ldr.w	r3, [lr, #42]	@ 0x2a
+   76c7c:	f8de 2026 	ldr.w	r2, [lr, #38]	@ 0x26
+   76c80:	eddd 0b08 	vldr	d16, [sp, #32]
+   76c84:	950d      	str	r5, [sp, #52]	@ 0x34
+   76c86:	f50d 65e4 	add.w	r5, sp, #1824	@ 0x720
+   76c8a:	950e      	str	r5, [sp, #56]	@ 0x38
+   76c8c:	f50a 5512 	add.w	r5, sl, #9344	@ 0x2480
+   76c90:	c60f      	stmia	r6!, {r0, r1, r2, r3}
+   76c92:	f105 0e34 	add.w	lr, r5, #52	@ 0x34
+   76c96:	9b0e      	ldr	r3, [sp, #56]	@ 0x38
+   76c98:	3504      	adds	r5, #4
+   76c9a:	f20d 763c 	addw	r6, sp, #1852	@ 0x73c
+   76c9e:	edc3 0b00 	vstr	d16, [r3]
+   76ca2:	f50d 63e6 	add.w	r3, sp, #1840	@ 0x730
+   76ca6:	f88b c6b8 	strb.w	ip, [fp, #1720]	@ 0x6b8
+   76caa:	f88b 76c8 	strb.w	r7, [fp, #1736]	@ 0x6c8
+   76cae:	eddd 0b0c 	vldr	d16, [sp, #48]	@ 0x30
+   76cb2:	edc3 0b00 	vstr	d16, [r3]
+   76cb6:	6828      	ldr	r0, [r5, #0]
+   76cb8:	3510      	adds	r5, #16
+   76cba:	f855 1c0c 	ldr.w	r1, [r5, #-12]
+   76cbe:	4637      	mov	r7, r6
+   76cc0:	f855 2c08 	ldr.w	r2, [r5, #-8]
+   76cc4:	3610      	adds	r6, #16
+   76cc6:	f855 3c04 	ldr.w	r3, [r5, #-4]
+   76cca:	4575      	cmp	r5, lr
+   76ccc:	c70f      	stmia	r7!, {r0, r1, r2, r3}
+   76cce:	d1f2      	bne.n	76cb6 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x8fe>
+   76cd0:	f50a 5316 	add.w	r3, sl, #9600	@ 0x2580
+   76cd4:	6828      	ldr	r0, [r5, #0]
+   76cd6:	f50a 5112 	add.w	r1, sl, #9344	@ 0x2480
+   76cda:	461a      	mov	r2, r3
+   76cdc:	3210      	adds	r2, #16
+   76cde:	68df      	ldr	r7, [r3, #12]
+   76ce0:	f50d 63ee 	add.w	r3, sp, #1904	@ 0x770
+   76ce4:	6812      	ldr	r2, [r2, #0]
+   76ce6:	680d      	ldr	r5, [r1, #0]
+   76ce8:	6030      	str	r0, [r6, #0]
+   76cea:	4618      	mov	r0, r3
+   76cec:	990a      	ldr	r1, [sp, #40]	@ 0x28
+   76cee:	f8cb 27e8 	str.w	r2, [fp, #2024]	@ 0x7e8
+   76cf2:	22d4      	movs	r2, #212	@ 0xd4
+   76cf4:	f501 4100 	add.w	r1, r1, #32768	@ 0x8000
+   76cf8:	f8cb 77e4 	str.w	r7, [fp, #2020]	@ 0x7e4
+   76cfc:	31b8      	adds	r1, #184	@ 0xb8
+   76cfe:	f8cb 56d8 	str.w	r5, [fp, #1752]	@ 0x6d8
+   76d02:	f7b2 eb62 	blx	293c8 <memcpy@plt+0x4>
+   76d06:	f50a 5112 	add.w	r1, sl, #9344	@ 0x2480
+   76d0a:	3138      	adds	r1, #56	@ 0x38
+   76d0c:	680a      	ldr	r2, [r1, #0]
+   76d0e:	2a00      	cmp	r2, #0
+   76d10:	dd02      	ble.n	76d18 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x960>
+   76d12:	22d4      	movs	r2, #212	@ 0xd4
+   76d14:	f7b2 eb58 	blx	293c8 <memcpy@plt+0x4>
+   76d18:	f242 53a0 	movw	r3, #9632	@ 0x25a0
+   76d1c:	f242 569c 	movw	r6, #9628	@ 0x259c
+   76d20:	f85a 0003 	ldr.w	r0, [sl, r3]
+   76d24:	f85a 3006 	ldr.w	r3, [sl, r6]
+   76d28:	1ac0      	subs	r0, r0, r3
+   76d2a:	2800      	cmp	r0, #0
+   76d2c:	ea4f 03e0 	mov.w	r3, r0, asr #3
+   76d30:	f8cb 37f8 	str.w	r3, [fp, #2040]	@ 0x7f8
+   76d34:	dd16      	ble.n	76d64 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x9ac>
+   76d36:	f1b3 5f80 	cmp.w	r3, #268435456	@ 0x10000000
+   76d3a:	f081 837e 	bcs.w	7843a <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x2082>
+   76d3e:	f7b0 ed34 	blx	277a8 <_Znaj@plt>
+   76d42:	f8db 57f8 	ldr.w	r5, [fp, #2040]	@ 0x7f8
+   76d46:	2d00      	cmp	r5, #0
+   76d48:	4602      	mov	r2, r0
+   76d4a:	f8cb 07fc 	str.w	r0, [fp, #2044]	@ 0x7fc
+   76d4e:	dd09      	ble.n	76d64 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x9ac>
+   76d50:	f85a 3006 	ldr.w	r3, [sl, r6]
+   76d54:	eb03 05c5 	add.w	r5, r3, r5, lsl #3
+   76d58:	e8f3 0102 	ldrd	r0, r1, [r3], #8
+   76d5c:	42ab      	cmp	r3, r5
+   76d5e:	e8e2 0102 	strd	r0, r1, [r2], #8
+   76d62:	d1f9      	bne.n	76d58 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x9a0>
+   76d64:	f50a 5516 	add.w	r5, sl, #9600	@ 0x2580
+   76d68:	462a      	mov	r2, r5
+   76d6a:	3234      	adds	r2, #52	@ 0x34
+   76d6c:	462f      	mov	r7, r5
+   76d6e:	3738      	adds	r7, #56	@ 0x38
+   76d70:	6812      	ldr	r2, [r2, #0]
+   76d72:	462b      	mov	r3, r5
+   76d74:	6ae8      	ldr	r0, [r5, #44]	@ 0x2c
+   76d76:	462e      	mov	r6, r5
+   76d78:	f50a 5517 	add.w	r5, sl, #9664	@ 0x25c0
+   76d7c:	363c      	adds	r6, #60	@ 0x3c
+   76d7e:	9208      	str	r2, [sp, #32]
+   76d80:	f60d 0268 	addw	r2, sp, #2152	@ 0x868
+   76d84:	683f      	ldr	r7, [r7, #0]
+   76d86:	3509      	adds	r5, #9
+   76d88:	6b19      	ldr	r1, [r3, #48]	@ 0x30
+   76d8a:	9709      	str	r7, [sp, #36]	@ 0x24
+   76d8c:	eddd 0b08 	vldr	d16, [sp, #32]
+   76d90:	f8d5 701d 	ldr.w	r7, [r5, #29]
+   76d94:	f8d3 c028 	ldr.w	ip, [r3, #40]	@ 0x28
+   76d98:	f60d 0378 	addw	r3, sp, #2168	@ 0x878
+   76d9c:	e9c2 0100 	strd	r0, r1, [r2]
+   76da0:	f50d 6207 	add.w	r2, sp, #2160	@ 0x870
+   76da4:	6830      	ldr	r0, [r6, #0]
+   76da6:	edc2 0b00 	vstr	d16, [r2]
+   76daa:	6871      	ldr	r1, [r6, #4]
+   76dac:	68b2      	ldr	r2, [r6, #8]
+   76dae:	7b36      	ldrb	r6, [r6, #12]
+   76db0:	f8cb c800 	str.w	ip, [fp, #2048]	@ 0x800
+   76db4:	c307      	stmia	r3!, {r0, r1, r2}
+   76db6:	701e      	strb	r6, [r3, #0]
+   76db8:	f8da 3004 	ldr.w	r3, [sl, #4]
+   76dbc:	6828      	ldr	r0, [r5, #0]
+   76dbe:	6869      	ldr	r1, [r5, #4]
+   76dc0:	2b17      	cmp	r3, #23
+   76dc2:	68aa      	ldr	r2, [r5, #8]
+   76dc4:	7b2d      	ldrb	r5, [r5, #12]
+   76dc6:	f8cd 0885 	str.w	r0, [sp, #2181]	@ 0x885
+   76dca:	f8cd 1889 	str.w	r1, [sp, #2185]	@ 0x889
+   76dce:	f8cd 288d 	str.w	r2, [sp, #2189]	@ 0x88d
+   76dd2:	f88d 5891 	strb.w	r5, [sp, #2193]	@ 0x891
+   76dd6:	f8cb 7844 	str.w	r7, [fp, #2116]	@ 0x844
+   76dda:	d10e      	bne.n	76dfa <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xa42>
+   76ddc:	f8da 3008 	ldr.w	r3, [sl, #8]
+   76de0:	2b00      	cmp	r3, #0
+   76de2:	f000 8108 	beq.w	76ff6 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xc3e>
+   76de6:	f8da 3018 	ldr.w	r3, [sl, #24]
+   76dea:	2201      	movs	r2, #1
+   76dec:	990e      	ldr	r1, [sp, #56]	@ 0x38
+   76dee:	f88b 26b8 	strb.w	r2, [fp, #1720]	@ 0x6b8
+   76df2:	e9d3 2300 	ldrd	r2, r3, [r3]
+   76df6:	e9c1 2300 	strd	r2, r3, [r1]
+   76dfa:	9a0b      	ldr	r2, [sp, #44]	@ 0x2c
+   76dfc:	4659      	mov	r1, fp
+   76dfe:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   76e02:	f7b2 eda0 	blx	29944 <_ZN6modbus9BtProcess11addBtStepExEPNS_10BtStepItemEb@plt>
+   76e06:	f50a 5317 	add.w	r3, sl, #9664	@ 0x25c0
+   76e0a:	f8bb 1000 	ldrh.w	r1, [fp]
+   76e0e:	461a      	mov	r2, r3
+   76e10:	331a      	adds	r3, #26
+   76e12:	3216      	adds	r2, #22
+   76e14:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   76e18:	681b      	ldr	r3, [r3, #0]
+   76e1a:	6812      	ldr	r2, [r2, #0]
+   76e1c:	f7b0 ee40 	blx	27aa0 <_ZN6modbus9BtProcess9setMatrixEiiP15MatrixLimit_tag@plt>
+   76e20:	f50a 5317 	add.w	r3, sl, #9664	@ 0x25c0
+   76e24:	f8bb 1000 	ldrh.w	r1, [fp]
+   76e28:	461a      	mov	r2, r3
+   76e2a:	3322      	adds	r3, #34	@ 0x22
+   76e2c:	321e      	adds	r2, #30
+   76e2e:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   76e32:	681b      	ldr	r3, [r3, #0]
+   76e34:	6812      	ldr	r2, [r2, #0]
+   76e36:	f7b2 eb3e 	blx	294b4 <_ZN6modbus9BtProcess7setContEiiPNS_15ContControl_tagE@plt>
+   76e3a:	f8da 3004 	ldr.w	r3, [sl, #4]
+   76e3e:	2b0a      	cmp	r3, #10
+   76e40:	f000 8107 	beq.w	77052 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xc9a>
+   76e44:	2b0e      	cmp	r3, #14
+   76e46:	f000 81a3 	beq.w	77190 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xdd8>
+   76e4a:	2b16      	cmp	r3, #22
+   76e4c:	f47f aadb 	bne.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   76e50:	f8bb 2000 	ldrh.w	r2, [fp]
+   76e54:	4621      	mov	r1, r4
+   76e56:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   76e5a:	f7b4 ea88 	blx	2b36c <_ZN6modbus9BtProcess10addCtrlCmdEP11CtrlCmd_tagi@plt>
+   76e5e:	f7ff bad2 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   76e62:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76e66:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76e6a:	f8db 1050 	ldr.w	r1, [fp, #80]	@ 0x50
+   76e6e:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76e72:	ec43 2b30 	vmov	d16, r2, r3
+   76e76:	f041 0102 	orr.w	r1, r1, #2
+   76e7a:	f8cb 1050 	str.w	r1, [fp, #80]	@ 0x50
+   76e7e:	ee60 0b88 	vmul.f64	d16, d16, d8
+   76e82:	edcb 0b18 	vstr	d16, [fp, #96]	@ 0x60
+   76e86:	e5f5      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76e88:	b205      	sxth	r5, r0
+   76e8a:	2d01      	cmp	r5, #1
+   76e8c:	f000 80ea 	beq.w	77064 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xcac>
+   76e90:	2d02      	cmp	r5, #2
+   76e92:	f000 8186 	beq.w	771a2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xdea>
+   76e96:	2d03      	cmp	r5, #3
+   76e98:	f000 8212 	beq.w	772c0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf08>
+   76e9c:	2d04      	cmp	r5, #4
+   76e9e:	f47f ae8c 	bne.w	76bba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x802>
+   76ea2:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76ea6:	f44f 707a 	mov.w	r0, #1000	@ 0x3e8
+   76eaa:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76eae:	ec43 2b10 	vmov	d0, r2, r3
+   76eb2:	f7b1 eee6 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   76eb6:	4629      	mov	r1, r5
+   76eb8:	4602      	mov	r2, r0
+   76eba:	f8df 0e7c 	ldr.w	r0, [pc, #3708]	@ 77d38 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1980>
+   76ebe:	f8cb 21f4 	str.w	r2, [fp, #500]	@ 0x1f4
+   76ec2:	4478      	add	r0, pc
+   76ec4:	f7b0 ede0 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   76ec8:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76ecc:	e5d2      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76ece:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76ed2:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76ed6:	ec43 2b10 	vmov	d0, r2, r3
+   76eda:	f7b2 ec28 	blx	2972c <_ZN6modbus6Method10doubleToLLEdi@plt>
+   76ede:	f8db 3050 	ldr.w	r3, [fp, #80]	@ 0x50
+   76ee2:	07da      	lsls	r2, r3, #31
+   76ee4:	4680      	mov	r8, r0
+   76ee6:	4689      	mov	r9, r1
+   76ee8:	d51e      	bpl.n	76f28 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xb70>
+   76eea:	e9db 2316 	ldrd	r2, r3, [fp, #88]	@ 0x58
+   76eee:	4290      	cmp	r0, r2
+   76ef0:	eb71 0303 	sbcs.w	r3, r1, r3
+   76ef4:	f6bf ae61 	bge.w	76bba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x802>
+   76ef8:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76efc:	e9cb 8916 	strd	r8, r9, [fp, #88]	@ 0x58
+   76f00:	e5b8      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76f02:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76f06:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76f0a:	f8db 1050 	ldr.w	r1, [fp, #80]	@ 0x50
+   76f0e:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76f12:	ec43 2b30 	vmov	d16, r2, r3
+   76f16:	f041 0104 	orr.w	r1, r1, #4
+   76f1a:	f8cb 1050 	str.w	r1, [fp, #80]	@ 0x50
+   76f1e:	ee60 0b88 	vmul.f64	d16, d16, d8
+   76f22:	edcb 0b1a 	vstr	d16, [fp, #104]	@ 0x68
+   76f26:	e5a5      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76f28:	f043 0301 	orr.w	r3, r3, #1
+   76f2c:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76f30:	e9cb 8916 	strd	r8, r9, [fp, #88]	@ 0x58
+   76f34:	f8cb 3050 	str.w	r3, [fp, #80]	@ 0x50
+   76f38:	e59c      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76f3a:	21f0      	movs	r1, #240	@ 0xf0
+   76f3c:	f8ab 1002 	strh.w	r1, [fp, #2]
+   76f40:	2a01      	cmp	r2, #1
+   76f42:	f240 81eb 	bls.w	7731c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf64>
+   76f46:	f8da 2008 	ldr.w	r2, [sl, #8]
+   76f4a:	2a00      	cmp	r2, #0
+   76f4c:	f040 80df 	bne.w	7710e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xd56>
+   76f50:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   76f52:	2002      	movs	r0, #2
+   76f54:	f2c0 0022 	movt	r0, #34	@ 0x22
+   76f58:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   76f5c:	2a00      	cmp	r2, #0
+   76f5e:	f43f aa52 	beq.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   76f62:	f06f 0002 	mvn.w	r0, #2
+   76f66:	f8df 1dd4 	ldr.w	r1, [pc, #3540]	@ 77d3c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1984>
+   76f6a:	9000      	str	r0, [sp, #0]
+   76f6c:	b29b      	uxth	r3, r3
+   76f6e:	f8df 0dd0 	ldr.w	r0, [pc, #3536]	@ 77d40 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1988>
+   76f72:	4479      	add	r1, pc
+   76f74:	4642      	mov	r2, r8
+   76f76:	4478      	add	r0, pc
+   76f78:	f7b0 ed86 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   76f7c:	2002      	movs	r0, #2
+   76f7e:	f2c0 0022 	movt	r0, #34	@ 0x22
+   76f82:	f7ff ba40 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   76f86:	f240 131b 	movw	r3, #283	@ 0x11b
+   76f8a:	2001      	movs	r0, #1
+   76f8c:	fb03 a505 	mla	r5, r3, r5, sl
+   76f90:	f8d5 206e 	ldr.w	r2, [r5, #110]	@ 0x6e
+   76f94:	f8d5 3072 	ldr.w	r3, [r5, #114]	@ 0x72
+   76f98:	e79d      	b.n	76ed6 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xb1e>
+   76f9a:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76f9e:	f244 2040 	movw	r0, #16960	@ 0x4240
+   76fa2:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76fa6:	f2c0 000f 	movt	r0, #15
+   76faa:	ec43 2b10 	vmov	d0, r2, r3
+   76fae:	f7b2 ebbe 	blx	2972c <_ZN6modbus6Method10doubleToLLEdi@plt>
+   76fb2:	f8db 3050 	ldr.w	r3, [fp, #80]	@ 0x50
+   76fb6:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76fba:	f043 0308 	orr.w	r3, r3, #8
+   76fbe:	f8cb 3050 	str.w	r3, [fp, #80]	@ 0x50
+   76fc2:	e9cb 011c 	strd	r0, r1, [fp, #112]	@ 0x70
+   76fc6:	e555      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76fc8:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   76fcc:	f244 2040 	movw	r0, #16960	@ 0x4240
+   76fd0:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   76fd4:	f2c0 000f 	movt	r0, #15
+   76fd8:	ec43 2b10 	vmov	d0, r2, r3
+   76fdc:	f7b2 eba6 	blx	2972c <_ZN6modbus6Method10doubleToLLEdi@plt>
+   76fe0:	f8db 3050 	ldr.w	r3, [fp, #80]	@ 0x50
+   76fe4:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   76fe8:	f043 0310 	orr.w	r3, r3, #16
+   76fec:	f8cb 3050 	str.w	r3, [fp, #80]	@ 0x50
+   76ff0:	e9cb 017a 	strd	r0, r1, [fp, #488]	@ 0x1e8
+   76ff4:	e53e      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   76ff6:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   76ff8:	2002      	movs	r0, #2
+   76ffa:	f2c0 002b 	movt	r0, #43	@ 0x2b
+   76ffe:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   77002:	2b00      	cmp	r3, #0
+   77004:	f43f a9ff 	beq.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77008:	f8bb 3000 	ldrh.w	r3, [fp]
+   7700c:	f06f 0004 	mvn.w	r0, #4
+   77010:	f8df 1d30 	ldr.w	r1, [pc, #3376]	@ 77d44 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x198c>
+   77014:	4642      	mov	r2, r8
+   77016:	9000      	str	r0, [sp, #0]
+   77018:	f8df 0d2c 	ldr.w	r0, [pc, #3372]	@ 77d48 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1990>
+   7701c:	4479      	add	r1, pc
+   7701e:	4478      	add	r0, pc
+   77020:	f7b0 ed32 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77024:	2002      	movs	r0, #2
+   77026:	f2c0 002b 	movt	r0, #43	@ 0x2b
+   7702a:	f7ff b9ec 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   7702e:	f8da 0008 	ldr.w	r0, [sl, #8]
+   77032:	f8cb 3010 	str.w	r3, [fp, #16]
+   77036:	2801      	cmp	r0, #1
+   77038:	f000 8298 	beq.w	7756c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x11b4>
+   7703c:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   7703e:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   77042:	2a00      	cmp	r2, #0
+   77044:	f040 843a 	bne.w	778bc <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1504>
+   77048:	2002      	movs	r0, #2
+   7704a:	f2c0 0024 	movt	r0, #36	@ 0x24
+   7704e:	f7ff b9da 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77052:	f8bb 2000 	ldrh.w	r2, [fp]
+   77056:	9913      	ldr	r1, [sp, #76]	@ 0x4c
+   77058:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   7705c:	f7b1 eb46 	blx	286ec <_ZN6modbus9BtProcess8addPulseEPNS_9PulseStepEi@plt>
+   77060:	f7ff b9d1 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77064:	f88b 5170 	strb.w	r5, [fp, #368]	@ 0x170
+   77068:	4629      	mov	r1, r5
+   7706a:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   7706e:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   77072:	f8df 0cd8 	ldr.w	r0, [pc, #3288]	@ 77d4c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1994>
+   77076:	ec43 2b30 	vmov	d16, r2, r3
+   7707a:	4478      	add	r0, pc
+   7707c:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   77080:	edcb 7a5d 	vstr	s15, [fp, #372]	@ 0x174
+   77084:	f8d6 2076 	ldr.w	r2, [r6, #118]	@ 0x76
+   77088:	f8d6 307a 	ldr.w	r3, [r6, #122]	@ 0x7a
+   7708c:	ec43 2b30 	vmov	d16, r2, r3
+   77090:	eefd 7be0 	vcvt.s32.f64	s15, d16
+   77094:	edcb 7a5e 	vstr	s15, [fp, #376]	@ 0x178
+   77098:	f8d6 207e 	ldr.w	r2, [r6, #126]	@ 0x7e
+   7709c:	f8d6 3082 	ldr.w	r3, [r6, #130]	@ 0x82
+   770a0:	e9cb 2360 	strd	r2, r3, [fp, #384]	@ 0x180
+   770a4:	f7b0 ecf0 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   770a8:	f8df 0ca4 	ldr.w	r0, [pc, #3236]	@ 77d50 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1998>
+   770ac:	f89b 1170 	ldrb.w	r1, [fp, #368]	@ 0x170
+   770b0:	4478      	add	r0, pc
+   770b2:	f7b0 ecea 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   770b6:	f8df 0c9c 	ldr.w	r0, [pc, #3228]	@ 77d54 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x199c>
+   770ba:	f8db 1174 	ldr.w	r1, [fp, #372]	@ 0x174
+   770be:	4478      	add	r0, pc
+   770c0:	f7b0 ece2 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   770c4:	f8df 0c90 	ldr.w	r0, [pc, #3216]	@ 77d58 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19a0>
+   770c8:	f8db 1178 	ldr.w	r1, [fp, #376]	@ 0x178
+   770cc:	4478      	add	r0, pc
+   770ce:	f7b0 ecdc 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   770d2:	f8df 0c88 	ldr.w	r0, [pc, #3208]	@ 77d5c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19a4>
+   770d6:	e9db 2360 	ldrd	r2, r3, [fp, #384]	@ 0x180
+   770da:	4478      	add	r0, pc
+   770dc:	f7b0 ecd4 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   770e0:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   770e4:	e4c6      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   770e6:	eb05 03c5 	add.w	r3, r5, r5, lsl #3
+   770ea:	2001      	movs	r0, #1
+   770ec:	4453      	add	r3, sl
+   770ee:	f503 530e 	add.w	r3, r3, #9088	@ 0x2380
+   770f2:	f8d3 103f 	ldr.w	r1, [r3, #63]	@ 0x3f
+   770f6:	f8d3 2043 	ldr.w	r2, [r3, #67]	@ 0x43
+   770fa:	ec42 1b30 	vmov	d16, r1, r2
+   770fe:	ee20 0b88 	vmul.f64	d0, d16, d8
+   77102:	f7b1 edbe 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77106:	f8cb 0044 	str.w	r0, [fp, #68]	@ 0x44
+   7710a:	f7ff ba3a 	b.w	76582 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1ca>
+   7710e:	f8da 3018 	ldr.w	r3, [sl, #24]
+   77112:	2001      	movs	r0, #1
+   77114:	ed93 0b00 	vldr	d0, [r3]
+   77118:	f7b1 edb2 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   7711c:	f8da 301c 	ldr.w	r3, [sl, #28]
+   77120:	f8ab 0094 	strh.w	r0, [fp, #148]	@ 0x94
+   77124:	2b00      	cmp	r3, #0
+   77126:	f040 81db 	bne.w	774e0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1128>
+   7712a:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   7712c:	2002      	movs	r0, #2
+   7712e:	f2c0 0023 	movt	r0, #35	@ 0x23
+   77132:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   77136:	2b00      	cmp	r3, #0
+   77138:	f43f a965 	beq.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   7713c:	f8bb 3000 	ldrh.w	r3, [fp]
+   77140:	f06f 0003 	mvn.w	r0, #3
+   77144:	f8df 1c18 	ldr.w	r1, [pc, #3096]	@ 77d60 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19a8>
+   77148:	4642      	mov	r2, r8
+   7714a:	9000      	str	r0, [sp, #0]
+   7714c:	f8df 0c14 	ldr.w	r0, [pc, #3092]	@ 77d64 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19ac>
+   77150:	4479      	add	r1, pc
+   77152:	4478      	add	r0, pc
+   77154:	f7b0 ec98 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77158:	2002      	movs	r0, #2
+   7715a:	f2c0 0023 	movt	r0, #35	@ 0x23
+   7715e:	f7ff b952 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77162:	f240 131b 	movw	r3, #283	@ 0x11b
+   77166:	f8db 2050 	ldr.w	r2, [fp, #80]	@ 0x50
+   7716a:	fb03 a505 	mla	r5, r3, r5, sl
+   7716e:	f042 0240 	orr.w	r2, r2, #64	@ 0x40
+   77172:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   77176:	f8d5 006e 	ldr.w	r0, [r5, #110]	@ 0x6e
+   7717a:	f8d5 1072 	ldr.w	r1, [r5, #114]	@ 0x72
+   7717e:	f8cb 2050 	str.w	r2, [fp, #80]	@ 0x50
+   77182:	ec41 0b30 	vmov	d16, r0, r1
+   77186:	ee60 0b88 	vmul.f64	d16, d16, d8
+   7718a:	edcb 0b76 	vstr	d16, [fp, #472]	@ 0x1d8
+   7718e:	e471      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   77190:	f8bb 2000 	ldrh.w	r2, [fp]
+   77194:	9911      	ldr	r1, [sp, #68]	@ 0x44
+   77196:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   7719a:	f7b1 ef68 	blx	2906c <_ZN6modbus9BtProcess8addSlopeEPNS_9SlopeStepEi@plt>
+   7719e:	f7ff b932 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   771a2:	f04f 0801 	mov.w	r8, #1
+   771a6:	f88b 8188 	strb.w	r8, [fp, #392]	@ 0x188
+   771aa:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   771ae:	4640      	mov	r0, r8
+   771b0:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   771b4:	ec43 2b10 	vmov	d0, r2, r3
+   771b8:	f7b1 ed62 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   771bc:	f8cb 018c 	str.w	r0, [fp, #396]	@ 0x18c
+   771c0:	4640      	mov	r0, r8
+   771c2:	f8d6 2076 	ldr.w	r2, [r6, #118]	@ 0x76
+   771c6:	f8d6 307a 	ldr.w	r3, [r6, #122]	@ 0x7a
+   771ca:	ec43 2b10 	vmov	d0, r2, r3
+   771ce:	f7b1 ed58 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   771d2:	4629      	mov	r1, r5
+   771d4:	f8cb 0190 	str.w	r0, [fp, #400]	@ 0x190
+   771d8:	f8df 0b8c 	ldr.w	r0, [pc, #2956]	@ 77d68 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19b0>
+   771dc:	f8d6 207e 	ldr.w	r2, [r6, #126]	@ 0x7e
+   771e0:	f8d6 3082 	ldr.w	r3, [r6, #130]	@ 0x82
+   771e4:	4478      	add	r0, pc
+   771e6:	e9cb 2366 	strd	r2, r3, [fp, #408]	@ 0x198
+   771ea:	f7b0 ec4e 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   771ee:	f8df 0b7c 	ldr.w	r0, [pc, #2940]	@ 77d6c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19b4>
+   771f2:	f89b 1188 	ldrb.w	r1, [fp, #392]	@ 0x188
+   771f6:	4478      	add	r0, pc
+   771f8:	f7b0 ec46 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   771fc:	f8df 0b70 	ldr.w	r0, [pc, #2928]	@ 77d70 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19b8>
+   77200:	f8db 118c 	ldr.w	r1, [fp, #396]	@ 0x18c
+   77204:	4478      	add	r0, pc
+   77206:	f7b0 ec40 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   7720a:	f8df 0b68 	ldr.w	r0, [pc, #2920]	@ 77d74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19bc>
+   7720e:	f8db 1190 	ldr.w	r1, [fp, #400]	@ 0x190
+   77212:	4478      	add	r0, pc
+   77214:	f7b0 ec38 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77218:	f8df 0b5c 	ldr.w	r0, [pc, #2908]	@ 77d78 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19c0>
+   7721c:	e9db 2366 	ldrd	r2, r3, [fp, #408]	@ 0x198
+   77220:	4478      	add	r0, pc
+   77222:	f7b0 ec32 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77226:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   7722a:	e423      	b.n	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   7722c:	eb05 03c5 	add.w	r3, r5, r5, lsl #3
+   77230:	2001      	movs	r0, #1
+   77232:	4453      	add	r3, sl
+   77234:	f503 530e 	add.w	r3, r3, #9088	@ 0x2380
+   77238:	3338      	adds	r3, #56	@ 0x38
+   7723a:	f8d3 2007 	ldr.w	r2, [r3, #7]
+   7723e:	f8d3 300b 	ldr.w	r3, [r3, #11]
+   77242:	ee00 2a10 	vmov	s0, r2
+   77246:	ee00 3a90 	vmov	s1, r3
+   7724a:	ee20 0b08 	vmul.f64	d0, d0, d8
+   7724e:	f7b1 ed18 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77252:	f8cb 0048 	str.w	r0, [fp, #72]	@ 0x48
+   77256:	f7ff b994 	b.w	76582 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1ca>
+   7725a:	f8db 3040 	ldr.w	r3, [fp, #64]	@ 0x40
+   7725e:	2b00      	cmp	r3, #0
+   77260:	f340 81d2 	ble.w	77608 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1250>
+   77264:	f8bb 3000 	ldrh.w	r3, [fp]
+   77268:	f8bb 207a 	ldrh.w	r2, [fp, #122]	@ 0x7a
+   7726c:	429a      	cmp	r2, r3
+   7726e:	f67f ab77 	bls.w	76960 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x5a8>
+   77272:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   77274:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   77278:	b15a      	cbz	r2, 77292 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xeda>
+   7727a:	f06f 0010 	mvn.w	r0, #16
+   7727e:	f8df 1afc 	ldr.w	r1, [pc, #2812]	@ 77d7c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19c4>
+   77282:	9000      	str	r0, [sp, #0]
+   77284:	4642      	mov	r2, r8
+   77286:	f8df 0af8 	ldr.w	r0, [pc, #2808]	@ 77d80 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19c8>
+   7728a:	4479      	add	r1, pc
+   7728c:	4478      	add	r0, pc
+   7728e:	f7b0 ebfc 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77292:	2002      	movs	r0, #2
+   77294:	f2c0 002c 	movt	r0, #44	@ 0x2c
+   77298:	f7ff b8b5 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   7729c:	f8da 0008 	ldr.w	r0, [sl, #8]
+   772a0:	f8cb 3010 	str.w	r3, [fp, #16]
+   772a4:	2801      	cmp	r0, #1
+   772a6:	f000 82c9 	beq.w	7783c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1484>
+   772aa:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   772ac:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   772b0:	2a00      	cmp	r2, #0
+   772b2:	f040 8335 	bne.w	77920 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1568>
+   772b6:	2002      	movs	r0, #2
+   772b8:	f2c0 005d 	movt	r0, #93	@ 0x5d
+   772bc:	f7ff b8a3 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   772c0:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   772c4:	f44f 707a 	mov.w	r0, #1000	@ 0x3e8
+   772c8:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   772cc:	ec43 2b10 	vmov	d0, r2, r3
+   772d0:	f7b1 ecd6 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   772d4:	4629      	mov	r1, r5
+   772d6:	4602      	mov	r2, r0
+   772d8:	f8df 0aa8 	ldr.w	r0, [pc, #2728]	@ 77d84 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19cc>
+   772dc:	f8cb 21f8 	str.w	r2, [fp, #504]	@ 0x1f8
+   772e0:	4478      	add	r0, pc
+   772e2:	f7b0 ebd2 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   772e6:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   772ea:	f7ff bbc3 	b.w	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   772ee:	eb05 03c5 	add.w	r3, r5, r5, lsl #3
+   772f2:	2001      	movs	r0, #1
+   772f4:	4453      	add	r3, sl
+   772f6:	f503 530e 	add.w	r3, r3, #9088	@ 0x2380
+   772fa:	3338      	adds	r3, #56	@ 0x38
+   772fc:	f8d3 2007 	ldr.w	r2, [r3, #7]
+   77300:	f8d3 300b 	ldr.w	r3, [r3, #11]
+   77304:	ee00 2a10 	vmov	s0, r2
+   77308:	ee00 3a90 	vmov	s1, r3
+   7730c:	ee80 0b09 	vdiv.f64	d0, d0, d9
+   77310:	f7b1 ecb6 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77314:	f8cb 00a4 	str.w	r0, [fp, #164]	@ 0xa4
+   77318:	f7ff b933 	b.w	76582 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1ca>
+   7731c:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   7731e:	2002      	movs	r0, #2
+   77320:	f2c0 0064 	movt	r0, #100	@ 0x64
+   77324:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   77328:	2a00      	cmp	r2, #0
+   7732a:	f43f a86c 	beq.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   7732e:	f06f 0001 	mvn.w	r0, #1
+   77332:	f8df 1a54 	ldr.w	r1, [pc, #2644]	@ 77d88 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19d0>
+   77336:	9000      	str	r0, [sp, #0]
+   77338:	b29b      	uxth	r3, r3
+   7733a:	f8df 0a50 	ldr.w	r0, [pc, #2640]	@ 77d8c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19d4>
+   7733e:	4479      	add	r1, pc
+   77340:	4642      	mov	r2, r8
+   77342:	4478      	add	r0, pc
+   77344:	f7b0 eba0 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77348:	2002      	movs	r0, #2
+   7734a:	f2c0 0064 	movt	r0, #100	@ 0x64
+   7734e:	f7ff b85a 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77352:	f8d6 2076 	ldr.w	r2, [r6, #118]	@ 0x76
+   77356:	2001      	movs	r0, #1
+   77358:	f8d6 307a 	ldr.w	r3, [r6, #122]	@ 0x7a
+   7735c:	ec43 2b10 	vmov	d0, r2, r3
+   77360:	f7b1 ec8e 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77364:	f8ab 007a 	strh.w	r0, [fp, #122]	@ 0x7a
+   77368:	f244 2040 	movw	r0, #16960	@ 0x4240
+   7736c:	f8d6 3072 	ldr.w	r3, [r6, #114]	@ 0x72
+   77370:	f2c0 000f 	movt	r0, #15
+   77374:	f8d6 206e 	ldr.w	r2, [r6, #110]	@ 0x6e
+   77378:	ec43 2b10 	vmov	d0, r2, r3
+   7737c:	f7b2 e9d6 	blx	2972c <_ZN6modbus6Method10doubleToLLEdi@plt>
+   77380:	f8db 3050 	ldr.w	r3, [fp, #80]	@ 0x50
+   77384:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   77388:	f043 0320 	orr.w	r3, r3, #32
+   7738c:	f8cb 3050 	str.w	r3, [fp, #80]	@ 0x50
+   77390:	e9cb 0120 	strd	r0, r1, [fp, #128]	@ 0x80
+   77394:	f7ff bb6e 	b.w	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   77398:	f240 131b 	movw	r3, #283	@ 0x11b
+   7739c:	f8db 2050 	ldr.w	r2, [fp, #80]	@ 0x50
+   773a0:	fb03 a505 	mla	r5, r3, r5, sl
+   773a4:	f042 0280 	orr.w	r2, r2, #128	@ 0x80
+   773a8:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   773ac:	f8d5 006e 	ldr.w	r0, [r5, #110]	@ 0x6e
+   773b0:	f8d5 1072 	ldr.w	r1, [r5, #114]	@ 0x72
+   773b4:	f8cb 2050 	str.w	r2, [fp, #80]	@ 0x50
+   773b8:	ec41 0b30 	vmov	d16, r0, r1
+   773bc:	ee60 0b88 	vmul.f64	d16, d16, d8
+   773c0:	edcb 0b74 	vstr	d16, [fp, #464]	@ 0x1d0
+   773c4:	f7ff bb56 	b.w	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   773c8:	eb05 03c5 	add.w	r3, r5, r5, lsl #3
+   773cc:	2001      	movs	r0, #1
+   773ce:	4453      	add	r3, sl
+   773d0:	f503 530e 	add.w	r3, r3, #9088	@ 0x2380
+   773d4:	3338      	adds	r3, #56	@ 0x38
+   773d6:	f8d3 2007 	ldr.w	r2, [r3, #7]
+   773da:	f8d3 300b 	ldr.w	r3, [r3, #11]
+   773de:	ee00 2a10 	vmov	s0, r2
+   773e2:	ee00 3a90 	vmov	s1, r3
+   773e6:	ee20 0b0a 	vmul.f64	d0, d0, d10
+   773ea:	f7b1 ec4a 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   773ee:	f8ab 00a8 	strh.w	r0, [fp, #168]	@ 0xa8
+   773f2:	f7ff b8c6 	b.w	76582 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1ca>
+   773f6:	f8da 2008 	ldr.w	r2, [sl, #8]
+   773fa:	2501      	movs	r5, #1
+   773fc:	f8cb 5234 	str.w	r5, [fp, #564]	@ 0x234
+   77400:	2a00      	cmp	r2, #0
+   77402:	f340 81fc 	ble.w	777fe <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1446>
+   77406:	f8da 101c 	ldr.w	r1, [sl, #28]
+   7740a:	2900      	cmp	r1, #0
+   7740c:	f340 81f7 	ble.w	777fe <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1446>
+   77410:	f8da 3018 	ldr.w	r3, [sl, #24]
+   77414:	4628      	mov	r0, r5
+   77416:	ed93 0b00 	vldr	d0, [r3]
+   7741a:	f7b1 ec32 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   7741e:	f8da 302c 	ldr.w	r3, [sl, #44]	@ 0x2c
+   77422:	4602      	mov	r2, r0
+   77424:	4628      	mov	r0, r5
+   77426:	f88b 2230 	strb.w	r2, [fp, #560]	@ 0x230
+   7742a:	ed93 0b00 	vldr	d0, [r3]
+   7742e:	f7b1 ec28 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77432:	f8da 3030 	ldr.w	r3, [sl, #48]	@ 0x30
+   77436:	2b00      	cmp	r3, #0
+   77438:	f8cb 0238 	str.w	r0, [fp, #568]	@ 0x238
+   7743c:	f340 836e 	ble.w	77b1c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1764>
+   77440:	f8da 2034 	ldr.w	r2, [sl, #52]	@ 0x34
+   77444:	b2d2      	uxtb	r2, r2
+   77446:	f88b 2254 	strb.w	r2, [fp, #596]	@ 0x254
+   7744a:	2a00      	cmp	r2, #0
+   7744c:	f000 85c1 	beq.w	77fd2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1c1a>
+   77450:	f8da 2040 	ldr.w	r2, [sl, #64]	@ 0x40
+   77454:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   77456:	6811      	ldr	r1, [r2, #0]
+   77458:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   7745c:	f8cb 1260 	str.w	r1, [fp, #608]	@ 0x260
+   77460:	2b00      	cmp	r3, #0
+   77462:	f040 876a 	bne.w	7833a <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1f82>
+   77466:	f8da 6038 	ldr.w	r6, [sl, #56]	@ 0x38
+   7746a:	f8da 703c 	ldr.w	r7, [sl, #60]	@ 0x3c
+   7746e:	e9cb 6796 	strd	r6, r7, [fp, #600]	@ 0x258
+   77472:	2b00      	cmp	r3, #0
+   77474:	f040 85a4 	bne.w	77fc0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1c08>
+   77478:	f8df 0914 	ldr.w	r0, [pc, #2324]	@ 77d90 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19d8>
+   7747c:	f8da 1044 	ldr.w	r1, [sl, #68]	@ 0x44
+   77480:	4478      	add	r0, pc
+   77482:	f7b0 eb02 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77486:	f8da 3044 	ldr.w	r3, [sl, #68]	@ 0x44
+   7748a:	2b00      	cmp	r3, #0
+   7748c:	f340 8195 	ble.w	777ba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1402>
+   77490:	f8da 2048 	ldr.w	r2, [sl, #72]	@ 0x48
+   77494:	f8da 604c 	ldr.w	r6, [sl, #76]	@ 0x4c
+   77498:	f8da 7050 	ldr.w	r7, [sl, #80]	@ 0x50
+   7749c:	f002 0101 	and.w	r1, r2, #1
+   774a0:	f3c2 0240 	ubfx	r2, r2, #1, #1
+   774a4:	f88b 1270 	strb.w	r1, [fp, #624]	@ 0x270
+   774a8:	f88b 228c 	strb.w	r2, [fp, #652]	@ 0x28c
+   774ac:	e9cb 67a0 	strd	r6, r7, [fp, #640]	@ 0x280
+   774b0:	2900      	cmp	r1, #0
+   774b2:	f000 8572 	beq.w	77f9a <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1be2>
+   774b6:	f8da 3054 	ldr.w	r3, [sl, #84]	@ 0x54
+   774ba:	eddb 0b9e 	vldr	d16, [fp, #632]	@ 0x278
+   774be:	681b      	ldr	r3, [r3, #0]
+   774c0:	f8cb 3288 	str.w	r3, [fp, #648]	@ 0x288
+   774c4:	f8df 08cc 	ldr.w	r0, [pc, #2252]	@ 77d94 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19dc>
+   774c8:	edcd 0b04 	vstr	d16, [sp, #16]
+   774cc:	4478      	add	r0, pc
+   774ce:	9302      	str	r3, [sp, #8]
+   774d0:	e9cd 6700 	strd	r6, r7, [sp]
+   774d4:	f7b0 ead8 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   774d8:	f8da 1004 	ldr.w	r1, [sl, #4]
+   774dc:	f7fe bfe4 	b.w	764a8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf0>
+   774e0:	f8da 302c 	ldr.w	r3, [sl, #44]	@ 0x2c
+   774e4:	2001      	movs	r0, #1
+   774e6:	ed93 0b00 	vldr	d0, [r3]
+   774ea:	f7b1 ebca 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   774ee:	f8bb 3000 	ldrh.w	r3, [fp]
+   774f2:	2101      	movs	r1, #1
+   774f4:	f8ab 1098 	strh.w	r1, [fp, #152]	@ 0x98
+   774f8:	3b01      	subs	r3, #1
+   774fa:	f8cb 0090 	str.w	r0, [fp, #144]	@ 0x90
+   774fe:	f8d9 0014 	ldr.w	r0, [r9, #20]
+   77502:	f8ab 3096 	strh.w	r3, [fp, #150]	@ 0x96
+   77506:	f7b2 eacc 	blx	29aa0 <_ZN6modbus9BtProcess13setCycleLayerEs@plt>
+   7750a:	f7ff ba29 	b.w	76960 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x5a8>
+   7750e:	eb05 03c5 	add.w	r3, r5, r5, lsl #3
+   77512:	2001      	movs	r0, #1
+   77514:	4453      	add	r3, sl
+   77516:	f503 530e 	add.w	r3, r3, #9088	@ 0x2380
+   7751a:	3338      	adds	r3, #56	@ 0x38
+   7751c:	f8d3 2007 	ldr.w	r2, [r3, #7]
+   77520:	f8d3 300b 	ldr.w	r3, [r3, #11]
+   77524:	ee00 2a10 	vmov	s0, r2
+   77528:	ee00 3a90 	vmov	s1, r3
+   7752c:	ee20 0b09 	vmul.f64	d0, d0, d9
+   77530:	f7b1 eba6 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77534:	f8ab 00aa 	strh.w	r0, [fp, #170]	@ 0xaa
+   77538:	f7ff b823 	b.w	76582 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1ca>
+   7753c:	f240 131b 	movw	r3, #283	@ 0x11b
+   77540:	f8db 2050 	ldr.w	r2, [fp, #80]	@ 0x50
+   77544:	fb03 a505 	mla	r5, r3, r5, sl
+   77548:	f442 7280 	orr.w	r2, r2, #256	@ 0x100
+   7754c:	f89a 6058 	ldrb.w	r6, [sl, #88]	@ 0x58
+   77550:	f8d5 006e 	ldr.w	r0, [r5, #110]	@ 0x6e
+   77554:	f8d5 1072 	ldr.w	r1, [r5, #114]	@ 0x72
+   77558:	f8cb 2050 	str.w	r2, [fp, #80]	@ 0x50
+   7755c:	ec41 0b30 	vmov	d16, r0, r1
+   77560:	ee60 0b88 	vmul.f64	d16, d16, d8
+   77564:	edcb 0b78 	vstr	d16, [fp, #480]	@ 0x1e0
+   77568:	f7ff ba84 	b.w	76a74 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x6bc>
+   7756c:	f8da 3018 	ldr.w	r3, [sl, #24]
+   77570:	ed93 0b00 	vldr	d0, [r3]
+   77574:	f7b1 eb84 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77578:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   7757a:	f50a 530e 	add.w	r3, sl, #9088	@ 0x2380
+   7757e:	3339      	adds	r3, #57	@ 0x39
+   77580:	f882 0078 	strb.w	r0, [r2, #120]	@ 0x78
+   77584:	681b      	ldr	r3, [r3, #0]
+   77586:	f8c2 307a 	str.w	r3, [r2, #122]	@ 0x7a
+   7758a:	f8da 501c 	ldr.w	r5, [sl, #28]
+   7758e:	2d00      	cmp	r5, #0
+   77590:	f340 822b 	ble.w	779ea <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1632>
+   77594:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   77596:	f883 5079 	strb.w	r5, [r3, #121]	@ 0x79
+   7759a:	f015 05ff 	ands.w	r5, r5, #255	@ 0xff
+   7759e:	d010      	beq.n	775c2 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x120a>
+   775a0:	f8da 602c 	ldr.w	r6, [sl, #44]	@ 0x2c
+   775a4:	2300      	movs	r3, #0
+   775a6:	f8dd c028 	ldr.w	ip, [sp, #40]	@ 0x28
+   775aa:	270c      	movs	r7, #12
+   775ac:	fb07 c203 	mla	r2, r7, r3, ip
+   775b0:	e8f6 0102 	ldrd	r0, r1, [r6], #8
+   775b4:	3301      	adds	r3, #1
+   775b6:	42ab      	cmp	r3, r5
+   775b8:	f8c2 007e 	str.w	r0, [r2, #126]	@ 0x7e
+   775bc:	f8c2 1082 	str.w	r1, [r2, #130]	@ 0x82
+   775c0:	d1f4      	bne.n	775ac <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x11f4>
+   775c2:	f8da 3030 	ldr.w	r3, [sl, #48]	@ 0x30
+   775c6:	42ab      	cmp	r3, r5
+   775c8:	f000 81e3 	beq.w	77992 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x15da>
+   775cc:	9a0a      	ldr	r2, [sp, #40]	@ 0x28
+   775ce:	2002      	movs	r0, #2
+   775d0:	f2c0 005f 	movt	r0, #95	@ 0x5f
+   775d4:	f892 2034 	ldrb.w	r2, [r2, #52]	@ 0x34
+   775d8:	2a00      	cmp	r2, #0
+   775da:	f43e af14 	beq.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   775de:	f06f 010b 	mvn.w	r1, #11
+   775e2:	9301      	str	r3, [sp, #4]
+   775e4:	9500      	str	r5, [sp, #0]
+   775e6:	4642      	mov	r2, r8
+   775e8:	f8bb 3000 	ldrh.w	r3, [fp]
+   775ec:	f8df 07a8 	ldr.w	r0, [pc, #1960]	@ 77d98 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19e0>
+   775f0:	9102      	str	r1, [sp, #8]
+   775f2:	f8df 17a8 	ldr.w	r1, [pc, #1960]	@ 77d9c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19e4>
+   775f6:	4478      	add	r0, pc
+   775f8:	4479      	add	r1, pc
+   775fa:	f7b0 ea46 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   775fe:	2002      	movs	r0, #2
+   77600:	f2c0 005f 	movt	r0, #95	@ 0x5f
+   77604:	f7fe beff 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   77608:	f8db 3044 	ldr.w	r3, [fp, #68]	@ 0x44
+   7760c:	2b00      	cmp	r3, #0
+   7760e:	f73f ae29 	bgt.w	77264 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xeac>
+   77612:	f8db 3048 	ldr.w	r3, [fp, #72]	@ 0x48
+   77616:	2b00      	cmp	r3, #0
+   77618:	f73f ae24 	bgt.w	77264 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xeac>
+   7761c:	9b0a      	ldr	r3, [sp, #40]	@ 0x28
+   7761e:	f893 3034 	ldrb.w	r3, [r3, #52]	@ 0x34
+   77622:	2b00      	cmp	r3, #0
+   77624:	f040 86ce 	bne.w	783c4 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x200c>
+   77628:	f8bb 2000 	ldrh.w	r2, [fp]
+   7762c:	f8bb 307a 	ldrh.w	r3, [fp, #122]	@ 0x7a
+   77630:	429a      	cmp	r2, r3
+   77632:	f4bf a995 	bcs.w	76960 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x5a8>
+   77636:	e62c      	b.n	77292 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xeda>
+   77638:	f8da 2044 	ldr.w	r2, [sl, #68]	@ 0x44
+   7763c:	2a00      	cmp	r2, #0
+   7763e:	f340 865c 	ble.w	782fa <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1f42>
+   77642:	200d      	movs	r0, #13
+   77644:	f7b3 ecc4 	blx	2afd0 <_Znwj@plt>
+   77648:	efc0 0010 	vmov.i32	d16, #0	@ 0x00000000
+   7764c:	1d43      	adds	r3, r0, #5
+   7764e:	4604      	mov	r4, r0
+   77650:	f944 070f 	vst1.8	{d16}, [r4]
+   77654:	4628      	mov	r0, r5
+   77656:	f943 070f 	vst1.8	{d16}, [r3]
+   7765a:	f8da 3018 	ldr.w	r3, [sl, #24]
+   7765e:	ed93 0b00 	vldr	d0, [r3]
+   77662:	f7b1 eb0e 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77666:	7220      	strb	r0, [r4, #8]
+   77668:	4628      	mov	r0, r5
+   7766a:	f8da 302c 	ldr.w	r3, [sl, #44]	@ 0x2c
+   7766e:	ed93 0b00 	vldr	d0, [r3]
+   77672:	f7b1 eb06 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77676:	f8c4 0009 	str.w	r0, [r4, #9]
+   7767a:	4628      	mov	r0, r5
+   7767c:	f8da 3040 	ldr.w	r3, [sl, #64]	@ 0x40
+   77680:	ed93 0b00 	vldr	d0, [r3]
+   77684:	f7b1 eafc 	blx	28c80 <_ZN6modbus6Method11doubleToIntEdi@plt>
+   77688:	f8d4 3009 	ldr.w	r3, [r4, #9]
+   7768c:	f994 2008 	ldrsb.w	r2, [r4, #8]
+   77690:	6020      	str	r0, [r4, #0]
+   77692:	9000      	str	r0, [sp, #0]
+   77694:	f8df 0708 	ldr.w	r0, [pc, #1800]	@ 77da0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19e8>
+   77698:	f8da 1000 	ldr.w	r1, [sl]
+   7769c:	4478      	add	r0, pc
+   7769e:	f8da 5054 	ldr.w	r5, [sl, #84]	@ 0x54
+   776a2:	f7b0 e9f2 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   776a6:	6820      	ldr	r0, [r4, #0]
+   776a8:	2800      	cmp	r0, #0
+   776aa:	462f      	mov	r7, r5
+   776ac:	f340 8085 	ble.w	777ba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1402>
+   776b0:	f64e 135c 	movw	r3, #59740	@ 0xe95c
+   776b4:	f2c0 03de 	movt	r3, #222	@ 0xde
+   776b8:	4298      	cmp	r0, r3
+   776ba:	f300 86be 	bgt.w	7843a <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x2082>
+   776be:	2693      	movs	r6, #147	@ 0x93
+   776c0:	fb06 f000 	mul.w	r0, r6, r0
+   776c4:	f7b0 e870 	blx	277a8 <_Znaj@plt>
+   776c8:	6825      	ldr	r5, [r4, #0]
+   776ca:	2100      	movs	r1, #0
+   776cc:	fb06 f205 	mul.w	r2, r6, r5
+   776d0:	6060      	str	r0, [r4, #4]
+   776d2:	f7b0 eef8 	blx	284c4 <memset@plt+0x4>
+   776d6:	2d00      	cmp	r5, #0
+   776d8:	dd6f      	ble.n	777ba <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1402>
+   776da:	f8df 26c8 	ldr.w	r2, [pc, #1736]	@ 77da4 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19ec>
+   776de:	f8df 36c8 	ldr.w	r3, [pc, #1736]	@ 77da8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19f0>
+   776e2:	447a      	add	r2, pc
+   776e4:	920e      	str	r2, [sp, #56]	@ 0x38
+   776e6:	f8df 26c4 	ldr.w	r2, [pc, #1732]	@ 77dac <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19f4>
+   776ea:	447b      	add	r3, pc
+   776ec:	930c      	str	r3, [sp, #48]	@ 0x30
+   776ee:	2300      	movs	r3, #0
+   776f0:	447a      	add	r2, pc
+   776f2:	f8cd 8050 	str.w	r8, [sp, #80]	@ 0x50
+   776f6:	e9cd 290f 	strd	r2, r9, [sp, #60]	@ 0x3c
+   776fa:	4698      	mov	r8, r3
+   776fc:	46b9      	mov	r9, r7
+   776fe:	f8cd a048 	str.w	sl, [sp, #72]	@ 0x48
+   77702:	2393      	movs	r3, #147	@ 0x93
+   77704:	6862      	ldr	r2, [r4, #4]
+   77706:	fb03 f308 	mul.w	r3, r3, r8
+   7770a:	f8d9 7000 	ldr.w	r7, [r9]
+   7770e:	f109 0607 	add.w	r6, r9, #7
+   77712:	f108 0801 	add.w	r8, r8, #1
+   77716:	18d5      	adds	r5, r2, r3
+   77718:	4631      	mov	r1, r6
+   7771a:	f105 0009 	add.w	r0, r5, #9
+   7771e:	50d7      	str	r7, [r2, r3]
+   77720:	f999 3004 	ldrsb.w	r3, [r9, #4]
+   77724:	712b      	strb	r3, [r5, #4]
+   77726:	f9b9 7005 	ldrsh.w	r7, [r9, #5]
+   7772a:	9315      	str	r3, [sp, #84]	@ 0x54
+   7772c:	463a      	mov	r2, r7
+   7772e:	f8c5 7005 	str.w	r7, [r5, #5]
+   77732:	f7b1 ee4a 	blx	293c8 <memcpy@plt+0x4>
+   77736:	f916 a007 	ldrsb.w	sl, [r6, r7]
+   7773a:	443e      	add	r6, r7
+   7773c:	682a      	ldr	r2, [r5, #0]
+   7773e:	f106 090a 	add.w	r9, r6, #10
+   77742:	9b15      	ldr	r3, [sp, #84]	@ 0x54
+   77744:	f885 a089 	strb.w	sl, [r5, #137]	@ 0x89
+   77748:	4641      	mov	r1, r8
+   7774a:	f896 c001 	ldrb.w	ip, [r6, #1]
+   7774e:	980c      	ldr	r0, [sp, #48]	@ 0x30
+   77750:	f885 c08a 	strb.w	ip, [r5, #138]	@ 0x8a
+   77754:	f8d6 e002 	ldr.w	lr, [r6, #2]
+   77758:	f8c5 e08b 	str.w	lr, [r5, #139]	@ 0x8b
+   7775c:	f8d6 6006 	ldr.w	r6, [r6, #6]
+   77760:	f8c5 608f 	str.w	r6, [r5, #143]	@ 0x8f
+   77764:	e9cd e603 	strd	lr, r6, [sp, #12]
+   77768:	f8cd c008 	str.w	ip, [sp, #8]
+   7776c:	9700      	str	r7, [sp, #0]
+   7776e:	f105 0708 	add.w	r7, r5, #8
+   77772:	f8cd a004 	str.w	sl, [sp, #4]
+   77776:	f7b0 e988 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   7777a:	980e      	ldr	r0, [sp, #56]	@ 0x38
+   7777c:	f7b0 e984 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77780:	f8d5 3005 	ldr.w	r3, [r5, #5]
+   77784:	b15b      	cbz	r3, 7779e <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x13e6>
+   77786:	463e      	mov	r6, r7
+   77788:	980f      	ldr	r0, [sp, #60]	@ 0x3c
+   7778a:	f817 1f01 	ldrb.w	r1, [r7, #1]!
+   7778e:	f7b0 e97c 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   77792:	f8d5 2005 	ldr.w	r2, [r5, #5]
+   77796:	1ff3      	subs	r3, r6, #7
+   77798:	1b5b      	subs	r3, r3, r5
+   7779a:	429a      	cmp	r2, r3
+   7779c:	d8f3      	bhi.n	77786 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x13ce>
+   7779e:	f8df 0610 	ldr.w	r0, [pc, #1552]	@ 77db0 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x19f8>
+   777a2:	4478      	add	r0, pc
+   777a4:	f7b0 e970 	blx	27a88 <_ZN6modbus9SystemLog5printEPKcz@plt+0x4>
+   777a8:	6823      	ldr	r3, [r4, #0]
+   777aa:	4543      	cmp	r3, r8
+   777ac:	dca9      	bgt.n	77702 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x134a>
+   777ae:	f8dd 9040 	ldr.w	r9, [sp, #64]	@ 0x40
+   777b2:	f8dd a048 	ldr.w	sl, [sp, #72]	@ 0x48
+   777b6:	f8dd 8050 	ldr.w	r8, [sp, #80]	@ 0x50
+   777ba:	f8da 1004 	ldr.w	r1, [sl, #4]
+   777be:	f7fe be73 	b.w	764a8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0xf0>
+   777c2:	2811      	cmp	r0, #17
+   777c4:	f040 80fe 	bne.w	779c4 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x160c>
+   777c8:	f8da 2008 	ldr.w	r2, [sl, #8]
+   777cc:	2a00      	cmp	r2, #0
+   777ce:	dd0b      	ble.n	777e8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1430>
+   777d0:	f8da 101c 	ldr.w	r1, [sl, #28]
+   777d4:	1a55      	subs	r5, r2, r1
+   777d6:	bf18      	it	ne
+   777d8:	2501      	movne	r5, #1
+   777da:	2900      	cmp	r1, #0
+   777dc:	bfd8      	it	le
+   777de:	f045 0501 	orrle.w	r5, r5, #1
+   777e2:	2d00      	cmp	r5, #0
+   777e4:	f000 8270 	beq.w	77cc8 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1910>
+   777e8:	990a      	ldr	r1, [sp, #40]	@ 0x28
+   777ea:	f891 1034 	ldrb.w	r1, [r1, #52]	@ 0x34
+   777ee:	2900      	cmp	r1, #0
+   777f0:	f040 81a4 	bne.w	77b3c <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x1784>
+   777f4:	2002      	movs	r0, #2
+   777f6:	f2c0 0028 	movt	r0, #40	@ 0x28
+   777fa:	f7fe be04 	b.w	76406 <_ZN6modbus16BtProcessHandler7setStepEPNS_4StepEib+0x4e>
+   777fe:	990a      	ldr	r1, [sp, #40]	@ 0x28

@@ -1,0 +1,35 @@
+﻿PCI-1734 Ports=4 DO=32 range 0..15 ms=10000
+ALL ZERO (safe).
+>>> DO0 (port 0 bit 0) = ON  [Success]  @ 09:33:00
+    DO0 = OFF [Success]  @ 09:33:10
+>>> DO1 (port 0 bit 1) = ON  [Success]  @ 09:33:11
+    DO1 = OFF [Success]  @ 09:33:21
+>>> DO2 (port 0 bit 2) = ON  [Success]  @ 09:33:21
+    DO2 = OFF [Success]  @ 09:33:31
+>>> DO3 (port 0 bit 3) = ON  [Success]  @ 09:33:31
+    DO3 = OFF [Success]  @ 09:33:41
+>>> DO4 (port 0 bit 4) = ON  [Success]  @ 09:33:42
+    DO4 = OFF [Success]  @ 09:33:52
+>>> DO5 (port 0 bit 5) = ON  [Success]  @ 09:33:52
+    DO5 = OFF [Success]  @ 09:34:02
+>>> DO6 (port 0 bit 6) = ON  [Success]  @ 09:34:02
+    DO6 = OFF [Success]  @ 09:34:12
+>>> DO7 (port 0 bit 7) = ON  [Success]  @ 09:34:13
+    DO7 = OFF [Success]  @ 09:34:23
+>>> DO8 (port 1 bit 0) = ON  [Success]  @ 09:34:23
+    DO8 = OFF [Success]  @ 09:34:33
+>>> DO9 (port 1 bit 1) = ON  [Success]  @ 09:34:33
+    DO9 = OFF [Success]  @ 09:34:43
+>>> DO10 (port 1 bit 2) = ON  [Success]  @ 09:34:44
+    DO10 = OFF [Success]  @ 09:34:54
+>>> DO11 (port 1 bit 3) = ON  [Success]  @ 09:34:54
+    DO11 = OFF [Success]  @ 09:35:04
+>>> DO12 (port 1 bit 4) = ON  [Success]  @ 09:35:04
+    DO12 = OFF [Success]  @ 09:35:14
+>>> DO13 (port 1 bit 5) = ON  [Success]  @ 09:35:15
+    DO13 = OFF [Success]  @ 09:35:25
+>>> DO14 (port 1 bit 6) = ON  [Success]  @ 09:35:25
+    DO14 = OFF [Success]  @ 09:35:35
+>>> DO15 (port 1 bit 7) = ON  [Success]  @ 09:35:35
+    DO15 = OFF [Success]  @ 09:35:45
+DONE. ALL ZERO.

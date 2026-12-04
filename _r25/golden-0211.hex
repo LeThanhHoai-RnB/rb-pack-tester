@@ -1,0 +1,42 @@
+# golden-0211.hex — payload 0x0211 (cmd=529) từ D:\test\test.flow
+# GUID=5ceddca9-0250-4286-848c-6a2d3d8ad8d4
+# payload sau cmd = 197 B ; cả cmd = 199 B
+# cmd riêng: 11 02
+cmd                       |  2|11 02|short 529 = 0x0211
+stepGuid[40]              | 40|35 63 65 64 64 63 61 39 2D 30 32 35 30 2D 34 32 38 36 2D 38 34 38 63 2D 36 61 32 64 33 64 38 61 64 38 64 34 00 00 00 00|UTF-8 '5ceddca9-0250-4286-848c-6a2d3d8ad8d4' + 4 zero
+ProtetItemCount           |  1|07|
+P[0] ProtetType           |  4|02 00 00 00|VOLTAGELOWER <= 
+  P[0] count              |  1|01|
+  P[0] Opt                |  1|02|
+  P[0] value(f64)         |  8|00 00 00 00 00 00 74 40|320.0
+P[1] ProtetType           |  4|01 00 00 00|VOLTAGEUPPER >= 
+  P[1] count              |  1|01|
+  P[1] Opt                |  1|01|
+  P[1] value(f64)         |  8|00 00 00 00 00 60 78 40|390.0
+P[2] ProtetType           |  4|04 00 00 00|CURRENTLOWER <= 
+  P[2] count              |  1|01|
+  P[2] Opt                |  1|02|
+  P[2] value(f64)         |  8|00 00 00 00 00 80 4A C0|-53.0
+P[3] ProtetType           |  4|03 00 00 00|CURRENTUPPER >= 
+  P[3] count              |  1|01|
+  P[3] Opt                |  1|01|
+  P[3] value(f64)         |  8|00 00 00 00 00 80 4A 40|53.0
+P[4] ProtetType           |  4|08 00 00 00|POWERLOWER <= 
+  P[4] count              |  1|01|
+  P[4] Opt                |  1|02|
+  P[4] value(f64)         |  8|00 00 00 00 00 82 D4 C0|-21000.0
+P[5] ProtetType           |  4|07 00 00 00|POWERUPPER >= 
+  P[5] count              |  1|01|
+  P[5] Opt                |  1|01|
+  P[5] value(f64)         |  8|00 00 00 00 00 82 D4 40|21000.0
+P[6] ProtetType           |  4|0F 00 00 00|ADVANCEDPARAMETERS[6] ProtectAction='截止'
+  P[6] count              |  1|01|
+  P[6] Opt                |  1|00|
+  P[6] value(f64)         |  8|00 00 00 00 00 00 F0 3F|1.0
+RecordItemCount           |  1|01|
+R[0] RecordType           |  1|01|ALLRECORDCOND phần tử 0
+  R[0] value(f64)         |  8|00 00 00 00 00 40 8F 40|1000.0
+AdvancedItemCount         |  1|01|
+A[0] AdvancedType         |  1|03|GLOBELPARAM='D|B|1|E7ACDC2F42E370E3FB46CA851481CBE1/'
+  A[0] len(i32)           |  4|2A 00 00 00|
+  A[0] datas              | 42|01 01 45 37 41 43 44 43 32 46 34 32 45 33 37 30 45 33 46 42 34 36 43 41 38 35 31 34 38 31 43 42 45 31 00 00 00 00 00 00 00 00|
