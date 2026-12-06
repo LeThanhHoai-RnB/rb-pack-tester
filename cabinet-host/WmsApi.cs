@@ -12,6 +12,17 @@ public sealed class StartReq { public string Model { get; set; } = ""; public st
 public sealed class StopReq { public int Channel { get; set; } = 1; }
 public sealed class CtlReq { public int Channel { get; set; } = 1; public int Arg { get; set; } }
 
+// Hợp đồng "e09" của RB-WMS: WMS là client, gọi POST /jobs rồi tự poll GET /jobs/{id} và /jobs/{id}/result.
+public sealed class JobPack { public string Sn { get; set; } = ""; public string Pn { get; set; } = ""; public string Model { get; set; } = ""; }
+public sealed class JobReq
+{
+    [System.Text.Json.Serialization.JsonPropertyName("job_id")] public string JobId { get; set; } = "";
+    public JobPack? Pack { get; set; }
+    public string Bin { get; set; } = "";
+    public int? Channel { get; set; }       // tuỳ chọn; không có thì tra bảng bin→kênh của trạm
+}
+public sealed class JobState { public string JobId = "", RunId = "", Status = "", Bin = "", Error = ""; public int Channel; }
+
 public sealed class LoginReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; }
 
 public sealed class WmsApi
@@ -22,6 +33,9 @@ public sealed class WmsApi
     private readonly Func<string, int, int, (bool ok, string msg)>? _onCtl;   // op,channel,arg (pause/continue/jump/reset/clear/complete)
     private readonly string? _apiKey;
     private readonly AuthService? _auth;
+    private readonly Dictionary<string, JobState> _jobs = new();          // job_id → phiên (trong bộ nhớ: mất khi khởi động lại)
+    /// <summary>Bảng bin → kênh của trạm (vd "bin-19" → 1). Rỗng + WMS không gửi channel → từ chối REJECTED_BIN_UNKNOWN.</summary>
+    public Dictionary<string, int> BinMap { get; } = new(StringComparer.OrdinalIgnoreCase);
     private static readonly string[] CtlOps = { "pause", "continue", "jump", "reset", "clear", "complete" };
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
@@ -46,6 +60,44 @@ public sealed class WmsApi
             if (_auth != null && method == "POST" && (path == "/api/run/start" || path == "/api/run/stop")
                 && !_auth.Require(token, Role.Operator))
                 return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
+            // ── Hợp đồng e09 (RB-WMS): /jobs ─────────────────────────────────────────────
+            if (method == "POST" && path == "/jobs")
+            {
+                if (_auth != null && !_auth.Require(token, Role.Operator)) return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
+                var jr = JsonSerializer.Deserialize<JobReq>(body, J) ?? new();
+                if (string.IsNullOrWhiteSpace(jr.JobId)) return (400, "{\"error\":\"job_id required\"}");
+                lock (_jobs)
+                {
+                    if (_jobs.TryGetValue(jr.JobId, out var old)) return Ok(JobView(old));      // trùng job_id → trả job đang có (idempotent)
+                    var js = new JobState { JobId = jr.JobId, Bin = jr.Bin };
+                    _jobs[jr.JobId] = js;
+                    int ch = jr.Channel ?? (BinMap.TryGetValue(jr.Bin, out var m) ? m : 0);
+                    if (string.IsNullOrWhiteSpace(jr.Pack?.Pn) || string.IsNullOrWhiteSpace(jr.Pack?.Sn)) js.Status = "REJECTED_IDENTITY";
+                    else if (string.IsNullOrWhiteSpace(jr.Pack!.Model)) js.Status = "REJECTED_MODEL_UNKNOWN";
+                    else if (ch <= 0) js.Status = "REJECTED_BIN_UNKNOWN";
+                    else
+                    {
+                        js.Channel = ch;
+                        var (ok, res) = _onStart(new StartReq { Model = jr.Pack.Model, Channel = ch, BarCode = jr.Pack.Sn });
+                        if (ok) { js.RunId = res; js.Status = "STARTED"; } else { js.Status = "REJECTED_START"; js.Error = res; }
+                    }
+                    return Ok(JobView(js));
+                }
+            }
+            if (method == "GET" && path.StartsWith("/jobs/"))
+            {
+                var rest = path["/jobs/".Length..]; bool wantResult = rest.EndsWith("/result");
+                var jid = wantResult ? rest[..^"/result".Length] : rest;
+                JobState? js; lock (_jobs) _jobs.TryGetValue(jid, out js);
+                if (js is null) return (404, "{\"error\":\"not found\"}");
+                var run = js.RunId.Length > 0 ? _his.GetRun(js.RunId) : null;
+                bool done = run != null && !string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase);
+                if (!wantResult) { if (done && js.Status == "STARTED") js.Status = "COMPLETED"; return Ok(JobView(js)); }
+                if (!done) return (200, "{\"result\":null}");
+                bool pass = string.Equals(run!.Result, "Pass", StringComparison.OrdinalIgnoreCase);
+                return Ok(new { result = new { process_result = pass ? "PASS" : "FAIL", event_id = run.Id, session_id = run.Id,
+                    measured = new { }, terminal_cause = pass ? null : run.Result } });
+            }
             if (method == "GET" && path == "/api/status")
                 return Ok(new { app = "rb-cabinet-host", version = "wms-1", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count });
             if (method == "GET" && path == "/api/runs")
@@ -83,15 +135,18 @@ public sealed class WmsApi
         catch (Exception e) { return (400, JsonSerializer.Serialize(new { error = e.Message })); }
     }
 
+    private static object JobView(JobState j) => new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error };
     private static (int, string) Ok(object o) => (200, JsonSerializer.Serialize(o));
 
     // (CabinetExecutor ở cuối file — cầu API↔orchestrator.)
 
+    private static string? Bearer(string? h) => h != null && h.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase) ? h[7..].Trim() : null;
+
     /// <summary>Phục vụ HTTP tới khi ct hủy.</summary>
-    public async Task Serve(int port, CancellationToken ct)
+    public async Task Serve(int port, CancellationToken ct, string bind = "localhost")
     {
         using var http = new HttpListener();
-        http.Prefixes.Add($"http://localhost:{port}/");
+        http.Prefixes.Add($"http://{bind}:{port}/");   // mặc định chỉ localhost; mở ra LAN cần --bind <IP> + quyền urlacl/firewall
         try { http.Start(); }
         catch (Exception e) { Console.WriteLine($"  WMS API lỗi mở ({e.Message})."); return; }
         ct.Register(() => { try { http.Stop(); } catch { } });
@@ -100,7 +155,7 @@ public sealed class WmsApi
             HttpListenerContext cx;
             try { cx = await http.GetContextAsync(); } catch { break; }
             string reqBody = ""; using (var sr = new StreamReader(cx.Request.InputStream, cx.Request.ContentEncoding)) reqBody = await sr.ReadToEndAsync();
-            var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"], cx.Request.Headers["X-Token"]);
+            var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"] ?? Bearer(cx.Request.Headers["Authorization"]), cx.Request.Headers["X-Token"]);
             var buf = Encoding.UTF8.GetBytes(json);
             cx.Response.StatusCode = st; cx.Response.ContentType = "application/json; charset=utf-8"; cx.Response.ContentLength64 = buf.Length;
             try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }

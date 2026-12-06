@@ -548,6 +548,21 @@ static int SelfTest(bool verbose = false)
         CHK(wapi.Handle("GET", "/api/runs", "", "secret").json.Contains("VF3 CKD"), "WMS runs list");
         CHK(wapi.Handle("GET", "/api/run/nope", "", "secret").status == 404, "WMS run 404");
         CHK(wapi.Handle("POST", "/api/run/stop", "{\"channel\":1}", "secret").status == 200, "WMS stop 200");
+        // Hợp đồng e09 của RB-WMS: /jobs (số liệu GIẢ)
+        wapi.BinMap["bin-9"] = 2;
+        string jb = "{\"schema_version\":\"R01\",\"job_id\":\"J-1\",\"correlation_id\":\"J-1\",\"pack\":{\"sn\":\"SN0001\",\"pn\":\"PN00000000001\",\"model\":\"Example\",\"source\":\"WMS\"},\"tray_code\":\"T1\",\"bin\":\"bin-9\"}";
+        CHK(wapi.Handle("GET", "/jobs/J-1", "", "secret").status == 404, "e09: job chưa tạo -> 404");
+        var (j1s, j1j) = wapi.Handle("POST", "/jobs", jb, "secret");
+        CHK(j1s == 200 && j1j.Contains("\"job_id\":\"J-1\"") && j1j.Contains("\"status\":\"STARTED\"") && j1j.Contains("\"channel\":2"), "e09: POST /jobs -> STARTED, bin tra ra kênh 2");
+        int runsBefore = whs.ListRuns().Count;
+        CHK(wapi.Handle("POST", "/jobs", jb, "secret").json == j1j && whs.ListRuns().Count == runsBefore, "e09: trùng job_id -> trả job cũ, KHÔNG start lần hai");
+        CHK(wapi.Handle("GET", "/jobs/J-1/result", "", "secret").json == "{\"result\":null}", "e09: chưa xong -> result null");
+        var j1run = whs.ListRuns().First(r => r.BarCode == "SN0001" || r.Channel == 2);
+        whs.EndRun(j1run.Id, "Pass", DateTime.Now.ToString("o"));
+        CHK(wapi.Handle("GET", "/jobs/J-1/result", "", "secret").json.Contains("\"process_result\":\"PASS\"") && wapi.Handle("GET", "/jobs/J-1", "", "secret").json.Contains("COMPLETED"), "e09: xong -> process_result PASS, status COMPLETED");
+        CHK(wapi.Handle("POST", "/jobs", jb.Replace("J-1", "J-2").Replace("bin-9", "bin-x"), "secret").json.Contains("REJECTED_BIN_UNKNOWN"), "e09: bin lạ -> REJECTED_BIN_UNKNOWN");
+        CHK(wapi.Handle("POST", "/jobs", "{\"job_id\":\"J-3\",\"bin\":\"bin-9\"}", "secret").json.Contains("REJECTED_IDENTITY"), "e09: thiếu pack.pn/sn -> REJECTED_IDENTITY");
+        CHK(wapi.Handle("POST", "/jobs", jb, null).status == 401, "e09: sai khoá -> 401");
     }
     finally { try { Directory.Delete(wtmp, true); } catch { } }
 
@@ -1690,7 +1705,7 @@ static async Task<int> FlowEditorServe(string dir, int port, int secs)
     return 0;
 }
 
-static async Task<int> WmsServe(string dir, int port, string? key, int secs, string? usersFile)
+static async Task<int> WmsServe(string dir, int port, string? key, int secs, string? usersFile, string bind = "localhost", string? binMap = null)
 {
     var his = new FileHisStore(dir);
     var exec = new CabinetExecutor();     // cầu API↔orchestrator: /stop -> orchestrator.Stop() (0x0302)
@@ -1711,10 +1726,13 @@ static async Task<int> WmsServe(string dir, int port, string? key, int secs, str
     }
     var auth = usersFile != null ? AuthService.Load(usersFile) : null;
     var api = new WmsApi(his, OnStart, ch => exec.Stop(ch), key, auth, exec.Ctl);   // /stop + ctl ops -> executor
-    Console.WriteLine($"[wms] REST API http://localhost:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · auth={(auth != null ? "BẬT (X-Token)" : "tắt")} · lưu {dir}");
+    foreach (var kv in (binMap ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+    { var p2 = kv.Split('='); if (p2.Length == 2 && int.TryParse(p2[1], out int bch)) api.BinMap[p2[0].Trim()] = bch; }
+    Console.WriteLine($"  e09: POST /jobs · GET /jobs/{{id}} · GET /jobs/{{id}}/result · bin→kênh: {api.BinMap.Count} mục · executor MOCK (không ra tủ)");
+    Console.WriteLine($"[wms] REST API http://{bind}:{port}/api/  · key={(key != null ? "BẬT" : "tắt")} · auth={(auth != null ? "BẬT (X-Token)" : "tắt")} · lưu {dir}");
     Console.WriteLine("  GET /api/status · GET /api/runs · GET /api/run/{id} · POST /api/run/start · POST /api/run/stop");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
-    await api.Serve(port, cts.Token);
+    await api.Serve(port, cts.Token, bind);
     return 0;
 }
 
@@ -2043,7 +2061,9 @@ if (a.Contains("--wms"))
     string? key = ki >= 0 && ki + 1 < a.Count ? a[ki + 1] : null;
     int ui = a.IndexOf("--users");
     string? usersFile = ui >= 0 && ui + 1 < a.Count ? a[ui + 1] : null;
-    return await WmsServe(dir, IntArg(a, "--port", 8090), key, IntArg(a, "--secs", 120), usersFile);
+    int bi = a.IndexOf("--bind"); string bind = bi >= 0 && bi + 1 < a.Count ? a[bi + 1] : "localhost";
+    int mi = a.IndexOf("--bin-map"); string? binMap = mi >= 0 && mi + 1 < a.Count ? a[mi + 1] : null;
+    return await WmsServe(dir, IntArg(a, "--port", 8090), key, IntArg(a, "--secs", 120), usersFile, bind, binMap);
 }
 if (a.Contains("--run-demo"))        // phải kiểm TRƯỚC --dashboard (dùng --dashboard làm cờ con)
 {
