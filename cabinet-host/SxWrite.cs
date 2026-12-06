@@ -297,12 +297,61 @@ public static class SxWrite
 }
 
 /// <summary>Transport GHI tới tủ — mọi phát qua SafetyGuard. Mock cho test; thật = SxTcp 10001.</summary>
-public interface ISxWriter { void Send(ushort cmd, byte[] payload); string Name { get; } }
+/// <summary>Trả lời của tủ cho 1 lệnh GHI. Thân khung: [ver][sn][num][idx][cmd i16][retValue i32][n i16][n×{kênh i16, mã i16}].
+/// retValue 0 = nhận; khác 0 = từ chối (kèm danh sách kênh lỗi nếu có). Phần mềm gốc ghép trả lời theo cmd + sn.</summary>
+public sealed record SxAck(int Ret, IReadOnlyList<(short Ch, short Err)> Errors)
+{
+    public bool Ok => Ret == 0;
+    public override string ToString() => Ok ? "ret=0" : $"ret={Ret}" + (Errors.Count > 0 ? " [" + string.Join(", ", Errors.Select(e => $"kênh {e.Ch}: mã {e.Err}")) + "]" : "");
+
+    /// <summary>Bóc thân khung trả lời (phần giữa len và EE EE). false nếu quá ngắn.</summary>
+    public static bool TryParse(ReadOnlySpan<byte> body, out ushort cmd, out byte sn, out SxAck ack)
+    {
+        cmd = 0; sn = 0; ack = new SxAck(-1, Array.Empty<(short, short)>());
+        if (body.Length < 10) return false;
+        sn = body[1]; cmd = BinaryPrimitives.ReadUInt16LittleEndian(body.Slice(4, 2));
+        int ret = BinaryPrimitives.ReadInt32LittleEndian(body.Slice(6, 4));
+        var errs = new List<(short, short)>();
+        if (ret != 0 && body.Length >= 12)
+        {
+            int n = BinaryPrimitives.ReadInt16LittleEndian(body.Slice(10, 2));
+            if (n > 0 && body.Length - 12 >= n * 4)
+                for (int i = 0; i < n; i++)
+                    errs.Add((BinaryPrimitives.ReadInt16LittleEndian(body.Slice(12 + i * 4, 2)), BinaryPrimitives.ReadInt16LittleEndian(body.Slice(14 + i * 4, 2))));
+        }
+        ack = new SxAck(ret, errs); return true;
+    }
+
+    /// <summary>Dựng thân khung trả lời (cho giả lập/test).</summary>
+    public static byte[] BuildBody(ushort cmd, byte sn, int ret, params (short Ch, short Err)[] errs)
+    {
+        var b = new byte[10 + (ret != 0 && errs.Length > 0 ? 2 + errs.Length * 4 : 0)];
+        b[1] = sn; b[2] = 1; b[3] = 1;
+        BinaryPrimitives.WriteUInt16LittleEndian(b.AsSpan(4, 2), cmd); BinaryPrimitives.WriteInt32LittleEndian(b.AsSpan(6, 4), ret);
+        if (b.Length > 10)
+        {
+            BinaryPrimitives.WriteInt16LittleEndian(b.AsSpan(10, 2), (short)errs.Length);
+            for (int i = 0; i < errs.Length; i++) { BinaryPrimitives.WriteInt16LittleEndian(b.AsSpan(12 + i * 4, 2), errs[i].Ch); BinaryPrimitives.WriteInt16LittleEndian(b.AsSpan(14 + i * 4, 2), errs[i].Err); }
+        }
+        return b;
+    }
+}
+
+/// <summary>Transport GHI tới tủ — mọi phát qua SafetyGuard. Mock cho test; thật = SxTcpWriter 10001.
+/// Send trả số sn đã dùng; Poll(cmd, sn) KHÔNG chặn: trả trả lời của tủ nếu đã về, null nếu chưa.</summary>
+public interface ISxWriter { byte Send(ushort cmd, byte[] payload); SxAck? Poll(ushort cmd, byte sn); string Name { get; } }
 
 public sealed class MockWriter : ISxWriter
 {
     public readonly List<(ushort Cmd, byte[] Payload)> Sent = new();
-    public void Send(ushort cmd, byte[] payload) => Sent.Add((cmd, (byte[])payload.Clone()));
+    /// <summary>Mã trả về giả theo lệnh (mặc định 0 = nhận).</summary>
+    public readonly Dictionary<ushort, int> AckRet = new();
+    /// <summary>Lệnh mà tủ giả KHÔNG trả lời (thử timeout).</summary>
+    public readonly HashSet<ushort> Silent = new();
+    private byte _sn = 1;
+    public byte Send(ushort cmd, byte[] payload) { Sent.Add((cmd, (byte[])payload.Clone())); return _sn++; }
+    public SxAck? Poll(ushort cmd, byte sn) => Silent.Contains(cmd) ? null
+        : new SxAck(AckRet.GetValueOrDefault(cmd), AckRet.GetValueOrDefault(cmd) != 0 ? new[] { ((short)1, (short)AckRet[cmd]) } : Array.Empty<(short, short)>());
     public string Name => "MOCK-WRITE";
     public int Count(ushort cmd) => Sent.Count(x => x.Cmd == cmd);
 }
@@ -312,7 +361,8 @@ public sealed class GuardedWriter
 {
     private readonly ISxWriter _w; private readonly SafetyGuard _g;
     public GuardedWriter(ISxWriter w, SafetyGuard g) { _w = w; _g = g; }
-    public void Send(ushort cmd, byte[] payload) { _g.RequireWrite($"WRITE 0x{cmd:X4}"); _w.Send(cmd, payload); }
+    public byte Send(ushort cmd, byte[] payload) { _g.RequireWrite($"WRITE 0x{cmd:X4}"); return _w.Send(cmd, payload); }
+    public SxAck? Poll(ushort cmd, byte sn) => _w.Poll(cmd, sn);   // đọc: không cần guard
 }
 
 /// <summary>Lệnh điều khiển kênh (Pause/Continue/Jump/Reset/MarkComplete/ClearFault) — mọi phát qua SafetyGuard.

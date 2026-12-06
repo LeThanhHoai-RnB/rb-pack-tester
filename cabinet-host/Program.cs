@@ -207,8 +207,8 @@ static int SelfTest(bool verbose = false)
     var orch = new StartOrchestrator(og, opci, odo, opump, ogw, new StartConfig { Channel = 1, StepGuid = "S", HistoryDb = "H", BmsPowerSettleMs = 1500 });
     var fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
     long t = 0; for (int k = 0; k < 20 && orch.Phase != StartPhase.Running; k++) { orch.Advance(fb, t); t += 1000; }
-    CHK(orch.Phase == StartPhase.Running && owr.Count((ushort)SxCmd.FileStart) == 1 && owr.Count((ushort)SxCmd.MapDbcToCh) == 1,
-        "orchestrator tới Running + phát FileStart + map DBC");
+    CHK(orch.Phase == StartPhase.Running && owr.Count((ushort)SxCmd.FileStart) == 1 && owr.Count((ushort)SxCmd.MapDbcToCh) == 0,
+        "orchestrator tới Running + phát FileStart, KHÔNG gửi 0x0106 khi hồ sơ không cho bảng CAN");
     CHK(odo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && odo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "orchestrator bật BMS+/KL15");
 
     // Stop ÊM (0x0302): phát lệnh dừng qua guard + mở relay + phase Stopped
@@ -720,6 +720,51 @@ static int SelfTest(bool verbose = false)
     var c2r = new FlowRunner(c2flow, maxStepSeconds: 10); c2r.Start(0);
     c2r.Tick(new StepMeas(), 5000); CHK(c2r.State == FlowState.Running, "C2: bước trong hạn -> vẫn chạy");
     c2r.Tick(new StepMeas(), 11000); CHK(c2r.State == FlowState.Error, "C2: bước thiếu cutoff vượt 10s -> Error (DỪNG an toàn)");
+
+    // 49b. Trả lời của tủ cho lệnh ghi: bóc khung, chờ từng lệnh, từ chối / im lặng -> cắt có trình tự rồi Error
+    {
+        CHK(SxAck.TryParse(SxAck.BuildBody(0x0211, 7, 0), out var kc, out var ks, out var ka) && kc == 0x0211 && ks == 7 && ka.Ok, "ack: bóc cmd/sn/retValue=0");
+        CHK(SxAck.TryParse(SxAck.BuildBody(0x0301, 9, 1003, (1, 5)), out _, out _, out var kb) && !kb.Ok && kb.Ret == 1003 && kb.Errors.Count == 1 && kb.Errors[0] == ((short)1, (short)5), "ack: retValue khác 0 kèm danh sách kênh lỗi");
+        CHK(!SxAck.TryParse(new byte[9], out _, out _, out _), "ack: thân ngắn hơn 10 byte -> không bóc");
+        var tw = new SxTcpWriter("127.0.0.1"); var kfr = SxWrite.BuildWrite(0x0202, SxAck.BuildBody(0x0202, 3, 0).AsSpan(6), 3);
+        tw.Feed(kfr.AsSpan(0, 11).ToArray()); tw.Feed(kfr.AsSpan(11).ToArray());   // khung về làm 2 mảnh TCP
+        CHK(tw.Poll(0x0202, 3) is { Ok: true } && tw.Poll(0x0202, 3) == null && tw.Poll(0x0202, 4) == null, "SxTcpWriter: ghép khung trả lời theo cmd+sn, lấy 1 lần");
+
+        (StartOrchestrator o, MockWriter w, MockDigitalOut d, StartConfig c) Mk(Action<MockWriter> setup, Action<StartConfig>? cfg = null)
+        {
+            var g = new SafetyGuard(new MockEstop(true)); g.Arm(); var d = new MockDigitalOut(); var w = new MockWriter(); setup(w);
+            var c = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StepGuid = "G", StopStepTimeoutMs = 100,
+                Steps = { new TestStep { Name = "CC", Mode = StepMode.CC, Current = 10, Cutoffs = { new Cutoff { Type = CutoffType.Voltage, Value = 390 } } } } };
+            cfg?.Invoke(c);
+            return (new StartOrchestrator(g, new Pci1734Do(d, g), d, new CanetPump(new MockCanPort(), g), new GuardedWriter(w, g), c), w, d, c);
+        }
+        var kfb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
+        var kdown = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 6, InsulationKohm = 100, HvSts = 0, PackVolt = 368 };
+        void Run(StartOrchestrator o, long from = 0, long step = 0, int n = 30) { long t = from; for (int k = 0; k < n && o.Phase is not (StartPhase.Error or StartPhase.Started or StartPhase.Stopped or StartPhase.StopHvOff); k++) { o.Advance(kfb, t); t += step; } }
+
+        var (o1, w1, d1, c1) = Mk(w => w.AckRet[0x0211] = 1003); Run(o1);
+        CHK(o1.Phase == StartPhase.StopHvOff && w1.Count(0x0202) == 0 && w1.Count(0x0301) == 0 && w1.Count(0x0302) == 0, "tủ từ chối 0x0211 -> KHÔNG gửi 0x0202/0x0301, không gửi 0x0302, vào cắt có trình tự");
+        for (int k = 0; k < 5; k++) o1.Advance(kdown, 1000 + k);
+        CHK(o1.Phase == StartPhase.Error && o1.Note.Contains("0x0211") && !d1.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && !d1.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "tủ từ chối 0x0211 -> kết thúc Error, BMS+/KL15 đã cắt");
+        CHK(c1.HistoryDb.Length == 36, "0x0301: đường dẫn lịch sử rỗng -> tự sinh GUID mới cho phiên");
+
+        var (o2, w2, _, _) = Mk(w => w.AckRet[0x0301] = 1); Run(o2);
+        CHK(o2.Phase == StartPhase.StopHvOff && w2.Count(0x0211) == 1 && w2.Count(0x0202) == 1 && w2.Count(0x0301) == 1 && w2.Count(0x0302) == 1, "tủ từ chối 0x0301 -> gửi 0x0302 rồi cắt có trình tự");
+
+        var (o3, w3, _, _) = Mk(w => w.Silent.Add(0x0202)); Run(o3, 0, 0, 20);
+        CHK(o3.Phase == StartPhase.OcvChecked && o3.Note.Contains("0x0202") && w3.Count(0x0202) == 1 && w3.Count(0x0301) == 0, "tủ chưa trả lời 0x0202 -> đứng chờ, không gửi lại, không gửi 0x0301");
+        o3.Advance(kfb, 60001);
+        CHK(o3.Phase == StartPhase.StopHvOff && o3.Note.Contains("KHÔNG trả lời 0x0202") && w3.Count(0x0301) == 0 && w3.Count(0x0302) == 0, "0x0202 im lặng quá 60 s -> bỏ Start, cắt có trình tự");
+
+        var (o4, w4, _, _) = Mk(w => w.Silent.Add(0x0301)); Run(o4, 0, 0, 20); o4.Advance(kfb, 29000);
+        CHK(o4.Phase == StartPhase.OcvChecked, "0x0301 chưa trả lời ở 29 s -> còn chờ (hạn 30 s)");
+        o4.Advance(kfb, 30001);
+        CHK(o4.Phase == StartPhase.StopHvOff && w4.Count(0x0302) == 1, "0x0301 im lặng quá 30 s -> gửi 0x0302 (tủ có thể đã chạy) rồi cắt");
+
+        var (o5, w5, _, _) = Mk(_ => { }, c => { c.CanMap = new byte[] { 1 }; c.BarCode = "SN1"; }); Run(o5);
+        CHK(o5.Phase == StartPhase.Started && w5.Count(0x0106) == 1 && w5.Sent.FindIndex(x => x.Cmd == 0x0401) < w5.Sent.FindIndex(x => x.Cmd == 0x0211)
+            && o5.CmdLog.Count(l => l.Contains("<-")) == 4, "có bảng CAN -> gửi 0x0106; mã vạch 0x0401 trước 0x0211; nhật ký đủ 4 trả lời");
+    }
 
     // 50. A3: orchestrator NẠP RECIPE (0x0211+0x0202) TRƯỚC FileStart (0x0301)
     var a3g = new SafetyGuard(new MockEstop(true)); a3g.Arm();

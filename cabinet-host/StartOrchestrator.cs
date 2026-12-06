@@ -41,6 +41,8 @@ public sealed class StartConfig
     public PackLimits? Limits;                       // A3: ngưỡng bảo vệ quy trình (0x0211) — từ hồ sơ pack
     public string DbcMd5 = "";                       // MD5 file DBC trạm (0x0211, mục mở rộng loại 3); rỗng = không gửi
     public double? RecordMs = 1000;                  // chu kỳ ghi (0x0211)
+    public long AckTimeoutMs = 60000;                // hạn chờ tủ trả lời 0x0401/0x0211/0x0202 (phần mềm gốc: 60 s)
+    public long StartAckTimeoutMs = 30000;           // hạn chờ tủ trả lời 0x0301 (phần mềm gốc: 30 s)
     public List<(string msg, string sig, double val)> HvReqSignals = new();  // A4: tín hiệu VCU yêu cầu HV (tên lấy từ pack-profile — CLEAN-ROOM, không nhúng)
 }
 
@@ -57,6 +59,13 @@ public sealed class StartOrchestrator
     private bool _insulReqOn, _r1Closed;
     private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
     private StartPhase _lastPhase = StartPhase.Idle;
+    // Chuỗi lệnh Start gửi xuống tủ: gửi 1 lệnh -> chờ tủ trả lời retValue = 0 -> mới gửi lệnh kế.
+    private List<(ushort cmd, byte[] payload, long timeoutMs)>? _seq;
+    private int _seqIdx; private byte? _pendSn; private long _pendT0;
+    private string? _fault;                            // lý do hỏng chuỗi Start (kết thúc ở Error sau khi cắt có trình tự)
+
+    /// <summary>Nhật ký lệnh ghi + trả lời của tủ (để in ra phiếu thử).</summary>
+    public readonly List<string> CmdLog = new();
 
     public StartPhase Phase { get; private set; } = StartPhase.Idle;
     public string Note { get; private set; } = "chưa bắt đầu";
@@ -96,7 +105,11 @@ public sealed class StartOrchestrator
                     if (_crash != null && !_crash.On()) { Set("KHÔNG xác nhận crash-PWM (Victor) — không cấp nguồn BMS [H19]", StartPhase.Error); break; }
                     Set(_crash != null ? "relay mở + crash-PWM ON (đã đọc lại)" : "relay mở (an toàn)", StartPhase.RelaysOpen); break;
                 case StartPhase.RelaysOpen:
-                    _w.Send((ushort)SxCmd.MapDbcToCh, SxWrite.BindCanToChannel(_c.Channel, _c.CanMap)); Set("đã map DBC→kênh (0x0106)", StartPhase.DbcMapped); break;
+                    // 0x0106 là thao tác CẤU HÌNH riêng của phần mềm gốc, KHÔNG nằm trong chuỗi Start. Gửi bảng rỗng có thể xoá gán CAN của kênh
+                    // -> chỉ gửi khi hồ sơ cho sẵn bảng (CanMap), mặc định bỏ qua và dùng cấu hình tủ đang giữ.
+                    if (_c.CanMap.Length > 0) { Log(SxCmd.MapDbcToCh, _w.Send((ushort)SxCmd.MapDbcToCh, SxWrite.BindCanToChannel(_c.Channel, _c.CanMap))); Set("đã map DBC→kênh (0x0106)", StartPhase.DbcMapped); }
+                    else Set("giữ gán CAN/DBC của tủ (không gửi 0x0106)", StartPhase.DbcMapped);
+                    break;
                 case StartPhase.DbcMapped:
                     _pci.SetLine(_c.Channel, ChLine.BmsPower, true); _tBmsPower = nowMs; Set("BMS+ ON, chờ 1,5s", StartPhase.BmsPowered); break;
                 case StartPhase.BmsPowered:
@@ -141,21 +154,41 @@ public sealed class StartOrchestrator
                     }
                     break;
                 case StartPhase.OcvChecked:
-                    if (fb.PackVolt >= _c.OcvLow && fb.PackVolt <= _c.OcvHigh)
+                    if (_seq == null)
                     {
+                        if (fb.PackVolt < _c.OcvLow || fb.PackVolt > _c.OcvHigh)
+                        { Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break; }
+                        // Đường dẫn lịch sử của 0x0301: phần mềm gốc điền một GUID mới cho mỗi phiên khi không có sẵn.
+                        if (string.IsNullOrEmpty(_c.HistoryDb)) _c.HistoryDb = Guid.NewGuid().ToString();
+                        _seq = new();
                         if (!string.IsNullOrEmpty(_c.BarCode))
-                            _w.Send((ushort)SxCmd.SetBarcode, SxWrite.SetBarcode(_c.Channel, _c.BarCode));   // gán mã vạch trước Start
-                        // A3: NẠP RECIPE TRƯỚC FileStart — nếu bỏ qua, tủ khởi động file RỖNG bước.
+                            _seq.Add(((ushort)SxCmd.SetBarcode, SxWrite.SetBarcode(_c.Channel, _c.BarCode), _c.AckTimeoutMs));   // gán mã vạch trước Start
                         if (_c.Steps.Count > 0)
-                        {
-                            // Chuỗi như phần mềm gốc: 0x0211 → 0x0202 → 0x0301, CÙNG một GUID. 0x0201 không gửi (đường cũ).
-                            _w.Send((ushort)SxCmd.SetAdvStepInfo, SxWrite.SetAdvStepInfo(AdvStepInfo.From(_c.Limits, _c.Steps, _c.StepGuid, _c.DbcMd5, _c.RecordMs)));
-                            _w.Send((ushort)SxCmd.AddStep, SxWrite.AddStep(_c.StepGuid, 1, _c.Steps));         // recipe (0x0202)
+                        {   // A3: NẠP RECIPE TRƯỚC FileStart. Chuỗi như phần mềm gốc: 0x0211 → 0x0202 → 0x0301, CÙNG một GUID. 0x0201 không gửi.
+                            _seq.Add(((ushort)SxCmd.SetAdvStepInfo, SxWrite.SetAdvStepInfo(AdvStepInfo.From(_c.Limits, _c.Steps, _c.StepGuid, _c.DbcMd5, _c.RecordMs)), _c.AckTimeoutMs));
+                            _seq.Add(((ushort)SxCmd.AddStep, SxWrite.AddStep(_c.StepGuid, 1, _c.Steps), _c.AckTimeoutMs));
                         }
-                        _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel));
-                        Set(_c.Steps.Count > 0 ? $"recipe {_c.Steps.Count} bước (0x0211/0202) + FileStart(0x0301) đã phát" : "FileStart (0x0301) đã phát", StartPhase.Started);
+                        _seq.Add(((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel), _c.StartAckTimeoutMs));
+                        _seqIdx = 0; _pendSn = null;
                     }
-                    else Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break;
+                    while (Phase == StartPhase.OcvChecked)
+                    {
+                        if (_seqIdx >= _seq.Count)
+                        { Set(_c.Steps.Count > 0 ? $"recipe {_c.Steps.Count} bước (0x0211/0202) + FileStart(0x0301): tủ đã nhận" : "FileStart (0x0301): tủ đã nhận", StartPhase.Started); break; }
+                        var (cmd, payload, tmo) = _seq[_seqIdx];
+                        if (_pendSn == null) { _pendSn = _w.Send(cmd, payload); _pendT0 = nowMs; Log((SxCmd)cmd, _pendSn.Value); }
+                        var ack = _w.Poll(cmd, _pendSn.Value);
+                        if (ack == null)
+                        {
+                            if (nowMs - _pendT0 > tmo) FailStart($"tủ KHÔNG trả lời 0x{cmd:X4} trong {tmo / 1000}s", nowMs, cmd == (ushort)SxCmd.FileStart);
+                            else Note = $"chờ tủ trả lời 0x{cmd:X4} ({(nowMs - _pendT0) / 1000}s)";
+                            break;
+                        }
+                        CmdLog.Add($"  <- 0x{cmd:X4} sn={_pendSn} {ack}");
+                        if (!ack.Ok) { FailStart($"tủ TỪ CHỐI 0x{cmd:X4}: {ack}", nowMs, cmd == (ushort)SxCmd.FileStart); break; }
+                        _seqIdx++; _pendSn = null;
+                    }
+                    break;
                 case StartPhase.Started:
                     Set("đang chạy (CC/CV)", StartPhase.Running); break;
             }
@@ -176,7 +209,7 @@ public sealed class StartOrchestrator
     /// rồi mở relay + dừng bơm. Khác Abort (khẩn, bypass guard). Nếu guard chặn → vẫn mở relay fail-safe.</summary>
     public void Stop(string why = "dừng chủ động")
     {
-        try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
+        try { if (_g.WriteAllowed()) Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); }
         catch (SafetyBlockedException) { /* guard chặn — vẫn mở relay bên dưới */ }
         foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // scheme bước 12: 0x199 Off
         _pump.Reset(); _crash?.Off();
@@ -187,11 +220,11 @@ public sealed class StartOrchestrator
     /// <summary>Dừng ÊM CÓ TRÌNH TỰ (scheme VF3 bước 12–15): Stop tủ + HvReq=0 → chờ HV tắt → mở C1/R1 + KL15
     /// → chờ Sys_STS = SleepSysSts → cắt BMS+ và crash. Gọi Advance() tiếp cho tới Stopped. Mỗi bước có hạn chờ;
     /// quá hạn vẫn cắt tiếp. E-STOP/guard mất giữa chừng → Advance tự Abort (cắt hết ngay).</summary>
-    public void BeginStop(long nowMs, string why = "dừng chủ động")
+    public void BeginStop(long nowMs, string why = "dừng chủ động", bool sendStop = true)
     {
         if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.StopHvOff or StartPhase.StopKl15Off) return;
         if (Phase < StartPhase.BmsPowered || Phase == StartPhase.Error) { Stop(why); return; }   // chưa cấp nguồn BMS / đang lỗi: cắt ngay
-        try { if (_g.WriteAllowed()) _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel)); }
+        try { if (sendStop && _g.WriteAllowed()) Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); }
         catch (SafetyBlockedException) { Stop(why); return; }
         foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // bước 12: yêu cầu HV Off
         _tStop = nowMs; _lastPhase = StartPhase.StopHvOff; _phaseStart = nowMs;
@@ -217,12 +250,20 @@ public sealed class StartOrchestrator
             bool slept = fb.SysSts == _c.SleepSysSts;
             _crash?.Off();
             for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false);
-            Set(slept ? $"STOP xong: Sys_STS={_c.SleepSysSts}, đã cắt BMS+" : $"STOP xong: BMS KHÔNG báo Sys_STS={_c.SleepSysSts} trong hạn — đã cắt BMS+", StartPhase.Stopped);
+            string end = slept ? $"Sys_STS={_c.SleepSysSts}, đã cắt BMS+" : $"BMS KHÔNG báo Sys_STS={_c.SleepSysSts} trong hạn — đã cắt BMS+";
+            if (_fault != null) Set($"START HỎNG: {_fault} — đã cắt có trình tự ({end})", StartPhase.Error);
+            else Set("STOP xong: " + end, StartPhase.Stopped);
         }
         return Phase;
     }
 
     private void Set(string note, StartPhase next) { Note = note; Phase = next; }
+    private void Log(SxCmd cmd, byte sn) => CmdLog.Add($"  -> 0x{(ushort)cmd:X4} {cmd} sn={sn}");
+
+    /// <summary>Chuỗi Start hỏng khi pack ĐÃ đóng HV: cắt có trình tự (HvReq=0 → chờ HV tắt → KL15 → BMS+), kết thúc ở Error.
+    /// sendStop: chỉ gửi 0x0302 khi lệnh hỏng là 0x0301 (tủ có thể đã khởi động mà trả lời bị mất).</summary>
+    private void FailStart(string why, long nowMs, bool sendStop)
+    { _fault = why; CmdLog.Add("  !! " + why); BeginStop(nowMs, why, sendStop); }
 }
 
 /// <summary>Phản hồi tủ giả cho test/dev (đặt tay). KHÔNG dùng chạy thật.</summary>

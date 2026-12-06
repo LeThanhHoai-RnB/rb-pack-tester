@@ -14,7 +14,8 @@ public sealed class ChannelRt
 {
     public int Ch, Status, StepId, StepNum, StepType, AlarmFlag;
     public double StepRtMs, RunMs, V, I, T;
-    public long AcAlarm, DcAlarm;
+    public long AcAlarm, DcAlarm, EventValue;
+    public int EventLog;                          // mã sự kiện gần nhất của kênh (+142) và giá trị kèm (+146)
     public string StatusName => Enum.IsDefined(typeof(ChannelStatus), Status)
         ? ((ChannelStatus)Status).ToString() : $"st{Status}";
 }
@@ -86,7 +87,7 @@ public static class SxRealtime
                 StepRtMs = F64(o + 14), RunMs = F64(o + 22),
                 StepId = I32(o + 34), StepNum = I32(o + 38), StepType = I32(o + 42),
                 V = F64(o + 46), I = F64(o + 54), T = F64(o + 62),
-                AcAlarm = I64(o + 94), DcAlarm = I64(o + 102), AlarmFlag = I32(o + 242),
+                AcAlarm = I64(o + 94), DcAlarm = I64(o + 102), EventLog = I32(o + 142), EventValue = I64(o + 146), AlarmFlag = I32(o + 242),
             });
         }
         return outp;

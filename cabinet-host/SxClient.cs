@@ -103,33 +103,44 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
         return true;
     }
 
-    /// <summary>Phát 1 lệnh GHI. Ném nếu chưa Connect (fail-loud, không âm thầm nuốt lệnh năng lượng).</summary>
-    public void Send(ushort cmd, byte[] payload)
+    /// <summary>Phát 1 lệnh GHI, trả sn đã dùng. Ném nếu chưa Connect (fail-loud, không âm thầm nuốt lệnh năng lượng).</summary>
+    public byte Send(ushort cmd, byte[] payload)
     {
         if (_ns is null) throw new InvalidOperationException("SxTcpWriter chưa Connect (TCP 10001)");
-        var frame = SxWrite.BuildWrite(cmd, payload, unchecked(_sn++));
+        byte sn = _sn; _sn = unchecked((byte)(_sn + 1));
+        var frame = SxWrite.BuildWrite(cmd, payload, sn);
         _ns.Write(frame, 0, frame.Length);
+        return sn;
     }
 
-    /// <summary>Đọc 1 khung đáp (ACK/return) sau Send nếu tủ trả — tiện log/kiểm; bỏ qua nếu không có.</summary>
-    public byte[]? ReadReturn(int waitMs = 1500)
+    private readonly List<byte> _rx = new();
+    private readonly Dictionary<(ushort, byte), SxAck> _acks = new();
+
+    /// <summary>KHÔNG chặn: hút byte đang có trên socket, tách khung, trả trả lời của (cmd, sn) nếu đã về.</summary>
+    public SxAck? Poll(ushort cmd, byte sn)
     {
-        if (_ns is null) return null;
-        var rx = new List<byte>(); var tmp = new byte[2048];
-        long deadline = Environment.TickCount64 + waitMs; int prev = _tcp.ReceiveTimeout; _tcp.ReceiveTimeout = waitMs;
-        try
+        if (_ns != null)
         {
-            while (Environment.TickCount64 < deadline)
-            {
-                int consumed = SxFrame.TryParse(rx.ToArray(), out var body, out _);
-                if (consumed > 0) return body;
-                if (consumed < 0) { if (rx.Count > 0) rx.RemoveAt(0); continue; }
-                try { int n = _ns.Read(tmp, 0, tmp.Length); if (n <= 0) break; rx.AddRange(tmp.AsSpan(0, n).ToArray()); }
-                catch (IOException) { break; }
-            }
+            var tmp = new byte[4096];
+            try { while (_ns.DataAvailable) { int n = _ns.Read(tmp, 0, tmp.Length); if (n <= 0) break; _rx.AddRange(tmp.AsSpan(0, n).ToArray()); } }
+            catch (IOException) { }
         }
-        finally { _tcp.ReceiveTimeout = prev; }
-        return null;
+        Feed();
+        return _acks.Remove((cmd, sn), out var a) ? a : null;
+    }
+
+    /// <summary>Tách các khung đã đủ trong bộ đệm vào bảng trả lời. Tách riêng để test không cần socket.</summary>
+    internal void Feed(byte[]? more = null)
+    {
+        if (more != null) _rx.AddRange(more);
+        while (_rx.Count > 0)
+        {
+            int consumed = SxFrame.TryParse(System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_rx), out var body, out _);
+            if (consumed == 0) break;
+            if (consumed < 0) { _rx.RemoveAt(0); continue; }
+            _rx.RemoveRange(0, consumed);
+            if (SxAck.TryParse(body, out var c, out var s, out var ack)) { if (_acks.Count > 256) _acks.Clear(); _acks[(c, s)] = ack; }
+        }
     }
 
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
