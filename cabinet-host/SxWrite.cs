@@ -30,8 +30,60 @@ public sealed class StepInfo
     }
 }
 
+/// <summary>Thông tin nâng cao của quy trình (0x0211): ngưỡng bảo vệ toàn quy trình, chu kỳ ghi, MD5 file DBC.
+/// Giá trị lấy từ hồ sơ pack lúc chạy (PackLimits) — KHÔNG ghi cứng số của pack vào code.</summary>
+public sealed class AdvStepInfo
+{
+    public string Guid = "";
+    public double? VoltLower, VoltUpper, CurLower, CurUpper, PowLower, PowUpper;
+    public int ProtectAction = 1;                    // 0 bảo vệ · 1 cắt · 2 không bo bảo vệ
+    public double? RecordMs = 1000;                  // chu kỳ ghi theo thời gian (ms)
+    public List<(byte Sn, string Md5)> Dbc = new();  // MD5 file DBC theo số thứ tự
+
+    public static AdvStepInfo From(PackLimits? lim, List<TestStep> steps, string guid, string? dbcMd5 = null, double? recordMs = 1000)
+    {
+        var a = new AdvStepInfo { Guid = guid, RecordMs = recordMs, ProtectAction = lim?.ProtectAction ?? 1 };
+        var v = lim?.ProtV ?? lim?.PackV;
+        a.VoltLower = v?.Min; a.VoltUpper = v?.Max;
+        double? ic = lim?.ProtCurrentA ?? lim?.ChargeCurrentA ?? (steps.Count > 0 ? steps.Max(s => Math.Abs(s.Current)) : null);
+        if (ic is > 0) { a.CurLower = -ic; a.CurUpper = ic; }
+        if (lim?.ProtPowerW is > 0) { a.PowLower = -lim.ProtPowerW; a.PowUpper = lim.ProtPowerW; }
+        if (!string.IsNullOrWhiteSpace(dbcMd5)) a.Dbc.Add((1, dbcMd5!.Trim()));
+        return a;
+    }
+}
+
 public static class SxWrite
 {
+    // ── 0x0211 thông tin nâng cao của quy trình — gửi TRƯỚC 0x0202. Bố cục (đối chiếu bộ đóng gói Haosen, kiểm chéo R25):
+    //    guid[40] · u8 số mục bảo vệ · mỗi mục { loại i32 · u8 số giá trị · N×{ phép so u8 · giá trị f64 } }
+    //    · u8 số mục ghi · mỗi mục { loại u8 · giá trị f64 } · u8 số mục mở rộng · mỗi mục { loại u8 · độ dài i32 · dữ liệu }.
+    //    Loại bảo vệ: 1 áp trên · 2 áp dưới · 3 dòng trên · 4 dòng dưới · 7 công suất trên · 8 công suất dưới · 15 hành động khi bảo vệ.
+    //    Phép so: 1 = ngưỡng trên, 2 = ngưỡng dưới, 0 = không so. Thứ tự mục: 2,1,4,3,8,7,15 (như phần mềm gốc).
+    //    Mục ghi loại 1 = chu kỳ thời gian (ms). Mục mở rộng loại 3 = [số DBC u8] + mỗi DBC { sn u8 · MD5 char[40] }.
+    //    CHƯA chạy trên tủ thật. Loại 10/11 (bảo vệ theo tín hiệu BMS) chưa hỗ trợ.
+    public static byte[] SetAdvStepInfo(AdvStepInfo a)
+    {
+        var o = new List<byte>();
+        { var g = Encoding.UTF8.GetBytes(a.Guid); for (int i = 0; i < 40; i++) o.Add(i < g.Length ? g[i] : (byte)0); }
+        var prot = new List<(int type, byte opt, double val)>();
+        void P(int type, byte opt, double? v) { if (v.HasValue) prot.Add((type, opt, v.Value)); }
+        P(2, 2, a.VoltLower); P(1, 1, a.VoltUpper); P(4, 2, a.CurLower); P(3, 1, a.CurUpper); P(8, 2, a.PowLower); P(7, 1, a.PowUpper);
+        prot.Add((15, 0, a.ProtectAction));
+        o.Add((byte)prot.Count);
+        foreach (var (type, opt, val) in prot)
+        { o.AddRange(BitConverter.GetBytes(type)); o.Add(1); o.Add(opt); o.AddRange(BitConverter.GetBytes(val)); }
+        if (a.RecordMs is double ms) { o.Add(1); o.Add(1); o.AddRange(BitConverter.GetBytes(ms)); } else o.Add(0);
+        if (a.Dbc.Count > 0)
+        {
+            var d = new byte[1 + 41 * a.Dbc.Count]; d[0] = (byte)a.Dbc.Count;
+            for (int i = 0; i < a.Dbc.Count; i++) { d[1 + 41 * i] = a.Dbc[i].Sn; Ascii(a.Dbc[i].Md5, d, 2 + 41 * i, 40); }
+            o.Add(1); o.Add(3); o.AddRange(BitConverter.GetBytes(d.Length)); o.AddRange(d);
+        }
+        else o.Add(0);
+        return o.ToArray();
+    }
+
     /// <summary>Dựng khung GHI đầy đủ (EF…EE) cho 1 lệnh + payload. Primitive nguy hiểm — chỉ gọi qua SxWriter.</summary>
     public static byte[] BuildWrite(ushort cmd, ReadOnlySpan<byte> payload, byte sn)
     {

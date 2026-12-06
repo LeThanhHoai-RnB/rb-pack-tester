@@ -38,7 +38,9 @@ public sealed class StartConfig
     public long R1PulseMs = 1000;                    // scheme VF3 bước 6: R1 đóng rồi mở (xả tụ) trước khi nạp C1. 0 = bỏ qua
     public List<(string msg, string sig, double val)> InsulationReqSignals = new();   // scheme VF3 bước 6: khung yêu cầu đo cách điện (0x217) — tên từ pack-profile
     public List<TestStep> Steps = new();             // A3: recipe nạp xuống tủ (0x0202) TRƯỚC FileStart
-    public PackLimits? Limits;                       // A3: giới hạn bảo vệ 1 bước (0x0201)
+    public PackLimits? Limits;                       // A3: ngưỡng bảo vệ quy trình (0x0211) — từ hồ sơ pack
+    public string DbcMd5 = "";                       // MD5 file DBC trạm (0x0211, mục mở rộng loại 3); rỗng = không gửi
+    public double? RecordMs = 1000;                  // chu kỳ ghi (0x0211)
     public List<(string msg, string sig, double val)> HvReqSignals = new();  // A4: tín hiệu VCU yêu cầu HV (tên lấy từ pack-profile — CLEAN-ROOM, không nhúng)
 }
 
@@ -146,12 +148,12 @@ public sealed class StartOrchestrator
                         // A3: NẠP RECIPE TRƯỚC FileStart — nếu bỏ qua, tủ khởi động file RỖNG bước.
                         if (_c.Steps.Count > 0)
                         {
-                            if (_c.Limits != null)   // giới hạn bảo vệ bước đầu (0x0201)
-                                _w.Send((ushort)SxCmd.SetStepInfo, SxWrite.SetStepInfo(StepInfo.FromStep(_c.Steps[0], _c.Limits, _c.StepGuid)));
+                            // Chuỗi như phần mềm gốc: 0x0211 → 0x0202 → 0x0301, CÙNG một GUID. 0x0201 không gửi (đường cũ).
+                            _w.Send((ushort)SxCmd.SetAdvStepInfo, SxWrite.SetAdvStepInfo(AdvStepInfo.From(_c.Limits, _c.Steps, _c.StepGuid, _c.DbcMd5, _c.RecordMs)));
                             _w.Send((ushort)SxCmd.AddStep, SxWrite.AddStep(_c.StepGuid, 1, _c.Steps));         // recipe (0x0202)
                         }
                         _w.Send((ushort)SxCmd.FileStart, SxWrite.FileStart(_c.StepGuid, 1, _c.HistoryDb, (short)_c.Channel));
-                        Set(_c.Steps.Count > 0 ? $"recipe {_c.Steps.Count} bước (0x0201/0202) + FileStart(0x0301) đã phát" : "FileStart (0x0301) đã phát", StartPhase.Started);
+                        Set(_c.Steps.Count > 0 ? $"recipe {_c.Steps.Count} bước (0x0211/0202) + FileStart(0x0301) đã phát" : "FileStart (0x0301) đã phát", StartPhase.Started);
                     }
                     else Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break;
                 case StartPhase.Started:

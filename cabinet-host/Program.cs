@@ -706,7 +706,7 @@ static int SelfTest(bool verbose = false)
     c2r.Tick(new StepMeas(), 5000); CHK(c2r.State == FlowState.Running, "C2: bước trong hạn -> vẫn chạy");
     c2r.Tick(new StepMeas(), 11000); CHK(c2r.State == FlowState.Error, "C2: bước thiếu cutoff vượt 10s -> Error (DỪNG an toàn)");
 
-    // 50. A3: orchestrator NẠP RECIPE (0x0201+0x0202) TRƯỚC FileStart (0x0301)
+    // 50. A3: orchestrator NẠP RECIPE (0x0211+0x0202) TRƯỚC FileStart (0x0301)
     var a3g = new SafetyGuard(new MockEstop(true)); a3g.Arm();
     var a3do = new MockDigitalOut(); var a3pci = new Pci1734Do(a3do, a3g); var a3mw = new MockWriter();
     var a3cfg = new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StepGuid = "VF3",
@@ -716,8 +716,68 @@ static int SelfTest(bool verbose = false)
     var a3fb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
     for (int k = 0; k < 25 && a3orch.Phase is not (StartPhase.Started or StartPhase.Error); k++) a3orch.Advance(a3fb, 0);
     int iAdd = a3mw.Sent.FindIndex(x => x.Cmd == 0x0202); int iFs = a3mw.Sent.FindIndex(x => x.Cmd == 0x0301);
-    CHK(a3orch.Phase == StartPhase.Started && a3mw.Count(0x0201) == 1 && a3mw.Count(0x0202) == 1 && a3mw.Count(0x0301) == 1 && iAdd >= 0 && iFs > iAdd,
-        "A3: SetStepInfo(0x0201)+AddStep(0x0202) nạp TRƯỚC FileStart(0x0301)");
+    int iAdv = a3mw.Sent.FindIndex(x => x.Cmd == 0x0211);
+    CHK(a3orch.Phase == StartPhase.Started && a3mw.Count(0x0201) == 0 && a3mw.Count(0x0211) == 1 && a3mw.Count(0x0202) == 1 && a3mw.Count(0x0301) == 1
+        && iAdv >= 0 && iAdd > iAdv && iFs > iAdd,
+        "A3: chuỗi Start 0x0211 → 0x0202 → 0x0301, không gửi 0x0201");
+    {   // cùng một GUID ở cả 3 lệnh
+        string G40(byte[] b) => System.Text.Encoding.ASCII.GetString(b, 0, 40).TrimEnd('\0');
+        CHK(G40(a3mw.Sent[iAdv].Payload) == "VF3" && G40(a3mw.Sent[iAdd].Payload) == "VF3" && G40(a3mw.Sent[iFs].Payload) == "VF3", "A3: 0x0211/0x0202/0x0301 dùng CÙNG GUID");
+    }
+
+    // 50b. 0x0211 bố cục byte (số GIẢ, không phải số pack thật)
+    {
+        var adv = new AdvStepInfo { Guid = "G", VoltLower = 100, VoltUpper = 200, CurLower = -10, CurUpper = 10, PowLower = -1000, PowUpper = 1000,
+            ProtectAction = 1, RecordMs = 1000, Dbc = { (1, "0123456789ABCDEF0123456789ABCDEF") } };
+        var ab = SxWrite.SetAdvStepInfo(adv);
+        int T(int i) => BitConverter.ToInt32(ab, 41 + 14 * i); double V(int i) => BitConverter.ToDouble(ab, 41 + 14 * i + 6);
+        CHK(ab.Length == 40 + 1 + 7 * 14 + 1 + 9 + 1 + (1 + 4 + 42) && ab[0] == (byte)'G' && ab[40] == 7
+            && T(0) == 2 && ab[45] == 1 && ab[46] == 2 && V(0) == 100 && T(1) == 1 && ab[60] == 1 && V(1) == 200
+            && T(2) == 4 && V(2) == -10 && T(3) == 3 && V(3) == 10 && T(4) == 8 && V(4) == -1000 && T(5) == 7 && V(5) == 1000
+            && T(6) == 15 && ab[41 + 14 * 6 + 5] == 0 && V(6) == 1.0, "0x0211: 7 mục bảo vệ đúng thứ tự 2,1,4,3,8,7,15 + phép so + giá trị (197 B)");
+        int r = 41 + 7 * 14;
+        CHK(ab[r] == 1 && ab[r + 1] == 1 && BitConverter.ToDouble(ab, r + 2) == 1000 && ab[r + 10] == 1 && ab[r + 11] == 3
+            && BitConverter.ToInt32(ab, r + 12) == 42 && ab[r + 16] == 1 && ab[r + 17] == 1 && ab[r + 18] == (byte)'0' && ab[r + 18 + 32] == 0,
+            "0x0211: mục ghi (loại 1 = 1000 ms) + mục DBC (loại 3, 42 B: số DBC, sn, MD5[40])");
+        var ab0 = SxWrite.SetAdvStepInfo(new AdvStepInfo { Guid = "G", RecordMs = null });
+        CHK(ab0.Length == 40 + 1 + 14 + 1 + 1 && ab0[40] == 1 && BitConverter.ToInt32(ab0, 41) == 15, "0x0211: không có ngưỡng/DBC -> chỉ còn mục hành động bảo vệ");
+        var af = AdvStepInfo.From(new PackLimits { PackV = new NumRange { Min = 100, Max = 200 }, ChargeCurrentA = 10, ProtCurrentA = 11, ProtPowerW = 500 }, new(), "G", "AB");
+        CHK(af.VoltLower == 100 && af.VoltUpper == 200 && af.CurLower == -11 && af.CurUpper == 11 && af.PowLower == -500 && af.PowUpper == 500 && af.Dbc.Count == 1,
+            "AdvStepInfo.From: ngưỡng lấy từ hồ sơ pack (ProtCurrentA ưu tiên hơn ChargeCurrentA)");
+        // So TỪNG BYTE với file mẫu dựng từ quy trình thật (nằm NGOÀI git vì chứa ngưỡng pack). Đặt RB_GOLDEN_DIR để chạy.
+        string? gdir = Environment.GetEnvironmentVariable("RB_GOLDEN_DIR");
+        string gfile = gdir is null ? "" : Path.Combine(gdir, "golden-0211.hex");
+        if (File.Exists(gfile))
+        {
+            var gb = new List<byte>();
+            foreach (var line in File.ReadLines(gfile))
+            {
+                if (line.StartsWith('#')) continue; var gf = line.Split('|'); if (gf.Length < 3) continue;
+                foreach (var h in gf[2].Split(' ', StringSplitOptions.RemoveEmptyEntries)) gb.Add(Convert.ToByte(h, 16));
+            }
+            var gd = gb.Skip(2).ToArray();   // bỏ 2 byte mã lệnh
+            // đọc ngược file mẫu thành AdvStepInfo rồi dựng lại
+            var ga = new AdvStepInfo { Guid = System.Text.Encoding.UTF8.GetString(gd, 0, 40).TrimEnd('\0'), RecordMs = null };
+            int q = 41; bool okParse = true;
+            for (int i = 0; i < gd[40]; i++)
+            {
+                int type = BitConverter.ToInt32(gd, q); double val = BitConverter.ToDouble(gd, q + 6); okParse &= gd[q + 4] == 1; q += 14;
+                switch (type) { case 2: ga.VoltLower = val; break; case 1: ga.VoltUpper = val; break; case 4: ga.CurLower = val; break; case 3: ga.CurUpper = val; break;
+                    case 8: ga.PowLower = val; break; case 7: ga.PowUpper = val; break; case 15: ga.ProtectAction = (int)val; break; default: okParse = false; break; }
+            }
+            int nr = gd[q++]; for (int i = 0; i < nr; i++) { if (gd[q] == 1) ga.RecordMs = BitConverter.ToDouble(gd, q + 1); else okParse = false; q += 9; }
+            int na = gd[q++];
+            for (int i = 0; i < na; i++)
+            {
+                byte at = gd[q]; int al = BitConverter.ToInt32(gd, q + 1); q += 5;
+                if (at == 3) for (int k = 0; k < gd[q]; k++) ga.Dbc.Add((gd[q + 1 + 41 * k], System.Text.Encoding.ASCII.GetString(gd, q + 2 + 41 * k, 40).TrimEnd('\0')));
+                else okParse = false;
+                q += al;
+            }
+            CHK(okParse && q == gd.Length && SxWrite.SetAdvStepInfo(ga).AsSpan().SequenceEqual(gd), $"0x0211 khớp TỪNG BYTE file mẫu quy trình thật ({gd.Length} B)");
+        }
+        else Console.WriteLine("  (bỏ qua so 0x0211 với file mẫu: chưa đặt RB_GOLDEN_DIR)");
+    }
 
     // 51. A4: HvRequested SET tín hiệu VCU HvReq=1 vào khung CAN đang bơm
     var a4dbc = Dbc.Parse("BO_ 512 VcuHv: 8 VCU\n SG_ HvReq : 0|8@1+ (1,0) [0|1] \"\" BMS\n");

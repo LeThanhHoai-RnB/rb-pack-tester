@@ -53,6 +53,11 @@ public sealed class PackLimits
     public double? InsulationMinKohm { get; set; }
     public NumRange? Hvil { get; set; }
     public double? NomCapAh { get; set; }
+    // Ngưỡng bảo vệ của QUY TRÌNH gửi xuống tủ (0x0211). Khuyết -> ProtV lấy PackV, ProtCurrentA lấy ChargeCurrentA, công suất không gửi.
+    public NumRange? ProtV { get; set; }
+    public double? ProtCurrentA { get; set; }      // ± A
+    public double? ProtPowerW { get; set; }        // ± W
+    public int? ProtectAction { get; set; }        // 0 = bảo vệ · 1 = cắt (mặc định) · 2 = không bo bảo vệ
     // Xả EOL (option)
     public bool? DischargeEnable { get; set; }
     public double? DischargeCurrentA { get; set; }
@@ -65,6 +70,7 @@ public sealed class PackProfile
     public string? Note { get; set; }
     public string FrameGuard { get; set; } = "vf3";   // "vf3" (RC+CRC8) | "none"
     public PackLimits? Limits { get; set; }
+    public string? DbcMd5 { get; set; }               // MD5 (32 hex) của file DBC trạm đã nạp vào tủ — đi kèm 0x0211. Khuyết -> không gửi mục DBC.
     public List<PumpEntry> Pump { get; set; } = new();
     public List<SignalEntry> Signals { get; set; } = new();
     /// <summary>"restbus" = khung PC phát thay VCU/XGW tới BMS THẬT · "bms-sim" = giả pack (phát ID của BMS, chỉ khi KHÔNG có BMS thật).</summary>
@@ -82,6 +88,7 @@ public sealed class PackProfile
     /// <summary>Nạp giới hạn OCV vào StartConfig (dùng OcvBefore). Trả về có áp được không.</summary>
     public bool ApplyLimits(StartConfig c)
     {
+        c.Limits = Limits; if (!string.IsNullOrWhiteSpace(DbcMd5)) c.DbcMd5 = DbcMd5!.Trim();
         var b = Limits?.OcvBefore;
         if (b?.Min is double lo && b.Max is double hi) { c.OcvLow = lo; c.OcvHigh = hi; return true; }
         return false;
