@@ -113,6 +113,14 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
         return sn;
     }
 
+    /// <summary>Nhịp LifeSync (lệnh ĐỌC 0x0000) trên CHÍNH kết nối này — để tủ đẩy realtime, như phần mềm gốc dùng một kết nối.</summary>
+    public void LifeSync()
+    {
+        if (_ns is null) return;
+        byte sn = _sn; _sn = unchecked((byte)(_sn + 1));
+        var f = SxFrame.BuildRead((ushort)SxCmd.LifeSync, sn); _ns.Write(f, 0, f.Length);
+    }
+
     private readonly List<byte> _rx = new();
     private readonly Dictionary<(ushort, byte), SxAck> _acks = new();
 

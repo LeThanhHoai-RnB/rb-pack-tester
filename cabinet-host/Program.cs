@@ -766,6 +766,40 @@ static int SelfTest(bool verbose = false)
             && o5.CmdLog.Count(l => l.Contains("<-")) == 4, "có bảng CAN -> gửi 0x0106; mã vạch 0x0401 trước 0x0211; nhật ký đủ 4 trả lời");
     }
 
+    // 49c. Điều kiện tự dừng khi chạy rig (thuần tính) + nấc hv không gửi lệnh xuống tủ
+    {
+        var ml = new RigLimits { Amps = 10, MaxSecs = 600, SocTarget = 31, VMin = 320, VMax = 390 };
+        RigFeedback Ok() => new() { BmsOnline = true, HvilOk = true, SysSts = 2, HvSts = 2, Soc = 20, PackCur = 10, AllowChg = 52 };
+        ChannelRt Rt(int st = 1, double v = 365, double i = 10, long dc = 0) => new() { Ch = 1, Status = st, V = v, I = i, DcAlarm = dc };
+        bool sc = false;
+        (string why, bool done)? C(ChannelRt? r, RigFeedback f, long run = 30000, long rtAge = 500, long bmsAge = 100, long bdc = 0, bool started = true) => RigMonitor.Check(r, rtAge, f, bmsAge, ml, run, bdc, 0, started, ref sc);
+        CHK(C(Rt(), Ok()) == null, "rig: mọi thứ bình thường -> đi tiếp");
+        CHK(C(Rt(), Ok(), bmsAge: 2500) is { done: false }, "rig: BMS im lặng > 2 s -> dừng bảo vệ");
+        var mf1 = Ok(); mf1.HvSts = 0; CHK(C(Rt(), mf1) is { done: false }, "rig: BMS báo HV tắt -> dừng bảo vệ");
+        var mf2 = Ok(); mf2.HvilOk = false; CHK(C(Rt(), mf2) is { done: false }, "rig: HVIL hở -> dừng bảo vệ");
+        var mf3 = Ok(); mf3.Soc = 31; CHK(C(Rt(), mf3) is { done: true }, "rig: SOC đạt mục tiêu -> kết thúc đạt");
+        CHK(C(Rt(), Ok(), run: 600000) is { done: true }, "rig: hết thời gian -> kết thúc");
+        CHK(C(Rt(i: 14), Ok()) is { done: false } && C(Rt(i: 12.9), Ok()) == null, "rig: dòng tủ vượt đặt 10 % + 2 A -> dừng");
+        var mf4 = Ok(); mf4.PackCur = 20; mf4.AllowChg = 15; ml.Amps = 30; CHK(C(Rt(i: 20), mf4) is { done: false }, "rig: dòng vượt mức BMS cho phép -> dừng"); ml.Amps = 10;
+        CHK(C(Rt(v: 391), Ok()) is { done: false } && C(Rt(v: 300), Ok()) is { done: false } && C(Rt(v: 300), Ok(), run: 5000) == null, "rig: áp kênh ngoài ngưỡng -> dừng (áp thấp có 20 s ân hạn lúc khởi động)");
+        CHK(C(Rt(dc: 1L << 56), Ok()) is { done: false } && C(Rt(dc: 1L << 8), Ok(), bdc: 1L << 8) == null, "rig: bit lỗi DC MỚI -> dừng; bit có sẵn trước Start thì bỏ qua");
+        CHK(C(Rt(st: 4), Ok()) is { done: false } && C(Rt(st: 7), Ok()) is { done: true }, "rig: tủ Protect -> dừng; Complete -> kết thúc đạt");
+        sc = false; CHK(C(Rt(st: 6), Ok(), run: 5000) == null && C(Rt(st: 6), Ok(), run: 25000) is { done: false }, "rig: tủ còn Stop trong 20 s đầu -> chờ; sau đó -> dừng");
+        CHK(C(Rt(), Ok(), rtAge: 11000) is { done: false } && C(null, Ok(), rtAge: 11000, started: false) == null, "rig: mất realtime tủ > 10 s -> dừng (nấc hv không cần realtime)");
+
+        var hg = new SafetyGuard(new MockEstop(true)); hg.Arm(); var hd = new MockDigitalOut(); var hw = new MockWriter();
+        var ho = new StartOrchestrator(hg, new Pci1734Do(hd, hg), hd, new CanetPump(new MockCanPort(), hg), new GuardedWriter(hw, hg),
+            new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, NoFileStart = true, StepGuid = "G", Steps = { new TestStep { Mode = StepMode.CC, Current = 5 } } });
+        var hfb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
+        for (int k = 0; k < 25 && ho.Phase != StartPhase.Running; k++) ho.Advance(hfb, 0);
+        CHK(ho.Phase == StartPhase.Running && hw.Sent.Count == 0, "nấc hv (NoFileStart): tới HV ON + OCV đạt mà KHÔNG gửi lệnh nào xuống tủ");
+
+        var rpj = Path.Combine(Path.GetTempPath(), "rb-rigprof-" + Guid.NewGuid().ToString("N") + ".json");
+        File.WriteAllText(rpj, "{ /* chú thích */ \"Limits\": { \"PackVoltageMin\": 100, \"PackVoltageMax\": 200 }, \"Bms\": { \"SignalMap\": { \"HvSts\": \"X_HV\" }, \"RestBus\": [ { \"Id\": 5, \"PeriodMs\": 20, \"InitHex\": \"0A 00 00 00 00 00 00 00\", \"Name\": \"A\" }, { \"Id\": 6, \"PeriodMs\": 50, \"InitHex\": \"00 40\", \"Name\": \"B\", \"Protection\": \"none\", \"Enabled\": false }, ] } }");
+        var rp = RigProfile.Load(rpj); File.Delete(rpj);
+        CHK(rp.Frames.Count == 1 && rp.Frames[0].id == 5 && rp.Frames[0].protect && rp.Sig["hvsts"] == "X_HV" && rp.VMin == 100 && rp.VMax == 200, "RigProfile: đọc rest-bus (bỏ khung Enabled=false), bảng tên tín hiệu, ngưỡng áp");
+    }
+
     // 50. A3: orchestrator NẠP RECIPE (0x0211+0x0202) TRƯỚC FileStart (0x0301)
     var a3g = new SafetyGuard(new MockEstop(true)); a3g.Arm();
     var a3do = new MockDigitalOut(); var a3pci = new Pci1734Do(a3do, a3g); var a3mw = new MockWriter();
@@ -2036,6 +2070,7 @@ if (a.Contains("--rig-io"))
     int i = a.IndexOf("--rig-io");
     return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
 }
+if (a.Contains("--rig-charge")) return RigCharge.Run(a);
 if (a.Contains("--rig-wake-can"))
 {
     int i = a.IndexOf("--rig-wake-can");

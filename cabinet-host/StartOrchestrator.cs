@@ -41,6 +41,7 @@ public sealed class StartConfig
     public PackLimits? Limits;                       // A3: ngưỡng bảo vệ quy trình (0x0211) — từ hồ sơ pack
     public string DbcMd5 = "";                       // MD5 file DBC trạm (0x0211, mục mở rộng loại 3); rỗng = không gửi
     public double? RecordMs = 1000;                  // chu kỳ ghi (0x0211)
+    public bool NoFileStart;                         // true = dừng ở "HV ON + OCV đạt", KHÔNG gửi lệnh nào xuống tủ (nấc thử hv)
     public long AckTimeoutMs = 60000;                // hạn chờ tủ trả lời 0x0401/0x0211/0x0202 (phần mềm gốc: 60 s)
     public long StartAckTimeoutMs = 30000;           // hạn chờ tủ trả lời 0x0301 (phần mềm gốc: 30 s)
     public List<(string msg, string sig, double val)> HvReqSignals = new();  // A4: tín hiệu VCU yêu cầu HV (tên lấy từ pack-profile — CLEAN-ROOM, không nhúng)
@@ -158,6 +159,7 @@ public sealed class StartOrchestrator
                     {
                         if (fb.PackVolt < _c.OcvLow || fb.PackVolt > _c.OcvHigh)
                         { Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break; }
+                        if (_c.NoFileStart) { Set($"OCV {fb.PackVolt:F1}V đạt — giữ HV, KHÔNG gửi lệnh xuống tủ", StartPhase.Started); break; }
                         // Đường dẫn lịch sử của 0x0301: phần mềm gốc điền một GUID mới cho mỗi phiên khi không có sẵn.
                         if (string.IsNullOrEmpty(_c.HistoryDb)) _c.HistoryDb = Guid.NewGuid().ToString();
                         _seq = new();
