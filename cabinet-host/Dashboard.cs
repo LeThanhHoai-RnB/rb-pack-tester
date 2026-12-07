@@ -48,13 +48,34 @@ public static class Dashboard
         public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; } }
     public sealed class CmdScript { public int Ch { get; set; } public List<CmdStep> Steps { get; set; } = new(); }
 
+    private static int _port = 8080; private static readonly SemaphoreSlim OpGate = new(1, 1);
+    /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
+    private static string RunOp(string op, int ch)
+    {
+        if (op is not ("start" or "stop" or "clear")) return "  thao tác không hỗ trợ\n";
+        if (ch < 1 || ch > 4) return "  sai số kênh\n";
+        if (!OpGate.Wait(0)) return "  ĐANG chạy một thao tác khác -> từ chối.\n";
+        var old = Console.Out; var sw = new StringWriter();
+        try
+        {
+            Console.SetOut(sw);
+            int rc = RigCharge.Run(new List<string> { "--rig-charge", ch.ToString(), "--stage", op, "--go", "--via-port", _port.ToString() });
+            sw.WriteLine($"  (mã kết thúc {rc})");
+        }
+        catch (Exception ex) { sw.WriteLine($"  lỗi: {ex.Message}"); }
+        finally { Console.SetOut(old); OpGate.Release(); }
+        var txt = sw.ToString(); Console.Write(txt);
+        // không đưa đường dẫn/giới hạn hồ sơ pack ra màn hình
+        return string.Join("\n", txt.Split('\n').Where(l => !l.Contains("OCV") && !l.Contains("hồ sơ")));
+    }
+
     private static string RtText(int ch)
     { lock (Lock) return Rt.TryGetValue(ch, out var r) ? $"{r.StatusName} V={r.V:F2} I={r.I:F3} DC=0x{r.DcAlarm:X} AC=0x{r.AcAlarm:X} step={r.StepId}/{r.StepNum} event={r.EventLog}" : "(không có realtime)"; }
 
     /// <summary>Chạy chuỗi lệnh ghi trên kết nối của giao diện. Mọi lệnh qua SafetyGuard (E-STOP). Bước Always (Stop) luôn được gửi.</summary>
     private static string RunScript(CmdScript sc)
     {
-        var log = new StringBuilder(); void L(string x) { log.AppendLine(x); Console.WriteLine(x); }
+        var log = new StringBuilder(); void L(string x) => log.AppendLine(x);
 #if RB_SERIAL
         if (!CmdGate.Wait(0)) return "  ĐANG chạy một chuỗi lệnh khác -> từ chối.\n  KẾT QUẢ: LỖI\n";
         try
@@ -234,7 +255,7 @@ public static class Dashboard
                     var al = DcAlarm.Decode(c.DcAlarm).ToList();
                     row.Alarm = al.Count > 0 ? string.Join(", ", al) : "—";
                 }
-                S.Note = "Thật — màn hình chỉ hiển thị; lệnh điều khiển chỉ nhận từ dòng lệnh trên máy này, qua E-STOP." +
+                S.Note = "Thật — lệnh điều khiển chỉ nhận từ máy này (nút bấm hoặc dòng lệnh), đều qua E-STOP." +
                          (bms != null && SxRealtime.BmsNoPack(bms) ? " BMS: KHÔNG pack." : "");
             }
         }
@@ -260,6 +281,7 @@ public static class Dashboard
 
     private static async Task Serve(int port, CancellationToken ct)
     {
+        _port = port;
         using var http = new HttpListener();
         http.Prefixes.Add($"http://localhost:{port}/");
         try { http.Start(); }
@@ -289,6 +311,16 @@ public static class Dashboard
                         catch (Exception ex) { body = $"  lỗi: {ex.Message}\n  KẾT QUẢ: LỖI\n"; }
                     }
                 }
+                else if (cx0.Request.Url?.AbsolutePath == "/api/op")
+                {
+                    ctype = "text/plain; charset=utf-8";
+                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1" || S.Demo) { cx0.Response.StatusCode = 403; body = "từ chối"; }
+                    else
+                    {
+                        string op = cx0.Request.QueryString["op"] ?? ""; int.TryParse(cx0.Request.QueryString["ch"], out int och);
+                        body = await Task.Run(() => RunOp(op, och));
+                    }
+                }
                 else if (cx0.Request.Url?.AbsolutePath == "/api/state")
                 { lock (Lock) body = JsonSerializer.Serialize(S); ctype = "application/json"; }
                 else body = Html;
@@ -314,20 +346,23 @@ public static class Dashboard
 h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px solid #2a3340;padding:4px 10px}
 .k{color:#8aa0b4}.ok{color:#5fd38a}.no{color:#e0776a}pre{background:#121923;padding:8px;border-radius:6px;white-space:pre-wrap}
 #lang{float:right}#lang button{background:#1a2430;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;margin-left:4px;cursor:pointer;padding:2px 8px}
-#lang button.sel{background:#2d6cdf;border-color:#2d6cdf}</style></head><body>
+#lang button.sel{background:#2d6cdf;border-color:#2d6cdf}
+#ctl{margin:10px 0}#ctl .row{margin:4px 0}#ctl button{background:#1a2430;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;margin-left:6px;cursor:pointer;padding:4px 12px}
+#ctl button.go{border-color:#5fd38a;color:#5fd38a}#ctl button.st{border-color:#e0776a;color:#e0776a}#ctl button:disabled{opacity:.4;cursor:default}#cf button{background:#1a2430;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;margin-left:6px;cursor:pointer;padding:4px 12px}#cfy{border-color:#f0c040!important;color:#f0c040!important}</style></head><body>
 <div id=lang></div>
 <h1><span data-i18n=title></span> <span id=mode></span> <small class=k data-i18n=ro></small></h1>
 <div><span data-i18n=conn></span>: <b id=conn>…</b> · <span data-i18n=rt></span>: <b id=rt>0</b> <span data-i18n=pkt></span> · <span data-i18n=rate></span> <b id=hz>0</b>Hz · <span id=last></span></div>
 <div class=k id=ver></div>
 <table id=ch></table>
+<div id=ctl></div><pre id=oplog style="max-height:260px;overflow:auto"></pre>
 <div class=k data-i18n=latest></div><pre id=frames></pre>
 <div class=k id=note></div>
 <script>
 const I18N={
- vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(CHỈ ĐỌC)",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
+ vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 1 bước NGHỈ 60 s rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
   h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",h_trend:"Xu hướng V",
   s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
- en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(READ-ONLY)",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
+ en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load one 60 s REST step then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
   h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",h_trend:"V trend",
   s_Charge:"Charge",s_Discharge:"Discharge",s_Shelve:"Rest",s_Rest:"Rest",s_Protect:"Protect",s_Pause:"Pause",s_Stop:"Stop",s_Complete:"Complete",s_ErrRestart:"Err/Restart",s_InQueue:"In queue",s_Disconnect:"Disconnect"}
  /* + thêm ngôn ngữ khác tại đây: sao chép khối "en", đổi _name + dịch giá trị. */
@@ -336,9 +371,10 @@ let lang=localStorage.getItem('lang')||'vi'; if(!I18N[lang])lang='vi';
 function t(k){return (I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;}
 function buildLang(){let h='';for(const code in I18N)h+=`<button data-l="${code}" class="${code===lang?'sel':''}">${I18N[code]._name}</button>`;
  document.getElementById('lang').innerHTML=h;
- document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}buildLang();applyStatic();tick();});}
+ document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}buildLang();applyStatic();buildCtl();tick();});}
 function applyStatic(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));}
 async function tick(){let s=await (await fetch('/api/state')).json();
+ if(demo!==s.Demo){demo=s.Demo;buildCtl();}
  mode.textContent=s.Demo?'[DEMO]':s.Ip;
  conn.textContent=s.Connected?t('connected'):t('disconnected');conn.className=s.Connected?'ok':'no';
  rt.textContent=s.RtCount;hz.textContent=s.RtRateHz;last.textContent=s.LastRt;
@@ -350,7 +386,22 @@ async function tick(){let s=await (await fetch('/api/state')).json();
 function spark(arr){if(!arr||arr.length<2)return'<span class=k>—</span>';let w=90,h=24,mn=Math.min(...arr),mx=Math.max(...arr),rg=mx-mn||1;
  let pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/rg*(h-2)-1).toFixed(1)}`).join(' ');
  return `<svg width=${w} height=${h} style=vertical-align:middle><polyline fill=none stroke=#5fd38a stroke-width=1.5 points="${pts}"/></svg>`;}
-buildLang();applyStatic();tick();setInterval(tick,1000);
+let busy=false,demo=true;
+function buildCtl(){if(demo){ctl.innerHTML='';return;}let h=`<div class=k>${t('ctl')}</div>`;
+ for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
+ ctl.innerHTML=h;ctl.querySelectorAll('button').forEach(b=>{b.disabled=busy;b.onclick=()=>doOp(b.dataset.op,b.dataset.ch);});}
+let pend=null;
+function doOp(op,c){if(busy)return;pend={op,c};   // xác nhận ngay trên trang (không dùng hộp thoại của trình duyệt)
+ oplog.innerHTML='';let d=document.createElement('div');d.id='cf';d.textContent=t('q_'+op).replace('{ch}',c)+' ';
+ let y=document.createElement('button');y.textContent=t('yes');y.id='cfy';y.onclick=()=>{let p=pend;pend=null;if(p)runOp(p.op,p.c);};
+ let n=document.createElement('button');n.textContent=t('no');n.onclick=()=>{pend=null;oplog.textContent='';};
+ d.appendChild(y);d.appendChild(n);oplog.appendChild(d);}
+async function runOp(op,c){if(busy)return;
+ busy=true;buildCtl();oplog.textContent=new Date().toLocaleTimeString()+' CH'+c+' '+op+': '+t('sending');
+ try{let r=await fetch(`/api/op?op=${op}&ch=${c}`,{method:'POST',headers:{'X-RB-Cmd':'1'}});oplog.textContent=new Date().toLocaleTimeString()+' CH'+c+' '+op+'\n'+await r.text();}
+ catch(e){oplog.textContent='lỗi: '+e;}
+ busy=false;buildCtl();}
+buildLang();applyStatic();tick().then(buildCtl);setInterval(tick,1000);
 </script></body></html>
 """;
 }
