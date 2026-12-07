@@ -11,6 +11,7 @@ public sealed class ChanRow { public int Ch { get; set; } public string Status {
     public double V { get; set; } public double I { get; set; } public double T { get; set; }
     public string Step { get; set; } = "—"; public string Alarm { get; set; } = "—";
     public string Limit { get; set; } = "";
+    [System.Text.Json.Serialization.JsonIgnore] public int Tick;
     public List<double> VHist { get; set; } = new(); public List<double> SocHist { get; set; } = new();  // D2 xu hướng
     public void Push(double v, double soc) { Add(VHist, v); Add(SocHist, soc); }
     private static void Add(List<double> l, double x) { l.Add(x); if (l.Count > 60) l.RemoveAt(0); } }
@@ -34,6 +35,77 @@ public static class Dashboard
     private static readonly SxState S = new();
     private static readonly object Lock = new();
     private static long _rtWindowStart, _rtWindowCount;
+
+    // ── Một kết nối duy nhất tới tủ (10001): nhịp sống + lệnh điều khiển đi chung, như phần mềm gốc ──
+    private static SxTcpWriter? _w; private static readonly object WLock = new();
+    private static readonly SemaphoreSlim CmdGate = new(1, 1);
+    private static readonly Dictionary<int, ChannelRt> Rt = new();
+    private static string _ip = "";
+    /// <summary>Các lệnh ghi cho phép đi qua cổng nội bộ của giao diện (đều đã chạy thật trên tủ 07/12/2026).</summary>
+    private static readonly HashSet<ushort> Allowed = new() { 0x0211, 0x0202, 0x0301, 0x0302, 0x0303, 0x0304, 0x0310, 0x030D };
+
+    public sealed class CmdStep { public int Cmd { get; set; } public string PayloadHex { get; set; } = ""; public int AckMs { get; set; } = 3000;
+        public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; } }
+    public sealed class CmdScript { public int Ch { get; set; } public List<CmdStep> Steps { get; set; } = new(); }
+
+    private static string RtText(int ch)
+    { lock (Lock) return Rt.TryGetValue(ch, out var r) ? $"{r.StatusName} V={r.V:F2} I={r.I:F3} DC=0x{r.DcAlarm:X} AC=0x{r.AcAlarm:X} step={r.StepId}/{r.StepNum} event={r.EventLog}" : "(không có realtime)"; }
+
+    /// <summary>Chạy chuỗi lệnh ghi trên kết nối của giao diện. Mọi lệnh qua SafetyGuard (E-STOP). Bước Always (Stop) luôn được gửi.</summary>
+    private static string RunScript(CmdScript sc)
+    {
+        var log = new StringBuilder(); void L(string x) { log.AppendLine(x); Console.WriteLine(x); }
+#if RB_SERIAL
+        if (!CmdGate.Wait(0)) return "  ĐANG chạy một chuỗi lệnh khác -> từ chối.\n  KẾT QUẢ: LỖI\n";
+        try
+        {
+            if (sc.Steps.Count == 0 || sc.Steps.Any(x => !Allowed.Contains((ushort)x.Cmd))) { L("  Chuỗi có lệnh không nằm trong danh sách cho phép -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
+                .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
+            if (busy.Count > 0) { L($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            SxTcpWriter? w; lock (WLock) w = _w;
+            if (w == null) { L("  Giao diện chưa nối được tủ (10001) -> không gửi."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            using var estop = new SerialEstop(); var guard = new SafetyGuard(estop);
+            Thread.Sleep(300);
+            L($"  E-STOP nhả/an toàn = {estop.EstopOk}");
+            if (!guard.Arm()) { L("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            L($"  realtime kênh {sc.Ch}: {RtText(sc.Ch)}");
+            lock (Lock) if (!Rt.ContainsKey(sc.Ch)) { L("  Không có realtime -> không gửi lệnh ghi."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            var gw = new GuardedWriter(w, guard); bool failed = false;
+            foreach (var st in sc.Steps)
+            {
+                if (failed && !st.Always) continue;
+                ushort cmd = (ushort)st.Cmd; SxAck? ack = null; long ts = Environment.TickCount64;
+                try
+                {
+                    byte sn; var pl = Convert.FromHexString(st.PayloadHex);
+                    lock (WLock) sn = gw.Send(cmd, pl);
+                    L($"  -> 0x{cmd:X4} {st.Label} sn={sn} ({pl.Length} B)");
+                    while (ack == null && Environment.TickCount64 - ts < st.AckMs) { lock (WLock) ack = gw.Poll(cmd, sn); if (ack == null) Thread.Sleep(20); }
+                }
+                catch (Exception ex) { L($"  !! lỗi khi gửi/chờ 0x{cmd:X4}: {ex.Message}"); failed = true; continue; }
+                L(ack == null ? $"  <- KHÔNG trả lời sau {(Environment.TickCount64 - ts) / 1000}s" : $"  <- 0x{cmd:X4} {ack} sau {Environment.TickCount64 - ts} ms");
+                if (ack is not { Ok: true }) { failed = true; continue; }
+                long te = Environment.TickCount64; string last = "";
+                while (Environment.TickCount64 - te < st.WatchMs)
+                {
+                    string cur = RtText(sc.Ch);
+                    if (cur != last) { L($"  [sau {st.Label} +{(Environment.TickCount64 - te) / 1000.0:F1}s] {cur}"); last = cur; }
+                    ChannelRt? r; lock (Lock) Rt.TryGetValue(sc.Ch, out r);
+                    if (r != null && (Math.Abs(r.I) > 1 || r.V > 60) && !st.Always) { L($"  !! đầu ra có điện bất ngờ (V={r.V:F1} I={r.I:F2}) -> dừng chuỗi"); failed = true; break; }
+                    if (!guard.WriteAllowed()) { L("  !! E-STOP/guard không còn cho phép -> dừng chuỗi"); failed = true; break; }
+                    Thread.Sleep(100);
+                }
+            }
+            L($"  cuối cùng: {RtText(sc.Ch)}");
+            L(failed ? "  KẾT QUẢ: LỖI" : "  KẾT QUẢ: OK");
+        }
+        finally { CmdGate.Release(); }
+#else
+        L("  Bản build này không có E-STOP (cần -p:RbSerial=true) -> không gửi lệnh ghi."); L("  KẾT QUẢ: LỖI");
+#endif
+        return log.ToString();
+    }
 
     public static async Task<int> Run(string? ip, int port, int secs, bool demo)
     {
@@ -97,9 +169,25 @@ public static class Dashboard
         }
         catch { }
         _rtWindowStart = Environment.TickCount64;
-        using var pinger = new SxLifesyncPinger(); pinger.Connect(ip);
+        _ip = ip;
         using var life = new SxLifesync(10000);
-        var ping = pinger.Ping(TimeSpan.FromSeconds(3), ct);
+        var ping = Task.Run(async () =>
+        {
+            while (!ct.IsCancellationRequested)
+            {
+                lock (WLock)
+                {
+                    try
+                    {
+                        if (_w == null) { var nw = new SxTcpWriter(ip); if (nw.Connect(1500)) _w = nw; else nw.Dispose(); }
+                        if (_w != null) { _w.LifeSync(); _w.Poll(0xFFFF, 0); }      // nhịp sống + hút trả lời
+                    }
+                    catch { try { _w?.Dispose(); } catch { } _w = null; }           // tủ ngắt -> lần sau nối lại
+                }
+                try { await Task.Delay(3000, ct); } catch { break; }
+            }
+            lock (WLock) { try { _w?.Dispose(); } catch { } _w = null; }
+        });
         var cap = new List<byte>();
         var listen = life.Listen((src, dg) =>
         {
@@ -123,25 +211,30 @@ public static class Dashboard
     {
         while (!ct.IsCancellationRequested)
         {
-            try { await Task.Delay(1000, ct); } catch { break; }
+            try { await Task.Delay(300, ct); } catch { break; }
             byte[] buf; lock (cap) { buf = cap.ToArray(); if (cap.Count > 16384) cap.RemoveRange(0, cap.Count - 4096); }
             var msgs = SxRealtime.Scan(buf).ToList();
             var last = msgs.LastOrDefault(m => m.Cmd == 0x1001);
             var bms = msgs.LastOrDefault(m => m.Cmd == 0x1004);
             if (last == null) continue;
-            var chans = SxRealtime.Decode1001(last);
+            // lấy bản mới nhất của từng kênh thật (1..4); bỏ bản ghi rác từ gói chưa đủ/biến thể khác
+            var chans = msgs.Where(m => m.Cmd == 0x1001).SelectMany(SxRealtime.Decode1001).Where(c => c.Ch >= 1 && c.Ch <= 4)
+                .GroupBy(c => c.Ch).Select(g => g.Last()).ToList();
+            if (chans.Count == 0) continue;
             lock (Lock)
             {
                 foreach (var c in chans)
                 {
+                    Rt[c.Ch] = c;
                     var row = S.Channels.FirstOrDefault(x => x.Ch == c.Ch);
                     if (row == null) { row = new ChanRow { Ch = c.Ch }; S.Channels.Add(row); }
-                    row.Status = c.StatusName; row.V = c.V; row.I = c.I; row.T = c.T; row.Push(c.V, 0);
+                    row.Status = c.StatusName; row.V = c.V; row.I = c.I; row.T = c.T;
+                    if (++row.Tick % 3 == 0) row.Push(c.V, 0);          // xu hướng ~1 điểm/giây
                     row.Step = $"{c.StepId}/{c.StepNum} t{c.StepType} {c.RunMs / 1000:F0}s";
                     var al = DcAlarm.Decode(c.DcAlarm).ToList();
                     row.Alarm = al.Count > 0 ? string.Join(", ", al) : "—";
                 }
-                S.Note = "Thật — CHỈ ĐỌC. Kênh bóc từ 0x1001 (port parse-rt.ps1), giới hạn từ 0x3014." +
+                S.Note = "Thật — màn hình chỉ hiển thị; lệnh điều khiển chỉ nhận từ dòng lệnh trên máy này, qua E-STOP." +
                          (bms != null && SxRealtime.BmsNoPack(bms) ? " BMS: KHÔNG pack." : "");
             }
         }
@@ -176,14 +269,34 @@ public static class Dashboard
         {
             HttpListenerContext cx;
             try { cx = await http.GetContextAsync(); } catch { break; }
-            string body; string ctype = "text/html; charset=utf-8";
-            if (cx.Request.Url?.AbsolutePath == "/api/state")
-            { lock (Lock) body = JsonSerializer.Serialize(S); ctype = "application/json"; }
-            else body = Html;
-            var buf = Encoding.UTF8.GetBytes(body);
-            cx.Response.ContentType = ctype; cx.Response.ContentLength64 = buf.Length;
-            try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
-            cx.Response.Close();
+            var cx0 = cx;
+            _ = Task.Run(async () =>
+            {
+                
+                string body; string ctype = "text/html; charset=utf-8";
+                if (cx0.Request.Url?.AbsolutePath == "/api/run")
+                {   // chỉ nhận từ chính máy này, POST, kèm header riêng (trang web lạ không gửi được)
+                    ctype = "text/plain; charset=utf-8";
+                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1") { cx0.Response.StatusCode = 403; body = "từ chối"; }
+                    else
+                    {
+                        try
+                        {
+                            using var rd = new StreamReader(cx0.Request.InputStream, Encoding.UTF8);
+                            var sc = JsonSerializer.Deserialize<CmdScript>(await rd.ReadToEndAsync());
+                            body = sc == null ? "  chuỗi lệnh rỗng\n  KẾT QUẢ: LỖI\n" : await Task.Run(() => RunScript(sc));
+                        }
+                        catch (Exception ex) { body = $"  lỗi: {ex.Message}\n  KẾT QUẢ: LỖI\n"; }
+                    }
+                }
+                else if (cx0.Request.Url?.AbsolutePath == "/api/state")
+                { lock (Lock) body = JsonSerializer.Serialize(S); ctype = "application/json"; }
+                else body = Html;
+                var buf = Encoding.UTF8.GetBytes(body);
+                cx0.Response.ContentType = ctype; cx0.Response.ContentLength64 = buf.Length;
+                try { await cx0.Response.OutputStream.WriteAsync(buf, ct); } catch { }
+                cx0.Response.Close();
+            });
         }
     }
 

@@ -177,6 +177,8 @@ public static class RigCharge
             .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
+        var via = ViaDashboard((int)Num(a, "--via-port", 8080), channel, stage, ip, cfg, adv, add, (long)Num(a, "--hold", 10) * 1000);
+        if (via != null) return via.Value;
 #if RB_DAQNAVI && RB_SERIAL
         return RunHw(channel, stage, ip, prof, dbc, cfg, lim, adv, add, Arg(a, "--victor"), a.Contains("--no-crash"), (long)Num(a, "--hold", 10) * 1000);
 #else
@@ -185,6 +187,61 @@ public static class RigCharge
     }
 
     private static bool _withPause;
+
+    /// <summary>Đo 07/12/2026: sau khi bấm Start trên tủ, phần động lực mất ~2 phút mới sẵn sàng; gửi 0x0301 sớm -> tủ từ chối mã 12.
+    /// Sẵn sàng = module DC của kênh có truyền thông, trạng thái làm việc 0, bus đã lên. Trả 0 nếu sẵn sàng.</summary>
+    private static int CabinetReady(string ip, int channel)
+    {
+        using var gdb = new SxTcp();
+        var dcm = gdb.Connect(ip, 10004) ? gdb.ReadIds(SxCmd.GdbDcModule) : null;
+        var mod = dcm == null ? null : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcm)).FirstOrDefault(m => m.Module == channel);
+        if (mod == null) { Console.WriteLine("  Không đọc được trạng thái module DC (cổng 10004) -> không gửi Start."); return 1; }
+        Console.WriteLine($"  module DC kênh {channel}: truyền thông={mod.CommStatus} trạng thái={mod.WorkState} Vbus={mod.BusVolt:F0} V");
+        if (mod.CommStatus != 0 || mod.WorkState != 0 || mod.BusVolt < 900)
+        { Console.WriteLine("  TỦ CHƯA SẴN SÀNG (phần động lực chưa bật xong hoặc đang khởi động) -> không gửi lệnh. Chờ ~2 phút sau khi bấm Start trên tủ rồi chạy lại."); return 2; }
+        return 0;
+    }
+
+    /// <summary>Nếu giao diện theo dõi đang chạy trên máy này thì nó đang giữ kết nối tới tủ -> chuyển chuỗi lệnh cho nó gửi
+    /// (một kết nối duy nhất, vẫn qua E-STOP). Trả null nếu không có giao diện nào đang chạy.</summary>
+    private static int? ViaDashboard(int port, int channel, string stage, string ip, StartConfig cfg, byte[] adv, byte[] add, long holdMs)
+    {
+        using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMilliseconds(800) };
+        try { using var r = http.GetAsync($"http://localhost:{port}/api/state").GetAwaiter().GetResult(); if (!r.IsSuccessStatusCode) return null; }
+        catch { return null; }
+        if (stage is "hv" or "charge") { Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) và giữ kết nối tới tủ; nấc {stage} chưa chạy chung được -> tắt giao diện trước."); return 2; }
+        Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) -> gửi lệnh qua kết nối của nó.");
+        if (stage == "startstop") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
+        short ch = (short)channel; var chl = Convert.ToHexString(SxWrite.ChannelList(ch));
+        var steps = new List<Dashboard.CmdStep>();
+        void Add(SxCmd c, string hex, string label, int watch = 0, bool always = false, long ack = 0)
+            => steps.Add(new Dashboard.CmdStep { Cmd = (ushort)c, PayloadHex = hex, Label = label, WatchMs = watch, Always = always, AckMs = (int)(ack > 0 ? ack : cfg.AckTimeoutMs) });
+        switch (stage)
+        {
+            case "stop": Add(SxCmd.Stop, chl, "Stop", 8000); break;
+            case "clear": Add(SxCmd.ClearFault, chl, "xoá lỗi", 8000); break;
+            case "complete": Add(SxCmd.MarkComplete, chl, "đánh dấu hoàn thành", 8000); break;
+            case "cmd":
+                Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước", 3000); break;
+            default:   // startstop (+ tạm dừng/tiếp tục)
+                Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước");
+                Add(SxCmd.FileStart, Convert.ToHexString(SxWrite.FileStart(cfg.StepGuid, 1, Guid.NewGuid().ToString(), ch)), "Start", _withPause ? 0 : (int)holdMs, false, cfg.StartAckTimeoutMs);
+                if (_withPause) { Add(SxCmd.Pause, chl, "Tạm dừng", 4000); Add(SxCmd.Continue, chl, "Tiếp tục", (int)holdMs); }
+                Add(SxCmd.Stop, chl, "Stop", 8000, true);
+                break;
+        }
+        using var http2 = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(180) };
+        using var rq = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, $"http://localhost:{port}/api/run");
+        rq.Headers.Add("X-RB-Cmd", "1");
+        rq.Content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(new Dashboard.CmdScript { Ch = channel, Steps = steps }), System.Text.Encoding.UTF8, "application/json");
+        try
+        {
+            using var rs = http2.Send(rq); string txt = new System.IO.StreamReader(rs.Content.ReadAsStream(), System.Text.Encoding.UTF8).ReadToEnd();
+            Console.Write(txt);
+            return txt.Contains("KẾT QUẢ: OK") ? 0 : 3;
+        }
+        catch (Exception ex) { Console.WriteLine($"  !! không gọi được giao diện: {ex.Message}"); return 3; }
+    }
 #if RB_DAQNAVI && RB_SERIAL
     private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash, long holdMs = 10000)
     {
@@ -222,17 +279,7 @@ public static class RigCharge
             Console.WriteLine(rt != null ? $"  realtime kênh {channel}: {rt.StatusName} V={rt.V:F2} I={rt.I:F2} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} event={rt.EventLog}" : "  CHƯA nhận realtime của tủ.");
             if (needCab && rt == null) { Console.WriteLine("  Không có realtime -> không gửi lệnh ghi."); return 1; }
 
-            if (stage is "startstop" or "charge")
-            {   // Đo 07/12/2026: sau khi bấm Start trên tủ, phần động lực mất ~2 phút mới sẵn sàng; gửi 0x0301 sớm -> tủ từ chối mã 12.
-                // Sẵn sàng = module DC của kênh có truyền thông, trạng thái làm việc 0, bus đã lên.
-                using var gdb = new SxTcp();
-                var dcm = gdb.Connect(ip, 10004) ? gdb.ReadIds(SxCmd.GdbDcModule) : null;
-                var mod = dcm == null ? null : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcm)).FirstOrDefault(m => m.Module == channel);
-                if (mod == null) { Console.WriteLine("  Không đọc được trạng thái module DC (cổng 10004) -> không gửi Start."); return 1; }
-                Console.WriteLine($"  module DC kênh {channel}: truyền thông={mod.CommStatus} trạng thái={mod.WorkState} Vbus={mod.BusVolt:F0} V");
-                if (mod.CommStatus != 0 || mod.WorkState != 0 || mod.BusVolt < 900)
-                { Console.WriteLine("  TỦ CHƯA SẴN SÀNG (phần động lực chưa bật xong hoặc đang khởi động) -> không gửi lệnh. Chờ ~2 phút sau khi bấm Start trên tủ rồi chạy lại."); return 2; }
-            }
+            if (stage is "startstop" or "charge") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
 
             if (stage is "stop" or "clear" or "complete")
             {
