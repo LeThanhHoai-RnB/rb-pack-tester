@@ -16,7 +16,7 @@ public sealed class RigFeedback : ICabinetFeedback
     public int HvSts { get; set; }
     public double PackVolt { get; set; }
     public double InsulationKohm { get; set; } = -1;
-    public double Soc = -1, PackCur = double.NaN, AllowChg = -1, BmsVolt = -1;
+    public double Soc = -1, PackCur = double.NaN, AllowChg = -1, BmsVolt = -1, CellTempMax = double.NaN;
     public long LastBmsMs = -1;
 }
 
@@ -109,7 +109,7 @@ public sealed class RigProfile
 public sealed class RigHis
 {
     private readonly FileHisStore _s; private readonly string _dir, _model; private readonly bool _judgeModel;
-    private double _vLo = double.MaxValue, _vHi = double.MinValue, _soc = -1;
+    private double _vLo = double.MaxValue, _vHi = double.MinValue, _soc = -1, _tMax = double.MinValue;
     public string Id { get; }
     private RigHis(string dir, int ch, string stage, string model, string barcode)
     {
@@ -121,11 +121,23 @@ public sealed class RigHis
         if (string.IsNullOrWhiteSpace(dir)) return null;
         try { return new RigHis(dir, ch, stage, model, barcode); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
     }
-    public void Sample(string phase, double v, double i, double soc)
+    /// <summary>Tìm model theo mã sản xuất, dùng mẫu mã trong models.json của console. Không khớp -> rỗng.</summary>
+    public static string ModelOf(string dir, string barcode)
+    {
+        try
+        {
+            var ms = System.Text.Json.JsonSerializer.Deserialize<List<RbConsole.PackModel>>(File.ReadAllText(Path.Combine(dir, "models.json")), new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true }) ?? new();
+            var hit = new PackRouter(ms.SelectMany(m => RbConsole.PnList(m.PnPattern).Select(p => new PnRule { Pattern = p, Model = m.Name }))).Resolve(barcode);
+            return hit.ok ? hit.model : "";
+        }
+        catch { return ""; }
+    }
+    public void Sample(string phase, double v, double i, double soc, double temp = double.NaN)
     {
         if (v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
         if (soc >= 0) _soc = soc;
-        try { _s.AddSample(Id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0) }); } catch { }
+        if (!double.IsNaN(temp)) _tMax = Math.Max(_tMax, temp);
+        try { _s.AddSample(Id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0), T = double.IsNaN(temp) ? 0 : temp }); } catch { }
     }
     public (string result, string reasons) End(bool completed, bool userStop, string stopWhy)
     {
@@ -137,10 +149,10 @@ public sealed class RigHis
             if (_judgeModel && _model != "")
                 try { pm = System.Text.Json.JsonSerializer.Deserialize<List<RbConsole.PackModel>>(File.ReadAllText(Path.Combine(_dir, "models.json")), new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })?.FirstOrDefault(x => string.Equals(x.Name, _model, StringComparison.OrdinalIgnoreCase)); } catch { }
             bool vKnown = _vHi > double.MinValue;
-            (result, reasons) = RbConsole.Judge(pm, completed, false, _soc >= 0, _soc, vKnown ? _vLo : double.MaxValue, vKnown ? _vHi : double.MinValue, double.MinValue);
+            (result, reasons) = RbConsole.Judge(pm, completed, false, _soc >= 0, _soc, vKnown ? _vLo : double.MaxValue, vKnown ? _vHi : double.MinValue, _tMax);
             var extra = new List<string>();
             if (pm != null && !vKnown && (pm.PackVMin != null || pm.PackVMax != null)) extra.Add("chưa có điện áp pack để xét");
-            if (pm?.TempMax != null) extra.Add("chưa đọc nhiệt độ từ BMS để xét");
+            if (pm?.TempMax != null && _tMax == double.MinValue) extra.Add("chưa đọc nhiệt độ từ BMS để xét");
             if (_judgeModel && _model != "" && pm == null) extra.Add("không tìm thấy model trong models.json");
             if (extra.Count > 0) { reasons = result == "Pass" ? string.Join("; ", extra) : reasons + "; " + string.Join("; ", extra); result = "Fail"; }
             if (!completed && stopWhy != "") reasons += " (" + stopWhy + ")";
@@ -238,7 +250,7 @@ public static class RigCharge
         if (stage is "hv" or "charge")
         {   // kiểm NGAY TRÊN GIẤY (không mở thiết bị): hồ sơ + DBC có đủ tên tín hiệu mà chuỗi HV cần không. Chỉ in khoá, không in tên tín hiệu.
             var need = new (string key, string suffix, bool must)[] { ("HvSts", "HVOnOff_STS", true), ("SysSts", "Sys_STS", true), ("Hvil", "HVIL_STS", true), ("Insulation", "PackInsuRes", true), ("HvReq", "HVOnOff_REQ", true),
-                ("PackVoltage", "HVPackVol_MEAS", false), ("PackCurrent", "PackCur_MEAS", false), ("Soc", "SocActual_EST", false), ("AllowChgCurr", "AllowChgCurr", false) };
+                ("PackVoltage", "HVPackVol_MEAS", false), ("PackCurrent", "PackCur_MEAS", false), ("Soc", "SocActual_EST", false), ("AllowChgCurr", "AllowChgCurr", false), ("CellTempMax", "MaxCellTemp", false) };
             var miss = need.Where(n => prof.Name(dbc, n.key, n.suffix) is not { } nm || !dbc.Messages.Any(m => m.Sig(nm) != null)).ToList();
             Console.WriteLine($"  tín hiệu BMS cần đọc/ghi: {need.Length - miss.Count}/{need.Length} tìm thấy trong DBC" + (miss.Count > 0 ? " · THIẾU: " + string.Join(", ", miss.Select(n => n.key + (n.must ? " (bắt buộc)" : ""))) : ""));
             Console.WriteLine($"  rest-bus: {prof.Frames.Count} khung · CANET {(channel <= 2 ? "10.227.234.5" : "10.227.234.6")}:{(channel % 2 == 1 ? 4001 : 4003)} · dừng khi: BMS im > {lim.BmsSilentMs} ms, HV không còn ON, HVIL hở, quá dòng/áp, tủ báo lỗi, hết {lim.MaxSecs:F0}s, E-STOP, Ctrl+C");
@@ -248,6 +260,7 @@ public static class RigCharge
         var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
             .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
+        if (_hisDir != null && _hisModel == "" && _hisBar != "") _hisModel = RigHis.ModelOf(_hisDir, _hisBar);   // tự nhận model theo mẫu mã sản xuất của trang Model pack
         if (stage is "hv" or "charge") Console.WriteLine(_hisDir != null ? $"  ghi Lịch sử console: {_hisDir} · model \"{_hisModel}\" · mã sản xuất \"{_hisBar}\"" : "  KHÔNG ghi Lịch sử console (thêm --his <thư mục console> --model <tên> --barcode <mã> để ghi)");
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
         var via = ViaDashboard((int)Num(a, "--via-port", 8080), channel, stage, ip, cfg, adv, add, (long)Num(a, "--hold", 10) * 1000);
@@ -517,7 +530,7 @@ public static class RigCharge
             var fb = new RigFeedback();
             string? nHv = prof.Name(dbc, "HvSts", "HVOnOff_STS"), nSys = prof.Name(dbc, "SysSts", "Sys_STS"), nHvil = prof.Name(dbc, "Hvil", "HVIL_STS"),
                 nIns = prof.Name(dbc, "Insulation", "PackInsuRes"), nV = prof.Name(dbc, "PackVoltage", "HVPackVol_MEAS"), nI = prof.Name(dbc, "PackCurrent", "PackCur_MEAS"),
-                nSoc = prof.Name(dbc, "Soc", "SocActual_EST"), nAllow = prof.Name(dbc, "AllowChgCurr", "AllowChgCurr"), nReq = prof.Name(dbc, "HvReq", "HVOnOff_REQ");
+                nSoc = prof.Name(dbc, "Soc", "SocActual_EST"), nAllow = prof.Name(dbc, "AllowChgCurr", "AllowChgCurr"), nReq = prof.Name(dbc, "HvReq", "HVOnOff_REQ"), nT = prof.Name(dbc, "CellTempMax", "MaxCellTemp");
             var reqMsg = nReq == null ? null : dbc.Messages.FirstOrDefault(m => m.Sig(nReq) != null);
             if (nHv == null || nSys == null || nHvil == null || nIns == null || reqMsg == null) { Console.WriteLine("  Hồ sơ/DBC thiếu tên tín hiệu HV/Sys/HVIL/cách điện/HvReq -> không chạy."); return 1; }
             var orch = new StartOrchestrator(guard, pci, dio, pump, new GuardedWriter(writer, guard), cfg, crash);
@@ -547,11 +560,11 @@ public static class RigCharge
                         fb.BmsOnline = true; fb.LastBmsMs = now;
                         foreach (var s in m.Signals)
                         {
-                            if (s.Name != nHv && s.Name != nSys && s.Name != nHvil && s.Name != nIns && s.Name != nV && s.Name != nI && s.Name != nSoc && s.Name != nAllow) continue;
+                            if (s.Name != nHv && s.Name != nSys && s.Name != nHvil && s.Name != nIns && s.Name != nV && s.Name != nI && s.Name != nSoc && s.Name != nAllow && s.Name != nT) continue;
                             double v = SignalCodec.UnpackPhys(s, data);
                             if (s.Name == nHv) fb.HvSts = (int)Math.Round(v); else if (s.Name == nSys) fb.SysSts = (int)Math.Round(v);
                             else if (s.Name == nHvil) fb.HvilOk = Math.Abs(v) < 0.5; else if (s.Name == nIns) fb.InsulationKohm = v;
-                            else if (s.Name == nV) fb.BmsVolt = v; else if (s.Name == nI) fb.PackCur = v; else if (s.Name == nSoc) fb.Soc = v; else if (s.Name == nAllow) fb.AllowChg = v;
+                            else if (s.Name == nV) fb.BmsVolt = v; else if (s.Name == nI) fb.PackCur = v; else if (s.Name == nSoc) fb.Soc = v; else if (s.Name == nAllow) fb.AllowChg = v; else if (s.Name == nT) fb.CellTempMax = v;
                         }
                     }
                     if (cabOk) Cabinet();
@@ -574,8 +587,8 @@ public static class RigCharge
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);
-                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc);
-                        Console.WriteLine($"    BMS: Sys={fb.SysSts} HV={fb.HvSts} HVIL={(fb.HvilOk ? "kín" : "hở")} cách điện={fb.InsulationKohm:F0}kΩ V={fb.BmsVolt:F1} I={fb.PackCur:F1} SOC={fb.Soc:F1}% cho phép={fb.AllowChg:F1}A"
+                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc, fb.CellTempMax);
+                        Console.WriteLine($"    BMS: Sys={fb.SysSts} HV={fb.HvSts} HVIL={(fb.HvilOk ? "kín" : "hở")} cách điện={fb.InsulationKohm:F0}kΩ V={fb.BmsVolt:F1} I={fb.PackCur:F1} SOC={fb.Soc:F1}% T={fb.CellTempMax:F0}°C cho phép={fb.AllowChg:F1}A"
                             + (rt != null ? $" | tủ: {rt.StatusName} V={rt.V:F1} I={rt.I:F1} bước {rt.StepId}/{rt.StepNum} DC=0x{rt.DcAlarm:X}" : " | tủ: (chưa có realtime)"));
                     }
                 }
