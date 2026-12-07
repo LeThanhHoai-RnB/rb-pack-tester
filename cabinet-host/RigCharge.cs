@@ -113,7 +113,7 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "stop" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | startstop | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "stop" or "clear" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | startstop | hv | charge"); return 1; }
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
@@ -164,6 +164,7 @@ public static class RigCharge
         Console.WriteLine($"  OCV cho phép [{cfg.OcvLow}-{cfg.OcvHigh}] V · cách điện ≥ {cfg.InsulationMinKohm} kΩ · bảo vệ áp [{lim.VMin}-{lim.VMax}] V · MD5 DBC {(cfg.DbcMd5.Length > 0 ? "có" : "KHÔNG gửi")}");
         Console.WriteLine(stage switch
         {
+            "clear" => "  SẼ GỬI tới tủ: CHỈ 0x0310 xoá lỗi cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
             "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
@@ -230,24 +231,25 @@ public static class RigCharge
                 { Console.WriteLine("  TỦ CHƯA SẴN SÀNG (phần động lực chưa bật xong hoặc đang khởi động) -> không gửi lệnh. Chờ ~2 phút sau khi bấm Start trên tủ rồi chạy lại."); return 2; }
             }
 
-            if (stage == "stop")
+            if (stage is "stop" or "clear")
             {
                 var gw = new GuardedWriter(writer, guard);
                 SxAck? ack = null; long ts = Now();
+                ushort one = stage == "stop" ? (ushort)SxCmd.Stop : (ushort)SxCmd.ClearFault; string nm = stage == "stop" ? "Stop" : "xoá lỗi";
                 try
                 {
-                    byte sn = gw.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)channel));
-                    Console.WriteLine($"  -> 0x0302 Stop sn={sn}");
-                    while (ack == null && Now() - ts < cfg.AckTimeoutMs && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll((ushort)SxCmd.Stop, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
+                    byte sn = gw.Send(one, SxWrite.ChannelList((short)channel));
+                    Console.WriteLine($"  -> 0x{one:X4} {nm} sn={sn}");
+                    while (ack == null && Now() - ts < cfg.AckTimeoutMs && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll(one, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
                 }
                 catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException)
-                { Console.WriteLine($"  !! MẤT KẾT NỐI tới tủ khi gửi/chờ Stop: {ex.Message}"); return 3; }
-                Console.WriteLine(ack == null ? "  <- KHÔNG trả lời" : $"  <- 0x0302 {ack} sau {Now() - ts} ms");
+                { Console.WriteLine($"  !! MẤT KẾT NỐI tới tủ khi gửi/chờ {nm}: {ex.Message}"); return 3; }
+                Console.WriteLine(ack == null ? "  <- KHÔNG trả lời" : $"  <- 0x{one:X4} {ack} sau {Now() - ts} ms");
                 string last = ""; long te = Now();
                 while (Now() - te < 8000)
                 {
                     Cabinet(); string cur = rt != null ? $"{rt.StatusName} V={rt.V:F2} I={rt.I:F3} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} step={rt.StepId}/{rt.StepNum}" : "";
-                    if (cur != last) { Console.WriteLine($"  [sau Stop +{(Now() - te) / 1000.0:F1}s] {cur}"); last = cur; }
+                    if (cur != last) { Console.WriteLine($"  [sau {nm} +{(Now() - te) / 1000.0:F1}s] {cur}"); last = cur; }
                     System.Threading.Thread.Sleep(100);
                 }
                 return ack is { Ok: true } ? 0 : 3;
