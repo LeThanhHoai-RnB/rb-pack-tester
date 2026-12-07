@@ -203,7 +203,7 @@ public sealed class StartOrchestrator
     public void Abort(string why)
     {
         // Từ lúc đã gửi lệnh xuống tủ: gửi Stop 0x0302 TRƯỚC (kể cả khi E-STOP đã chặn guard) để tủ ngừng ra dòng rồi mới mở rơ-le.
-        if (!_c.NoFileStart && Phase >= StartPhase.DbcMapped && Phase is not (StartPhase.Stopped or StartPhase.Aborted)) AbortStopSent = _w.SendStopAlways((short)_c.Channel);
+        if (!_c.NoFileStart && Phase >= StartPhase.DbcMapped && Phase is not (StartPhase.Stopped or StartPhase.Aborted)) { AbortStopSent = _w.SendStopAlways((short)_c.Channel); CmdLog.Add($"  -> 0x0302 Stop (dừng khẩn: {why}) {(AbortStopSent ? "đã gửi tới tủ" : "KHÔNG gửi được")}"); }
         _pump.Reset(); _crash?.Off();   // tắt crash-PWM: BMS chủ động cắt HV (fail-safe)
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "ABORT: " + why; Phase = StartPhase.Aborted;

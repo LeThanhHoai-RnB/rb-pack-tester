@@ -61,6 +61,8 @@ public sealed class RigLiveState
     public double? BmsV { get; set; } public double? BmsI { get; set; } public double? Soc { get; set; } public double? TempMax { get; set; } public double? AllowChg { get; set; }
     public string CabStatus { get; set; } = ""; public double? CabV { get; set; } public double? CabI { get; set; } public string CabStep { get; set; } = "";
     public List<string> Log { get; set; } = new();
+    // số đo mở rộng (cell, đầu dò nhiệt, Ah/Wh) + mã lần chạy trong Lịch sử để console mở đồ thị
+    public string HisId { get; set; } = ""; public Dictionary<string, double?> Tele { get; set; } = new(); public double?[] Cells { get; set; } = Array.Empty<double?>(); public double?[] Temps { get; set; } = Array.Empty<double?>();
 }
 public static class RigLive
 {
@@ -242,15 +244,16 @@ public sealed class RigHis
     private readonly FileHisStore _s; private readonly string _dir, _model; private readonly bool _judgeModel;
     private double _vLo = double.MaxValue, _vHi = double.MinValue, _soc = -1, _tMax = double.MinValue;
     public string Id { get; }
-    private RigHis(string dir, int ch, string stage, string model, string barcode)
+    public string Dir => Path.Combine(_dir, "his", Id);
+    private RigHis(string dir, int ch, string stage, string model, string barcode, string source = "live")
     {
         _dir = dir; _model = model; _judgeModel = stage == "charge"; _s = new FileHisStore(Path.Combine(dir, "his"));
-        Id = _s.StartRun(new RunRecord { Model = model, Flow = "rig-" + stage, BarCode = barcode, Channel = ch, StartIso = DateTime.Now.ToString("o"), Source = "live" });
+        Id = _s.StartRun(new RunRecord { Model = model, Flow = "rig-" + stage, BarCode = barcode, Channel = ch, StartIso = DateTime.Now.ToString("o"), Source = source });
     }
-    public static RigHis? Open(string? dir, int ch, string stage, string model, string barcode)
+    public static RigHis? Open(string? dir, int ch, string stage, string model, string barcode, string source = "live")
     {
         if (string.IsNullOrWhiteSpace(dir)) return null;
-        try { return new RigHis(dir, ch, stage, model, barcode); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
+        try { return new RigHis(dir, ch, stage, model, barcode, source); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
     }
     /// <summary>Tìm model theo mã sản xuất, dùng mẫu mã trong models.json của console. Không khớp -> rỗng.</summary>
     public static string ModelOf(string dir, string barcode)
@@ -263,13 +266,13 @@ public sealed class RigHis
         }
         catch { return ""; }
     }
-    public void Sample(string phase, double v, double i, double soc, double temp = double.NaN)
+    public void Sample(string phase, double v, double i, double soc, double temp = double.NaN, double ah = 0, DateTime? at = null)
     {
         bool run = phase == "Running";   // chỉ xét áp/nhiệt khi đang chạy: lúc BMS vừa thức, khung đầu mang giá trị khởi động (chưa phải số đo)
         if (run && v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
         if (soc >= 0) _soc = soc;
         if (run && !double.IsNaN(temp)) _tMax = Math.Max(_tMax, temp);
-        try { _s.AddSample(Id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0), T = double.IsNaN(temp) ? 0 : temp }); } catch { }
+        try { _s.AddSample(Id, new SampleRecord { TimeIso = (at ?? DateTime.Now).ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0), T = double.IsNaN(temp) ? 0 : temp, CapacityAh = ah }); } catch { }
     }
     public (string result, string reasons) End(bool completed, bool userStop, string stopWhy)
     {
@@ -314,12 +317,30 @@ public static class RigCharge
         var run = keys.ToDictionary(k => k.key, _ => (n: 0L, lo: double.MaxValue, hi: double.MinValue));   // chỉ tính khi đang có dòng (|I| > 1 A)
         long total = 0, bms = 0, lastMs = 0, tempWarm = -1; double lastI = 0, temp0 = double.NaN; double lastSoc = double.NaN, lastAllow = double.NaN;
         var dir = new[] { (n: 0L, soc0: double.NaN, soc1: double.NaN, aLo: double.MaxValue, aHi: double.MinValue, over: 0L), (n: 0L, soc0: double.NaN, soc1: double.NaN, aLo: double.MaxValue, aHi: double.MinValue, over: 0L) }; var ids = new HashSet<uint>();   // dir[0] dòng dương, dir[1] dòng âm
+        // --his <thư mục console>: dựng một lần chạy trong Lịch sử từ file khung đã ghi (để xem đồ thị / cell / DCIR trên console, không cần pack)
+        string? hisDir = Arg(a, "--his"); var rh = hisDir != null ? RigHis.Open(hisDir, 1, "replay", Arg(a, "--model") ?? "phát lại CAN", Arg(a, "--barcode") ?? Path.GetFileName(file), "replay") : null;
+        var tele = new BmsTelemetry(prof, dbc); using var tl = rh != null ? new TeleLog(rh.Dir) : null; long nextRow = 0; var t00 = DateTime.Now;
+        double L(string k) => st[k].n > 0 ? st[k].last : double.NaN;
         foreach (var line in File.ReadLines(file))
         {
             var f = line.Split(','); if (f.Length < 3 || !long.TryParse(f[0], out long ms)) continue;
             uint id; byte[] data; try { id = Convert.ToUInt32(f[1], 16); data = Convert.FromHexString(f[2]); } catch { continue; }
             total++; lastMs = ms; var m = dbc.ById(id); if (m == null) continue;
-            bool isBms = m.Transmitter.Contains("BMS", StringComparison.OrdinalIgnoreCase); if (isBms) { bms++; ids.Add(id); }
+            bool isBms = m.Transmitter.Contains("BMS", StringComparison.OrdinalIgnoreCase); if (isBms) { bms++; ids.Add(id); tele.Feed(m, data); }
+            if (isBms && rh != null && tl != null)
+            {
+                double pv = L("PackVoltage"), pi = L("PackCurrent"), pvz = double.IsNaN(pv) ? 0 : pv;
+                tele.Integrate(pi, pvz, ms);
+                if (tele.DcirStep(ms, pi, pvz) is { } de) { tl.Dcir(de); tl.Event(ms / 1000.0, "dcir", $"bước dòng {de.I0:F1} -> {de.I1:F1} A, sau {de.Secs:F0} s: pack {de.PackMohm:F1} mΩ"); }
+                foreach (var (fn, fv) in tele.FlagChanges) tl.Event(ms / 1000.0, "bms", $"{fn} = {fv}");
+                if (ms >= nextRow)
+                {
+                    nextRow = ms + 2000; double soc = L("Soc"), ins = L("Insulation"), al = L("AllowChgCurr");
+                    rh.Sample("Running", pvz, pi, double.IsNaN(soc) ? -1 : soc, L("CellTempMax"), tele.AhNet, t00.AddMilliseconds(ms));
+                    tl.Row(ms / 1000.0, "Replay", "", pvz, pi, double.IsNaN(soc) ? -1 : soc, double.IsNaN(ins) ? -1 : ins, double.IsNaN(al) ? -1 : al, null, null, "", 0, tele);
+                }
+            }
+            tele.FlagChanges.Clear();
             foreach (var s in m.Signals)
             {
                 if (!want.TryGetValue(s.Name, out var k)) continue;
@@ -340,6 +361,7 @@ public static class RigCharge
                 if (Math.Abs(lastI) > 1) { var r = run[k]; r.n++; r.lo = Math.Min(r.lo, v); r.hi = Math.Max(r.hi, v); run[k] = r; }
             }
         }
+        if (rh != null) { tl!.CellsRow(lastMs / 1000.0, tele); var cs = tele.CellStats(); rh.End(true, false, ""); Console.WriteLine($"[can-replay] đã ghi Lịch sử {rh.Id}: {cs.n} cell ({cs.min:0.#} … {cs.max:0.#}), {tele.Temps.Count(x => !double.IsNaN(x))} đầu dò nhiệt, {tele.Dcir.Count} lần đo DCIR, Ah sạc {tele.AhChg:F2} / xả {tele.AhDis:F2}"); }
         Console.WriteLine($"[can-replay] {total} khung trong {lastMs / 1000.0:F0} s · {bms} khung từ BMS · {ids.Count} ID BMS khác nhau");
         int bad = 0; var inv = System.Globalization.CultureInfo.InvariantCulture;
         foreach (var (k, _) in keys)
@@ -365,6 +387,7 @@ public static class RigCharge
         _dcIgnore = a.Contains("--allow-dbc-offline") ? 1L << 58 : 0;
         if (_dcIgnore != 0) Console.WriteLine("  --allow-dbc-offline: cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
+        _canLog = a.Contains("--can-log");
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
@@ -500,6 +523,7 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
+    private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được người chạy chủ động cho qua (--allow-dbc-offline)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
     private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
@@ -776,15 +800,20 @@ public static class RigCharge
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
             var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
+            var tele = new BmsTelemetry(prof, dbc); using var tl = rh != null ? new TeleLog(rh.Dir, _canLog) : null;
+            void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
-                bool trimDone = false; long nextLive = 0; var liveLog = new List<string>();
+                bool trimDone = false; long nextLive = 0, lastDc = 0; string lastCab = ""; var liveLog = new List<string>();
                 void Live(bool done, string result)
                 {
                     var ls = new RigLiveState { Ch = channel, Stage = stage, Model = _hisModel ?? "", Phase = orch.Phase.ToString(), Note = orch.Note ?? "", At = DateTime.Now.ToString("HH:mm:ss"), Elapsed = Math.Round(Now() / 1000.0, 1), Done = done, Result = result,
                         Hv = fb.HvSts, Sys = fb.SysSts, HvilOk = fb.HvilOk, InsKohm = fb.InsulationKohm, BmsV = fb.BmsVolt < 0 ? null : RigLive.N(fb.BmsVolt), BmsI = RigLive.N(fb.PackCur), Soc = fb.Soc < 0 ? null : RigLive.N(fb.Soc), TempMax = RigLive.N(fb.CellTempMax), AllowChg = fb.AllowChg < 0 ? null : RigLive.N(fb.AllowChg),
-                        CabStatus = rt?.StatusName ?? "", CabV = rt != null ? RigLive.N(rt.V) : null, CabI = rt != null ? RigLive.N(rt.I) : null, CabStep = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "", Log = liveLog.TakeLast(14).ToList() };
+                        CabStatus = rt?.StatusName ?? "", CabV = rt != null ? RigLive.N(rt.V) : null, CabI = rt != null ? RigLive.N(rt.I) : null, CabStep = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "", Log = liveLog.TakeLast(14).ToList(),
+                        HisId = rh?.Id ?? "", Cells = tele.Cells.Select(x => RigLive.N(x)).ToArray(), Temps = tele.Temps.Select(x => RigLive.N(x)).ToArray(), Tele = tele.Val.ToDictionary(kv => kv.Key, kv => RigLive.N(kv.Value)) };
+                    ls.Tele["AhChg"] = Math.Round(tele.AhChg, 3); ls.Tele["AhDis"] = Math.Round(tele.AhDis, 3); ls.Tele["WhChg"] = Math.Round(tele.WhChg, 1); ls.Tele["WhDis"] = Math.Round(tele.WhDis, 1);
+                    if (tele.Dcir.Count > 0) ls.Tele["DcirPackMohm"] = tele.Dcir[^1].PackMohm;
                     RigLive.Write(ls);
                 }
                 while (orch.Phase is not (StartPhase.Stopped or StartPhase.Error or StartPhase.Aborted))
@@ -793,7 +822,7 @@ public static class RigCharge
                     foreach (var (id, data) in bus.ReadFrames(2))
                     {
                         var m = dbc.ById(id); if (m == null || !m.Transmitter.Contains("BMS", StringComparison.OrdinalIgnoreCase)) continue;
-                        fb.BmsOnline = true; fb.LastBmsMs = now;
+                        fb.BmsOnline = true; fb.LastBmsMs = now; tl?.Can(now, id, data); tele.Feed(m, data);
                         foreach (var s in m.Signals)
                         {
                             if (s.Name != nHv && s.Name != nSys && s.Name != nHvil && s.Name != nIns && s.Name != nV && s.Name != nI && s.Name != nSoc && s.Name != nAllow && s.Name != nT) continue;
@@ -805,6 +834,14 @@ public static class RigCharge
                     }
                     if (cabOk) Cabinet();
                     fb.PackVolt = rt != null && now - rtAt < 3000 && rt.V > 1 ? rt.V : fb.BmsVolt;
+                    tele.Integrate(fb.PackCur, fb.BmsVolt, now);
+                    if (tele.DcirStep(now, fb.PackCur, fb.BmsVolt) is { } dce)
+                    {
+                        var cm = dce.CellMohm.Where(x => x != null).Select(x => x!.Value).ToArray();
+                        string dl = $"[DCIR] bước dòng {dce.I0:F1} -> {dce.I1:F1} A lúc t={dce.T:F0}s, sau {dce.Secs:F0} s: pack {dce.PackMohm:F1} mΩ" + (cm.Length > 0 ? $" · cell {cm.Min():F2} … {cm.Max():F2} mΩ ({cm.Length} cell)" : "");
+                        Console.WriteLine("  " + dl); liveLog.Add(dl); tl?.Dcir(dce); Ev("dcir", dl);
+                    }
+                    if (tele.FlagChanges.Count > 0) { foreach (var (fn, fv) in tele.FlagChanges) { Console.WriteLine($"  t={now / 1000.0:F1}s [BMS] {fn} = {fv}"); Ev("bms", $"{fn} = {fv}"); } tele.FlagChanges.Clear(); }
                     if (!guard.WriteAllowed())
                     {   // E-STOP: Abort gửi 0x0302 Stop tới tủ rồi mở rơ-le NGAY, không chờ (anh Hoài quyết 07/12/2026)
                         orch.Abort("E-STOP/guard mất an toàn"); break;
@@ -832,7 +869,7 @@ public static class RigCharge
                             else if (fa.act == RigFlowSupervisor.Act.Fault) res = (fa.why, false);
                             else if (fa.act == RigFlowSupervisor.Act.Jump)
                             {
-                                Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {fa.why}"); liveLog.Add($"t={now / 1000.0:F1}s [quy trình] {fa.why}");
+                                Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {fa.why}"); liveLog.Add($"t={now / 1000.0:F1}s [quy trình] {fa.why}"); Ev("flow", fa.why);
                                 try { byte sn = gwFlow.Send((ushort)SxCmd.Jump, SxWrite.Goto(cfg.StepGuid, fa.toStep, (short)channel)); Console.WriteLine($"  -> 0x0305 sn={sn} (bước {fa.toStep})"); }
                                 catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException) { res = ("mất kết nối tới tủ khi gửi 0x0305: " + ex.Message, false); }
                             }
@@ -845,7 +882,7 @@ public static class RigCharge
                         orch.Advance(fb, now);
                     }
                     // đo thời gian tủ hạ dòng sau Stop (số đo thật để quyết trình tự mở rơ-le)
-                    if (res != null && stopAt < 0) { stopAt = now; iAtStop = rt != null && now - rtAt < 3000 ? rt.I : double.NaN; }
+                    if (res != null && stopAt < 0) { stopAt = now; iAtStop = rt != null && now - rtAt < 3000 ? rt.I : double.NaN; Ev("stop", res.Value.why); }
                     if (stopAt >= 0 && now - stopAt <= 3000 && !double.IsNaN(fb.PackCur))
                     {   // đo hạ dòng bằng dòng BMS (CAN, không trễ như realtime của tủ)
                         if (double.IsNaN(bmsIAtStop)) bmsIAtStop = fb.PackCur;
@@ -854,17 +891,25 @@ public static class RigCharge
                     }
                     if (stopAt >= 0 && fallMs < 0 && Math.Abs(iAtStop) >= 1 && rt != null && rtAt > stopAt && Math.Abs(rt.I) < 1)
                     { fallMs = rtAt - stopAt; Console.WriteLine($"  [đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop"); }
-                    if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); liveLog.Add($"t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); nextLive = 0; }
+                    if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); liveLog.Add($"t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); Ev("phase", $"{orch.Phase}: {orch.Note}"); nextLive = 0; }
                     if (now >= nextLive) { nextLive = now + 500; Live(false, ""); }
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);
-                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc, fb.CellTempMax);
+                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc, fb.CellTempMax, tele.AhNet);
+                        if (fb.BmsOnline)
+                        {
+                            string cst = rt?.StatusName ?? "", stp = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "";
+                            if (cst != lastCab || (rt?.DcAlarm ?? 0) != lastDc) { if (lastCab != "" || cst != "") Ev("cabinet", $"{cst} bước {stp} DC=0x{rt?.DcAlarm ?? 0:X}"); lastCab = cst; lastDc = rt?.DcAlarm ?? 0; }
+                            tl?.Row(now / 1000.0, orch.Phase.ToString(), stp, fb.BmsVolt, fb.PackCur, fb.Soc, fb.InsulationKohm, fb.AllowChg, rt != null ? rt.V : null, rt != null ? rt.I : null, cst, rt?.DcAlarm ?? 0, tele);
+                        }
                         Console.WriteLine($"    BMS: Sys={fb.SysSts} HV={fb.HvSts} HVIL={(fb.HvilOk ? "kín" : "hở")} cách điện={fb.InsulationKohm:F0}kΩ V={fb.BmsVolt:F1} I={fb.PackCur:F1} SOC={fb.Soc:F1}% T={fb.CellTempMax:F0}°C cho phép={fb.AllowChg:F1}A"
                             + (rt != null ? $" | tủ: {rt.StatusName} V={rt.V:F1} I={rt.I:F1} bước {rt.StepId}/{rt.StepNum} DC=0x{rt.DcAlarm:X}" : " | tủ: (chưa có realtime)"));
                     }
                 }
                 if (fallMs >= 0) liveLog.Add($"[đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop");
+                tl?.CellsRow(Now() / 1000.0, tele); Ev("end", $"{orch.Phase} — {orch.Note} · Ah sạc {tele.AhChg:F3} · Ah xả {tele.AhDis:F3} · Wh sạc {tele.WhChg:F0} · Wh xả {tele.WhDis:F0}");
+                Console.WriteLine($"  [đếm] Ah sạc {tele.AhChg:F3} · Ah xả {tele.AhDis:F3} · Wh sạc {tele.WhChg:F0} · Wh xả {tele.WhDis:F0}");
                 Live(true, $"{orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why}" : ""));
             }
             finally
@@ -876,7 +921,7 @@ public static class RigCharge
             }
             foreach (var l in orch.CmdLog) Console.WriteLine(l);
             if (fallTrace.Count > 0) Console.WriteLine("  [đo BMS] dòng BMS sau Stop: " + string.Join(" · ", fallTrace));
-            if (stopAt >= 0 && Math.Abs(iAtStop) >= 1 && fallMs < 0) Console.WriteLine($"  [đo] lúc Stop dòng tủ {iAtStop:F1} A; KHÔNG thấy dòng về dưới 1 A trước khi kết thúc chuỗi dừng");
+            if (stopAt >= 0 && Math.Abs(iAtStop) >= 1 && fallMs < 0 && bmsFallMs < 0) Console.WriteLine($"  [đo] lúc Stop dòng tủ {iAtStop:F1} A; KHÔNG thấy dòng về dưới 1 A trước khi kết thúc chuỗi dừng");
             Console.WriteLine($"  KẾT QUẢ nấc {stage}: {orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why} ({(res.Value.done ? "đạt điều kiện kết thúc" : "DỪNG BẢO VỆ")})" : ""));
             if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
             return orch.Phase == StartPhase.Stopped && res is { done: true } ? 0 : 4;

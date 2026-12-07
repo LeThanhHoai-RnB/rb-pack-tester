@@ -888,6 +888,52 @@ static int SelfTest(bool verbose = false)
         File.WriteAllText(rpj, "{ /* chú thích */ \"Limits\": { \"PackVoltageMin\": 100, \"PackVoltageMax\": 200 }, \"Bms\": { \"SignalMap\": { \"HvSts\": \"X_HV\" }, \"RestBus\": [ { \"Id\": 5, \"PeriodMs\": 20, \"InitHex\": \"0A 00 00 00 00 00 00 00\", \"Name\": \"A\" }, { \"Id\": 6, \"PeriodMs\": 50, \"InitHex\": \"00 40\", \"Name\": \"B\", \"Protection\": \"none\", \"Enabled\": false }, ] } }");
         var rp = RigProfile.Load(rpj); File.Delete(rpj);
         CHK(rp.Frames.Count == 1 && rp.Frames[0].id == 5 && rp.Frames[0].protect && rp.Sig["hvsts"] == "X_HV" && rp.VMin == 100 && rp.VMax == 200, "RigProfile: đọc rest-bus (bỏ khung Enabled=false), bảng tên tín hiệu, ngưỡng áp");
+
+        // ── số đo mở rộng của BMS: khung đánh số (cell, đầu dò nhiệt), cờ lỗi, Ah/Wh, DCIR, ghi/đọc telemetry ──
+        var tdbc = Dbc.Parse("BO_ 100 T_Cells: 8 BMS\n SG_ X_Voltage_FrameNumber : 0|8@1+ (1,0) [0|255] \"\" V\n SG_ X_Voltage_Value1 : 8|16@1+ (1,0) [0|5000] \"\" V\n SG_ X_Voltage_Value2 : 24|16@1+ (1,0) [0|5000] \"\" V\n"
+            + "BO_ 101 T_Temps: 8 BMS\n SG_ X_Temp_FrameNumber : 0|8@1+ (1,0) [1|255] \"\" V\n SG_ X_Temp_Value1 : 8|8@1+ (1,-40) [-40|215] \"\" V\n SG_ X_Temp_Value2 : 16|8@1+ (1,-40) [-40|215] \"\" V\n"
+            + "BO_ 102 T_FaultMgr: 8 BMS\n SG_ X_bErrA : 0|1@1+ (1,0) [0|1] \"\" V\n SG_ X_RollCnt : 8|4@1+ (1,0) [0|15] \"\" V\n"
+            + "BO_ 103 T_Vol: 8 BMS\n SG_ X_MaxCellVol : 0|16@1+ (0.001,0) [0|6] \"V\" V\n");
+        var tm = new BmsTelemetry(rp, tdbc);
+        tm.Feed(tdbc.ById(100)!, new byte[] { 1, 0x80, 0x0C, 0xE4, 0x0C, 0, 0, 0 });      // khung 1: 3200, 3300
+        tm.Feed(tdbc.ById(100)!, new byte[] { 2, 0xB2, 0x0C, 0x00, 0x00, 0, 0, 0 });      // khung 2: 3250, ô không dùng
+        tm.Feed(tdbc.ById(100)!, new byte[] { 0, 0xFF, 0x0F, 0xFF, 0x0F, 0, 0, 0 });      // khung số 0: bỏ
+        tm.Feed(tdbc.ById(101)!, new byte[] { 1, 66, 255, 0, 0, 0, 0, 0 });               // 26 °C, ô đầy thang = không dùng
+        var tcs = tm.CellStats();
+        CHK(tm.Cells.Length == 3 && tm.Cells[0] == 3200 && tm.Cells[1] == 3300 && tm.Cells[2] == 3250 && tcs.n == 3 && tcs.iMin == 0 && tcs.iMax == 1 && Math.Abs(tcs.sumV - 9.75) < 1e-9,
+            "telemetry: khung cell đánh số -> cell thứ (n-1)·N+k, bỏ khung số 0 và ô không dùng, giá trị mV đổi ra V khi cộng");
+        CHK(tm.Temps.Length == 1 && tm.Temps[0] == 26, "telemetry: khung đầu dò nhiệt đánh số, ô đầy thang bị bỏ");
+        tm.Feed(tdbc.ById(102)!, new byte[] { 0, 3, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 4, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 5, 0, 0, 0, 0, 0, 0 });
+        tm.Feed(tdbc.ById(103)!, new byte[] { 0xE4, 0x0C, 0, 0, 0, 0, 0, 0 });
+        CHK(tm.FlagChanges.Count == 1 && tm.FlagChanges[0] == ("X_bErrA", 1L) && Math.Abs((tm.Get("CellVMax") ?? 0) - 3.3) < 1e-9, "telemetry: cờ lỗi BMS chỉ báo khi đổi giá trị (bỏ bộ đếm vòng); tín hiệu tổng hợp đọc theo hậu tố tên");
+        for (long ms = 0; ms <= 3600_000; ms += 1000) tm.Integrate(10, 400, ms);
+        for (long ms = 3601_000; ms <= 5400_000; ms += 1000) tm.Integrate(-5, 400, ms);
+        CHK(Math.Abs(tm.AhChg - 10) < 0.01 && Math.Abs(tm.AhDis - 2.5) < 0.01 && Math.Abs(tm.WhChg - 4000) < 5 && Math.Abs(tm.AhNet - 7.5) < 0.02, "telemetry: đếm Ah/Wh theo dòng BMS, tách sạc và xả");
+        var td = new BmsTelemetry(rp, tdbc); DcirEvent? tev = null; int tevN = 0;
+        void TCell(int mv) => td.Feed(tdbc.ById(100)!, new byte[] { 1, (byte)(mv & 0xFF), (byte)(mv >> 8), (byte)(mv & 0xFF), (byte)(mv >> 8), 0, 0, 0 });
+        for (long ms = 0; ms <= 20000; ms += 200)
+        { bool on = ms > 5000; TCell(on ? 3210 : 3200); if (td.DcirStep(ms, on ? 50 : 0, on ? 372 : 360) is { } e) { tev = e; tevN++; } }
+        CHK(tevN == 1 && tev != null && Math.Abs(tev.PackMohm - 240) < 0.01 && tev.CellMohm.Length == 2 && Math.Abs((tev.CellMohm[0] ?? 0) - 0.2) < 1e-6 && tev.I0 == 0 && tev.I1 == 50,
+            "telemetry: DCIR từ bước dòng 0 -> 50 A sau 10 s: pack 240 mΩ, cell 0,2 mΩ, chỉ một lần đo");
+        var td2 = new BmsTelemetry(rp, tdbc); int tev2 = 0;
+        for (long ms = 0; ms <= 20000; ms += 200) { double ia = ms <= 5000 ? 0 : ms < 9000 ? 50 : ms < 14000 ? 20 : 35; if (td2.DcirStep(ms, ia, 365) != null) tev2++; }
+        CHK(tev2 == 0, "telemetry: dòng không giữ ổn định đủ 10 s sau bước -> không ghi DCIR");
+        var tdir = Path.Combine(Path.GetTempPath(), "rb-tele-" + Guid.NewGuid().ToString("N"));
+        using (var tlg = new TeleLog(tdir, canLog: true))
+        {
+            tlg.Row(0, "Running", "1/2", 360, 0, 20, 4000, 50, 360.2, 0, "Charge", 0, tm);       // lần đầu: chưa ghi cell/đầu dò (chờ số phần tử đứng yên)
+            tlg.Row(2, "Running", "1/2", 361, 10, 20.1, 4000, 50, 361.1, 9.9, "Charge", 1L << 58, tm);
+            tlg.Row(4, "Running", "2/2", 362, 10, 20.2, 4000, 50, null, null, "Charge", 0, tm); tlg.Row(6, "Running, \"x\"", "2/2", 363, 10, 20.3, -1, -1, null, null, "", 0, tm);
+            tlg.Event(1, "phase", "Running: có dấu , phẩy"); tlg.Dcir(tev!); tlg.Can(5, 0x100, new byte[] { 1, 2 });
+        }
+        var tjs = System.Text.Json.JsonSerializer.Serialize(TeleLog.Load(tdir)); using var tjd = System.Text.Json.JsonDocument.Parse(tjs); var tr0 = tjd.RootElement;
+        CHK(tr0.GetProperty("rows").GetInt32() == 4 && tr0.GetProperty("cols").GetProperty("V").GetArrayLength() == 4 && tr0.GetProperty("cols").GetProperty("phase")[3].GetString() == "Running, \"x\"" && tr0.GetProperty("cols").GetProperty("ins_kOhm")[3].ValueKind == System.Text.Json.JsonValueKind.Null
+            && tr0.GetProperty("cells").GetProperty("n").GetInt32() == 3 && tr0.GetProperty("cells").GetProperty("last")[1].GetDouble() == 3300 && tr0.GetProperty("temps").GetProperty("names").GetArrayLength() == 1
+            && tr0.GetProperty("events")[0].GetProperty("text").GetString() == "Running: có dấu , phẩy" && tr0.GetProperty("dcir")[0].GetProperty("PackMohm").GetDouble() == 240 && tr0.GetProperty("canLog").GetBoolean()
+            && File.ReadAllText(Path.Combine(tdir, "can.csv")).Trim() == "5,100,0102",
+            "telemetry: ghi tele/temps/cells/events/dcir/can vào thư mục lần chạy rồi đọc lại đúng cho console");
+        CHK(TeleLog.Load(Path.Combine(tdir, "khong-co")) == null, "telemetry: lần chạy không có tele.csv -> console không hiện phần số đo mở rộng");
+        try { Directory.Delete(tdir, true); } catch { }
     }
 
     // 50. A3: orchestrator NẠP RECIPE (0x0211+0x0202) TRƯỚC FileStart (0x0301)

@@ -22,7 +22,8 @@ Trong lệnh dòng lệnh, số kênh 1…4 tương ứng A9-1…A9-4 (ví dụ 
 
 - **Giám sát**: đọc realtime 4 kênh (trạng thái, V, I, T, bước, cảnh báo DC/AC đã giải mã), đọc cửa sổ giới hạn kênh và lịch sử lỗi của tủ.
 - **Điều khiển tủ** (đã chạy trên tủ thật, A9-1, không pack, bước nghỉ): nạp quy trình (0x0211, 0x0202), Start (0x0301), Stop (0x0302), Xoá lỗi (0x0310), Tạm dừng / Tiếp tục, Nhảy bước (0x0305). Mọi lệnh ghi đều đi qua khoá E-STOP; riêng Stop (0x0302) vẫn được gửi khi E-STOP đã nhấn, gửi tới tủ rồi phần mềm mở rơ-le ngay, không chờ dòng về 0 (chưa thử trên phần cứng có dòng).
-- **Chuỗi có pack** (`--rig-charge … --stage hv | charge`): crash-PWM → BMS+ → KL15 → rest-bus → kiểm cách điện → rơ-le → yêu cầu HV → so OCV → sạc → dừng có trình tự. Đã kiểm offline; **chưa chạy với pack thật**.
+- **Chuỗi có pack** (`--rig-charge … --stage hv | charge`): crash-PWM → BMS+ → KL15 → rest-bus → kiểm cách điện → rơ-le → yêu cầu HV → so OCV → sạc → dừng có trình tự. Đã chạy với pack thật ngày 07/12/2026 (xem mục 6).
+- **Số đo mở rộng của BMS** trong lần chạy `hv` / `charge` (có `--his`): áp từng cell, từng đầu dò nhiệt, cell cao/thấp nhất và chênh lệch, cách điện, dòng cho phép, SOH, Ah/Wh đếm theo dòng BMS, nội trở DCIR từ bước dòng (pack và từng cell), cờ lỗi BMS, sự kiện. Ghi vào thư mục lần chạy (`tele.csv`, `temps.csv`, `cells.csv`, `events.csv`, `dcir.jsonl`; thêm `--can-log` thì ghi mọi khung BMS vào `can.csv`). Trang phiếu lần chạy trong Lịch sử vẽ đồ thị U, I, P, SOC, Ah, nhiệt độ từng đầu dò, áp cell, cách điện, lưới từng cell, bảng nội trở, danh sách sự kiện; lần chạy đang diễn ra thì tự cập nhật.
 - **Console web 10 trang** (VI/EN, có đăng nhập, 3 vai trò Xem / Vận hành / Quản trị): Tổng quan, Kênh, Quy trình, Model pack, Lịch sử, Thiết bị, Nghiệm thu, Trạng thái phần mềm, Cài đặt, Tài khoản.
 - **Model pack**: mỗi model gắn một quy trình, một hoặc nhiều mẫu mã sản xuất (PN), tiêu chí Đạt/Không đạt và phải được quản trị duyệt trước khi chạy. Sửa quy trình sau khi duyệt thì phải duyệt lại.
 - **Báo cáo**: theo từng lần chạy và theo mã sản xuất, có đầu trang khách hàng / nhà cung cấp và ô ký.
@@ -46,6 +47,7 @@ D:/rb-build-rig/rb-cabinet-host.exe --rig-charge 1 --stage charge --amps 5 --max
 
 # kiểm offline cách giải mã tín hiệu BMS từ file khung CAN đã ghi (mỗi dòng: ms,idHex,dataHex)
 D:/rb-build-plain/rb-cabinet-host.exe --can-replay <file>
+# thêm --his <thư mục console>: dựng một lần chạy trong Lịch sử từ file đó để xem đồ thị / cell / nội trở trên console
 ```
 
 Lưu ý vận hành:
@@ -84,13 +86,20 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Selftest: PASS (codec, quy trình, console, model, báo cáo, sao lưu, lịch sử, mẫu mã).
 - Tủ thật A9-1, không pack: Start / Stop / Xoá lỗi / Tạm dừng / Tiếp tục / Nhảy bước chạy từ console, tủ xác nhận từng lệnh.
 - Giải mã tín hiệu BMS: đối chiếu với một phiên test thật của trạm OP1 (gần 1 triệu khung, pack VF3): 9 tín hiệu (trạng thái HV, trạng thái hệ thống, HVIL, cách điện, áp, dòng, SOC, dòng cho phép sạc, nhiệt cell cao nhất) đọc đúng; dòng dương = sạc.
+- Pack thật (mẫu master VF3 CKD) trên A9-1, 07/12/2026, từng nấc do người phụ trách duyệt: nghe thụ động, đánh thức BMS, đóng HV, sạc ngắn, E-STOP thật khi đang có dòng, quy trình thử nhiều bước (sạc → xả → nghỉ), quy trình VF3 CKD đầy đủ (console ghi Đạt), xả trả SOC. Ghi nhận:
+  - BMS trả lời 28 ID trên CANET 10.227.234.5 cổng 4001; cổng 4002 không có khung.
+  - Tủ báo cảnh báo DC bit 58 (DBC offline) khoảng 1,7 s sau Start vì RB không gửi 0x0105/0x0106; tủ vẫn sạc/xả bình thường. Chạy cần cờ `--allow-dbc-offline`.
+  - Realtime của tủ trễ 1–2 s sau Start/Stop; dòng của BMS (CAN) mới là số để đo. Sau lệnh Stop, dòng BMS về dưới 1 A trong 78–94 ms.
+  - Khi xả, SOC do BMS báo giảm chậm hơn nhiều so với Ah đếm được; khi sạc thì khớp. Chưa rõ nguyên nhân — không dùng riêng SOC của BMS làm điều kiện dừng xả.
+  - BMS phát áp cell trong khung đánh số (38 khung × 3 giá trị = 114 giá trị) và 14 đầu dò nhiệt (2 khung × 7).
 - Tên cảnh báo DC: đối chiếu với bảng của phần mềm gốc (bit 4 pin thấp áp, bit 6 pin chưa nối, bit 17 khởi động thất bại, bit 58 DBC mất kết nối).
 
 ## 7. Chưa xong
 
 - Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; bước sạc/xả theo job WMS chưa làm. RB-WMS đã gửi 3 job thật ngày 07/12/2026 (vòng đời job đúng hợp đồng); phía WMS đặt thời gian chờ 30 s vì tủ trả lời Start sau khoảng 5 s.
-- Chạy `hv` / `charge` với pack thật (dự kiến 08/12/2026), mỗi nấc cần người phụ trách duyệt trước khi gửi lệnh. Khi dừng, phần mềm in thời gian tủ hạ dòng về dưới 1 A sau lệnh Stop (số đo để xem lại trình tự mở rơ-le lúc E-STOP).
-- Nấc `charge` dòng lệnh: mặc định sạc một bước tới SOC đích. Thêm `--flow <file>` thì chạy quy trình nhiều bước (xả → sạc → nghỉ): tủ tự đếm thời gian từng bước, PC xét SOC của BMS rồi gửi 0x0305 nhảy bước. Đường nhiều bước đã kiểm bằng selftest, **chưa chạy với pack thật**.
+- Số đo mở rộng (cell, đầu dò nhiệt, DCIR): đã kiểm bằng selftest và bằng file khung CAN của một phiên OP1 cũ; **chưa chạy trực tiếp với pack** sau khi thêm. Điểm còn mở: tổng 114 giá trị cell lớn hơn áp pack khoảng hai cell (chưa biết giá trị nào không phải cell thật); SOC từng cell BMS không phát; nội trở theo module cần biết cell nào thuộc module nào.
+- Lần chạy dòng lệnh chưa có cách dừng từ console (hiện dừng bằng Ctrl+C / Ctrl+Break hoặc E-STOP).
+- Nấc `charge` dòng lệnh: mặc định sạc một bước tới SOC đích. Thêm `--flow <file>` thì chạy quy trình nhiều bước (xả → sạc → nghỉ): tủ tự đếm thời gian từng bước, PC xét SOC của BMS rồi gửi 0x0305 nhảy bước. Đường nhiều bước đã chạy với pack thật 07/12/2026.
 - Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
 - Lệnh Reset quy trình (0x0306) và gán CAN/DBC (0x0106): **bị cấm gửi** ở mọi lối (giao diện, dòng lệnh, WMS) ngay tại cổng ghi.
 - Tiêu chí của VF6 và quy trình M-Green: chờ thông tin từ VinFast.

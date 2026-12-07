@@ -376,9 +376,15 @@ public sealed class RbConsole
             if (method == "GET" && path == "/api/runs")
                 return Json(_his.ListRuns().Take(200).Select(r => new { r.Id, r.Model, r.Flow, r.BarCode, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, samples = _his.SampleCount(r.Id) }));
             if (method == "GET" && path == "/api/run") return RunDetail(Q(query, "id") ?? "");
+            if (method == "GET" && path == "/api/run/tele")
+            {   // số đo mở rộng của lần chạy dòng lệnh (đồ thị, cell, đầu dò nhiệt, DCIR, sự kiện); lần chạy không có thì trả null
+                var id = SafeId(Q(query, "id") ?? ""); if (_his.GetRun(id) == null) return Err(404, "no_run");
+                return Json(new { tele = TeleLog.Load(Path.GetDirectoryName(_his.SamplesCsvPath(id))!) });
+            }
             if (method == "GET" && path == "/api/run.csv")
             {
                 var id = SafeId(Q(query, "id") ?? ""); var p = _his.SamplesCsvPath(id);
+                if ((Q(query, "f") ?? "") is "tele" or "temps" or "cells" or "events" or "can") p = Path.Combine(Path.GetDirectoryName(p)!, Q(query, "f") + ".csv");
                 return _his.GetRun(id) != null && File.Exists(p) ? (200, "text/csv; charset=utf-8", File.ReadAllText(p)) : Err(404, "no_run");
             }
             if (method == "GET" && path == "/api/devices") return (200, "application/json", Devices(probe: false));
