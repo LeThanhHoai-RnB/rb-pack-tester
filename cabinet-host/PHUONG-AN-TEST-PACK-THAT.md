@@ -26,6 +26,14 @@ Giới hạn pack (dòng, áp, SOC đích) không ghi trong tài liệu này; ph
 4. Nút E-STOP của tủ sạc (trên tủ) có tác dụng độc lập với phần mềm hay không — hỏi người lắp tủ.
 5. Phương tiện an toàn tại chỗ: găng cách điện, bình chữa cháy phù hợp pin, khoảng trống quanh pack, một người đứng cạnh nút E-STOP suốt buổi.
 
+## 2a. Pack dùng để test: mẫu master VF3 CKD (có cell)
+
+Thông tin nhãn đã đọc và lưu ở `pack-ho-so-LOCAL\master-ckd-thong-tin-nhan.md` (ngoài Git). Ba điểm ảnh hưởng tới phương án:
+
+- Pack là **mẫu chuẩn của nhà máy**, có phiếu quy định khoảng SOC của mẫu. Nấc 1–5 (dòng 5 A, vài phút) gần như không đổi SOC. **Nấc 6 chạy hết quy trình thật sẽ đưa SOC ra ngoài khoảng của phiếu** → chỉ làm khi người quản lý mẫu đồng ý, và phải có cách đưa SOC về lại.
+- Không mã nào trên nhãn pack khớp mẫu mã của model "VF3 CKD" trong console → luôn ghi rõ `--model "VF3 CKD"`; `--barcode` nhập mã in trên pack.
+- Pack có điện áp cao thật (cỡ vài trăm vôn): nấc 2 trở đi là thao tác có HV, người đấu cáp phải đủ điều kiện làm việc với HV.
+
 ## 3. Việc làm trước mỗi buổi (không gửi lệnh nào tới pack)
 
 ```powershell
