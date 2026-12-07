@@ -57,7 +57,8 @@ public static class Dashboard
     /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
     private static string RunOp(string op, int ch, int step = 2)
     {
-        if (op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump" or "reset")) return "  thao tác không hỗ trợ\n";
+        // Reset (0x0306) đã bỏ khỏi giao diện: tủ thật trả mã 2-15 cả 3 lần thử 07/12/2026, chưa rõ tham số; vẫn còn ở dòng lệnh --stage reset.
+        if (op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump")) return "  thao tác không hỗ trợ\n";
         if (ch < 1 || ch > 4) return "  sai số kênh\n";
         if (!OpGate.Wait(0)) return "  ĐANG chạy một thao tác khác -> từ chối.\n";
         var old = Console.Out; var sw = new StringWriter();
@@ -400,7 +401,7 @@ function spark(arr){if(!arr||arr.length<2)return'<span class=k>—</span>';let w
  return `<svg width=${w} height=${h} style=vertical-align:middle><polyline fill=none stroke=#5fd38a stroke-width=1.5 points="${pts}"/></svg>`;}
 let busy=false,demo=true,jst={};
 function buildCtl(){if(demo){ctl.innerHTML='';return;}let h=`<div class=k>${t('ctl')}</div>`;
- for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button data-op=hold data-ch=${c}>${t('b_hold')}</button><button data-op=resume data-ch=${c}>${t('b_resume')}</button><button data-op=jump data-ch=${c}>${t('b_jump')}</button><input type=number min=1 max=99 value=${jst[c]||2} data-j=${c} style="width:44px;margin-left:4px;background:#121923;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;padding:3px"><button data-op=reset data-ch=${c}>${t('b_reset')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
+ for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button data-op=hold data-ch=${c}>${t('b_hold')}</button><button data-op=resume data-ch=${c}>${t('b_resume')}</button><button data-op=jump data-ch=${c}>${t('b_jump')}</button><input type=number min=1 max=99 value=${jst[c]||2} data-j=${c} style="width:44px;margin-left:4px;background:#121923;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;padding:3px"><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
  ctl.innerHTML=h;ctl.querySelectorAll('button').forEach(b=>{b.disabled=busy;b.onclick=()=>doOp(b.dataset.op,b.dataset.ch);});
  ctl.querySelectorAll('input').forEach(i=>i.oninput=()=>{jst[i.dataset.j]=i.value;});}
 let pend=null;
