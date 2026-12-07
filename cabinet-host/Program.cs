@@ -1066,6 +1066,10 @@ static int SelfTest(bool verbose = false)
             && rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"approved\""), "Console: duyệt quy trình của model");
         {
             var jm = new RbConsole.PackModel { SocEndMin = 28, SocEndMax = 33, PackVMax = 400, TempMax = 45 };
+            {   // nhiều mẫu mã sản xuất cho một model
+                var pr = new PackRouter(new[] { ("M1", "AAA1*; AAA2*,BBB"), ("M2", "CCC*") }.SelectMany(x => RbConsole.PnList(x.Item2).Select(p => new PnRule { Pattern = p, Model = x.Item1 })));
+                CHK(RbConsole.PnList(" A*; B ,C/D ").Length == 4 && pr.Resolve("AAA2-0001").model == "M1" && pr.Resolve("BBB").model == "M1" && pr.Resolve("CCC9").model == "M2" && !pr.Resolve("AAA3").ok && !pr.Resolve("BBB1").ok, "Console: một model nhiều mẫu mã sản xuất");
+            }
             {   // lần chạy hv/charge bằng dòng lệnh ghi vào Lịch sử console
                 string rd = Path.Combine(Path.GetTempPath(), "rb-righis-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(rd);
                 File.WriteAllText(Path.Combine(rd, "models.json"), "[{\"Name\":\"M1\",\"SocEndMin\":29,\"SocEndMax\":33,\"PackVMax\":400}]");

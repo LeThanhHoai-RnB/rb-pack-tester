@@ -69,6 +69,8 @@ public sealed class RbConsole
         // Duyệt: quản trị duyệt đúng nội dung quy trình tại thời điểm đó (băm SHA-256). Sửa quy trình hoặc model -> phải duyệt lại.
         public string ApprovedBy { get; set; } = ""; public string ApprovedAt { get; set; } = ""; public string FlowHash { get; set; } = "";
     }
+    /// <summary>Một model có thể có nhiều mẫu mã sản xuất, cách nhau bằng ; , hoặc khoảng trắng.</summary>
+    public static string[] PnList(string? s) => (s ?? "").Split(new[] { ';', ',', ' ', '\t', '\r', '\n', '/' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
     private string FlowPath(string name) => Path.Combine(_dir, "flows", name + ".json");
     private string FlowHashNow(string name) { try { return name != "" && File.Exists(FlowPath(name)) ? Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(FlowPath(name)))) : ""; } catch { return ""; } }
     /// <summary>"approved" = đã duyệt và quy trình chưa đổi; "stale" = quy trình đã đổi sau khi duyệt; "none" = chưa duyệt.</summary>
@@ -259,7 +261,7 @@ public sealed class RbConsole
                         if (LoadSettings().RequireBarcode && bc == "") return Err(400, "need_barcode");
                         if (model == "" && bc != "")
                         {
-                            var hit = new PackRouter(models.Where(m => m.PnPattern != "").Select(m => new PnRule { Pattern = m.PnPattern, Model = m.Name })).Resolve(bc);
+                            var hit = new PackRouter(models.SelectMany(m => PnList(m.PnPattern).Select(p => new PnRule { Pattern = p, Model = m.Name }))).Resolve(bc);
                             if (hit.ok) model = hit.model;
                         }
                         var pm = models.FirstOrDefault(m => string.Equals(m.Name, model, StringComparison.OrdinalIgnoreCase));
@@ -305,7 +307,7 @@ public sealed class RbConsole
                 m.ApprovedBy = ""; m.ApprovedAt = ""; m.FlowHash = "";     // lưu lại = phải duyệt lại
                 static double? Lim(double? v, double lo, double hi) => v is { } x && !double.IsNaN(x) ? Math.Clamp(x, lo, hi) : null;
                 m.SocEndMin = Lim(m.SocEndMin, 0, 100); m.SocEndMax = Lim(m.SocEndMax, 0, 100); m.PackVMin = Lim(m.PackVMin, 0, 2000); m.PackVMax = Lim(m.PackVMax, 0, 2000); m.TempMax = Lim(m.TempMax, -50, 200);
-                m.Name = Clip(m.Name, 40).Replace(",", ""); m.PnPattern = Clip(m.PnPattern, 64); m.Flow = FlowSafe(m.Flow); m.Note = Clip(m.Note, 200);
+                m.Name = Clip(m.Name, 40).Replace(",", ""); m.PnPattern = string.Join("; ", PnList(Clip(m.PnPattern, 300))); m.Flow = FlowSafe(m.Flow); m.Note = Clip(m.Note, 200);
                 if (m.Name == "") return Err(400, "bad_model");
                 if (m.Flow != "" && !File.Exists(Path.Combine(_dir, "flows", m.Flow + ".json"))) return Err(404, "no_flow");
                 lock (_lock)
