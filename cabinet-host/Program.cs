@@ -812,6 +812,11 @@ static int SelfTest(bool verbose = false)
             };
             var fsup = new RigFlowSupervisor(F());
             CHK(RigFlowSupervisor.Needed(F()) && fsup.MaxAmps == 30, "flow-sup: nhận ra điều kiện cắt SOC phía PC, dòng lớn nhất 30 A");
+            CHK(RigFlowSupervisor.SkipLeading(F(), 15) == 1, "flow-sup: pack vào ở SOC thấp hơn ngưỡng xả -> bỏ bước xả, không nạp cho tủ");
+            CHK(RigFlowSupervisor.SkipLeading(F(), 62) == 0 && RigFlowSupervisor.SkipLeading(F(), 40) == 0, "flow-sup: SOC cao hơn ngưỡng xả -> giữ nguyên quy trình");
+            CHK(RigFlowSupervisor.SkipLeading(F(), double.NaN) == 0 && RigFlowSupervisor.SkipLeading(F(), -1) == 0, "flow-sup: chưa có SOC -> không bỏ bước nào");
+            { var one = F().Take(1).ToList(); CHK(RigFlowSupervisor.SkipLeading(one, 15) == 0, "flow-sup: không bỏ bước cuối cùng"); }
+            { var jf = F(); jf[1].Cutoffs[0].Action = CutoffAction.JumpTo; jf[1].Cutoffs[0].JumpTo = 3; CHK(RigFlowSupervisor.SkipLeading(jf, 15) == 0, "flow-sup: quy trình có JumpTo -> không bỏ bước (tránh lệch số bước đích)"); }
             CHK(fsup.Tick(1, 62, -20, 1000).act == RigFlowSupervisor.Act.None, "flow-sup: pack vào ở SOC cao, đang xả -> KHÔNG dừng (khác đường một bước)");
             CHK(fsup.Tick(1, double.NaN, -20, 1500).act == RigFlowSupervisor.Act.None && fsup.Tick(1, -1, -20, 1600).act == RigFlowSupervisor.Act.None, "flow-sup: chưa có SOC -> không làm gì");
             var j1 = fsup.Tick(1, 30, -20, 2000);

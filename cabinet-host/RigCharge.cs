@@ -41,6 +41,16 @@ public sealed class RigFlowSupervisor
     public double MaxAmps => _steps.Count == 0 ? 0 : _steps.Max(s => Math.Abs(s.Current));
     public int Pending => _pendTo;
 
+    /// <summary>Số bước ĐẦU bỏ qua trước khi nạp cho tủ: bước có điều kiện cắt SOC (PC xét, hành động Next) đã thoả ngay với SOC ban đầu.
+    /// Không bỏ bước cuối; quy trình có JumpTo thì không bỏ bước nào (số bước đích sẽ lệch).</summary>
+    public static int SkipLeading(List<TestStep> steps, double soc)
+    {
+        if (double.IsNaN(soc) || soc < 0 || steps.Any(s => s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo))) return 0;
+        int n = 0;
+        while (n < steps.Count - 1 && steps[n].Cutoffs.Any(c => PcSoc(c) && c.Action == CutoffAction.Next && c.Met(new StepMeas { Soc = soc }))) n++;
+        return n;
+    }
+
     /// <summary>cabStep = bước tủ đang báo (1-based); soc, cur = SOC và dòng BMS đo (dương = sạc).</summary>
     public (Act act, int toStep, string why) Tick(int cabStep, double soc, double cur, long now)
     {
@@ -670,6 +680,7 @@ public static class RigCharge
             string lastNote = ""; long stopAt = -1, fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
+                bool trimDone = false;
                 while (orch.Phase is not (StartPhase.Stopped or StartPhase.Error or StartPhase.Aborted))
                 {
                     long now = Now();
@@ -691,6 +702,15 @@ public static class RigCharge
                     if (!guard.WriteAllowed())
                     {   // E-STOP: Abort gửi 0x0302 Stop tới tủ rồi mở rơ-le NGAY, không chờ (anh Hoài quyết 07/12/2026)
                         orch.Abort("E-STOP/guard mất an toàn"); break;
+                    }
+                    if (_sup != null && !trimDone && orch.Phase == StartPhase.OcvChecked)
+                    {   // SOC ban đầu đã thoả điều kiện cắt của các bước đầu (vd pack SOC thấp, bước 1 là xả tới SOC cao hơn) -> không nạp các bước đó, tránh tủ xả/sạc một nhịp rồi mới nhảy
+                        trimDone = true; int skip = RigFlowSupervisor.SkipLeading(cfg.Steps, fb.Soc);
+                        if (skip > 0)
+                        {
+                            Console.WriteLine($"  [quy trình] SOC ban đầu {fb.Soc:F1}% đã thoả điều kiện cắt của {skip} bước đầu ({string.Join(", ", cfg.Steps.Take(skip).Select(x => x.Name))}) -> bỏ qua, nạp {cfg.Steps.Count - skip} bước còn lại");
+                            cfg.Steps = cfg.Steps.Skip(skip).ToList(); _sup = new RigFlowSupervisor(cfg.Steps);
+                        }
                     }
                     if (orch.Phase == StartPhase.Running)
                     {

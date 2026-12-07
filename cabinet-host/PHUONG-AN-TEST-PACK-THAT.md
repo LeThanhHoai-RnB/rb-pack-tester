@@ -30,7 +30,7 @@ Giới hạn pack (dòng, áp, SOC đích) không ghi trong tài liệu này; ph
 
 Thông tin nhãn đã đọc và lưu ở `pack-ho-so-LOCAL\master-ckd-thong-tin-nhan.md` (ngoài Git). Ba điểm ảnh hưởng tới phương án:
 
-- Pack là **mẫu chuẩn của nhà máy**, có phiếu quy định khoảng SOC của mẫu. Nấc 1–5 (dòng 5 A, vài phút) gần như không đổi SOC. **Nấc 6 chạy hết quy trình thật sẽ đưa SOC ra ngoài khoảng của phiếu** → chỉ làm khi người quản lý mẫu đồng ý, và phải có cách đưa SOC về lại.
+- Pack là **mẫu chuẩn của nhà máy**, có phiếu quy định khoảng SOC của mẫu. Nấc 1–5 (dòng 5 A, vài phút) gần như không đổi SOC. **Nấc 6 chạy hết quy trình thật sẽ đưa SOC ra ngoài khoảng của phiếu**; anh Hoài quyết 07/12/2026 vẫn chạy nấc 6, sau đó chạy nấc 7 để xả đưa SOC về lại khoảng của phiếu.
 - Không mã nào trên nhãn pack khớp mẫu mã của model "VF3 CKD" trong console → luôn ghi rõ `--model "VF3 CKD"`; `--barcode` nhập mã in trên pack.
 - Pack có điện áp cao thật (cỡ vài trăm vôn): nấc 2 trở đi là thao tác có HV, người đấu cáp phải đủ điều kiện làm việc với HV.
 
@@ -104,15 +104,33 @@ Lệnh như nấc 3 (`--max-secs 120`); sau khi dòng ổn định khoảng 20 s
 ### Nấc 5 — Quy trình nhiều bước, dòng nhỏ (`--flow`)
 
 ```powershell
-.\rb-cabinet-host.exe --rig-charge 1 --stage charge --flow <file quy trình thử> --max-secs 600 --model "VF3 CKD" --barcode <mã quét> --his D:\rb-console-data --go
+.\rb-cabinet-host.exe --rig-charge 1 --stage charge --flow D:b-console-datalows	hu-nhieu-buoc-5a.json --max-secs 600 --model "VF3 CKD" --barcode <mã quét> --his D:\rb-console-data --go
 ```
 
-- Dùng một quy trình thử riêng: xả ngắn → sạc ngắn → nghỉ, dòng 5 A, mỗi bước 1–2 phút (em soạn file sau khi biết SOC thật của pack ở nấc 1).
+- Quy trình thử đã soạn: sạc 5 A 60 s → xả 5 A 60 s → nghỉ 30 s (lượng sạc và xả bằng nhau, SOC mẫu không đổi).
 - Đạt: tủ tự đếm thời gian từng bước; PC gửi Nhảy bước (0x0305) đúng lúc; chiều dòng đổi đúng (xả âm, sạc dương theo BMS); hết bước cuối dừng sạch.
 
 ### Nấc 6 — Quy trình thật của model, có chấm Đạt / Không đạt
 
-Chỉ làm khi nấc 1–5 đạt. Dùng quy trình đã duyệt của VF3 CKD (`D:\rb-console-data\flows\vf3-ckd.json`), dòng theo hồ sơ. Thời gian chạy dài; một người trực suốt. Kết quả so với tiêu chí của model (SOC cuối, nhiệt độ) và in báo cáo theo mã sản xuất.
+```powershell
+.b-cabinet-host.exe --rig-charge 1 --stage charge --flow D:b-console-datalowsf3-ckd.json --max-secs 3600 --model "VF3 CKD" --barcode <mã quét> --his D:b-console-data --go
+```
+
+- Chỉ làm khi nấc 1–5 đạt. Quy trình đã duyệt của VF3 CKD (xả → sạc → nghỉ), dòng theo hồ sơ — đây là lần đầu chạy dòng lớn; một người trực cạnh E-STOP suốt thời gian chạy.
+- Pack master vào ở SOC thấp hơn ngưỡng kết thúc của bước xả, nên phần mềm **bỏ bước xả, chỉ nạp cho tủ bước sạc và bước nghỉ** (in ra dòng `[quy trình] SOC ban đầu … -> bỏ qua`). Phần này mới thêm 07/12/2026, đã kiểm bằng selftest, chưa chạy với pack.
+- Đạt: tủ sạc tới SOC đích thì PC gửi Nhảy bước sang nghỉ; hết nghỉ dừng sạch; kết quả so với tiêu chí của model (SOC cuối, nhiệt độ) ra Đạt; báo cáo theo mã sản xuất in được.
+- Theo dõi thêm: nhiệt độ cell, dòng tủ so với dòng BMS, mức dòng BMS cho phép sạc.
+
+### Nấc 7 — Xả đưa SOC của mẫu về lại khoảng của phiếu
+
+```powershell
+.b-cabinet-host.exe --rig-charge 1 --stage charge --flow D:b-console-datalows	ra-soc-master.json --max-secs 3000 --model "VF3 CKD" --barcode <mã quét> --go
+```
+
+- Quy trình: xả 20 A tới khi SOC BMS báo về trong khoảng của phiếu (file đặt ngưỡng ở phía trên giữa khoảng) → nghỉ 60 s. Ước khoảng 15–20 phút.
+- Không ghi vào Lịch sử console (không có `--his`) vì đây không phải lần test sản phẩm.
+- Đạt: SOC BMS báo sau khi nghỉ nằm trong khoảng của phiếu; ghi lại SOC cuối và báo người quản lý mẫu.
+- Nếu nấc 6 dừng giữa chừng thì vẫn phải chạy nấc 7 khi SOC đã vượt khoảng của phiếu.
 
 ## 5. Dừng buổi test ngay khi
 
