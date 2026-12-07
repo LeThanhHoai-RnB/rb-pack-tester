@@ -667,7 +667,7 @@ public static class RigCharge
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
             var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
-            string lastNote = ""; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
+            string lastNote = ""; long stopAt = -1, fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
                 while (orch.Phase is not (StartPhase.Stopped or StartPhase.Error or StartPhase.Aborted))
@@ -717,6 +717,10 @@ public static class RigCharge
                         if (userStop && orch.Phase is not (StartPhase.StopHvOff or StartPhase.StopKl15Off)) { res = ("người vận hành bấm Ctrl+C", false); orch.BeginStop(now, res.Value.why); }
                         orch.Advance(fb, now);
                     }
+                    // đo thời gian tủ hạ dòng sau Stop (số đo thật để quyết trình tự mở rơ-le)
+                    if (res != null && stopAt < 0) { stopAt = now; iAtStop = rt != null && now - rtAt < 3000 ? rt.I : double.NaN; }
+                    if (stopAt >= 0 && fallMs < 0 && Math.Abs(iAtStop) >= 1 && rt != null && rtAt > stopAt && Math.Abs(rt.I) < 1)
+                    { fallMs = rtAt - stopAt; Console.WriteLine($"  [đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop"); }
                     if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); }
                     if (now >= nextRep)
                     {
@@ -735,6 +739,7 @@ public static class RigCharge
                 Console.WriteLine("  KL15 OFF -> BMS+ OFF -> crash OFF; 32 DO = 0. [fail-safe]");
             }
             foreach (var l in orch.CmdLog) Console.WriteLine(l);
+            if (stopAt >= 0 && Math.Abs(iAtStop) >= 1 && fallMs < 0) Console.WriteLine($"  [đo] lúc Stop dòng tủ {iAtStop:F1} A; KHÔNG thấy dòng về dưới 1 A trước khi kết thúc chuỗi dừng");
             Console.WriteLine($"  KẾT QUẢ nấc {stage}: {orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why} ({(res.Value.done ? "đạt điều kiện kết thúc" : "DỪNG BẢO VỆ")})" : ""));
             if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
             return orch.Phase == StartPhase.Stopped && res is { done: true } ? 0 : 4;
