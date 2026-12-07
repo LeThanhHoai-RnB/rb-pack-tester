@@ -113,7 +113,9 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | start | startstop | pause | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "jump" or "reset" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | jump | reset | start | startstop | pause | hv | charge"); return 1; }
+        _mode = stage; _step = (int)Num(a, "--step", 2); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
+        if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
         _noAutoStop = stage == "start"; if (_noAutoStop) stage = "startstop";   // nấc start = nạp + Start, KHÔNG tự Stop (chỉ chạy qua giao diện đang giữ kết nối)
         _withPause = stage == "pause"; if (_withPause) stage = "startstop";   // nấc pause = startstop + (Tạm dừng -> Tiếp tục) ngay sau Start
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
@@ -151,8 +153,8 @@ public static class RigCharge
         if (stage != "hv")
         {
             if (stage == "startstop")   // chỉ một bước NGHỈ: tủ không xuất dòng, không xuất áp
-                cfg.Steps = new() { new TestStep { Name = "REST", Mode = StepMode.Rest,
-                    Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = CutoffAction.Stop } } } };
+                cfg.Steps = Enumerable.Range(1, _nRest).Select(k => new TestStep { Name = _nRest == 1 ? "REST" : $"REST{k}", Mode = StepMode.Rest,
+                    Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = k == _nRest ? CutoffAction.Stop : CutoffAction.Next } } }).ToList();
             else if (Arg(a, "--flow") is { } fp) cfg.Steps = TestFlow.Load(fp).Steps;
             else cfg.Steps = new() { new TestStep { Name = "CC", Mode = StepMode.CC, Current = stage == "charge" ? amps : Math.Min(1, maxA > 0 ? maxA : 1),
                 Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = lim.MaxSecs > 0 ? lim.MaxSecs : 600, Action = CutoffAction.Stop } } } };
@@ -172,7 +174,9 @@ public static class RigCharge
             "clear" => "  SẼ GỬI tới tủ: CHỈ 0x0310 xoá lỗi cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
-            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
+            "startstop" when _mode == "jump" => $"  SẼ GỬI tới tủ: CHỈ 0x0305 nhảy tới bước {_step} của quy trình RB vừa Start trên kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. CHƯA chạy trên tủ thật.",
+            "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. CHƯA chạy trên tủ thật.",
+            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
@@ -182,6 +186,7 @@ public static class RigCharge
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
         var via = ViaDashboard((int)Num(a, "--via-port", 8080), channel, stage, ip, cfg, adv, add, (long)Num(a, "--hold", 10) * 1000);
         if (via != null) return via.Value;
+        if (_mode is "jump" or "reset") { Console.WriteLine($"  Nấc {_mode} chỉ chạy khi giao diện theo dõi đang mở và giữ kết nối tới tủ -> không gửi."); return 2; }
         if (_noAutoStop) { Console.WriteLine("  Nấc start (không tự Stop) chỉ chạy khi giao diện theo dõi đang mở và giữ kết nối tới tủ -> không gửi."); return 2; }
 #if RB_DAQNAVI && RB_SERIAL
         return RunHw(channel, stage, ip, prof, dbc, cfg, lim, adv, add, Arg(a, "--victor"), a.Contains("--no-crash"), (long)Num(a, "--hold", 10) * 1000);
@@ -191,6 +196,9 @@ public static class RigCharge
     }
 
     private static bool _withPause, _noAutoStop;
+    private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
+    /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>
+    private static string FlowFile(int ch) => Path.Combine(Path.GetTempPath(), $"rb-lastflow-ch{ch}.txt");
 
     /// <summary>Đo 07/12/2026: sau khi bấm Start trên tủ, phần động lực mất ~2 phút mới sẵn sàng; gửi 0x0301 sớm -> tủ từ chối mã 12.
     /// Sẵn sàng = module DC của kênh có truyền thông, trạng thái làm việc 0, bus đã lên. Trả 0 nếu sẵn sàng.</summary>
@@ -215,7 +223,7 @@ public static class RigCharge
         catch { return null; }
         if (stage is "hv" or "charge") { Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) và giữ kết nối tới tủ; nấc {stage} chưa chạy chung được -> tắt giao diện trước."); return 2; }
         Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) -> gửi lệnh qua kết nối của nó.");
-        if (stage == "startstop") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
+        if (stage == "startstop" && _mode != "jump") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
         short ch = (short)channel; var chl = Convert.ToHexString(SxWrite.ChannelList(ch));
         var steps = new List<Dashboard.CmdStep>();
         void Add(SxCmd c, string hex, string label, int watch = 0, bool always = false, long ack = 0)
@@ -225,6 +233,16 @@ public static class RigCharge
             case "stop": Add(SxCmd.Stop, chl, "Stop", 8000); break;
             case "clear": Add(SxCmd.ClearFault, chl, "xoá lỗi", 8000); break;
             case "complete": Add(SxCmd.MarkComplete, chl, "đánh dấu hoàn thành", 8000); break;
+            case "startstop" when _mode == "jump":
+            {
+                string g = File.Exists(FlowFile(channel)) ? File.ReadAllText(FlowFile(channel)).Trim() : "";
+                if (g.Length == 0) { Console.WriteLine($"  Chưa có quy trình nào được Start/Reset cho kênh {channel} từ RB -> không biết GUID để nhảy bước."); return 2; }
+                Add(SxCmd.Jump, Convert.ToHexString(SxWrite.Goto(g, _step, ch)), $"Nhảy tới bước {_step}", 8000); break;
+            }
+            case "startstop" when _mode == "reset":
+                Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước");
+                Add(SxCmd.ResetStep, Convert.ToHexString(SxWrite.ResetStep(cfg.StepGuid, 1, _action, Guid.NewGuid().ToString(), ch)), "Reset quy trình", 8000, false, 30000);
+                break;
             case "hold": Add(SxCmd.Pause, chl, "Tạm dừng", 8000); break;
             case "resume": Add(SxCmd.Continue, chl, "Tiếp tục", 8000); break;
             case "cmd":
@@ -245,7 +263,9 @@ public static class RigCharge
         {
             using var rs = http2.Send(rq); string txt = new System.IO.StreamReader(rs.Content.ReadAsStream(), System.Text.Encoding.UTF8).ReadToEnd();
             Console.Write(txt);
-            return txt.Contains("KẾT QUẢ: OK") ? 0 : 3;
+            bool ok = txt.Contains("KẾT QUẢ: OK");
+            if (ok && stage == "startstop" && _mode != "jump") { try { File.WriteAllText(FlowFile(channel), cfg.StepGuid); } catch { } }
+            return ok ? 0 : 3;
         }
         catch (Exception ex) { Console.WriteLine($"  !! không gọi được giao diện: {ex.Message}"); return 3; }
     }

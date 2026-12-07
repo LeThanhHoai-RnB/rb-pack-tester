@@ -42,7 +42,8 @@ public static class Dashboard
     private static readonly Dictionary<int, ChannelRt> Rt = new();
     private static string _ip = "";
     /// <summary>Các lệnh ghi cho phép đi qua cổng nội bộ của giao diện (đều đã chạy thật trên tủ 07/12/2026).</summary>
-    private static readonly HashSet<ushort> Allowed = new() { 0x0211, 0x0202, 0x0301, 0x0302, 0x0303, 0x0304, 0x0310, 0x030D };
+    private static readonly HashSet<ushort> Allowed = new() { 0x0211, 0x0202, 0x0301, 0x0302, 0x0303, 0x0304, 0x0310, 0x030D,
+        0x0305, 0x0306 };   // 0x0305/0x0306: bố cục khớp bản gốc nhưng CHƯA chạy trên tủ thật
 
     public sealed class CmdStep { public int Cmd { get; set; } public string PayloadHex { get; set; } = ""; public int AckMs { get; set; } = 3000;
         public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; } }
@@ -50,16 +51,19 @@ public static class Dashboard
 
     private static int _port = 8080; private static readonly SemaphoreSlim OpGate = new(1, 1);
     /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
-    private static string RunOp(string op, int ch)
+    private static string RunOp(string op, int ch, int step = 2)
     {
-        if (op is not ("start" or "stop" or "clear" or "hold" or "resume")) return "  thao tác không hỗ trợ\n";
+        if (op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump" or "reset")) return "  thao tác không hỗ trợ\n";
         if (ch < 1 || ch > 4) return "  sai số kênh\n";
         if (!OpGate.Wait(0)) return "  ĐANG chạy một thao tác khác -> từ chối.\n";
         var old = Console.Out; var sw = new StringWriter();
         try
         {
             Console.SetOut(sw);
-            int rc = RigCharge.Run(new List<string> { "--rig-charge", ch.ToString(), "--stage", op, "--go", "--via-port", _port.ToString() });
+            var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", op, "--go", "--via-port", _port.ToString() };
+            if (op is "start" or "reset") { args.Add("--rest-steps"); args.Add("3"); }       // 3 bước nghỉ để có đích cho Nhảy bước
+            if (op == "jump") { args.Add("--step"); args.Add(Math.Clamp(step, 1, 99).ToString()); }
+            int rc = RigCharge.Run(args);
             sw.WriteLine($"  (mã kết thúc {rc})");
         }
         catch (Exception ex) { sw.WriteLine($"  lỗi: {ex.Message}"); }
@@ -318,7 +322,8 @@ public static class Dashboard
                     else
                     {
                         string op = cx0.Request.QueryString["op"] ?? ""; int.TryParse(cx0.Request.QueryString["ch"], out int och);
-                        body = await Task.Run(() => RunOp(op, och));
+                        if (!int.TryParse(cx0.Request.QueryString["step"], out int ost)) ost = 2;
+                        body = await Task.Run(() => RunOp(op, och, ost));
                     }
                 }
                 else if (cx0.Request.Url?.AbsolutePath == "/api/state")
@@ -359,10 +364,10 @@ h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px s
 <div class=k id=note></div>
 <script>
 const I18N={
- vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_hold:"Tạm dừng",b_resume:"Tiếp tục",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 1 bước NGHỈ 60 s rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
+ vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_hold:"Tạm dừng",b_resume:"Tiếp tục",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",b_jump:"Nhảy bước",b_reset:"Reset quy trình",q_jump:"Nhảy kênh {ch} tới bước {st} của quy trình RB vừa Start? (lệnh này CHƯA chạy thật trên tủ)",q_reset:"Reset quy trình kênh {ch}: nạp lại 3 bước NGHỈ dưới mã mới rồi gửi Reset về bước 1, không tự chạy tiếp? (lệnh này CHƯA chạy thật trên tủ)",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 3 bước NGHỈ (mỗi bước 60 s) rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
   h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",h_trend:"Xu hướng V",
   s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
- en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_hold:"Pause",b_resume:"Continue",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load one 60 s REST step then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
+ en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_hold:"Pause",b_resume:"Continue",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",b_jump:"Jump to step",b_reset:"Reset flow",q_jump:"Jump channel {ch} to step {st} of the flow RB last started? (not yet run on the real cabinet)",q_reset:"Reset flow on channel {ch}: reload three REST steps under a new id, then Reset to step 1 without auto-continue? (not yet run on the real cabinet)",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load three 60 s REST steps then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
   h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",h_trend:"V trend",
   s_Charge:"Charge",s_Discharge:"Discharge",s_Shelve:"Rest",s_Rest:"Rest",s_Protect:"Protect",s_Pause:"Pause",s_Stop:"Stop",s_Complete:"Complete",s_ErrRestart:"Err/Restart",s_InQueue:"In queue",s_Disconnect:"Disconnect"}
  /* + thêm ngôn ngữ khác tại đây: sao chép khối "en", đổi _name + dịch giá trị. */
@@ -386,19 +391,20 @@ async function tick(){let s=await (await fetch('/api/state')).json();
 function spark(arr){if(!arr||arr.length<2)return'<span class=k>—</span>';let w=90,h=24,mn=Math.min(...arr),mx=Math.max(...arr),rg=mx-mn||1;
  let pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-(v-mn)/rg*(h-2)-1).toFixed(1)}`).join(' ');
  return `<svg width=${w} height=${h} style=vertical-align:middle><polyline fill=none stroke=#5fd38a stroke-width=1.5 points="${pts}"/></svg>`;}
-let busy=false,demo=true;
+let busy=false,demo=true,jst={};
 function buildCtl(){if(demo){ctl.innerHTML='';return;}let h=`<div class=k>${t('ctl')}</div>`;
- for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button data-op=hold data-ch=${c}>${t('b_hold')}</button><button data-op=resume data-ch=${c}>${t('b_resume')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
- ctl.innerHTML=h;ctl.querySelectorAll('button').forEach(b=>{b.disabled=busy;b.onclick=()=>doOp(b.dataset.op,b.dataset.ch);});}
+ for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button data-op=hold data-ch=${c}>${t('b_hold')}</button><button data-op=resume data-ch=${c}>${t('b_resume')}</button><button data-op=jump data-ch=${c}>${t('b_jump')}</button><input type=number min=1 max=99 value=${jst[c]||2} data-j=${c} style="width:44px;margin-left:4px;background:#121923;color:#dce3ea;border:1px solid #2a3340;border-radius:4px;padding:3px"><button data-op=reset data-ch=${c}>${t('b_reset')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
+ ctl.innerHTML=h;ctl.querySelectorAll('button').forEach(b=>{b.disabled=busy;b.onclick=()=>doOp(b.dataset.op,b.dataset.ch);});
+ ctl.querySelectorAll('input').forEach(i=>i.oninput=()=>{jst[i.dataset.j]=i.value;});}
 let pend=null;
 function doOp(op,c){if(busy)return;pend={op,c};   // xác nhận ngay trên trang (không dùng hộp thoại của trình duyệt)
- oplog.innerHTML='';let d=document.createElement('div');d.id='cf';d.textContent=t('q_'+op).replace('{ch}',c)+' ';
+ oplog.innerHTML='';let d=document.createElement('div');d.id='cf';d.textContent=t('q_'+op).replace('{ch}',c).replace('{st}',jst[c]||2)+' ';
  let y=document.createElement('button');y.textContent=t('yes');y.id='cfy';y.onclick=()=>{let p=pend;pend=null;if(p)runOp(p.op,p.c);};
  let n=document.createElement('button');n.textContent=t('no');n.onclick=()=>{pend=null;oplog.textContent='';};
  d.appendChild(y);d.appendChild(n);oplog.appendChild(d);}
 async function runOp(op,c){if(busy)return;
  busy=true;buildCtl();oplog.textContent=new Date().toLocaleTimeString()+' CH'+c+' '+op+': '+t('sending');
- try{let r=await fetch(`/api/op?op=${op}&ch=${c}`,{method:'POST',headers:{'X-RB-Cmd':'1'}});oplog.textContent=new Date().toLocaleTimeString()+' CH'+c+' '+op+'\n'+await r.text();}
+ try{let r=await fetch(`/api/op?op=${op}&ch=${c}&step=${jst[c]||2}`,{method:'POST',headers:{'X-RB-Cmd':'1'}});oplog.textContent=new Date().toLocaleTimeString()+' CH'+c+' '+op+'\n'+await r.text();}
  catch(e){oplog.textContent='lỗi: '+e;}
  busy=false;buildCtl();}
 buildLang();applyStatic();tick().then(buildCtl);setInterval(tick,1000);
