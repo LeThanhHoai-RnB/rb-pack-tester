@@ -188,6 +188,16 @@ public static class RigCharge
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
+        if (stage is "hv" or "charge")
+        {   // kiểm NGAY TRÊN GIẤY (không mở thiết bị): hồ sơ + DBC có đủ tên tín hiệu mà chuỗi HV cần không. Chỉ in khoá, không in tên tín hiệu.
+            var need = new (string key, string suffix, bool must)[] { ("HvSts", "HVOnOff_STS", true), ("SysSts", "Sys_STS", true), ("Hvil", "HVIL_STS", true), ("Insulation", "PackInsuRes", true), ("HvReq", "HVOnOff_REQ", true),
+                ("PackVoltage", "HVPackVol_MEAS", false), ("PackCurrent", "PackCur_MEAS", false), ("Soc", "SocActual_EST", false), ("AllowChgCurr", "AllowChgCurr", false) };
+            var miss = need.Where(n => prof.Name(dbc, n.key, n.suffix) is not { } nm || !dbc.Messages.Any(m => m.Sig(nm) != null)).ToList();
+            Console.WriteLine($"  tín hiệu BMS cần đọc/ghi: {need.Length - miss.Count}/{need.Length} tìm thấy trong DBC" + (miss.Count > 0 ? " · THIẾU: " + string.Join(", ", miss.Select(n => n.key + (n.must ? " (bắt buộc)" : ""))) : ""));
+            Console.WriteLine($"  rest-bus: {prof.Frames.Count} khung · CANET {(channel <= 2 ? "10.227.234.5" : "10.227.234.6")}:{(channel % 2 == 1 ? 4001 : 4003)} · dừng khi: BMS im > {lim.BmsSilentMs} ms, HV không còn ON, HVIL hở, quá dòng/áp, tủ báo lỗi, hết {lim.MaxSecs:F0}s, E-STOP, Ctrl+C");
+            if (miss.Any(n => n.must)) { Console.WriteLine("  -> thiếu tín hiệu bắt buộc: không chạy."); return 1; }
+            if (stage == "charge" && miss.Any(n => n.key is "Soc" or "PackCurrent")) Console.WriteLine("  !! thiếu SOC/dòng từ BMS: nấc charge sẽ không tự dừng theo SOC và không so được dòng BMS.");
+        }
         var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
             .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
