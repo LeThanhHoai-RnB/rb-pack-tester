@@ -1,0 +1,109 @@
+# RB Pack Tester — hiện trạng (07/12/2026)
+
+Tài liệu tóm tắt toàn bộ thông tin của phần mềm `rb-cabinet-host` (RB Pack Tester) tại thời điểm 07/12/2026.
+Chi tiết kỹ thuật từng phần: `README.md`, `RIG-CHECKLIST.md`, `TEST-REPORT.md`, `DRIVERS.md` cùng thư mục; kiến trúc tổng: `../HAOSEN-REPLACEMENT-ARCH.md`.
+
+> **Không có trong Git (cố ý):** giới hạn pack của khách hàng, mật khẩu, khoá SSH, dữ liệu chạy của trạm, tài liệu trao đổi nội bộ. Xem mục 8.
+
+## 1. Thiết bị
+
+| Hạng mục | Thông tin |
+|---|---|
+| Tủ sạc | **A9** (Sinexcel), 4 kênh: **A9-1, A9-2, A9-3, A9-4** |
+| Địa chỉ tủ | 192.168.1.20 — TCP 10001 (lệnh + LifeSync, một kết nối dùng chung), TCP 10004 (đọc gdb), UDP 10000 (realtime) |
+| PC trạm | Ethernet 2 = 192.168.1.50, nối riêng tới tủ |
+| CAN tới BMS | CANET 10.227.234.5 (A9-1: cổng 4001, A9-2: 4003) và 10.227.234.6 (A9-3: 4001, A9-4: 4003) — theo cấu hình trong phần mềm, chưa xác nhận trên dây thật của bộ rig |
+| I/O | PCI-1734 (32 DO), E-STOP là tiếp điểm khô qua TX–RX của COM5 |
+| Tín hiệu crash | nguồn Victor (SCPI, cổng 8010) |
+
+Trong lệnh dòng lệnh, số kênh 1…4 tương ứng A9-1…A9-4 (ví dụ `--rig-charge 1` = A9-1).
+
+## 2. Phần mềm làm được gì
+
+- **Giám sát**: đọc realtime 4 kênh (trạng thái, V, I, T, bước, cảnh báo DC/AC đã giải mã), đọc cửa sổ giới hạn kênh và lịch sử lỗi của tủ.
+- **Điều khiển tủ** (đã chạy trên tủ thật, A9-1, không pack, bước nghỉ): nạp quy trình (0x0211, 0x0202), Start (0x0301), Stop (0x0302), Xoá lỗi (0x0310), Tạm dừng / Tiếp tục, Nhảy bước (0x0305). Mọi lệnh ghi đều đi qua khoá E-STOP.
+- **Chuỗi có pack** (`--rig-charge … --stage hv | charge`): crash-PWM → BMS+ → KL15 → rest-bus → kiểm cách điện → rơ-le → yêu cầu HV → so OCV → sạc → dừng có trình tự. Đã kiểm offline; **chưa chạy với pack thật**.
+- **Console web 10 trang** (VI/EN, có đăng nhập, 3 vai trò Xem / Vận hành / Quản trị): Tổng quan, Kênh, Quy trình, Model pack, Lịch sử, Thiết bị, Nghiệm thu, Trạng thái phần mềm, Cài đặt, Tài khoản.
+- **Model pack**: mỗi model gắn một quy trình, một hoặc nhiều mẫu mã sản xuất (PN), tiêu chí Đạt/Không đạt và phải được quản trị duyệt trước khi chạy. Sửa quy trình sau khi duyệt thì phải duyệt lại.
+- **Báo cáo**: theo từng lần chạy và theo mã sản xuất, có đầu trang khách hàng / nhà cung cấp và ô ký.
+- **Sao lưu**: nút Sao lưu trong trang Cài đặt tạo file zip (không gồm tài khoản).
+
+## 3. Chạy phần mềm
+
+```bash
+# kiểm tra (không cần tủ)
+dotnet build -c Debug -o D:/rb-build-plain
+D:/rb-build-plain/rb-cabinet-host.exe --selftest          # phải ra == PASS ==
+
+# bản dùng trên trạm (có PCI-1734 + cổng COM)
+dotnet build -c Debug -p:RbDaqnavi=true -p:RbSerial=true -o D:/rb-build-rig
+
+# console nối tủ thật (cổng 8088, có đăng nhập)
+D:/rb-build-rig/rb-cabinet-host.exe --console D:/rb-console-data --live 192.168.1.20 --port 8088 --dash-port 8080
+
+# chuỗi có pack — KHÔNG có --go thì chỉ in kế hoạch, không mở thiết bị
+D:/rb-build-rig/rb-cabinet-host.exe --rig-charge 1 --stage charge --amps 5 --max-secs 60 --his D:/rb-console-data --barcode <mã quét>
+
+# kiểm offline cách giải mã tín hiệu BMS từ file khung CAN đã ghi (mỗi dòng: ms,idHex,dataHex)
+D:/rb-build-plain/rb-cabinet-host.exe --can-replay <file>
+```
+
+Lưu ý vận hành:
+- Trước mọi lệnh `--rig-*` hoặc `--live`: không được có tiến trình Haosen (HSBT / SystemPlatform) đang chạy.
+- Nấc `hv` / `charge` không chạy được khi console đang mở (hai bên tranh một kết nối 10001): tắt console trước.
+- Phải dừng console trước khi build lại bản rig (file dll bị khoá).
+
+## 4. Thư mục dữ liệu của trạm (ngoài Git)
+
+`D:\rb-console-data\`
+- `settings.json` — khách hàng, nhà cung cấp, nhà máy / dây chuyền / trạm, bắt buộc mã sản xuất, bắt buộc duyệt
+- `models.json` — model pack: mẫu mã, quy trình, tiêu chí, người duyệt
+- `flows\*.json` — quy trình test
+- `his\` — lịch sử lần chạy (mẫu đo, cảnh báo, kết quả, lý do)
+- `users.json`, `audit.csv` — tài khoản và nhật ký thao tác
+- `backup\` — các bản sao lưu zip
+
+Hồ sơ giới hạn pack: `D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\` (bảo mật, chỉ trên máy).
+Hồ sơ rest-bus / tên tín hiệu: `C:\RnB\rnbc-r059-hwtest\hwtest\profiles\`.
+
+## 5. Model đã nạp vào console
+
+| Model | Quy trình | Tiêu chí | Duyệt | Ghi chú |
+|---|---|---|---|---|
+| VF3 CKD | xả → sạc → nghỉ | SOC cuối, nhiệt độ | chưa | hồ sơ đã được VinFast xác nhận |
+| VF3 LC | xả → sạc → nghỉ | SOC cuối, áp pack, nhiệt độ | chưa | hồ sơ mô phỏng |
+| VF6 | sạc → nghỉ | chưa có | chưa | hồ sơ mô phỏng, VinFast ghi "tham khảo Phase 1" |
+| M-Green | chưa có | chưa có | chưa | hồ sơ thiếu dòng sạc và SOC đích |
+| THU-NGHI | 2 bước nghỉ | — | đã duyệt | model thử, không dòng |
+
+Mẫu mã sản xuất (PN) của từng model lấy theo email VinFast ngày 26–27/11/2026, lưu trong `models.json`; khớp theo tiền tố của mã quét.
+VF2 chưa có hồ sơ giới hạn nên chưa nạp.
+
+## 6. Đã kiểm chứng
+
+- Selftest: PASS (codec, quy trình, console, model, báo cáo, sao lưu, lịch sử, mẫu mã).
+- Tủ thật A9-1, không pack: Start / Stop / Xoá lỗi / Tạm dừng / Tiếp tục / Nhảy bước chạy từ console, tủ xác nhận từng lệnh.
+- Giải mã tín hiệu BMS: đối chiếu với một phiên test thật của trạm OP1 (gần 1 triệu khung, pack VF3): 9 tín hiệu (trạng thái HV, trạng thái hệ thống, HVIL, cách điện, áp, dòng, SOC, dòng cho phép sạc, nhiệt cell cao nhất) đọc đúng; dòng dương = sạc.
+- Tên cảnh báo DC: đối chiếu với bảng của phần mềm gốc (bit 4 pin thấp áp, bit 6 pin chưa nối, bit 17 khởi động thất bại, bit 58 DBC mất kết nối).
+
+## 7. Chưa xong
+
+- Chạy `hv` / `charge` với pack thật (dự kiến 08/12/2026), mỗi nấc cần người phụ trách duyệt trước khi gửi lệnh.
+- Nấc `charge` dòng lệnh mới chỉ sạc một bước tới SOC đích; chưa chạy quy trình 3 bước xả → sạc → nghỉ.
+- Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
+- Lệnh Reset quy trình (0x0306): chưa giải quyết.
+- Tiêu chí của VF6 và quy trình M-Green: chờ thông tin từ VinFast.
+- Giao diện vẫn ghi "Kênh 1…4", chưa đổi sang A9-1…A9-4.
+
+## 8. Quy tắc bắt buộc
+
+- Clean-room: không chép mã hay DBC của Sinexcel / Haosen / VinFast vào sản phẩm; tên tín hiệu và giới hạn đọc từ file hồ sơ lúc chạy.
+- Chỉ gửi lệnh ghi xuống tủ trên bộ rig có E-STOP; không bỏ qua E-STOP; không nạp firmware vào tủ hay BMS đang vận hành.
+- Giới hạn pack của khách hàng là bảo mật: chỉ lưu trên máy trạm, không đưa vào Git.
+- Mật khẩu, khoá SSH, chuỗi kết nối: không ghi vào tài liệu, báo cáo hay Git.
+- MongoDB TestDB của trạm: chỉ đọc.
+
+## 9. Nơi lưu
+
+- Git: `github.com/LeThanhHoai-RnB/rb-pack-tester`, nhánh `cabinet-host-p0` (mã nguồn + tài liệu này).
+- Google Drive: thư mục "RB Pack Tester" (bản đóng gói mã nguồn + tài liệu này).
