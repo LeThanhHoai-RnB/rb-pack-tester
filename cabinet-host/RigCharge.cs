@@ -41,7 +41,7 @@ public static class RigMonitor
         if (rtAgeMs > lim.RtSilentMs) return ($"mất realtime của tủ {rtAgeMs} ms", false);
         double iLim = lim.Amps * 1.1 + 2;
         if (!double.IsNaN(fb.PackCur) && Math.Abs(fb.PackCur) > iLim) return ($"dòng BMS đo {fb.PackCur:F1}A vượt {iLim:F1}A", false);
-        if (fb.AllowChg >= 0 && !double.IsNaN(fb.PackCur) && Math.Abs(fb.PackCur) > fb.AllowChg + 1) return ($"dòng {fb.PackCur:F1}A vượt mức BMS cho phép {fb.AllowChg:F1}A", false);
+        if (fb.AllowChg >= 0 && !double.IsNaN(fb.PackCur) && fb.PackCur > fb.AllowChg + 1)   /* chỉ dòng SẠC (dương): khung BMS thật cho thấy lúc xả mức cho phép sạc về 0 */ return ($"dòng {fb.PackCur:F1}A vượt mức BMS cho phép {fb.AllowChg:F1}A", false);
         if (rt == null) return null;
         if (Math.Abs(rt.I) > iLim) return ($"dòng tủ đo {rt.I:F1}A vượt {iLim:F1}A", false);
         if (!double.IsNaN(lim.VMax) && rt.V > lim.VMax) return ($"áp kênh {rt.V:F1}V vượt {lim.VMax:F1}V", false);
@@ -134,9 +134,10 @@ public sealed class RigHis
     }
     public void Sample(string phase, double v, double i, double soc, double temp = double.NaN)
     {
-        if (v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
+        bool run = phase == "Running";   // chỉ xét áp/nhiệt khi đang chạy: lúc BMS vừa thức, khung đầu mang giá trị khởi động (chưa phải số đo)
+        if (run && v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
         if (soc >= 0) _soc = soc;
-        if (!double.IsNaN(temp)) _tMax = Math.Max(_tMax, temp);
+        if (run && !double.IsNaN(temp)) _tMax = Math.Max(_tMax, temp);
         try { _s.AddSample(Id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0), T = double.IsNaN(temp) ? 0 : temp }); } catch { }
     }
     public (string result, string reasons) End(bool completed, bool userStop, string stopWhy)
@@ -166,6 +167,64 @@ public static class RigCharge
 {
     private static string? Arg(List<string> a, string k) { int i = a.IndexOf(k); return i >= 0 && i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : null; }
     private static double Num(List<string> a, string k, double d) => double.TryParse(Arg(a, k), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : d;
+
+    /// <summary>Kiểm OFFLINE: giải mã file khung CAN đã ghi (mỗi dòng "ms,idHex,dataHex") bằng đúng cách tra tín hiệu của nấc hv/charge.
+    /// Không mở thiết bị nào. In số khung và dải giá trị của từng tín hiệu để đối chiếu trước khi chạy pack thật.</summary>
+    public static int CanReplay(List<string> a)
+    {
+        string? file = Arg(a, "--can-replay"); if (file == null || !File.Exists(file)) { Console.WriteLine("dùng: --can-replay <file ms,idHex,dataHex> [--profile f] [--dbc f]"); return 1; }
+        RigProfile prof; Dbc dbc;
+        try { prof = RigProfile.Load(Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json"); dbc = Dbc.LoadFiles(Arg(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc"); }
+        catch (Exception ex) { Console.WriteLine($"LỖI đọc hồ sơ/DBC: {ex.Message}"); return 1; }
+        var keys = new (string key, string suffix)[] { ("HvSts", "HVOnOff_STS"), ("SysSts", "Sys_STS"), ("Hvil", "HVIL_STS"), ("Insulation", "PackInsuRes"), ("PackVoltage", "HVPackVol_MEAS"),
+            ("PackCurrent", "PackCur_MEAS"), ("Soc", "SocActual_EST"), ("AllowChgCurr", "AllowChgCurr"), ("CellTempMax", "MaxCellTemp") };
+        var want = new Dictionary<string, string>(); foreach (var (k, sfx) in keys) if (prof.Name(dbc, k, sfx) is { } nm) want[nm] = k;
+        var st = keys.ToDictionary(k => k.key, _ => (n: 0L, lo: double.MaxValue, hi: double.MinValue, first: double.NaN, last: double.NaN, notBms: false));
+        var run = keys.ToDictionary(k => k.key, _ => (n: 0L, lo: double.MaxValue, hi: double.MinValue));   // chỉ tính khi đang có dòng (|I| > 1 A)
+        long total = 0, bms = 0, lastMs = 0, tempWarm = -1; double lastI = 0, temp0 = double.NaN; double lastSoc = double.NaN, lastAllow = double.NaN;
+        var dir = new[] { (n: 0L, soc0: double.NaN, soc1: double.NaN, aLo: double.MaxValue, aHi: double.MinValue, over: 0L), (n: 0L, soc0: double.NaN, soc1: double.NaN, aLo: double.MaxValue, aHi: double.MinValue, over: 0L) }; var ids = new HashSet<uint>();   // dir[0] dòng dương, dir[1] dòng âm
+        foreach (var line in File.ReadLines(file))
+        {
+            var f = line.Split(','); if (f.Length < 3 || !long.TryParse(f[0], out long ms)) continue;
+            uint id; byte[] data; try { id = Convert.ToUInt32(f[1], 16); data = Convert.FromHexString(f[2]); } catch { continue; }
+            total++; lastMs = ms; var m = dbc.ById(id); if (m == null) continue;
+            bool isBms = m.Transmitter.Contains("BMS", StringComparison.OrdinalIgnoreCase); if (isBms) { bms++; ids.Add(id); }
+            foreach (var s in m.Signals)
+            {
+                if (!want.TryGetValue(s.Name, out var k)) continue;
+                var x = st[k]; if (!isBms) { x.notBms = true; st[k] = x; continue; }
+                double v; try { v = SignalCodec.UnpackPhys(s, data); } catch { continue; }
+                if (x.n == 0) x.first = v; x.n++; x.last = v; x.lo = Math.Min(x.lo, v); x.hi = Math.Max(x.hi, v); st[k] = x;
+                if (k == "Soc") lastSoc = v; if (k == "AllowChgCurr") lastAllow = v;
+                if (k == "PackCurrent")
+                {
+                    lastI = v;
+                    if (Math.Abs(v) > 1 && !double.IsNaN(lastSoc))
+                    {
+                        ref var d = ref dir[v > 0 ? 0 : 1]; if (d.n == 0) d.soc0 = lastSoc; d.n++; d.soc1 = lastSoc;
+                        if (!double.IsNaN(lastAllow)) { d.aLo = Math.Min(d.aLo, lastAllow); d.aHi = Math.Max(d.aHi, lastAllow); if (Math.Abs(v) > lastAllow + 1) d.over++; }
+                    }
+                }
+                if (k == "CellTempMax") { if (double.IsNaN(temp0)) temp0 = v; else if (tempWarm < 0 && v != temp0) tempWarm = ms; }
+                if (Math.Abs(lastI) > 1) { var r = run[k]; r.n++; r.lo = Math.Min(r.lo, v); r.hi = Math.Max(r.hi, v); run[k] = r; }
+            }
+        }
+        Console.WriteLine($"[can-replay] {total} khung trong {lastMs / 1000.0:F0} s · {bms} khung từ BMS · {ids.Count} ID BMS khác nhau");
+        int bad = 0; var inv = System.Globalization.CultureInfo.InvariantCulture;
+        foreach (var (k, _) in keys)
+        {
+            var x = st[k]; bool named = want.ContainsValue(k);
+            string msg = !named ? "KHÔNG có tên tín hiệu trong hồ sơ/DBC" : x.n == 0 ? (x.notBms ? "có khung nhưng DBC ghi nút phát KHÔNG phải BMS -> nấc hv/charge sẽ bỏ qua" : "KHÔNG thấy khung nào mang tín hiệu này")
+                : string.Format(inv, "{0} mẫu · đầu {1:0.##} · cuối {2:0.##} · thấp nhất {3:0.##} · cao nhất {4:0.##}", x.n, x.first, x.last, x.lo, x.hi);
+            if (!named || x.n == 0) bad++;
+            if (run[k].n > 0) msg += string.Format(inv, " · khi có dòng: {0:0.##}…{1:0.##}", run[k].lo, run[k].hi);
+            Console.WriteLine($"  {k,-13} {msg}");
+        }
+        for (int q = 0; q < 2; q++) if (dir[q].n > 0) Console.WriteLine(string.Format(inv, "  dòng {0}: {1} mẫu · SOC {2:0.#} -> {3:0.#} ({4}) · mức BMS cho phép sạc {5:0.#}…{6:0.#} · số mẫu |I| > cho phép + 1: {7}", q == 0 ? "DƯƠNG" : "ÂM", dir[q].n, dir[q].soc0, dir[q].soc1, dir[q].soc1 > dir[q].soc0 ? "SẠC" : dir[q].soc1 < dir[q].soc0 ? "XẢ" : "SOC không đổi", dir[q].aLo, dir[q].aHi, dir[q].over));
+        if (!double.IsNaN(temp0)) Console.WriteLine(string.Format(inv, "  nhiệt độ: giá trị đầu {0:0.#} giữ tới t = {1} (giá trị khởi động của BMS, chưa phải số đo)", temp0, tempWarm < 0 ? "hết file" : (tempWarm / 1000.0).ToString("0.0", inv) + " s"));
+        Console.WriteLine(bad == 0 ? "  -> cả 9 tín hiệu đọc được từ khung thật." : $"  -> {bad} tín hiệu KHÔNG đọc được.");
+        return bad == 0 ? 0 : 2;
+    }
 
     public static int Run(List<string> a)
     {

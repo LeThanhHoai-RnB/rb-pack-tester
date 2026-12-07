@@ -1077,7 +1077,7 @@ static int SelfTest(bool verbose = false)
                 var h2 = RigHis.Open(rd, 1, "charge", "M1", "PN2")!; h2.Sample("Running", 350, 5, 20); var e2 = h2.End(false, false, "BMS im");
                 var h3 = RigHis.Open(rd, 1, "charge", "KHONG-CO", "PN3")!; h3.Sample("Running", 350, 5, 31); var e3 = h3.End(true, false, "");
                 var h4 = RigHis.Open(rd, 1, "hv", "M1", "PN4")!; var e4 = h4.End(true, true, "");
-                var h5 = RigHis.Open(rd, 1, "charge", "MT", "PN5")!; h5.Sample("Running", 350, 5, 31, 30); var e5 = h5.End(true, false, "");
+                var h5 = RigHis.Open(rd, 1, "charge", "MT", "PN5")!; h5.Sample("WaitHv", 0, 0, 0, 40); h5.Sample("Running", 350, 5, 31, 30); var e5 = h5.End(true, false, "");
                 var h6 = RigHis.Open(rd, 1, "charge", "MT", "PN6")!; h6.Sample("Running", 350, 5, 31, 36); var e6 = h6.End(true, false, "");
                 var h7 = RigHis.Open(rd, 1, "charge", "MT", "PN7")!; h7.Sample("Running", 350, 5, 31); var e7 = h7.End(true, false, "");
                 CHK(e5.result == "Pass" && e6.result == "Fail" && e7.result == "Fail" && e7.reasons.Contains("nhiệt") && RigHis.ModelOf(rd, "PNB-001") == "M1" && RigHis.ModelOf(rd, "XXX") == "", "RigHis: xét nhiệt độ BMS + tự nhận model theo mã sản xuất");
@@ -2136,6 +2136,7 @@ if (a.Contains("--rig-io"))
     return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
 }
 if (a.Contains("--rig-charge")) return RigCharge.Run(a);
+if (a.Contains("--can-replay")) return RigCharge.CanReplay(a);
 if (a.Contains("--rig-wake-can"))
 {
     int i = a.IndexOf("--rig-wake-can");
