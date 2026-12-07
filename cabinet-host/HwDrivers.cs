@@ -207,9 +207,10 @@ public sealed class VictorCrashSignal : ICrashSignal, IDisposable
             for (int k = 1; k <= 3; k++)
             {
                 var r = _v.Query($"OUTPut{_src}?").Trim();
-                if (r is "1" or "ON" or "on") return true;
+                var clean = new string(r.Where(ch => ch < 128 && char.IsLetterOrDigit(ch)).ToArray());   // 07/12/2026: Victor có lúc trả 'çON' (dính một byte rác phía trước)
+                if (clean is "1" or "ON" or "on") { if (clean != r) Console.WriteLine($"    [victor] OUTPut{_src}? trả lời '{r}' (có byte rác, đọc là ON)"); return true; }
                 Console.WriteLine($"    [victor] OUTPut{_src}? lần {k} trả lời '{r}'");
-                if (r is "0" or "OFF" or "off") return false;
+                if (clean is "0" or "OFF" or "off") return false;
                 System.Threading.Thread.Sleep(150);
             }
             return false;
