@@ -113,7 +113,7 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | startstop | hv | charge"); return 1; }
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
@@ -148,7 +148,10 @@ public static class RigCharge
         if (L.InsulationMinKohm is double ik) cfg.InsulationMinKohm = ik;
         if (stage != "hv")
         {
-            if (Arg(a, "--flow") is { } fp) cfg.Steps = TestFlow.Load(fp).Steps;
+            if (stage == "startstop")   // chỉ một bước NGHỈ: tủ không xuất dòng, không xuất áp
+                cfg.Steps = new() { new TestStep { Name = "REST", Mode = StepMode.Rest,
+                    Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = CutoffAction.Stop } } } };
+            else if (Arg(a, "--flow") is { } fp) cfg.Steps = TestFlow.Load(fp).Steps;
             else cfg.Steps = new() { new TestStep { Name = "CC", Mode = StepMode.CC, Current = stage == "charge" ? amps : Math.Min(1, maxA > 0 ? maxA : 1),
                 Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = lim.MaxSecs > 0 ? lim.MaxSecs : 600, Action = CutoffAction.Stop } } } };
             if (cfg.Steps.Any(s => Math.Abs(s.Current) > maxA && maxA > 0)) { Console.WriteLine($"Quy trình có bước vượt trần dòng của hồ sơ ({maxA} A) -> không chạy."); return 1; }
@@ -162,6 +165,7 @@ public static class RigCharge
         Console.WriteLine(stage switch
         {
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
+            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
@@ -170,14 +174,14 @@ public static class RigCharge
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
 #if RB_DAQNAVI && RB_SERIAL
-        return RunHw(channel, stage, ip, prof, dbc, cfg, lim, adv, add, Arg(a, "--victor"), a.Contains("--no-crash"));
+        return RunHw(channel, stage, ip, prof, dbc, cfg, lim, adv, add, Arg(a, "--victor"), a.Contains("--no-crash"), (long)Num(a, "--hold", 10) * 1000);
 #else
         Console.WriteLine("  cần build -p:RbDaqnavi=true -p:RbSerial=true"); return 1;
 #endif
     }
 
 #if RB_DAQNAVI && RB_SERIAL
-    private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash)
+    private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash, long holdMs = 10000)
     {
         using var estop = new SerialEstop();
         var guard = new SafetyGuard(estop);
@@ -228,6 +232,51 @@ public static class RigCharge
                 Console.WriteLine(rt != null ? $"  sau khi nạp: {rt.StatusName} V={rt.V:F2} I={rt.I:F2} DC=0x{rt.DcAlarm:X} step={rt.StepId}/{rt.StepNum}" : "");
                 Console.WriteLine("  KẾT QUẢ nấc cmd: tủ NHẬN 0x0211 và 0x0202.");
                 return 0;
+            }
+
+            if (stage == "startstop")
+            {
+                var gw = new GuardedWriter(writer, guard);
+                string his = Guid.NewGuid().ToString();
+                string Rt() => rt != null ? $"{rt.StatusName} V={rt.V:F2} I={rt.I:F3} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} step={rt.StepId}/{rt.StepNum} event={rt.EventLog}" : "(không có realtime)";
+                SxAck? SendWait(ushort cmd, byte[] payload, long tmo)
+                {
+                    byte sn = gw.Send(cmd, payload); long ts = Now(); SxAck? ack = null;
+                    Console.WriteLine($"  -> 0x{cmd:X4} sn={sn} ({payload.Length} B)");
+                    while (ack == null && Now() - ts < tmo && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll(cmd, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
+                    Console.WriteLine(ack == null ? $"  <- KHÔNG trả lời sau {(Now() - ts) / 1000}s" : $"  <- 0x{cmd:X4} {ack} sau {Now() - ts} ms");
+                    return ack;
+                }
+                void Watch(long ms, string tag)
+                {
+                    long te = Now(); string last = "";
+                    while (Now() - te < ms && guard.WriteAllowed())
+                    {
+                        Cabinet(); string cur = Rt();
+                        if (cur != last) { Console.WriteLine($"  [{tag} +{(Now() - te) / 1000.0:F1}s] {cur}"); last = cur; }
+                        if (rt != null && (Math.Abs(rt.I) > 1 || rt.V > 60)) { Console.WriteLine($"  !! đầu ra có điện bất ngờ (V={rt.V:F1} I={rt.I:F2}) -> Stop ngay"); return; }
+                        System.Threading.Thread.Sleep(100);
+                    }
+                }
+                if (SendWait((ushort)SxCmd.SetAdvStepInfo, adv, cfg.AckTimeoutMs) is not { Ok: true }) return 3;
+                if (SendWait((ushort)SxCmd.AddStep, add, cfg.AckTimeoutMs) is not { Ok: true }) return 3;
+                bool stopped = false;
+                Console.CancelKeyPress += (_, e) => { e.Cancel = true; holdMs = 0; };
+                try
+                {
+                    var st = SendWait((ushort)SxCmd.FileStart, SxWrite.FileStart(cfg.StepGuid, 1, his, (short)channel), cfg.StartAckTimeoutMs);
+                    Console.WriteLine(st is { Ok: true } ? "  tủ NHẬN Start." : "  tủ KHÔNG nhận Start (vẫn gửi Stop để chắc chắn).");
+                    Watch(holdMs, "sau Start");
+                }
+                finally
+                {
+                    var sp = SendWait((ushort)SxCmd.Stop, SxWrite.FileStop((short)channel), cfg.AckTimeoutMs);
+                    stopped = sp is { Ok: true };
+                    Console.WriteLine(stopped ? "  tủ NHẬN Stop." : "  !! tủ KHÔNG xác nhận Stop -> kiểm tủ, dùng E-STOP nếu cần.");
+                    Watch(8000, "sau Stop");
+                }
+                Console.WriteLine($"  KẾT QUẢ nấc startstop: cuối cùng {Rt()}");
+                return stopped ? 0 : 3;
             }
 
             // ---- nấc hv / charge ----
