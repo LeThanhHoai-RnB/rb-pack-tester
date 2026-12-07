@@ -115,13 +115,16 @@ public static class SxFrame
     }
 }
 
-/// <summary>DC alarm bitmask -> tên sự kiện (mã = 117 + bit). Từ A9-controller-feature-map §5.</summary>
+/// <summary>DC alarm bitmask -> tên sự kiện. Kiểm chéo 07/12/2026 với cách phần mềm gốc hiện chữ: bit i ứng với mục thứ i+2 của bảng tên DC
+/// (bit 58 = mục 60 "DBC离线" — khớp đo thật không pack). Theo đó bit 4 = pin thấp áp, bit 6 = pin chưa nối, bit 17 = start failed
+/// (hai mục sau trước đây ghi nhầm ở bit 8 và bit 19). Bit chưa có tên hiện "bit N"; con số "mã 117+bit" là quy ước riêng của RB, không có trong mã gốc.</summary>
 public static class DcAlarm
 {
     private static readonly Dictionary<int, string> Names = new()
     {
-        [8]  = "电池未接入 (pin chưa nối)",
-        [19] = "启动失败 (start failed)",
+        [4]  = "电池欠压 (pin thấp áp)",
+        [6]  = "电池未接入 (pin chưa nối)",
+        [17] = "启动失败 (start failed)",
         [51] = "工步启动超时 (E52 step-start overtime)",
         [55] = "干接点断开 (drycontact open)",
         [56] = "EPO",

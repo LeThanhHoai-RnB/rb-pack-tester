@@ -17,6 +17,7 @@ public sealed class RunRecord
     public string StartIso { get; set; } = "";
     public string EndIso { get; set; } = "";
     public string Result { get; set; } = "running";
+    public string Source { get; set; } = "";      // "live" = tủ thật, "sim" = mô phỏng PC, rỗng = bản ghi cũ
 }
 
 public struct SampleRecord { public string TimeIso; public int StepIndex; public string StepName; public double V, I, T, Soc, CapacityAh; }

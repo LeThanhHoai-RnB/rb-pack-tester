@@ -34,6 +34,7 @@ static int SelfTest(bool verbose = false)
     long mask = (1L << 51) | (1L << 60);
     var names = DcAlarm.Decode(mask).ToList();
     CHK(names.Any(n => n.Contains("E52")) && names.Any(n => n.Contains("mất nguồn")), "DcAlarm decode bit51+bit60");
+    CHK(DcAlarm.Name(4).Contains("thấp áp") && DcAlarm.Name(58).Contains("DBC") && DcAlarm.Name(6).Contains("chưa nối"), "DcAlarm bit4/bit6/bit58 theo quy tắc bit i -> mục i+2");
 
     // 6. Ghép mảnh + dispatch (PORT parse-rt.ps1): frame = EF×8 | len | ver sn num idx | payload
     byte[] Frame(byte ver, byte sn, byte num, byte idx, byte[] pl) {
@@ -1054,6 +1055,14 @@ static int SelfTest(bool verbose = false)
         CHK(conSv.status == 200 && rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: lưu + liệt kê flow");
         CHK(rbCon.Handle("GET", "/api/run.csv", "?id=" + conCh.RunId, "").ctype.StartsWith("text/csv"), "Console: tải CSV của run");
         CHK(conRd.body.Contains("\"kpi\"") && conRd.body.Contains("\"steps\""), "Console: chi tiết run có KPI + tóm tắt bước");
+        // Cài đặt + model + báo cáo theo mã sản xuất
+        CHK(rbCon.Handle("POST", "/api/settings", null, "{\"Customer\":{\"Name\":\"KH thử\"},\"Vendor\":{\"Name\":\"NCC thử\"},\"Station\":\"ST-1\"}").status == 200
+            && rbCon.Handle("GET", "/api/settings", null, "").body.Contains("KH th"), "Console: lưu + đọc cài đặt");
+        CHK(rbCon.Handle("POST", "/api/models", null, "{\"name\":\"M-A\",\"pnPattern\":\"PN1*\",\"flow\":\"t1\"}").status == 200
+            && rbCon.Handle("POST", "/api/models", null, "{\"name\":\"M-B\",\"flow\":\"khong-co\"}").status == 404
+            && rbCon.Handle("GET", "/api/models", null, "").body.Contains("M-A"), "Console: lưu model, từ chối quy trình không tồn tại");
+        CHK(rbCon.Handle("GET", "/api/report", "?barcode=khong-co-ma-nay", "").body.Contains("\"runs\":[]") && rbCon.Handle("GET", "/api/report", "", "").status == 400, "Console: báo cáo theo mã sản xuất (rỗng / thiếu mã)");
+        CHK(rbCon.Handle("POST", "/api/models/delete", "?name=M-A", "").status == 200 && rbCon.Handle("POST", "/api/models/delete", "?name=M-A", "").status == 404, "Console: xoá model");
         CHK(rbCon.Handle("POST", "/api/flow/delete", "?name=t1", "").status == 200 && !rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: xoá flow");
         CHK(rbCon.Handle("GET", "/api/devices", null, "").body.Contains("unchecked"), "Console: GET /api/devices KHÔNG tự dò thiết bị");
         CHK(rbCon.Handle("GET", "/api/status", null, "").body.Contains("NoteEn"), "Console: bảng trạng thái có bản EN");

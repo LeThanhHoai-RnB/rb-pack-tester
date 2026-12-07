@@ -1,4 +1,4 @@
-// ConsoleHtml.cs — Trang đơn (SPA) của console RB: đăng nhập + điều hướng + 8 trang, song ngữ VI/EN. CLEAN-ROOM Red-Blue.
+// ConsoleHtml.cs — Trang đơn (SPA) của console RB: đăng nhập + điều hướng + 10 trang, song ngữ VI/EN. CLEAN-ROOM Red-Blue.
 namespace RbCabinetHost;
 
 public static class ConsoleHtml
@@ -40,6 +40,7 @@ pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;paddi
 .login{max-width:380px;margin:9vh auto 0} .login label{display:block;margin:0 0 10px;color:var(--mut)} .login input{display:block;width:100%;margin-top:3px}
 #usr{padding:8px 8px 4px;border-top:1px solid var(--line);font-size:13px} #usr b{display:block;overflow:hidden;text-overflow:ellipsis}
 .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:0 0 14px} .kpis .card{padding:9px 12px} .kpis .big{font-size:18px;white-space:nowrap} .kpis small{display:block;color:var(--mut)}
+.fl{display:block;color:var(--mut);margin:0 0 8px} .fl input{display:block;width:100%;margin-top:3px} .rhead{margin:0 0 14px} .signs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;text-align:center} .signs div{border-top:1px solid var(--line);padding-top:6px;color:var(--mut)}
 h3.sec{margin:20px 0 8px;font-size:15px} td.num,th.num{text-align:right;font-variant-numeric:tabular-nums} a.lnk{color:#7fb0ff;cursor:pointer;text-decoration:underline}
 @media print{nav,.noprint{display:none!important} body{background:#fff;color:#000;display:block} main{padding:0} .card,pre,svg{background:#fff!important;border-color:#bbb!important} .mut,.sub,th,.kv span:nth-child(odd),.kpis small{color:#444!important}}
 @media(max-width:820px){body{flex-direction:column}nav{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
@@ -63,9 +64,9 @@ const L={vi:{_n:"Tiếng Việt",sub:"trạm test pack A9",
  flow_t:"Soạn quy trình test",flow_s:"Bước, setpoint và điều kiện cắt. Mỗi dòng cắt: Loại ≥/≤ giá trị Hành động (Next / Stop / JumpTo n).",
  his_t:"Lịch sử chạy",his_s:"Bấm một dòng để xem đồ thị, bất thường và báo cáo.",dev_t:"Thiết bị",dev_s:"Kiểm kết nối chỉ-đọc (thử TCP, truy vấn *IDN?). Không mở card DO, không phát CAN.",
  wiz_t:"Nghiệm thu trạm",wiz_s:"Danh mục bring-up trên rig. Self-test ở đây chạy trên thiết bị giả lập.",stat_t:"Trạng thái phần mềm",stat_s:"Mức kiểm chứng của từng phần.",
- ch:"Kênh",status:"Trạng thái",step:"Bước",flow:"Quy trình",model:"Model",barcode:"Mã vạch",run:"Chạy mô phỏng",stop:"Dừng",def:"(mặc định: CC 52 A tới SOC 31 % → nghỉ)",
+ ch:"Kênh",status:"Trạng thái",step:"Bước",flow:"Quy trình",model:"Model",barcode:"Mã sản xuất",run:"Chạy mô phỏng",stop:"Dừng",def:"(mặc định: CC 52 A tới SOC 31 % → nghỉ)",
  elapsed:"Thời gian (mô phỏng)",viewres:"Xem kết quả →",stepOf:"Bước",newflow:"Mới",delflow:"Xoá quy trình",dup:"nhân đôi",unit:"Đơn vị",cutErr:"Dòng cắt sai ở bước",confirmFlowDel:"Xoá quy trình đã lưu",
- filter:"Lọc theo model, quy trình, mã vạch…",all:"Tất cả",shown:"đang hiện",dl:"Tải CSV",print:"In phiếu",info:"Thông tin lần chạy",runid:"Mã lần chạy",started:"Bắt đầu",ended:"Kết thúc",steps:"Theo từng bước",avgI:"Dòng TB (A)",tmax:"T max (°C)",cap:"Dung lượng (Ah)",legend:"Vạch dọc = chuyển bước. Mỗi đường tự co theo khoảng giá trị của nó.",
+ filter:"Lọc theo model, quy trình, mã sản xuất…",all:"Tất cả",shown:"đang hiện",dl:"Tải CSV",print:"In phiếu",info:"Thông tin lần chạy",runid:"Mã lần chạy",started:"Bắt đầu",ended:"Kết thúc",steps:"Theo từng bước",avgI:"Dòng TB (A)",tmax:"T max (°C)",cap:"Dung lượng (Ah)",legend:"Vạch dọc = chuyển bước. Mỗi đường tự co theo khoảng giá trị của nó.",
  probe:"Kiểm kết nối",probeWarn:"Chỉ kiểm khi KHÔNG có phiên phần cứng (--rig-*) đang chạy: mở TCP tới CANET có thể chiếm kết nối của phiên đó. Tiếp tục?",devHint:"Console không tự kiểm khi mở trang. Bấm nút để kiểm; kết quả giữ tới lần kiểm sau.",never:"chưa kiểm lần nào",
  dr_canet12:"CAN tới BMS kênh 1–2",dr_canet34:"CAN tới BMS kênh 3–4",dr_crash:"tín hiệu crash (4,17 Hz)",dr_cab:"tủ nguồn HV + realtime",dr_estop:"dừng khẩn (echo TX-RX)",dr_th:"nhiệt ẩm môi trường",dr_do:"relay C1/R1/BMS+/KL15",
  dn_unchecked:"chưa kiểm",dn_ports:"{a}",dn_idn:"{a}",dn_noidn:"không đáp *IDN?",dn_cab_ok:"nối được cổng lệnh",dn_cab_fail:"không nối được (tủ tắt hoặc rớt cáp Ethernet 2)",dn_com_estop:"có cổng {a} — trạng thái nút đọc bằng --estop-check",dn_com_ok:"có cổng {a}",dn_com_missing:"không thấy {a}",dn_no_serial:"bản build này không có hỗ trợ serial",dn_do_skip:"không kiểm ở đây: mở card sẽ ghi DO. Dùng --rig-io.",
@@ -79,11 +80,16 @@ const L={vi:{_n:"Tiếng Việt",sub:"trạm test pack A9",
  w5:"Chuỗi Start",w5d:"Cách điện → xả R1 → nạp C1 → HV On → nạp recipe → khởi động.",w6:"Chốt điểm đối chiếu driver",w6d:"Khung CANET, lệnh khởi động, tham số bước, cắt SOC, bảng thanh ghi DWST5.",
  liveBanner:"TRỰC TIẾP — tủ {ip}. Lệnh đi qua E-STOP, chỉ nhận từ máy này. Chạy được: quy trình chỉ gồm bước NGHỈ (không xuất dòng/áp); quy trình có sạc/xả bị từ chối.",live_t:"Tủ thật",sim_t:"Mô phỏng trên PC",pauseAfter:"tạm dừng ngay sau Start",alarm:"Cảnh báo",limit:"Giới hạn tủ",conn_ok:"đang nối",conn_no:"MẤT KẾT NỐI",rt:"realtime",
  b_start:"Start (bước nghỉ)",b_hold:"Tạm dừng",b_resume:"Tiếp tục",b_jump:"Nhảy bước",b_stop:"Stop",b_clear:"Xoá lỗi",yes:"Xác nhận",no:"Huỷ",sending:"đang gửi…",oplog:"Nhật ký lệnh gần nhất",
- q_start:"Start kênh {ch} với quy trình «{fl}»: nạp bước rồi Start, không tự Stop. Tiếp tục?",defLive:"(mặc định: 3 bước nghỉ × 60 s)",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",q_jump:"Nhảy kênh {ch} tới bước {st}? (chỉ khi quy trình đang chạy/tạm dừng)",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",
+ q_start:"Start kênh {ch} · model «{md}» · mã «{bc}» · quy trình «{fl}»: nạp bước rồi Start, không tự Stop. Tiếp tục?",defLive:"(mặc định: 3 bước nghỉ × 60 s)",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",q_jump:"Nhảy kênh {ch} tới bước {st}? (chỉ khi quy trình đang chạy/tạm dừng)",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",
  ls_Charge:"Sạc",ls_Discharge:"Xả",ls_Shelve:"Nghỉ",ls_Protect:"Bảo vệ",ls_Pause:"Tạm dừng",ls_Stop:"Dừng",ls_Complete:"Hoàn tất",ls_ErrRestart:"Lỗi/khởi động lại",ls_InQueue:"Hàng đợi",ls_Disconnect:"Mất kết nối",
  cab_t:"Tủ nguồn (đọc trực tiếp)",cab_read:"Đọc từ tủ",cab_hint:"Bấm để đọc module và lịch sử cảnh báo qua cổng chỉ-đọc 10004.",fw:"Phiên bản firmware",dcmod:"Module DC",acmod:"Module AC",comm:"Truyền thông",work:"Trạng thái",vbus:"V bus",vbat:"V pin",vport:"V cổng",curA:"Dòng (A)",temp:"T (°C)",
  ws_0:"sẵn sàng",ws_15:"đang khởi động",ws_m2:"tắt",c_ok:"tốt",c_bad:"lỗi",hist:"Lịch sử cảnh báo của tủ (40 bản ghi mới nhất)",h_who:"Nguồn",h_code:"Mã A / B",h_from:"Từ",h_to:"Đến",h_open:"còn hiệu lực",clockNote:"Giờ trong bảng là đồng hồ của tủ (đang ở năm 2000, trạm không đồng bộ giờ).",
- e_live_off:"Chưa nối tủ thật.",e_bad_op:"Thao tác không hỗ trợ.",liveRun:"Lần chạy thật trên tủ được ghi vào Lịch sử (model «tủ thật»).",
+ e_live_off:"Chưa nối tủ thật.",e_bad_op:"Thao tác không hỗ trợ.",liveRun:"Lần chạy thật trên tủ được ghi vào Lịch sử kèm model và mã sản xuất.",
+ m_mdl:"Model pack",m_set:"Cài đặt",set_t:"Cài đặt trạm",set_s:"Thông tin khách hàng, nhà cung cấp và trạm — in ở đầu mọi báo cáo.",cust:"Khách hàng",vend:"Nhà cung cấp thiết bị",f_name:"Tên công ty",f_addr:"Địa chỉ",f_phone:"Điện thoại",f_email:"Email",f_web:"Website",f_contact:"Người liên hệ",
+ stn:"Trạm",f_plant:"Nhà máy",f_line:"Dây chuyền",f_station:"Tên trạm",reqBc:"Bắt buộc nhập mã sản xuất (mã vạch) trước khi Start trên tủ thật",sw:"Phần mềm",ver:"Phiên bản",datadir:"Thư mục dữ liệu",needAdm:"Chỉ tài khoản Quản trị sửa được.",
+ mdl_t:"Model pack",mdl_s:"Mỗi model gắn một quy trình test và một mẫu mã sản xuất. Thêm pack mới: soạn quy trình ở trang Quy trình, rồi thêm model ở đây.",pn:"Mẫu mã sản xuất",pnHint:"khớp đúng, hoặc tiền tố kết thúc bằng * (ví dụ ABC123*)",addmdl:"Thêm / sửa model",nomdl:"Chưa có model nào.",edit:"sửa",confirmMdlDel:"Xoá model",toFlow:"Soạn quy trình mới →",noflowSel:"(chưa gắn quy trình)",
+ pnrep:"Báo cáo theo mã sản xuất",pnrep_t:"BÁO CÁO TEST PACK",run_t:"PHIẾU KẾT QUẢ LẦN CHẠY",prodno:"Mã sản xuất",verdict:"Kết luận",runsOf:"Các lần chạy",norun:"Không có lần chạy nào với mã này.",printed:"In lúc",detail2:"chi tiết",sign_op:"Người vận hành",sign_qc:"Kiểm tra / QC",sign_cu:"Đại diện khách hàng",lastRule:"Kết luận lấy theo lần chạy đã kết thúc gần nhất.",autoMdl:"— tự nhận theo mã —",src:"Nguồn",src_live:"tủ thật",src_sim:"mô phỏng",
+ e_need_barcode:"Cần nhập mã sản xuất (mã vạch) trước khi Start.",e_no_model:"Không có model này.",e_bad_model:"Tên model không hợp lệ.",
  lv_hw:"Đã chạy trên phần cứng",lv_sim:"Mới mô phỏng / selftest",lv_wait:"Chờ đặc tả hoặc thiết bị",lv_todo:"Chưa làm",area:"Mảng",item:"Hạng mục",level:"Mức",err:"Lỗi"},
 en:{_n:"English",sub:"A9 pack test station",
  m_over:"Overview",m_chan:"Channels",m_flow:"Test flows",m_his:"History",m_dev:"Devices",m_wiz:"Commissioning",m_stat:"Software status",m_acc:"Account",
@@ -116,15 +122,20 @@ en:{_n:"English",sub:"A9 pack test station",
  w5:"Start sequence",w5d:"Insulation → R1 discharge → C1 precharge → HV On → load recipe → start.",w6:"Confirm driver reference points",w6d:"CANET frame, start command, step parameters, SOC cutoff, DWST5 register map.",
  liveBanner:"LIVE — cabinet {ip}. Commands go through E-STOP and are accepted from this PC only. Runnable: flows made of REST steps only (no current/voltage output); flows with charge/discharge are refused.",live_t:"Real cabinet",sim_t:"PC simulation",pauseAfter:"pause right after Start",alarm:"Alarms",limit:"Cabinet limits",conn_ok:"connected",conn_no:"DISCONNECTED",rt:"realtime",
  b_start:"Start (rest steps)",b_hold:"Pause",b_resume:"Continue",b_jump:"Jump to step",b_stop:"Stop",b_clear:"Clear fault",yes:"Confirm",no:"Cancel",sending:"sending…",oplog:"Latest command log",
- q_start:"Start channel {ch} with flow «{fl}»: load steps then Start, no automatic Stop. Continue?",defLive:"(default: 3 rest steps × 60 s)",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",q_jump:"Jump channel {ch} to step {st}? (only while the flow is running/paused)",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",
+ q_start:"Start channel {ch} · model «{md}» · number «{bc}» · flow «{fl}»: load steps then Start, no automatic Stop. Continue?",defLive:"(default: 3 rest steps × 60 s)",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",q_jump:"Jump channel {ch} to step {st}? (only while the flow is running/paused)",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",
  ls_Charge:"Charge",ls_Discharge:"Discharge",ls_Shelve:"Rest",ls_Protect:"Protect",ls_Pause:"Paused",ls_Stop:"Stopped",ls_Complete:"Complete",ls_ErrRestart:"Error/restart",ls_InQueue:"Queued",ls_Disconnect:"Disconnected",
  cab_t:"Power cabinet (live read)",cab_read:"Read from cabinet",cab_hint:"Press to read modules and the alarm history over the read-only port 10004.",fw:"Firmware versions",dcmod:"DC modules",acmod:"AC modules",comm:"Comms",work:"State",vbus:"Bus V",vbat:"Battery V",vport:"Port V",curA:"Current (A)",temp:"T (°C)",
  ws_0:"ready",ws_15:"starting",ws_m2:"off",c_ok:"ok",c_bad:"fault",hist:"Cabinet alarm history (latest 40 records)",h_who:"Source",h_code:"Code A / B",h_from:"From",h_to:"To",h_open:"still active",clockNote:"Times are the cabinet's own clock (currently in year 2000; this station does not sync time).",
- e_live_off:"Real cabinet not connected.",e_bad_op:"Unsupported operation.",liveRun:"Real runs on the cabinet are recorded in History (model «tủ thật»).",
+ e_live_off:"Real cabinet not connected.",e_bad_op:"Unsupported operation.",liveRun:"Real runs on the cabinet are recorded in History with model and production number.",
+ m_mdl:"Pack models",m_set:"Settings",set_t:"Station settings",set_s:"Customer, supplier and station details — printed at the top of every report.",cust:"Customer",vend:"Equipment supplier",f_name:"Company name",f_addr:"Address",f_phone:"Phone",f_email:"Email",f_web:"Website",f_contact:"Contact person",
+ stn:"Station",f_plant:"Plant",f_line:"Line",f_station:"Station name",reqBc:"Require a production number (barcode) before Start on the real cabinet",sw:"Software",ver:"Version",datadir:"Data folder",needAdm:"Only an Admin account can edit.",
+ mdl_t:"Pack models",mdl_s:"Each model has one test flow and one production-number pattern. New pack: write its flow on the Test flows page, then add the model here.",pn:"Production-number pattern",pnHint:"exact match, or a prefix ending in * (e.g. ABC123*)",addmdl:"Add / edit model",nomdl:"No models yet.",edit:"edit",confirmMdlDel:"Delete model",toFlow:"Write a new flow →",noflowSel:"(no flow assigned)",
+ pnrep:"Report by production number",pnrep_t:"PACK TEST REPORT",run_t:"RUN RESULT SHEET",prodno:"Production number",verdict:"Verdict",runsOf:"Runs",norun:"No runs with this number.",printed:"Printed",detail2:"details",sign_op:"Operator",sign_qc:"Inspection / QC",sign_cu:"Customer representative",lastRule:"The verdict is that of the latest finished run.",autoMdl:"— detect from number —",src:"Source",src_live:"real cabinet",src_sim:"simulation",
+ e_need_barcode:"Enter the production number (barcode) before Start.",e_no_model:"No such model.",e_bad_model:"Invalid model name.",
  lv_hw:"Run on real hardware",lv_sim:"Simulation / self-test only",lv_wait:"Waiting for spec or device",lv_todo:"Not done",area:"Area",item:"Item",level:"Level",err:"Error"}};
 let lang=new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||'vi'; if(!L[lang])lang='vi';
 const t=k=>(L[lang][k]??L.vi[k]??k), $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const PAGES=['over','chan','flow','his','dev','wiz','stat','acc']; let page=(location.hash||'#over').slice(1); if(!PAGES.includes(page))page='over';
+const PAGES=['over','chan','flow','mdl','his','dev','wiz','stat','set','acc']; let page=(location.hash||'#over').slice(1); if(!PAGES.includes(page))page='over';
 let tok=null;try{tok=sessionStorage.getItem('rbtok')}catch(e){} const setTok=v=>{tok=v;try{v?sessionStorage.setItem('rbtok',v):sessionStorage.removeItem('rbtok')}catch(e){}};
 let me={auth:false,user:'local',role:'Admin'},authed=false; const RANK={Viewer:0,Operator:1,Admin:2}, can=r=>(RANK[me.role]??-1)>=RANK[r];
 const em=c=>L[lang]['e_'+c]??L.vi['e_'+c]??String(c);
@@ -157,11 +168,51 @@ function gate(){clearInterval(timer);timer=null;const su=me.setup;
 async function boot(){clearInterval(timer);timer=null;try{const r=await raw('/api/me');me=await r.json()}catch(e){$('#main').innerHTML=`<p class=bad>${t('err')}: ${esc(e.message)}</p>`;return}
  authed=!me.auth||!!me.user;nav();authed?render():gate()}
 function head(k){return `<h1>${t(k+'_t')}</h1><p class=sub>${t(k+'_s')}</p>`}
-function render(){clearInterval(timer);timer=null;({over:pOver,chan:pChan,flow:pFlow,his:pHis,dev:pDev,wiz:pWiz,stat:pStat,acc:pAcc})[page]()}
+function render(){clearInterval(timer);timer=null;({over:pOver,chan:pChan,flow:pFlow,mdl:pMdl,his:pHis,dev:pDev,wiz:pWiz,stat:pStat,set:pSet,acc:pAcc})[page]()}
 function spark(a,col,w=220,h=42){if(!a||a.length<2)return'';const mn=Math.min(...a),mx=Math.max(...a),rg=mx-mn||1;
  return `<svg viewBox="0 0 ${w} ${h}" width=100% height=${h} preserveAspectRatio=none><polyline fill=none stroke="${col}" stroke-width=1.6 points="${a.map((v,i)=>`${(i/(a.length-1)*w).toFixed(1)},${(h-2-(v-mn)/rg*(h-4)).toFixed(1)}`).join(' ')}"/></svg>`}
 const resTag=r=>{const k={pass:'Pass',fail:'Fail',stopped:'Stopped',running:'Running'}[String(r||'').toLowerCase()];return k?stTag(k):esc(r)};
 const stTag=s=>`<span class="tag ${s==='Running'?'run':s==='Pass'?'ok':s==='Fail'?'bad':s==='Stopped'?'warn':''}">${t('s_'+s)}</span>`;
+
+/* ── đầu phiếu: nhà cung cấp + khách hàng + trạm (lấy từ Cài đặt) ── */
+let SET=null;const setGet=async()=>{try{SET=await api('/api/settings')}catch(e){}return SET};
+const party=(p,k)=>p&&(p.Name||p.Address||p.Phone||p.Email)?`<div><small class=mut>${t(k)}</small><div><b>${esc(p.Name)}</b></div><div>${esc(p.Address)}</div><div class=mut>${[p.Contact,p.Phone,p.Email,p.Website].filter(Boolean).map(esc).join(' · ')}</div></div>`:'';
+const rhead=()=>{const s=SET&&SET.settings;if(!s)return'';const a=party(s.Vendor,'vend'),b=party(s.Customer,'cust'),c=[s.Plant,s.Line,s.Station].filter(Boolean).map(esc).join(' · ');
+ return a||b||c?`<div class="card rhead"><div class=two>${a||'<div></div>'}${b||'<div></div>'}</div>${c?`<div class=mut style="margin-top:6px">${t('stn')}: ${c}</div>`:''}</div>`:''};
+const signs=()=>`<div class=signs><div>${t('sign_op')}</div><div>${t('sign_qc')}</div><div>${t('sign_cu')}</div></div>`;
+
+/* ── Cài đặt ── */
+async function pSet(){const adm=can('Admin');await setGet();const s=(SET&&SET.settings)||{},dis=adm?'':'disabled';
+ const F=[['Name','f_name'],['Address','f_addr'],['Contact','f_contact'],['Phone','f_phone'],['Email','f_email'],['Website','f_web']];
+ const blk=(k,title)=>`<div class=card><h3>${t(title)}</h3>${F.map(([f,l])=>`<label class=fl>${t(l)}<input data-s="${k}.${f}" value="${esc((s[k]||{})[f]||'')}" ${dis}></label>`).join('')}</div>`;
+ $('#main').innerHTML=head('set')+(adm?'':`<p class=mut>${t('needAdm')}</p>`)+`<div class=two>${blk('Customer','cust')}${blk('Vendor','vend')}</div>
+  <div class=two style="margin-top:14px"><div class=card><h3>${t('stn')}</h3>${[['Plant','f_plant'],['Line','f_line'],['Station','f_station']].map(([f,l])=>`<label class=fl>${t(l)}<input data-s="${f}" value="${esc(s[f]||'')}" ${dis}></label>`).join('')}
+   <label><input type=checkbox id=rb ${s.RequireBarcode!==false?'checked':''} ${dis}> ${t('reqBc')}</label></div>
+  <div class=card><h3>${t('sw')}</h3><div class=kv><span>${t('ver')}</span><span>${esc(SET?SET.version:'—')}</span><span>${t('datadir')}</span><span>${esc(SET?SET.dataDir:'—')}</span></div></div></div>
+  <div class=row style="margin-top:14px"><button id=ss class=pri ${dis}>${t('save')}</button><span id=sm class=mut></span></div>`;
+ $('#ss').onclick=async()=>{const o={Customer:{},Vendor:{},RequireBarcode:$('#rb').checked};document.querySelectorAll('[data-s]').forEach(i=>{const k=i.dataset.s.split('.');if(k.length===2)o[k[0]][k[1]]=i.value;else o[k[0]]=i.value});
+  try{await post('/api/settings',o);$('#sm').className='ok';$('#sm').textContent=t('saved');await setGet()}catch(e){$('#sm').className='bad';$('#sm').textContent=e.message}}}
+
+/* ── Model pack ── */
+async function pMdl(){const adm=can('Admin');let flows=[],ms=[];try{flows=await api('/api/flows');ms=await api('/api/models')}catch(e){}
+ $('#main').innerHTML=head('mdl')+`<div class=tw><table id=mt></table></div>`+(adm?`<h3 class=sec>${t('addmdl')}</h3><div class=card><form id=mf><div class=row><input id=mn placeholder="${t('model')}" required size=16><input id=mp placeholder="${t('pn')}" title="${t('pnHint')}" size=20><select id=mfl style="width:auto"><option value="">${t('noflowSel')}</option>${flows.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div>
+  <div class=row><input id=mno placeholder="${t('note')}" style="flex:1;min-width:200px"><button class=pri>${t('save')}</button><a class=lnk onclick="go('flow')">${t('toFlow')}</a></div><div class=mut>${t('pn')}: ${t('pnHint')}</div><div id=mm class=mut></div></form></div>`:`<p class=mut>${t('needAdm')}</p>`)+`<div id=mcf class=banner hidden style="margin-top:12px"></div>`;
+ const draw=()=>{$('#mt').innerHTML=ms.length?`<tr><th>${t('model')}<th>${t('pn')}<th>${t('flow')}<th>${t('detail')}<th></tr>`+ms.map((m,i)=>`<tr><td><b>${esc(m.Name)}</b><td>${esc(m.PnPattern||'—')}<td>${m.Flow?esc(m.Flow):`<span class="tag warn">${t('noflowSel')}</span>`}<td class=mut>${esc(m.Note||'')}<td>${adm?`<button data-me=${i}>${t('edit')}</button> <button class=danger data-md=${i}>${t('del')}</button>`:''}</tr>`).join(''):`<tr><td class=mut>${t('nomdl')}</td></tr>`;
+  document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.me];$('#mn').value=m.Name;$('#mp').value=m.PnPattern||'';$('#mfl').value=m.Flow||'';$('#mno').value=m.Note||'';$('#mn').focus()});
+  document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.md],c=$('#mcf');c.hidden=false;c.innerHTML=`<div class=row style="margin:0"><span>${t('confirmMdlDel')} «${esc(m.Name)}»?</span><button class=pri id=my>${t('yes')}</button><button id=mx>${t('no')}</button></div>`;
+   $('#mx').onclick=()=>{c.hidden=true};$('#my').onclick=async()=>{c.hidden=true;try{await post('/api/models/delete?name='+encodeURIComponent(m.Name),'{}');ms=await api('/api/models');draw()}catch(e){alert(e.message)}}})};
+ draw();if(adm)$('#mf').onsubmit=async ev=>{ev.preventDefault();try{await post('/api/models',{name:$('#mn').value.trim(),pnPattern:$('#mp').value.trim(),flow:$('#mfl').value,note:$('#mno').value});ms=await api('/api/models');draw();$('#mf').reset();$('#mm').className='ok';$('#mm').textContent=t('saved')}catch(e){$('#mm').className='bad';$('#mm').textContent=e.message}}}
+
+/* ── Báo cáo theo mã sản xuất ── */
+async function pPn(bc){$('#main').innerHTML=`<div class="row noprint"><button id=bk>${t('back')}</button><button id=pr class=pri>${t('print')}</button></div><div id=rd class=mut>…</div>`;
+ $('#bk').onclick=()=>{hisSel=null;render()};$('#pr').onclick=()=>print();
+ try{const d=await api('/api/report?barcode='+encodeURIComponent(bc));SET=Object.assign(SET||{},{settings:d.settings});const ts=x=>esc((x||'—').replace('T',' ').slice(0,19));$('#rd').className='';
+  $('#rd').innerHTML=rhead()+`<h1>${t('pnrep_t')}</h1><p class=sub>${t('printed')}: ${esc(d.printed)}</p><div class=kpis><div class=card><small>${t('prodno')}</small><div class=big>${esc(d.barcode)}</div></div><div class=card><small>${t('model')}</small><div class=big>${esc(d.model||'—')}</div></div>
+   <div class=card><small>${t('verdict')}</small><div class=big>${d.verdict?resTag(d.verdict):'—'}</div></div><div class=card><small>${t('runsOf')}</small><div class=big>${d.runs.length}</div></div></div>
+  <h3 class=sec>${t('runsOf')}</h3><div class=tw><table><tr><th>#<th>${t('time')}<th>${t('ended')}<th>${t('ch')}<th>${t('model')}<th>${t('flow')}<th>${t('src')}<th>${t('res')}<th class=num>${t('samples')}<th class=noprint></tr>
+   ${d.runs.length?d.runs.map((x,i)=>`<tr><td>${i+1}<td>${ts(x.StartIso)}<td>${ts(x.EndIso)}<td>${x.Channel}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.Source?t('src_'+x.Source):'—'}<td>${resTag(x.Result)}<td class=num>${x.samples}<td class=noprint><a class=lnk data-rid="${esc(x.Id)}">${t('detail2')}</a></tr>`).join(''):`<tr><td colspan=10 class=mut>${t('norun')}</td></tr>`}</table></div>
+  <p class=mut>${t('lastRule')}</p>${signs()}`;
+  document.querySelectorAll('[data-rid]').forEach(a=>a.onclick=()=>{hisSel=a.dataset.rid;render()})}catch(e){$('#rd').textContent=t('err')+': '+e.message}}
 
 /* ── tủ thật (chỉ khi máy chủ chạy --live) ── */
 let LIVE={live:false};const liveGet=async()=>{try{LIVE=await api('/api/live')}catch(e){LIVE={live:false}}return LIVE};
@@ -183,17 +234,20 @@ async function pOver(){await liveGet();const lv=LIVE.live;$('#main').innerHTML=h
  try{const d=await api('/api/devices');$('#devsum').innerHTML=d.devices.map(x=>`<span class="tag ${x.check==='none'?'':x.ok?'ok':'bad'}">${esc(x.name)}: ${x.check==='none'?t('nocheck'):x.ok?t('reach'):t('unreach')}</span>`).join('')+` <span class=mut>${d.at?t('checked')+' '+d.at:t('never')}</span> <a class=lnk onclick="go('dev')">${t('m_dev')} →</a>`}catch(e){$('#devsum').textContent=t('err')+': '+e.message}}
 
 /* ── Kênh (mô phỏng) ── */
-async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){} const op=can('Operator');
+async function pChan(){let flows=[],models=[];try{flows=await api('/api/flows');models=await api('/api/models')}catch(e){} const op=can('Operator');
  await liveGet();const lv=LIVE.live;
  const ctl=n=>`<div class=row style="margin:8px 0 0"><select id=lf${n} title="${t('flow')}"><option value="">${t('defLive')}</option>${flows.map(f=>`<option>${esc(f)}</option>`).join('')}</select><label class=mut><input type=checkbox id=pa${n}> ${t('pauseAfter')}</label></div>
+  <div class=row style="margin:6px 0 0"><select id=lm${n} title="${t('model')}"><option value="">${t('model')} ${t('autoMdl')}</option>${models.map(m=>`<option>${esc(m.Name)}</option>`).join('')}</select><input id=lb${n} placeholder="${t('prodno')}" title="${t('prodno')}" style="flex:1;min-width:120px" maxlength=64></div>
   <div class=row style="margin:6px 0 0"><button class=pri data-lop=start data-ch=${n}>${t('b_start')}</button><button data-lop=hold data-ch=${n}>${t('b_hold')}</button><button data-lop=resume data-ch=${n}>${t('b_resume')}</button></div>
   <div class=row style="margin:6px 0 0"><button data-lop=jump data-ch=${n}>${t('b_jump')}</button><input type=number id=js${n} min=1 max=99 value=2 style="width:62px"><button class=danger data-lop=stop data-ch=${n}>${t('b_stop')}</button><button data-lop=clear data-ch=${n}>${t('b_clear')}</button></div>`;
  $('#main').innerHTML=(lv?`<h1>${t('m_chan')} — ${t('live_t')}</h1><p class=sub>${t('liveRun')}</p><div id=bn></div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid>${[1,2,3,4].map(n=>`<div class=card><div id=ld${n}></div>${ctl(n)}<details style="margin-top:10px"><summary class=mut>${t('sim_t')}</summary><div id=sm${n}></div></details></div>`).join('')}</div>
    <div id=cf class=banner hidden style="margin-top:12px"></div><div class=mut style="margin-top:12px">${t('oplog')}</div><pre id=oplog>—</pre>`:head('chan')+`<div class=banner>${t('simBanner')}</div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid id=cc></div>`);
  if(lv){const lock=d=>document.querySelectorAll('[data-lop]').forEach(b=>b.disabled=d||!op);lock(false);
-  const send=async(o,n)=>{const out=$('#oplog');out.textContent=t('sending');lock(true);try{const r=await post('/api/live/op',{channel:n,op:o,step:+($('#js'+n).value)||2,flow:o==='start'?$('#lf'+n).value:'',pauseAfter:o==='start'&&$('#pa'+n).checked});out.textContent=r.log}catch(e){out.textContent=t('err')+': '+e.message}lock(false)};
+  [1,2,3,4].forEach(n=>{const pick=()=>{const m=models.find(x=>x.Name===$('#lm'+n).value);if(m&&m.Flow&&flows.includes(m.Flow))$('#lf'+n).value=m.Flow};$('#lm'+n).onchange=pick;
+   $('#lb'+n).oninput=()=>{const v=$('#lb'+n).value.trim().toLowerCase(),m=models.find(x=>x.PnPattern&&(x.PnPattern.endsWith('*')?v.startsWith(x.PnPattern.slice(0,-1).toLowerCase()):v===x.PnPattern.toLowerCase()));if(m){$('#lm'+n).value=m.Name;pick()}}});
+  const send=async(o,n)=>{const out=$('#oplog');out.textContent=t('sending');lock(true);try{const r=await post('/api/live/op',{channel:n,op:o,step:+($('#js'+n).value)||2,flow:o==='start'?$('#lf'+n).value:'',pauseAfter:o==='start'&&$('#pa'+n).checked,model:o==='start'?$('#lm'+n).value:'',barcode:o==='start'?$('#lb'+n).value.trim():''});out.textContent=r.log}catch(e){out.textContent=t('err')+': '+e.message}lock(false)};
   document.querySelectorAll('[data-lop]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch,o=b.dataset.lop,c=$('#cf');c.hidden=false;
-   c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',n).replace('{st}',$('#js'+n).value).replace('{fl}',$('#lf'+n).value||t('defLive')))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
+   c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',n).replace('{st}',$('#js'+n).value).replace('{fl}',$('#lf'+n).value||t('defLive')).replace('{md}',$('#lm'+n).value||'—').replace('{bc}',$('#lb'+n).value.trim()||'—'))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
    $('#cn').onclick=()=>{c.hidden=true};$('#cy').onclick=()=>{c.hidden=true;send(o,n)}})}
  const ltick=async()=>{if(!lv)return;try{const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);chs(s).forEach(c=>{const e=$('#ld'+c.Ch);if(e)e.innerHTML=liveBody(c)})}catch(e){}};
  const draw=s=>{const cards=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return (lv?`<div style="margin:6px 0">${stTag(c.Status)}</div>`:`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>`)+`
@@ -202,10 +256,11 @@ async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){}
    <span>${t('step')}</span><span>${esc(c.Step)}${c.StepCount?` (${c.StepIdx}/${c.StepCount})`:''}</span><span>${t('elapsed')}</span><span>${hms(c.ElapsedS)} · ${c.Ah.toFixed(2)} Ah</span></div>
   ${spark(c.SocHist,'#7fb0ff',220,30)}
   <div class=row><select id=f${c.Ch} ${lock?'disabled':''}><option value="">${t('def')}</option>${flows.map(f=>`<option ${f===c.Flow?'selected':''}>${esc(f)}</option>`).join('')}</select></div>
-  <div class=row><input id=m${c.Ch} value="${esc(c.Model||'VF3 CKD')}" size=10 placeholder="${t('model')}" title="${t('model')}" ${lock?'disabled':''}><input id=b${c.Ch} value="${esc(c.BarCode||'')}" size=14 placeholder="${t('barcode')}" title="${t('barcode')}" ${lock?'disabled':''}></div>
+  <div class=row><input id=m${c.Ch} list=mdlist value="${esc(c.Model||(models[0]?models[0].Name:''))}" size=10 placeholder="${t('model')}" title="${t('model')}" ${lock?'disabled':''}><input id=b${c.Ch} value="${esc(c.BarCode||'')}" size=14 placeholder="${t('barcode')}" title="${t('barcode')}" ${lock?'disabled':''}></div>
   <div class=row><button class=pri data-run=${c.Ch} ${lock?'disabled':''}>${t('run')}</button><button class=danger data-stop=${c.Ch} ${run&&op?'':'disabled'}>${t('stop')}</button>
    ${!run&&c.RunId?`<a class=lnk data-res="${esc(c.RunId)}">${t('viewres')}</a>`:''}</div>
   <div class=mut>${esc(tn(c.Note))}</div>`+(lv?'':'</div>')});
+  if(!$('#mdlist')){const dl=document.createElement('datalist');dl.id='mdlist';dl.innerHTML=models.map(m=>`<option value="${esc(m.Name)}">`).join('');$('#main').appendChild(dl)}
   if(lv)s.channels.forEach((c,i)=>{const e=$('#sm'+c.Ch);if(e)e.innerHTML=cards[i]});else $('#cc').innerHTML=cards.join('');
   document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.run;try{await post('/api/sim/start',{channel:n,flow:$('#f'+n).value,model:$('#m'+n).value,barcode:$('#b'+n).value})}catch(e){alert(e.message)}force=true;tick()});
   document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=async()=>{try{await post('/api/sim/stop',{channel:+b.dataset.stop})}catch(e){alert(e.message)}force=true;tick()});
@@ -256,13 +311,15 @@ async function pFlow(){let names=[];try{names=await api('/api/flows')}catch(e){}
 
 /* ── Lịch sử ── */
 let hisSel=null,hisQ='',hisR='';
-async function pHis(){if(hisSel)return pRun(hisSel);$('#main').innerHTML=head('his')+`<div class=row><input id=hq value="${esc(hisQ)}" placeholder="${t('filter')}" style="flex:1;min-width:200px;max-width:420px">
-  <select id=hr><option value="">${t('all')}</option>${['Pass','Fail','Stopped','Running'].map(k=>`<option value="${k}" ${k===hisR?'selected':''}>${t('s_'+k)}</option>`).join('')}</select><span id=hc class=mut></span></div><div class=tw><table id=ht></table></div>`;
+async function pHis(){if(hisSel&&hisSel.startsWith('pn:'))return pPn(hisSel.slice(3));if(hisSel)return pRun(hisSel);$('#main').innerHTML=head('his')+`<div class=row><input id=hq value="${esc(hisQ)}" placeholder="${t('filter')}" style="flex:1;min-width:200px;max-width:420px">
+  <select id=hr><option value="">${t('all')}</option>${['Pass','Fail','Stopped','Running'].map(k=>`<option value="${k}" ${k===hisR?'selected':''}>${t('s_'+k)}</option>`).join('')}</select><button id=hp>${t('pnrep')}</button><span id=hc class=mut></span></div><div class=tw><table id=ht></table></div>`;
  try{const all=await api('/api/runs');const draw=()=>{hisQ=$('#hq').value;hisR=$('#hr').value;const q=hisQ.toLowerCase(),r=all.filter(x=>(!hisR||String(x.Result||'').toLowerCase()===hisR.toLowerCase())&&(!q||[x.Model,x.Flow,x.BarCode,x.Id].join(' ').toLowerCase().includes(q)));
   $('#hc').textContent=all.length?`${r.length}/${all.length} ${t('shown')}`:'';
   $('#ht').innerHTML=all.length?`<tr><th>${t('time')}<th>${t('ch')}<th>${t('model')}<th>${t('flow')}<th>${t('barcode')}<th>${t('res')}<th class=num>${t('samples')}</tr>`+
-  r.map(x=>`<tr class=click data-id="${esc(x.Id)}"><td>${esc((x.StartIso||'').replace('T',' ').slice(0,19))}<td>${x.Channel}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${esc(x.BarCode||'—')}<td>${resTag(x.Result)}<td class=num>${x.samples}</tr>`).join(''):`<tr><td class=mut>${t('none')}</td></tr>`;
-  document.querySelectorAll('#ht tr.click').forEach(tr=>tr.onclick=()=>{hisSel=tr.dataset.id;history.replaceState(null,'','#his:'+hisSel);render()})};
+  r.map(x=>`<tr class=click data-id="${esc(x.Id)}"><td>${esc((x.StartIso||'').replace('T',' ').slice(0,19))}<td>${x.Channel}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.BarCode?`<a class=lnk data-pn="${esc(x.BarCode)}">${esc(x.BarCode)}</a>`:'—'}<td>${resTag(x.Result)}<td class=num>${x.samples}</tr>`).join(''):`<tr><td class=mut>${t('none')}</td></tr>`;
+  document.querySelectorAll('#ht tr.click').forEach(tr=>tr.onclick=()=>{hisSel=tr.dataset.id;history.replaceState(null,'','#his:'+hisSel);render()});
+  document.querySelectorAll('[data-pn]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();hisSel='pn:'+a.dataset.pn;render()})};
+  $('#hp').onclick=()=>{const v=$('#hq').value.trim();if(!v){$('#hq').focus();return}const hit=all.find(x=>String(x.BarCode||'').toLowerCase()===v.toLowerCase());hisSel='pn:'+(hit?hit.BarCode:v);render()};
   $('#hq').oninput=draw;$('#hr').onchange=draw;draw()}catch(e){$('#ht').innerHTML=`<tr><td class=bad>${t('err')}: ${esc(e.message)}</td></tr>`}}
 function chart(pts){if(!pts||pts.length<2)return'';const w=760,h=220,pad=8,X=i=>pad+i/(pts.length-1)*(w-2*pad),ser=(k,c)=>{const a=pts.map(p=>p[k]),mn=Math.min(...a),mx=Math.max(...a),rg=mx-mn||1;
   return `<polyline fill=none stroke="${c}" stroke-width=1.6 points="${a.map((v,i)=>`${X(i).toFixed(1)},${(h-pad-(v-mn)/rg*(h-2*pad)).toFixed(1)}`).join(' ')}"/>`},
@@ -273,8 +330,8 @@ function chart(pts){if(!pts||pts.length<2)return'';const w=760,h=220,pad=8,X=i=>
 async function pRun(id){$('#main').innerHTML=`<div class="row noprint"><button id=bk>${t('back')}</button><button id=dl>${t('dl')}</button><button id=pr>${t('print')}</button><span id=rm class=bad></span></div><div id=rd class=mut>…</div>`;
  $('#bk').onclick=()=>{hisSel=null;history.replaceState(null,'','#his');render()};$('#pr').onclick=()=>print();
  $('#dl').onclick=async()=>{try{const r=await raw('/api/run.csv?id='+encodeURIComponent(id));if(!r.ok)throw new Error(em((await r.json()).error));const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download='run-'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){$('#rm').textContent=e.message}};
- try{const d=await api('/api/run?id='+encodeURIComponent(id)),r=d.run,k=d.kpi,f=(x,n=1)=>Number(x).toFixed(n),ts=x=>esc((x||'—').replace('T',' ').slice(0,19));$('#rd').className='';$('#rd').innerHTML=`<h1>${esc(r.Model)} · ${t('ch')} ${r.Channel} ${resTag(r.Result)}</h1>
-  <p class=sub>${esc(r.Flow)} · ${ts(r.StartIso)} · ${d.count} ${t('samples').toLowerCase()}</p>
+ try{await setGet();const d=await api('/api/run?id='+encodeURIComponent(id)),r=d.run,k=d.kpi,f=(x,n=1)=>Number(x).toFixed(n),ts=x=>esc((x||'—').replace('T',' ').slice(0,19));$('#rd').className='';$('#rd').innerHTML=rhead()+`<h1>${t('run_t')} — ${esc(r.Model)} · ${t('ch')} ${r.Channel} ${resTag(r.Result)}</h1>
+  <p class=sub>${t('prodno')}: <b>${esc(r.BarCode||'—')}</b> · ${esc(r.Flow)} · ${ts(r.StartIso)} · ${d.count} ${t('samples').toLowerCase()}${r.Source?' · '+t('src_'+r.Source):''}</p>
   ${k?`<div class=kpis><div class=card><small>SOC</small><div class=big>${f(k.socFrom)} → ${f(k.socTo)} %</div></div><div class=card><small>V</small><div class=big>${f(k.vMin)} … ${f(k.vMax)}</div></div>
    <div class=card><small>A</small><div class=big>${f(k.iMin)} … ${f(k.iMax)}</div></div><div class=card><small>${t('cap')}</small><div class=big>${f(k.ah,2)}</div></div><div class=card><small>${t('tmax')}</small><div class=big>${f(k.tMax)}</div></div></div>`:''}
   ${chart(d.points)}
@@ -283,7 +340,7 @@ async function pRun(id){$('#main').innerHTML=`<div class="row noprint"><button i
   <h3 class=sec>${t('anom')}</h3>${d.anomalies.length?'<ul>'+d.anomalies.map(a=>`<li class=bad>${esc(tn(a))}</li>`).join('')+'</ul>':`<p class=mut>${t('noanom')}</p>`}
   <h3 class=sec>${t('info')}</h3><div class=card><div class=kv><span>${t('runid')}</span><span>${esc(r.Id)}</span><span>${t('model')}</span><span>${esc(r.Model)}</span><span>${t('ch')}</span><span>${r.Channel}</span><span>${t('barcode')}</span><span>${esc(r.BarCode||'—')}</span>
    <span>${t('flow')}</span><span>${esc(r.Flow)}</span><span>${t('started')}</span><span>${ts(r.StartIso)}</span><span>${t('ended')}</span><span>${ts(r.EndIso)}</span><span>${t('res')}</span><span>${resTag(r.Result)}</span><span>${t('csv')}</span><span>${esc(d.csv)}</span></div></div>
-  <p class=mut>${t('simBanner')}</p>`}catch(e){$('#rd').textContent=t('err')+': '+e.message}}
+  ${r.Source==='live'||r.Model==='tủ thật'?'':`<p class=mut>${t('simBanner')}</p>`}${signs()}`}catch(e){$('#rd').textContent=t('err')+': '+e.message}}
 
 /* ── Thiết bị ── */
 const dnote=x=>(t('dn_'+x.nk)||'').replace('{a}',x.arg||'');
