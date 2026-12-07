@@ -104,6 +104,52 @@ public sealed class RigProfile
         => Sig.TryGetValue(key, out var n) ? n : dbc.Messages.SelectMany(m => m.Signals).FirstOrDefault(s => s.Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))?.Name;
 }
 
+/// <summary>Ghi một lần chạy nấc hv/charge (dòng lệnh, console đang tắt) vào Lịch sử của console: {thư mục console}/his.
+/// Đánh giá Đạt/Không đạt theo tiêu chí của model trong models.json (giá trị do người dùng nhập, không nằm trong mã).</summary>
+public sealed class RigHis
+{
+    private readonly FileHisStore _s; private readonly string _dir, _model; private readonly bool _judgeModel;
+    private double _vLo = double.MaxValue, _vHi = double.MinValue, _soc = -1;
+    public string Id { get; }
+    private RigHis(string dir, int ch, string stage, string model, string barcode)
+    {
+        _dir = dir; _model = model; _judgeModel = stage == "charge"; _s = new FileHisStore(Path.Combine(dir, "his"));
+        Id = _s.StartRun(new RunRecord { Model = model, Flow = "rig-" + stage, BarCode = barcode, Channel = ch, StartIso = DateTime.Now.ToString("o"), Source = "live" });
+    }
+    public static RigHis? Open(string? dir, int ch, string stage, string model, string barcode)
+    {
+        if (string.IsNullOrWhiteSpace(dir)) return null;
+        try { return new RigHis(dir, ch, stage, model, barcode); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
+    }
+    public void Sample(string phase, double v, double i, double soc)
+    {
+        if (v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
+        if (soc >= 0) _soc = soc;
+        try { _s.AddSample(Id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0) }); } catch { }
+    }
+    public (string result, string reasons) End(bool completed, bool userStop, string stopWhy)
+    {
+        string result, reasons;
+        if (userStop) { result = "Stopped"; reasons = "người vận hành dừng trước khi hoàn tất"; }
+        else
+        {
+            RbConsole.PackModel? pm = null;
+            if (_judgeModel && _model != "")
+                try { pm = System.Text.Json.JsonSerializer.Deserialize<List<RbConsole.PackModel>>(File.ReadAllText(Path.Combine(_dir, "models.json")), new System.Text.Json.JsonSerializerOptions { PropertyNameCaseInsensitive = true })?.FirstOrDefault(x => string.Equals(x.Name, _model, StringComparison.OrdinalIgnoreCase)); } catch { }
+            bool vKnown = _vHi > double.MinValue;
+            (result, reasons) = RbConsole.Judge(pm, completed, false, _soc >= 0, _soc, vKnown ? _vLo : double.MaxValue, vKnown ? _vHi : double.MinValue, double.MinValue);
+            var extra = new List<string>();
+            if (pm != null && !vKnown && (pm.PackVMin != null || pm.PackVMax != null)) extra.Add("chưa có điện áp pack để xét");
+            if (pm?.TempMax != null) extra.Add("chưa đọc nhiệt độ từ BMS để xét");
+            if (_judgeModel && _model != "" && pm == null) extra.Add("không tìm thấy model trong models.json");
+            if (extra.Count > 0) { reasons = result == "Pass" ? string.Join("; ", extra) : reasons + "; " + string.Join("; ", extra); result = "Fail"; }
+            if (!completed && stopWhy != "") reasons += " (" + stopWhy + ")";
+        }
+        try { var r = _s.GetRun(Id); if (r != null) { r.Reasons = reasons; _s.SaveRun(r); } _s.EndRun(Id, result, DateTime.Now.ToString("o")); } catch { }
+        return (result, reasons);
+    }
+}
+
 public static class RigCharge
 {
     private static string? Arg(List<string> a, string k) { int i = a.IndexOf(k); return i >= 0 && i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : null; }
@@ -115,6 +161,7 @@ public static class RigCharge
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
         if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "jump" or "reset" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | jump | reset | start | startstop | pause | hv | charge"); return 1; }
         _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
+        _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
         _noAutoStop = stage == "start"; if (_noAutoStop) stage = "startstop";   // nấc start = nạp + Start, KHÔNG tự Stop (chỉ chạy qua giao diện đang giữ kết nối)
         _pauseAfter = _noAutoStop && a.Contains("--pause-after");   // Start rồi Tạm dừng ngay, giữ ở Tạm dừng (để thử Nhảy bước/Reset)
@@ -201,6 +248,7 @@ public static class RigCharge
         var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
             .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
+        if (stage is "hv" or "charge") Console.WriteLine(_hisDir != null ? $"  ghi Lịch sử console: {_hisDir} · model \"{_hisModel}\" · mã sản xuất \"{_hisBar}\"" : "  KHÔNG ghi Lịch sử console (thêm --his <thư mục console> --model <tên> --barcode <mã> để ghi)");
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
         var via = ViaDashboard((int)Num(a, "--via-port", 8080), channel, stage, ip, cfg, adv, add, (long)Num(a, "--hold", 10) * 1000);
         if (via != null) return via.Value;
@@ -232,6 +280,7 @@ public static class RigCharge
         if (f.Steps[^1].Cutoffs[0].Action != CutoffAction.Stop) return "bước cuối phải có hành động Stop";
         return null;
     }
+    private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
     /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>
     private static string FlowFile(int ch) => Path.Combine(Path.GetTempPath(), $"rb-lastflow-ch{ch}.txt");
@@ -485,6 +534,7 @@ public static class RigCharge
                 });
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
+            var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
             string lastNote = ""; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
@@ -524,6 +574,7 @@ public static class RigCharge
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);
+                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc);
                         Console.WriteLine($"    BMS: Sys={fb.SysSts} HV={fb.HvSts} HVIL={(fb.HvilOk ? "kín" : "hở")} cách điện={fb.InsulationKohm:F0}kΩ V={fb.BmsVolt:F1} I={fb.PackCur:F1} SOC={fb.Soc:F1}% cho phép={fb.AllowChg:F1}A"
                             + (rt != null ? $" | tủ: {rt.StatusName} V={rt.V:F1} I={rt.I:F1} bước {rt.StepId}/{rt.StepNum} DC=0x{rt.DcAlarm:X}" : " | tủ: (chưa có realtime)"));
                     }
@@ -538,6 +589,7 @@ public static class RigCharge
             }
             foreach (var l in orch.CmdLog) Console.WriteLine(l);
             Console.WriteLine($"  KẾT QUẢ nấc {stage}: {orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why} ({(res.Value.done ? "đạt điều kiện kết thúc" : "DỪNG BẢO VỆ")})" : ""));
+            if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
             return orch.Phase == StartPhase.Stopped && res is { done: true } ? 0 : 4;
         }
         finally { cts.Cancel(); life?.Dispose(); }

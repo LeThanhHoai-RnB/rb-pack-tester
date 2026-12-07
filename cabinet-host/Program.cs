@@ -1066,6 +1066,18 @@ static int SelfTest(bool verbose = false)
             && rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"approved\""), "Console: duyệt quy trình của model");
         {
             var jm = new RbConsole.PackModel { SocEndMin = 28, SocEndMax = 33, PackVMax = 400, TempMax = 45 };
+            {   // lần chạy hv/charge bằng dòng lệnh ghi vào Lịch sử console
+                string rd = Path.Combine(Path.GetTempPath(), "rb-righis-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(rd);
+                File.WriteAllText(Path.Combine(rd, "models.json"), "[{\"Name\":\"M1\",\"SocEndMin\":29,\"SocEndMax\":33,\"PackVMax\":400}]");
+                var h1 = RigHis.Open(rd, 1, "charge", "M1", "PN1")!; h1.Sample("Running", 350, 5, 28); h1.Sample("Running", 352, 5, 31); var e1 = h1.End(true, false, "");
+                var h2 = RigHis.Open(rd, 1, "charge", "M1", "PN2")!; h2.Sample("Running", 350, 5, 20); var e2 = h2.End(false, false, "BMS im");
+                var h3 = RigHis.Open(rd, 1, "charge", "KHONG-CO", "PN3")!; h3.Sample("Running", 350, 5, 31); var e3 = h3.End(true, false, "");
+                var h4 = RigHis.Open(rd, 1, "hv", "M1", "PN4")!; var e4 = h4.End(true, true, "");
+                var runs = new FileHisStore(Path.Combine(rd, "his")).ListRuns();
+                CHK(e1.result == "Pass" && e2.result == "Fail" && e2.reasons.Contains("BMS im") && e3.result == "Fail" && e4.result == "Stopped" && RigHis.Open(null, 1, "hv", "", "") == null
+                    && runs.Count == 4 && runs.All(r => r.Source == "live" && r.EndIso != "") && runs.Any(r => r.BarCode == "PN1" && r.Result == "Pass" && r.Flow == "rig-charge"), "RigHis: lần chạy hv/charge ghi vào Lịch sử console + xét tiêu chí model");
+                try { Directory.Delete(rd, true); } catch { }
+            }
             CHK(RbConsole.Judge(jm, true, false, true, 30, 340, 350, 30).result == "Pass" && RbConsole.Judge(jm, true, false, true, 25, 340, 350, 30).result == "Fail"
                 && RbConsole.Judge(jm, true, false, false, 0, 340, 350, 30).result == "Fail" && RbConsole.Judge(jm, true, false, true, 30, 340, 401, 30).result == "Fail"
                 && RbConsole.Judge(null, true, true, true, 30, 0, 0, 0).result == "Fail" && RbConsole.Judge(null, true, false, false, 0, 0, 0, 0).result == "Pass", "Console: Đạt/Không đạt theo tiêu chí model");
