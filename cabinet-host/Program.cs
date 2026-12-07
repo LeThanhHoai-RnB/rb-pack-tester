@@ -257,6 +257,11 @@ static int SelfTest(bool verbose = false)
     CHK(p0op.Length == 4 && BitConverter.ToInt16(p0op, 0) == 1 && BitConverter.ToInt16(p0op, 2) == 2, "Pause/Continue/Complete/ClearFault layout [chNumber=1][ch=2] (như Haosen)");
     var p0go = SxWrite.Goto("G", 7, 2, 3);
     CHK(p0go.Length == 50 && p0go[0] == (byte)'G' && BitConverter.ToInt32(p0go, 40) == 7 && BitConverter.ToInt16(p0go, 44) == 2 && BitConverter.ToInt16(p0go, 48) == 3, "Jump(0x0305) layout [guid40][stepId][chNumber][chMap]");
+    var p0gs = SxWrite.GotoByStepId(3, 7, 1, 2);
+    CHK(p0gs.Length == 14 && BitConverter.ToInt32(p0gs, 0) == 3 && BitConverter.ToInt32(p0gs, 4) == 7 && BitConverter.ToInt16(p0gs, 8) == 2 && BitConverter.ToInt16(p0gs, 12) == 2, "0x030C nhảy theo stepId: 10 + 2N byte");
+    CHK(SxWrite.ClearVoiceLight(1).Length == 4 && SxReadable.IsWrite(0x0307) && SxReadable.IsWrite(0x0309) && SxReadable.IsWrite(0x030A) && SxReadable.IsWrite(0x030C), "0x030A 4 byte; 0x0307/0309/030A/030C là lệnh GHI (qua guard)");
+    var p0ak = new SxAck(65546, Array.Empty<(short, short)>());
+    CHK(p0ak.Code == 10 && p0ak.Meaning.Contains("DC") && new SxAck(27, Array.Empty<(short, short)>()).Meaning.Contains("mất điện") && SxRet.Name(999) == "chưa có tên", "mã trả về của tủ: 65546 -> mã 10, 27 -> mất điện (như gặp trên tủ 07/12)");
     var p0rs = SxWrite.ResetStep("G", 4, 9, "H", 1);
     CHK(p0rs.Length == 89 && BitConverter.ToInt32(p0rs, 40) == 4 && p0rs[44] == 9 && p0rs[45] == (byte)'H' && BitConverter.ToInt16(p0rs, 85) == 1 && BitConverter.ToInt16(p0rs, 87) == 1, "ResetStep(0x0306) layout [guid40][stepId][action][his40][chNumber][chMap]");
     { var ng = new ChannelControl(new GuardedWriter(new MockWriter(), p0g)); bool thr = false; try { ng.Jump(1, 2); } catch (InvalidOperationException) { thr = true; } CHK(thr, "Jump không có GUID quy trình -> từ chối, không gửi khung sai"); }

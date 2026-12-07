@@ -150,6 +150,21 @@ public static class SxWrite
         return p;
     }
 
+    //    0x030C nhảy bước theo stepId: [stepId hiện tại int][stepId đích int][chNumber short][chMap short×N] = 10 + 2N. CHƯA chạy trên tủ.
+    public static byte[] GotoByStepId(int currentStepId, int targetStepId, params short[] channels)
+    {
+        var p = new byte[10 + 2 * channels.Length];
+        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(0, 4), currentStepId);
+        BinaryPrimitives.WriteInt32LittleEndian(p.AsSpan(4, 4), targetStepId);
+        BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(8, 2), (short)channels.Length);
+        for (int i = 0; i < channels.Length; i++) BinaryPrimitives.WriteInt16LittleEndian(p.AsSpan(10 + i * 2, 2), channels[i]);
+        return p;
+    }
+
+    //    0x030A tắt còi/đèn báo: [clearCmd int]. Ý nghĩa giá trị clearCmd CHƯA BIẾT. CHƯA chạy trên tủ.
+    public static byte[] ClearVoiceLight(int clearCmd)
+    { var p = new byte[4]; BinaryPrimitives.WriteInt32LittleEndian(p, clearCmd); return p; }
+
     //    0x0306 ResetStep: [stepGuid byte[40]][stepId int][action byte][hisPath byte[40]][chNumber short][chMap short×N] = 87 + 2N
     //    Ý nghĩa các giá trị của `action` CHƯA BIẾT.
     public static byte[] ResetStep(string stepGuid, int stepId, byte action, string historyDb, params short[] channels)
@@ -299,10 +314,32 @@ public static class SxWrite
 /// <summary>Transport GHI tới tủ — mọi phát qua SafetyGuard. Mock cho test; thật = SxTcp 10001.</summary>
 /// <summary>Trả lời của tủ cho 1 lệnh GHI. Thân khung: [ver][sn][num][idx][cmd i16][retValue i32][n i16][n×{kênh i16, mã i16}].
 /// retValue 0 = nhận; khác 0 = từ chối (kèm danh sách kênh lỗi nếu có). Phần mềm gốc ghép trả lời theo cmd + sn.</summary>
+/// <summary>Tên mã trả về của tủ (số -> ý nghĩa, lời văn của RB). Nguồn: bảng mã lỗi phần mềm vận hành gốc;
+/// mã 10 và 27 đã gặp trên tủ thật 07/12/2026 đúng tình trạng (phần động lực chưa có điện).</summary>
+public static class SxRet
+{
+    private static readonly Dictionary<int, string> N = new()
+    {
+        [0] = "thành công", [1] = "thiết bị bận", [2] = "tham số ngoài dải", [3] = "sai chế độ điều khiển (tủ phải ở chế độ từ xa)",
+        [4] = "lỗi file bước", [5] = "lỗi điều khiển quy trình (dừng rồi mới start)", [6] = "lỗi ghép song song kênh", [7] = "lỗi bỏ ghép song song",
+        [8] = "kênh phụ chưa bật", [9] = "bộ đệm bộ điều khiển đầy", [10] = "lỗi truyền thông DC", [11] = "lỗi truyền thông AC",
+        [12] = "lỗi DC", [13] = "lỗi AC", [14] = "lỗi ghi FLASH", [15] = "sai số kênh", [16] = "sai loại hệ thống", [17] = "lỗi nội bộ",
+        [18] = "chức năng chưa hỗ trợ", [19] = "không có quyền", [20] = "gói dữ liệu không liên tục", [21] = "đặt xong, cần nối lại thiết bị",
+        [22] = "đặt thất bại", [23] = "kiểm file thất bại", [24] = "file DBC không khớp", [25] = "thiết bị không khớp", [26] = "file đã tồn tại",
+        [27] = "hệ thống đã mất điện", [28] = "tiếp điểm khô hở", [29] = "không có thẻ SD", [30] = "kênh phụ chưa ánh xạ",
+        [31] = "lỗi tiếp điểm khô", [32] = "có kênh chưa ở trạng thái chờ", [33] = "chưa tắt ghi lúc nghỉ", [34] = "chưa truyền xong lịch sử",
+        [35] = "lỗi gán biến",
+    };
+    public static string Name(int code) => N.TryGetValue(code, out var s) ? s : "chưa có tên";
+}
+
 public sealed record SxAck(int Ret, IReadOnlyList<(short Ch, short Err)> Errors)
 {
     public bool Ok => Ret == 0;
-    public override string ToString() => Ok ? "ret=0" : $"ret={Ret}" + (Errors.Count > 0 ? " [" + string.Join(", ", Errors.Select(e => $"kênh {e.Ch}: mã {e.Err}")) + "]" : "");
+    /// <summary>Mã lỗi của tủ = 16 bit thấp của Ret (07/12/2026: 0x0301 trả 65546 = mã 10; ý nghĩa 16 bit cao CHƯA BIẾT).</summary>
+    public int Code => Ret & 0xFFFF;
+    public string Meaning => SxRet.Name(Code);
+    public override string ToString() => Ok ? "ret=0" : $"ret={Ret} (mã {Code}: {Meaning})" + (Errors.Count > 0 ? " [" + string.Join(", ", Errors.Select(e => $"kênh {e.Ch}: mã {e.Err}")) + "]" : "");
 
     /// <summary>Bóc thân khung trả lời (phần giữa len và EE EE). false nếu quá ngắn.</summary>
     public static bool TryParse(ReadOnlySpan<byte> body, out ushort cmd, out byte sn, out SxAck ack)

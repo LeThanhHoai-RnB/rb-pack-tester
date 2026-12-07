@@ -31,6 +31,11 @@ public enum SxCmd : ushort
     Continue        = 0x0304, // 🚫 ghi (tiếp tục)
     Jump            = 0x0305, // 🚫 ghi (nhảy bước)
     ResetStep       = 0x0306, // 🚫 ghi (重置工艺 reset quy trình)
+    LoadStep        = 0x0307, // 🚫 ghi (nạp bước; cùng bố cục 0x0301) — CHƯA chạy trên tủ
+    QuickStart      = 0x0308, // 🚫 ghi (start nhanh; cùng bố cục 0x0301) — CHƯA chạy trên tủ
+    FileStartStep   = 0x0309, // 🚫 ghi (start theo file; cùng bố cục 0x0301) — CHƯA chạy trên tủ
+    ClearVoiceLight = 0x030A, // 🚫 ghi (tắt còi/đèn báo)
+    JumpByStepId    = 0x030C, // 🚫 ghi (nhảy bước theo stepId hiện tại -> đích)
     MarkComplete    = 0x030D, // 🚫 ghi (đánh dấu hoàn thành)
     ClearFault      = 0x0310, // 🚫 ghi (xoá lỗi)
     SetBarcode      = 0x0401, // 🚫 ghi (gán mã vạch pin cho kênh)
@@ -48,7 +53,7 @@ public static class SxReadable
         SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbDeviceCfg,
     };
     public static bool IsWrite(ushort cmd) =>
-        cmd is 0x0201 or 0x0211 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0308
+        cmd is 0x0201 or 0x0211 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0307 or 0x0308 or 0x0309 or 0x030A or 0x030B or 0x030C
             or 0x030D or 0x0310 or 0x0401 or 0x0105 or 0x0106 or 0x0108 or 0x050B
             or >= 0x3001 and <= 0x3002 or >= 0x3030 and <= 0x3033
             or 0x3105 or 0x3501 or 0x3502;
