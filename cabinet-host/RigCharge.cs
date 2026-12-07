@@ -349,6 +349,8 @@ public static class RigCharge
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
         if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "jump" or "reset" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | jump | reset | start | startstop | pause | hv | charge"); return 1; }
+        _dcIgnore = a.Contains("--allow-dbc-offline") ? 1L << 58 : 0;
+        if (_dcIgnore != 0) Console.WriteLine("  --allow-dbc-offline: cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
@@ -485,6 +487,7 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
+    private static long _dcIgnore;          // bit cảnh báo DC của tủ được người chạy chủ động cho qua (--allow-dbc-offline)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
     private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
@@ -797,7 +800,7 @@ public static class RigCharge
                     if (orch.Phase == StartPhase.Running)
                     {
                         pump.Tick(now);
-                        if (runAt < 0) { runAt = now; baseDc = rt?.DcAlarm ?? 0; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
+                        if (runAt < 0) { runAt = now; baseDc = (rt?.DcAlarm ?? 0) | _dcIgnore; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
                         res = userStop ? ("người vận hành bấm Ctrl+C", false)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
                         if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
