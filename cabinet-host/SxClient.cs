@@ -24,18 +24,32 @@ public sealed class SxTcp : IDisposable
     }
 
     /// <summary>Gửi 1 yêu cầu ĐỌC, chờ 1 khung đáp. Trả body (hoặc null nếu timeout/không khung).</summary>
-    public byte[]? Read(SxCmd cmd, int waitMs = 3000)
+    /// <summary>Đọc bảng theo danh sách id 1..count (module DC/AC, cửa sổ kênh).</summary>
+    public byte[]? ReadIds(SxCmd cmd, int count = 4, int waitMs = 3000)
+        => Read(cmd, waitMs, Enumerable.Range(1, count).Select(i => (short)i).ToArray());
+
+    public byte[]? Read(SxCmd cmd, int waitMs = 3000, params short[] ids)
     {
         if (_ns is null) return null;
-        var req = SxFrame.BuildRead((ushort)cmd, _sn++);
+        byte sn = _sn++;
+        var req = SxFrame.BuildRead((ushort)cmd, sn, ids);
         _ns.Write(req, 0, req.Length);
         var deadline = Environment.TickCount64 + waitMs;
-        var tmp = new byte[2048];
+        var tmp = new byte[8192];
+        List<byte>? whole = null;                      // đáp nhiều khung: [ver][sn][tổng số khung][thứ tự] — ghép phần dữ liệu
         while (Environment.TickCount64 < deadline)
         {
             // thử tách khung đã có trong buffer
             int consumed = SxFrame.TryParse(_rx.ToArray(), out var body, out var trlOk);
-            if (consumed > 0) { _rx.RemoveRange(0, consumed); return body; }
+            if (consumed > 0)
+            {
+                _rx.RemoveRange(0, consumed);
+                if (body.Length < 4 || body[1] != sn) continue;          // khung lạc của lần đọc trước -> bỏ
+                if (whole == null) { if (body[2] <= 1) return body; whole = new List<byte>(body); }
+                else whole.AddRange(body.AsSpan(4).ToArray());           // khung tiếp: chỉ có dữ liệu, không lặp cmd
+                if (body[3] >= body[2]) return whole.ToArray();
+                continue;
+            }
             if (consumed < 0) { _rx.RemoveAt(0); continue; } // lệch header -> trượt 1 byte
             // cần thêm byte
             try

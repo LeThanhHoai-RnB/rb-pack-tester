@@ -10,7 +10,8 @@ public enum SxCmd : ushort
 {
     // --- TCP 10001 ---
     LifeSync        = 0x0000, // nhịp 3s -> tủ đẩy realtime UDP 10000
-    TimeSync        = 0x0001,
+    TimeSync        = 0x0001, // 🚫 ghi (đổi đồng hồ tủ)
+    ReadMainChInfo  = 0x0804,
     ReadDeviceInfo  = 0x0801,
     ReadAcLevel     = 0x0806,
     // --- TCP 10004 (DevGdb, ĐỌC) ---
@@ -53,7 +54,7 @@ public static class SxReadable
         SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbDeviceCfg,
     };
     public static bool IsWrite(ushort cmd) =>
-        cmd is 0x0201 or 0x0211 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0307 or 0x0308 or 0x0309 or 0x030A or 0x030B or 0x030C
+        cmd is 0x0001 or 0x0002 or 0x0201 or 0x0211 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0307 or 0x0308 or 0x0309 or 0x030A or 0x030B or 0x030C
             or 0x030D or 0x0310 or 0x0401 or 0x0105 or 0x0106 or 0x0108 or 0x050B
             or >= 0x3001 and <= 0x3002 or >= 0x3030 and <= 0x3033
             or 0x3105 or 0x3501 or 0x3502;
@@ -74,11 +75,17 @@ public static class SxFrame
     public const int  HDR_N = 8, TRL_N = 2;
 
     /// <summary>Dựng khung YÊU CẦU ĐỌC cho 1 lệnh gdb/devinfo (chỉ-đọc).</summary>
-    public static byte[] BuildRead(ushort cmd, byte sn)
+    /// <summary>ids: danh sách module/kênh cần đọc (0x3011/0x3013/0x3014). Khung gốc đo được 28/11/2026:
+    /// [cmd][count i16][id i16 × count]. Không có danh sách → tủ trả 0 bản ghi (đo 07/12/2026).</summary>
+    public static byte[] BuildRead(ushort cmd, byte sn, params short[] ids)
     {
         if (SxReadable.IsWrite(cmd))
             throw new InvalidOperationException($"P0 chỉ-đọc: từ chối dựng khung GHI 0x{cmd:X4}");
-        byte[] body = { 0x00, sn, 0x01, 0x01, (byte)(cmd & 0xFF), (byte)(cmd >> 8), 0x00, 0x00 };
+        var body = new byte[8 + 2 * ids.Length];
+        body[0] = 0x00; body[1] = sn; body[2] = 0x01; body[3] = 0x01;
+        body[4] = (byte)(cmd & 0xFF); body[5] = (byte)(cmd >> 8);
+        body[6] = (byte)(ids.Length & 0xFF); body[7] = (byte)(ids.Length >> 8);
+        for (int k = 0; k < ids.Length; k++) { body[8 + 2 * k] = (byte)(ids[k] & 0xFF); body[9 + 2 * k] = (byte)(ids[k] >> 8); }
         var f = new byte[HDR_N + 2 + body.Length + TRL_N];
         int i = 0;
         for (int k = 0; k < HDR_N; k++) f[i++] = HDR;

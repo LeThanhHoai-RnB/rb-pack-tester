@@ -162,6 +162,18 @@ public static class SxWrite
     }
 
     //    0x030A tắt còi/đèn báo: [clearCmd int]. Ý nghĩa giá trị clearCmd CHƯA BIẾT. CHƯA chạy trên tủ.
+    /// <summary>0x0001 đặt giờ tủ: [f64 = mili-giây từ 1970-01-01 theo GIỜ ĐỊA PHƯƠNG]. Trạm này phần mềm gốc
+    /// KHÔNG gửi (cấu hình tắt) nên RB cũng không gửi mặc định — chỉ dựng sẵn gói.</summary>
+    public static byte[] TimeSync(DateTime local)
+    {
+        var p = new byte[8];
+        BinaryPrimitives.WriteDoubleLittleEndian(p, (local - new DateTime(1970, 1, 1)).TotalMilliseconds);
+        return p;
+    }
+
+    /// <summary>0x0804 đọc thông tin kênh chính: [chNum i16][kênh i16 × N] (cùng bố cục danh sách kênh).</summary>
+    public static byte[] ReadMainChannelInfo(params short[] channels) => FileStop(channels);
+
     public static byte[] ClearVoiceLight(int clearCmd)
     { var p = new byte[4]; BinaryPrimitives.WriteInt32LittleEndian(p, clearCmd); return p; }
 
@@ -328,7 +340,9 @@ public static class SxRet
         [22] = "đặt thất bại", [23] = "kiểm file thất bại", [24] = "file DBC không khớp", [25] = "thiết bị không khớp", [26] = "file đã tồn tại",
         [27] = "hệ thống đã mất điện", [28] = "tiếp điểm khô hở", [29] = "không có thẻ SD", [30] = "kênh phụ chưa ánh xạ",
         [31] = "lỗi tiếp điểm khô", [32] = "có kênh chưa ở trạng thái chờ", [33] = "chưa tắt ghi lúc nghỉ", [34] = "chưa truyền xong lịch sử",
-        [35] = "lỗi gán biến",
+        [35] = "lỗi gán biến", [36] = "đường dẫn + mã pin quá 248 ký tự", [37] = "lỗi ma trận", [38] = "sai tiếp điểm khô",
+        [39] = "lỗi bảo vệ tỉ lệ nạp", [40] = "lỗi tốc độ đổi dung lượng (vòng lặp mở rộng)", [41] = "lỗi tỉ lệ giữ dung lượng (vòng lặp mở rộng)",
+        [42] = "bo chuyển tiếp chưa bật truyền thẳng", [43] = "giao thức truyền thông không khớp",
     };
     public static string Name(int code) => N.TryGetValue(code, out var s) ? s : "chưa có tên";
 }
@@ -336,10 +350,12 @@ public static class SxRet
 public sealed record SxAck(int Ret, IReadOnlyList<(short Ch, short Err)> Errors)
 {
     public bool Ok => Ret == 0;
-    /// <summary>Mã lỗi của tủ = 16 bit thấp của Ret (07/12/2026: 0x0301 trả 65546 = mã 10; ý nghĩa 16 bit cao CHƯA BIẾT).</summary>
+    /// <summary>Mã lỗi của tủ = 16 bit thấp của Ret; 16 bit cao = mã phụ (phần mềm gốc hiển thị "tên-mã phụ").
+    /// Đo 07/12/2026: 0x0301 trả 65546 = mã 10 phụ 1; 65548 = mã 12 phụ 1. Ý nghĩa mã phụ phía tủ CHƯA BIẾT.</summary>
     public int Code => Ret & 0xFFFF;
+    public int Sub => (Ret >> 16) & 0xFFFF;
     public string Meaning => SxRet.Name(Code);
-    public override string ToString() => Ok ? "ret=0" : $"ret={Ret} (mã {Code}: {Meaning})" + (Errors.Count > 0 ? " [" + string.Join(", ", Errors.Select(e => $"kênh {e.Ch}: mã {e.Err}")) + "]" : "");
+    public override string ToString() => Ok ? "ret=0" : $"ret={Ret} (mã {Code}{(Sub != 0 ? "-" + Sub : "")}: {Meaning})" + (Errors.Count > 0 ? " [" + string.Join(", ", Errors.Select(e => $"kênh {e.Ch}: mã {e.Err}")) + "]" : "");
 
     /// <summary>Bóc thân khung trả lời (phần giữa len và EE EE). false nếu quá ngắn.</summary>
     public static bool TryParse(ReadOnlySpan<byte> body, out ushort cmd, out byte sn, out SxAck ack)

@@ -260,6 +260,16 @@ static int SelfTest(bool verbose = false)
     var p0gs = SxWrite.GotoByStepId(3, 7, 1, 2);
     CHK(p0gs.Length == 14 && BitConverter.ToInt32(p0gs, 0) == 3 && BitConverter.ToInt32(p0gs, 4) == 7 && BitConverter.ToInt16(p0gs, 8) == 2 && BitConverter.ToInt16(p0gs, 12) == 2, "0x030C nhảy theo stepId: 10 + 2N byte");
     CHK(SxWrite.ClearVoiceLight(1).Length == 4 && SxReadable.IsWrite(0x0307) && SxReadable.IsWrite(0x0309) && SxReadable.IsWrite(0x030A) && SxReadable.IsWrite(0x030C), "0x030A 4 byte; 0x0307/0309/030A/030C là lệnh GHI (qua guard)");
+    {   // R27: mã phụ, tên 36–43, TimeSync, yêu cầu đọc có danh sách id
+        var a12 = new SxAck(65548, Array.Empty<(short, short)>());
+        CHK(a12.Code == 12 && a12.Sub == 1 && a12.ToString().Contains("mã 12-1"), "ret 65548 -> mã 12, mã phụ 1");
+        CHK(SxRet.Name(43) != "chưa có tên" && SxRet.Name(36) != "chưa có tên" && SxRet.Name(44) == "chưa có tên", "tên mã trả về đủ 0..43");
+        var ts = SxWrite.TimeSync(new DateTime(1970, 1, 2));
+        CHK(ts.Length == 8 && BitConverter.ToDouble(ts, 0) == 86400000.0 && SxReadable.IsWrite(0x0001), "0x0001 TimeSync 8 byte = ms từ 1970 (giờ địa phương); là lệnh GHI");
+        var rq = SxFrame.BuildRead(0x3011, 129, 1, 2, 3, 4);
+        CHK(Convert.ToHexString(rq.AsSpan(14, 12)) == "113004000100020003000400", "0x3011 yêu cầu đọc kèm [count=4][1,2,3,4] (khớp khung đo 28/11)");
+        CHK(SxFrame.BuildRead(0x3020, 1).Length == 8 + 2 + 8 + 2, "đọc không danh sách giữ nguyên khung cũ");
+    }
     var p0ak = new SxAck(65546, Array.Empty<(short, short)>());
     CHK(p0ak.Code == 10 && p0ak.Meaning.Contains("DC") && new SxAck(27, Array.Empty<(short, short)>()).Meaning.Contains("mất điện") && SxRet.Name(999) == "chưa có tên", "mã trả về của tủ: 65546 -> mã 10, 27 -> mất điện (như gặp trên tủ 07/12)");
     var p0rs = SxWrite.ResetStep("G", 4, 9, "H", 1);
@@ -1107,7 +1117,7 @@ static async Task<int> Monitor(string ip, int secs)
             else { Console.WriteLine($"  0x3020 version ({body.Length}B): {Hex(body)}");
                    var s = Ascii(body); if (s.Length > 0) Console.WriteLine($"    chuỗi: {s}"); }
             // Cửa sổ áp/dòng/công suất từng kênh (0x3014)
-            var cw = gdb.Read(SxCmd.GdbChannelWin);
+            var cw = gdb.ReadIds(SxCmd.GdbChannelWin);
             if (cw != null)
             {
                 var wins = SxGdb.DecodeChannelWindow(SxGdb.PayloadFromBody(cw));
@@ -1115,11 +1125,13 @@ static async Task<int> Monitor(string ip, int secs)
                 else Console.WriteLine($"  0x3014 ({cw.Length}B): chưa bóc được (kiểm offset thật).");
             }
             // Module DC (0x3011) + AC (0x3013)
-            var dc = gdb.Read(SxCmd.GdbDcModule);
+            var dc = gdb.ReadIds(SxCmd.GdbDcModule);
+            if (dc == null) Console.WriteLine("  0x3011: không có đáp.");
+            else if (SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dc)).Count == 0) Console.WriteLine($"  0x3011 ({dc.Length}B): không bóc được bản ghi module: {Hex(dc)}");
             if (dc != null)
                 foreach (var d in SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dc)))
                 { Console.WriteLine($"  {d}"); var al = ModuleAlarm.DecodeDc(d.Alarm).ToList(); if (al.Count > 0) Console.WriteLine($"      alarm: {string.Join(", ", al)}"); }
-            var ac = gdb.Read(SxCmd.GdbAcModule);
+            var ac = gdb.ReadIds(SxCmd.GdbAcModule);
             if (ac != null)
                 foreach (var m in SxGdb.DecodeAcModule(SxGdb.PayloadFromBody(ac))) Console.WriteLine($"  {m}");
             // Lịch sử/oplog LIVE (0x3101/3102) — đáp lớn, GHÉP MẢNH TCP
@@ -1164,7 +1176,7 @@ static int GdbProbe(string ip)
     };
     foreach (var (name, cmd) in cmds)
     {
-        var body = gdb.Read(cmd);
+        var body = cmd == SxCmd.GdbVersion ? gdb.Read(cmd) : gdb.ReadIds(cmd);
         if (body is null) { Console.WriteLine($"  {name}: null (timeout — tủ không đáp)"); continue; }
         var pl = SxGdb.PayloadFromBody(body);
         int ret = body.Length >= 4 ? BitConverter.ToInt16(body, 2) : -1;

@@ -85,7 +85,7 @@ public static class Dashboard
                 {
                     var b = gdb.Read(SxCmd.GdbVersion);
                     lock (Lock) { S.Connected = true; if (b != null) S.Version = AsciiOf(b); }
-                    var cw = gdb.Read(SxCmd.GdbChannelWin);     // cửa sổ giới hạn V/I/P từng kênh (0x3014)
+                    var cw = gdb.ReadIds(SxCmd.GdbChannelWin);     // cửa sổ giới hạn V/I/P từng kênh (0x3014)
                     if (cw != null)
                         lock (Lock)
                             foreach (var w in SxGdb.DecodeChannelWindow(SxGdb.PayloadFromBody(cw)))
