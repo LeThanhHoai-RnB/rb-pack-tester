@@ -749,7 +749,7 @@ public static class RigCharge
             if (nHv == null || nSys == null || nHvil == null || nIns == null || reqMsg == null) { Console.WriteLine("  Hồ sơ/DBC thiếu tên tín hiệu HV/Sys/HVIL/cách điện/HvReq -> không chạy."); return 1; }
             var gwFlow = new GuardedWriter(writer, guard);
             var orch = new StartOrchestrator(guard, pci, dio, pump, gwFlow, cfg, crash);
-            long stopAt = -1; bool hvHeld = false;
+            long stopAt = -1; bool hvHeld = false; long bmsFallMs = -1; double bmsIAtStop = double.NaN, lastTraceI = double.NaN; var fallTrace = new List<string>();
             bool HvReqOn()
             {
                 if (orch.Phase is StartPhase.HvOn or StartPhase.OcvChecked or StartPhase.Started or StartPhase.Running) return true;
@@ -841,6 +841,12 @@ public static class RigCharge
                     }
                     // đo thời gian tủ hạ dòng sau Stop (số đo thật để quyết trình tự mở rơ-le)
                     if (res != null && stopAt < 0) { stopAt = now; iAtStop = rt != null && now - rtAt < 3000 ? rt.I : double.NaN; }
+                    if (stopAt >= 0 && now - stopAt <= 3000 && !double.IsNaN(fb.PackCur))
+                    {   // đo hạ dòng bằng dòng BMS (CAN, không trễ như realtime của tủ)
+                        if (double.IsNaN(bmsIAtStop)) bmsIAtStop = fb.PackCur;
+                        if (double.IsNaN(lastTraceI) || Math.Abs(fb.PackCur - lastTraceI) >= 0.2) { lastTraceI = fb.PackCur; if (fallTrace.Count < 40) fallTrace.Add($"+{now - stopAt}ms {fb.PackCur:F1}A"); }
+                        if (bmsFallMs < 0 && Math.Abs(bmsIAtStop) >= 1 && Math.Abs(fb.PackCur) < 1) { bmsFallMs = now - stopAt; Console.WriteLine($"  [đo BMS] dòng BMS từ {bmsIAtStop:F1} A về dưới 1 A sau {bmsFallMs} ms kể từ lúc gửi Stop"); liveLog.Add($"[đo BMS] dòng từ {bmsIAtStop:F1} A về dưới 1 A sau {bmsFallMs} ms kể từ lúc gửi Stop"); }
+                    }
                     if (stopAt >= 0 && fallMs < 0 && Math.Abs(iAtStop) >= 1 && rt != null && rtAt > stopAt && Math.Abs(rt.I) < 1)
                     { fallMs = rtAt - stopAt; Console.WriteLine($"  [đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop"); }
                     if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); liveLog.Add($"t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); nextLive = 0; }
@@ -864,6 +870,7 @@ public static class RigCharge
                 Console.WriteLine("  KL15 OFF -> BMS+ OFF -> crash OFF; 32 DO = 0. [fail-safe]");
             }
             foreach (var l in orch.CmdLog) Console.WriteLine(l);
+            if (fallTrace.Count > 0) Console.WriteLine("  [đo BMS] dòng BMS sau Stop: " + string.Join(" · ", fallTrace));
             if (stopAt >= 0 && Math.Abs(iAtStop) >= 1 && fallMs < 0) Console.WriteLine($"  [đo] lúc Stop dòng tủ {iAtStop:F1} A; KHÔNG thấy dòng về dưới 1 A trước khi kết thúc chuỗi dừng");
             Console.WriteLine($"  KẾT QUẢ nấc {stage}: {orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why} ({(res.Value.done ? "đạt điều kiện kết thúc" : "DỪNG BẢO VỆ")})" : ""));
             if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
