@@ -1144,6 +1144,13 @@ static async Task<int> Monitor(string ip, int secs)
             var op = gdb.ReadLargeGdb(SxCmd.GdbOpLog);
             var og = op != null ? SxGdb.DecodeOpLog(op) : null;
             if (og != null) Console.WriteLine($"  0x3102 oplog LIVE: next={og.Next} size={og.Size} records={og.Records.Count} ({op!.Length}B ghép)");
+            if (og != null && int.TryParse(Environment.GetEnvironmentVariable("RB_OPLOG_TAIL"), out var opTail) && opTail > 0)
+            {   // bộ đệm vòng: bản ghi mới nhất nằm ngay trước chỉ số "next"
+                var rs = og.Records.OrderBy(x => x.Index).ToList();
+                int cut = rs.FindIndex(x => x.Index >= og.Next); if (cut < 0) cut = rs.Count;
+                foreach (var r in rs.Skip(cut).Concat(rs.Take(cut)).TakeLast(opTail))
+                    Console.WriteLine($"    #{r.Index} {r.Time} loại={r.OpType} [{r.OperateName}] module={r.ModuleNum} cũ={r.RawValue} mới={r.ModifiedValue}");
+            }
         }
     }
     // 2) LifeSync (10001) + nghe realtime UDP 10000
