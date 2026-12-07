@@ -698,6 +698,7 @@ public static class RigCharge
                         if (runAt < 0) { runAt = now; baseDc = rt?.DcAlarm ?? 0; baseAc = rt?.AcAlarm ?? 0; }
                         res = userStop ? ("người vận hành bấm Ctrl+C", false)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
+                        if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
                         if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000)
                         {
                             var fa = _sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now);
