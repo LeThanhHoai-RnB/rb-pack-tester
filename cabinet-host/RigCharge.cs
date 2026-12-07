@@ -36,8 +36,49 @@ public static class CabinetLinkLock
 {
     public static string PathOf => Path.Combine(Path.GetTempPath(), "rb-cabinet-link.lock");
     public static FileStream? TryHold(string? path = null)
-    { try { return new FileStream(path ?? PathOf, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); } catch (IOException) { return null; } catch (UnauthorizedAccessException) { return null; } }
-    public static bool HeldByOther(string? path = null) { using var f = TryHold(path); return f == null; }
+    {   // thử lại tới 2 s: tiến trình khác có thể đang mở file trong tích tắc để KIỂM khoá (HeldByOther)
+        long end = Environment.TickCount64 + 2000;
+        while (true)
+        {
+            try { return new FileStream(path ?? PathOf, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException) { if (Environment.TickCount64 >= end) return null; System.Threading.Thread.Sleep(60); }
+        }
+    }
+    private static FileStream? TryOnce(string path)
+    { try { return new FileStream(path, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; } }
+    public static bool HeldByOther(string? path = null) { using var f = TryOnce(path ?? PathOf); return f == null; }
+}
+
+/// <summary>Trạng thái trực tiếp của lần chạy hv/charge bằng dòng lệnh, ghi ra file để console hiển thị (console không giữ kết nối tủ lúc này).</summary>
+public sealed class RigLiveState
+{
+    public int Ch { get; set; } public string Stage { get; set; } = ""; public string Model { get; set; } = ""; public string Phase { get; set; } = ""; public string Note { get; set; } = "";
+    public string At { get; set; } = ""; public double Elapsed { get; set; } public bool Done { get; set; } public string Result { get; set; } = "";
+    public int Hv { get; set; } public int Sys { get; set; } public bool HvilOk { get; set; } public double InsKohm { get; set; }
+    public double? BmsV { get; set; } public double? BmsI { get; set; } public double? Soc { get; set; } public double? TempMax { get; set; } public double? AllowChg { get; set; }
+    public string CabStatus { get; set; } = ""; public double? CabV { get; set; } public double? CabI { get; set; } public string CabStep { get; set; } = "";
+    public List<string> Log { get; set; } = new();
+}
+public static class RigLive
+{
+    public static string PathOf => Path.Combine(Path.GetTempPath(), "rb-rig-live.json");
+    public static double? N(double x) => double.IsNaN(x) || double.IsInfinity(x) ? null : Math.Round(x, 2);
+    public static void Write(RigLiveState s, string? path = null)
+    {
+        try { string p = path ?? PathOf, tmp = p + ".tmp"; File.WriteAllText(tmp, System.Text.Json.JsonSerializer.Serialize(s)); File.Move(tmp, p, true); } catch { }
+    }
+    /// <summary>Đọc trạng thái còn mới: đang chạy = file ghi trong 6 s gần đây; đã xong = giữ hiển thị 10 phút.</summary>
+    public static RigLiveState? Read(string? path = null)
+    {
+        try
+        {
+            string p = path ?? PathOf; if (!File.Exists(p)) return null;
+            double age = (DateTime.UtcNow - File.GetLastWriteTimeUtc(p)).TotalSeconds;
+            var s = System.Text.Json.JsonSerializer.Deserialize<RigLiveState>(File.ReadAllText(p)); if (s == null) return null;
+            return age <= (s.Done ? 600 : 6) ? s : null;
+        }
+        catch { return null; }
+    }
 }
 
 public sealed class RigFlowSupervisor
@@ -464,7 +505,17 @@ public static class RigCharge
         using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromMilliseconds(800) };
         try { using var r = http.GetAsync($"http://localhost:{port}/api/state").GetAwaiter().GetResult(); if (!r.IsSuccessStatusCode) return null; }
         catch { return null; }
-        if (stage is "hv" or "charge") { Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) và giữ kết nối tới tủ; nấc {stage} chưa chạy chung được -> tắt giao diện trước."); return 2; }
+        if (stage is "hv" or "charge")
+        {   // console thấy khoá rb-cabinet-link thì tự nhả kết nối tủ; chờ nó báo đã nhả rồi mới chạy
+            long end = Environment.TickCount64 + 12000;
+            while (Environment.TickCount64 < end)
+            {
+                try { var js = http.GetStringAsync($"http://localhost:{port}/api/state").GetAwaiter().GetResult(); if (js.Contains("\"Connected\":false")) { Console.WriteLine($"  Giao diện (cổng {port}) đã nhả kết nối tủ -> chạy nấc {stage}; giao diện hiển thị trạng thái lần chạy này."); System.Threading.Thread.Sleep(800); return null; } }
+                catch { return null; }
+                System.Threading.Thread.Sleep(400);
+            }
+            Console.WriteLine($"  Giao diện theo dõi (cổng {port}) không nhả kết nối tủ sau 12 s -> không chạy nấc {stage}."); return 2;
+        }
         Console.WriteLine($"  Giao diện theo dõi đang chạy (cổng {port}) -> gửi lệnh qua kết nối của nó.");
         if (stage == "startstop" && _mode != "jump") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
         short ch = (short)channel; var chl = Convert.ToHexString(SxWrite.ChannelList(ch));
@@ -697,7 +748,14 @@ public static class RigCharge
             string lastNote = ""; long stopAt = -1, fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
-                bool trimDone = false;
+                bool trimDone = false; long nextLive = 0; var liveLog = new List<string>();
+                void Live(bool done, string result)
+                {
+                    var ls = new RigLiveState { Ch = channel, Stage = stage, Model = _hisModel ?? "", Phase = orch.Phase.ToString(), Note = orch.Note ?? "", At = DateTime.Now.ToString("HH:mm:ss"), Elapsed = Math.Round(Now() / 1000.0, 1), Done = done, Result = result,
+                        Hv = fb.HvSts, Sys = fb.SysSts, HvilOk = fb.HvilOk, InsKohm = fb.InsulationKohm, BmsV = fb.BmsVolt < 0 ? null : RigLive.N(fb.BmsVolt), BmsI = RigLive.N(fb.PackCur), Soc = fb.Soc < 0 ? null : RigLive.N(fb.Soc), TempMax = RigLive.N(fb.CellTempMax), AllowChg = fb.AllowChg < 0 ? null : RigLive.N(fb.AllowChg),
+                        CabStatus = rt?.StatusName ?? "", CabV = rt != null ? RigLive.N(rt.V) : null, CabI = rt != null ? RigLive.N(rt.I) : null, CabStep = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "", Log = liveLog.TakeLast(14).ToList() };
+                    RigLive.Write(ls);
+                }
                 while (orch.Phase is not (StartPhase.Stopped or StartPhase.Error or StartPhase.Aborted))
                 {
                     long now = Now();
@@ -743,7 +801,7 @@ public static class RigCharge
                             else if (fa.act == RigFlowSupervisor.Act.Fault) res = (fa.why, false);
                             else if (fa.act == RigFlowSupervisor.Act.Jump)
                             {
-                                Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {fa.why}");
+                                Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {fa.why}"); liveLog.Add($"t={now / 1000.0:F1}s [quy trình] {fa.why}");
                                 try { byte sn = gwFlow.Send((ushort)SxCmd.Jump, SxWrite.Goto(cfg.StepGuid, fa.toStep, (short)channel)); Console.WriteLine($"  -> 0x0305 sn={sn} (bước {fa.toStep})"); }
                                 catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException) { res = ("mất kết nối tới tủ khi gửi 0x0305: " + ex.Message, false); }
                             }
@@ -759,7 +817,8 @@ public static class RigCharge
                     if (res != null && stopAt < 0) { stopAt = now; iAtStop = rt != null && now - rtAt < 3000 ? rt.I : double.NaN; }
                     if (stopAt >= 0 && fallMs < 0 && Math.Abs(iAtStop) >= 1 && rt != null && rtAt > stopAt && Math.Abs(rt.I) < 1)
                     { fallMs = rtAt - stopAt; Console.WriteLine($"  [đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop"); }
-                    if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); }
+                    if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); liveLog.Add($"t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); nextLive = 0; }
+                    if (now >= nextLive) { nextLive = now + 500; Live(false, ""); }
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);
@@ -768,6 +827,8 @@ public static class RigCharge
                             + (rt != null ? $" | tủ: {rt.StatusName} V={rt.V:F1} I={rt.I:F1} bước {rt.StepId}/{rt.StepNum} DC=0x{rt.DcAlarm:X}" : " | tủ: (chưa có realtime)"));
                     }
                 }
+                if (fallMs >= 0) liveLog.Add($"[đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop");
+                Live(true, $"{orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why}" : ""));
             }
             finally
             {

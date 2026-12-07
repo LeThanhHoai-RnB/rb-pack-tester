@@ -42,7 +42,7 @@ D:\rb-build-rig\rb-cabinet-host.exe --selftest               # phải ra == PASS
 D:\rb-build-rig\rb-cabinet-host.exe --estop-check            # E-STOP nhả = an toàn; nhấn thử = phần mềm thấy
 ```
 
-- Mở console (`rb-console-live`) xem A9-1: tủ đã Start, không còn cảnh báo cũ. Xem xong thì **tắt console** — nấc `hv` / `charge` cần kết nối 10001 riêng.
+- Mở console (`rb-console-live`) và để mở suốt buổi: khi nấc `hv` / `charge` chạy, console tự nhả kết nối tủ, hiện trực tiếp pha, giá trị BMS, giá trị tủ của lần chạy trên trang Tổng quan, chạy xong tự nối lại tủ.
 - In kế hoạch từng nấc (lệnh ở mục 4 nhưng **bỏ `--go`**): phần mềm chỉ in việc sẽ làm, không mở thiết bị. Đọc lại dòng sạc, thời gian, điều kiện dừng trước khi thêm `--go`.
 
 ## 4. Các nấc test

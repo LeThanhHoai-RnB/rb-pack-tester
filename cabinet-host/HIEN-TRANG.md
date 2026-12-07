@@ -50,7 +50,7 @@ D:/rb-build-plain/rb-cabinet-host.exe --can-replay <file>
 
 Lưu ý vận hành:
 - Trước mọi lệnh `--rig-*` hoặc `--live`: không được có tiến trình Haosen (HSBT / SystemPlatform) đang chạy.
-- Nấc `hv` / `charge` không chạy được khi console đang mở (hai bên tranh một kết nối 10001): tắt console trước.
+- Nấc `hv` / `charge` chạy được khi console đang mở: console thấy khoá kết nối tủ thì tự nhả kết nối 10001, hiện trạng thái lần chạy trên trang Tổng quan, xong thì nối lại.
 - Phải dừng console trước khi build lại bản rig (file dll bị khoá).
 
 ## 4. Thư mục dữ liệu của trạm (ngoài Git)

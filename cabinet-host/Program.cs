@@ -815,6 +815,12 @@ static int SelfTest(bool verbose = false)
             { string lp = Path.Combine(Path.GetTempPath(), "rb-selftest-link-" + Guid.NewGuid().ToString("N") + ".lock");
               bool free0 = !CabinetLinkLock.HeldByOther(lp); var h = CabinetLinkLock.TryHold(lp); bool held = h != null && CabinetLinkLock.HeldByOther(lp) && CabinetLinkLock.TryHold(lp) == null; h?.Dispose();
               CHK(free0 && held && !CabinetLinkLock.HeldByOther(lp), "khoá kết nối tủ: nấc hv/charge giữ -> tiến trình khác thấy bận; nhả -> rảnh"); try { File.Delete(lp); } catch { } }
+            { string rlp = Path.Combine(Path.GetTempPath(), "rb-selftest-live-" + Guid.NewGuid().ToString("N") + ".json");
+              RigLive.Write(new RigLiveState { Ch = 1, Stage = "charge", Phase = "Running", BmsV = RigLive.N(363.6), BmsI = RigLive.N(double.NaN), Soc = 23.5, Log = { "a" } }, rlp);
+              var rlr = RigLive.Read(rlp); CHK(rlr != null && rlr.Ch == 1 && rlr.BmsV == 363.6 && rlr.BmsI == null && rlr.Log.Count == 1, "rig-live: ghi/đọc trạng thái lần chạy (NaN -> null)");
+              File.SetLastWriteTimeUtc(rlp, DateTime.UtcNow.AddSeconds(-30)); CHK(RigLive.Read(rlp) == null, "rig-live: đang chạy mà file cũ quá 6 s -> coi như không có");
+              RigLive.Write(new RigLiveState { Ch = 1, Done = true, Result = "x" }, rlp); File.SetLastWriteTimeUtc(rlp, DateTime.UtcNow.AddSeconds(-30)); CHK(RigLive.Read(rlp)?.Done == true, "rig-live: lần chạy đã xong vẫn hiện trong 10 phút");
+              try { File.Delete(rlp); } catch { } }
             CHK(RigFlowSupervisor.SkipLeading(F(), 15) == 1, "flow-sup: pack vào ở SOC thấp hơn ngưỡng xả -> bỏ bước xả, không nạp cho tủ");
             CHK(RigFlowSupervisor.SkipLeading(F(), 62) == 0 && RigFlowSupervisor.SkipLeading(F(), 40) == 0, "flow-sup: SOC cao hơn ngưỡng xả -> giữ nguyên quy trình");
             CHK(RigFlowSupervisor.SkipLeading(F(), double.NaN) == 0 && RigFlowSupervisor.SkipLeading(F(), -1) == 0, "flow-sup: chưa có SOC -> không bỏ bước nào");

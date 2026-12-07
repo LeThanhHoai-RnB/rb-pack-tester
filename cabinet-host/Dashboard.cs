@@ -28,6 +28,7 @@ public sealed class SxState
     public List<ChanRow> Channels { get; set; } = new();
     public List<string> LastFrames { get; set; } = new();
     public string Note { get; set; } = "";
+    public RigLiveState? Rig { get; set; }     // lần chạy hv/charge bằng dòng lệnh (đang chạy hoặc vừa xong) — console hiển thị
 }
 
 public static class Dashboard
@@ -160,14 +161,30 @@ public static class Dashboard
     /// <summary>Nấc hv/charge dòng lệnh đang giữ kết nối tủ thì chờ nó xong rồi mới nối (không chen vào kết nối 10001 dùng chung).</summary>
     private static async Task WaitLinkThenReal(string ip, CancellationToken ct)
     {
-        bool told = false;
-        while (!ct.IsCancellationRequested && CabinetLinkLock.HeldByOther())
+        while (!ct.IsCancellationRequested)
         {
-            if (!told) { told = true; Console.WriteLine("[dashboard] một lần chạy hv/charge bằng dòng lệnh đang giữ kết nối tủ -> chờ, chưa nối"); }
-            lock (Lock) { S.Note = "Đang có lần chạy hv/charge bằng dòng lệnh giữ kết nối tủ — console chờ, chưa nối tủ."; }
-            try { await Task.Delay(2000, ct); } catch { return; }
+            bool told = false;
+            while (!ct.IsCancellationRequested && CabinetLinkLock.HeldByOther())
+            {
+                if (!told) { told = true; Console.WriteLine("[dashboard] một lần chạy hv/charge bằng dòng lệnh đang giữ kết nối tủ -> nhả kết nối, chờ"); }
+                lock (Lock) { S.Connected = false; S.RtRateHz = 0; }
+                try { await Task.Delay(700, ct); } catch { return; }
+            }
+            if (ct.IsCancellationRequested) return;
+            if (told) Console.WriteLine("[dashboard] lần chạy dòng lệnh đã xong -> nối lại tủ");
+            // một phiên nối tủ; có tiến trình khác lấy khoá thì huỷ phiên (đóng TCP 10001 + UDP 10000) rồi quay lại chờ
+            using var scts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            var watch = Task.Run(async () =>
+            {
+                while (!scts.IsCancellationRequested)
+                {
+                    if (CabinetLinkLock.HeldByOther()) { scts.Cancel(); break; }
+                    try { await Task.Delay(500, scts.Token); } catch { break; }
+                }
+            });
+            await RealLoop(ip, scts.Token);
+            scts.Cancel(); try { await watch; } catch { }
         }
-        await RealLoop(ip, ct);
     }
 
     private static async Task DemoLoop(CancellationToken ct)
@@ -290,7 +307,15 @@ public static class Dashboard
 
     // ── Cho console thống nhất chạy cùng tiến trình (--console --live): cùng một kết nối tới tủ, cùng đường lệnh có E-STOP ──
     public static bool LiveOn => _ip.Length > 0;
-    public static string LiveStateJson() { lock (Lock) return JsonSerializer.Serialize(S); }
+    public static string LiveStateJson() { lock (Lock) { ApplyRig(); return JsonSerializer.Serialize(S); } }
+    /// <summary>Đang có lần chạy hv/charge bằng dòng lệnh: console không nối tủ, nên ô kênh lấy số đo tủ do lần chạy đó đọc.</summary>
+    private static void ApplyRig()
+    {
+        var r = RigLive.Read(); S.Rig = r; if (r == null || r.Done) return;
+        var row = S.Channels.FirstOrDefault(x => x.Ch == r.Ch); if (row == null) return;
+        if (r.CabStatus != "") row.Status = r.CabStatus; if (r.CabV != null) row.V = r.CabV.Value; if (r.CabI != null) row.I = r.CabI.Value;
+        if (r.TempMax != null) row.T = r.TempMax.Value; if (r.CabStep != "") row.Step = r.CabStep; S.LastRt = r.At;
+    }
     public static string LiveOp(string op, int ch, int step, string? restFlow = null, bool pauseAfter = false) => RunOp(op, ch, step, restFlow, pauseAfter);
     public static ChannelRt? LiveRt(int ch) { lock (Lock) return Rt.TryGetValue(ch, out var r) ? r : null; }
 
@@ -392,7 +417,7 @@ public static class Dashboard
                     }
                 }
                 else if (cx0.Request.Url?.AbsolutePath == "/api/state")
-                { lock (Lock) body = JsonSerializer.Serialize(S); ctype = "application/json"; }
+                { lock (Lock) { ApplyRig(); body = JsonSerializer.Serialize(S); } ctype = "application/json"; }
                 else body = Html;
                 var buf = Encoding.UTF8.GetBytes(body);
                 cx0.Response.ContentType = ctype; cx0.Response.ContentLength64 = buf.Length;

@@ -231,7 +231,16 @@ const LS={Charge:'run',Discharge:'run',Shelve:'run',Protect:'bad',ErrRestart:'ba
 const lsTag=x=>`<span class="tag ${LS[x]||''}">${esc(L[lang]['ls_'+x]??L.vi['ls_'+x]??x)}</span>`;
 const chs=s=>(s.Channels||[]).filter(c=>c.Ch>=1&&c.Ch<=4).sort((a,b)=>a.Ch-b.Ch);
 const stp=x=>{const m=/^(\d+)\/(\d+) t(\d+) (\d+)s$/.exec(x||'');return m?`${m[1]} / ${m[2]} · ${hms(+m[4])}`:esc(x)};
-const liveBanner=s=>`<div class=banner style="background:#10261b;border-color:#1f5c40;color:#9fe0bd">${t('liveBanner').replace('{ip}',esc(s.Ip))} <b class="${s.Connected?'':'bad'}">${s.Connected?t('conn_ok'):t('conn_no')}</b> · ${t('rt')} ${s.RtRateHz} Hz · ${esc(s.LastRt)}</div>`;
+const liveBanner=s=>`<div class=banner style="background:#10261b;border-color:#1f5c40;color:#9fe0bd">${t('liveBanner').replace('{ip}',esc(s.Ip))} <b class="${s.Connected?'':'bad'}">${s.Connected?t('conn_ok'):t('conn_no')}</b> · ${t('rt')} ${s.RtRateHz} Hz · ${esc(s.LastRt)}</div>`+rigPanel(s.Rig);
+const rigPanel=r=>{if(!r)return '';const f=(x,u,d)=>x==null?'—':(+x).toFixed(d==null?1:d)+u;const en=lang==='en';
+ return `<div class=banner style="background:${r.Done?'#1a2230':'#2a2410'};border-color:${r.Done?'#35507a':'#8a6d1f'};color:#e8e2c8">
+ <b>${en?'Command-line run':'Lần chạy bằng dòng lệnh'} · A9-${r.Ch} · ${esc(r.Stage)} · ${esc(r.Model||'')}</b> — ${r.Done?(en?'FINISHED':'ĐÃ XONG'):(en?'RUNNING':'ĐANG CHẠY')} · ${esc(r.At)} · t=${r.Elapsed}s
+ <div style="margin-top:4px"><b>${esc(r.Phase)}</b> — ${esc(r.Done?r.Result:r.Note)}</div>
+ <div style="margin-top:6px;display:flex;gap:18px;flex-wrap:wrap;font-family:monospace">
+ <span>BMS: ${f(r.BmsV,' V')} · ${f(r.BmsI,' A')} · SOC ${f(r.Soc,' %')} · ${f(r.TempMax,' °C',0)}</span>
+ <span>HV ${r.Hv===2?'ON':'OFF'} · HVIL ${r.HvilOk?(en?'closed':'kín'):(en?'open':'hở')} · ${en?'insulation':'cách điện'} ${f(r.InsKohm,' kΩ',0)} · ${en?'allowed':'cho phép sạc'} ${f(r.AllowChg,' A')}</span>
+ <span>${en?'Cabinet':'Tủ'}: ${esc(r.CabStatus||'—')} · ${f(r.CabV,' V')} · ${f(r.CabI,' A')} · ${en?'step':'bước'} ${esc(r.CabStep||'—')}</span></div>
+ <pre style="margin:6px 0 0;max-height:190px;overflow:auto;font-size:12px;white-space:pre-wrap">${esc((r.Log||[]).join('\n'))}</pre></div>`};
 const liveBody=c=>`<h3>${chn(c.Ch)} ${lsTag(c.Status)}</h3><div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div>
  <div class=kv style="margin:6px 0"><span>T</span><span>${c.T.toFixed(1)} °C</span><span>${t('step')}</span><span>${stp(c.Step)}</span><span>${t('alarm')}</span><span class="${c.Alarm==='—'?'':'bad'}">${esc(c.Alarm)}</span><span>${t('limit')}</span><span>${esc(c.Limit||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}`;
 
