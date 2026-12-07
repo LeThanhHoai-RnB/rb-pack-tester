@@ -52,7 +52,7 @@ public static class Dashboard
     /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
     private static string RunOp(string op, int ch)
     {
-        if (op is not ("start" or "stop" or "clear")) return "  thao tác không hỗ trợ\n";
+        if (op is not ("start" or "stop" or "clear" or "hold" or "resume")) return "  thao tác không hỗ trợ\n";
         if (ch < 1 || ch > 4) return "  sai số kênh\n";
         if (!OpGate.Wait(0)) return "  ĐANG chạy một thao tác khác -> từ chối.\n";
         var old = Console.Out; var sw = new StringWriter();
@@ -359,10 +359,10 @@ h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px s
 <div class=k id=note></div>
 <script>
 const I18N={
- vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 1 bước NGHỈ 60 s rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
+ vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_hold:"Tạm dừng",b_resume:"Tiếp tục",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 1 bước NGHỈ 60 s rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
   h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",h_trend:"Xu hướng V",
   s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
- en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load one 60 s REST step then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
+ en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_hold:"Pause",b_resume:"Continue",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load one 60 s REST step then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
   h_ch:"Channel",h_st:"Status",h_step:"Step",h_al:"Alarm",h_lim:"Limits (0x3014)",h_trend:"V trend",
   s_Charge:"Charge",s_Discharge:"Discharge",s_Shelve:"Rest",s_Rest:"Rest",s_Protect:"Protect",s_Pause:"Pause",s_Stop:"Stop",s_Complete:"Complete",s_ErrRestart:"Err/Restart",s_InQueue:"In queue",s_Disconnect:"Disconnect"}
  /* + thêm ngôn ngữ khác tại đây: sao chép khối "en", đổi _name + dịch giá trị. */
@@ -388,7 +388,7 @@ function spark(arr){if(!arr||arr.length<2)return'<span class=k>—</span>';let w
  return `<svg width=${w} height=${h} style=vertical-align:middle><polyline fill=none stroke=#5fd38a stroke-width=1.5 points="${pts}"/></svg>`;}
 let busy=false,demo=true;
 function buildCtl(){if(demo){ctl.innerHTML='';return;}let h=`<div class=k>${t('ctl')}</div>`;
- for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
+ for(let c=1;c<=4;c++)h+=`<div class=row>CH${c}<button class=go data-op=start data-ch=${c}>${t('b_start')}</button><button data-op=hold data-ch=${c}>${t('b_hold')}</button><button data-op=resume data-ch=${c}>${t('b_resume')}</button><button class=st data-op=stop data-ch=${c}>${t('b_stop')}</button><button data-op=clear data-ch=${c}>${t('b_clear')}</button></div>`;
  ctl.innerHTML=h;ctl.querySelectorAll('button').forEach(b=>{b.disabled=busy;b.onclick=()=>doOp(b.dataset.op,b.dataset.ch);});}
 let pend=null;
 function doOp(op,c){if(busy)return;pend={op,c};   // xác nhận ngay trên trang (không dùng hộp thoại của trình duyệt)
