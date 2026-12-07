@@ -241,9 +241,15 @@ public static class RigCharge
                 string Rt() => rt != null ? $"{rt.StatusName} V={rt.V:F2} I={rt.I:F3} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} step={rt.StepId}/{rt.StepNum} event={rt.EventLog}" : "(không có realtime)";
                 SxAck? SendWait(ushort cmd, byte[] payload, long tmo)
                 {
-                    byte sn = gw.Send(cmd, payload); long ts = Now(); SxAck? ack = null;
-                    Console.WriteLine($"  -> 0x{cmd:X4} sn={sn} ({payload.Length} B)");
-                    while (ack == null && Now() - ts < tmo && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll(cmd, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
+                    long ts = Now(); SxAck? ack = null;
+                    try
+                    {
+                        byte sn = gw.Send(cmd, payload);
+                        Console.WriteLine($"  -> 0x{cmd:X4} sn={sn} ({payload.Length} B)");
+                        while (ack == null && Now() - ts < tmo && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll(cmd, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
+                    }
+                    catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException)
+                    { Console.WriteLine($"  !! MẤT KẾT NỐI tới tủ khi gửi/chờ 0x{cmd:X4}: {ex.Message}"); return null; }
                     Console.WriteLine(ack == null ? $"  <- KHÔNG trả lời sau {(Now() - ts) / 1000}s" : $"  <- 0x{cmd:X4} {ack} sau {Now() - ts} ms");
                     return ack;
                 }
