@@ -117,6 +117,7 @@ public static class RigCharge
         _mode = stage; _step = (int)Num(a, "--step", 2); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
         _noAutoStop = stage == "start"; if (_noAutoStop) stage = "startstop";   // nấc start = nạp + Start, KHÔNG tự Stop (chỉ chạy qua giao diện đang giữ kết nối)
+        _pauseAfter = _noAutoStop && a.Contains("--pause-after");   // Start rồi Tạm dừng ngay, giữ ở Tạm dừng (để thử Nhảy bước/Reset)
         _withPause = stage == "pause"; if (_withPause) stage = "startstop";   // nấc pause = startstop + (Tạm dừng -> Tiếp tục) ngay sau Start
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
@@ -176,7 +177,7 @@ public static class RigCharge
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
             "startstop" when _mode == "jump" => $"  SẼ GỬI tới tủ: CHỈ 0x0305 nhảy tới bước {_step} của quy trình RB vừa Start trên kênh này -> theo dõi 8 s. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
             "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. Trước đó 0x0303 Tạm dừng nếu kênh chưa tạm dừng. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
-            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
+            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_pauseAfter ? " -> 0x0303 Tạm dừng ngay -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : _noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
@@ -195,7 +196,7 @@ public static class RigCharge
 #endif
     }
 
-    private static bool _withPause, _noAutoStop;
+    private static bool _withPause, _noAutoStop, _pauseAfter;
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
     /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>
     private static string FlowFile(int ch) => Path.Combine(Path.GetTempPath(), $"rb-lastflow-ch{ch}.txt");
@@ -251,7 +252,8 @@ public static class RigCharge
                 Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước", 3000); break;
             default:   // startstop (+ tạm dừng/tiếp tục)
                 Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước");
-                Add(SxCmd.FileStart, Convert.ToHexString(SxWrite.FileStart(cfg.StepGuid, 1, Guid.NewGuid().ToString(), ch)), "Start", _noAutoStop ? 5000 : _withPause ? 0 : (int)holdMs, false, cfg.StartAckTimeoutMs);
+                Add(SxCmd.FileStart, Convert.ToHexString(SxWrite.FileStart(cfg.StepGuid, 1, Guid.NewGuid().ToString(), ch)), "Start", _pauseAfter ? 0 : _noAutoStop ? 5000 : _withPause ? 0 : (int)holdMs, false, cfg.StartAckTimeoutMs);
+                if (_pauseAfter) Add(SxCmd.Pause, chl, "Tạm dừng", 5000);
                 if (_noAutoStop) break;
                 if (_withPause) { Add(SxCmd.Pause, chl, "Tạm dừng", 4000); Add(SxCmd.Continue, chl, "Tiếp tục", (int)holdMs); }
                 Add(SxCmd.Stop, chl, "Stop", 8000, true);
