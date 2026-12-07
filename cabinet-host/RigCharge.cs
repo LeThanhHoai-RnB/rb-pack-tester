@@ -218,6 +218,18 @@ public static class RigCharge
             Console.WriteLine(rt != null ? $"  realtime kênh {channel}: {rt.StatusName} V={rt.V:F2} I={rt.I:F2} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} event={rt.EventLog}" : "  CHƯA nhận realtime của tủ.");
             if (needCab && rt == null) { Console.WriteLine("  Không có realtime -> không gửi lệnh ghi."); return 1; }
 
+            if (stage is "startstop" or "charge")
+            {   // Đo 07/12/2026: sau khi bấm Start trên tủ, phần động lực mất ~2 phút mới sẵn sàng; gửi 0x0301 sớm -> tủ từ chối mã 12.
+                // Sẵn sàng = module DC của kênh có truyền thông, trạng thái làm việc 0, bus đã lên.
+                using var gdb = new SxTcp();
+                var dcm = gdb.Connect(ip, 10004) ? gdb.ReadIds(SxCmd.GdbDcModule) : null;
+                var mod = dcm == null ? null : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcm)).FirstOrDefault(m => m.Module == channel);
+                if (mod == null) { Console.WriteLine("  Không đọc được trạng thái module DC (cổng 10004) -> không gửi Start."); return 1; }
+                Console.WriteLine($"  module DC kênh {channel}: truyền thông={mod.CommStatus} trạng thái={mod.WorkState} Vbus={mod.BusVolt:F0} V");
+                if (mod.CommStatus != 0 || mod.WorkState != 0 || mod.BusVolt < 900)
+                { Console.WriteLine("  TỦ CHƯA SẴN SÀNG (phần động lực chưa bật xong hoặc đang khởi động) -> không gửi lệnh. Chờ ~2 phút sau khi bấm Start trên tủ rồi chạy lại."); return 2; }
+            }
+
             if (stage == "stop")
             {
                 var gw = new GuardedWriter(writer, guard);
