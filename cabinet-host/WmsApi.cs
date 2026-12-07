@@ -195,7 +195,7 @@ public sealed class CabinetExecutor
                 case "pause": c.Pause(channel); break;
                 case "continue": c.Continue(channel); break;
                 case "jump": c.Jump(channel, arg); break;
-                case "reset": c.Reset(channel); break;
+                case "reset": return (false, "reset (0x0306) bị cấm gửi từ RB");
                 case "clear": c.ClearFault(channel); break;
                 case "complete": c.MarkComplete(channel); break;
                 default: return (false, $"op lạ: {op}");

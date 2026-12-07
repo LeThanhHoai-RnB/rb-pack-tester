@@ -250,10 +250,18 @@ static int SelfTest(bool verbose = false)
     // === P0: lệnh điều khiển kênh 0x0303..0x0310 (ChannelControl) ===
     var p0g = new SafetyGuard(new MockEstop(true)); p0g.Arm();
     var p0wr = new MockWriter(); var p0cc = new ChannelControl(new GuardedWriter(p0wr, p0g), "guid-1", "his-1");
-    p0cc.Pause(1); p0cc.Continue(1); p0cc.Jump(1, 5); p0cc.Reset(1); p0cc.MarkComplete(1); p0cc.ClearFault(1);
+    p0cc.Pause(1); p0cc.Continue(1); p0cc.Jump(1, 5); bool p0rsBlocked = false; try { p0cc.Reset(1); } catch (SafetyBlockedException) { p0rsBlocked = true; } p0cc.MarkComplete(1); p0cc.ClearFault(1);
     CHK(p0wr.Count((ushort)SxCmd.Pause) == 1 && p0wr.Count((ushort)SxCmd.Continue) == 1 && p0wr.Count((ushort)SxCmd.Jump) == 1
-        && p0wr.Count((ushort)SxCmd.ResetStep) == 1 && p0wr.Count((ushort)SxCmd.MarkComplete) == 1 && p0wr.Count((ushort)SxCmd.ClearFault) == 1,
-        "ChannelControl phát đủ 0x0303..0x0310");
+        && p0rsBlocked && p0wr.Count((ushort)SxCmd.ResetStep) == 0 && p0wr.Count((ushort)SxCmd.MarkComplete) == 1 && p0wr.Count((ushort)SxCmd.ClearFault) == 1,
+        "ChannelControl phát 0x0303..0x0310; 0x0306 Reset bị CẤM (không tới tủ)");
+    {   // lệnh cấm + Stop khi E-STOP
+        var fbE = new MockEstop(true); var fbG = new SafetyGuard(fbE); fbG.Arm(); var fbW = new MockWriter(); var fbGw = new GuardedWriter(fbW, fbG);
+        bool b1 = false, b2 = false; try { fbGw.Send(0x0306, new byte[4]); } catch (SafetyBlockedException) { b1 = true; } try { fbGw.Send(0x0106, new byte[4]); } catch (SafetyBlockedException) { b2 = true; }
+        CHK(b1 && b2 && fbW.Sent.Count == 0 && SxReadable.IsForbidden(0x0306) && SxReadable.IsForbidden(0x0106) && !SxReadable.IsForbidden(0x0302), "0x0306 và 0x0106 bị cấm ngay ở cổng ghi, guard đang ARM cũng không qua");
+        fbE.EstopOk = false;
+        bool b3 = false; try { fbGw.Send(0x0301, new byte[4]); } catch (SafetyBlockedException) { b3 = true; }
+        CHK(b3 && fbGw.SendStopAlways(1) && fbW.Count(0x0302) == 1 && fbW.Sent.Count == 1, "E-STOP nhấn: Start bị chặn nhưng Stop 0x0302 vẫn tới tủ");
+    }
     var p0op = SxWrite.ChannelList(2);
     CHK(p0op.Length == 4 && BitConverter.ToInt16(p0op, 0) == 1 && BitConverter.ToInt16(p0op, 2) == 2, "Pause/Continue/Complete/ClearFault layout [chNumber=1][ch=2] (như Haosen)");
     var p0go = SxWrite.Goto("G", 7, 2, 3);
@@ -778,8 +786,10 @@ static int SelfTest(bool verbose = false)
         CHK(o4.Phase == StartPhase.StopHvOff && w4.Count(0x0302) == 1, "0x0301 im lặng quá 30 s -> gửi 0x0302 (tủ có thể đã chạy) rồi cắt");
 
         var (o5, w5, _, _) = Mk(_ => { }, c => { c.CanMap = new byte[] { 1 }; c.BarCode = "SN1"; }); Run(o5);
-        CHK(o5.Phase == StartPhase.Started && w5.Count(0x0106) == 1 && w5.Sent.FindIndex(x => x.Cmd == 0x0401) < w5.Sent.FindIndex(x => x.Cmd == 0x0211)
-            && o5.CmdLog.Count(l => l.Contains("<-")) == 4, "có bảng CAN -> gửi 0x0106; mã vạch 0x0401 trước 0x0211; nhật ký đủ 4 trả lời");
+        CHK(o5.Phase == StartPhase.Started && w5.Count(0x0106) == 0 && w5.Sent.FindIndex(x => x.Cmd == 0x0401) < w5.Sent.FindIndex(x => x.Cmd == 0x0211)
+            && o5.CmdLog.Count(l => l.Contains("<-")) == 4, "có bảng CAN -> vẫn KHÔNG gửi 0x0106 (lệnh cấm); mã vạch 0x0401 trước 0x0211; nhật ký đủ 4 trả lời");
+        int n302 = w5.Count(0x0302); o5.Abort("thử E-STOP");
+        CHK(o5.Phase == StartPhase.Aborted && o5.AbortStopSent && w5.Count(0x0302) == n302 + 1, "Abort (E-STOP) sau khi đã Start: gửi 0x0302 Stop tới tủ rồi mới hạ DO");
     }
 
     // 49c. Điều kiện tự dừng khi chạy rig (thuần tính) + nấc hv không gửi lệnh xuống tủ
@@ -790,6 +800,36 @@ static int SelfTest(bool verbose = false)
         bool sc = false;
         (string why, bool done)? C(ChannelRt? r, RigFeedback f, long run = 30000, long rtAge = 500, long bmsAge = 100, long bdc = 0, bool started = true) => RigMonitor.Check(r, rtAge, f, bmsAge, ml, run, bdc, 0, started, ref sc);
         CHK(C(Rt(), Ok()) == null, "rig: mọi thứ bình thường -> đi tiếp");
+        {   // quy trình nhiều bước: xả tới SOC thấp -> sạc tới SOC cao -> nghỉ
+            List<TestStep> F() => new()
+            {
+                new TestStep { Name = "XA", Mode = StepMode.CC, Current = -20, Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Le, Value = 30 }, new Cutoff { Type = CutoffType.Time, Value = 3600, Action = CutoffAction.Stop } } },
+                new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 30, Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 50 } } },
+                new TestStep { Name = "NGHI", Mode = StepMode.Rest, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = CutoffAction.Stop } } },
+            };
+            var fsup = new RigFlowSupervisor(F());
+            CHK(RigFlowSupervisor.Needed(F()) && fsup.MaxAmps == 30, "flow-sup: nhận ra điều kiện cắt SOC phía PC, dòng lớn nhất 30 A");
+            CHK(fsup.Tick(1, 62, -20, 1000).act == RigFlowSupervisor.Act.None, "flow-sup: pack vào ở SOC cao, đang xả -> KHÔNG dừng (khác đường một bước)");
+            CHK(fsup.Tick(1, double.NaN, -20, 1500).act == RigFlowSupervisor.Act.None && fsup.Tick(1, -1, -20, 1600).act == RigFlowSupervisor.Act.None, "flow-sup: chưa có SOC -> không làm gì");
+            var j1 = fsup.Tick(1, 30, -20, 2000);
+            CHK(j1.act == RigFlowSupervisor.Act.Jump && j1.toStep == 2, "flow-sup: xả tới ngưỡng -> nhảy bước 2");
+            CHK(fsup.Tick(1, 29.9, -20, 3000).act == RigFlowSupervisor.Act.None, "flow-sup: đang chờ tủ sang bước -> không gửi dồn");
+            var j2 = fsup.Tick(1, 29.9, -20, 7100);
+            CHK(j2.act == RigFlowSupervisor.Act.Jump && j2.toStep == 2, "flow-sup: 5 s tủ chưa sang bước -> gửi lại");
+            CHK(fsup.Tick(2, 30, 30, 8000).act == RigFlowSupervisor.Act.None && fsup.Pending < 0, "flow-sup: tủ sang bước 2 -> xong lệnh nhảy");
+            CHK(fsup.Tick(2, 49.9, 30, 9000).act == RigFlowSupervisor.Act.None, "flow-sup: đang sạc, chưa tới ngưỡng -> đi tiếp");
+            var j3 = fsup.Tick(2, 50, 30, 10000);
+            CHK(j3.act == RigFlowSupervisor.Act.Jump && j3.toStep == 3, "flow-sup: sạc tới ngưỡng -> nhảy bước nghỉ");
+            CHK(fsup.Tick(3, 50.2, 0, 11000).act == RigFlowSupervisor.Act.None, "flow-sup: bước nghỉ -> để tủ tự đếm thời gian");
+            var fsup2 = new RigFlowSupervisor(F()); fsup2.Tick(1, 30, -20, 0); fsup2.Tick(1, 30, -20, 5001); fsup2.Tick(1, 30, -20, 10002);
+            CHK(fsup2.Tick(1, 30, -20, 15003).act == RigFlowSupervisor.Act.Fault, "flow-sup: gửi 3 lần tủ không sang bước -> dừng bảo vệ");
+            CHK(new RigFlowSupervisor(F()).Tick(0, 52.5, 30, 0).act == RigFlowSupervisor.Act.Fault, "flow-sup: SOC vượt ngưỡng sạc + 2 % mà còn dòng sạc -> dừng bảo vệ dù không đọc được bước");
+            CHK(new RigFlowSupervisor(F()).Tick(0, 27.9, -20, 0).act == RigFlowSupervisor.Act.Fault, "flow-sup: SOC dưới ngưỡng xả − 2 % mà còn dòng xả -> dừng bảo vệ");
+            var last = new List<TestStep> { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40 } } } };
+            CHK(new RigFlowSupervisor(last).Tick(1, 40, 10, 0).act == RigFlowSupervisor.Act.Finish, "flow-sup: bước cuối đạt SOC -> kết thúc đạt");
+            var keyed = new List<TestStep> { new TestStep { Mode = StepMode.CC, Current = 10, Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40, SignalKey = 135173 } } } };
+            CHK(!RigFlowSupervisor.Needed(keyed) && new RigFlowSupervisor(keyed).Tick(1, 45, 10, 0).act == RigFlowSupervisor.Act.None, "flow-sup: điều kiện SOC có khoá tín hiệu -> để tủ tự cắt");
+        }
         CHK(C(Rt(), Ok(), bmsAge: 2500) is { done: false }, "rig: BMS im lặng > 2 s -> dừng bảo vệ");
         var mf1 = Ok(); mf1.HvSts = 0; CHK(C(Rt(), mf1) is { done: false }, "rig: BMS báo HV tắt -> dừng bảo vệ");
         var mf2 = Ok(); mf2.HvilOk = false; CHK(C(Rt(), mf2) is { done: false }, "rig: HVIL hở -> dừng bảo vệ");

@@ -107,9 +107,8 @@ public sealed class StartOrchestrator
                     Set(_crash != null ? "relay mở + crash-PWM ON (đã đọc lại)" : "relay mở (an toàn)", StartPhase.RelaysOpen); break;
                 case StartPhase.RelaysOpen:
                     // 0x0106 là thao tác CẤU HÌNH riêng của phần mềm gốc, KHÔNG nằm trong chuỗi Start. Gửi bảng rỗng có thể xoá gán CAN của kênh
-                    // -> chỉ gửi khi hồ sơ cho sẵn bảng (CanMap), mặc định bỏ qua và dùng cấu hình tủ đang giữ.
-                    if (_c.CanMap.Length > 0) { Log(SxCmd.MapDbcToCh, _w.Send((ushort)SxCmd.MapDbcToCh, SxWrite.BindCanToChannel(_c.Channel, _c.CanMap))); Set("đã map DBC→kênh (0x0106)", StartPhase.DbcMapped); }
-                    else Set("giữ gán CAN/DBC của tủ (không gửi 0x0106)", StartPhase.DbcMapped);
+                    // -> KHÔNG bao giờ gửi (lệnh cấm, SxReadable.IsForbidden); luôn dùng cấu hình tủ đang giữ.
+                    Set("giữ gán CAN/DBC của tủ (không gửi 0x0106)", StartPhase.DbcMapped);
                     break;
                 case StartPhase.DbcMapped:
                     _pci.SetLine(_c.Channel, ChLine.BmsPower, true); _tBmsPower = nowMs; Set("BMS+ ON, chờ 1,5s", StartPhase.BmsPowered); break;
@@ -200,8 +199,11 @@ public sealed class StartOrchestrator
     }
 
     /// <summary>Dừng KHẨN do sự cố/E-STOP: tắt DO TRỰC TIẾP (không qua guard) + dừng bơm. OFF luôn an toàn.</summary>
+    public bool AbortStopSent { get; private set; }
     public void Abort(string why)
     {
+        // Từ lúc đã gửi lệnh xuống tủ: gửi Stop 0x0302 TRƯỚC (kể cả khi E-STOP đã chặn guard) để tủ ngừng ra dòng rồi mới mở rơ-le.
+        if (Phase >= StartPhase.DbcMapped && Phase is not (StartPhase.Stopped or StartPhase.Aborted)) AbortStopSent = _w.SendStopAlways((short)_c.Channel);
         _pump.Reset(); _crash?.Off();   // tắt crash-PWM: BMS chủ động cắt HV (fail-safe)
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "ABORT: " + why; Phase = StartPhase.Aborted;

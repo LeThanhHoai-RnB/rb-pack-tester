@@ -26,6 +26,55 @@ public sealed class RigLimits
     public long BmsSilentMs = 2000, RtSilentMs = 10000, StartGraceMs = 20000;
 }
 
+/// <summary>Giám sát quy trình nhiều bước ở nấc charge (--flow). Tủ tự đếm thời gian/áp của từng bước; điều kiện cắt theo SOC
+/// không có khoá tín hiệu (SignalKey = 0) thì tủ không tự cắt -> PC xét SOC của BMS và gửi 0x0305 nhảy bước, hoặc kết thúc.
+/// Thuần tính (test offline). CHƯA chạy trên tủ thật với pack.</summary>
+public sealed class RigFlowSupervisor
+{
+    public enum Act { None, Jump, Finish, Fault }
+    public const int MaxTries = 3; public const long RetryMs = 5000; public const double Margin = 2;
+    private readonly List<TestStep> _steps; private int _pendTo = -1, _tries; private long _pendAt;
+    public RigFlowSupervisor(List<TestStep> steps) { _steps = steps; }
+    private static bool PcSoc(Cutoff c) => c.Type == CutoffType.Soc && c.SignalKey == 0;
+    /// <summary>Quy trình có điều kiện cắt SOC mà PC phải tự xét.</summary>
+    public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc));
+    public double MaxAmps => _steps.Count == 0 ? 0 : _steps.Max(s => Math.Abs(s.Current));
+    public int Pending => _pendTo;
+
+    /// <summary>cabStep = bước tủ đang báo (1-based); soc, cur = SOC và dòng BMS đo (dương = sạc).</summary>
+    public (Act act, int toStep, string why) Tick(int cabStep, double soc, double cur, long now)
+    {
+        if (double.IsNaN(soc) || soc < 0) return (Act.None, 0, "");
+        // trần an toàn: SOC đã vượt MỌI ngưỡng cắt của quy trình mà dòng vẫn chạy -> dừng bảo vệ (kể cả khi không đọc được bước của tủ)
+        var all = _steps.SelectMany(s => s.Cutoffs).Where(PcSoc).ToList();
+        var ge = all.Where(c => c.Cmp == Cmp.Ge).ToList(); var le = all.Where(c => c.Cmp == Cmp.Le).ToList();
+        if (!double.IsNaN(cur))
+        {
+            if (cur > 1 && ge.Count > 0 && soc >= ge.Max(c => c.Value) + Margin) return (Act.Fault, 0, $"SOC {soc:F1}% vượt ngưỡng cắt sạc của quy trình mà vẫn còn dòng sạc");
+            if (cur < -1 && le.Count > 0 && soc <= le.Min(c => c.Value) - Margin) return (Act.Fault, 0, $"SOC {soc:F1}% dưới ngưỡng cắt xả của quy trình mà vẫn còn dòng xả");
+        }
+        if (_pendTo > 0)
+        {
+            if (cabStep == _pendTo) { _pendTo = -1; _tries = 0; }
+            else if (now - _pendAt < RetryMs) return (Act.None, 0, "");
+            else if (_tries >= MaxTries) return (Act.Fault, 0, $"tủ không sang bước {_pendTo} sau {MaxTries} lần gửi 0x0305");
+            else { _tries++; _pendAt = now; return (Act.Jump, _pendTo, $"gửi lại lần {_tries}"); }
+        }
+        if (cabStep < 1 || cabStep > _steps.Count) return (Act.None, 0, "");
+        var st = _steps[cabStep - 1];
+        foreach (var c in st.Cutoffs)
+        {
+            if (!PcSoc(c) || !c.Met(new StepMeas { Soc = soc })) continue;
+            string why = $"bước {cabStep} '{st.Name}': SOC {soc:F1}% đạt điều kiện cắt";
+            if (c.Action == CutoffAction.Stop || (c.Action == CutoffAction.Next && cabStep == _steps.Count)) return (Act.Finish, 0, why + " -> hết quy trình");
+            int to = c.Action == CutoffAction.JumpTo ? c.JumpTo : cabStep + 1;
+            if (to < 1 || to > _steps.Count || to == cabStep) return (Act.Fault, 0, why + $" nhưng bước đích {to} không hợp lệ");
+            _pendTo = to; _tries = 1; _pendAt = now; return (Act.Jump, to, why + $" -> nhảy bước {to}");
+        }
+        return (Act.None, 0, "");
+    }
+}
+
 /// <summary>Điều kiện dừng khi đang chạy. Thuần tính (test offline). null = đi tiếp.</summary>
 public static class RigMonitor
 {
@@ -231,8 +280,9 @@ public static class RigCharge
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
         if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "jump" or "reset" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | jump | reset | start | startstop | pause | hv | charge"); return 1; }
-        _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
+        _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
+        if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
         _noAutoStop = stage == "start"; if (_noAutoStop) stage = "startstop";   // nấc start = nạp + Start, KHÔNG tự Stop (chỉ chạy qua giao diện đang giữ kết nối)
         _pauseAfter = _noAutoStop && a.Contains("--pause-after");   // Start rồi Tạm dừng ngay, giữ ở Tạm dừng (để thử Nhảy bước/Reset)
@@ -252,7 +302,7 @@ public static class RigCharge
         L.ProtPowerW ??= prof.PowerMaxW;
         double maxA = L.ChargeCurrentA ?? 0;
         double amps = Num(a, "--amps", 0);
-        if (stage == "charge" && (amps <= 0 || maxA <= 0 || amps > maxA)) { Console.WriteLine($"Nấc charge cần --amps trong (0, {maxA}] (trần lấy từ hồ sơ)."); return 1; }
+        if (stage == "charge" && Arg(a, "--flow") == null && (amps <= 0 || maxA <= 0 || amps > maxA)) { Console.WriteLine($"Nấc charge cần --amps trong (0, {maxA}] (trần lấy từ hồ sơ)."); return 1; }
         if (stage != "hv" && L.ProtV == null) { Console.WriteLine("Thiếu ngưỡng áp bảo vệ (protV / packV / PackVoltageMin-Max) -> không gửi 0x0211."); return 1; }
         var lim = new RigLimits
         {
@@ -281,10 +331,17 @@ public static class RigCharge
             else if (stage == "startstop")   // chỉ một bước NGHỈ: tủ không xuất dòng, không xuất áp
                 cfg.Steps = Enumerable.Range(1, _nRest).Select(k => new TestStep { Name = _nRest == 1 ? "REST" : $"REST{k}", Mode = StepMode.Rest,
                     Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = k == _nRest ? CutoffAction.Stop : CutoffAction.Next } } }).ToList();
-            else if (Arg(a, "--flow") is { } fp) cfg.Steps = TestFlow.Load(fp).Steps;
+            else if (Arg(a, "--flow") is { } fp)
+            {
+                var tf = TestFlow.Load(fp); cfg.Steps = tf.Steps; _flowNote = $"quy trình '{tf.Name}' {tf.Steps.Count} bước ({string.Join(" → ", tf.Steps.Select(x => x.Mode == StepMode.Rest ? "nghỉ" : x.Current < 0 ? "xả" : "sạc"))})";
+                if (tf.Steps.Count is < 1 or > 10) { Console.WriteLine("Quy trình phải có 1–10 bước -> không chạy."); return 1; }
+                if (tf.Steps.Any(x => x.Mode == StepMode.Loop || x.Cutoffs.Count == 0)) { Console.WriteLine("Quy trình có bước lặp hoặc bước thiếu điều kiện cắt -> không chạy ở nấc charge."); return 1; }
+                _sup = new RigFlowSupervisor(tf.Steps);
+                lim.Amps = _sup.MaxAmps; lim.SocTarget = -1;   // SOC do từng bước của quy trình quyết định
+            }
             else cfg.Steps = new() { new TestStep { Name = "CC", Mode = StepMode.CC, Current = stage == "charge" ? amps : Math.Min(1, maxA > 0 ? maxA : 1),
                 Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = lim.MaxSecs > 0 ? lim.MaxSecs : 600, Action = CutoffAction.Stop } } } };
-            if (cfg.Steps.Any(s => Math.Abs(s.Current) > maxA && maxA > 0)) { Console.WriteLine($"Quy trình có bước vượt trần dòng của hồ sơ ({maxA} A) -> không chạy."); return 1; }
+            if (cfg.Steps.Any(s => Math.Abs(s.Current) > maxA) && (maxA > 0 || _sup != null)) { Console.WriteLine($"Quy trình có bước vượt trần dòng của hồ sơ ({maxA} A) -> không chạy."); return 1; }
         }
         var adv = SxWrite.SetAdvStepInfo(AdvStepInfo.From(cfg.Limits, cfg.Steps, cfg.StepGuid, cfg.DbcMd5, cfg.RecordMs));
         var add = cfg.Steps.Count > 0 ? SxWrite.AddStep(cfg.StepGuid, 1, cfg.Steps) : Array.Empty<byte>();
@@ -304,6 +361,7 @@ public static class RigCharge
             "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. Trước đó 0x0303 Tạm dừng nếu kênh chưa tạm dừng. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
             "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {(_flowNote != "" ? _flowNote : _nRest + " bước NGHỈ 60 s")}) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_pauseAfter ? " -> 0x0303 Tạm dừng ngay -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : _noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
+            _ when _sup != null => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; chạy {_flowNote}, dòng lớn nhất {lim.Amps} A; PC xét SOC của BMS để gửi 0x0305 nhảy bước{(RigFlowSupervisor.Needed(cfg.Steps) ? "" : " (quy trình này không có điều kiện cắt SOC phía PC)")}; dừng khi hết quy trình hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng. Đường nhiều bước CHƯA chạy với pack thật.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
         if (stage is "hv" or "charge")
@@ -352,6 +410,7 @@ public static class RigCharge
         if (f.Steps[^1].Cutoffs[0].Action != CutoffAction.Stop) return "bước cuối phải có hành động Stop";
         return null;
     }
+    private static RigFlowSupervisor? _sup;
     private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
     /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>
@@ -592,7 +651,8 @@ public static class RigCharge
                 nSoc = prof.Name(dbc, "Soc", "SocActual_EST"), nAllow = prof.Name(dbc, "AllowChgCurr", "AllowChgCurr"), nReq = prof.Name(dbc, "HvReq", "HVOnOff_REQ"), nT = prof.Name(dbc, "CellTempMax", "MaxCellTemp");
             var reqMsg = nReq == null ? null : dbc.Messages.FirstOrDefault(m => m.Sig(nReq) != null);
             if (nHv == null || nSys == null || nHvil == null || nIns == null || reqMsg == null) { Console.WriteLine("  Hồ sơ/DBC thiếu tên tín hiệu HV/Sys/HVIL/cách điện/HvReq -> không chạy."); return 1; }
-            var orch = new StartOrchestrator(guard, pci, dio, pump, new GuardedWriter(writer, guard), cfg, crash);
+            var gwFlow = new GuardedWriter(writer, guard);
+            var orch = new StartOrchestrator(guard, pci, dio, pump, gwFlow, cfg, crash);
             bool HvReqOn() => orch.Phase is StartPhase.HvOn or StartPhase.OcvChecked or StartPhase.Started or StartPhase.Running;
             for (int k = 0; k < prof.Frames.Count; k++)
             {
@@ -628,13 +688,30 @@ public static class RigCharge
                     }
                     if (cabOk) Cabinet();
                     fb.PackVolt = rt != null && now - rtAt < 3000 && rt.V > 1 ? rt.V : fb.BmsVolt;
-                    if (!guard.WriteAllowed()) { orch.Abort("E-STOP/guard mất an toàn"); break; }
+                    if (!guard.WriteAllowed())
+                    {   // E-STOP: Stop tới tủ TRƯỚC, chờ dòng về ~0 (tối đa 1,5 s) rồi mới mở rơ-le — tránh cắt rơ-le khi tủ còn ra dòng
+                        bool sent = orch.Phase >= StartPhase.DbcMapped && gwFlow.SendStopAlways((short)channel); long tw = Now();
+                        if (sent) { Console.WriteLine("  !! E-STOP/guard mất an toàn -> đã gửi 0x0302 Stop tới tủ, chờ dòng về 0 (tối đa 1,5 s)"); while (Now() - tw < 1500) { try { Cabinet(); } catch { break; } if (rt != null && Math.Abs(rt.I) < 1) break; System.Threading.Thread.Sleep(20); } }
+                        orch.Abort("E-STOP/guard mất an toàn"); break;
+                    }
                     if (orch.Phase == StartPhase.Running)
                     {
                         pump.Tick(now);
                         if (runAt < 0) { runAt = now; baseDc = rt?.DcAlarm ?? 0; baseAc = rt?.AcAlarm ?? 0; }
                         res = userStop ? ("người vận hành bấm Ctrl+C", false)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
+                        if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000)
+                        {
+                            var fa = _sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now);
+                            if (fa.act == RigFlowSupervisor.Act.Finish) res = (fa.why, true);
+                            else if (fa.act == RigFlowSupervisor.Act.Fault) res = (fa.why, false);
+                            else if (fa.act == RigFlowSupervisor.Act.Jump)
+                            {
+                                Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {fa.why}");
+                                try { byte sn = gwFlow.Send((ushort)SxCmd.Jump, SxWrite.Goto(cfg.StepGuid, fa.toStep, (short)channel)); Console.WriteLine($"  -> 0x0305 sn={sn} (bước {fa.toStep})"); }
+                                catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException) { res = ("mất kết nối tới tủ khi gửi 0x0305: " + ex.Message, false); }
+                            }
+                        }
                         if (res != null) orch.BeginStop(now, res.Value.why);
                     }
                     else

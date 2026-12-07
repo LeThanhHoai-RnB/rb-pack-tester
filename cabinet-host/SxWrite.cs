@@ -414,7 +414,17 @@ public sealed class GuardedWriter
 {
     private readonly ISxWriter _w; private readonly SafetyGuard _g;
     public GuardedWriter(ISxWriter w, SafetyGuard g) { _w = w; _g = g; }
-    public byte Send(ushort cmd, byte[] payload) { _g.RequireWrite($"WRITE 0x{cmd:X4}"); return _w.Send(cmd, payload); }
+    public byte Send(ushort cmd, byte[] payload)
+    {
+        if (SxReadable.IsForbidden(cmd)) throw new SafetyBlockedException($"CẤM 0x{cmd:X4}: lệnh này không được gửi từ RB");
+        _g.RequireWrite($"WRITE 0x{cmd:X4}"); return _w.Send(cmd, payload);
+    }
+    /// <summary>CHỈ lệnh Stop 0x0302, gửi cả khi guard KHÔNG còn cho phép (E-STOP): dừng dòng của tủ là hướng an toàn,
+    /// phải tới tủ TRƯỚC khi mở rơ-le. Không ném lỗi (mất kết nối -> false).</summary>
+    public bool SendStopAlways(short channel)
+    {
+        try { _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop(channel)); return true; } catch { return false; }
+    }
     public SxAck? Poll(ushort cmd, byte sn) => _w.Poll(cmd, sn);   // đọc: không cần guard
 }
 

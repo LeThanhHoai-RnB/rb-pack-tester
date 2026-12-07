@@ -53,6 +53,9 @@ public static class SxReadable
         SxCmd.GdbVersion, SxCmd.GdbDcModule, SxCmd.GdbAcModule,
         SxCmd.GdbChannelWin, SxCmd.GdbHistory, SxCmd.GdbOpLog, SxCmd.GdbDeviceCfg,
     };
+    /// <summary>Lệnh CẤM gửi từ RB ở mọi lối (giao diện, dòng lệnh, WMS): 0x0306 Reset quy trình (tủ thật từ chối mã 2-15 cả 3 lần thử
+    /// 07/12/2026, tham số chưa rõ) và 0x0106 gán CAN/DBC cho kênh (chưa xác minh, có thể xoá gán CAN của kênh).</summary>
+    public static bool IsForbidden(ushort cmd) => cmd is 0x0306 or 0x0106;
     public static bool IsWrite(ushort cmd) =>
         cmd is 0x0001 or 0x0002 or 0x0201 or 0x0211 or 0x0202 or 0x0301 or 0x0302 or 0x0303 or 0x0304 or 0x0305 or 0x0306 or 0x0307 or 0x0308 or 0x0309 or 0x030A or 0x030B or 0x030C
             or 0x030D or 0x0310 or 0x0401 or 0x0105 or 0x0106 or 0x0108 or 0x050B

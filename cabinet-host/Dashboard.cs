@@ -43,7 +43,7 @@ public static class Dashboard
     private static string _ip = "";
     /// <summary>Các lệnh ghi cho phép đi qua cổng nội bộ của giao diện (đều đã chạy thật trên tủ 07/12/2026).</summary>
     private static readonly HashSet<ushort> Allowed = new() { 0x0211, 0x0202, 0x0301, 0x0302, 0x0303, 0x0304, 0x0310, 0x030D,
-        0x0305, 0x0306 };   // 0x0305/0x0306: bố cục khớp bản gốc nhưng CHƯA chạy trên tủ thật
+        0x0305 };   // 0x0306 (Reset) và 0x0106 bị CẤM ở mọi lối: xem SxReadable.IsForbidden
 
     public sealed class CmdStep { public int Cmd { get; set; } public string PayloadHex { get; set; } = ""; public int AckMs { get; set; } = 3000;
         public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; }
@@ -91,7 +91,7 @@ public static class Dashboard
         if (!CmdGate.Wait(0)) return "  ĐANG chạy một chuỗi lệnh khác -> từ chối.\n  KẾT QUẢ: LỖI\n";
         try
         {
-            if (sc.Steps.Count == 0 || sc.Steps.Any(x => !Allowed.Contains((ushort)x.Cmd))) { L("  Chuỗi có lệnh không nằm trong danh sách cho phép -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            if (sc.Steps.Count == 0 || sc.Steps.Any(x => !Allowed.Contains((ushort)x.Cmd) || SxReadable.IsForbidden((ushort)x.Cmd))) { L("  Chuỗi có lệnh không nằm trong danh sách cho phép -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
             var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
                 .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
             if (busy.Count > 0) { L($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
