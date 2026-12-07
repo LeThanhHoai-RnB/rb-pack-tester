@@ -56,7 +56,7 @@ public sealed class RbConsole
     }
 
     public sealed class SimReq { public int Channel { get; set; } = 1; public string Flow { get; set; } = ""; public string Model { get; set; } = "VF3 CKD"; public string BarCode { get; set; } = ""; }
-    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; }
+    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool PauseAfter { get; set; } }
     public sealed class AuthReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; public string Old { get; set; } = ""; public string Role { get; set; } = ""; }
 
     private static (int, string, string) Err(int status, string code) => (status, "application/json", "{\"error\":\"" + code + "\"}");
@@ -214,7 +214,7 @@ public sealed class RbConsole
                         fpath = Path.Combine(_dir, "flows", fname + ".json");
                         if (!File.Exists(fpath)) return Err(404, "no_flow");
                     }
-                    string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath);
+                    string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath, r.PauseAfter);
                     bool ok = log.Contains("KẾT QUẢ: OK");
                     _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")}{(fpath != null ? " · " + fname : "")} · {(ok ? "OK" : "LỖI")}");
                     if (ok && r.Op == "start") LiveRecord(r.Channel, fpath != null ? fname : "3 bước nghỉ");
