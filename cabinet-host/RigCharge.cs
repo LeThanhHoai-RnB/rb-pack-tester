@@ -113,7 +113,7 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | startstop | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "stop" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | startstop | hv | charge"); return 1; }
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
@@ -164,6 +164,7 @@ public static class RigCharge
         Console.WriteLine($"  OCV cho phép [{cfg.OcvLow}-{cfg.OcvHigh}] V · cách điện ≥ {cfg.InsulationMinKohm} kΩ · bảo vệ áp [{lim.VMin}-{lim.VMax}] V · MD5 DBC {(cfg.DbcMd5.Length > 0 ? "có" : "KHÔNG gửi")}");
         Console.WriteLine(stage switch
         {
+            "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
             "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
@@ -216,6 +217,29 @@ public static class RigCharge
             if (cabOk) { long tw = Now(); while (Now() - tw < 4000 && guard.WriteAllowed()) { Cabinet(); System.Threading.Thread.Sleep(50); } }
             Console.WriteLine(rt != null ? $"  realtime kênh {channel}: {rt.StatusName} V={rt.V:F2} I={rt.I:F2} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} event={rt.EventLog}" : "  CHƯA nhận realtime của tủ.");
             if (needCab && rt == null) { Console.WriteLine("  Không có realtime -> không gửi lệnh ghi."); return 1; }
+
+            if (stage == "stop")
+            {
+                var gw = new GuardedWriter(writer, guard);
+                SxAck? ack = null; long ts = Now();
+                try
+                {
+                    byte sn = gw.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)channel));
+                    Console.WriteLine($"  -> 0x0302 Stop sn={sn}");
+                    while (ack == null && Now() - ts < cfg.AckTimeoutMs && guard.WriteAllowed()) { Cabinet(); ack = gw.Poll((ushort)SxCmd.Stop, sn); if (ack == null) System.Threading.Thread.Sleep(20); }
+                }
+                catch (Exception ex) when (ex is System.IO.IOException or System.Net.Sockets.SocketException or ObjectDisposedException or InvalidOperationException)
+                { Console.WriteLine($"  !! MẤT KẾT NỐI tới tủ khi gửi/chờ Stop: {ex.Message}"); return 3; }
+                Console.WriteLine(ack == null ? "  <- KHÔNG trả lời" : $"  <- 0x0302 {ack} sau {Now() - ts} ms");
+                string last = ""; long te = Now();
+                while (Now() - te < 8000)
+                {
+                    Cabinet(); string cur = rt != null ? $"{rt.StatusName} V={rt.V:F2} I={rt.I:F3} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} step={rt.StepId}/{rt.StepNum}" : "";
+                    if (cur != last) { Console.WriteLine($"  [sau Stop +{(Now() - te) / 1000.0:F1}s] {cur}"); last = cur; }
+                    System.Threading.Thread.Sleep(100);
+                }
+                return ack is { Ok: true } ? 0 : 3;
+            }
 
             if (stage == "cmd")
             {
