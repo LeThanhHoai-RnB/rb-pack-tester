@@ -420,16 +420,17 @@ public sealed class RbConsole
             runs = runs.Select(r => new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, r.Reasons, samples = _his.SampleCount(r.Id) }) });
     }
 
-    private void LiveRecord(int ch, string flowName, string model, string barcode, PackModel? pm)
+    private string LiveRecord(int ch, string flowName, string model, string barcode, PackModel? pm, bool autoStopOnProtect = false)
     {
-        lock (_lock) if (!_recording.Add(ch)) return;
+        lock (_lock) if (!_recording.Add(ch)) return "";
+        string id = "";
+        try { id = _his.StartRun(new RunRecord { Model = model, Flow = flowName, Channel = ch, BarCode = barcode, Source = "live" }); }
+        catch { lock (_lock) _recording.Remove(ch); return ""; }
         _ = Task.Run(async () =>
         {
-            string id = "";
             try
             {
-                id = _his.StartRun(new RunRecord { Model = model, Flow = flowName, Channel = ch, BarCode = barcode, Source = "live" });
-                bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0; double vMin = double.MaxValue, vMax = double.MinValue, tMax = double.MinValue;
+                bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0, protectFor = 0; bool autoStopped = false; double vMin = double.MaxValue, vMax = double.MinValue, tMax = double.MinValue;
                 while (Environment.TickCount64 - t0 < 4 * 3600_000L)
                 {
                     var r = Dashboard.LiveRt(ch);
@@ -440,6 +441,9 @@ public sealed class RbConsole
                         bool rest = last is "Stop" or "Complete" or "ErrRestart" or "Disconnect";
                         if (!rest) { sawActive = true; vMin = Math.Min(vMin, r.V); vMax = Math.Max(vMax, r.V); tMax = Math.Max(tMax, r.T); } if (last == "Protect") sawProtect = true;
                         idle = rest ? idle + 1 : 0;
+                        // lần chạy do WMS gọi: không có người đứng máy -> kênh ở Bảo vệ liên tục 10 s thì tự gửi Stop (0x0302) để job kết thúc là Không đạt
+                        protectFor = last == "Protect" ? protectFor + 1 : 0;
+                        if (autoStopOnProtect && !autoStopped && protectFor >= 10) { autoStopped = true; bool sok = Dashboard.LiveOp("stop", ch, 2).Contains("KẾT QUẢ: OK"); _audit.Record("wms", "live-stop", $"kênh {ch} · tự dừng vì Bảo vệ 10 s · {(sok ? "OK" : "LỖI")}"); }
                         if (idle >= 2 && (sawActive || Environment.TickCount64 - t0 > 8000)) break;
                     }
                     await Task.Delay(1000);
@@ -452,6 +456,47 @@ public sealed class RbConsole
             catch { if (id != "") try { _his.EndRun(id, "Stopped", DateTime.Now.ToString("o")); } catch { } }
             finally { lock (_lock) _recording.Remove(ch); }
         });
+        return id;
+    }
+
+    public IHisStore His => _his;
+
+    /// <summary>WMS (hợp đồng e09) yêu cầu chạy một pack trên TỦ THẬT. Chặt hơn nút Start của console:
+    /// phải nhận ra model (theo mã PN/SN hoặc tên), model ĐÃ DUYỆT, quy trình toàn bước NGHỈ (bước sạc/xả chạy qua chuỗi HV, không qua đường này), kênh đang rảnh.
+    /// Trả (true, mã lần chạy) hoặc (false, mã lỗi).</summary>
+    public (bool ok, string runIdOrErr) WmsStart(StartReq req)
+    {
+        if (!_live || !Dashboard.LiveOn) return (false, "live_off");
+        if (req.Channel < 1 || req.Channel > 4) return (false, "bad_channel");
+        var models = LoadModels();
+        var router = new PackRouter(models.SelectMany(m => PnList(m.PnPattern).Select(p => new PnRule { Pattern = p, Model = m.Name })));
+        string name = "";
+        foreach (var code in new[] { req.Pn, req.BarCode }) { if (name != "" || string.IsNullOrWhiteSpace(code)) continue; var hit = router.Resolve(code.Trim()); if (hit.ok) name = hit.model; }
+        if (name == "") name = req.Model ?? "";
+        var pm = models.FirstOrDefault(m => string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase));
+        if (pm == null) return (false, "no_model");
+        if (pm.Flow == "") return (false, "no_flow");
+        if (ApprovalState(pm) != "approved") return (false, "not_approved");
+        string fpath = FlowPath(pm.Flow);
+        if (!File.Exists(fpath)) return (false, "no_flow");
+        try { if (RigCharge.RestOnlyProblem(TestFlow.Load(fpath)) is { } why) return (false, "flow_not_rest_only: " + why); } catch (Exception e) { return (false, "bad_flow: " + e.Message); }
+        lock (_lock) if (_recording.Contains(req.Channel)) return (false, "channel_busy");
+        string bc = Clip(req.BarCode, 64).Replace(",", "");
+        string log = Dashboard.LiveOp("start", req.Channel, 2, fpath, false);
+        bool ok = log.Contains("KẾT QUẢ: OK");
+        _audit.Record("wms", "live-start", $"kênh {req.Channel} · {pm.Flow} · {pm.Name} · {bc} · {(ok ? "OK" : "LỖI")}");
+        if (!ok) return (false, "start_failed: " + (log.Split('\n').Select(l => l.Trim()).LastOrDefault(l => l != "") ?? ""));
+        string id = LiveRecord(req.Channel, pm.Flow, pm.Name, bc, pm, autoStopOnProtect: true);
+        return id != "" ? (true, id) : (false, "record_failed");
+    }
+
+    /// <summary>WMS yêu cầu dừng kênh trên tủ thật (0x0302).</summary>
+    public bool WmsStop(int ch)
+    {
+        if (!_live || !Dashboard.LiveOn || ch < 1 || ch > 4) return false;
+        bool ok = Dashboard.LiveOp("stop", ch, 2).Contains("KẾT QUẢ: OK");
+        _audit.Record("wms", "live-stop", $"kênh {ch} · {(ok ? "OK" : "LỖI")}");
+        return ok;
     }
 
     private static string SafeId(string id) => new(id.Where(ch => char.IsLetterOrDigit(ch) || ch == '-').ToArray());
@@ -677,8 +722,8 @@ public static class SoftwareStatus
             FlE, "PASS/FAIL against model limits", "The console calls PassFail.Evaluate at the end of each simulated run."),
         new(Da, "Kho lịch sử (file/CSV), báo cáo nghiệm thu, phát hiện bất thường", "hw", "Lần chạy thật bấm từ console được ghi vào Lịch sử (V/I/T mỗi giây). Chưa có SOC/dung lượng vì BMS chưa phát CAN.",
             DaE, "History store (file/CSV), acceptance report, anomaly detection", "Real runs started from the console are recorded in History (V/I/T every second). No SOC/capacity yet because the BMS sends no CAN."),
-        new(In, "WMS REST (/api/run/…), license", "sim", "Có API + selftest. Chưa nối WMS-2 thật; executor vẫn là mock.",
-            InE, "WMS REST (/api/run/…), licence", "API + self-test exist. Not connected to the real WMS-2; the executor is still a mock."),
+        new(In, "WMS REST (hợp đồng e09: /jobs), license", "sim", "Console --live nhận job của RB-WMS (--wms-port) và chạy trên tủ thật: chỉ model đã duyệt, quy trình toàn bước nghỉ, kênh rảnh; kết quả ghi vào Lịch sử. Bước sạc/xả theo job WMS chưa làm (cần chuỗi HV). Chưa nối WMS-2 của nhà máy.",
+            InE, "WMS REST (/api/run/…), licence", "Console --live accepts RB-WMS jobs (--wms-port) and runs them on the real cabinet: approved models only, rest-only flows, idle channel; results go to History. Charge/discharge from a WMS job is not done yet (needs the HV chain). Not connected to the plant WMS-2."),
         new(Ui, "Console web thống nhất (10 trang, VI/EN)", "hw", "Chạy với --live: Tổng quan/Kênh/Thiết bị dùng dữ liệu tủ thật. Phần mô phỏng trên PC vẫn giữ ở trang Kênh. Thêm trang Model pack và Cài đặt (07/12/2026).",
             UiE, "Unified web console (10 pages, VI/EN)", "With --live the Overview/Channels/Devices pages use real cabinet data. The PC simulation stays on the Channels page. Pack models and Settings pages added (07/12/2026)."),
         new(Ui, "Thông tin khách hàng / nhà cung cấp / trạm", "sim", "Trang Cài đặt (quyền Quản trị sửa); in ở đầu phiếu lần chạy và báo cáo theo mã sản xuất. Nội dung do người dùng tự điền — phần mềm không có giá trị mặc định.",

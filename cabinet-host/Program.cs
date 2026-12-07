@@ -1066,6 +1066,11 @@ static int SelfTest(bool verbose = false)
             && rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"approved\""), "Console: duyệt quy trình của model");
         {
             var jm = new RbConsole.PackModel { SocEndMin = 28, SocEndMax = 33, PackVMax = 400, TempMax = 45 };
+            {   // job WMS -> console: không ở chế độ tủ thật thì từ chối, không ghi lần chạy
+                var wa = new WmsApi(rbCon.His, rbCon.WmsStart, rbCon.WmsStop); wa.BinMap["bin-19"] = 1; int before = rbCon.His.ListRuns().Count;
+                var jr1 = wa.Handle("POST", "/jobs", "{\"job_id\":\"J-ST-1\",\"bin\":\"bin-19\",\"pack\":{\"sn\":\"S1\",\"pn\":\"P1\",\"model\":\"M\"}}", null);
+                CHK(jr1.json.Contains("REJECTED_START") && jr1.json.Contains("live_off") && rbCon.His.ListRuns().Count == before && !rbCon.WmsStop(1), "Console: job WMS bị từ chối khi không nối tủ thật");
+            }
             {   // nhiều mẫu mã sản xuất cho một model
                 var pr = new PackRouter(new[] { ("M1", "AAA1*; AAA2*,BBB"), ("M2", "CCC*") }.SelectMany(x => RbConsole.PnList(x.Item2).Select(p => new PnRule { Pattern = p, Model = x.Item1 })));
                 CHK(RbConsole.PnList(" A*; B ,C/D ").Length == 4 && pr.Resolve("AAA2-0001").model == "M1" && pr.Resolve("BBB").model == "M1" && pr.Resolve("CCC9").model == "M2" && !pr.Resolve("AAA3").ok && !pr.Resolve("BBB1").ok, "Console: một model nhiều mẫu mã sản xuất");
@@ -2183,6 +2188,15 @@ if (a.Contains("--console"))
     Console.WriteLine(needAuth ? "[console] có đăng nhập — lần đầu mở trang sẽ tạo tài khoản quản trị (users.json chỉ lưu hash)."
                                : "[console] --no-auth: KHÔNG đăng nhập, mọi người dùng trên máy này có quyền Admin.");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
+    if (liveIp != null && a.Contains("--wms-port"))
+    {   // nhận job của RB-WMS (hợp đồng e09) ngay trong console: job -> model đã duyệt -> quy trình bước nghỉ -> tủ thật -> Lịch sử
+        var wapi = new WmsApi(con.His, con.WmsStart, con.WmsStop, ArgVal(a, "--wms-key"));
+        foreach (var kv in (ArgVal(a, "--bin-map") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+        { var p2 = kv.Split('='); if (p2.Length == 2 && int.TryParse(p2[1], out int bch)) wapi.BinMap[p2[0].Trim()] = bch; }
+        string wbind = ArgVal(a, "--wms-bind") ?? "localhost"; int wport = IntArg(a, "--wms-port", 8090);
+        Console.WriteLine($"[console] WMS e09 http://{wbind}:{wport}/jobs · bin→kênh: {wapi.BinMap.Count} mục · executor TỦ THẬT (chỉ model đã duyệt + quy trình bước nghỉ) · key={(ArgVal(a, "--wms-key") != null ? "BẬT" : "tắt")}");
+        _ = wapi.Serve(wport, cts.Token, wbind);
+    }
     await con.Serve(IntArg(a, "--port", 8088), cts.Token);
     return 0;
 }

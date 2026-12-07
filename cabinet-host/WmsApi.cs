@@ -8,7 +8,7 @@ using System.Text.Json;
 
 namespace RbCabinetHost;
 
-public sealed class StartReq { public string Model { get; set; } = ""; public string Flow { get; set; } = ""; public int Channel { get; set; } = 1; public string BarCode { get; set; } = ""; }
+public sealed class StartReq { public string Model { get; set; } = ""; public string Flow { get; set; } = ""; public int Channel { get; set; } = 1; public string BarCode { get; set; } = ""; public string Pn { get; set; } = ""; }
 public sealed class StopReq { public int Channel { get; set; } = 1; }
 public sealed class CtlReq { public int Channel { get; set; } = 1; public int Arg { get; set; } }
 
@@ -78,7 +78,7 @@ public sealed class WmsApi
                     else
                     {
                         js.Channel = ch;
-                        var (ok, res) = _onStart(new StartReq { Model = jr.Pack.Model, Channel = ch, BarCode = jr.Pack.Sn });
+                        var (ok, res) = _onStart(new StartReq { Model = jr.Pack.Model, Channel = ch, BarCode = jr.Pack.Sn, Pn = jr.Pack.Pn });
                         if (ok) { js.RunId = res; js.Status = "STARTED"; } else { js.Status = "REJECTED_START"; js.Error = res; }
                     }
                     return Ok(JobView(js));
@@ -96,7 +96,7 @@ public sealed class WmsApi
                 if (!done) return (200, "{\"result\":null}");
                 bool pass = string.Equals(run!.Result, "Pass", StringComparison.OrdinalIgnoreCase);
                 return Ok(new { result = new { process_result = pass ? "PASS" : "FAIL", event_id = run.Id, session_id = run.Id,
-                    measured = new { }, terminal_cause = pass ? null : run.Result } });
+                    measured = new { }, terminal_cause = pass ? null : (string.IsNullOrEmpty(run.Reasons) ? run.Result : run.Reasons) } });
             }
             if (method == "GET" && path == "/api/status")
                 return Ok(new { app = "rb-cabinet-host", version = "wms-1", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count });
