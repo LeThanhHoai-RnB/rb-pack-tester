@@ -29,6 +29,17 @@ public sealed class RigLimits
 /// <summary>Giám sát quy trình nhiều bước ở nấc charge (--flow). Tủ tự đếm thời gian/áp của từng bước; điều kiện cắt theo SOC
 /// không có khoá tín hiệu (SignalKey = 0) thì tủ không tự cắt -> PC xét SOC của BMS và gửi 0x0305 nhảy bước, hoặc kết thúc.
 /// Thuần tính (test offline). CHƯA chạy trên tủ thật với pack.</summary>
+/// <summary>Khoá "đang giữ kết nối tủ" giữa các tiến trình RB trên máy này. Nấc hv/charge dòng lệnh giữ khoá suốt lần chạy;
+/// console --live thấy khoá thì CHỜ, không nối tủ (tủ chỉ có một kết nối 10001 dùng chung — console mở lại giữa lúc đang sạc sẽ chen vào).
+/// Khoá là một file mở độc quyền: tiến trình giữ khoá chết thì hệ điều hành tự nhả.</summary>
+public static class CabinetLinkLock
+{
+    public static string PathOf => Path.Combine(Path.GetTempPath(), "rb-cabinet-link.lock");
+    public static FileStream? TryHold(string? path = null)
+    { try { return new FileStream(path ?? PathOf, FileMode.OpenOrCreate, FileAccess.ReadWrite, FileShare.None); } catch (IOException) { return null; } catch (UnauthorizedAccessException) { return null; } }
+    public static bool HeldByOther(string? path = null) { using var f = TryHold(path); return f == null; }
+}
+
 public sealed class RigFlowSupervisor
 {
     public enum Act { None, Jump, Finish, Fault }
@@ -390,6 +401,11 @@ public static class RigCharge
         if (_hisDir != null && _hisModel == "" && _hisBar != "") _hisModel = RigHis.ModelOf(_hisDir, _hisBar);   // tự nhận model theo mẫu mã sản xuất của trang Model pack
         if (stage is "hv" or "charge") Console.WriteLine(_hisDir != null ? $"  ghi Lịch sử console: {_hisDir} · model \"{_hisModel}\" · mã sản xuất \"{_hisBar}\"" : "  KHÔNG ghi Lịch sử console (thêm --his <thư mục console> --model <tên> --barcode <mã> để ghi)");
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
+        if (stage is "hv" or "charge")
+        {
+            _linkLock = CabinetLinkLock.TryHold();
+            if (_linkLock == null) { Console.WriteLine("  Một tiến trình RB khác đang giữ kết nối tủ (khoá rb-cabinet-link) -> không chạy."); return 2; }
+        }
         var via = ViaDashboard((int)Num(a, "--via-port", 8080), channel, stage, ip, cfg, adv, add, (long)Num(a, "--hold", 10) * 1000);
         if (via != null) return via.Value;
         if (_mode is "jump" or "reset") { Console.WriteLine($"  Nấc {_mode} chỉ chạy khi giao diện theo dõi đang mở và giữ kết nối tới tủ -> không gửi."); return 2; }
@@ -421,6 +437,7 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
+    private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
     private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
     /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>

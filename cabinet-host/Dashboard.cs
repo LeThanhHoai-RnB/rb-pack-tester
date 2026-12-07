@@ -150,11 +150,24 @@ public static class Dashboard
                       : "Thật — CHỈ ĐỌC. Giải mã field realtime (0x1001/0x1004) là P0 kế, cần capture để chốt offset.";
 
         using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
-        var bg = demo ? DemoLoop(cts.Token) : RealLoop(ip ?? "192.168.1.20", cts.Token);
+        var bg = demo ? DemoLoop(cts.Token) : WaitLinkThenReal(ip ?? "192.168.1.20", cts.Token);
         var http = Serve(port, cts.Token);
         Console.WriteLine($"[dashboard] http://localhost:{port}/  ({(demo ? "DEMO" : "tủ " + ip)}) — {secs}s");
         try { await Task.WhenAll(bg, http); } catch { }
         return 0;
+    }
+
+    /// <summary>Nấc hv/charge dòng lệnh đang giữ kết nối tủ thì chờ nó xong rồi mới nối (không chen vào kết nối 10001 dùng chung).</summary>
+    private static async Task WaitLinkThenReal(string ip, CancellationToken ct)
+    {
+        bool told = false;
+        while (!ct.IsCancellationRequested && CabinetLinkLock.HeldByOther())
+        {
+            if (!told) { told = true; Console.WriteLine("[dashboard] một lần chạy hv/charge bằng dòng lệnh đang giữ kết nối tủ -> chờ, chưa nối"); }
+            lock (Lock) { S.Note = "Đang có lần chạy hv/charge bằng dòng lệnh giữ kết nối tủ — console chờ, chưa nối tủ."; }
+            try { await Task.Delay(2000, ct); } catch { return; }
+        }
+        await RealLoop(ip, ct);
     }
 
     private static async Task DemoLoop(CancellationToken ct)

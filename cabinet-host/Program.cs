@@ -812,6 +812,9 @@ static int SelfTest(bool verbose = false)
             };
             var fsup = new RigFlowSupervisor(F());
             CHK(RigFlowSupervisor.Needed(F()) && fsup.MaxAmps == 30, "flow-sup: nhận ra điều kiện cắt SOC phía PC, dòng lớn nhất 30 A");
+            { string lp = Path.Combine(Path.GetTempPath(), "rb-selftest-link-" + Guid.NewGuid().ToString("N") + ".lock");
+              bool free0 = !CabinetLinkLock.HeldByOther(lp); var h = CabinetLinkLock.TryHold(lp); bool held = h != null && CabinetLinkLock.HeldByOther(lp) && CabinetLinkLock.TryHold(lp) == null; h?.Dispose();
+              CHK(free0 && held && !CabinetLinkLock.HeldByOther(lp), "khoá kết nối tủ: nấc hv/charge giữ -> tiến trình khác thấy bận; nhả -> rảnh"); try { File.Delete(lp); } catch { } }
             CHK(RigFlowSupervisor.SkipLeading(F(), 15) == 1, "flow-sup: pack vào ở SOC thấp hơn ngưỡng xả -> bỏ bước xả, không nạp cho tủ");
             CHK(RigFlowSupervisor.SkipLeading(F(), 62) == 0 && RigFlowSupervisor.SkipLeading(F(), 40) == 0, "flow-sup: SOC cao hơn ngưỡng xả -> giữ nguyên quy trình");
             CHK(RigFlowSupervisor.SkipLeading(F(), double.NaN) == 0 && RigFlowSupervisor.SkipLeading(F(), -1) == 0, "flow-sup: chưa có SOC -> không bỏ bước nào");
