@@ -173,7 +173,12 @@ public static class RigMonitor
         if (newAc != 0) return ($"tủ báo lỗi AC 0x{newAc:X}", false);
         var st = (ChannelStatus)rt.Status;
         if (st is ChannelStatus.Charge or ChannelStatus.Discharge or ChannelStatus.Shelve) sawCharge = true;
-        if (st == ChannelStatus.Complete) return ("tủ báo hết quy trình (Complete)", true);
+        if (st == ChannelStatus.Complete)
+        {   // Complete CŨ của lần chạy trước (tủ chưa kịp cập nhật sau Start) không phải là hết quy trình của lần này
+            if (sawCharge || lim.PreStatus != (int)rt.Status) return ("tủ báo hết quy trình (Complete)", true);
+            if (runMs > lim.StaleStatusMs) return ($"tủ vẫn báo Complete của lần chạy trước sau {lim.StaleStatusMs / 1000}s kể từ Start — quy trình không chạy", false);
+            return null;
+        }
         if (st is ChannelStatus.Protect or ChannelStatus.ErrRestart)
         {
             bool stale = !sawCharge && lim.PreStatus == (int)rt.Status && runMs <= lim.StaleStatusMs;   // vẫn là trạng thái cũ từ trước Start, tủ chưa kịp cập nhật

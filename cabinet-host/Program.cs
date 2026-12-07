@@ -814,6 +814,11 @@ static int SelfTest(bool verbose = false)
             CHK(C2(pr, 100) is { done: false }, "rig: tủ chuyển sang Protect (khác trạng thái trước Start) -> dừng ngay");
             l2.PreStatus = -1; CHK(C2(er, 100) is { done: false }, "rig: không rõ trạng thái trước Start mà tủ báo ErrRestart -> dừng ngay");
             l2.PreStatus = er; s2 = true; CHK(C2(er, 100) is { done: false }, "rig: đã từng thấy tủ sạc rồi về ErrRestart -> dừng ngay");
+            int cp = (int)ChannelStatus.Complete; s2 = false; l2.PreStatus = cp;
+            CHK(C2(cp, 100) == null && C2(cp, 4900) == null, "rig: tủ còn báo Complete của lần chạy TRƯỚC ngay sau Start -> chưa coi là hết quy trình");
+            CHK(C2(cp, 5100) is { done: false }, "rig: quá 5 s vẫn Complete cũ, chưa từng thấy chạy -> dừng, KHÔNG tính hoàn tất");
+            s2 = true; CHK(C2(cp, 100) is { done: true }, "rig: đã thấy tủ chạy rồi báo Complete -> hết quy trình");
+            s2 = false; l2.PreStatus = (int)ChannelStatus.Stop; CHK(C2(cp, 100) is { done: true }, "rig: trước Start là Stop, nay Complete -> hết quy trình");
         }
         {   // quy trình nhiều bước: xả tới SOC thấp -> sạc tới SOC cao -> nghỉ
             List<TestStep> F() => new()
