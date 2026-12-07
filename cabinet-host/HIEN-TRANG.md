@@ -21,7 +21,7 @@ Trong lệnh dòng lệnh, số kênh 1…4 tương ứng A9-1…A9-4 (ví dụ 
 ## 2. Phần mềm làm được gì
 
 - **Giám sát**: đọc realtime 4 kênh (trạng thái, V, I, T, bước, cảnh báo DC/AC đã giải mã), đọc cửa sổ giới hạn kênh và lịch sử lỗi của tủ.
-- **Điều khiển tủ** (đã chạy trên tủ thật, A9-1, không pack, bước nghỉ): nạp quy trình (0x0211, 0x0202), Start (0x0301), Stop (0x0302), Xoá lỗi (0x0310), Tạm dừng / Tiếp tục, Nhảy bước (0x0305). Mọi lệnh ghi đều đi qua khoá E-STOP; riêng Stop (0x0302) vẫn được gửi khi E-STOP đã nhấn, để tủ ngừng ra dòng trước khi phần mềm mở rơ-le (chưa thử trên phần cứng có dòng).
+- **Điều khiển tủ** (đã chạy trên tủ thật, A9-1, không pack, bước nghỉ): nạp quy trình (0x0211, 0x0202), Start (0x0301), Stop (0x0302), Xoá lỗi (0x0310), Tạm dừng / Tiếp tục, Nhảy bước (0x0305). Mọi lệnh ghi đều đi qua khoá E-STOP; riêng Stop (0x0302) vẫn được gửi khi E-STOP đã nhấn, gửi tới tủ rồi phần mềm mở rơ-le ngay, không chờ dòng về 0 (chưa thử trên phần cứng có dòng).
 - **Chuỗi có pack** (`--rig-charge … --stage hv | charge`): crash-PWM → BMS+ → KL15 → rest-bus → kiểm cách điện → rơ-le → yêu cầu HV → so OCV → sạc → dừng có trình tự. Đã kiểm offline; **chưa chạy với pack thật**.
 - **Console web 10 trang** (VI/EN, có đăng nhập, 3 vai trò Xem / Vận hành / Quản trị): Tổng quan, Kênh, Quy trình, Model pack, Lịch sử, Thiết bị, Nghiệm thu, Trạng thái phần mềm, Cài đặt, Tài khoản.
 - **Model pack**: mỗi model gắn một quy trình, một hoặc nhiều mẫu mã sản xuất (PN), tiêu chí Đạt/Không đạt và phải được quản trị duyệt trước khi chạy. Sửa quy trình sau khi duyệt thì phải duyệt lại.

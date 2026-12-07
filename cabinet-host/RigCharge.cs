@@ -689,9 +689,7 @@ public static class RigCharge
                     if (cabOk) Cabinet();
                     fb.PackVolt = rt != null && now - rtAt < 3000 && rt.V > 1 ? rt.V : fb.BmsVolt;
                     if (!guard.WriteAllowed())
-                    {   // E-STOP: Stop tới tủ TRƯỚC, chờ dòng về ~0 (tối đa 1,5 s) rồi mới mở rơ-le — tránh cắt rơ-le khi tủ còn ra dòng
-                        bool sent = orch.Phase >= StartPhase.DbcMapped && gwFlow.SendStopAlways((short)channel); long tw = Now();
-                        if (sent) { Console.WriteLine("  !! E-STOP/guard mất an toàn -> đã gửi 0x0302 Stop tới tủ, chờ dòng về 0 (tối đa 1,5 s)"); while (Now() - tw < 1500) { try { Cabinet(); } catch { break; } if (rt != null && Math.Abs(rt.I) < 1) break; System.Threading.Thread.Sleep(20); } }
+                    {   // E-STOP: Abort gửi 0x0302 Stop tới tủ rồi mở rơ-le NGAY, không chờ (anh Hoài quyết 07/12/2026)
                         orch.Abort("E-STOP/guard mất an toàn"); break;
                     }
                     if (orch.Phase == StartPhase.Running)
