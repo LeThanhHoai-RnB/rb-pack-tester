@@ -1663,6 +1663,7 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
             var due = new long[frames.Count]; var rc = new byte[frames.Count];
             var seen1 = new SortedDictionary<uint, int>(); var seen2 = new SortedDictionary<uint, int>();
             byte[]? last215 = null; long sent = 0, t0 = Environment.TickCount64, nextRep = 5000;
+            var lastData = new Dictionary<uint, byte[]>(); long firstRxMs = -1;
             while (Environment.TickCount64 - t0 < secs * 1000L)
             {
                 if (!guard.WriteAllowed()) { Console.WriteLine("  E-STOP MẤT an toàn -> dừng NGAY."); break; }
@@ -1674,7 +1675,7 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
                     if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (rc[i] & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); rc[i] = (byte)((rc[i] + 1) & 0x0F); }   // log CAN thật: RC đếm 0..15 (trước đây RB đếm 0..14)
                     bus1.Send(f.id, d, f.id > 0x7FF); due[i] = now + f.period; sent++;
                 }
-                foreach (var fr in bus1.ReadFrames(1)) { seen1[fr.id] = seen1.GetValueOrDefault(fr.id) + 1; if (fr.id == 0x215) last215 = fr.data; }
+                foreach (var fr in bus1.ReadFrames(1)) { seen1[fr.id] = seen1.GetValueOrDefault(fr.id) + 1; lastData[fr.id] = fr.data; if (firstRxMs < 0) firstRxMs = now; if (fr.id == 0x215) last215 = fr.data; }
                 if (c2) foreach (var fr in bus2.ReadFrames(1)) seen2[fr.id] = seen2.GetValueOrDefault(fr.id) + 1;
                 if (now >= nextRep) { Console.WriteLine($"    t={now / 1000}s: đã phát {sent}; bus1 nhận {seen1.Values.Sum()} khung/{seen1.Count} ID; bus2 nhận {seen2.Values.Sum()} khung/{seen2.Count} ID"); nextRep += 5000; }
             }
@@ -1684,6 +1685,26 @@ static int RigBmsConnect(int channel, int secs, string profilePath, string dbcPa
             if (last215 != null && dbc?.ById(0x215) is { } m215)
                 Console.WriteLine("     0x215: " + string.Join(", ", m215.Signals.Where(s => s.Name.Contains("Sys_STS") || s.Name.Contains("HVIL") || s.Name.Contains("HVOnOff") || s.Name.Contains("IGN")).Select(s => $"{s.Name}={SignalCodec.UnpackPhys(s, last215):0}")));
             else Console.WriteLine("     KHÔNG nhận 0x215 (trạng thái BMS) -> BMS chưa online.");
+            if (firstRxMs >= 0) Console.WriteLine($"     khung BMS đầu tiên: {firstRxMs} ms sau KL15");
+            if (dbc != null && lastData.Count > 0)
+            {   // giá trị cuối của các tín hiệu nấc hv/charge sẽ dùng (tên lấy từ hồ sơ, như RigCharge)
+                try
+                {
+                    var rp = RigProfile.Load(profilePath);
+                    foreach (var (key, def) in new[] { ("PackVoltage", "HVPackVol_MEAS"), ("PackCurrent", "PackCur_MEAS"), ("Soc", "SocActual_EST"), ("Insulation", "PackInsuRes"), ("CellTempMax", "MaxCellTemp"), ("AllowChgCurr", "AllowChgCurr"), ("HvSts", "HVOnOff_STS"), ("SysSts", "Sys_STS"), ("Hvil", "HVIL_STS") })
+                    {
+                        string? nm = rp.Name(dbc, key, def); if (nm == null) { Console.WriteLine($"     {key}: không có trong DBC"); continue; }
+                        bool got = false;
+                        foreach (var kv in lastData)
+                        {
+                            var sg = dbc.ById(kv.Key)?.Signals.FirstOrDefault(s => s.Name == nm); if (sg == null) continue;
+                            Console.WriteLine($"     {key} ({nm}) = {SignalCodec.UnpackPhys(sg, kv.Value):0.###} {sg.Unit}"); got = true; break;
+                        }
+                        if (!got) Console.WriteLine($"     {key} ({nm}): chưa nhận khung chứa tín hiệu này");
+                    }
+                }
+                catch (Exception ex) { Console.WriteLine("     (không giải mã được tín hiệu: " + ex.Message + ")"); }
+            }
         }
         finally
         {
