@@ -1126,6 +1126,9 @@ static async Task<int> Monitor(string ip, int secs)
             var hist = gdb.ReadLargeGdb(SxCmd.GdbHistory);
             var hg = hist != null ? SxGdb.DecodeHistory(hist) : null;
             if (hg != null) Console.WriteLine($"  0x3101 lịch sử LIVE: next={hg.Next} size={hg.Size} records={hg.Records.Count} ({hist!.Length}B ghép)");
+            if (hg != null && int.TryParse(Environment.GetEnvironmentVariable("RB_HIST_TAIL"), out var histTail) && histTail > 0)
+                foreach (var r in hg.Records.OrderBy(x => x.Index).TakeLast(histTail))
+                    Console.WriteLine($"    #{r.Index} A={r.CodeA} B={r.CodeB} C={r.CodeC} từ={r.Start} đến={r.End} cờ={r.Flag}");
             var op = gdb.ReadLargeGdb(SxCmd.GdbOpLog);
             var og = op != null ? SxGdb.DecodeOpLog(op) : null;
             if (og != null) Console.WriteLine($"  0x3102 oplog LIVE: next={og.Next} size={og.Size} records={og.Records.Count} ({op!.Length}B ghép)");
