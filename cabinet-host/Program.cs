@@ -803,6 +803,8 @@ static int SelfTest(bool verbose = false)
         bool sc = false;
         (string why, bool done)? C(ChannelRt? r, RigFeedback f, long run = 30000, long rtAge = 500, long bmsAge = 100, long bdc = 0, bool started = true) => RigMonitor.Check(r, rtAge, f, bmsAge, ml, run, bdc, 0, started, ref sc);
         CHK(C(Rt(), Ok()) == null, "rig: mọi thứ bình thường -> đi tiếp");
+        CHK(RigMonitor.HoldHvAfterStop(100, 0, 0) && RigMonitor.HoldHvAfterStop(1000, 4.8, 0) && RigMonitor.HoldHvAfterStop(1000, double.NaN, 5) && !RigMonitor.HoldHvAfterStop(1000, 0.3, 5) && !RigMonitor.HoldHvAfterStop(3000, 5, 5) && !RigMonitor.HoldHvAfterStop(1000, double.NaN, double.NaN) && RigMonitor.HoldHvAfterStop(1000, -4, 0),
+            "rig: dừng có trình tự giữ HV ≥0,5 s và tới khi dòng BMS < 1 A, tối đa 3 s (xả cũng tính)");
         {   // trạng thái lỗi CŨ của tủ ngay sau Start
             int er = (int)ChannelStatus.ErrRestart, pr = (int)ChannelStatus.Protect; bool s2 = false;
             var l2 = new RigLimits { Amps = 10, MaxSecs = 600, SocTarget = 31, VMin = 320, VMax = 390, PreStatus = er };

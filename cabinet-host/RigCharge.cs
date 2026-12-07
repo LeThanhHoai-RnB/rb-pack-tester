@@ -143,6 +143,14 @@ public sealed class RigFlowSupervisor
 /// <summary>Điều kiện dừng khi đang chạy. Thuần tính (test offline). null = đi tiếp.</summary>
 public static class RigMonitor
 {
+    /// <summary>Dừng CÓ TRÌNH TỰ (không phải E-STOP): sau khi gửi Stop tới tủ, còn giữ yêu cầu HV bao lâu? Giữ tối thiểu 500 ms, rồi tới khi dòng về dưới 1 A, tối đa 3 s.
+    /// Dòng lấy từ BMS (CAN, không trễ); không có thì lấy realtime của tủ. Thực đo 07/12/2026: yêu cầu HV bị hạ cùng lúc gửi Stop, BMS mở HV sau ~0,5 s trong khi realtime tủ còn báo 5 A.</summary>
+    public static bool HoldHvAfterStop(long msSinceStop, double bmsI, double cabI)
+    {
+        if (msSinceStop < 500) return true; if (msSinceStop >= 3000) return false;
+        double i = !double.IsNaN(bmsI) ? Math.Abs(bmsI) : !double.IsNaN(cabI) ? Math.Abs(cabI) : 0;
+        return i >= 1;
+    }
     public static (string why, bool done)? Check(ChannelRt? rt, long rtAgeMs, RigFeedback fb, long bmsAgeMs, RigLimits lim,
         long runMs, long baseDc, long baseAc, bool started, ref bool sawCharge)
     {
@@ -741,7 +749,15 @@ public static class RigCharge
             if (nHv == null || nSys == null || nHvil == null || nIns == null || reqMsg == null) { Console.WriteLine("  Hồ sơ/DBC thiếu tên tín hiệu HV/Sys/HVIL/cách điện/HvReq -> không chạy."); return 1; }
             var gwFlow = new GuardedWriter(writer, guard);
             var orch = new StartOrchestrator(guard, pci, dio, pump, gwFlow, cfg, crash);
-            bool HvReqOn() => orch.Phase is StartPhase.HvOn or StartPhase.OcvChecked or StartPhase.Started or StartPhase.Running;
+            long stopAt = -1; bool hvHeld = false;
+            bool HvReqOn()
+            {
+                if (orch.Phase is StartPhase.HvOn or StartPhase.OcvChecked or StartPhase.Started or StartPhase.Running) return true;
+                // dừng có trình tự ở nấc charge: giữ yêu cầu HV tới khi dòng về dưới 1 A (tối đa 3 s) rồi mới cho BMS mở HV
+                if (orch.Phase == StartPhase.StopHvOff && !cfg.NoFileStart && stopAt >= 0 && RigMonitor.HoldHvAfterStop(Now() - stopAt, fb.PackCur, rt != null ? rt.I : double.NaN)) { hvHeld = true; return true; }
+                if (hvHeld) { hvHeld = false; Console.WriteLine($"  [dừng] giữ HV {Now() - stopAt} ms sau Stop (dòng BMS {fb.PackCur:F1} A) rồi mới hạ yêu cầu HV"); }
+                return false;
+            }
             for (int k = 0; k < prof.Frames.Count; k++)
             {
                 var f = prof.Frames[k]; byte rc = 0;
@@ -755,7 +771,7 @@ public static class RigCharge
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
             var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
-            string lastNote = ""; long stopAt = -1, fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
+            string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
             {
                 bool trimDone = false; long nextLive = 0; var liveLog = new List<string>();
