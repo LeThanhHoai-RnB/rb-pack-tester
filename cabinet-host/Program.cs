@@ -225,8 +225,8 @@ static int SelfTest(bool verbose = false)
     sorch.Advance(fb, 0); sorch.Advance(fb, 0); sorch.Advance(fb, 0);   // bật BMS+
     seOk.EstopOk = false;                                               // E-STOP mất -> guard chặn ghi
     sorch.Stop("dừng khi mất an toàn");
-    CHK(sorch.Phase == StartPhase.Stopped && swr.Count((ushort)SxCmd.Stop) == 0 && !sdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)),
-        "Stop khi guard trip -> KHÔNG phát 0x0302 nhưng vẫn mở relay");
+    CHK(sorch.Phase == StartPhase.Stopped && swr.Count((ushort)SxCmd.Stop) == 1 && !sdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)),
+        "Stop khi guard trip (E-STOP) -> 0x0302 VẪN tới tủ (chỉ riêng Stop) và mở relay");
 
     // E-STOP trip giữa chừng -> ABORT: tắt DO
     var oes2 = new MockEstop(true); var og2 = new SafetyGuard(oes2); og2.Arm();
@@ -790,6 +790,9 @@ static int SelfTest(bool verbose = false)
             && o5.CmdLog.Count(l => l.Contains("<-")) == 4, "có bảng CAN -> vẫn KHÔNG gửi 0x0106 (lệnh cấm); mã vạch 0x0401 trước 0x0211; nhật ký đủ 4 trả lời");
         int n302 = w5.Count(0x0302); o5.Abort("thử E-STOP");
         CHK(o5.Phase == StartPhase.Aborted && o5.AbortStopSent && w5.Count(0x0302) == n302 + 1, "Abort (E-STOP) sau khi đã Start: gửi 0x0302 Stop tới tủ rồi mới hạ DO");
+        var (o6, w6, _, _) = Mk(_ => { }, c => { c.NoFileStart = true; }); Run(o6); o6.Abort("thử E-STOP nấc hv");
+        var (o7, w7, _, _) = Mk(_ => { }, c => { c.NoFileStart = true; }); Run(o7); o7.Stop("thử dừng nấc hv");
+        CHK(w6.Sent.Count == 0 && w7.Sent.Count == 0 && o6.Phase == StartPhase.Aborted && o7.Phase == StartPhase.Stopped, "nấc hv (không gửi lệnh xuống tủ): Abort và Stop cũng KHÔNG gửi 0x0302");
     }
 
     // 49c. Điều kiện tự dừng khi chạy rig (thuần tính) + nấc hv không gửi lệnh xuống tủ

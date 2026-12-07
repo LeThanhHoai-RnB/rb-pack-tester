@@ -203,7 +203,7 @@ public sealed class StartOrchestrator
     public void Abort(string why)
     {
         // Từ lúc đã gửi lệnh xuống tủ: gửi Stop 0x0302 TRƯỚC (kể cả khi E-STOP đã chặn guard) để tủ ngừng ra dòng rồi mới mở rơ-le.
-        if (Phase >= StartPhase.DbcMapped && Phase is not (StartPhase.Stopped or StartPhase.Aborted)) AbortStopSent = _w.SendStopAlways((short)_c.Channel);
+        if (!_c.NoFileStart && Phase >= StartPhase.DbcMapped && Phase is not (StartPhase.Stopped or StartPhase.Aborted)) AbortStopSent = _w.SendStopAlways((short)_c.Channel);
         _pump.Reset(); _crash?.Off();   // tắt crash-PWM: BMS chủ động cắt HV (fail-safe)
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
         Note = "ABORT: " + why; Phase = StartPhase.Aborted;
@@ -213,8 +213,13 @@ public sealed class StartOrchestrator
     /// rồi mở relay + dừng bơm. Khác Abort (khẩn, bypass guard). Nếu guard chặn → vẫn mở relay fail-safe.</summary>
     public void Stop(string why = "dừng chủ động")
     {
-        try { if (_g.WriteAllowed()) Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); }
-        catch (SafetyBlockedException) { /* guard chặn — vẫn mở relay bên dưới */ }
+        if (!_c.NoFileStart)   // nấc hv (NoFileStart) không gửi lệnh nào xuống tủ, kể cả Stop
+        {
+            bool sent = false;
+            try { if (_g.WriteAllowed()) { Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); sent = true; } }
+            catch (SafetyBlockedException) { }
+            if (!sent) _w.SendStopAlways((short)_c.Channel);   // guard chặn (E-STOP): Stop vẫn phải tới tủ trước khi mở rơ-le
+        }
         foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // scheme bước 12: 0x199 Off
         _pump.Reset(); _crash?.Off();
         for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++) _do.SetBit(b, false); // BMS+/KL15/C1/R1 OFF
@@ -228,7 +233,7 @@ public sealed class StartOrchestrator
     {
         if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.StopHvOff or StartPhase.StopKl15Off) return;
         if (Phase < StartPhase.BmsPowered || Phase == StartPhase.Error) { Stop(why); return; }   // chưa cấp nguồn BMS / đang lỗi: cắt ngay
-        try { if (sendStop && _g.WriteAllowed()) Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); }
+        try { if (sendStop && !_c.NoFileStart && _g.WriteAllowed()) Log(SxCmd.Stop, _w.Send((ushort)SxCmd.Stop, SxWrite.FileStop((short)_c.Channel))); }
         catch (SafetyBlockedException) { Stop(why); return; }
         foreach (var (mg, sg, _) in _c.HvReqSignals) _sim?.Set(mg, sg, 0);   // bước 12: yêu cầu HV Off
         _tStop = nowMs; _lastPhase = StartPhase.StopHvOff; _phaseStart = nowMs;
