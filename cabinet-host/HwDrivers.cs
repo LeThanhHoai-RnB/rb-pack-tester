@@ -198,7 +198,23 @@ public sealed class VictorCrashSignal : ICrashSignal, IDisposable
         return IsOn;
     }
     public void Off() { try { _v.Send($"OUTPut{_src} OFF"); } catch { } }
-    public bool IsOn { get { var r = _v.Query($"OUTPut{_src}?").Trim(); return r is "1" or "ON" or "on"; } }
+    /// <summary>Đọc lại ngõ ra. Trả lời rõ "OFF/0" = mất tín hiệu ngay. Trả lời RỖNG hoặc lạ (hết giờ đọc, lệch nhịp) thì hỏi lại tối đa 3 lần rồi mới coi là mất;
+    /// mỗi lần trả lời không rõ đều in ra để có bằng chứng (07/12/2026: nấc hv dừng vì một lần đọc lại không ra ON trong khi máy phát đo riêng vẫn ON suốt 10 s).</summary>
+    public bool IsOn
+    {
+        get
+        {
+            for (int k = 1; k <= 3; k++)
+            {
+                var r = _v.Query($"OUTPut{_src}?").Trim();
+                if (r is "1" or "ON" or "on") return true;
+                Console.WriteLine($"    [victor] OUTPut{_src}? lần {k} trả lời '{r}'");
+                if (r is "0" or "OFF" or "off") return false;
+                System.Threading.Thread.Sleep(150);
+            }
+            return false;
+        }
+    }
     public void Dispose() => _v.Dispose();
 }
 
