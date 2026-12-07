@@ -420,6 +420,7 @@ public static class RigCharge
         };
         var cfg = new StartConfig
         {
+            OcvSettleMs = 3000,   // realtime của tủ trễ 1–2 s: cho điện áp đo tối đa 3 s để vào cửa sổ OCV (đã gặp 59 V lúc vừa HV ON, 07/12/2026)
             Channel = channel, StepGuid = Arg(a, "--guid") ?? Guid.NewGuid().ToString(), BarCode = Arg(a, "--barcode") ?? "",
             PhaseTimeoutMs = (long)Num(a, "--phase-timeout", 15) * 1000, NoFileStart = stage == "hv",
         };

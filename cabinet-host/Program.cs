@@ -883,6 +883,22 @@ static int SelfTest(bool verbose = false)
         var hfb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 368 };
         for (int k = 0; k < 25 && ho.Phase != StartPhase.Running; k++) ho.Advance(hfb, 0);
         CHK(ho.Phase == StartPhase.Running && hw.Sent.Count == 0, "nấc hv (NoFileStart): tới HV ON + OCV đạt mà KHÔNG gửi lệnh nào xuống tủ");
+        {   // điện áp đo lên chậm sau HV ON (realtime tủ trễ): chờ tối đa OcvSettleMs, quá hạn vẫn ngoài cửa sổ thì dừng
+            StartPhase RunOcv(Func<long, double> volt, long settle)
+            {
+                var g2 = new SafetyGuard(new MockEstop(true)); g2.Arm(); var d2 = new MockDigitalOut();
+                var o2 = new StartOrchestrator(g2, new Pci1734Do(d2, g2), d2, new CanetPump(new MockCanPort(), g2), new GuardedWriter(new MockWriter(), g2),
+                    new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, NoFileStart = true, StepGuid = "G", OcvSettleMs = settle, Steps = { new TestStep { Mode = StepMode.CC, Current = 5 } } });
+                var f2 = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 100, HvSts = 2, PackVolt = 0 };
+                long tOcv = -1;
+                for (long ms = 0; ms <= 8000 && o2.Phase is not (StartPhase.Running or StartPhase.Error or StartPhase.Aborted); ms += 100)
+                { if (o2.Phase == StartPhase.OcvChecked && tOcv < 0) tOcv = ms; f2.PackVolt = volt(tOcv < 0 ? 0 : ms - tOcv); o2.Advance(f2, ms); }
+                return o2.Phase;
+            }
+            CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 3000) == StartPhase.Running, "OCV: số đo lên chậm 1,5 s rồi vào cửa sổ -> chờ rồi chạy tiếp (OcvSettleMs = 3 s)");
+            CHK(RunOcv(dt => 59, 3000) == StartPhase.Error, "OCV: quá 3 s vẫn ngoài cửa sổ -> dừng");
+            CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 0) == StartPhase.Error, "OCV: OcvSettleMs = 0 -> xét ngay như cũ");
+        }
 
         var rpj = Path.Combine(Path.GetTempPath(), "rb-rigprof-" + Guid.NewGuid().ToString("N") + ".json");
         File.WriteAllText(rpj, "{ /* chú thích */ \"Limits\": { \"PackVoltageMin\": 100, \"PackVoltageMax\": 200 }, \"Bms\": { \"SignalMap\": { \"HvSts\": \"X_HV\" }, \"RestBus\": [ { \"Id\": 5, \"PeriodMs\": 20, \"InitHex\": \"0A 00 00 00 00 00 00 00\", \"Name\": \"A\" }, { \"Id\": 6, \"PeriodMs\": 50, \"InitHex\": \"00 40\", \"Name\": \"B\", \"Protection\": \"none\", \"Enabled\": false }, ] } }");

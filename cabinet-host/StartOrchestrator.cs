@@ -32,6 +32,7 @@ public sealed class StartConfig
     public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
+    public long OcvSettleMs;                         // thời gian cho điện áp đo vào cửa sổ OCV sau khi HV ON (realtime của tủ trễ 1–2 s); 0 = xét ngay
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
     public long StopStepTimeoutMs = 5000;            // dừng êm: hạn chờ mỗi bước (HV tắt / BMS ngủ); quá hạn vẫn cắt tiếp (fail-safe)
     public int SleepSysSts = 6;                      // scheme VF3 bước 15: Sys_STS = 6 trước khi cắt BMS+
@@ -156,6 +157,7 @@ public sealed class StartOrchestrator
                 case StartPhase.OcvChecked:
                     if (_seq == null)
                     {
+                        if ((fb.PackVolt < _c.OcvLow || fb.PackVolt > _c.OcvHigh) && nowMs - _phaseStart < _c.OcvSettleMs) break;   // số đo chưa kịp lên (tủ báo trễ): chờ, cửa sổ không đổi
                         if (fb.PackVolt < _c.OcvLow || fb.PackVolt > _c.OcvHigh)
                         { Set($"OCV {fb.PackVolt:F0}V NGOÀI [{_c.OcvLow:F0}-{_c.OcvHigh:F0}] — dừng", StartPhase.Error); break; }
                         if (_c.NoFileStart) { Set($"OCV {fb.PackVolt:F1}V đạt — giữ HV, KHÔNG gửi lệnh xuống tủ", StartPhase.Started); break; }
