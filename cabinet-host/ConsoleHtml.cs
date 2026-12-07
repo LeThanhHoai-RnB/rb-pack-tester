@@ -77,6 +77,13 @@ const L={vi:{_n:"Tiếng Việt",sub:"trạm test pack A9",
  w1:"Self-test thiết bị",w1d:"Kiểm E-STOP / DO / CAN / guard trước khi chạy.",w2:"E-STOP",w2d:"Nhấn E-STOP → toàn bộ 32 DO về 0. Nhả + ARM → mới cho ghi.",
  w3:"Relay / DO",w3d:"Đóng BMS+ / KL15 đúng kênh, đo 12 V tại đầu nối BMS; nhả → về 0.",w4:"Kết nối BMS",w4d:"Crash → BMS+ → 1,5 s → KL15 → rest-bus; BMS phải gửi khung trạng thái 0x215.",
  w5:"Chuỗi Start",w5d:"Cách điện → xả R1 → nạp C1 → HV On → nạp recipe → khởi động.",w6:"Chốt điểm đối chiếu driver",w6d:"Khung CANET, lệnh khởi động, tham số bước, cắt SOC, bảng thanh ghi DWST5.",
+ liveBanner:"TRỰC TIẾP — tủ {ip}. Lệnh đi qua E-STOP, chỉ nhận từ máy này. Quy trình hiện có: 3 bước NGHỈ (không xuất dòng/áp).",live_t:"Tủ thật",sim_t:"Mô phỏng trên PC",alarm:"Cảnh báo",limit:"Giới hạn tủ",conn_ok:"đang nối",conn_no:"MẤT KẾT NỐI",rt:"realtime",
+ b_start:"Start (bước nghỉ)",b_hold:"Tạm dừng",b_resume:"Tiếp tục",b_jump:"Nhảy bước",b_stop:"Stop",b_clear:"Xoá lỗi",yes:"Xác nhận",no:"Huỷ",sending:"đang gửi…",oplog:"Nhật ký lệnh gần nhất",
+ q_start:"Start kênh {ch}: nạp 3 bước NGHỈ (60 s/bước) rồi Start, không tự Stop. Tiếp tục?",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",q_jump:"Nhảy kênh {ch} tới bước {st}? (chỉ khi quy trình đang chạy/tạm dừng)",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",
+ ls_Charge:"Sạc",ls_Discharge:"Xả",ls_Shelve:"Nghỉ",ls_Protect:"Bảo vệ",ls_Pause:"Tạm dừng",ls_Stop:"Dừng",ls_Complete:"Hoàn tất",ls_ErrRestart:"Lỗi/khởi động lại",ls_InQueue:"Hàng đợi",ls_Disconnect:"Mất kết nối",
+ cab_t:"Tủ nguồn (đọc trực tiếp)",cab_read:"Đọc từ tủ",cab_hint:"Bấm để đọc module và lịch sử cảnh báo qua cổng chỉ-đọc 10004.",fw:"Phiên bản firmware",dcmod:"Module DC",acmod:"Module AC",comm:"Truyền thông",work:"Trạng thái",vbus:"V bus",vbat:"V pin",vport:"V cổng",curA:"Dòng (A)",temp:"T (°C)",
+ ws_0:"sẵn sàng",ws_15:"đang khởi động",ws_m2:"tắt",c_ok:"tốt",c_bad:"lỗi",hist:"Lịch sử cảnh báo của tủ (40 bản ghi mới nhất)",h_who:"Nguồn",h_code:"Mã A / B",h_from:"Từ",h_to:"Đến",h_open:"còn hiệu lực",clockNote:"Giờ trong bảng là đồng hồ của tủ (đang ở năm 2000, trạm không đồng bộ giờ).",
+ e_live_off:"Chưa nối tủ thật.",e_bad_op:"Thao tác không hỗ trợ.",liveRun:"Lần chạy thật trên tủ được ghi vào Lịch sử (model «tủ thật»).",
  lv_hw:"Đã chạy trên phần cứng",lv_sim:"Mới mô phỏng / selftest",lv_wait:"Chờ đặc tả hoặc thiết bị",lv_todo:"Chưa làm",area:"Mảng",item:"Hạng mục",level:"Mức",err:"Lỗi"},
 en:{_n:"English",sub:"A9 pack test station",
  m_over:"Overview",m_chan:"Channels",m_flow:"Test flows",m_his:"History",m_dev:"Devices",m_wiz:"Commissioning",m_stat:"Software status",m_acc:"Account",
@@ -107,6 +114,13 @@ en:{_n:"English",sub:"A9 pack test station",
  w1:"Device self-test",w1d:"Check E-STOP / DO / CAN / guard before running.",w2:"E-STOP",w2d:"Press E-STOP → all 32 DO go to 0. Release + ARM → writes allowed.",
  w3:"Relays / DO",w3d:"Close BMS+ / KL15 on the right channel, measure 12 V at the BMS connector; release → 0.",w4:"BMS connection",w4d:"Crash → BMS+ → 1.5 s → KL15 → rest-bus; BMS must send status frame 0x215.",
  w5:"Start sequence",w5d:"Insulation → R1 discharge → C1 precharge → HV On → load recipe → start.",w6:"Confirm driver reference points",w6d:"CANET frame, start command, step parameters, SOC cutoff, DWST5 register map.",
+ liveBanner:"LIVE — cabinet {ip}. Commands go through E-STOP and are accepted from this PC only. Available flow: 3 REST steps (no current/voltage output).",live_t:"Real cabinet",sim_t:"PC simulation",alarm:"Alarms",limit:"Cabinet limits",conn_ok:"connected",conn_no:"DISCONNECTED",rt:"realtime",
+ b_start:"Start (rest steps)",b_hold:"Pause",b_resume:"Continue",b_jump:"Jump to step",b_stop:"Stop",b_clear:"Clear fault",yes:"Confirm",no:"Cancel",sending:"sending…",oplog:"Latest command log",
+ q_start:"Start channel {ch}: load 3 REST steps (60 s each) then Start, no automatic Stop. Continue?",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",q_jump:"Jump channel {ch} to step {st}? (only while the flow is running/paused)",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",
+ ls_Charge:"Charge",ls_Discharge:"Discharge",ls_Shelve:"Rest",ls_Protect:"Protect",ls_Pause:"Paused",ls_Stop:"Stopped",ls_Complete:"Complete",ls_ErrRestart:"Error/restart",ls_InQueue:"Queued",ls_Disconnect:"Disconnected",
+ cab_t:"Power cabinet (live read)",cab_read:"Read from cabinet",cab_hint:"Press to read modules and the alarm history over the read-only port 10004.",fw:"Firmware versions",dcmod:"DC modules",acmod:"AC modules",comm:"Comms",work:"State",vbus:"Bus V",vbat:"Battery V",vport:"Port V",curA:"Current (A)",temp:"T (°C)",
+ ws_0:"ready",ws_15:"starting",ws_m2:"off",c_ok:"ok",c_bad:"fault",hist:"Cabinet alarm history (latest 40 records)",h_who:"Source",h_code:"Code A / B",h_from:"From",h_to:"To",h_open:"still active",clockNote:"Times are the cabinet's own clock (currently in year 2000; this station does not sync time).",
+ e_live_off:"Real cabinet not connected.",e_bad_op:"Unsupported operation.",liveRun:"Real runs on the cabinet are recorded in History (model «tủ thật»).",
  lv_hw:"Run on real hardware",lv_sim:"Simulation / self-test only",lv_wait:"Waiting for spec or device",lv_todo:"Not done",area:"Area",item:"Item",level:"Level",err:"Error"}};
 let lang=new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||'vi'; if(!L[lang])lang='vi';
 const t=k=>(L[lang][k]??L.vi[k]??k), $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -149,9 +163,20 @@ function spark(a,col,w=220,h=42){if(!a||a.length<2)return'';const mn=Math.min(..
 const resTag=r=>{const k={pass:'Pass',fail:'Fail',stopped:'Stopped',running:'Running'}[String(r||'').toLowerCase()];return k?stTag(k):esc(r)};
 const stTag=s=>`<span class="tag ${s==='Running'?'run':s==='Pass'?'ok':s==='Fail'?'bad':s==='Stopped'?'warn':''}">${t('s_'+s)}</span>`;
 
+/* ── tủ thật (chỉ khi máy chủ chạy --live) ── */
+let LIVE={live:false};const liveGet=async()=>{try{LIVE=await api('/api/live')}catch(e){LIVE={live:false}}return LIVE};
+const LS={Charge:'run',Discharge:'run',Shelve:'run',Protect:'bad',ErrRestart:'bad',Pause:'warn',Complete:'ok'};
+const lsTag=x=>`<span class="tag ${LS[x]||''}">${esc(L[lang]['ls_'+x]??L.vi['ls_'+x]??x)}</span>`;
+const chs=s=>(s.Channels||[]).filter(c=>c.Ch>=1&&c.Ch<=4).sort((a,b)=>a.Ch-b.Ch);
+const stp=x=>{const m=/^(\d+)\/(\d+) t(\d+) (\d+)s$/.exec(x||'');return m?`${m[1]} / ${m[2]} · ${hms(+m[4])}`:esc(x)};
+const liveBanner=s=>`<div class=banner style="background:#10261b;border-color:#1f5c40;color:#9fe0bd">${t('liveBanner').replace('{ip}',esc(s.Ip))} <b class="${s.Connected?'':'bad'}">${s.Connected?t('conn_ok'):t('conn_no')}</b> · ${t('rt')} ${s.RtRateHz} Hz · ${esc(s.LastRt)}</div>`;
+const liveBody=c=>`<h3>${t('ch')} ${c.Ch} ${lsTag(c.Status)}</h3><div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div>
+ <div class=kv style="margin:6px 0"><span>T</span><span>${c.T.toFixed(1)} °C</span><span>${t('step')}</span><span>${stp(c.Step)}</span><span>${t('alarm')}</span><span class="${c.Alarm==='—'?'':'bad'}">${esc(c.Alarm)}</span><span>${t('limit')}</span><span>${esc(c.Limit||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}`;
+
 /* ── Tổng quan ── */
-async function pOver(){$('#main').innerHTML=head('over')+`<div class=banner>${t('simBanner')}</div><div class=grid id=cards></div><h1 style="margin-top:22px">${t('m_dev')}</h1><div id=devsum class=row></div>`;
- const tick=async()=>{try{const s=await api('/api/channels');$('#cards').innerHTML=s.channels.map(c=>`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>
+async function pOver(){await liveGet();const lv=LIVE.live;$('#main').innerHTML=head('over')+`<div id=bn>${lv?'':`<div class=banner>${t('simBanner')}</div>`}</div><div class=grid id=cards></div><h1 style="margin-top:22px">${t('m_dev')}</h1><div id=devsum class=row></div>`;
+ const tick=async()=>{try{if(lv){const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);$('#cards').innerHTML=chs(s).map(c=>`<div class=card>${liveBody(c)}</div>`).join('');return}
+  const s=await api('/api/channels');$('#cards').innerHTML=s.channels.map(c=>`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>
   <div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div><div class=bar><i style="width:${c.Soc.toFixed(0)}%"></i></div>
   <div class=kv><span>SOC</span><span>${c.Soc.toFixed(1)} %</span><span>T</span><span>${c.T.toFixed(1)} °C</span><span>${t('step')}</span><span>${esc(c.Step)}${c.StepCount&&c.Status==='Running'?` (${c.StepIdx}/${c.StepCount})`:''}</span><span>${t('flow')}</span><span>${esc(c.Flow||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}</div>`).join('')}catch(e){}};
  tick();timer=setInterval(tick,1000);
@@ -159,7 +184,18 @@ async function pOver(){$('#main').innerHTML=head('over')+`<div class=banner>${t(
 
 /* ── Kênh (mô phỏng) ── */
 async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){} const op=can('Operator');
- $('#main').innerHTML=head('chan')+`<div class=banner>${t('simBanner')}</div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid id=cc></div>`;
+ await liveGet();const lv=LIVE.live;
+ const ctl=n=>`<div class=row style="margin:8px 0 0"><button class=pri data-lop=start data-ch=${n}>${t('b_start')}</button><button data-lop=hold data-ch=${n}>${t('b_hold')}</button><button data-lop=resume data-ch=${n}>${t('b_resume')}</button></div>
+  <div class=row style="margin:6px 0 0"><button data-lop=jump data-ch=${n}>${t('b_jump')}</button><input type=number id=js${n} min=1 max=99 value=2 style="width:62px"><button class=danger data-lop=stop data-ch=${n}>${t('b_stop')}</button><button data-lop=clear data-ch=${n}>${t('b_clear')}</button></div>`;
+ $('#main').innerHTML=(lv?`<h1>${t('m_chan')} — ${t('live_t')}</h1><p class=sub>${t('liveRun')}</p><div id=bn></div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid>${[1,2,3,4].map(n=>`<div class=card><div id=ld${n}></div>${ctl(n)}</div>`).join('')}</div>
+   <div id=cf class=banner hidden style="margin-top:12px"></div><div class=mut style="margin-top:12px">${t('oplog')}</div><pre id=oplog>—</pre><h1 style="margin-top:26px">${t('sim_t')}</h1><p class=sub>${t('chan_s')}</p>`:head('chan'))
+  +`<div class=banner>${t('simBanner')}</div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid id=cc></div>`;
+ if(lv){const lock=d=>document.querySelectorAll('[data-lop]').forEach(b=>b.disabled=d||!op);lock(false);
+  const send=async(o,n)=>{const out=$('#oplog');out.textContent=t('sending');lock(true);try{const r=await post('/api/live/op',{channel:n,op:o,step:+($('#js'+n).value)||2});out.textContent=r.log}catch(e){out.textContent=t('err')+': '+e.message}lock(false)};
+  document.querySelectorAll('[data-lop]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch,o=b.dataset.lop,c=$('#cf');c.hidden=false;
+   c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',n).replace('{st}',$('#js'+n).value))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
+   $('#cn').onclick=()=>{c.hidden=true};$('#cy').onclick=()=>{c.hidden=true;send(o,n)}})}
+ const ltick=async()=>{if(!lv)return;try{const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);chs(s).forEach(c=>{const e=$('#ld'+c.Ch);if(e)e.innerHTML=liveBody(c)})}catch(e){}};
  const draw=s=>{$('#cc').innerHTML=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return `<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>
   <div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div><div class=bar><i style="width:${c.Soc.toFixed(0)}%"></i></div>
   <div class=kv style="margin-bottom:8px"><span>SOC</span><span>${c.Soc.toFixed(1)} %</span><span>T</span><span>${c.T.toFixed(1)} °C</span>
@@ -176,7 +212,7 @@ async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){}
  let last='',force=true;const tick=async()=>{try{const s=await api('/api/channels');const sig=s.channels.map(c=>c.Status).join();
   const busy=document.activeElement&&['INPUT','SELECT'].includes(document.activeElement.tagName);
   if(force||(!busy&&(sig!==last||sig.includes('Running')))){draw(s);last=sig;force=false}}catch(e){}};
- tick();timer=setInterval(tick,1000)}
+ tick();ltick();timer=setInterval(()=>{tick();ltick()},1000)}
 
 /* ── Quy trình ── */
 const MODES=['Rest','CC','CV','CP','CR','CCCV','PackCccv','Cpcv','Pulse','Dcir','Loop'], TWO=['CCCV','PackCccv','Cpcv','Loop'];
@@ -250,7 +286,17 @@ async function pRun(id){$('#main').innerHTML=`<div class="row noprint"><button i
 
 /* ── Thiết bị ── */
 const dnote=x=>(t('dn_'+x.nk)||'').replace('{a}',x.arg||'');
-async function pDev(){const op=can('Operator');$('#main').innerHTML=head('dev')+`<div class=row><button id=rf class=pri ${op?'':'disabled'}>${t('probe')}</button><span id=at class=mut></span></div><p class=mut>${t('devHint')}</p><div class=tw><table id=dt></table></div>`;
+async function pDev(){const op=can('Operator');$('#main').innerHTML=head('dev')+`<div class=row><button id=rf class=pri ${op?'':'disabled'}>${t('probe')}</button><span id=at class=mut></span></div><p class=mut>${t('devHint')}</p><div class=tw><table id=dt></table></div><div id=cab></div>`;
+ await liveGet();if(LIVE.live){const f=(x,n=0)=>Number(x).toFixed(n),ws=w=>t(w===0?'ws_0':w===15?'ws_15':w===-2?'ws_m2':'')||w;
+  $('#cab').innerHTML=`<h1 style="margin-top:26px">${t('cab_t')}</h1><div class=row><button id=cr class=pri ${op?'':'disabled'}>${t('cab_read')}</button><span id=cat class=mut>${t('cab_hint')}</span></div>
+   <h3 class=sec>${t('fw')}</h3><pre>${esc((LIVE.state.Version||'—').replace(/\) /g,')\n'))}</pre><div id=cbd></div>`;
+  const cshow=d=>{if(d.error){$('#cat').textContent=t('err')+': '+d.error;return}if(!d.at)return;$('#cat').textContent=t('checked')+' '+d.at;
+   $('#cbd').innerHTML=`<h3 class=sec>${t('dcmod')}</h3><div class=tw><table><tr><th>#<th>${t('comm')}<th>${t('work')}<th class=num>${t('vbus')}<th class=num>${t('vbat')}<th class=num>${t('vport')}<th class=num>${t('curA')}<th class=num>${t('temp')}<th>${t('alarm')}</tr>
+    ${d.dc.map(m=>`<tr><td>${m.module}<td><span class="tag ${m.comm===0?'ok':'bad'}">${m.comm===0?t('c_ok'):t('c_bad')+' '+m.comm}</span><td>${esc(ws(m.work))} <span class=mut>(${m.work})</span><td class=num>${f(m.vbus)}<td class=num>${f(m.vbat,1)}<td class=num>${f(m.port,1)}<td class=num>${f(m.cur,1)}<td class=num>${f(m.temp)}<td class="${m.alarms.length?'bad':'mut'}">${m.alarms.length?esc(m.alarms.join(', ')):'—'} <span class=mut>${esc(m.alarm)}</span></tr>`).join('')}</table></div>
+    <h3 class=sec>${t('acmod')}</h3><div class=tw><table><tr><th>#<th>${t('comm')}<th class=num>V DC<th class=num>A DC</tr>${d.ac.map(m=>`<tr><td>${m.module}<td><span class="tag ${m.comm===0?'ok':'bad'}">${m.comm===0?t('c_ok'):t('c_bad')+' '+m.comm}</span><td class=num>${f(m.vdc)}<td class=num>${f(m.idc,1)}</tr>`).join('')}</table></div>
+    <h3 class=sec>${t('hist')}</h3><p class=mut>${t('clockNote')}</p><div class=tw><table><tr><th>#<th>${t('h_who')}<th>${t('h_code')}<th>${t('h_from')}<th>${t('h_to')}</tr>${d.history.map(h=>`<tr><td>${h.index}<td>${esc(h.who||'—')}<td class=mut>${esc(h.a)} / ${esc(h.b)}<td>${esc(h.start)}<td>${h.end?esc(h.end):`<span class="tag warn">${t('h_open')}</span>`}</tr>`).join('')}</table></div>`};
+  $('#cr').onclick=async()=>{$('#cr').disabled=true;$('#cat').textContent='…';try{cshow(await post('/api/live/cabinet','{}'))}catch(e){$('#cat').textContent=t('err')+': '+e.message}$('#cr').disabled=false};
+  try{cshow(await api('/api/live/cabinet'))}catch(e){}}
  const show=d=>{$('#at').textContent=d.at?t('checked')+' '+d.at:t('never');
   $('#dt').innerHTML=`<tr><th>${t('dname')}<th>${t('addr')}<th>${t('role')}<th>${t('state')}<th></tr>`+d.devices.map(x=>`<tr><td>${esc(x.name)}<td>${esc(x.addr)}<td class=mut>${esc(t('dr_'+x.rk))}
    <td><span class="tag ${x.check==='none'?'':x.ok?'ok':'bad'}">${x.check==='none'?t('nocheck'):x.ok?t('reach'):t('unreach')}</span><td class=mut>${esc(dnote(x))}</tr>`).join('')};

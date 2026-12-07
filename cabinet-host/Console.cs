@@ -39,8 +39,12 @@ public sealed class RbConsole
     private readonly AuditLog _audit;
     private readonly Dictionary<string, (int n, long until)> _fails = new(StringComparer.OrdinalIgnoreCase);
 
-    public RbConsole(string dir, bool requireAuth = false)
+    private readonly bool _live;
+    private readonly HashSet<int> _recording = new();
+
+    public RbConsole(string dir, bool requireAuth = false, bool live = false)
     {
+        _live = live;
         _dir = dir; Directory.CreateDirectory(dir);
         _his = new FileHisStore(Path.Combine(dir, "his"));
         _flows = new FlowEditor(Path.Combine(dir, "flows"));
@@ -52,6 +56,7 @@ public sealed class RbConsole
     }
 
     public sealed class SimReq { public int Channel { get; set; } = 1; public string Flow { get; set; } = ""; public string Model { get; set; } = "VF3 CKD"; public string BarCode { get; set; } = ""; }
+    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; }
     public sealed class AuthReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; public string Old { get; set; } = ""; public string Role { get; set; } = ""; }
 
     private static (int, string, string) Err(int status, string code) => (status, "application/json", "{\"error\":\"" + code + "\"}");
@@ -189,6 +194,27 @@ public sealed class RbConsole
             string who = me.Name;
 
             if (path.StartsWith("/api/users") || path is "/api/audit" or "/api/password") return UserRoutes(method, path, reqBody, me, token);
+            // ── Tủ thật (chỉ khi chạy --console --live): cùng kết nối + cùng đường lệnh có E-STOP của màn theo dõi ──
+            if (method == "GET" && path == "/api/live")
+                return (200, "application/json", _live && Dashboard.LiveOn ? "{\"live\":true,\"state\":" + Dashboard.LiveStateJson() + "}" : "{\"live\":false}");
+            if (path.StartsWith("/api/live/"))
+            {
+                if (!_live || !Dashboard.LiveOn) return Err(409, "live_off");
+                if (method == "GET" && path == "/api/live/cabinet") return (200, "application/json", Dashboard.CabinetInfoJson(refresh: false));
+                if (method == "POST" && path == "/api/live/cabinet") { _audit.Record(who, "cabinet-read"); return (200, "application/json", Dashboard.CabinetInfoJson(refresh: true)); }
+                if (method == "POST" && path == "/api/live/op")
+                {
+                    var r = JsonSerializer.Deserialize<LiveReq>(reqBody, J) ?? new();
+                    if (r.Channel < 1 || r.Channel > 4) return Err(400, "bad_channel");
+                    if (r.Op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump")) return Err(400, "bad_op");
+                    string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step);
+                    bool ok = log.Contains("KẾT QUẢ: OK");
+                    _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")} · {(ok ? "OK" : "LỖI")}");
+                    if (ok && r.Op == "start") LiveRecord(r.Channel);
+                    return Json(new { ok, log });
+                }
+                return Err(404, "no_route");
+            }
             if (method == "GET" && path == "/api/channels") { lock (_lock) return Json(new { mode = "SIM", channels = _ch }); }
             if (method == "POST" && path == "/api/sim/start")
             {
@@ -238,6 +264,38 @@ public sealed class RbConsole
             return Err(404, "no_route");
         }
         catch (Exception e) { return (400, "application/json", JsonSerializer.Serialize(new { error = e.Message })); }
+    }
+
+    /// <summary>Ghi một lần chạy THẬT vào kho lịch sử: lấy mẫu realtime 1 s/lần từ lúc Start tới khi kênh về Dừng/Hoàn tất.</summary>
+    private void LiveRecord(int ch)
+    {
+        lock (_lock) if (!_recording.Add(ch)) return;
+        _ = Task.Run(async () =>
+        {
+            string id = "";
+            try
+            {
+                id = _his.StartRun(new RunRecord { Model = "tủ thật", Flow = "3 bước nghỉ", Channel = ch, BarCode = "" });
+                bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0;
+                while (Environment.TickCount64 - t0 < 4 * 3600_000L)
+                {
+                    var r = Dashboard.LiveRt(ch);
+                    if (r != null)
+                    {
+                        last = r.StatusName;
+                        _his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = Math.Max(0, r.StepId - 1), StepName = $"{r.StepId} {r.StatusName}", V = r.V, I = r.I, T = r.T, Soc = 0, CapacityAh = 0 });
+                        bool rest = last is "Stop" or "Complete" or "ErrRestart" or "Disconnect";
+                        if (!rest) sawActive = true; if (last == "Protect") sawProtect = true;
+                        idle = rest ? idle + 1 : 0;
+                        if (idle >= 2 && (sawActive || Environment.TickCount64 - t0 > 8000)) break;
+                    }
+                    await Task.Delay(1000);
+                }
+                _his.EndRun(id, sawProtect ? "Fail" : last == "Complete" ? "Pass" : "Stopped", DateTime.Now.ToString("o"));
+            }
+            catch { if (id != "") try { _his.EndRun(id, "Stopped", DateTime.Now.ToString("o")); } catch { } }
+            finally { lock (_lock) _recording.Remove(ch); }
+        });
     }
 
     private static string SafeId(string id) => new(id.Where(ch => char.IsLetterOrDigit(ch) || ch == '-').ToArray());
@@ -426,24 +484,26 @@ public static class SoftwareStatus
             DvE, "CANET — receive BMS frames", "No frame received from the BMS yet (pack has no cells). Checked against Haosen's real CAN logs: RB's 16 rest-bus frames match byte-for-byte; rolling counter fixed from 0..14 to 0..15 and made per-ID. NOT retested on the rig since the fix."),
         new(Dv, "DWST5 nhiệt ẩm COM6", "hw", "Đáp Modbus ở slave 1; bảng thanh ghi chưa chốt (đọc ra 0).",
             DvE, "DWST5 temperature/humidity on COM6", "Answers Modbus at slave 1; register map not settled (reads 0)."),
-        new(Dv, "Tủ AC→DC — đọc realtime/DevGdb", "hw", "Bộ giải mã khớp dữ liệu thật. Hiện tủ đang tắt.",
-            DvE, "AC→DC cabinet — realtime/DevGdb read", "Decoders match real data. The cabinet is currently off."),
+        new(Dv, "Tủ AC→DC — đọc realtime/DevGdb", "hw", "Bộ giải mã khớp dữ liệu thật; console hiển thị trực tiếp 4 kênh, module DC/AC và lịch sử cảnh báo.",
+            DvE, "AC→DC cabinet — realtime/DevGdb read", "Decoders match real data; the console shows the 4 channels, DC/AC modules and the alarm history live."),
         new(Pr, "Đọc 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "hw", "Đối chiếu byte với capture thật.",
             PrE, "Read 0x3011/13/14/3020/3101/3102, realtime 0x1001/1004", "Compared byte-for-byte with real captures."),
-        new(Pr, "Nạp recipe 0x0202 (header, bodyLen, 4 tham số, mã bước, mã cắt)", "sim", "Theo decompile Haosen. Chưa gửi tới tủ thật.",
-            PrE, "Recipe load 0x0202 (header, bodyLen, 4 parameters, step code, cutoff code)", "Per the Haosen decompile. Never sent to a real cabinet."),
-        new(Pr, "Chuỗi lệnh trước khi start (so với Haosen)", "sim", "RB gửi 0x0211 → 0x0202 → 0x0301 như phần mềm gốc với quy trình VF3 (không gửi 0x0201). 0x0211 đã so từng byte với file mẫu. Chưa gửi tới tủ thật. Còn thiếu: nạp bảng tín hiệu DBC (0x0105) — chưa chốt địa chỉ CAN của trạm.",
-            PrE, "Command chain before start (vs Haosen)", "RB sends 0x0211 → 0x0202 → 0x0301 like the original software for the VF3 flow (no 0x0201). 0x0211 matches the reference file byte for byte. Never sent to a real cabinet. Still missing: loading the DBC signal table (0x0105) — the station's CAN address is not confirmed."),
-        new(Pr, "Lệnh khởi động quy trình", "sim", "0x0301 = start mới (đúng như StartAction của Haosen). 0x0309 là chạy tiếp từ file lịch sử — RB chưa làm.",
-            PrE, "Flow start command", "0x0301 = fresh start (as in Haosen's StartAction). 0x0309 resumes from a history file — not implemented in RB."),
+        new(Pr, "Nạp recipe 0x0202 (header, bodyLen, 4 tham số, mã bước, mã cắt)", "hw", "Đã gửi thật 07/12/2026: quy trình bước NGHỈ (1 bước và 3 bước) tủ nhận. Bước sạc/xả CHƯA gửi tới tủ thật (cần pack).",
+            PrE, "Recipe load 0x0202 (header, bodyLen, 4 parameters, step code, cutoff code)", "Sent for real on 07/12/2026: REST-step flows (1 and 3 steps) accepted. Charge/discharge steps NOT yet sent to a real cabinet (needs a pack)."),
+        new(Pr, "Chuỗi lệnh trước khi start (so với Haosen)", "hw", "0x0211 → 0x0202 → 0x0301 tủ nhận thật (kênh 1, không pack, bước nghỉ). Phải chờ tầng công suất sẵn sàng (~2 phút sau khi bấm Start trên tủ), gửi sớm tủ trả mã 12. Còn thiếu: nạp bảng tín hiệu DBC (0x0105).",
+            PrE, "Command chain before start (vs Haosen)", "0x0211 → 0x0202 → 0x0301 accepted for real (channel 1, no pack, rest step). The power stage must be ready (~2 min after the cabinet's Start button); sent earlier the cabinet answers code 12. Still missing: loading the DBC signal table (0x0105)."),
+        new(Pr, "Lệnh khởi động quy trình", "hw", "0x0301 = start mới, đã chạy thật. Không pack thì kênh vào Bảo vệ sau ~1,5 s. 0x0309 (chạy tiếp từ file lịch sử) RB chưa làm.",
+            PrE, "Flow start command", "0x0301 = fresh start, run for real. Without a pack the channel goes to Protect after ~1.5 s. 0x0309 (resume from a history file) is not implemented."),
         new(Pr, "Tham số bước (type/radio/value)", "sim", "type=0, radio=1.0, f64 — khớp file quy trình thật (CC 52 A). Áp CV của CCCV chưa có mẫu.",
             PrE, "Step parameters (type/radio/value)", "type=0, radio=1.0, f64 — matches a real flow file (CC 52 A). No sample yet for the CCCV voltage slot."),
         new(Pr, "Cắt theo SOC", "sim", "cutType = khoá tín hiệu DBC (file thật: 135173), optType 0x13/0x14. Chưa có khoá thì RB tự cắt trên PC.",
             PrE, "SOC cutoff", "cutType = DBC signal key (real file: 135173), optType 0x13/0x14. Without a key RB cuts off on the PC."),
-        new(Pr, "Stop / Pause / Jump / Barcode / Drycontact", "sim", "Layout theo bộ đóng gói Haosen (barcode 128 byte, drycontact 10 byte). Chưa gửi tới tủ thật.",
-            PrE, "Stop / Pause / Jump / Barcode / Drycontact", "Layouts follow Haosen's packers (128-byte barcode, 10-byte drycontact). Never sent to a real cabinet."),
-        new(Pr, "Alarm của tủ (64 bit DC) — giải mã", "sim", "Có bảng bit → tên. Console CHƯA có trang hiển thị/lịch sử alarm vì chưa có vòng chạy thật.",
-            PrE, "Cabinet alarms (64 DC bits) — decoding", "Bit → name table exists. The console has NO alarm view/history page yet because there is no real run loop."),
+        new(Pr, "Stop / Tạm dừng / Tiếp tục / Nhảy bước / Xoá lỗi", "hw", "Đã chạy thật 07/12/2026, tủ nhận cả 5 lệnh (0x0302/0303/0304/0305/0310). Nhảy bước chỉ nhận khi quy trình đang chạy/tạm dừng. Stop khi đang có dòng CHƯA thử (cần pack).",
+            PrE, "Stop / Pause / Continue / Jump / Clear fault", "Run for real on 07/12/2026; all five accepted (0x0302/0303/0304/0305/0310). Jump only works while the flow is running/paused. Stop under real current NOT tested (needs a pack)."),
+        new(Pr, "Reset quy trình (0x0306) / Barcode / Drycontact", "wait", "0x0306: tủ thật từ chối mã 2-15 cả 3 lần thử, chưa rõ tham số — đã bỏ khỏi giao diện. Barcode, drycontact chưa gửi tới tủ thật.",
+            PrE, "Flow reset (0x0306) / Barcode / Drycontact", "0x0306: the real cabinet refused with code 2-15 in all 3 tries, parameter unknown — removed from the UI. Barcode and drycontact never sent to a real cabinet."),
+        new(Pr, "Alarm của tủ (64 bit DC) — giải mã", "hw", "Console hiện cảnh báo từng kênh và lịch sử cảnh báo của tủ (trang Thiết bị). Mã lịch sử mới hiện dạng số, chưa có bảng tên đầy đủ.",
+            PrE, "Cabinet alarms (64 DC bits) — decoding", "The console shows per-channel alarms and the cabinet's alarm history (Devices page). History codes are shown as numbers; no full name table yet."),
         new(Pr, "Bảng tín hiệu DBC nạp xuống tủ (0x0118)", "wait", "Chưa làm: chờ layout. Thiếu nó thì tủ không tự cắt theo tín hiệu BMS.",
             PrE, "DBC signal table loaded to the cabinet (0x0118)", "Not done: waiting for the layout. Without it the cabinet cannot cut off on BMS signals itself."),
         new(St, "FSM theo scheme VF3 (crash → BMS+ → KL15 → 0x217 → R1 → C1 → HV → recipe → start)", "sim", "Selftest đủ thứ tự. Chưa chạy trên phần cứng.",
@@ -458,15 +518,15 @@ public static class SoftwareStatus
             FlE, "Step/total time ceilings (stops endless charging)", "Applied in the console simulation; values not yet taken from each pack profile."),
         new(Fl, "PASS/FAIL theo giới hạn model", "sim", "Console gọi PassFail.Evaluate cuối mỗi run mô phỏng.",
             FlE, "PASS/FAIL against model limits", "The console calls PassFail.Evaluate at the end of each simulated run."),
-        new(Da, "Kho lịch sử (file/CSV), báo cáo nghiệm thu, phát hiện bất thường", "sim", "Dùng trong console. Chưa có dữ liệu chạy thật.",
-            DaE, "History store (file/CSV), acceptance report, anomaly detection", "Used by the console. No real-run data yet."),
+        new(Da, "Kho lịch sử (file/CSV), báo cáo nghiệm thu, phát hiện bất thường", "hw", "Lần chạy thật bấm từ console được ghi vào Lịch sử (V/I/T mỗi giây). Chưa có SOC/dung lượng vì BMS chưa phát CAN.",
+            DaE, "History store (file/CSV), acceptance report, anomaly detection", "Real runs started from the console are recorded in History (V/I/T every second). No SOC/capacity yet because the BMS sends no CAN."),
         new(In, "WMS REST (/api/run/…), license", "sim", "Có API + selftest. Chưa nối WMS-2 thật; executor vẫn là mock.",
             InE, "WMS REST (/api/run/…), licence", "API + self-test exist. Not connected to the real WMS-2; the executor is still a mock."),
-        new(Ui, "Console web thống nhất (8 trang, VI/EN)", "sim", "Kênh trong console là MÔ PHỎNG, không điều khiển phần cứng.",
-            UiE, "Unified web console (8 pages, VI/EN)", "Channels in the console are a SIMULATION; they do not drive hardware."),
+        new(Ui, "Console web thống nhất (8 trang, VI/EN)", "hw", "Chạy với --live: Tổng quan/Kênh/Thiết bị dùng dữ liệu tủ thật. Phần mô phỏng trên PC vẫn giữ ở trang Kênh.",
+            UiE, "Unified web console (8 pages, VI/EN)", "With --live the Overview/Channels/Devices pages use real cabinet data. The PC simulation stays on the Channels page."),
         new(Ui, "Đăng nhập, 3 vai trò, nhật ký thao tác", "sim", "Viewer chỉ xem · Operator chạy mô phỏng, lưu quy trình · Admin quản lý người dùng. Mật khẩu chỉ lưu dạng băm. Chỉ nghe trên localhost, HTTP không mã hoá.",
             UiE, "Sign-in, 3 roles, audit log", "Viewer reads · Operator runs simulations and saves flows · Admin manages users. Passwords stored as hashes only. Listens on localhost only, plain HTTP."),
-        new(Ui, "Điều khiển phần cứng từ giao diện", "todo", "Cố ý chưa làm: lệnh năng lượng chỉ qua --rig-* có E-STOP.",
-            UiE, "Hardware control from the UI", "Deliberately not done: energy commands only go through --rig-* with E-STOP."),
+        new(Ui, "Điều khiển tủ từ giao diện", "hw", "Start (bước nghỉ) / Tạm dừng / Tiếp tục / Nhảy bước / Stop / Xoá lỗi, quyền Vận hành trở lên, qua E-STOP. CHƯA có: chạy quy trình sạc/xả đã soạn, đóng relay/HV, CAN tới BMS — các nấc này vẫn chỉ ở dòng lệnh --rig-*.",
+            UiE, "Cabinet control from the UI", "Start (rest steps) / Pause / Continue / Jump / Stop / Clear fault, Operator role or higher, through E-STOP. NOT yet: running an edited charge/discharge flow, relays/HV, CAN to the BMS — those stages remain on the --rig-* command line."),
     };
 }

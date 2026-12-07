@@ -273,6 +273,48 @@ public static class Dashboard
         }
     }
 
+    // ── Cho console thống nhất chạy cùng tiến trình (--console --live): cùng một kết nối tới tủ, cùng đường lệnh có E-STOP ──
+    public static bool LiveOn => _ip.Length > 0;
+    public static string LiveStateJson() { lock (Lock) return JsonSerializer.Serialize(S); }
+    public static string LiveOp(string op, int ch, int step) => RunOp(op, ch, step);
+    public static ChannelRt? LiveRt(int ch) { lock (Lock) return Rt.TryGetValue(ch, out var r) ? r : null; }
+
+    private static readonly object CabLock = new(); private static string _cab = ""; private static long _cabAt;
+    /// <summary>Thông tin CHỈ ĐỌC của tủ qua cổng 10004: module DC/AC + đuôi lịch sử cảnh báo. Giữ kết quả 5 s.</summary>
+    public static string CabinetInfoJson(bool refresh)
+    {
+        lock (CabLock)
+        {
+            if (_cab != "" && (!refresh || Environment.TickCount64 - _cabAt < 5000)) return _cab;
+            if (!refresh || !LiveOn) return "{\"at\":\"\",\"dc\":[],\"ac\":[],\"history\":[]}";
+            try
+            {
+                using var gdb = new SxTcp();
+                bool up = false; for (int k = 0; k < 3 && !up; k++) { up = gdb.Connect(_ip, 10004, 2000); if (!up) Thread.Sleep(400); }   // cổng đọc đôi khi từ chối lần nối đầu
+                if (!up) return "{\"at\":\"\",\"error\":\"no_gdb\",\"dc\":[],\"ac\":[],\"history\":[]}";
+                var dcb = gdb.ReadIds(SxCmd.GdbDcModule); var acb = gdb.ReadIds(SxCmd.GdbAcModule);
+                var dc = dcb == null ? new() : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcb));
+                var ac = acb == null ? new() : SxGdb.DecodeAcModule(SxGdb.PayloadFromBody(acb));
+                var hb = gdb.ReadLargeGdb(SxCmd.GdbHistory); var hg = hb != null ? SxGdb.DecodeHistory(hb) : null;
+                // bộ đệm vòng: ô sắp ghi = Next-1 (đo thật 07/12/2026: Next=151 thì bản mới nhất là #149, #150 là bản cũ nhất)
+                var hist = hg == null ? new List<SxGdb.HistoryRecord>() : hg.Records.OrderBy(r => ((r.Index - (hg.Next - 1)) % Math.Max(1, hg.Size) + Math.Max(1, hg.Size)) % Math.Max(1, hg.Size)).TakeLast(40).Reverse().ToList();
+                static string Who(string a) => long.TryParse(a, out var v) ? ((v >> 8) == 0x101 ? "module " + (v & 0xFF) : (v >> 4) == 0x1000 ? "kênh " + (v & 0xF) : v == 0x50000 ? "hệ thống" : "") : "";
+                static string Hx(string a) => long.TryParse(a, out var v) ? "0x" + v.ToString("X") : a;
+                _cab = JsonSerializer.Serialize(new
+                {
+                    at = DateTime.Now.ToString("HH:mm:ss"),
+                    dc = dc.Select(d => new { module = d.Module, comm = d.CommStatus, work = d.WorkState, temp = d.TempC, vbus = d.BusVolt, vbat = d.BatteryVolt, cur = d.Current, port = d.PortVolt,
+                        alarm = "0x" + d.Alarm.ToString("X"), alarms = ModuleAlarm.DecodeDc(d.Alarm).ToList() }),
+                    ac = ac.Select(m => new { module = m.Module, comm = m.CommStatus, vdc = m.DcVolt, idc = m.DcCurrent }),
+                    history = hist.Select(r => new { index = r.Index, who = Who(r.CodeA), a = Hx(r.CodeA), b = Hx(r.CodeB), start = r.Start, end = r.Open ? "" : r.End, flag = r.Flag }),
+                });
+                _cabAt = Environment.TickCount64;
+            }
+            catch (Exception e) { return JsonSerializer.Serialize(new { at = "", error = e.Message, dc = Array.Empty<int>(), ac = Array.Empty<int>(), history = Array.Empty<int>() }); }
+            return _cab;
+        }
+    }
+
     // ── Hook cho demo ghép chuỗi (RunDemo cập nhật trạng thái + phục vụ web) ──
     public static void DemoMeta(string ver, string note)
     { lock (Lock) { S.Connected = true; S.Demo = false; S.Version = ver; S.Note = note; } }

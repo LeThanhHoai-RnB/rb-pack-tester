@@ -2136,8 +2136,11 @@ if (a.Contains("--console"))
     int i = a.IndexOf("--console");
     string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-console");
     bool needAuth = !a.Contains("--no-auth");
-    var con = new RbConsole(dir, requireAuth: needAuth);
-    Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · MÔ PHỎNG (không điều khiển phần cứng)");
+    string? liveIp = ArgVal(a, "--live");
+    var con = new RbConsole(dir, requireAuth: needAuth, live: liveIp != null);
+    // --live <ip>: chạy luôn màn theo dõi (giữ kết nối tới tủ, nhận lệnh nội bộ ở cổng --dash-port) trong cùng tiến trình
+    if (liveIp != null) _ = Dashboard.Run(liveIp, IntArg(a, "--dash-port", 8080), IntArg(a, "--secs", 86400), false);
+    Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · {(liveIp != null ? "TỦ THẬT " + liveIp + " (lệnh qua E-STOP)" : "MÔ PHỎNG (không điều khiển phần cứng)")}");
     Console.WriteLine(needAuth ? "[console] có đăng nhập — lần đầu mở trang sẽ tạo tài khoản quản trị (users.json chỉ lưu hash)."
                                : "[console] --no-auth: KHÔNG đăng nhập, mọi người dùng trên máy này có quyền Admin.");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
