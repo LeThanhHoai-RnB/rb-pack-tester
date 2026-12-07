@@ -174,8 +174,8 @@ public static class RigCharge
             "clear" => "  SẼ GỬI tới tủ: CHỈ 0x0310 xoá lỗi cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
-            "startstop" when _mode == "jump" => $"  SẼ GỬI tới tủ: CHỈ 0x0305 nhảy tới bước {_step} của quy trình RB vừa Start trên kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. CHƯA chạy trên tủ thật.",
-            "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. CHƯA chạy trên tủ thật.",
+            "startstop" when _mode == "jump" => $"  SẼ GỬI tới tủ: CHỈ 0x0305 nhảy tới bước {_step} của quy trình RB vừa Start trên kênh này -> theo dõi 8 s. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
+            "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. Trước đó 0x0303 Tạm dừng nếu kênh chưa tạm dừng. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
             "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
@@ -240,6 +240,8 @@ public static class RigCharge
                 Add(SxCmd.Jump, Convert.ToHexString(SxWrite.Goto(g, _step, ch)), $"Nhảy tới bước {_step}", 8000); break;
             }
             case "startstop" when _mode == "reset":
+                // Phần mềm gốc: Tạm dừng kênh trước rồi mới nạp lại bước và gửi 0x0306 (BTS.cs:7797-7810).
+                Add(SxCmd.Pause, chl, "Tạm dừng", 2000); steps[^1].SkipIfStatus = "Pause";
                 Add(SxCmd.SetAdvStepInfo, Convert.ToHexString(adv), "nạp ngưỡng"); Add(SxCmd.AddStep, Convert.ToHexString(add), "nạp bước");
                 Add(SxCmd.ResetStep, Convert.ToHexString(SxWrite.ResetStep(cfg.StepGuid, 1, _action, Guid.NewGuid().ToString(), ch)), "Reset quy trình", 8000, false, 30000);
                 break;
@@ -258,7 +260,7 @@ public static class RigCharge
         using var http2 = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(180) };
         using var rq = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, $"http://localhost:{port}/api/run");
         rq.Headers.Add("X-RB-Cmd", "1");
-        rq.Content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(new Dashboard.CmdScript { Ch = channel, Steps = steps }), System.Text.Encoding.UTF8, "application/json");
+        rq.Content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(new Dashboard.CmdScript { Ch = channel, Steps = steps, DenyStatus = _mode is "jump" or "reset" ? new() { "Disconnect", "Stop", "Complete", "ErrRestart" } : new() }), System.Text.Encoding.UTF8, "application/json");
         try
         {
             using var rs = http2.Send(rq); string txt = new System.IO.StreamReader(rs.Content.ReadAsStream(), System.Text.Encoding.UTF8).ReadToEnd();

@@ -46,8 +46,12 @@ public static class Dashboard
         0x0305, 0x0306 };   // 0x0305/0x0306: bố cục khớp bản gốc nhưng CHƯA chạy trên tủ thật
 
     public sealed class CmdStep { public int Cmd { get; set; } public string PayloadHex { get; set; } = ""; public int AckMs { get; set; } = 3000;
-        public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; } }
-    public sealed class CmdScript { public int Ch { get; set; } public List<CmdStep> Steps { get; set; } = new(); }
+        public int WatchMs { get; set; } public string Label { get; set; } = ""; public bool Always { get; set; }
+        /// <summary>Bỏ qua bước này nếu kênh đang ở đúng trạng thái này (vd đã Pause thì không gửi Pause nữa).</summary>
+        public string SkipIfStatus { get; set; } = ""; }
+    public sealed class CmdScript { public int Ch { get; set; } public List<CmdStep> Steps { get; set; } = new();
+        /// <summary>Trạng thái kênh mà chuỗi lệnh này không được gửi (phần mềm gốc cũng chặn ở giao diện).</summary>
+        public List<string> DenyStatus { get; set; } = new(); }
 
     private static int _port = 8080; private static readonly SemaphoreSlim OpGate = new(1, 1);
     /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
@@ -96,10 +100,13 @@ public static class Dashboard
             if (!guard.Arm()) { L("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
             L($"  realtime kênh {sc.Ch}: {RtText(sc.Ch)}");
             lock (Lock) if (!Rt.ContainsKey(sc.Ch)) { L("  Không có realtime -> không gửi lệnh ghi."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
+            { ChannelRt? r0; lock (Lock) Rt.TryGetValue(sc.Ch, out r0);
+              if (r0 != null && sc.DenyStatus.Contains(r0.StatusName)) { L($"  Kênh đang {r0.StatusName}: lệnh này chỉ dùng khi quy trình đang chạy / tạm dừng -> KHÔNG gửi gì."); L("  KẾT QUẢ: LỖI"); return log.ToString(); } }
             var gw = new GuardedWriter(w, guard); bool failed = false;
             foreach (var st in sc.Steps)
             {
                 if (failed && !st.Always) continue;
+                if (st.SkipIfStatus.Length > 0) { ChannelRt? r1; lock (Lock) Rt.TryGetValue(sc.Ch, out r1); if (r1 != null && r1.StatusName == st.SkipIfStatus) { L($"  (kênh đã {r1.StatusName} -> bỏ qua {st.Label})"); continue; } }
                 ushort cmd = (ushort)st.Cmd; SxAck? ack = null; long ts = Environment.TickCount64;
                 try
                 {
@@ -364,7 +371,7 @@ h1{font-size:18px}table{border-collapse:collapse;margin:8px 0}td,th{border:1px s
 <div class=k id=note></div>
 <script>
 const I18N={
- vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_hold:"Tạm dừng",b_resume:"Tiếp tục",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",b_jump:"Nhảy bước",b_reset:"Reset quy trình",q_jump:"Nhảy kênh {ch} tới bước {st} của quy trình RB vừa Start? (lệnh này CHƯA chạy thật trên tủ)",q_reset:"Reset quy trình kênh {ch}: nạp lại 3 bước NGHỈ dưới mã mới rồi gửi Reset về bước 1, không tự chạy tiếp? (lệnh này CHƯA chạy thật trên tủ)",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 3 bước NGHỈ (mỗi bước 60 s) rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
+ vi:{_name:"Tiếng Việt",title:"rb-cabinet-host — monitor tủ",ro:"(theo dõi + điều khiển)",b_start:"Start (bước nghỉ)",b_stop:"Stop",b_hold:"Tạm dừng",b_resume:"Tiếp tục",q_hold:"Gửi Tạm dừng cho kênh {ch}?",q_resume:"Gửi Tiếp tục cho kênh {ch}?",b_jump:"Nhảy bước",b_reset:"Reset quy trình",q_jump:"Nhảy kênh {ch} tới bước {st} của quy trình RB vừa Start? (chỉ khi quy trình đang chạy/tạm dừng)",q_reset:"Reset quy trình kênh {ch}: nạp lại 3 bước NGHỈ dưới mã mới rồi gửi Reset về bước 1, không tự chạy tiếp? (tạm dừng kênh trước; chỉ khi quy trình đang chạy/tạm dừng)",b_clear:"Xoá lỗi",ctl:"Điều khiển kênh (qua E-STOP, chỉ trên máy này)",q_start:"Start kênh {ch}: nạp 3 bước NGHỈ (mỗi bước 60 s) rồi Start (không xuất dòng/áp). KHÔNG tự Stop. Tiếp tục?",q_stop:"Gửi Stop cho kênh {ch}?",q_clear:"Gửi xoá lỗi cho kênh {ch}?",sending:"đang gửi…",yes:"Xác nhận",no:"Huỷ",conn:"Kết nối",rt:"Realtime",pkt:"gói",rate:"nhịp",latest:"Gói realtime gần nhất:",ver:"Phiên bản",connected:"ĐANG NỐI",disconnected:"chưa nối",
   h_ch:"Kênh",h_st:"Trạng thái",h_step:"Bước",h_al:"Cảnh báo",h_lim:"Giới hạn (0x3014)",h_trend:"Xu hướng V",
   s_Charge:"Sạc",s_Discharge:"Xả",s_Shelve:"Nghỉ",s_Rest:"Nghỉ",s_Protect:"Bảo vệ",s_Pause:"Tạm dừng",s_Stop:"Dừng",s_Complete:"Hoàn tất",s_ErrRestart:"Lỗi/khởi động lại",s_InQueue:"Hàng đợi",s_Disconnect:"Mất kết nối"},
  en:{_name:"English",title:"rb-cabinet-host — cabinet monitor",ro:"(monitor + control)",b_start:"Start (rest step)",b_stop:"Stop",b_hold:"Pause",b_resume:"Continue",q_hold:"Send Pause to channel {ch}?",q_resume:"Send Continue to channel {ch}?",b_jump:"Jump to step",b_reset:"Reset flow",q_jump:"Jump channel {ch} to step {st} of the flow RB last started? (not yet run on the real cabinet)",q_reset:"Reset flow on channel {ch}: reload three REST steps under a new id, then Reset to step 1 without auto-continue? (not yet run on the real cabinet)",b_clear:"Clear fault",ctl:"Channel control (via E-STOP, this PC only)",q_start:"Start channel {ch}: load three 60 s REST steps then Start (no current/voltage output). No auto-Stop. Continue?",q_stop:"Send Stop to channel {ch}?",q_clear:"Send clear-fault to channel {ch}?",sending:"sending…",yes:"Confirm",no:"Cancel",conn:"Connection",rt:"Realtime",pkt:"pkts",rate:"rate",latest:"Latest realtime packets:",ver:"Version",connected:"CONNECTED",disconnected:"not connected",
