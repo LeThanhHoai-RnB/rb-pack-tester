@@ -70,8 +70,8 @@ Hồ sơ rest-bus / tên tín hiệu: `C:\RnB\rnbc-r059-hwtest\hwtest\profiles\`
 
 | Model | Quy trình | Tiêu chí | Duyệt | Ghi chú |
 |---|---|---|---|---|
-| VF3 CKD | xả → sạc → nghỉ | SOC cuối, nhiệt độ | chưa | hồ sơ đã được VinFast xác nhận |
-| VF3 LC | xả → sạc → nghỉ | SOC cuối, áp pack, nhiệt độ | chưa | hồ sơ mô phỏng |
+| VF3 CKD | xả → sạc → nghỉ | SOC cuối, nhiệt độ | đã duyệt 07/12 | hồ sơ đã được VinFast xác nhận |
+| VF3 LC | xả → sạc → nghỉ | SOC cuối, áp pack, nhiệt độ | đã duyệt 07/12 | hồ sơ mô phỏng |
 | VF6 | sạc → nghỉ | chưa có | chưa | hồ sơ mô phỏng, VinFast ghi "tham khảo Phase 1" |
 | M-Green | chưa có | chưa có | chưa | hồ sơ thiếu dòng sạc và SOC đích |
 | THU-NGHI | 2 bước nghỉ | — | đã duyệt | model thử, không dòng |
@@ -88,8 +88,8 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 ## 7. Chưa xong
 
-- Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; bước sạc/xả theo job WMS chưa làm.
-- Chạy `hv` / `charge` với pack thật (dự kiến 08/12/2026), mỗi nấc cần người phụ trách duyệt trước khi gửi lệnh.
+- Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; bước sạc/xả theo job WMS chưa làm. RB-WMS đã gửi 3 job thật ngày 07/12/2026 (vòng đời job đúng hợp đồng); phía WMS đặt thời gian chờ 30 s vì tủ trả lời Start sau khoảng 5 s.
+- Chạy `hv` / `charge` với pack thật (dự kiến 08/12/2026), mỗi nấc cần người phụ trách duyệt trước khi gửi lệnh. Khi dừng, phần mềm in thời gian tủ hạ dòng về dưới 1 A sau lệnh Stop (số đo để xem lại trình tự mở rơ-le lúc E-STOP).
 - Nấc `charge` dòng lệnh: mặc định sạc một bước tới SOC đích. Thêm `--flow <file>` thì chạy quy trình nhiều bước (xả → sạc → nghỉ): tủ tự đếm thời gian từng bước, PC xét SOC của BMS rồi gửi 0x0305 nhảy bước. Đường nhiều bước đã kiểm bằng selftest, **chưa chạy với pack thật**.
 - Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
 - Lệnh Reset quy trình (0x0306) và gán CAN/DBC (0x0106): **bị cấm gửi** ở mọi lối (giao diện, dòng lệnh, WMS) ngay tại cổng ghi.
@@ -106,4 +106,5 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 ## 9. Nơi lưu
 
 - Git: `github.com/LeThanhHoai-RnB/rb-pack-tester`, nhánh `cabinet-host-p0` (mã nguồn + tài liệu này).
-- Google Drive: thư mục "RB Pack Tester" (bản đóng gói mã nguồn + tài liệu này).
+- Google Drive: thư mục "RB Pack Tester" (bản đóng gói mã nguồn + tài liệu này); thư mục "A9-khao-sat" (gói khảo sát nội bộ chia 8 phần, tài liệu A9-PM-01…06 và HW-00…11).
+- Tài liệu thiết kế phần cứng HW-00…HW-11: `../hardware/` trong Git.
