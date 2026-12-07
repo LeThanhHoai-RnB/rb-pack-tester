@@ -113,7 +113,8 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "stop" or "clear" or "complete" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | startstop | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "stop" or "clear" or "complete" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | startstop | pause | hv | charge"); return 1; }
+        _withPause = stage == "pause"; if (_withPause) stage = "startstop";   // nấc pause = startstop + (Tạm dừng -> Tiếp tục) ngay sau Start
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
@@ -168,7 +169,7 @@ public static class RigCharge
             "clear" => "  SẼ GỬI tới tủ: CHỈ 0x0310 xoá lỗi cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
-            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
+            "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, 1 bước NGHỈ 60 s) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
             "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });
@@ -183,6 +184,7 @@ public static class RigCharge
 #endif
     }
 
+    private static bool _withPause;
 #if RB_DAQNAVI && RB_SERIAL
     private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash, long holdMs = 10000)
     {
@@ -311,6 +313,14 @@ public static class RigCharge
                 {
                     var st = SendWait((ushort)SxCmd.FileStart, SxWrite.FileStart(cfg.StepGuid, 1, his, (short)channel), cfg.StartAckTimeoutMs);
                     Console.WriteLine(st is { Ok: true } ? "  tủ NHẬN Start." : "  tủ KHÔNG nhận Start (vẫn gửi Stop để chắc chắn).");
+                    if (_withPause)
+                    {
+                        var pa = SendWait((ushort)SxCmd.Pause, SxWrite.ChannelList((short)channel), cfg.AckTimeoutMs);
+                        Console.WriteLine(pa is { Ok: true } ? "  tủ NHẬN Tạm dừng." : "  tủ KHÔNG nhận Tạm dừng.");
+                        Watch(4000, "sau Tạm dừng");
+                        var co = SendWait((ushort)SxCmd.Continue, SxWrite.ChannelList((short)channel), cfg.AckTimeoutMs);
+                        Console.WriteLine(co is { Ok: true } ? "  tủ NHẬN Tiếp tục." : "  tủ KHÔNG nhận Tiếp tục.");
+                    }
                     Watch(holdMs, "sau Start");
                 }
                 finally
