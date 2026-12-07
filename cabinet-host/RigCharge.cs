@@ -113,7 +113,7 @@ public static class RigCharge
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
-        if (stage is not ("cmd" or "stop" or "clear" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | startstop | hv | charge"); return 1; }
+        if (stage is not ("cmd" or "stop" or "clear" or "complete" or "startstop" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | startstop | hv | charge"); return 1; }
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
@@ -164,6 +164,7 @@ public static class RigCharge
         Console.WriteLine($"  OCV cho phép [{cfg.OcvLow}-{cfg.OcvHigh}] V · cách điện ≥ {cfg.InsulationMinKohm} kΩ · bảo vệ áp [{lim.VMin}-{lim.VMax}] V · MD5 DBC {(cfg.DbcMd5.Length > 0 ? "có" : "KHÔNG gửi")}");
         Console.WriteLine(stage switch
         {
+            "complete" => "  SẼ GỬI tới tủ: CHỈ 0x030D đánh dấu hoàn thành cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "clear" => "  SẼ GỬI tới tủ: CHỈ 0x0310 xoá lỗi cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "stop" => "  SẼ GỬI tới tủ: CHỈ 0x0302 Stop cho kênh này -> theo dõi 8 s. KHÔNG relay, KHÔNG CAN, KHÔNG nạp bước, KHÔNG Start.",
             "cmd" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> chờ trả lời -> 0x0202 ({add.Length} B) -> chờ trả lời. KHÔNG relay, KHÔNG CAN, KHÔNG 0x0301.",
@@ -231,11 +232,11 @@ public static class RigCharge
                 { Console.WriteLine("  TỦ CHƯA SẴN SÀNG (phần động lực chưa bật xong hoặc đang khởi động) -> không gửi lệnh. Chờ ~2 phút sau khi bấm Start trên tủ rồi chạy lại."); return 2; }
             }
 
-            if (stage is "stop" or "clear")
+            if (stage is "stop" or "clear" or "complete")
             {
                 var gw = new GuardedWriter(writer, guard);
                 SxAck? ack = null; long ts = Now();
-                ushort one = stage == "stop" ? (ushort)SxCmd.Stop : (ushort)SxCmd.ClearFault; string nm = stage == "stop" ? "Stop" : "xoá lỗi";
+                ushort one = stage switch { "stop" => (ushort)SxCmd.Stop, "clear" => (ushort)SxCmd.ClearFault, _ => (ushort)SxCmd.MarkComplete }; string nm = stage switch { "stop" => "Stop", "clear" => "xoá lỗi", _ => "đánh dấu hoàn thành" };
                 try
                 {
                     byte sn = gw.Send(one, SxWrite.ChannelList((short)channel));
