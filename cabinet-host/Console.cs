@@ -56,7 +56,7 @@ public sealed class RbConsole
     }
 
     public sealed class SimReq { public int Channel { get; set; } = 1; public string Flow { get; set; } = ""; public string Model { get; set; } = "VF3 CKD"; public string BarCode { get; set; } = ""; }
-    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; }
+    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; }
     public sealed class AuthReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; public string Old { get; set; } = ""; public string Role { get; set; } = ""; }
 
     private static (int, string, string) Err(int status, string code) => (status, "application/json", "{\"error\":\"" + code + "\"}");
@@ -207,10 +207,17 @@ public sealed class RbConsole
                     var r = JsonSerializer.Deserialize<LiveReq>(reqBody, J) ?? new();
                     if (r.Channel < 1 || r.Channel > 4) return Err(400, "bad_channel");
                     if (r.Op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump")) return Err(400, "bad_op");
-                    string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step);
+                    string fname = new string((r.Flow ?? "").Where(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_').ToArray());
+                    string? fpath = null;
+                    if (r.Op == "start" && fname != "")
+                    {
+                        fpath = Path.Combine(_dir, "flows", fname + ".json");
+                        if (!File.Exists(fpath)) return Err(404, "no_flow");
+                    }
+                    string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath);
                     bool ok = log.Contains("KẾT QUẢ: OK");
-                    _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")} · {(ok ? "OK" : "LỖI")}");
-                    if (ok && r.Op == "start") LiveRecord(r.Channel);
+                    _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")}{(fpath != null ? " · " + fname : "")} · {(ok ? "OK" : "LỖI")}");
+                    if (ok && r.Op == "start") LiveRecord(r.Channel, fpath != null ? fname : "3 bước nghỉ");
                     return Json(new { ok, log });
                 }
                 return Err(404, "no_route");
@@ -267,7 +274,7 @@ public sealed class RbConsole
     }
 
     /// <summary>Ghi một lần chạy THẬT vào kho lịch sử: lấy mẫu realtime 1 s/lần từ lúc Start tới khi kênh về Dừng/Hoàn tất.</summary>
-    private void LiveRecord(int ch)
+    private void LiveRecord(int ch, string flowName)
     {
         lock (_lock) if (!_recording.Add(ch)) return;
         _ = Task.Run(async () =>
@@ -275,7 +282,7 @@ public sealed class RbConsole
             string id = "";
             try
             {
-                id = _his.StartRun(new RunRecord { Model = "tủ thật", Flow = "3 bước nghỉ", Channel = ch, BarCode = "" });
+                id = _his.StartRun(new RunRecord { Model = "tủ thật", Flow = flowName, Channel = ch, BarCode = "" });
                 bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0;
                 while (Environment.TickCount64 - t0 < 4 * 3600_000L)
                 {

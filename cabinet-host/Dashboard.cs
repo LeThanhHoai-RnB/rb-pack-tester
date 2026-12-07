@@ -55,7 +55,7 @@ public static class Dashboard
 
     private static int _port = 8080; private static readonly SemaphoreSlim OpGate = new(1, 1);
     /// <summary>Nút bấm trên giao diện: chạy đúng đường của dòng lệnh --rig-charge (cùng kiểm tra, cùng E-STOP), trả lại nhật ký.</summary>
-    private static string RunOp(string op, int ch, int step = 2)
+    private static string RunOp(string op, int ch, int step = 2, string? restFlow = null)
     {
         // Reset (0x0306) đã bỏ khỏi giao diện: tủ thật trả mã 2-15 cả 3 lần thử 07/12/2026, chưa rõ tham số; vẫn còn ở dòng lệnh --stage reset.
         if (op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump")) return "  thao tác không hỗ trợ\n";
@@ -66,7 +66,8 @@ public static class Dashboard
         {
             Console.SetOut(sw);
             var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", op, "--go", "--via-port", _port.ToString() };
-            if (op is "start" or "reset") { args.Add("--rest-steps"); args.Add("3"); }       // 3 bước nghỉ để có đích cho Nhảy bước
+            if (op == "start" && restFlow != null) { args.Add("--rest-flow"); args.Add(restFlow); }
+            else if (op is "start" or "reset") { args.Add("--rest-steps"); args.Add("3"); }       // 3 bước nghỉ để có đích cho Nhảy bước
             if (op == "jump") { args.Add("--step"); args.Add(Math.Clamp(step, 1, 99).ToString()); }
             int rc = RigCharge.Run(args);
             sw.WriteLine($"  (mã kết thúc {rc})");
@@ -276,7 +277,7 @@ public static class Dashboard
     // ── Cho console thống nhất chạy cùng tiến trình (--console --live): cùng một kết nối tới tủ, cùng đường lệnh có E-STOP ──
     public static bool LiveOn => _ip.Length > 0;
     public static string LiveStateJson() { lock (Lock) return JsonSerializer.Serialize(S); }
-    public static string LiveOp(string op, int ch, int step) => RunOp(op, ch, step);
+    public static string LiveOp(string op, int ch, int step, string? restFlow = null) => RunOp(op, ch, step, restFlow);
     public static ChannelRt? LiveRt(int ch) { lock (Lock) return Rt.TryGetValue(ch, out var r) ? r : null; }
 
     private static readonly object CabLock = new(); private static string _cab = ""; private static long _cabAt;
