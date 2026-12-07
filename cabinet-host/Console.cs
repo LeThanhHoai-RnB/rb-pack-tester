@@ -59,9 +59,39 @@ public sealed class RbConsole
     public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
     /// <summary>Thông tin một bên (khách hàng / nhà cung cấp) — in ở đầu báo cáo. Người dùng tự điền, không có giá trị mặc định.</summary>
     public sealed class Party { public string Name { get; set; } = ""; public string Address { get; set; } = ""; public string Phone { get; set; } = ""; public string Email { get; set; } = ""; public string Website { get; set; } = ""; public string Contact { get; set; } = ""; }
-    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; }
+    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true; }
     /// <summary>Một model pack: mẫu mã sản xuất (khớp đúng hoặc tiền tố kết thúc '*') + quy trình test gắn với model.</summary>
-    public sealed class PackModel { public string Name { get; set; } = ""; public string PnPattern { get; set; } = ""; public string Flow { get; set; } = ""; public string Note { get; set; } = ""; }
+    public sealed class PackModel
+    {
+        public string Name { get; set; } = ""; public string PnPattern { get; set; } = ""; public string Flow { get; set; } = ""; public string Note { get; set; } = "";
+        // Tiêu chí Đạt/Không đạt — người dùng tự nhập (để trống = không xét). Lưu trong thư mục dữ liệu của trạm, ngoài git.
+        public double? SocEndMin { get; set; } public double? SocEndMax { get; set; } public double? PackVMin { get; set; } public double? PackVMax { get; set; } public double? TempMax { get; set; }
+        // Duyệt: quản trị duyệt đúng nội dung quy trình tại thời điểm đó (băm SHA-256). Sửa quy trình hoặc model -> phải duyệt lại.
+        public string ApprovedBy { get; set; } = ""; public string ApprovedAt { get; set; } = ""; public string FlowHash { get; set; } = "";
+    }
+    private string FlowPath(string name) => Path.Combine(_dir, "flows", name + ".json");
+    private string FlowHashNow(string name) { try { return name != "" && File.Exists(FlowPath(name)) ? Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(FlowPath(name)))) : ""; } catch { return ""; } }
+    /// <summary>"approved" = đã duyệt và quy trình chưa đổi; "stale" = quy trình đã đổi sau khi duyệt; "none" = chưa duyệt.</summary>
+    private string ApprovalState(PackModel m) => m.FlowHash == "" ? "none" : m.FlowHash == FlowHashNow(m.Flow) ? "approved" : "stale";
+    /// <summary>Đánh giá một lần chạy theo tiêu chí của model. socKnown=false khi chưa có SOC từ BMS (lần chạy tủ thật hiện nay).</summary>
+    public static (string result, string reasons) Judge(PackModel? m, bool completed, bool protect, bool socKnown, double socEnd, double vMin, double vMax, double tMax)
+    {
+        var why = new List<string>(); var inv = CultureInfo.InvariantCulture;
+        if (protect) why.Add("tủ vào Bảo vệ");
+        if (!completed) why.Add("quy trình chưa hoàn tất");
+        if (m != null)
+        {
+            if (m.SocEndMin is { } a || m.SocEndMax is { })
+            {
+                if (!socKnown) why.Add("chưa có SOC từ BMS để xét");
+                else if (socEnd < (m.SocEndMin ?? double.MinValue) || socEnd > (m.SocEndMax ?? double.MaxValue)) why.Add(string.Format(inv, "SOC cuối {0:0.#} % ngoài [{1}–{2}]", socEnd, m.SocEndMin, m.SocEndMax));
+            }
+            if (m.PackVMin is { } vl && vMin < vl) why.Add(string.Format(inv, "áp thấp nhất {0:0.#} V < {1}", vMin, vl));
+            if (m.PackVMax is { } vh && vMax > vh) why.Add(string.Format(inv, "áp cao nhất {0:0.#} V > {1}", vMax, vh));
+            if (m.TempMax is { } th && tMax > th) why.Add(string.Format(inv, "nhiệt cao nhất {0:0.#} °C > {1}", tMax, th));
+        }
+        return why.Count == 0 ? ("Pass", m == null ? "hoàn tất, không có tiêu chí model" : "đạt mọi tiêu chí của model") : ("Fail", string.Join("; ", why));
+    }
     private static readonly JsonSerializerOptions JW = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     private string SetPath => Path.Combine(_dir, "settings.json");
     private string ModelsPath => Path.Combine(_dir, "models.json");
@@ -137,7 +167,7 @@ public sealed class RbConsole
 
     /// <summary>Quyền tối thiểu của 1 route. Đọc = Viewer; chạy mô phỏng / lưu = Operator; người dùng + nhật ký = Admin.</summary>
     private static Role Need(string method, string path) =>
-        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path.StartsWith("/api/models"))) ? Role.Admin
+        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path == "/api/backup" || path.StartsWith("/api/models"))) ? Role.Admin
         : method == "GET" || path is "/api/validate" or "/api/password" ? Role.Viewer
         : Role.Operator;
 
@@ -222,7 +252,7 @@ public sealed class RbConsole
                     if (r.Op is not ("start" or "stop" or "clear" or "hold" or "resume" or "jump")) return Err(400, "bad_op");
                     string fname = new string((r.Flow ?? "").Where(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_').ToArray());
                     string? fpath = null;
-                    string model = Clip(r.Model, 40), bc = Clip(r.BarCode, 64).Replace(",", "");
+                    string model = Clip(r.Model, 40), bc = Clip(r.BarCode, 64).Replace(",", ""); PackModel? livePm = null;
                     if (r.Op == "start")
                     {   // mã sản xuất + model: model chọn tay, hoặc tự nhận theo mẫu mã; quy trình lấy theo model nếu không chọn riêng
                         var models = LoadModels();
@@ -234,7 +264,16 @@ public sealed class RbConsole
                         }
                         var pm = models.FirstOrDefault(m => string.Equals(m.Name, model, StringComparison.OrdinalIgnoreCase));
                         if (model != "" && pm == null) return Err(404, "no_model");
-                        if (pm != null) { model = pm.Name; if (fname == "") fname = pm.Flow; }
+                        if (pm != null)
+                        {
+                            model = pm.Name; if (fname == "") fname = pm.Flow;
+                            if (LoadSettings().RequireApproval)
+                            {   // chạy tủ thật theo model: phải đúng quy trình của model và quy trình đó đã được duyệt, chưa bị sửa
+                                if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
+                                if (ApprovalState(pm) != "approved") return Err(409, "not_approved");
+                            }
+                        }
+                        livePm = pm;
                     }
                     if (r.Op == "start" && fname != "")
                     {
@@ -244,7 +283,7 @@ public sealed class RbConsole
                     string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath, r.PauseAfter);
                     bool ok = log.Contains("KẾT QUẢ: OK");
                     _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")}{(fpath != null ? " · " + fname : "")}{(r.Op == "start" && model != "" ? " · " + model : "")}{(r.Op == "start" && bc != "" ? " · " + bc : "")} · {(ok ? "OK" : "LỖI")}");
-                    if (ok && r.Op == "start") LiveRecord(r.Channel, fpath != null ? fname : "3 bước nghỉ", model == "" ? "tủ thật" : model, bc);
+                    if (ok && r.Op == "start") LiveRecord(r.Channel, fpath != null ? fname : "3 bước nghỉ", model == "" ? "tủ thật" : model, bc, livePm);
                     return Json(new { ok, log });
                 }
                 return Err(404, "no_route");
@@ -254,15 +293,18 @@ public sealed class RbConsole
                 if (method == "GET") return Json(new { settings = LoadSettings(), version = Ver(), dataDir = _dir });
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
-                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode };
+                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval };
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });
             }
             if (path == "/api/models")
             {
-                if (method == "GET") return Json(LoadModels());
+                if (method == "GET") return Json(LoadModels().Select(x => new { x.Name, x.PnPattern, x.Flow, x.Note, x.SocEndMin, x.SocEndMax, x.PackVMin, x.PackVMax, x.TempMax, x.ApprovedBy, x.ApprovedAt, Approval = ApprovalState(x) }));
                 var m = JsonSerializer.Deserialize<PackModel>(reqBody, J) ?? new();
+                m.ApprovedBy = ""; m.ApprovedAt = ""; m.FlowHash = "";     // lưu lại = phải duyệt lại
+                static double? Lim(double? v, double lo, double hi) => v is { } x && !double.IsNaN(x) ? Math.Clamp(x, lo, hi) : null;
+                m.SocEndMin = Lim(m.SocEndMin, 0, 100); m.SocEndMax = Lim(m.SocEndMax, 0, 100); m.PackVMin = Lim(m.PackVMin, 0, 2000); m.PackVMax = Lim(m.PackVMax, 0, 2000); m.TempMax = Lim(m.TempMax, -50, 200);
                 m.Name = Clip(m.Name, 40).Replace(",", ""); m.PnPattern = Clip(m.PnPattern, 64); m.Flow = FlowSafe(m.Flow); m.Note = Clip(m.Note, 200);
                 if (m.Name == "") return Err(400, "bad_model");
                 if (m.Flow != "" && !File.Exists(Path.Combine(_dir, "flows", m.Flow + ".json"))) return Err(404, "no_flow");
@@ -273,6 +315,34 @@ public sealed class RbConsole
                 }
                 _audit.Record(who, "model-save", $"{m.Name} · {(m.Flow == "" ? "chưa gắn quy trình" : m.Flow)}");
                 return Json(new { ok = true });
+            }
+            if (method == "POST" && path == "/api/models/approve")
+            {
+                string name = Clip(Q(query, "name"), 40);
+                lock (_lock)
+                {
+                    var list = LoadModels(); var m = list.FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase));
+                    if (m == null) return Err(404, "no_model");
+                    string h = FlowHashNow(m.Flow); if (h == "") return Err(404, "no_flow");
+                    m.FlowHash = h; m.ApprovedBy = who; m.ApprovedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm");
+                    File.WriteAllText(ModelsPath, JsonSerializer.Serialize(list, JW));
+                    _audit.Record(who, "model-approve", $"{m.Name} · {m.Flow} · {h[..12]}");
+                }
+                return Json(new { ok = true });
+            }
+            if (method == "POST" && path == "/api/backup")
+            {   // nén dữ liệu trạm thành 1 file zip tại chỗ; KHÔNG kèm tài khoản (users.json) và file ghi mật khẩu
+                string bdir = Path.Combine(_dir, "backup"); Directory.CreateDirectory(bdir);
+                string zip = Path.Combine(bdir, $"rb-backup-{DateTime.Now:yyyyMMdd-HHmmss}.zip"); int n = 0;
+                using (var z = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create))
+                    foreach (var f in Directory.EnumerateFiles(_dir, "*", SearchOption.AllDirectories))
+                    {
+                        string rel = Path.GetRelativePath(_dir, f).Replace('\\', '/');
+                        if (rel.StartsWith("backup/") || rel == "users.json" || rel.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) continue;
+                        try { System.IO.Compression.ZipFileExtensions.CreateEntryFromFile(z, f, rel); n++; } catch { }
+                    }
+                _audit.Record(who, "backup", $"{n} file");
+                return Json(new { ok = true, path = zip, files = n, bytes = new FileInfo(zip).Length });
             }
             if (method == "POST" && path == "/api/models/delete")
             {
@@ -345,10 +415,10 @@ public sealed class RbConsole
         var runs = _his.ListRuns().Where(r => string.Equals(r.BarCode, bc, StringComparison.OrdinalIgnoreCase)).OrderBy(r => r.StartIso).ToList();
         var last = runs.LastOrDefault(r => !string.Equals(r.Result, "running", StringComparison.OrdinalIgnoreCase));
         return Json(new { barcode = bc, settings = LoadSettings(), model = runs.LastOrDefault()?.Model ?? "", verdict = last?.Result ?? "", printed = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
-            runs = runs.Select(r => new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, samples = _his.SampleCount(r.Id) }) });
+            runs = runs.Select(r => new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, r.Reasons, samples = _his.SampleCount(r.Id) }) });
     }
 
-    private void LiveRecord(int ch, string flowName, string model, string barcode)
+    private void LiveRecord(int ch, string flowName, string model, string barcode, PackModel? pm)
     {
         lock (_lock) if (!_recording.Add(ch)) return;
         _ = Task.Run(async () =>
@@ -357,7 +427,7 @@ public sealed class RbConsole
             try
             {
                 id = _his.StartRun(new RunRecord { Model = model, Flow = flowName, Channel = ch, BarCode = barcode, Source = "live" });
-                bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0;
+                bool sawActive = false, sawProtect = false; string last = ""; long t0 = Environment.TickCount64; int idle = 0; double vMin = double.MaxValue, vMax = double.MinValue, tMax = double.MinValue;
                 while (Environment.TickCount64 - t0 < 4 * 3600_000L)
                 {
                     var r = Dashboard.LiveRt(ch);
@@ -366,13 +436,16 @@ public sealed class RbConsole
                         last = r.StatusName;
                         _his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = Math.Max(0, r.StepId - 1), StepName = $"{r.StepId} {r.StatusName}", V = r.V, I = r.I, T = r.T, Soc = 0, CapacityAh = 0 });
                         bool rest = last is "Stop" or "Complete" or "ErrRestart" or "Disconnect";
-                        if (!rest) sawActive = true; if (last == "Protect") sawProtect = true;
+                        if (!rest) { sawActive = true; vMin = Math.Min(vMin, r.V); vMax = Math.Max(vMax, r.V); tMax = Math.Max(tMax, r.T); } if (last == "Protect") sawProtect = true;
                         idle = rest ? idle + 1 : 0;
                         if (idle >= 2 && (sawActive || Environment.TickCount64 - t0 > 8000)) break;
                     }
                     await Task.Delay(1000);
                 }
-                _his.EndRun(id, sawProtect ? "Fail" : last == "Complete" ? "Pass" : "Stopped", DateTime.Now.ToString("o"));
+                bool done = last == "Complete";
+                var (res, why) = sawProtect || done ? Judge(pm, done, sawProtect, false, 0, vMin, vMax, tMax) : ("Stopped", "người vận hành dừng trước khi hoàn tất");
+                var rec = _his.GetRun(id); if (rec != null) { rec.Reasons = why; _his.SaveRun(rec); }
+                _his.EndRun(id, res, DateTime.Now.ToString("o"));
             }
             catch { if (id != "") try { _his.EndRun(id, "Stopped", DateTime.Now.ToString("o")); } catch { } }
             finally { lock (_lock) _recording.Remove(ch); }
@@ -402,7 +475,7 @@ public sealed class RbConsole
     {
         const double capAh = 52, dtS = 10;
         var fr = new FlowRunner(flow, maxStepSeconds: 4 * 3600, maxTotalSeconds: 8 * 3600);   // C2: trần an toàn
-        long t = 0; fr.Start(t); double soc = 20, ah = 0, temp = 25, tMax = 25;
+        long t = 0; fr.Start(t); double soc = 20, ah = 0, temp = 25, tMax = 25, vLo = double.MaxValue, vHi = double.MinValue;
         var id = _his.StartRun(new RunRecord { Model = model, Flow = flow.Name, Channel = c.Ch, BarCode = barcode, Source = "sim" });
         lock (_lock) c.RunId = id;
         while (fr.State == FlowState.Running && !ct.IsCancellationRequested)
@@ -410,7 +483,7 @@ public sealed class RbConsole
             var sp = fr.Setpoint();
             double cur = sp.mode is StepMode.CC or StepMode.CCCV or StepMode.Pulse or StepMode.Dcir or StepMode.PackCccv ? sp.value : 0;
             soc = Math.Clamp(soc + cur * dtS / 3600 / capAh * 100, 0, 100); ah += Math.Abs(cur) * dtS / 3600;
-            double v = 330 + soc * 0.6; temp = 25 + Math.Abs(cur) * 0.02; tMax = Math.Max(tMax, temp);
+            double v = 330 + soc * 0.6; temp = 25 + Math.Abs(cur) * 0.02; tMax = Math.Max(tMax, temp); vLo = Math.Min(vLo, v); vHi = Math.Max(vHi, v);
             _his.AddSample(id, new SampleRecord { TimeIso = DateTime.Now.ToString("o"), StepIndex = fr.StepIndex, StepName = fr.Current?.Name ?? "", V = v, I = cur, T = temp, Soc = soc, CapacityAh = ah });
             lock (_lock)
             {
@@ -421,13 +494,14 @@ public sealed class RbConsole
             t += (long)(dtS * 1000); fr.Tick(new StepMeas { Soc = soc, V = v, I = cur, T = temp, CapacityAh = ah }, t);
             if (tickDelayMs > 0) { try { await Task.Delay(tickDelayMs, ct); } catch (OperationCanceledException) { break; } }
         }
-        string result;
-        if (ct.IsCancellationRequested && fr.State == FlowState.Running) result = "Stopped";
+        string result, reasons;
+        if (ct.IsCancellationRequested && fr.State == FlowState.Running) { result = "Stopped"; reasons = "người vận hành dừng trước khi hoàn tất"; }
         else
-        {   // C4: PASS/FAIL thật qua PassFail.Evaluate (ngưỡng theo PackLimits; mô phỏng dùng giới hạn rỗng)
-            var pf = PassFail.Evaluate(fr.State.ToString(), soc, 0, 0, tMax, 1e6, false, new PackLimits());
-            result = pf.Pass ? "Pass" : "Fail";
+        {   // Đạt/Không đạt theo tiêu chí của model (trang Model pack); không có model -> chỉ xét quy trình hoàn tất
+            var pm = LoadModels().FirstOrDefault(x => string.Equals(x.Name, model, StringComparison.OrdinalIgnoreCase));
+            (result, reasons) = Judge(pm, fr.State.ToString() is "Complete" or "Pass", false, true, soc, vLo, vHi, tMax);
         }
+        var rec = _his.GetRun(id); if (rec != null) { rec.Reasons = reasons; _his.SaveRun(rec); }
         _his.EndRun(id, result, DateTime.Now.ToString("o"));
         lock (_lock) { c.Status = result; c.I = 0; c.Note = fr.Note; c.Cts = null; }
     }
@@ -450,7 +524,7 @@ public sealed class RbConsole
         int stride = Math.Max(1, recs.Count / 600);
         var pts = recs.Where((_, k) => k % stride == 0).Select(s => new { step = s.StepName, v = s.V, i = s.I, t = s.T, soc = s.Soc, ah = s.CapacityAh });
         var anomalies = Anomaly.Check(recs);
-        var pf = new PassFailResult { Pass = run.Result == "Pass", Reasons = { run.Result } };
+        var pf = new PassFailResult { Pass = run.Result == "Pass", Reasons = { string.IsNullOrEmpty(run.Reasons) ? run.Result : run.Reasons } };
         // tóm tắt theo từng bước (gộp các mẫu liên tiếp cùng StepIndex) + số liệu chung, tính trên TOÀN BỘ mẫu
         var steps = new List<object>();
         for (int a = 0; a < recs.Count;)
@@ -607,8 +681,8 @@ public static class SoftwareStatus
             UiE, "Unified web console (10 pages, VI/EN)", "With --live the Overview/Channels/Devices pages use real cabinet data. The PC simulation stays on the Channels page. Pack models and Settings pages added (07/12/2026)."),
         new(Ui, "Thông tin khách hàng / nhà cung cấp / trạm", "sim", "Trang Cài đặt (quyền Quản trị sửa); in ở đầu phiếu lần chạy và báo cáo theo mã sản xuất. Nội dung do người dùng tự điền — phần mềm không có giá trị mặc định.",
             UiE, "Customer / supplier / station details", "Settings page (Admin edits); printed at the top of the run sheet and of the report by production number. Content is typed by the user — the software ships no defaults."),
-        new(Ui, "Model pack + quy trình theo model", "sim", "Trang Model pack: mỗi model gắn một quy trình và một mẫu mã sản xuất; trang Kênh tự nhận model theo mã rồi chọn quy trình. CHƯA nối với phiên bản/duyệt quy trình (RecipeStore) và giới hạn Đạt/Không đạt theo model.",
-            UiE, "Pack models + flow per model", "Pack models page: each model has one flow and one production-number pattern; the Channels page detects the model from the number and picks its flow. NOT yet linked to flow versioning/approval (RecipeStore) or per-model pass/fail limits."),
+        new(Ui, "Model pack + quy trình theo model", "sim", "Trang Model pack: mỗi model gắn một quy trình và một mẫu mã sản xuất; trang Kênh tự nhận model theo mã rồi chọn quy trình. Mỗi model có tiêu chí Đạt/Không đạt (SOC cuối, áp pack, nhiệt) và phải được Quản trị duyệt; sửa quy trình sau khi duyệt thì phải duyệt lại, tủ thật từ chối chạy model chưa duyệt. SOC cuối chưa xét được trên tủ thật (chưa có SOC từ BMS). Có nút sao lưu dữ liệu ở Cài đặt.",
+            UiE, "Pack models + flow per model", "Pack models page: each model has one flow and one production-number pattern; the Channels page detects the model from the number and picks its flow. Each model has pass/fail criteria (final SOC, pack voltage, temperature) and needs Admin approval; editing the flow afterwards requires re-approval, and the real cabinet refuses unapproved models. Final SOC cannot be judged on the real cabinet yet (no SOC from the BMS). Settings has a data backup button."),
         new(Ui, "Báo cáo theo mã sản xuất", "sim", "Lịch sử → bấm mã sản xuất: gộp mọi lần chạy của mã đó, kết luận theo lần kết thúc gần nhất, có đầu phiếu và ô ký, in được. Lần chạy tủ thật ghi kèm model + mã (bắt buộc nhập mã trước Start, tắt được ở Cài đặt). Mới thử với lần chạy mô phỏng.",
             UiE, "Report by production number", "History → click a production number: all runs of that number, verdict from the latest finished run, header and signature boxes, printable. Real-cabinet runs are stored with model + number (number required before Start; can be turned off in Settings). Only tried with simulated runs so far."),
         new(Ui, "Đăng nhập, 3 vai trò, nhật ký thao tác", "sim", "Viewer chỉ xem · Operator chạy mô phỏng, lưu quy trình · Admin quản lý người dùng. Mật khẩu chỉ lưu dạng băm. Chỉ nghe trên localhost, HTTP không mã hoá.",

@@ -1062,6 +1062,15 @@ static int SelfTest(bool verbose = false)
             && rbCon.Handle("POST", "/api/models", null, "{\"name\":\"M-B\",\"flow\":\"khong-co\"}").status == 404
             && rbCon.Handle("GET", "/api/models", null, "").body.Contains("M-A"), "Console: lưu model, từ chối quy trình không tồn tại");
         CHK(rbCon.Handle("GET", "/api/report", "?barcode=khong-co-ma-nay", "").body.Contains("\"runs\":[]") && rbCon.Handle("GET", "/api/report", "", "").status == 400, "Console: báo cáo theo mã sản xuất (rỗng / thiếu mã)");
+        CHK(rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"none\"") && rbCon.Handle("POST", "/api/models/approve", "?name=M-A", "").status == 200
+            && rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"approved\""), "Console: duyệt quy trình của model");
+        {
+            var jm = new RbConsole.PackModel { SocEndMin = 28, SocEndMax = 33, PackVMax = 400, TempMax = 45 };
+            CHK(RbConsole.Judge(jm, true, false, true, 30, 340, 350, 30).result == "Pass" && RbConsole.Judge(jm, true, false, true, 25, 340, 350, 30).result == "Fail"
+                && RbConsole.Judge(jm, true, false, false, 0, 340, 350, 30).result == "Fail" && RbConsole.Judge(jm, true, false, true, 30, 340, 401, 30).result == "Fail"
+                && RbConsole.Judge(null, true, true, true, 30, 0, 0, 0).result == "Fail" && RbConsole.Judge(null, true, false, false, 0, 0, 0, 0).result == "Pass", "Console: Đạt/Không đạt theo tiêu chí model");
+        }
+        CHK(rbCon.Handle("POST", "/api/backup", null, "").body.Contains("rb-backup-"), "Console: sao lưu dữ liệu");
         CHK(rbCon.Handle("POST", "/api/models/delete", "?name=M-A", "").status == 200 && rbCon.Handle("POST", "/api/models/delete", "?name=M-A", "").status == 404, "Console: xoá model");
         CHK(rbCon.Handle("POST", "/api/flow/delete", "?name=t1", "").status == 200 && !rbCon.Handle("GET", "/api/flows", null, "").body.Contains("t1"), "Console: xoá flow");
         CHK(rbCon.Handle("GET", "/api/devices", null, "").body.Contains("unchecked"), "Console: GET /api/devices KHÔNG tự dò thiết bị");

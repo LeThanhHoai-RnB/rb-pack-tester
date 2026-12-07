@@ -17,6 +17,7 @@ public sealed class RunRecord
     public string StartIso { get; set; } = "";
     public string EndIso { get; set; } = "";
     public string Result { get; set; } = "running";
+    public string Reasons { get; set; } = "";     // lý do Đạt/Không đạt (theo tiêu chí của model)
     public string Source { get; set; } = "";      // "live" = tủ thật, "sim" = mô phỏng PC, rỗng = bản ghi cũ
 }
 
@@ -77,6 +78,9 @@ public sealed class FileHisStore : IHisStore
         r.Result = result; r.EndIso = endIso;
         File.WriteAllText(RunJsonPath(runId), JsonSerializer.Serialize(r, J));
     }
+
+    /// <summary>Ghi lại bản ghi lần chạy (dùng khi bổ sung lý do Đạt/Không đạt).</summary>
+    public void SaveRun(RunRecord r) => File.WriteAllText(RunJsonPath(r.Id), JsonSerializer.Serialize(r, J));
 
     public RunRecord? GetRun(string runId)
     {
