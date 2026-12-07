@@ -188,16 +188,15 @@ async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){}
  const ctl=n=>`<div class=row style="margin:8px 0 0"><select id=lf${n} title="${t('flow')}"><option value="">${t('defLive')}</option>${flows.map(f=>`<option>${esc(f)}</option>`).join('')}</select></div>
   <div class=row style="margin:6px 0 0"><button class=pri data-lop=start data-ch=${n}>${t('b_start')}</button><button data-lop=hold data-ch=${n}>${t('b_hold')}</button><button data-lop=resume data-ch=${n}>${t('b_resume')}</button></div>
   <div class=row style="margin:6px 0 0"><button data-lop=jump data-ch=${n}>${t('b_jump')}</button><input type=number id=js${n} min=1 max=99 value=2 style="width:62px"><button class=danger data-lop=stop data-ch=${n}>${t('b_stop')}</button><button data-lop=clear data-ch=${n}>${t('b_clear')}</button></div>`;
- $('#main').innerHTML=(lv?`<h1>${t('m_chan')} — ${t('live_t')}</h1><p class=sub>${t('liveRun')}</p><div id=bn></div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid>${[1,2,3,4].map(n=>`<div class=card><div id=ld${n}></div>${ctl(n)}</div>`).join('')}</div>
-   <div id=cf class=banner hidden style="margin-top:12px"></div><div class=mut style="margin-top:12px">${t('oplog')}</div><pre id=oplog>—</pre><h1 style="margin-top:26px">${t('sim_t')}</h1><p class=sub>${t('chan_s')}</p>`:head('chan'))
-  +`<div class=banner>${t('simBanner')}</div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid id=cc></div>`;
+ $('#main').innerHTML=(lv?`<h1>${t('m_chan')} — ${t('live_t')}</h1><p class=sub>${t('liveRun')}</p><div id=bn></div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid>${[1,2,3,4].map(n=>`<div class=card><div id=ld${n}></div>${ctl(n)}<details style="margin-top:10px"><summary class=mut>${t('sim_t')}</summary><div id=sm${n}></div></details></div>`).join('')}</div>
+   <div id=cf class=banner hidden style="margin-top:12px"></div><div class=mut style="margin-top:12px">${t('oplog')}</div><pre id=oplog>—</pre>`:head('chan')+`<div class=banner>${t('simBanner')}</div>${op?'':`<p class=mut>${t('needOp')}</p>`}<div class=grid id=cc></div>`);
  if(lv){const lock=d=>document.querySelectorAll('[data-lop]').forEach(b=>b.disabled=d||!op);lock(false);
   const send=async(o,n)=>{const out=$('#oplog');out.textContent=t('sending');lock(true);try{const r=await post('/api/live/op',{channel:n,op:o,step:+($('#js'+n).value)||2,flow:o==='start'?$('#lf'+n).value:''});out.textContent=r.log}catch(e){out.textContent=t('err')+': '+e.message}lock(false)};
   document.querySelectorAll('[data-lop]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch,o=b.dataset.lop,c=$('#cf');c.hidden=false;
    c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',n).replace('{st}',$('#js'+n).value).replace('{fl}',$('#lf'+n).value||t('defLive')))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
    $('#cn').onclick=()=>{c.hidden=true};$('#cy').onclick=()=>{c.hidden=true;send(o,n)}})}
  const ltick=async()=>{if(!lv)return;try{const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);chs(s).forEach(c=>{const e=$('#ld'+c.Ch);if(e)e.innerHTML=liveBody(c)})}catch(e){}};
- const draw=s=>{$('#cc').innerHTML=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return `<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>
+ const draw=s=>{const cards=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return (lv?`<div style="margin:6px 0">${stTag(c.Status)}</div>`:`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>`)+`
   <div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div><div class=bar><i style="width:${c.Soc.toFixed(0)}%"></i></div>
   <div class=kv style="margin-bottom:8px"><span>SOC</span><span>${c.Soc.toFixed(1)} %</span><span>T</span><span>${c.T.toFixed(1)} °C</span>
    <span>${t('step')}</span><span>${esc(c.Step)}${c.StepCount?` (${c.StepIdx}/${c.StepCount})`:''}</span><span>${t('elapsed')}</span><span>${hms(c.ElapsedS)} · ${c.Ah.toFixed(2)} Ah</span></div>
@@ -206,7 +205,8 @@ async function pChan(){let flows=[];try{flows=await api('/api/flows')}catch(e){}
   <div class=row><input id=m${c.Ch} value="${esc(c.Model||'VF3 CKD')}" size=10 placeholder="${t('model')}" title="${t('model')}" ${lock?'disabled':''}><input id=b${c.Ch} value="${esc(c.BarCode||'')}" size=14 placeholder="${t('barcode')}" title="${t('barcode')}" ${lock?'disabled':''}></div>
   <div class=row><button class=pri data-run=${c.Ch} ${lock?'disabled':''}>${t('run')}</button><button class=danger data-stop=${c.Ch} ${run&&op?'':'disabled'}>${t('stop')}</button>
    ${!run&&c.RunId?`<a class=lnk data-res="${esc(c.RunId)}">${t('viewres')}</a>`:''}</div>
-  <div class=mut>${esc(tn(c.Note))}</div></div>`}).join('');
+  <div class=mut>${esc(tn(c.Note))}</div>`+(lv?'':'</div>')});
+  if(lv)s.channels.forEach((c,i)=>{const e=$('#sm'+c.Ch);if(e)e.innerHTML=cards[i]});else $('#cc').innerHTML=cards.join('');
   document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.run;try{await post('/api/sim/start',{channel:n,flow:$('#f'+n).value,model:$('#m'+n).value,barcode:$('#b'+n).value})}catch(e){alert(e.message)}force=true;tick()});
   document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=async()=>{try{await post('/api/sim/stop',{channel:+b.dataset.stop})}catch(e){alert(e.message)}force=true;tick()});
   document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{page='his';hisSel=b.dataset.res;history.replaceState(null,'','#his:'+hisSel);nav();render()})};
