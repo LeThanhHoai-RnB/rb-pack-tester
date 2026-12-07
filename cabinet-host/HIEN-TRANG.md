@@ -88,12 +88,12 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 ## 7. Chưa xong
 
+- Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; bước sạc/xả theo job WMS chưa làm.
 - Chạy `hv` / `charge` với pack thật (dự kiến 08/12/2026), mỗi nấc cần người phụ trách duyệt trước khi gửi lệnh.
 - Nấc `charge` dòng lệnh mới chỉ sạc một bước tới SOC đích; chưa chạy quy trình 3 bước xả → sạc → nghỉ.
 - Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
 - Lệnh Reset quy trình (0x0306): chưa giải quyết.
 - Tiêu chí của VF6 và quy trình M-Green: chờ thông tin từ VinFast.
-- Giao diện vẫn ghi "Kênh 1…4", chưa đổi sang A9-1…A9-4.
 
 ## 8. Quy tắc bắt buộc
 

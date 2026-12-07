@@ -140,6 +140,7 @@ en:{_n:"English",sub:"A9 pack test station",
  e_not_approved:"This model's flow is not approved (or was edited after approval). An Admin approves it on the Pack models page.",e_flow_mismatch:"The selected flow differs from the model's flow.",
  lv_hw:"Run on real hardware",lv_sim:"Simulation / self-test only",lv_wait:"Waiting for spec or device",lv_todo:"Not done",area:"Area",item:"Item",level:"Level",err:"Error"}};
 let lang=new URLSearchParams(location.search).get('lang')||(()=>{try{return localStorage.getItem('lang')}catch(e){return null}})()||'vi'; if(!L[lang])lang='vi';
+const CAB='A9', chn=n=>CAB+'-'+n;   /* tên tủ + kênh: A9-1…A9-4 */
 const t=k=>(L[lang][k]??L.vi[k]??k), $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const PAGES=['over','chan','flow','mdl','his','dev','wiz','stat','set','acc']; let page=(location.hash||'#over').slice(1); if(!PAGES.includes(page))page='over';
 let tok=null;try{tok=sessionStorage.getItem('rbtok')}catch(e){} const setTok=v=>{tok=v;try{v?sessionStorage.setItem('rbtok',v):sessionStorage.removeItem('rbtok')}catch(e){}};
@@ -220,7 +221,7 @@ async function pPn(bc){$('#main').innerHTML=`<div class="row noprint"><button id
   $('#rd').innerHTML=rhead()+`<h1>${t('pnrep_t')}</h1><p class=sub>${t('printed')}: ${esc(d.printed)}</p><div class=kpis><div class=card><small>${t('prodno')}</small><div class=big>${esc(d.barcode)}</div></div><div class=card><small>${t('model')}</small><div class=big>${esc(d.model||'—')}</div></div>
    <div class=card><small>${t('verdict')}</small><div class=big>${d.verdict?resTag(d.verdict):'—'}</div></div><div class=card><small>${t('runsOf')}</small><div class=big>${d.runs.length}</div></div></div>
   <h3 class=sec>${t('runsOf')}</h3><div class=tw><table><tr><th>#<th>${t('time')}<th>${t('ended')}<th>${t('ch')}<th>${t('model')}<th>${t('flow')}<th>${t('src')}<th>${t('res')}<th>${t('why')}<th class=num>${t('samples')}<th class=noprint></tr>
-   ${d.runs.length?d.runs.map((x,i)=>`<tr><td>${i+1}<td>${ts(x.StartIso)}<td>${ts(x.EndIso)}<td>${x.Channel}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.Source?t('src_'+x.Source):'—'}<td>${resTag(x.Result)}<td class=mut>${esc(x.Reasons||'')}<td class=num>${x.samples}<td class=noprint><a class=lnk data-rid="${esc(x.Id)}">${t('detail2')}</a></tr>`).join(''):`<tr><td colspan=11 class=mut>${t('norun')}</td></tr>`}</table></div>
+   ${d.runs.length?d.runs.map((x,i)=>`<tr><td>${i+1}<td>${ts(x.StartIso)}<td>${ts(x.EndIso)}<td>${chn(x.Channel)}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.Source?t('src_'+x.Source):'—'}<td>${resTag(x.Result)}<td class=mut>${esc(x.Reasons||'')}<td class=num>${x.samples}<td class=noprint><a class=lnk data-rid="${esc(x.Id)}">${t('detail2')}</a></tr>`).join(''):`<tr><td colspan=11 class=mut>${t('norun')}</td></tr>`}</table></div>
   <p class=mut>${t('lastRule')}</p>${signs()}`;
   document.querySelectorAll('[data-rid]').forEach(a=>a.onclick=()=>{hisSel=a.dataset.rid;render()})}catch(e){$('#rd').textContent=t('err')+': '+e.message}}
 
@@ -231,13 +232,13 @@ const lsTag=x=>`<span class="tag ${LS[x]||''}">${esc(L[lang]['ls_'+x]??L.vi['ls_
 const chs=s=>(s.Channels||[]).filter(c=>c.Ch>=1&&c.Ch<=4).sort((a,b)=>a.Ch-b.Ch);
 const stp=x=>{const m=/^(\d+)\/(\d+) t(\d+) (\d+)s$/.exec(x||'');return m?`${m[1]} / ${m[2]} · ${hms(+m[4])}`:esc(x)};
 const liveBanner=s=>`<div class=banner style="background:#10261b;border-color:#1f5c40;color:#9fe0bd">${t('liveBanner').replace('{ip}',esc(s.Ip))} <b class="${s.Connected?'':'bad'}">${s.Connected?t('conn_ok'):t('conn_no')}</b> · ${t('rt')} ${s.RtRateHz} Hz · ${esc(s.LastRt)}</div>`;
-const liveBody=c=>`<h3>${t('ch')} ${c.Ch} ${lsTag(c.Status)}</h3><div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div>
+const liveBody=c=>`<h3>${chn(c.Ch)} ${lsTag(c.Status)}</h3><div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div>
  <div class=kv style="margin:6px 0"><span>T</span><span>${c.T.toFixed(1)} °C</span><span>${t('step')}</span><span>${stp(c.Step)}</span><span>${t('alarm')}</span><span class="${c.Alarm==='—'?'':'bad'}">${esc(c.Alarm)}</span><span>${t('limit')}</span><span>${esc(c.Limit||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}`;
 
 /* ── Tổng quan ── */
 async function pOver(){await liveGet();const lv=LIVE.live;$('#main').innerHTML=head('over')+`<div id=bn>${lv?'':`<div class=banner>${t('simBanner')}</div>`}</div><div class=grid id=cards></div><h1 style="margin-top:22px">${t('m_dev')}</h1><div id=devsum class=row></div>`;
  const tick=async()=>{try{if(lv){const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);$('#cards').innerHTML=chs(s).map(c=>`<div class=card>${liveBody(c)}</div>`).join('');return}
-  const s=await api('/api/channels');$('#cards').innerHTML=s.channels.map(c=>`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>
+  const s=await api('/api/channels');$('#cards').innerHTML=s.channels.map(c=>`<div class=card><h3>${chn(c.Ch)} ${stTag(c.Status)}</h3>
   <div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div><div class=bar><i style="width:${c.Soc.toFixed(0)}%"></i></div>
   <div class=kv><span>SOC</span><span>${c.Soc.toFixed(1)} %</span><span>T</span><span>${c.T.toFixed(1)} °C</span><span>${t('step')}</span><span>${esc(c.Step)}${c.StepCount&&c.Status==='Running'?` (${c.StepIdx}/${c.StepCount})`:''}</span><span>${t('flow')}</span><span>${esc(c.Flow||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}</div>`).join('')}catch(e){}};
  tick();timer=setInterval(tick,1000);
@@ -257,10 +258,10 @@ async function pChan(){let flows=[],models=[];try{flows=await api('/api/flows');
    $('#lb'+n).oninput=()=>{const v=$('#lb'+n).value.trim().toLowerCase(),m=models.find(x=>x.PnPattern&&(x.PnPattern.endsWith('*')?v.startsWith(x.PnPattern.slice(0,-1).toLowerCase()):v===x.PnPattern.toLowerCase()));if(m){$('#lm'+n).value=m.Name;pick()}}});
   const send=async(o,n)=>{const out=$('#oplog');out.textContent=t('sending');lock(true);try{const r=await post('/api/live/op',{channel:n,op:o,step:+($('#js'+n).value)||2,flow:o==='start'?$('#lf'+n).value:'',pauseAfter:o==='start'&&$('#pa'+n).checked,model:o==='start'?$('#lm'+n).value:'',barcode:o==='start'?$('#lb'+n).value.trim():''});out.textContent=r.log}catch(e){out.textContent=t('err')+': '+e.message}lock(false)};
   document.querySelectorAll('[data-lop]').forEach(b=>b.onclick=()=>{const n=+b.dataset.ch,o=b.dataset.lop,c=$('#cf');c.hidden=false;
-   c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',n).replace('{st}',$('#js'+n).value).replace('{fl}',$('#lf'+n).value||t('defLive')).replace('{md}',$('#lm'+n).value||'—').replace('{bc}',$('#lb'+n).value.trim()||'—'))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
+   c.innerHTML=`<div class=row style="margin:0"><span>${esc(t('q_'+o).replace('{ch}',chn(n)).replace('{st}',$('#js'+n).value).replace('{fl}',$('#lf'+n).value||t('defLive')).replace('{md}',$('#lm'+n).value||'—').replace('{bc}',$('#lb'+n).value.trim()||'—'))}</span><button class=pri id=cy>${t('yes')}</button><button id=cn>${t('no')}</button></div>`;
    $('#cn').onclick=()=>{c.hidden=true};$('#cy').onclick=()=>{c.hidden=true;send(o,n)}})}
  const ltick=async()=>{if(!lv)return;try{const s=(await api('/api/live')).state;if(!s)return;$('#bn').innerHTML=liveBanner(s);chs(s).forEach(c=>{const e=$('#ld'+c.Ch);if(e)e.innerHTML=liveBody(c)})}catch(e){}};
- const draw=s=>{const cards=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return (lv?`<div style="margin:6px 0">${stTag(c.Status)}</div>`:`<div class=card><h3>${t('ch')} ${c.Ch} ${stTag(c.Status)}</h3>`)+`
+ const draw=s=>{const cards=s.channels.map(c=>{const run=c.Status==='Running',lock=run||!op;return (lv?`<div style="margin:6px 0">${stTag(c.Status)}</div>`:`<div class=card><h3>${chn(c.Ch)} ${stTag(c.Status)}</h3>`)+`
   <div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div><div class=bar><i style="width:${c.Soc.toFixed(0)}%"></i></div>
   <div class=kv style="margin-bottom:8px"><span>SOC</span><span>${c.Soc.toFixed(1)} %</span><span>T</span><span>${c.T.toFixed(1)} °C</span>
    <span>${t('step')}</span><span>${esc(c.Step)}${c.StepCount?` (${c.StepIdx}/${c.StepCount})`:''}</span><span>${t('elapsed')}</span><span>${hms(c.ElapsedS)} · ${c.Ah.toFixed(2)} Ah</span></div>
@@ -326,7 +327,7 @@ async function pHis(){if(hisSel&&hisSel.startsWith('pn:'))return pPn(hisSel.slic
  try{const all=await api('/api/runs');const draw=()=>{hisQ=$('#hq').value;hisR=$('#hr').value;const q=hisQ.toLowerCase(),r=all.filter(x=>(!hisR||String(x.Result||'').toLowerCase()===hisR.toLowerCase())&&(!q||[x.Model,x.Flow,x.BarCode,x.Id].join(' ').toLowerCase().includes(q)));
   $('#hc').textContent=all.length?`${r.length}/${all.length} ${t('shown')}`:'';
   $('#ht').innerHTML=all.length?`<tr><th>${t('time')}<th>${t('ch')}<th>${t('model')}<th>${t('flow')}<th>${t('barcode')}<th>${t('res')}<th class=num>${t('samples')}</tr>`+
-  r.map(x=>`<tr class=click data-id="${esc(x.Id)}"><td>${esc((x.StartIso||'').replace('T',' ').slice(0,19))}<td>${x.Channel}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.BarCode?`<a class=lnk data-pn="${esc(x.BarCode)}">${esc(x.BarCode)}</a>`:'—'}<td>${resTag(x.Result)}<td class=num>${x.samples}</tr>`).join(''):`<tr><td class=mut>${t('none')}</td></tr>`;
+  r.map(x=>`<tr class=click data-id="${esc(x.Id)}"><td>${esc((x.StartIso||'').replace('T',' ').slice(0,19))}<td>${chn(x.Channel)}<td>${esc(x.Model)}<td>${esc(x.Flow)}<td>${x.BarCode?`<a class=lnk data-pn="${esc(x.BarCode)}">${esc(x.BarCode)}</a>`:'—'}<td>${resTag(x.Result)}<td class=num>${x.samples}</tr>`).join(''):`<tr><td class=mut>${t('none')}</td></tr>`;
   document.querySelectorAll('#ht tr.click').forEach(tr=>tr.onclick=()=>{hisSel=tr.dataset.id;history.replaceState(null,'','#his:'+hisSel);render()});
   document.querySelectorAll('[data-pn]').forEach(a=>a.onclick=ev=>{ev.stopPropagation();hisSel='pn:'+a.dataset.pn;render()})};
   $('#hp').onclick=()=>{const v=$('#hq').value.trim();if(!v){$('#hq').focus();return}const hit=all.find(x=>String(x.BarCode||'').toLowerCase()===v.toLowerCase());hisSel='pn:'+(hit?hit.BarCode:v);render()};
@@ -340,7 +341,7 @@ function chart(pts){if(!pts||pts.length<2)return'';const w=760,h=220,pad=8,X=i=>
 async function pRun(id){$('#main').innerHTML=`<div class="row noprint"><button id=bk>${t('back')}</button><button id=dl>${t('dl')}</button><button id=pr>${t('print')}</button><span id=rm class=bad></span></div><div id=rd class=mut>…</div>`;
  $('#bk').onclick=()=>{hisSel=null;history.replaceState(null,'','#his');render()};$('#pr').onclick=()=>print();
  $('#dl').onclick=async()=>{try{const r=await raw('/api/run.csv?id='+encodeURIComponent(id));if(!r.ok)throw new Error(em((await r.json()).error));const u=URL.createObjectURL(await r.blob()),a=document.createElement('a');a.href=u;a.download='run-'+id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}catch(e){$('#rm').textContent=e.message}};
- try{await setGet();const d=await api('/api/run?id='+encodeURIComponent(id)),r=d.run,k=d.kpi,f=(x,n=1)=>Number(x).toFixed(n),ts=x=>esc((x||'—').replace('T',' ').slice(0,19));$('#rd').className='';$('#rd').innerHTML=rhead()+`<h1>${t('run_t')} — ${esc(r.Model)} · ${t('ch')} ${r.Channel} ${resTag(r.Result)}</h1>
+ try{await setGet();const d=await api('/api/run?id='+encodeURIComponent(id)),r=d.run,k=d.kpi,f=(x,n=1)=>Number(x).toFixed(n),ts=x=>esc((x||'—').replace('T',' ').slice(0,19));$('#rd').className='';$('#rd').innerHTML=rhead()+`<h1>${t('run_t')} — ${esc(r.Model)} · ${chn(r.Channel)} ${resTag(r.Result)}</h1>
   <p class=sub>${t('prodno')}: <b>${esc(r.BarCode||'—')}</b> · ${esc(r.Flow)} · ${ts(r.StartIso)} · ${d.count} ${t('samples').toLowerCase()}${r.Source?' · '+t('src_'+r.Source):''}</p>
   ${k?`<div class=kpis><div class=card><small>SOC</small><div class=big>${f(k.socFrom)} → ${f(k.socTo)} %</div></div><div class=card><small>V</small><div class=big>${f(k.vMin)} … ${f(k.vMax)}</div></div>
    <div class=card><small>A</small><div class=big>${f(k.iMin)} … ${f(k.iMax)}</div></div><div class=card><small>${t('cap')}</small><div class=big>${f(k.ah,2)}</div></div><div class=card><small>${t('tmax')}</small><div class=big>${f(k.tMax)}</div></div></div>`:''}
@@ -348,7 +349,7 @@ async function pRun(id){$('#main').innerHTML=`<div class="row noprint"><button i
   <h3 class=sec>${t('steps')}</h3><div class=tw><table><tr><th>#<th>${t('step')}<th class=num>${t('samples')}<th class=num>SOC %<th class=num>V<th class=num>${t('avgI')}<th class=num>${t('cap')}<th class=num>${t('tmax')}</tr>
    ${d.steps.map(x=>`<tr><td>${x.index}<td>${esc(x.name)}<td class=num>${x.samples}<td class=num>${f(x.socFrom)} → ${f(x.socTo)}<td class=num>${f(x.vFrom)} → ${f(x.vTo)}<td class=num>${f(x.iAvg)}<td class=num>${f(x.ah,2)}<td class=num>${f(x.tMax)}</tr>`).join('')}</table></div>
   <h3 class=sec>${t('anom')}</h3>${d.anomalies.length?'<ul>'+d.anomalies.map(a=>`<li class=bad>${esc(tn(a))}</li>`).join('')+'</ul>':`<p class=mut>${t('noanom')}</p>`}
-  <h3 class=sec>${t('info')}</h3><div class=card><div class=kv><span>${t('runid')}</span><span>${esc(r.Id)}</span><span>${t('model')}</span><span>${esc(r.Model)}</span><span>${t('ch')}</span><span>${r.Channel}</span><span>${t('barcode')}</span><span>${esc(r.BarCode||'—')}</span>
+  <h3 class=sec>${t('info')}</h3><div class=card><div class=kv><span>${t('runid')}</span><span>${esc(r.Id)}</span><span>${t('model')}</span><span>${esc(r.Model)}</span><span>${t('ch')}</span><span>${chn(r.Channel)}</span><span>${t('barcode')}</span><span>${esc(r.BarCode||'—')}</span>
    <span>${t('flow')}</span><span>${esc(r.Flow)}</span><span>${t('started')}</span><span>${ts(r.StartIso)}</span><span>${t('ended')}</span><span>${ts(r.EndIso)}</span><span>${t('res')}</span><span>${resTag(r.Result)}</span><span>${t('why')}</span><span>${esc(r.Reasons||'—')}</span><span>${t('csv')}</span><span>${esc(d.csv)}</span></div></div>
   ${r.Source==='live'||r.Model==='tủ thật'?'':`<p class=mut>${t('simBanner')}</p>`}${signs()}`}catch(e){$('#rd').textContent=t('err')+': '+e.message}}
 
