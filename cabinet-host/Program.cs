@@ -803,6 +803,16 @@ static int SelfTest(bool verbose = false)
         bool sc = false;
         (string why, bool done)? C(ChannelRt? r, RigFeedback f, long run = 30000, long rtAge = 500, long bmsAge = 100, long bdc = 0, bool started = true) => RigMonitor.Check(r, rtAge, f, bmsAge, ml, run, bdc, 0, started, ref sc);
         CHK(C(Rt(), Ok()) == null, "rig: mọi thứ bình thường -> đi tiếp");
+        {   // trạng thái lỗi CŨ của tủ ngay sau Start
+            int er = (int)ChannelStatus.ErrRestart, pr = (int)ChannelStatus.Protect; bool s2 = false;
+            var l2 = new RigLimits { Amps = 10, MaxSecs = 600, SocTarget = 31, VMin = 320, VMax = 390, PreStatus = er };
+            (string why, bool done)? C2(int st, long run) => RigMonitor.Check(Rt(st, 365, 0), 500, Ok(), 100, l2, run, 0, 0, true, ref s2);
+            CHK(C2(er, 100) == null && C2(er, 4900) == null, "rig: tủ đang ErrRestart từ TRƯỚC Start, vài giây đầu vẫn báo y vậy -> chưa coi là lỗi");
+            CHK(C2(er, 5100) is { done: false }, "rig: quá 5 s sau Start tủ vẫn ErrRestart -> dừng bảo vệ");
+            CHK(C2(pr, 100) is { done: false }, "rig: tủ chuyển sang Protect (khác trạng thái trước Start) -> dừng ngay");
+            l2.PreStatus = -1; CHK(C2(er, 100) is { done: false }, "rig: không rõ trạng thái trước Start mà tủ báo ErrRestart -> dừng ngay");
+            l2.PreStatus = er; s2 = true; CHK(C2(er, 100) is { done: false }, "rig: đã từng thấy tủ sạc rồi về ErrRestart -> dừng ngay");
+        }
         {   // quy trình nhiều bước: xả tới SOC thấp -> sạc tới SOC cao -> nghỉ
             List<TestStep> F() => new()
             {

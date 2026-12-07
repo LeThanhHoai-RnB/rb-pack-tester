@@ -24,6 +24,9 @@ public sealed class RigLimits
 {
     public double Amps, MaxSecs, SocTarget = -1, VMin = double.NaN, VMax = double.NaN;
     public long BmsSilentMs = 2000, RtSilentMs = 10000, StartGraceMs = 20000;
+    /// <summary>Trạng thái tủ báo NGAY TRƯỚC Start (-1 = không rõ). Tủ cần một nhịp mới cập nhật realtime sau Start: trạng thái lỗi cũ y hệt trong StaleStatusMs đầu thì chưa coi là lỗi mới
+    /// (07/12/2026, pack thật: kênh đang ErrRestart từ trước, Start được nhận ret=0 nhưng RB dừng sau 0 s vì đọc lại đúng trạng thái cũ).</summary>
+    public int PreStatus = -1; public long StaleStatusMs = 5000;
 }
 
 /// <summary>Giám sát quy trình nhiều bước ở nấc charge (--flow). Tủ tự đếm thời gian/áp của từng bước; điều kiện cắt theo SOC
@@ -163,7 +166,11 @@ public static class RigMonitor
         var st = (ChannelStatus)rt.Status;
         if (st is ChannelStatus.Charge or ChannelStatus.Discharge or ChannelStatus.Shelve) sawCharge = true;
         if (st == ChannelStatus.Complete) return ("tủ báo hết quy trình (Complete)", true);
-        if (st is ChannelStatus.Protect or ChannelStatus.ErrRestart) return ($"tủ báo {st}", false);
+        if (st is ChannelStatus.Protect or ChannelStatus.ErrRestart)
+        {
+            bool stale = !sawCharge && lim.PreStatus == (int)rt.Status && runMs <= lim.StaleStatusMs;   // vẫn là trạng thái cũ từ trước Start, tủ chưa kịp cập nhật
+            if (!stale) return ($"tủ báo {st}" + (lim.PreStatus == (int)rt.Status && !sawCharge ? $" (không đổi sau {lim.StaleStatusMs / 1000}s kể từ Start)" : ""), false);
+        }
         if ((st is ChannelStatus.Stop or ChannelStatus.Disconnect) && (sawCharge || runMs > lim.StartGraceMs)) return ($"tủ báo {st}", false);
         return null;
     }
@@ -790,7 +797,7 @@ public static class RigCharge
                     if (orch.Phase == StartPhase.Running)
                     {
                         pump.Tick(now);
-                        if (runAt < 0) { runAt = now; baseDc = rt?.DcAlarm ?? 0; baseAc = rt?.AcAlarm ?? 0; }
+                        if (runAt < 0) { runAt = now; baseDc = rt?.DcAlarm ?? 0; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
                         res = userStop ? ("người vận hành bấm Ctrl+C", false)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
                         if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
