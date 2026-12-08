@@ -339,6 +339,8 @@ public static class Dashboard
                 // bộ đệm vòng: ô sắp ghi = Next-1 (đo thật 07/12/2026: Next=151 thì bản mới nhất là #149, #150 là bản cũ nhất)
                 var hist = hg == null ? new List<SxGdb.HistoryRecord>() : hg.Records.OrderBy(r => ((r.Index - (hg.Next - 1)) % Math.Max(1, hg.Size) + Math.Max(1, hg.Size)) % Math.Max(1, hg.Size)).TakeLast(40).Reverse().ToList();
                 static string Who(string a) => long.TryParse(a, out var v) ? ((v >> 8) == 0x101 ? "module " + (v & 0xFF) : (v >> 4) == 0x1000 ? "kênh " + (v & 0xF) : v == 0x50000 ? "hệ thống" : "") : "";
+                // SUY RA từ cấu trúc mã (chưa kiểm chứng bằng một sự kiện biết trước): 0x2NNNN = cảnh báo DC, NNNN = số bit trong bảng tên DC.
+                static string HistName(string b) => long.TryParse(b, out var v) && (v >> 16) == 2 && (v & 0xFFFF) < 64 ? DcAlarm.Name((int)(v & 0xFFFF)) : "";
                 static string Hx(string a) => long.TryParse(a, out var v) ? "0x" + v.ToString("X") : a;
                 _cab = JsonSerializer.Serialize(new
                 {
@@ -346,7 +348,7 @@ public static class Dashboard
                     dc = dc.Select(d => new { module = d.Module, comm = d.CommStatus, work = d.WorkState, temp = d.TempC, vbus = d.BusVolt, vbat = d.BatteryVolt, cur = d.Current, port = d.PortVolt,
                         alarm = "0x" + d.Alarm.ToString("X"), alarms = ModuleAlarm.DecodeDc(d.Alarm).ToList() }),
                     ac = ac.Select(m => new { module = m.Module, comm = m.CommStatus, vdc = m.DcVolt, idc = m.DcCurrent }),
-                    history = hist.Select(r => new { index = r.Index, who = Who(r.CodeA), a = Hx(r.CodeA), b = Hx(r.CodeB), start = r.Start, end = r.Open ? "" : r.End, flag = r.Flag }),
+                    history = hist.Select(r => new { index = r.Index, who = Who(r.CodeA), a = Hx(r.CodeA), b = Hx(r.CodeB), name = HistName(r.CodeB), start = r.Start, end = r.Open ? "" : r.End, flag = r.Flag }),
                 });
                 _cabAt = Environment.TickCount64;
             }

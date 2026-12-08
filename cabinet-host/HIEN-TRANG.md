@@ -99,13 +99,13 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 ## 7. Chưa xong
 
-- Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; job WMS với quy trình có sạc/xả vẫn bị từ chối (chưa nối sang chuỗi có pack như nút Start của console). RB-WMS đã gửi 3 job thật ngày 07/12/2026 (vòng đời job đúng hợp đồng); phía WMS đặt thời gian chờ 30 s vì tủ trả lời Start sau khoảng 5 s.
+- Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt. Quy trình bước nghỉ gửi thẳng xuống tủ; quy trình có sạc/xả đi chuỗi có pack, cùng điều kiện với nút Start của console (từ 08/12/2026, **chưa thử với job WMS thật**). RB-WMS đã gửi 3 job thật ngày 07/12/2026 (vòng đời job đúng hợp đồng); phía WMS đặt thời gian chờ 30 s vì tủ trả lời Start sau khoảng 5 s.
 - Số đo mở rộng (cell, đầu dò nhiệt, DCIR): đã chạy với pack thật 07–08/12/2026. Pack master: giá trị 113, 114 lặp lại 110, 111 nên dùng `--cells 112`. Điểm còn mở: SOC từng cell BMS không phát; nội trở theo module cần biết cell nào thuộc module nào.
 - Lần chạy có pack dừng được từ console (nút Dừng lần chạy, quyền Vận hành): dừng có trình tự như Ctrl+C. Đã thử với pack thật 08/12/2026 khi đang xả 5 A.
 - Nấc `charge` dòng lệnh: mặc định sạc một bước tới SOC đích. Thêm `--flow <file>` thì chạy quy trình nhiều bước (xả → sạc → nghỉ): tủ tự đếm thời gian từng bước, PC xét SOC của BMS rồi gửi 0x0305 nhảy bước. Đường nhiều bước đã chạy với pack thật 07/12/2026.
-- Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
+- Tên bit cảnh báo DC của tủ: nạp từ tệp của trạm `cabinet-alarm-names.json` (ngoài Git). Cột mã trong lịch sử lỗi của tủ (gdb 0x3101) chưa đối chiếu được với bảng tên nào.
 - Lệnh Reset quy trình (0x0306) và gán CAN/DBC (0x0106): **bị cấm gửi** ở mọi lối (giao diện, dòng lệnh, WMS) ngay tại cổng ghi.
-- Tiêu chí của VF6 và quy trình M-Green: chờ thông tin từ VinFast.
+- Tiêu chí của VF6 và quy trình M-Green: đã rà dữ liệu trên máy 08/12/2026, không đủ (xem mục 08/12 bên dưới); vẫn chờ thông tin từ VinFast.
 
 ## 8. Quy tắc bắt buộc
 
@@ -159,3 +159,13 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - **Nút "Dừng lần chạy" trên console** thử trên pack thật khi đang xả 5 A (lịch sử `20261208-092038-976`): RB gửi Stop 0x0302, dòng BMS về dưới 1 A sau 79 ms, giữ HV 532 ms rồi hạ yêu cầu HV, cắt có trình tự, 32 DO = 0; kết quả ghi "Stopped — người vận hành dừng".
 - **Quyết định 08/12/2026 (anh Hoài):** cảnh báo DC bit 58 (DBC offline) của tủ không làm RB dừng theo mặc định (RB tự đọc BMS qua CANET); `--stop-on-dbc-offline` để dừng như trước. `--allow-dbc-offline` không còn cần. Mọi cảnh báo khác của tủ vẫn dừng.
 - **Cân đối Ah của pack master** (từ log 07–08/12; các lần trước khi có telemetry tính theo dòng × thời gian trong log): sạc ≈ 3,84 Ah, xả ≈ 6,60 Ah -> thiếu ≈ 2,76 Ah so với lúc bắt đầu thử (sai số ước ±0,1 Ah). SOC BMS lúc bắt đầu thử 23,5 %, hiện báo 28,4 % (SOC BMS gần như không giảm khi xả).
+
+## 08/12/2026 — Start có pack từ giao diện, job WMS, tên cảnh báo
+
+- **Sạc bù pack master**: 5 A, dừng đúng khi đếm đủ 2,760 Ah (`--max-ah`, lần đầu chạy thật); dòng BMS về dưới 1 A sau 78 ms; Lịch sử `20261208-092402-308`.
+- **Nút Start của giao diện với quy trình có sạc/xả** (model VF3 CKD, quy trình `vf3-ckd`, A9-1, pack master): chạy thật một lần, Lịch sử `20261208-095943-092` = **Đạt**. Cách điện 7049 kΩ; bước xả được bỏ qua vì SOC đầu 29,5 % đã dưới ngưỡng; sạc 52 A trong 262 s, PC gửi 0x0305 khi SOC đạt 31,0 %; nghỉ 300 s; tủ báo Complete. Đếm 3,780 Ah sạc (1450 Wh). DCIR lúc lên 52 A: pack 226,9 mΩ, cell 1,86–2,08 mΩ. Log: `pack-test-log/console-20261208-095943-ch1.txt`.
+- Cấu hình để nút này chạy: `settings.json` của trạm, khoá `PackRun` (model → tham số riêng), `PackRunChannels`, `PackRunMaxSecs`. Hiện chỉ khai VF3 CKD, kênh 1.
+- **Job RB-WMS có sạc/xả** nay đi cùng đường với nút Start (`PackLaunch`): console tạo sẵn lần chạy trong Lịch sử, tiến trình con ghi tiếp vào đúng mã đó (`--his-id`), WMS theo dõi qua mã này; tiến trình con thoát mà chưa ghi kết quả thì lần chạy thành Không đạt kèm mã thoát. Lệnh dừng của WMS khi đang chạy có pack = yêu cầu dừng có trình tự. Mới qua selftest, **chưa thử với job WMS thật**.
+- **Tên cảnh báo DC của tủ**: bảng chữ gốc không đưa vào mã RB; phần mềm nạp `cabinet-alarm-names.json` trong thư mục dữ liệu trạm (56 tên, bit = số mục − 2, quy tắc này đã kiểm bằng đo thật ở bit 58). Chín tên đã kiểm chéo trong mã được giữ nguyên.
+- **Lịch sử cảnh báo của tủ (0x3101)**: cột mã B có dạng 0x2NNNN ở cả 39 bản ghi nguồn module đang có (NNNN = 0, 1, 2, 4, 7, 0x11). Giao diện hiện tên theo giả thiết NNNN = số bit cảnh báo DC, kèm dấu "≈". Đây là **suy ra từ cấu trúc mã, chưa kiểm bằng một sự kiện biết trước**. Mã 0x10004 (nguồn hệ thống) chưa có tên.
+- **Rà dữ liệu trên máy cho VF6 và M-Green**: VF6 có dòng sạc, SOC đích, ngưỡng cách điện, dung lượng; thiếu cửa sổ OCV/áp, cửa sổ SOC cuối, chênh áp cell, nhiệt, DCIR và không có DBC. M-Green có giới hạn trong hồ sơ rnbc (ghi "quy trình như VF3 CKD") nhưng không có DBC trên máy, không có danh sách bước, không có dòng sạc. Không đủ để duyệt hai model này.
