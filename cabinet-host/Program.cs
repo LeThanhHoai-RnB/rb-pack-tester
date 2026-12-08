@@ -42,6 +42,9 @@ static int SelfTest(bool verbose = false)
             "DcAlarm: nạp thêm tên bit từ tệp của trạm; tên đã kiểm chéo được giữ; tệp thiếu không xoá tên đã nạp");
         File.WriteAllText(Path.Combine(and, DcAlarm.NamesFile), "{\"dc\":{}}"); DcAlarm.LoadNames(and); try { Directory.Delete(and, true); } catch { }
     }
+    CHK(RigFlowSupervisor.StepUsable((int)ChannelStatus.Discharge) && RigFlowSupervisor.StepUsable((int)ChannelStatus.Charge) && RigFlowSupervisor.StepUsable((int)ChannelStatus.Shelve)
+        && !RigFlowSupervisor.StepUsable((int)ChannelStatus.Complete) && !RigFlowSupervisor.StepUsable((int)ChannelStatus.Stop) && !RigFlowSupervisor.StepUsable((int)ChannelStatus.Disconnect) && !RigFlowSupervisor.StepUsable((int)ChannelStatus.Protect),
+        "Quy trình nhiều bước: không xét số bước của tủ khi kênh chưa chạy bước (trạng thái cũ Complete/Stop của lần trước)");
     CHK(DcAlarm.Name(4).Contains("thấp áp") && DcAlarm.Name(58).Contains("DBC") && DcAlarm.Name(6).Contains("chưa nối"), "DcAlarm bit4/bit6/bit58 theo quy tắc bit i -> mục i+2");
 
     // 6. Ghép mảnh + dispatch (PORT parse-rt.ps1): frame = EF×8 | len | ver sn num idx | payload

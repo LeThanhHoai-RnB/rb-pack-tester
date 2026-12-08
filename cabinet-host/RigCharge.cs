@@ -97,6 +97,9 @@ public sealed class RigFlowSupervisor
     public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc));
     public double MaxAmps => _steps.Count == 0 ? 0 : _steps.Max(s => Math.Abs(s.Current));
     public int Pending => _pendTo;
+    /// <summary>Số bước tủ báo chỉ dùng được khi kênh ĐANG chạy bước (Charge/Discharge/Shelve). Ngay sau Start, realtime còn mang trạng thái của lần chạy TRƯỚC
+    /// (vd "Complete, bước 2/2"); thực đo 08/12/2026: PC lấy số bước cũ đó, xét nhầm điều kiện cắt của bước 2 và nhảy thẳng sang bước nghỉ, bỏ cả xả lẫn sạc.</summary>
+    public static bool StepUsable(int status) => status == (int)ChannelStatus.Charge || status == (int)ChannelStatus.Discharge || status == (int)ChannelStatus.Shelve;
 
     /// <summary>Số bước ĐẦU bỏ qua trước khi nạp cho tủ: bước có điều kiện cắt SOC (PC xét, hành động Next) đã thoả ngay với SOC ban đầu.
     /// Không bỏ bước cuối; quy trình có JumpTo thì không bỏ bước nào (số bước đích sẽ lệch).</summary>
@@ -895,7 +898,7 @@ public static class RigCharge
                             : _maxAh > 0 && Math.Abs(tele.AhNet) >= _maxAh ? ($"đã đủ {_maxAh:0.###} Ah theo đếm dòng BMS (--max-ah)", true)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
                         if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
-                        if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000)
+                        if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000 && RigFlowSupervisor.StepUsable((int)rt.Status))
                         {
                             var fa = _sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now);
                             if (fa.act == RigFlowSupervisor.Act.Finish) res = (fa.why, true);
