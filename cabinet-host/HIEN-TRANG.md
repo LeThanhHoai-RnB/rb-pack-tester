@@ -188,3 +188,11 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Sửa hiển thị (đã kiểm trên giao diện): tên ô "Lần chạy có pack"; bỏ lặp "Stopped — Stopped"; câu xác nhận Start nói rõ hai loại quy trình; thẻ kênh rảnh hiện "—" thay cho "0.0 °C" và "1 / 0"; mở thẳng `#his:<mã>` chuyển đúng trang; kết quả `*IDN?` bỏ byte không in được.
 - **Khoá nút lệnh trực tiếp trên thẻ kênh khi lần chạy có pack đang giữ tủ** (chỉ ở giao diện, máy chủ chưa chặn): đã viết, **chưa thấy chạy trong một lần chạy thật**.
 - Còn nguyên: vài giây đầu sau Start vẫn hiện "MẤT KẾT NỐI"; cột Quy trình của Lịch sử ghi `rig-charge`; lần chạy 07/12 11:34 kẹt "Đang chạy" (không sửa dữ liệu đã ghi); Victor B có lần trả chuỗi rác cho `*IDN?` (11:30), lần sau trả đúng.
+
+## 08/12/2026 chiều — RB-WMS thật gọi được tủ; khai báo kết nối WMS trên giao diện
+
+- Máy WMS 192.168.137.189 → trạm 192.168.137.200:8090 (card Ethernet 8): thông. Luật tường lửa Windows mới chỉ cho .189 vào .200:8090.
+- **Job từ chính RB-WMS, model VF3 CKD, bin-19 → A9-1**: STARTED → Đạt, Lịch sử `20261208-131033-081` (sạc 52 A khoảng 6 s tới SOC 31 %, nghỉ 300 s). Đây là lần đầu có bằng chứng cho luồng RB-WMS → tủ thật với quy trình có sạc.
+- Job thử THU-NGHI (chỉ bước nghỉ) lúc 13:06: Start xuống tủ được nhưng kênh vào Bảo vệ ngay, console tự Stop sau 10 s → Không đạt (`20261208-130650-123`). **Chưa rõ nguyên nhân.**
+- Trạm mới khai `bin-19` → kênh 1; bin khác bị từ chối REJECTED_BIN_UNKNOWN. Kênh 2–4 chưa có bin, chưa cắm pack, `PackRunChannels` = 1.
+- **Giao diện: Cài đặt → Kết nối WMS** (quyền Quản trị): bật/tắt, địa chỉ máy trạm (chọn trong các card mạng đang có), cổng, khoá X-API-Key (không hiện lại giá trị), bin của từng kênh; hiện trạng thái cổng, số lượt gọi, lượt gọi gần nhất, job gần đây. Lưu là mở lại cổng ngay, không cần khởi động lại console; từ chối khi đang có lần chạy. Cấu hình lưu trong `settings.json` (khoá `Wms`) và được ưu tiên hơn tham số dòng lệnh. Trang không đổi tường lửa Windows. **Mới kiểm trên console mô phỏng (lưu, kiểm lỗi nhập); phần mở cổng thật chưa kiểm.**

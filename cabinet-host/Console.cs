@@ -62,7 +62,74 @@ public sealed class RbConsole
     public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true;
         // Chạy có pack (sạc/xả) từ nút Start: CHỈ model có tên trong PackRun mới được chạy; giá trị = tham số riêng của model cho chuỗi --rig-charge
         // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
-        public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600; }
+        public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600;
+        /// <summary>Kết nối WMS (hợp đồng e09) khai trên giao diện; null = dùng tham số dòng lệnh (--wms-port/--wms-bind/--bin-map) nếu có.</summary>
+        public WmsCfg? Wms { get; set; } }
+    public sealed class WmsCfg { public bool Enabled { get; set; } public string Bind { get; set; } = "localhost"; public int Port { get; set; } = 8090; public string Key { get; set; } = "";
+        public Dictionary<string, int> BinMap { get; set; } = new(StringComparer.OrdinalIgnoreCase); }
+    private readonly object _wmsGate = new(); private WmsApi? _wms; private CancellationTokenSource? _wmsCts; private WmsCfg? _wmsArgs; private string _wmsState = "off";
+    private WmsCfg WmsEffective(out string source) { var w = LoadSettings().Wms; if (w != null) { source = "settings"; return w; } if (_wmsArgs != null) { source = "args"; return _wmsArgs; } source = "default"; return new WmsCfg(); }
+    /// <summary>Mở (hoặc mở lại) cổng nhận job của RB-WMS theo cấu hình đang có hiệu lực. Chỉ mở khi console nối tủ thật.</summary>
+    public void WmsApply(WmsCfg? fromArgs = null)
+    {
+        if (fromArgs != null) _wmsArgs = fromArgs;
+        var c = WmsEffective(out _);
+        lock (_wmsGate)
+        {
+            try { _wmsCts?.Cancel(); } catch { }
+            _wmsCts = null; _wms = null;
+            if (!_live) { _wmsState = "sim"; return; }
+            if (!c.Enabled) { _wmsState = "off"; return; }
+            var api = new WmsApi(_his, WmsStart, WmsStop, string.IsNullOrEmpty(c.Key) ? null : c.Key);
+            foreach (var kv in c.BinMap) if (kv.Value is >= 1 and <= 4) api.BinMap[kv.Key] = kv.Value;
+            var cts = new CancellationTokenSource(); _wmsCts = cts; _wms = api; _wmsState = "on";
+            Console.WriteLine($"[console] WMS e09 http://{c.Bind}:{c.Port}/jobs · bin→kênh: {api.BinMap.Count} mục · executor TỦ THẬT · key={(string.IsNullOrEmpty(c.Key) ? "tắt" : "BẬT")}");
+            _ = api.Serve(c.Port, cts.Token, c.Bind);
+        }
+    }
+    private static List<object> LocalIps()
+    {
+        var l = new List<object>();
+        try
+        {
+            foreach (var ni in System.Net.NetworkInformation.NetworkInterface.GetAllNetworkInterfaces())
+            {
+                if (ni.OperationalStatus != System.Net.NetworkInformation.OperationalStatus.Up || ni.NetworkInterfaceType == System.Net.NetworkInformation.NetworkInterfaceType.Loopback) continue;
+                foreach (var ua in ni.GetIPProperties().UnicastAddresses)
+                    if (ua.Address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork) l.Add(new { ip = ua.Address.ToString(), name = ni.Name });
+            }
+        } catch { }
+        return l;
+    }
+    private (int, string, string) WmsRoute(string method, string reqBody, string who)
+    {
+        if (method == "GET")
+        {
+            var c = WmsEffective(out var src); WmsApi? w; string stt; lock (_wmsGate) { w = _wms; stt = _wmsState; }
+            return Json(new { cfg = new { c.Enabled, c.Bind, c.Port, c.BinMap, keySet = !string.IsNullOrEmpty(c.Key) }, source = src, live = _live,
+                state = stt == "on" ? (w!.Listening ? "listening" : w.ListenError != "" ? "error" : "starting") : stt, error = w?.ListenError ?? "", ips = LocalIps(),
+                stats = new { requests = w?.Requests ?? 0, lastFrom = w?.LastFrom ?? "", lastAt = w?.LastAt ?? "", lastPath = w?.LastPath ?? "" }, jobs = w?.JobsView() ?? new List<object>() });
+        }
+        var q = JsonSerializer.Deserialize<WmsSave>(reqBody, J) ?? new();
+        var prl = RigLive.Read(); bool busy = prl != null && !prl.Done; lock (_lock) busy |= _recording.Count > 0;
+        if (busy) return Err(409, "wms_busy");
+        string bind = Clip(q.Bind, 60); if (bind == "") bind = "localhost";
+        if (bind != "localhost" && !LocalIps().Any(o => (string)o.GetType().GetProperty("ip")!.GetValue(o)! == bind)) return Err(400, "wms_bad_bind");
+        if (q.Port < 1024 || q.Port > 65535) return Err(400, "wms_bad_port");
+        var cur = LoadSettings(); var old = WmsEffective(out _);
+        var n = new WmsCfg { Enabled = q.Enabled, Bind = bind, Port = q.Port, Key = q.Key == null ? old.Key : Clip(q.Key, 80) };
+        foreach (var kv in q.BinMap ?? new())
+        {
+            string b = Clip(kv.Key, 40); if (b == "" || b.Any(ch => !(char.IsLetterOrDigit(ch) || ch is '-' or '_' or '.'))) return Err(400, "wms_bad_bin");
+            if (kv.Value < 1 || kv.Value > 4) return Err(400, "wms_bad_channel");
+            n.BinMap[b] = kv.Value; if (n.BinMap.Count > 64) return Err(400, "wms_bad_bin");
+        }
+        cur.Wms = n; lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(cur, JW));
+        _audit.Record(who, "wms-config", $"{(n.Enabled ? "bật" : "tắt")} · {n.Bind}:{n.Port} · {string.Join(", ", n.BinMap.Select(kv => kv.Key + "→" + kv.Value))} · khoá {(n.Key == "" ? "không" : "có")}");
+        WmsApply();
+        return Json(new { ok = true });
+    }
+    private sealed class WmsSave { public bool Enabled { get; set; } public string Bind { get; set; } = ""; public int Port { get; set; } = 8090; public string? Key { get; set; } public Dictionary<string, int>? BinMap { get; set; } }
     /// <summary>Khởi động chuỗi chạy có pack ở tiến trình riêng (mặc định: chính file chạy này với --rig-charge). Selftest thay bằng hàm giả.</summary>
     public Func<List<string>, string, Action<int>?, (bool ok, string msg)>? PackLauncher;
     /// <summary>Đang có lần chạy có pack khác? Mặc định xem file trạng thái + khoá kết nối tủ; selftest thay bằng hàm giả.</summary>
@@ -239,7 +306,7 @@ public sealed class RbConsole
 
     /// <summary>Quyền tối thiểu của 1 route. Đọc = Viewer; chạy mô phỏng / lưu = Operator; người dùng + nhật ký = Admin.</summary>
     private static Role Need(string method, string path) =>
-        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path == "/api/backup" || path.StartsWith("/api/models"))) ? Role.Admin
+        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path == "/api/wms" || path == "/api/backup" || path.StartsWith("/api/models"))) ? Role.Admin
         : method == "GET" || path is "/api/validate" or "/api/password" ? Role.Viewer
         : Role.Operator;
 
@@ -361,13 +428,14 @@ public sealed class RbConsole
                 }
                 return Err(404, "no_route");
             }
+            if (path == "/api/wms") return WmsRoute(method, reqBody, who);
             if (path == "/api/settings")
             {
                 if (method == "GET") return Json(new { settings = LoadSettings(), version = Ver(), dataDir = _dir });
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
                 var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval };
-                { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; }   // phần chạy có pack chỉ sửa trong file của trạm
+                { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; clean.Wms = cur.Wms; }   // phần chạy có pack chỉ sửa trong file của trạm
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });

@@ -2448,14 +2448,15 @@ if (a.Contains("--console"))
     Console.WriteLine(needAuth ? "[console] có đăng nhập — lần đầu mở trang sẽ tạo tài khoản quản trị (users.json chỉ lưu hash)."
                                : "[console] --no-auth: KHÔNG đăng nhập, mọi người dùng trên máy này có quyền Admin.");
     using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
-    if (liveIp != null && a.Contains("--wms-port"))
-    {   // nhận job của RB-WMS (hợp đồng e09) ngay trong console: job -> model đã duyệt -> quy trình bước nghỉ -> tủ thật -> Lịch sử
-        var wapi = new WmsApi(con.His, con.WmsStart, con.WmsStop, ArgVal(a, "--wms-key"));
-        foreach (var kv in (ArgVal(a, "--bin-map") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
-        { var p2 = kv.Split('='); if (p2.Length == 2 && int.TryParse(p2[1], out int bch)) wapi.BinMap[p2[0].Trim()] = bch; }
-        string wbind = ArgVal(a, "--wms-bind") ?? "localhost"; int wport = IntArg(a, "--wms-port", 8090);
-        Console.WriteLine($"[console] WMS e09 http://{wbind}:{wport}/jobs · bin→kênh: {wapi.BinMap.Count} mục · executor TỦ THẬT (chỉ model đã duyệt + quy trình bước nghỉ) · key={(ArgVal(a, "--wms-key") != null ? "BẬT" : "tắt")}");
-        _ = wapi.Serve(wport, cts.Token, wbind);
+    {   // cổng nhận job của RB-WMS (hợp đồng e09): cấu hình trên giao diện (Cài đặt → Kết nối WMS) được ưu tiên; chưa khai thì lấy tham số dòng lệnh
+        RbConsole.WmsCfg? wargs = null;
+        if (a.Contains("--wms-port"))
+        {
+            wargs = new RbConsole.WmsCfg { Enabled = true, Bind = ArgVal(a, "--wms-bind") ?? "localhost", Port = IntArg(a, "--wms-port", 8090), Key = ArgVal(a, "--wms-key") ?? "" };
+            foreach (var kv in (ArgVal(a, "--bin-map") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries))
+            { var p2 = kv.Split('='); if (p2.Length == 2 && int.TryParse(p2[1], out int bch)) wargs.BinMap[p2[0].Trim()] = bch; }
+        }
+        con.WmsApply(wargs);
     }
     await con.Serve(IntArg(a, "--port", 8088), cts.Token);
     return 0;

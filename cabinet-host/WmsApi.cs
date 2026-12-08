@@ -36,6 +36,9 @@ public sealed class WmsApi
     private readonly Dictionary<string, JobState> _jobs = new();          // job_id → phiên (trong bộ nhớ: mất khi khởi động lại)
     /// <summary>Bảng bin → kênh của trạm (vd "bin-19" → 1). Rỗng + WMS không gửi channel → từ chối REJECTED_BIN_UNKNOWN.</summary>
     public Dictionary<string, int> BinMap { get; } = new(StringComparer.OrdinalIgnoreCase);
+    // Trạng thái cổng để giao diện hiển thị (trang Cài đặt → Kết nối WMS)
+    public volatile bool Listening; public volatile string ListenError = ""; public long Requests; public volatile string LastFrom = "", LastAt = "", LastPath = "";
+    public List<object> JobsView(int max = 10) { lock (_jobs) return _jobs.Values.Reverse().Take(max).Select(JobView).ToList(); }
     private static readonly string[] CtlOps = { "pause", "continue", "jump", "reset", "clear", "complete" };
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
@@ -147,13 +150,22 @@ public sealed class WmsApi
     {
         using var http = new HttpListener();
         http.Prefixes.Add($"http://{bind}:{port}/");   // mặc định chỉ localhost; mở ra LAN cần --bind <IP> + quyền urlacl/firewall
-        try { http.Start(); }
-        catch (Exception e) { Console.WriteLine($"  WMS API lỗi mở ({e.Message})."); return; }
-        ct.Register(() => { try { http.Stop(); } catch { } });
+        for (int attempt = 0; ; attempt++)
+        {   // thử lại vài lần: khi đổi cấu hình, cổng cũ có thể chưa kịp nhả
+            try { http.Start(); break; }
+            catch (Exception e)
+            {
+                if (attempt < 4 && !ct.IsCancellationRequested) { try { await Task.Delay(300, ct); } catch { return; } continue; }
+                ListenError = e.Message; Console.WriteLine($"  WMS API lỗi mở ({e.Message})."); return;
+            }
+        }
+        Listening = true;
+        ct.Register(() => { Listening = false; try { http.Stop(); } catch { } });
         while (!ct.IsCancellationRequested)
         {
             HttpListenerContext cx;
             try { cx = await http.GetContextAsync(); } catch { break; }
+            Interlocked.Increment(ref Requests); LastFrom = cx.Request.RemoteEndPoint?.Address.ToString() ?? ""; LastAt = DateTime.Now.ToString("HH:mm:ss"); LastPath = cx.Request.HttpMethod + " " + (cx.Request.Url?.AbsolutePath ?? "/");
             string reqBody = ""; using (var sr = new StreamReader(cx.Request.InputStream, cx.Request.ContentEncoding)) reqBody = await sr.ReadToEndAsync();
             var (st, json) = Handle(cx.Request.HttpMethod, cx.Request.Url?.AbsolutePath ?? "/", reqBody, cx.Request.Headers["X-API-Key"] ?? Bearer(cx.Request.Headers["Authorization"]), cx.Request.Headers["X-Token"]);
             var buf = Encoding.UTF8.GetBytes(json);
@@ -161,6 +173,7 @@ public sealed class WmsApi
             try { await cx.Response.OutputStream.WriteAsync(buf, ct); } catch { }
             cx.Response.Close();
         }
+        Listening = false;
     }
 }
 
