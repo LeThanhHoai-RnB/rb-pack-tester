@@ -859,14 +859,14 @@ public sealed class RbConsole
         string lh = Git(5000, "log", "-1", "--format=%h", up).output.Trim();
         string ls = Git(5000, "log", "-1", "--format=%s", up).output.Trim();
         string ld = Git(5000, "log", "-1", "--format=%cd", "--date=short", up).output.Trim();
-        bool clean = Git(5000, "status", "--porcelain").output.Trim() == "";
+        bool clean = Git(5000, "status", "--porcelain", "--untracked-files=no").output.Trim() == "";   // file chưa theo dõi (tài liệu nội bộ) không tính là bẩn
         return Json(new { current = cur, repo = true, branch, behind, localHead, latestHash = lh, latestSubject = ls, latestDate = ld, clean, busy = RunActive() });
     }
     private (int, string, string) DoUpdate(string who)
     {
         if (string.IsNullOrEmpty(RepoDir) || !Directory.Exists(Path.Combine(RepoDir, ".git"))) return Err(400, "no_repo");
         if (RunActive()) return Err(409, "busy_run");                                   // chỉ cập nhật khi không có lần chạy nào
-        if (Git(5000, "status", "--porcelain").output.Trim() != "") return Err(409, "repo_dirty");
+        if (Git(5000, "status", "--porcelain", "--untracked-files=no").output.Trim() != "") return Err(409, "repo_dirty");
         Git(20000, "fetch", "--quiet");
         var pull = Git(90000, "pull", "--ff-only");
         _audit.Record(who, "update", pull.ok ? "git pull --ff-only OK" : "git pull LỖI");
