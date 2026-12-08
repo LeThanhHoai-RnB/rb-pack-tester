@@ -949,6 +949,19 @@ static int SelfTest(bool verbose = false)
         tm.Feed(tdbc.ById(102)!, new byte[] { 0, 3, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 4, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 5, 0, 0, 0, 0, 0, 0 });
         tm.Feed(tdbc.ById(103)!, new byte[] { 0xE4, 0x0C, 0, 0, 0, 0, 0, 0 });
         CHK(tm.FlagChanges.Count == 1 && tm.FlagChanges[0] == ("X_bErrA", 1L) && Math.Abs((tm.Get("CellVMax") ?? 0) - 3.3) < 1e-9, "telemetry: cờ lỗi BMS chỉ báo khi đổi giá trị (bỏ bộ đếm vòng); tín hiệu tổng hợp đọc theo hậu tố tên");
+        CHK(tm.AllKeys.Select(k => k.key).SequenceEqual(new[] { "T_FaultMgr.X_bErrA", "T_Vol.X_MaxCellVol" }) && tm.AllKeys[1].unit == "V" && tm.All["T_FaultMgr.X_bErrA"] == 1 && Math.Abs(tm.All["T_Vol.X_MaxCellVol"] - 3.3) < 1e-9,
+            "telemetry: bảng MỌI tín hiệu BMS — khoá Khung.TínHiệu, bỏ bộ đếm và ô của khung đánh số, có đơn vị");
+        {
+            var bd = Path.Combine(Path.GetTempPath(), "rb-bms-" + Guid.NewGuid().ToString("N")); var tb = new BmsTelemetry(rp, tdbc);
+            using (var bl = new TeleLog(bd))
+            {
+                tb.Feed(tdbc.ById(103)!, new byte[] { 0xE4, 0x0C, 0, 0, 0, 0, 0, 0 }); bl.BmsRow(0, tb);
+                tb.Feed(tdbc.ById(102)!, new byte[] { 1, 0, 0, 0, 0, 0, 0, 0 }); tb.Feed(tdbc.ById(103)!, new byte[] { 0x48, 0x0D, 0, 0, 0, 0, 0, 0 }); bl.BmsRow(2, tb);
+            }
+            var bls = File.ReadAllLines(Path.Combine(bd, "bms.csv"));
+            CHK(bls.Length == 4 && bls[0] == "t,T_Vol.X_MaxCellVol,T_FaultMgr.X_bErrA" && bls[1] == "unit,V," && bls[2] == "0,3.3" && bls[3] == "2,3.4,1", "bms.csv: khung xuất hiện sau -> thêm cột cuối, viết lại tiêu đề, giữ dòng cũ");
+            try { Directory.Delete(bd, true); } catch { }
+        }
         for (long ms = 0; ms <= 3600_000; ms += 1000) tm.Integrate(10, 400, ms);
         for (long ms = 3601_000; ms <= 5400_000; ms += 1000) tm.Integrate(-5, 400, ms);
         CHK(Math.Abs(tm.AhChg - 10) < 0.01 && Math.Abs(tm.AhDis - 2.5) < 0.01 && Math.Abs(tm.WhChg - 4000) < 5 && Math.Abs(tm.AhNet - 7.5) < 0.02, "telemetry: đếm Ah/Wh theo dòng BMS, tách sạc và xả");

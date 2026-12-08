@@ -390,7 +390,7 @@ public sealed class RbConsole
             if (method == "GET" && path == "/api/run.csv")
             {
                 var id = SafeId(Q(query, "id") ?? ""); var p = _his.SamplesCsvPath(id);
-                if ((Q(query, "f") ?? "") is "tele" or "temps" or "cells" or "events" or "can") p = Path.Combine(Path.GetDirectoryName(p)!, Q(query, "f") + ".csv");
+                if ((Q(query, "f") ?? "") is "tele" or "temps" or "cells" or "events" or "can" or "bms") p = Path.Combine(Path.GetDirectoryName(p)!, Q(query, "f") + ".csv");
                 return _his.GetRun(id) != null && File.Exists(p) ? (200, "text/csv; charset=utf-8", File.ReadAllText(p)) : Err(404, "no_run");
             }
             if (method == "GET" && path == "/api/devices") return (200, "application/json", Devices(probe: false));

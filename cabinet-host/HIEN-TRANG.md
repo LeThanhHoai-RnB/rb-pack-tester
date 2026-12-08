@@ -127,3 +127,9 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Khác biệt đã thấy (đo, không suy đoán): log phát của Haosen (`D:\SystemPlatform\CanDebug`) cho thấy khung 0x217 có bit 0x40 ở byte 1 chỉ BẬT 15 s đầu rồi TẮT hẳn; RB phát khung này theo hồ sơ với bit đó BẬT suốt. Ý nghĩa bit là SUY LUẬN (khung không có trong DBC), chưa có xác nhận của VinFast.
 - Đã thêm tuỳ chọn `--ins-req ID:BYTE:MASK:GIÂY` (mặc định không dùng = phát như hồ sơ) để thử xung giống Haosen; có selftest. **Chưa chạy trên pack** — chờ anh Hoài duyệt.
 - Hệ quả hiện tại: bước cách điện của RB đang ĐẠT trên một giá trị mặc định của BMS, chưa phải số đo thật.
+
+## 08/12/2026 — toàn bộ tín hiệu BMS
+
+- Mọi tín hiệu BMS phát (trừ bộ đếm/checksum/ô dự trữ và ô giá trị của khung đánh số) được giải mã theo DBC nạp lúc chạy, ghi `bms.csv` trong thư mục lần chạy (dòng 2 là đơn vị), tải được từ console.
+- Trang lần chạy có bảng "Toàn bộ tín hiệu BMS": giá trị mới nhất, min, max, số lần đổi; bấm dòng in đậm để vẽ đồ thị. Kiểm bằng phát lại phiên OP1: 150 tín hiệu, 45 tín hiệu có đổi.
+- Chưa chạy trên pack thật với bản này.

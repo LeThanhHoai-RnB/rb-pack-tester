@@ -36,6 +36,20 @@ public sealed class BmsTelemetry
     private readonly Dictionary<string, long> _flags = new();
 
     public readonly Dictionary<string, double> Val = new();
+    /// <summary>MỌI tín hiệu BMS phát (trừ bộ đếm/checksum/ô dự trữ và các ô giá trị của khung đánh số), khoá "TênKhung.TênTínHiệu".
+    /// Tên lấy từ DBC lúc chạy; cột được thêm theo thứ tự khung xuất hiện.</summary>
+    public readonly Dictionary<string, double> All = new();
+    public readonly List<(string key, string unit)> AllKeys = new();
+    private readonly Dictionary<uint, (DbcSignal s, string key)[]> _allMap = new();
+    private void FeedAll(DbcMessage m, byte[] data, Seq? sq)
+    {
+        if (!_allMap.TryGetValue(m.Id, out var map))
+        {
+            map = m.Signals.Where(s => !NoiseSig.IsMatch(s.Name) && (sq == null || (s != sq.No && !sq.Vals.Contains(s)))).Select(s => (s, m.Name + "." + s.Name)).ToArray();
+            _allMap[m.Id] = map; foreach (var (s, k) in map) AllKeys.Add((k, s.Unit));
+        }
+        foreach (var (s, k) in map) try { All[k] = SignalCodec.UnpackPhys(s, data); } catch (IndexOutOfRangeException) { }
+    }
     /// <summary>Số cell thật của pack (0 = lấy hết giá trị BMS gửi). BMS có thể gửi dư vài ô ở khung cuối.</summary>
     public int CellCount;
     public double[] Cells { get { var d = _cell?.Data ?? Array.Empty<double>(); return CellCount > 0 && d.Length > CellCount ? d[..CellCount] : d; } }
@@ -70,6 +84,7 @@ public sealed class BmsTelemetry
     public bool Feed(DbcMessage m, byte[] data)
     {
         bool hit = false;
+        FeedAll(m, data, _cell?.Id == m.Id ? _cell : _temp?.Id == m.Id ? _temp : null);
         foreach (var sq in new[] { _cell, _temp })
         {
             if (sq == null || sq.Id != m.Id) continue;
@@ -166,7 +181,7 @@ public sealed class BmsTelemetry
     }
 }
 
-/// <summary>Ghi telemetry của một lần chạy vào thư mục lần chạy trong Lịch sử: tele.csv (2 s/dòng), temps.csv, cells.csv (10 s/dòng), events.csv, dcir.jsonl, can.csv (tuỳ chọn).</summary>
+/// <summary>Ghi telemetry của một lần chạy vào thư mục lần chạy trong Lịch sử: tele.csv (2 s/dòng), temps.csv, bms.csv (mọi tín hiệu BMS), cells.csv (10 s/dòng), events.csv, dcir.jsonl, can.csv (tuỳ chọn).</summary>
 public sealed class TeleLog : IDisposable
 {
     public const string TeleHeader = "t,phase,step,V,I,P_kW,SOC,Ah,Wh,ins_kOhm,cellVmax,cellVmin,cellVdiff,cellNoMax,cellNoMin,Tmax,Tmin,Tpack,coolIn,coolOut,allowChg,allowDis,soh,socDisp,cabV,cabI,cabStatus,dcAlarm,AhChg,AhDis";
@@ -199,6 +214,26 @@ public sealed class TeleLog : IDisposable
             Append("temps.csv", N(tS, "0.#") + "," + string.Join(",", Enumerable.Range(0, _nT).Select(k => k < tp.Length ? N(tp[k], "0.#") : "")));
         }
         if (!_cells || tS - _cellsAt >= 10) CellsRow(tS, t);
+        BmsRow(tS, t);
+    }
+    private int _nB;
+    /// <summary>bms.csv: mọi tín hiệu BMS, một dòng mỗi lần ghi. Khung mới xuất hiện sau -> thêm cột ở cuối và viết lại dòng tiêu đề (dòng cũ thiếu cột = ô trống).</summary>
+    public void BmsRow(double tS, BmsTelemetry t)
+    {
+        int n = t.AllKeys.Count; if (n == 0) return;
+        string path = Path.Combine(_dir, "bms.csv");
+        if (n != _nB)
+        {
+            string hdr = "t," + string.Join(",", t.AllKeys.Select(k => Q(k.key))) + "\n" + "unit," + string.Join(",", t.AllKeys.Select(k => Q(k.unit)));
+            try
+            {
+                if (_nB == 0) File.WriteAllText(path, hdr + "\n");
+                else { var old = File.ReadAllLines(path); File.WriteAllText(path, hdr + "\n" + string.Join("\n", old.Skip(2)) + (old.Length > 2 ? "\n" : "")); }
+            }
+            catch { return; }
+            _nB = n;
+        }
+        Append("bms.csv", N(tS, "0.#") + "," + string.Join(",", t.AllKeys.Select(k => t.All.TryGetValue(k.key, out var v) ? N(v, "0.####") : "")));
     }
     public void CellsRow(double tS, BmsTelemetry t)
     {
@@ -269,8 +304,20 @@ public sealed class TeleLog : IDisposable
         var ev = ReadCsv(Path.Combine(runDir, "events.csv"), out _).TakeLast(400).Select(r => new { time = r.ElementAtOrDefault(0) ?? "", t = D(r.ElementAtOrDefault(1) ?? ""), kind = r.ElementAtOrDefault(2) ?? "", text = r.ElementAtOrDefault(3) ?? "" }).ToArray();
         var dc = new List<DcirEvent>(); var dp = Path.Combine(runDir, "dcir.jsonl");
         if (File.Exists(dp)) foreach (var l in File.ReadLines(dp)) try { if (JsonSerializer.Deserialize<DcirEvent>(l) is { } e) dc.Add(e); } catch { }
+        object? bmsObj = null; var bms = ReadCsv(Path.Combine(runDir, "bms.csv"), out var bh);
+        if (bh.Length > 1 && bms.Count > 1)
+        {
+            var units = bms[0]; bms.RemoveAt(0); int n = bh.Length - 1;
+            var last = new double?[n]; var mn = new double?[n]; var mx = new double?[n]; var chg = new int[n];
+            foreach (var r in bms) for (int k = 0; k < n; k++)
+                if (k + 1 < r.Length && D(r[k + 1]) is { } x) { if (last[k] is { } p && p != x) chg[k]++; last[k] = x; mn[k] = mn[k] is { } a ? Math.Min(a, x) : x; mx[k] = mx[k] is { } b ? Math.Max(b, x) : x; }
+            var thin = Thin(bms, 300); var series = new Dictionary<string, double?[]>();
+            for (int k = 0; k < n; k++) if (chg[k] > 0) { int kk = k; series[k.ToString(Inv)] = thin.Select(r => kk + 1 < r.Length ? D(r[kk + 1]) : null).ToArray(); }
+            bmsObj = new { names = bh.Skip(1).ToArray(), units = Enumerable.Range(1, n).Select(k => k < units.Length ? units[k] : "").ToArray(), last, min = mn, max = mx, chg, t = thin.Select(r => D(r[0])).ToArray(), series };
+        }
         return new
         {
+            bms = bmsObj,
             rows = tele.Count, cols,
             temps = tph.Length < 2 ? null : new { names = tph.Skip(1).ToArray(), t = temps.Select(r => D(r[0])).ToArray(), series = Enumerable.Range(1, tph.Length - 1).Select(k => temps.Select(r => k < r.Length ? D(r[k]) : null).ToArray()).ToArray() },
             cells = cellObj, events = ev, dcir = dc, canLog = File.Exists(Path.Combine(runDir, "can.csv")),
