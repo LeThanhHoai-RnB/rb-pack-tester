@@ -169,3 +169,14 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - **Tên cảnh báo DC của tủ**: bảng chữ gốc không đưa vào mã RB; phần mềm nạp `cabinet-alarm-names.json` trong thư mục dữ liệu trạm (56 tên, bit = số mục − 2, quy tắc này đã kiểm bằng đo thật ở bit 58). Chín tên đã kiểm chéo trong mã được giữ nguyên.
 - **Lịch sử cảnh báo của tủ (0x3101)**: cột mã B có dạng 0x2NNNN ở cả 39 bản ghi nguồn module đang có (NNNN = 0, 1, 2, 4, 7, 0x11). Giao diện hiện tên theo giả thiết NNNN = số bit cảnh báo DC, kèm dấu "≈". Đây là **suy ra từ cấu trúc mã, chưa kiểm bằng một sự kiện biết trước**. Mã 0x10004 (nguồn hệ thống) chưa có tên.
 - **Rà dữ liệu trên máy cho VF6 và M-Green**: VF6 có dòng sạc, SOC đích, ngưỡng cách điện, dung lượng; thiếu cửa sổ OCV/áp, cửa sổ SOC cuối, chênh áp cell, nhiệt, DCIR và không có DBC. M-Green có giới hạn trong hồ sơ rnbc (ghi "quy trình như VF3 CKD") nhưng không có DBC trên máy, không có danh sách bước, không có dòng sạc. Không đủ để duyệt hai model này.
+
+## 08/12/2026 — chuẩn bị nghiệm thu 13:30, lỗi số bước cũ, job cổng WMS
+
+- **Xả trả** 3,78 Ah ở 20 A để đưa pack master về SOC 29,5 %: dừng đúng theo đếm Ah, Lịch sử `20261208-103300-303`.
+- **Job qua cổng WMS của console** (job gửi thẳng vào cổng, không phải từ chính RB-WMS), model VF3 CKD: STARTED → COMPLETED / PASS, sạc 3,769 Ah, Lịch sử `20261208-104610-269`. **Chưa thử từ chính RB-WMS.**
+- **Quy trình nghiệm thu** `vf3-ckd-nghiem-thu` + model `VF3 CKD NGHIEM THU` (anh Hoài duyệt 08/12; nằm ở thư mục dữ liệu trạm, ngoài Git): xả 52 A xuống SOC 29,5 %, sạc 52 A lên 31 %, nghỉ 300 s; tiêu chí như VF3 CKD. Bắt đầu và kết thúc đều ở 31 % nên chạy lặp lại được.
+- **Lỗi thật tìm ra khi chạy thử** (`20261208-105709-460`, Không đạt, chưa có dòng): ngay sau Start, realtime của tủ còn báo trạng thái "Complete 2/2" của lần chạy trước; bộ giám sát bước xét điều kiện cắt của bước 2 và gửi 0x0305 sang bước nghỉ, rồi dừng bảo vệ. **Sửa**: chỉ xét số bước khi kênh đang Charge/Discharge/Shelve (`RigFlowSupervisor.StepUsable`), có selftest. Commit 96386c7.
+- **Chạy lại sau khi sửa**: `20261208-110128-796` = **Đạt**. Xả 3,667 Ah (4:10), sạc 3,657 Ah (4:12), nghỉ 300 s; cách điện 7064 kΩ; DCIR pack 207,7 / 193,3 / 172,7 mΩ ở ba lần đổi dòng. Pack kết thúc ở SOC 31,0 %, 32 °C.
+- **Báo cáo lần chạy**: `tools/bao_cao_lan_chay.py` đọc dữ liệu Lịch sử + quy trình + hồ sơ model lúc chạy (không có giới hạn nào ghi cứng trong mã) → HTML, in PDF bằng Edge headless; chèn được ảnh giao diện (`--img`). Báo cáo lần chạy 11:01 (7 trang, 4 ảnh) đã gửi anh Thành.
+- **Giao diện**: nhãn nút Start; khi lần chạy có pack đang giữ kết nối tủ, trang hiện đúng lý do thay cho chữ đỏ "MẤT KẾT NỐI". Hai thay đổi này **chưa qua lần chạy có pack nào**.
+- Kịch bản buổi 13:30: `KICH-BAN-NGHIEM-THU-20261208.md`.

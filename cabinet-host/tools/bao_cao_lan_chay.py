@@ -62,9 +62,9 @@ def segments(rows):
     return out
 
 
-def svg_chart(title, series, t0, t1, bands, w=720, h=230):
+def svg_chart(title, series, t0, t1, bands, w=720, h=246):
     """series: [(tên, màu, [(t, v)], trục 'L'|'R', đơn vị)]"""
-    ml, mr, mt, mb = 56, 56, 26, 30
+    ml, mr, mt, mb = 56, 56, 42, 30
     pw, ph = w - ml - mr, h - mt - mb
     out = [f'<svg viewBox="0 0 {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial" font-size="11">']
     out.append(f'<text x="{ml}" y="15" font-size="12" font-weight="600" fill="#111">{html.escape(title)}</text>')
@@ -89,9 +89,9 @@ def svg_chart(title, series, t0, t1, bands, w=720, h=230):
             y = mt + ph - (v - lo) / (hi - lo) * ph
             if side == "L":
                 out.append(f'<line x1="{ml}" y1="{y:.1f}" x2="{ml + pw}" y2="{y:.1f}" stroke="#e3e3e3"/>')
-                out.append(f'<text x="{ml - 5}" y="{y + 4:.1f}" text-anchor="end" fill="#333">{fmt(v, 1 if hi - lo < 50 else 0)}</text>')
+                out.append(f'<text x="{ml - 5}" y="{y + 4:.1f}" text-anchor="end" fill="#333">{fmt(v, 3 if hi - lo < 0.5 else 1 if hi - lo < 50 else 0)}</text>')
             else:
-                out.append(f'<text x="{ml + pw + 5}" y="{y + 4:.1f}" fill="#333">{fmt(v, 1 if hi - lo < 50 else 0)}</text>')
+                out.append(f'<text x="{ml + pw + 5}" y="{y + 4:.1f}" fill="#333">{fmt(v, 3 if hi - lo < 0.5 else 1 if hi - lo < 50 else 0)}</text>')
     step = 60 if t1 - t0 <= 900 else 120 if t1 - t0 <= 1800 else 300
     t = (int(t0 / step) + 1) * step
     while t < t1:
@@ -99,7 +99,7 @@ def svg_chart(title, series, t0, t1, bands, w=720, h=230):
         out.append(f'<text x="{X(t):.1f}" y="{mt + ph + 16}" text-anchor="middle" fill="#333">{int(t // 60)}</text>')
         t += step
     out.append(f'<text x="{ml + pw}" y="{h - 2}" text-anchor="end" fill="#555">phút kể từ lúc bắt đầu</text>')
-    lx = ml + 150
+    lx = ml
     for (name, col, pts, side, unit) in series:
         if side not in rng:
             continue
@@ -107,7 +107,7 @@ def svg_chart(title, series, t0, t1, bands, w=720, h=230):
         p = " ".join(f"{X(tt):.1f},{mt + ph - (v - lo) / (hi - lo) * ph:.1f}" for (tt, v) in pts if v is not None)
         out.append(f'<polyline points="{p}" fill="none" stroke="{col}" stroke-width="1.6"/>')
         lab = f"{name} ({unit}, trục {'trái' if side == 'L' else 'phải'})"
-        out.append(f'<line x1="{lx}" y1="11" x2="{lx + 18}" y2="11" stroke="{col}" stroke-width="2.5"/><text x="{lx + 22}" y="15" fill="#111">{html.escape(lab)}</text>')
+        out.append(f'<line x1="{lx}" y1="28" x2="{lx + 18}" y2="28" stroke="{col}" stroke-width="2.5"/><text x="{lx + 22}" y="32" fill="#111">{html.escape(lab)}</text>')
         lx += 30 + 6.2 * len(lab)
     out.append("</svg>")
     return "".join(out)
@@ -121,6 +121,7 @@ def main():
     ap.add_argument("--profile", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--ver", default="")
+    ap.add_argument("--img", action="append", default=[], help="ảnh chụp giao diện: <file>=<chú thích>, lặp lại được")
     a = ap.parse_args()
 
     rd = os.path.join(a.data, "his", a.run)
@@ -254,7 +255,7 @@ def main():
     cust, vend = st.get("Customer", {}), st.get("Vendor", {})
     ah_c, ah_d = last.get("AhChg") or 0, last.get("AhDis") or 0
     dc_bits = sorted({r["dcAlarm"] for r in rows if r["dcAlarm"] and r["dcAlarm"] not in ("0x0", "0")})
-    ev_keep = [x for x in events if x.get("kind") in ("phase", "flow", "stop", "bms", "alarm") or "quy trình" in x.get("text", "") or "STOP" in x.get("text", "")]
+    ev_keep = [x for x in events if not any(k in x.get("text", "") for k in ("chờ BMS đo cách điện", "rest-bus đã phát, chờ", "chờ tủ trả lời")) or x.get("text", "").endswith("0/30 s")]
 
     dcir_rows = []
     for d in dcir:
@@ -265,12 +266,13 @@ def main():
     css = """
     @page { size: A4; margin: 14mm 13mm; }
     body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 10.5pt; color: #111; margin: 0; }
-    h1 { font-size: 17pt; margin: 0 0 2pt; } h2 { font-size: 12.5pt; margin: 14pt 0 5pt; border-bottom: 1.5px solid #1f3a5f; padding-bottom: 2pt; color: #1f3a5f; }
-    .sub { color: #444; margin-bottom: 8pt; } table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; }
+    h1 { font-size: 17pt; margin: 0 0 2pt; } h2 { break-after: avoid; font-size: 12.5pt; margin: 14pt 0 5pt; border-bottom: 1.5px solid #1f3a5f; padding-bottom: 2pt; color: #1f3a5f; }
+    .sub { color: #444; margin-bottom: 8pt; } tr { break-inside: avoid; } table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; }
     th, td { border: 1px solid #bbb; padding: 3pt 6pt; text-align: left; vertical-align: top; } th { background: #eef2f7; font-weight: 600; }
     .kv td:first-child { width: 30%; background: #f6f7f9; font-weight: 600; } .ok { color: #1e7a34; } .ng { color: #b42318; }
     .verdict { font-size: 15pt; font-weight: 700; padding: 6pt 10pt; border: 2px solid; display: inline-block; margin: 4pt 0; }
     .note { color: #333; font-size: 9.5pt; } .chart { margin: 6pt 0; page-break-inside: avoid; } .pb { page-break-before: always; }
+    .shots { display: flex; flex-wrap: wrap; gap: 8pt; } figure { width: 48%; margin: 0; break-inside: avoid; } figure img { width: 100%; border: 1px solid #999; } figcaption { font-size: 9pt; color: #333; margin: 2pt 0 6pt; }
     ul { margin: 3pt 0 3pt 16pt; padding: 0; } li { margin: 1.5pt 0; }
     """
     H = []
@@ -304,7 +306,7 @@ def main():
     H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(before, "soc", "ocvBefore", True)))
     H.append("<h2>4. Kiểm tra sau khi chạy</h2>")
     H.append(f"<div class='note'>Số đo tại t = {hms(after['t'])}, cuối bước nghỉ.</div>")
-    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", None, True)))
+    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", None, False)))
 
     H.append("<h2 class='pb'>5. Đồ thị</h2>")
     for c in charts:
@@ -320,7 +322,15 @@ def main():
     H.append(f"<li>Trạng thái tủ cuối lần chạy: {e(last.get('cabStatus', ''))}.</li></ul>")
     H.append(table(["Giờ", "t (s)", "Sự kiện"], [(e(x.get("time", "")), e(x.get("t", "")), e(x.get("text", ""))) for x in ev_keep[:60]]))
 
-    H.append("<h2>8. Dữ liệu gốc</h2>")
+    if a.img:
+        import base64
+        H.append("<h2 class='pb'>8. Màn hình giao diện phần mềm trong lần chạy</h2><div class='shots'>")
+        for it in a.img:
+            f, _, cap = it.partition("=")
+            b = base64.b64encode(open(f, "rb").read()).decode()
+            H.append(f"<figure><img src='data:image/jpeg;base64,{b}'><figcaption>{e(cap)}</figcaption></figure>")
+        H.append("</div>")
+    H.append(f"<h2>{9 if a.img else 8}. Dữ liệu gốc</h2>")
     H.append(f"<div class='note'>Thư mục lần chạy trên máy trạm: <code>{e(rd)}</code> — gồm số đo 5 s/lần (tele.csv), điện áp từng cell (cells.csv), 14 đầu dò nhiệt (temps.csv), toàn bộ tín hiệu BMS (bms.csv), "
              "khung CAN thô (can.csv), sự kiện (events.csv). Báo cáo này lập tự động từ các tệp đó, không chỉnh sửa số liệu.</div>")
     H.append("</body></html>")
