@@ -123,6 +123,7 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
         if (_ns is null) throw new InvalidOperationException("SxTcpWriter chưa Connect (TCP 10001)");
         byte sn = _sn; _sn = unchecked((byte)(_sn + 1));
         var frame = SxWrite.BuildWrite(cmd, payload, sn);
+        Expect(cmd, sn);
         _ns.Write(frame, 0, frame.Length);
         return sn;
     }
@@ -137,6 +138,10 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
 
     private readonly List<byte> _rx = new();
     private readonly Dictionary<(ushort, byte), SxAck> _acks = new();
+    internal int AckCount => _acks.Count;
+    private readonly HashSet<(ushort, byte)> _pending = new();
+    /// <summary>Đánh dấu lệnh đang chờ trả lời: trả lời của nó không bị dọn khi bảng đầy (sự cố 08/12/2026 15:04).</summary>
+    internal void Expect(ushort cmd, byte sn) { if (_pending.Count > 64) _pending.Clear(); _pending.Add((cmd, sn)); }
 
     /// <summary>KHÔNG chặn: hút byte đang có trên socket, tách khung, trả trả lời của (cmd, sn) nếu đã về.</summary>
     public SxAck? Poll(ushort cmd, byte sn)
@@ -148,7 +153,8 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
             catch (IOException) { }
         }
         Feed();
-        return _acks.Remove((cmd, sn), out var a) ? a : null;
+        if (!_acks.Remove((cmd, sn), out var a)) return null;
+        _pending.Remove((cmd, sn)); return a;
     }
 
     /// <summary>Tách các khung đã đủ trong bộ đệm vào bảng trả lời. Tách riêng để test không cần socket.</summary>
@@ -161,7 +167,11 @@ public sealed class SxTcpWriter : ISxWriter, IDisposable
             if (consumed == 0) break;
             if (consumed < 0) { _rx.RemoveAt(0); continue; }
             _rx.RemoveRange(0, consumed);
-            if (SxAck.TryParse(body, out var c, out var s, out var ack)) { if (_acks.Count > 256) _acks.Clear(); _acks[(c, s)] = ack; }
+            if (SxAck.TryParse(body, out var c, out var s, out var ack)) 
+            {   // bảng đầy (trả lời nhịp sống không ai lấy): dọn mọi thứ TRỪ trả lời của lệnh đang chờ
+                if (_acks.Count > 256) foreach (var k in _acks.Keys.Where(k => !_pending.Contains(k)).ToList()) _acks.Remove(k);
+                _acks[(c, s)] = ack;
+            }
         }
     }
 

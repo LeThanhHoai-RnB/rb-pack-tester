@@ -764,6 +764,15 @@ static int SelfTest(bool verbose = false)
         var tw = new SxTcpWriter("127.0.0.1"); var kfr = SxWrite.BuildWrite(0x0202, SxAck.BuildBody(0x0202, 3, 0).AsSpan(6), 3);
         tw.Feed(kfr.AsSpan(0, 11).ToArray()); tw.Feed(kfr.AsSpan(11).ToArray());   // khung về làm 2 mảnh TCP
         CHK(tw.Poll(0x0202, 3) is { Ok: true } && tw.Poll(0x0202, 3) == null && tw.Poll(0x0202, 4) == null, "SxTcpWriter: ghép khung trả lời theo cmd+sn, lấy 1 lần");
+        // Sự cố 08/12 15:04: bảng trả lời đầy (256 trả lời nhịp sống sau ~13 phút rảnh) -> khung đến NGAY SAU trả lời của lệnh ghi xoá cả bảng
+        var tw2 = new SxTcpWriter("127.0.0.1");
+        byte[] Fr(ushort c, byte n) => SxWrite.BuildWrite(c, SxAck.BuildBody(c, n, 0).AsSpan(6), n);
+        for (int n = 0; n < 256; n++) tw2.Feed(Fr(0x0000, (byte)n));
+        tw2.Expect(0x0211, 19);
+        tw2.Feed(Fr(0x0211, 19).Concat(Fr(0x0000, 20)).ToArray());              // trả lời lệnh ghi + trả lời nhịp sống về cùng một lần đọc
+        CHK(tw2.Poll(0x0211, 19) is { Ok: true }, "SxTcpWriter: bảng trả lời đầy không làm mất trả lời của lệnh đang chờ");
+        for (int n = 0; n < 600; n++) tw2.Feed(Fr(0x1001, (byte)n));
+        CHK(tw2.AckCount <= 257, "SxTcpWriter: bảng trả lời không phình vô hạn");
 
         (StartOrchestrator o, MockWriter w, MockDigitalOut d, StartConfig c) Mk(Action<MockWriter> setup, Action<StartConfig>? cfg = null)
         {
