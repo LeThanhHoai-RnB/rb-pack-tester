@@ -591,12 +591,37 @@ public sealed class RbConsole
 
     /// <summary>Ghi một lần chạy THẬT vào kho lịch sử: lấy mẫu realtime 1 s/lần từ lúc Start tới khi kênh về Dừng/Hoàn tất.</summary>
     /// <summary>Báo cáo theo một mã sản xuất: mọi lần chạy có cùng mã vạch, kết luận lấy theo lần đã kết thúc gần nhất.</summary>
+    /// <summary>Số đo của 1 lần chạy từ samples.csv — ĐÚNG nguồn mà Judge dùng để chấm (khớp báo cáo lần chạy).</summary>
+    private (bool socKnown, double socEnd, double vMin, double vMax, double tMax, int count) Measured(string id)
+    {
+        var p = _his.SamplesCsvPath(id);
+        double socEnd = 0, vMin = double.MaxValue, vMax = double.MinValue, tMax = double.MinValue; bool socKnown = false; int cnt = 0;
+        if (File.Exists(p))
+            foreach (var line in File.ReadLines(p).Skip(1))
+            {
+                var f = line.Split(','); if (f.Length < 8) continue; int n = f.Length;
+                double D(int k) => double.TryParse(f[k], NumberStyles.Float, CultureInfo.InvariantCulture, out var x) ? x : 0;
+                double v = D(n - 5), tt = D(n - 3), soc = D(n - 2);
+                if (v < vMin) vMin = v; if (v > vMax) vMax = v; if (tt > tMax) tMax = tt; socEnd = soc; if (soc != 0) socKnown = true; cnt++;
+            }
+        return (socKnown, socEnd, vMin, vMax, tMax, cnt);
+    }
+
     private (int, string, string) PnReport(string bc)
     {
         bc = Clip(bc, 64); if (bc == "") return Err(400, "need_barcode");
         var runs = _his.ListRuns().Where(r => string.Equals(r.BarCode, bc, StringComparison.OrdinalIgnoreCase)).OrderBy(r => r.StartIso).ToList();
         var last = runs.LastOrDefault(r => !string.Equals(r.Result, "running", StringComparison.OrdinalIgnoreCase));
+        // Tiêu chí nghiệm thu của lần chạy đại diện (gần nhất đã xong) — đối chiếu số đo với giới hạn model
+        var critRows = new List<CritRow>();
+        if (last != null)
+        {
+            var m = Measured(last.Id);
+            if (m.count > 0) critRows = Criteria(LoadModels().FirstOrDefault(x => string.Equals(x.Name, last.Model, StringComparison.OrdinalIgnoreCase)),
+                m.socKnown, m.socEnd, m.vMin, m.vMax, m.tMax);
+        }
         return Json(new { barcode = bc, settings = LoadSettings(), model = runs.LastOrDefault()?.Model ?? "", verdict = last?.Result ?? "", printed = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
+            criteriaRun = last?.Id ?? "", criteria = critRows,
             runs = runs.Select(r => new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, r.Reasons, samples = _his.SampleCount(r.Id) }) });
     }
 

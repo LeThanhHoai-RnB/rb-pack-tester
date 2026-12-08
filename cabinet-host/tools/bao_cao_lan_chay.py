@@ -291,6 +291,56 @@ def main():
     if run.get("Reasons"):
         H.append(f"<div class='note'>Ghi chú của phần mềm: {e(run['Reasons'])}</div>")
 
+    # ---- tiêu chí nghiệm thu của model (quyết định Đạt/Không đạt) ----
+    mdl = None
+    try:
+        mp = os.path.join(a.data, "models.json")
+        if os.path.exists(mp):
+            for m in json.load(open(mp, encoding="utf-8")):
+                if str(m.get("Name", "")).lower() == str(run.get("Model", "")).lower():
+                    mdl = m
+                    break
+    except Exception:
+        mdl = None
+    # Số đo lấy từ samples.csv — ĐÚNG nguồn mà phần mềm dùng để chấm Đạt/Không đạt (khớp console, không lệch verdict)
+    svals = []
+    sp2 = os.path.join(rd, "samples.csv")
+    if os.path.exists(sp2):
+        def _nn(x):
+            try:
+                return float(x)
+            except Exception:
+                return None
+        for ln in open(sp2, encoding="utf-8").read().splitlines()[1:]:
+            f = ln.split(",")
+            if len(f) < 8:
+                continue
+            n = len(f)
+            svals.append({"V": _nn(f[n - 5]), "T": _nn(f[n - 3]), "Soc": _nn(f[n - 2])})
+    soc_known = any(d["Soc"] for d in svals if d["Soc"])
+    soc_end = svals[-1]["Soc"] if svals else None
+    vv = [d["V"] for d in svals if d["V"] is not None]
+    vmin_m = min(vv) if vv else None
+    vmax_m = max(vv) if vv else None
+    tv = [d["T"] for d in svals if d["T"] is not None]
+    tmax_m = max(tv) if tv else None
+    mc_rows = []
+    if mdl:
+        smin, smax = mdl.get("SocEndMin"), mdl.get("SocEndMax")
+        if smin is not None or smax is not None:
+            mc_rows.append(("SOC cuối", crit(smin, smax, "%", 0), fmt(soc_end, 1, "%") if soc_known else "chưa đo", judge(soc_end, smin, smax) if soc_known else '<span class="note">chưa xét</span>'))
+        if mdl.get("PackVMin") is not None:
+            mc_rows.append(("Áp thấp nhất", f"≥ {fmt(mdl['PackVMin'], 1)} V", fmt(vmin_m, 1, "V"), judge(vmin_m, mdl.get("PackVMin"), None)))
+        if mdl.get("PackVMax") is not None:
+            mc_rows.append(("Áp cao nhất", f"≤ {fmt(mdl['PackVMax'], 1)} V", fmt(vmax_m, 1, "V"), judge(vmax_m, None, mdl.get("PackVMax"))))
+        if mdl.get("TempMax") is not None:
+            mc_rows.append(("Nhiệt cao nhất", f"≤ {fmt(mdl['TempMax'], 0)} °C", fmt(tmax_m, 0, "°C"), judge(tmax_m, None, mdl.get("TempMax"))))
+    if mc_rows:
+        H.append("<h2>Tiêu chí nghiệm thu của model — quyết định Đạt/Không đạt</h2>")
+        H.append(table(["Tiêu chí", "Giới hạn", "Đo được", "Đánh giá"], mc_rows))
+    elif mdl is not None:
+        H.append("<div class='note'>Model này không đặt tiêu chí Đạt/Không đạt; kết quả chỉ xét quy trình hoàn tất và tủ không vào Bảo vệ.</div>")
+
     H.append("<h2>1. Quy trình áp dụng</h2>")
     H.append("<div class='note'>Theo thông tin VinFast cung cấp cho trạm OP1 (anh Trần Trung Hiếu, thư ngày 26/11/2026; anh Lê Thanh Long xác nhận ngày 27/11/2026): "
              "sạc dòng không đổi, cắt theo SOC do BMS báo; có bước xả tuỳ chọn, xả tới SOC cài đặt; kiểm điều kiện trước khi sạc; giới hạn trong lúc chạy dùng giới hạn sau sạc.</div>")
