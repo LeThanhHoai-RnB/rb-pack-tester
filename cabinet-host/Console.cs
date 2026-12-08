@@ -211,6 +211,8 @@ public sealed class RbConsole
         public double? SocEndMin { get; set; } public double? SocEndMax { get; set; } public double? PackVMin { get; set; } public double? PackVMax { get; set; } public double? TempMax { get; set; }
         // Duyệt: quản trị duyệt đúng nội dung quy trình tại thời điểm đó (băm SHA-256). Sửa quy trình hoặc model -> phải duyệt lại.
         public string ApprovedBy { get; set; } = ""; public string ApprovedAt { get; set; } = ""; public string FlowHash { get; set; } = "";
+        // Đường dẫn file hồ sơ giới hạn pack (pack-ho-so-LOCAL\*.json) để sinh báo cáo đầy đủ bằng công cụ python. Để trống = không bật nút Báo cáo đầy đủ.
+        public string Profile { get; set; } = "";
     }
     /// <summary>Một model có thể có nhiều mẫu mã sản xuất, cách nhau bằng ; , hoặc khoảng trắng.</summary>
     public static string[] PnList(string? s) => (s ?? "").Split(new[] { ';', ',', ' ', '\t', '\r', '\n', '/' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -521,6 +523,7 @@ public sealed class RbConsole
                 return Json(new { ok = true });
             }
             if (method == "GET" && path == "/api/report") return PnReport(Q(query, "barcode") ?? "");
+            if (method == "GET" && path == "/api/run.report") return RunReportHtml(Q(query, "id") ?? "");
             if (method == "GET" && path == "/api/channels") { lock (_lock) return Json(new { mode = "SIM", channels = _ch }); }
             if (method == "POST" && path == "/api/sim/start")
             {
@@ -609,6 +612,32 @@ public sealed class RbConsole
                 if (v < vMin) vMin = v; if (v > vMax) vMax = v; if (tt > tMax) tMax = tt; socEnd = soc; if (soc != 0) socKnown = true; cnt++;
             }
         return (socKnown, socEnd, vMin, vMax, tMax, cnt);
+    }
+
+    /// <summary>Sinh báo cáo ĐẦY ĐỦ (có bảng kiểm trước/sau, đồ thị, DCIR) bằng công cụ python trong kho mã, trả HTML để in. Cần --repo và model khai Profile.</summary>
+    private (int, string, string) RunReportHtml(string id)
+    {
+        id = SafeId(id);
+        var run = _his.GetRun(id); if (run == null) return Err(404, "no_run");
+        if (string.IsNullOrEmpty(RepoDir)) return Err(400, "no_repo");
+        var pm = LoadModels().FirstOrDefault(x => string.Equals(x.Name, run.Model, StringComparison.OrdinalIgnoreCase));
+        if (pm == null || string.IsNullOrEmpty(pm.Flow)) return Err(400, "no_model_flow");
+        string flow = FlowPath(pm.Flow); if (!File.Exists(flow)) return Err(404, "no_flow");
+        if (string.IsNullOrEmpty(pm.Profile) || !File.Exists(pm.Profile)) return Err(400, "no_profile");
+        string tool = Path.Combine(RepoDir, "cabinet-host", "tools", "bao_cao_lan_chay.py"); if (!File.Exists(tool)) return Err(400, "no_tool");
+        string outp = Path.Combine(Path.GetTempPath(), $"rb-report-{id}.html");
+        var psi = new System.Diagnostics.ProcessStartInfo("python") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+        foreach (var a in new[] { "-X", "utf8", tool, "--data", _dir, "--run", id, "--flow", flow, "--profile", pm.Profile, "--out", outp, "--ver", Ver() }) psi.ArgumentList.Add(a);
+        try
+        {
+            using var p = System.Diagnostics.Process.Start(psi); if (p == null) return Err(500, "report_failed");
+            p.StandardOutput.ReadToEnd(); p.StandardError.ReadToEnd();
+            if (!p.WaitForExit(60000)) { try { p.Kill(true); } catch { } return Err(504, "report_failed"); }
+            if (p.ExitCode != 0 || !File.Exists(outp)) return Err(500, "report_failed");
+            string html = File.ReadAllText(outp); try { File.Delete(outp); } catch { }
+            return (200, "text/html; charset=utf-8", html);
+        }
+        catch (Exception) { return Err(500, "report_failed"); }
     }
 
     private (int, string, string) PnReport(string bc)
