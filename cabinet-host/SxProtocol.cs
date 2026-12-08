@@ -135,7 +135,23 @@ public static class DcAlarm
         [60] = "系统掉电 (mất nguồn)",
         [63] = "设备通讯故障 (comm fault)",
     };
-    public static string Name(int bit) => Names.TryGetValue(bit, out var n) ? n : $"bit{bit} (mã {117 + bit})";
+    private static Dictionary<int, string> _extra = new();
+    public const string NamesFile = "cabinet-alarm-names.json";
+    /// <summary>Nạp thêm tên bit từ tệp của TRẠM ({"dc":{"0":"tên",...}}, ngoài Git — bảng chữ của nhà sản xuất không nằm trong mã RB).
+    /// Tên có sẵn ở trên (đã kiểm chéo bằng đo thật) được giữ; tệp chỉ bổ sung các bit còn lại. Trả số tên đã nạp; tệp thiếu/hỏng -> 0.</summary>
+    public static int LoadNames(string? dir)
+    {
+        try
+        {
+            if (string.IsNullOrWhiteSpace(dir)) return 0; string f = Path.Combine(dir, NamesFile); if (!File.Exists(f)) return 0;
+            using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(f)); var d = new Dictionary<int, string>();
+            if (doc.RootElement.TryGetProperty("dc", out var dc) && dc.ValueKind == System.Text.Json.JsonValueKind.Object)
+                foreach (var p in dc.EnumerateObject()) if (int.TryParse(p.Name, out int b) && b >= 0 && b < 64 && p.Value.ValueKind == System.Text.Json.JsonValueKind.String && p.Value.GetString() is { Length: > 0 } t) d[b] = t.Length > 80 ? t[..80] : t;
+            _extra = d; return d.Count;
+        }
+        catch { return 0; }
+    }
+    public static string Name(int bit) => Names.TryGetValue(bit, out var n) ? n : _extra.TryGetValue(bit, out var e) ? $"{e} (bit {bit})" : $"bit{bit} (mã {117 + bit})";
 
     /// <summary>Liệt kê các bit đang bật trong bitmask 64-bit.</summary>
     public static IEnumerable<string> Decode(long mask)

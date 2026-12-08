@@ -46,7 +46,7 @@ public sealed class RbConsole
     {
         _live = live;
         _dir = dir; Directory.CreateDirectory(dir);
-        _his = new FileHisStore(Path.Combine(dir, "his"));
+        _his = new FileHisStore(Path.Combine(dir, "his")); DcAlarm.LoadNames(dir);
         _flows = new FlowEditor(Path.Combine(dir, "flows"));
         _wizard = new Wizard(Path.Combine(dir, "wizard"));
         _requireAuth = requireAuth;

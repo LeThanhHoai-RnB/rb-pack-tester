@@ -34,6 +34,14 @@ static int SelfTest(bool verbose = false)
     long mask = (1L << 51) | (1L << 60);
     var names = DcAlarm.Decode(mask).ToList();
     CHK(names.Any(n => n.Contains("E52")) && names.Any(n => n.Contains("mất nguồn")), "DcAlarm decode bit51+bit60");
+    {
+        string and = Path.Combine(Path.GetTempPath(), "rb-alnames-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(and);
+        File.WriteAllText(Path.Combine(and, DcAlarm.NamesFile), "{\"_note\":\"x\",\"dc\":{\"0\":\"TEN-0\",\"58\":\"KHAC\",\"99\":\"ngoai\",\"7\":5}}");
+        int an = DcAlarm.LoadNames(and);
+        CHK(an == 2 && DcAlarm.Name(0) == "TEN-0 (bit 0)" && DcAlarm.Name(58).Contains("DBC") && DcAlarm.Name(7).StartsWith("bit7") && DcAlarm.LoadNames(Path.Combine(and, "khong-co")) == 0 && DcAlarm.Name(0) == "TEN-0 (bit 0)",
+            "DcAlarm: nạp thêm tên bit từ tệp của trạm; tên đã kiểm chéo được giữ; tệp thiếu không xoá tên đã nạp");
+        File.WriteAllText(Path.Combine(and, DcAlarm.NamesFile), "{\"dc\":{}}"); DcAlarm.LoadNames(and); try { Directory.Delete(and, true); } catch { }
+    }
     CHK(DcAlarm.Name(4).Contains("thấp áp") && DcAlarm.Name(58).Contains("DBC") && DcAlarm.Name(6).Contains("chưa nối"), "DcAlarm bit4/bit6/bit58 theo quy tắc bit i -> mục i+2");
 
     // 6. Ghép mảnh + dispatch (PORT parse-rt.ps1): frame = EF×8 | len | ver sn num idx | payload

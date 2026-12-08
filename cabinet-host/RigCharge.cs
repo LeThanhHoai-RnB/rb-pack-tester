@@ -391,7 +391,7 @@ public static class RigCharge
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         _canLog = a.Contains("--can-log"); _insReq = ParseInsReq(a.ToArray()); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
         _hisId = Arg(a, "--his-id"); if (_hisId != null && !System.Text.RegularExpressions.Regex.IsMatch(_hisId, @"^[0-9A-Za-z\-]{6,40}$")) _hisId = null;   // mã lần chạy do console tạo sẵn
-        _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
+        _hisDir = Arg(a, "--his"); DcAlarm.LoadNames(_hisDir); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
         _noAutoStop = stage == "start"; if (_noAutoStop) stage = "startstop";   // nấc start = nạp + Start, KHÔNG tự Stop (chỉ chạy qua giao diện đang giữ kết nối)
