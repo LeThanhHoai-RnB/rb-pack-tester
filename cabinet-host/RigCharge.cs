@@ -385,8 +385,9 @@ public static class RigCharge
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
         if (stage is not ("cmd" or "stop" or "clear" or "complete" or "hold" or "resume" or "jump" or "reset" or "start" or "startstop" or "pause" or "hv" or "charge")) { Console.WriteLine("--stage phải là cmd | stop | clear | complete | hold | resume | jump | reset | start | startstop | pause | hv | charge"); return 1; }
-        _dcIgnore = a.Contains("--allow-dbc-offline") ? 1L << 58 : 0;
-        if (_dcIgnore != 0) Console.WriteLine("  --allow-dbc-offline: cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
+        // Mặc định từ 08/12/2026 (anh Hoài duyệt): bit 58 (DBC offline) không làm RB dừng — RB tự đọc BMS qua CANET; --stop-on-dbc-offline = dừng như trước.
+        _dcIgnore = a.Contains("--stop-on-dbc-offline") ? 0 : 1L << 58;
+        if (_dcIgnore != 0) Console.WriteLine("  cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         _canLog = a.Contains("--can-log"); _insReq = ParseInsReq(a.ToArray()); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
@@ -548,7 +549,7 @@ public static class RigCharge
     }
     private static double _maxAh; private static int _cellCount; public static string StopReqPath => Path.Combine(Path.GetTempPath(), "rb-rig-stop.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
-    private static long _dcIgnore;          // bit cảnh báo DC của tủ được người chạy chủ động cho qua (--allow-dbc-offline)
+    private static long _dcIgnore;          // bit cảnh báo DC của tủ được được cho qua (mặc định bit 58 DBC offline; --stop-on-dbc-offline để dừng)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
     private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
