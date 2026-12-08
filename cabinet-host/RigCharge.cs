@@ -245,15 +245,15 @@ public sealed class RigHis
     private double _vLo = double.MaxValue, _vHi = double.MinValue, _soc = -1, _tMax = double.MinValue;
     public string Id { get; }
     public string Dir => Path.Combine(_dir, "his", Id);
-    private RigHis(string dir, int ch, string stage, string model, string barcode, string source = "live")
+    private RigHis(string dir, int ch, string stage, string model, string barcode, string source = "live", string? id = null)
     {
         _dir = dir; _model = model; _judgeModel = stage == "charge"; _s = new FileHisStore(Path.Combine(dir, "his"));
-        Id = _s.StartRun(new RunRecord { Model = model, Flow = "rig-" + stage, BarCode = barcode, Channel = ch, StartIso = DateTime.Now.ToString("o"), Source = source });
+        Id = _s.StartRun(new RunRecord { Id = id ?? "", Model = model, Flow = "rig-" + stage, BarCode = barcode, Channel = ch, StartIso = DateTime.Now.ToString("o"), Source = source });
     }
-    public static RigHis? Open(string? dir, int ch, string stage, string model, string barcode, string source = "live")
+    public static RigHis? Open(string? dir, int ch, string stage, string model, string barcode, string source = "live", string? id = null)
     {
         if (string.IsNullOrWhiteSpace(dir)) return null;
-        try { return new RigHis(dir, ch, stage, model, barcode, source); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
+        try { return new RigHis(dir, ch, stage, model, barcode, source, id); } catch (Exception ex) { Console.WriteLine($"  (không ghi được Lịch sử: {ex.Message})"); return null; }
     }
     /// <summary>Tìm model theo mã sản xuất, dùng mẫu mã trong models.json của console. Không khớp -> rỗng.</summary>
     public static string ModelOf(string dir, string barcode)
@@ -390,6 +390,7 @@ public static class RigCharge
         if (_dcIgnore != 0) Console.WriteLine("  cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
         _canLog = a.Contains("--can-log"); _insReq = ParseInsReq(a.ToArray()); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
+        _hisId = Arg(a, "--his-id"); if (_hisId != null && !System.Text.RegularExpressions.Regex.IsMatch(_hisId, @"^[0-9A-Za-z\-]{6,40}$")) _hisId = null;   // mã lần chạy do console tạo sẵn
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
@@ -551,7 +552,7 @@ public static class RigCharge
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được được cho qua (mặc định bit 58 DBC offline; --stop-on-dbc-offline để dừng)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
-    private static string? _hisDir; private static string _hisModel = "", _hisBar = "";
+    private static string? _hisDir, _hisId; private static string _hisModel = "", _hisBar = "";
     private static string _mode = ""; private static int _step = 2, _nRest = 1; private static byte _action;
     /// <summary>GUID quy trình vừa Start/Reset của từng kênh — lệnh Nhảy bước (0x0305) cần đúng GUID đang chạy.</summary>
     private static string FlowFile(int ch) => Path.Combine(Path.GetTempPath(), $"rb-lastflow-ch{ch}.txt");
@@ -830,7 +831,7 @@ public static class RigCharge
                 });
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
-            var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
+            var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar, id: _hisId);
             var tele = new BmsTelemetry(prof, dbc) { CellCount = _cellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, _canLog) : null;
             void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;

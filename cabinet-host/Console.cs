@@ -64,7 +64,7 @@ public sealed class RbConsole
         // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
         public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600; }
     /// <summary>Khởi động chuỗi chạy có pack ở tiến trình riêng (mặc định: chính file chạy này với --rig-charge). Selftest thay bằng hàm giả.</summary>
-    public Func<List<string>, string, (bool ok, string msg)>? PackLauncher;
+    public Func<List<string>, string, Action<int>?, (bool ok, string msg)>? PackLauncher;
     /// <summary>Đang có lần chạy có pack khác? Mặc định xem file trạng thái + khoá kết nối tủ; selftest thay bằng hàm giả.</summary>
     public Func<bool>? PackBusy;
     public PackModel? FindModel(string name) => LoadModels().FirstOrDefault(m => string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase));
@@ -79,31 +79,39 @@ public sealed class RbConsole
     public (int status, string ctype, string body)? PackStart(int ch, string fname, string fpath, PackModel? pm, string bc, bool pauseAfter, string who)
     {
         string? notRest; try { notRest = RigCharge.RestOnlyProblem(TestFlow.Load(fpath)); } catch (Exception e) { return Err(400, "bad_flow: " + e.Message); }
-        if (notRest != null)
-        {
-            var st = LoadSettings();
-            if (pm == null) return Err(409, "pack_need_model");
-            if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
-            if (ApprovalState(pm) != "approved") return Err(409, "not_approved");          // chạy có pack: luôn cần model đã duyệt, không phụ thuộc cài đặt
-            if (bc == "") return Err(400, "need_barcode");
-            if (!st.PackRun.TryGetValue(pm.Name, out var extra)) return Err(409, "pack_not_configured");
-            if (!st.PackRunChannels.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries).Contains(ch.ToString())) return Err(409, "pack_channel");
-            if (pauseAfter) return Err(400, "pack_no_pause");
-            if ((PackBusy ?? (() => { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return Err(409, "rig_busy");
-            lock (_lock) if (_recording.Contains(ch)) return Err(409, "channel_busy");
-            var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--can-log",
-                "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
-            args.AddRange(SplitArgs(extra)); args.Add("--go");
-            string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
-            var res = (PackLauncher ?? SpawnPackRun)(args, plog);
-            _audit.Record(who, "pack-start", $"kênh {ch} · {fname} · {pm.Name} · {bc} · {(res.ok ? "đã khởi động" : "LỖI " + res.msg)}");
-            return res.ok
-                ? Json(new { ok = true, pack = true, log = $"Đã khởi động lần chạy CÓ PACK trên kênh {ch} ({res.msg}).\nModel {pm.Name} · quy trình {fname} · mã {bc}\nTheo dõi và dừng ở ô \"Lần chạy\" trên trang Tổng quan. Log: {plog}" })
-                : Json(new { ok = false, pack = true, log = "KHÔNG khởi động được lần chạy có pack: " + res.msg });
-        }
-        return null;
+        if (notRest == null) return null;
+        if (pm == null) return Err(409, "pack_need_model");
+        if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
+        if (pauseAfter) return Err(400, "pack_no_pause");
+        var r = PackLaunch(ch, fpath, pm, bc, who);
+        if (r.code != "") return Err(r.code == "need_barcode" ? 400 : 409, r.code);
+        return r.ok
+            ? Json(new { ok = true, pack = true, runId = r.id, log = $"Đã khởi động lần chạy CÓ PACK trên kênh {ch} ({r.msg}).\nModel {pm.Name} · quy trình {pm.Flow} · mã {bc}\nTheo dõi và dừng ở ô \"Lần chạy\" trên trang Tổng quan. Log: {r.log}" })
+            : Json(new { ok = false, pack = true, log = "KHÔNG khởi động được lần chạy có pack: " + r.msg });
     }
-    private static (bool ok, string msg) SpawnPackRun(List<string> args, string logPath)
+    /// <summary>Kiểm điều kiện rồi khởi động chuỗi có pack cho một model. Lần chạy được tạo sẵn trong Lịch sử (mã trả về) để nơi gọi (giao diện, WMS) theo dõi;
+    /// tiến trình con ghi tiếp vào đúng mã đó. Tiến trình con thoát mà lần chạy còn "running" -> ghi Không đạt kèm mã thoát.</summary>
+    public (bool ok, string code, string id, string log, string msg) PackLaunch(int ch, string fpath, PackModel pm, string bc, string who)
+    {
+        var st = LoadSettings();
+        if (ApprovalState(pm) != "approved") return (false, "not_approved", "", "", "");          // chạy có pack: luôn cần model đã duyệt, không phụ thuộc cài đặt
+        if (bc == "") return (false, "need_barcode", "", "", "");
+        if (!st.PackRun.TryGetValue(pm.Name, out var extra)) return (false, "pack_not_configured", "", "", "");
+        if (!st.PackRunChannels.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries).Contains(ch.ToString())) return (false, "pack_channel", "", "", "");
+        if ((PackBusy ?? (() => { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return (false, "rig_busy", "", "", "");
+        lock (_lock) if (_recording.Contains(ch)) return (false, "channel_busy", "", "", "");
+        string id; try { id = _his.StartRun(new RunRecord { Model = pm.Name, Flow = "rig-charge", Channel = ch, BarCode = bc, Source = "live" }); } catch (Exception e) { return (false, "", "", "", "không tạo được lần chạy trong Lịch sử: " + e.Message); }
+        var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--his-id", id, "--can-log",
+            "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
+        args.AddRange(SplitArgs(extra)); args.Add("--go");
+        string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
+        void Orphan(string why) { try { var rec = _his.GetRun(id); if (rec != null && string.Equals(rec.Result, "running", StringComparison.OrdinalIgnoreCase)) { rec.Reasons = why; _his.SaveRun(rec); _his.EndRun(id, "Fail", DateTime.Now.ToString("o")); } } catch { } }
+        var res = (PackLauncher ?? SpawnPackRun)(args, plog, code => Orphan($"lần chạy có pack kết thúc trước khi ghi kết quả (mã thoát {code}) — xem {Path.GetFileName(plog)}"));
+        if (!res.ok) Orphan("không khởi động được lần chạy có pack: " + res.msg);
+        _audit.Record(who, "pack-start", $"kênh {ch} · {pm.Flow} · {pm.Name} · {bc} · {(res.ok ? "đã khởi động " + id : "LỖI " + res.msg)}");
+        return (res.ok, "", id, plog, res.msg);
+    }
+    private static (bool ok, string msg) SpawnPackRun(List<string> args, string logPath, Action<int>? onExit)
     {
         try
         {
@@ -116,7 +124,7 @@ public sealed class RbConsole
             var w = new StreamWriter(logPath, false, new System.Text.UTF8Encoding(false)) { AutoFlush = true }; object wl = new();
             void Line(string? l) { if (l != null) lock (wl) try { w.WriteLine(l); } catch { } }
             p.OutputDataReceived += (_, e) => Line(e.Data); p.ErrorDataReceived += (_, e) => Line(e.Data); p.EnableRaisingEvents = true;
-            p.Exited += (_, _) => { try { p.WaitForExit(2000); } catch { } lock (wl) try { w.WriteLine($"[console] tiến trình kết thúc, mã thoát {p.ExitCode}"); w.Dispose(); } catch { } };
+            p.Exited += (_, _) => { try { p.WaitForExit(2000); } catch { } int ec = -1; try { ec = p.ExitCode; } catch { } lock (wl) try { w.WriteLine($"[console] tiến trình kết thúc, mã thoát {ec}"); w.Dispose(); } catch { } try { onExit?.Invoke(ec); } catch { } };
             p.BeginOutputReadLine(); p.BeginErrorReadLine();
             return (true, $"pid {p.Id}");
         }
@@ -555,9 +563,17 @@ public sealed class RbConsole
         if (ApprovalState(pm) != "approved") return (false, "not_approved");
         string fpath = FlowPath(pm.Flow);
         if (!File.Exists(fpath)) return (false, "no_flow");
-        try { if (RigCharge.RestOnlyProblem(TestFlow.Load(fpath)) is { } why) return (false, "flow_not_rest_only: " + why); } catch (Exception e) { return (false, "bad_flow: " + e.Message); }
-        lock (_lock) if (_recording.Contains(req.Channel)) return (false, "channel_busy");
         string bc = Clip(req.BarCode, 64).Replace(",", "");
+        try
+        {
+            if (RigCharge.RestOnlyProblem(TestFlow.Load(fpath)) != null)
+            {   // quy trình có sạc/xả -> chuỗi có pack (cùng điều kiện với nút Start của giao diện); job theo dõi qua mã lần chạy tạo sẵn
+                var pr = PackLaunch(req.Channel, fpath, pm, bc, "wms");
+                return pr.ok ? (true, pr.id) : (false, pr.code != "" ? pr.code : "start_failed: " + pr.msg);
+            }
+        }
+        catch (Exception e) { return (false, "bad_flow: " + e.Message); }
+        lock (_lock) if (_recording.Contains(req.Channel)) return (false, "channel_busy");
         string log = Dashboard.LiveOp("start", req.Channel, 2, fpath, false);
         bool ok = log.Contains("KẾT QUẢ: OK");
         _audit.Record("wms", "live-start", $"kênh {req.Channel} · {pm.Flow} · {pm.Name} · {bc} · {(ok ? "OK" : "LỖI")}");
@@ -570,6 +586,11 @@ public sealed class RbConsole
     public bool WmsStop(int ch)
     {
         if (!_live || !Dashboard.LiveOn || ch < 1 || ch > 4) return false;
+        var prl = RigLive.Read();
+        if (prl != null && !prl.Done && prl.Ch == ch)
+        {   // đang chạy chuỗi có pack trên kênh này: console đã nhả kết nối tủ -> yêu cầu tiến trình đó dừng có trình tự (như nút Dừng lần chạy)
+            try { File.WriteAllText(RigCharge.StopReqPath, "wms " + DateTime.Now.ToString("o")); _audit.Record("wms", "rig-stop", $"kênh {ch} {prl.Stage}"); return true; } catch { return false; }
+        }
         bool ok = Dashboard.LiveOp("stop", ch, 2).Contains("KẾT QUẢ: OK");
         _audit.Record("wms", "live-stop", $"kênh {ch} · {(ok ? "OK" : "LỖI")}");
         return ok;
