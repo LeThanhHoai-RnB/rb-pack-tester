@@ -268,6 +268,7 @@ public sealed class RigHis
     }
     public void Sample(string phase, double v, double i, double soc, double temp = double.NaN, double ah = 0, DateTime? at = null)
     {
+        if (v <= 1 && soc < 0) return;   // BMS chưa lên tiếng: chưa có số đo, không ghi mẫu (tránh "SOC 0 %" và "V −1" trên phiếu)
         bool run = phase == "Running";   // chỉ xét áp/nhiệt khi đang chạy: lúc BMS vừa thức, khung đầu mang giá trị khởi động (chưa phải số đo)
         if (run && v > 1) { _vLo = Math.Min(_vLo, v); _vHi = Math.Max(_vHi, v); }
         if (soc >= 0) _soc = soc;
@@ -930,7 +931,8 @@ public static class RigCharge
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);
-                        rh?.Sample(orch.Phase.ToString(), fb.PackVolt, fb.PackCur, fb.Soc, fb.CellTempMax, tele.AhNet);
+                        rh?.Sample(orch.Phase.ToString(), fb.BmsVolt > 1 ? fb.BmsVolt : fb.PackVolt, fb.PackCur,   // áp của BMS: trước khi đóng HV, số đo của tủ chỉ là điện áp trôi vài vôn
+                             fb.Soc, fb.CellTempMax, tele.AhNet);
                         if (fb.BmsOnline)
                         {
                             string cst = rt?.StatusName ?? "", stp = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "";

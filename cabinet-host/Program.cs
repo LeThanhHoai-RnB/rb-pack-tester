@@ -1274,6 +1274,9 @@ static int SelfTest(bool verbose = false)
                 File.WriteAllText(Path.Combine(rd, "models.json"), "[{\"Name\":\"M1\",\"PnPattern\":\"PNA*; PNB*\",\"SocEndMin\":29,\"SocEndMax\":33,\"PackVMax\":400},{\"Name\":\"MT\",\"TempMax\":35}]");
                 var h1 = RigHis.Open(rd, 1, "charge", "M1", "PN1")!; h1.Sample("Running", 350, 5, 28); h1.Sample("Running", 352, 5, 31); var e1 = h1.End(true, false, "");
                 var h2 = RigHis.Open(rd, 1, "charge", "M1", "PN2")!; h2.Sample("Running", 350, 5, 20); var e2 = h2.End(false, false, "BMS im");
+                var hpre = RigHis.Open(rd, 1, "hv", "", "PN4")!; hpre.Sample("RelaysOpen", -1, double.NaN, -1); hpre.Sample("Insulation", 361, 0, 28.5); hpre.End(true, false, "");
+                var hpre_s = File.ReadAllLines(Path.Combine(hpre.Dir, "samples.csv"));
+                CHK(hpre_s.Length == 2 && hpre_s[1].Contains("Insulation") && hpre_s[1].Contains(",361,"), "RigHis: mẫu trước khi BMS lên tiếng (V −1, chưa có SOC) không được ghi vào phiếu");
                 var h3 = RigHis.Open(rd, 1, "charge", "KHONG-CO", "PN3")!; h3.Sample("Running", 350, 5, 31); var e3 = h3.End(true, false, "");
                 var h4 = RigHis.Open(rd, 1, "hv", "M1", "PN4")!; var e4 = h4.End(true, true, "");
                 var h5 = RigHis.Open(rd, 1, "charge", "MT", "PN5")!; h5.Sample("WaitHv", 0, 0, 0, 40); h5.Sample("Running", 350, 5, 31, 30); var e5 = h5.End(true, false, "");
@@ -1282,7 +1285,7 @@ static int SelfTest(bool verbose = false)
                 CHK(e5.result == "Pass" && e6.result == "Fail" && e7.result == "Fail" && e7.reasons.Contains("nhiệt") && RigHis.ModelOf(rd, "PNB-001") == "M1" && RigHis.ModelOf(rd, "XXX") == "", "RigHis: xét nhiệt độ BMS + tự nhận model theo mã sản xuất");
                 var runs = new FileHisStore(Path.Combine(rd, "his")).ListRuns();
                 CHK(e1.result == "Pass" && e2.result == "Fail" && e2.reasons.Contains("BMS im") && e3.result == "Fail" && e4.result == "Stopped" && RigHis.Open(null, 1, "hv", "", "") == null
-                    && runs.Count == 7 && runs.All(r => r.Source == "live" && r.EndIso != "") && runs.Any(r => r.BarCode == "PN1" && r.Result == "Pass" && r.Flow == "rig-charge"), "RigHis: lần chạy hv/charge ghi vào Lịch sử console + xét tiêu chí model");
+                    && runs.Count == 8 && runs.All(r => r.Source == "live" && r.EndIso != "") && runs.Any(r => r.BarCode == "PN1" && r.Result == "Pass" && r.Flow == "rig-charge"), "RigHis: lần chạy hv/charge ghi vào Lịch sử console + xét tiêu chí model");
                 try { Directory.Delete(rd, true); } catch { }
             }
             CHK(RbConsole.Judge(jm, true, false, true, 30, 340, 350, 30).result == "Pass" && RbConsole.Judge(jm, true, false, true, 25, 340, 350, 30).result == "Fail"
