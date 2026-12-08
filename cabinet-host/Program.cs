@@ -2450,7 +2450,7 @@ if (a.Contains("--console"))
     string dir = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : Path.Combine(Path.GetTempPath(), "rb-console");
     bool needAuth = !a.Contains("--no-auth");
     string? liveIp = ArgVal(a, "--live");
-    var con = new RbConsole(dir, requireAuth: needAuth, live: liveIp != null);
+    var con = new RbConsole(dir, requireAuth: needAuth, live: liveIp != null) { RepoDir = ArgVal(a, "--repo") };
     // --live <ip>: chạy luôn màn theo dõi (giữ kết nối tới tủ, nhận lệnh nội bộ ở cổng --dash-port) trong cùng tiến trình
     if (liveIp != null) _ = Dashboard.Run(liveIp, IntArg(a, "--dash-port", 8080), IntArg(a, "--secs", 86400), false);
     Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · {(liveIp != null ? "TỦ THẬT " + liveIp + " (lệnh qua E-STOP)" : "MÔ PHỎNG (không điều khiển phần cứng)")}");

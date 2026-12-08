@@ -41,6 +41,8 @@ public sealed class RbConsole
 
     private readonly bool _live;
     private readonly HashSet<int> _recording = new();
+    /// <summary>Thư mục kho mã nguồn (git) để kiểm/cập nhật phiên bản; null = tắt tính năng. Đặt qua --repo.</summary>
+    public string? RepoDir;
 
     public RbConsole(string dir, bool requireAuth = false, bool live = false)
     {
@@ -327,7 +329,7 @@ public sealed class RbConsole
 
     /// <summary>Quyền tối thiểu của 1 route. Đọc = Viewer; chạy mô phỏng / lưu = Operator; người dùng + nhật ký = Admin.</summary>
     private static Role Need(string method, string path) =>
-        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path == "/api/wms" || path == "/api/backup" || path.StartsWith("/api/models"))) ? Role.Admin
+        path.StartsWith("/api/users") || path == "/api/audit" || (method != "GET" && (path == "/api/settings" || path == "/api/wms" || path == "/api/backup" || path == "/api/update" || path.StartsWith("/api/models"))) ? Role.Admin
         : method == "GET" || path is "/api/validate" or "/api/password" ? Role.Viewer
         : Role.Operator;
 
@@ -564,6 +566,8 @@ public sealed class RbConsole
             }
             if (method == "POST" && path == "/api/devices/probe") { _audit.Record(who, "device-probe"); lock (_probeGate) return (200, "application/json", Devices(probe: true)); }
             if (method == "GET" && path == "/api/status") return Json(SoftwareStatus.Items);
+            if (method == "GET" && path == "/api/version") return VersionInfo();
+            if (method == "POST" && path == "/api/update") return DoUpdate(who);
             if (method == "POST" && path == "/api/flow/delete")
             {
                 var name = new string((Q(query, "name") ?? "").Where(ch => char.IsLetterOrDigit(ch) || ch is '-' or '_').ToArray());
@@ -826,6 +830,48 @@ public sealed class RbConsole
 
     private readonly object _probeGate = new();
     private bool RigBusyNow() { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }
+
+    // ── Cập nhật phiên bản (git origin): báo có bản mới + cập nhật mã nguồn khi tủ rảnh. Không tự build/khởi động lại. ──
+    /// <summary>Chạy git trong RepoDir, trả (thành công, stdout+stderr). Không dùng shell, không chuỗi để tránh lỗi tách tham số.</summary>
+    private (bool ok, string output) Git(int timeoutMs, params string[] args)
+    {
+        try
+        {
+            var psi = new System.Diagnostics.ProcessStartInfo("git") { WorkingDirectory = RepoDir, RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+            foreach (var a in args) psi.ArgumentList.Add(a);
+            using var p = System.Diagnostics.Process.Start(psi); if (p == null) return (false, "không chạy được git");
+            string o = p.StandardOutput.ReadToEnd(), e = p.StandardError.ReadToEnd();
+            if (!p.WaitForExit(timeoutMs)) { try { p.Kill(true); } catch { } return (false, "git quá thời gian"); }
+            return (p.ExitCode == 0, (o + e).Trim());
+        }
+        catch (Exception ex) { return (false, ex.Message); }
+    }
+    private bool RunActive() { var prl = RigLive.Read(); bool busy = prl != null && !prl.Done; lock (_lock) busy |= _recording.Count > 0; return busy || CabinetLinkLock.HeldByOther(); }
+    private (int, string, string) VersionInfo()
+    {
+        string cur = Ver();
+        if (string.IsNullOrEmpty(RepoDir) || !Directory.Exists(Path.Combine(RepoDir, ".git"))) return Json(new { current = cur, repo = false });
+        Git(20000, "fetch", "--quiet");
+        string branch = Git(5000, "rev-parse", "--abbrev-ref", "HEAD").output.Trim();
+        string up = "origin/" + branch;
+        int behind = int.TryParse(Git(5000, "rev-list", "--count", "HEAD.." + up).output.Trim(), out var b) ? b : 0;
+        string localHead = Git(5000, "rev-parse", "--short", "HEAD").output.Trim();
+        string lh = Git(5000, "log", "-1", "--format=%h", up).output.Trim();
+        string ls = Git(5000, "log", "-1", "--format=%s", up).output.Trim();
+        string ld = Git(5000, "log", "-1", "--format=%cd", "--date=short", up).output.Trim();
+        bool clean = Git(5000, "status", "--porcelain").output.Trim() == "";
+        return Json(new { current = cur, repo = true, branch, behind, localHead, latestHash = lh, latestSubject = ls, latestDate = ld, clean, busy = RunActive() });
+    }
+    private (int, string, string) DoUpdate(string who)
+    {
+        if (string.IsNullOrEmpty(RepoDir) || !Directory.Exists(Path.Combine(RepoDir, ".git"))) return Err(400, "no_repo");
+        if (RunActive()) return Err(409, "busy_run");                                   // chỉ cập nhật khi không có lần chạy nào
+        if (Git(5000, "status", "--porcelain").output.Trim() != "") return Err(409, "repo_dirty");
+        Git(20000, "fetch", "--quiet");
+        var pull = Git(90000, "pull", "--ff-only");
+        _audit.Record(who, "update", pull.ok ? "git pull --ff-only OK" : "git pull LỖI");
+        return Json(new { ok = pull.ok, log = pull.output });
+    }
     /// <summary>Vòng tự kiểm: chỉ chạy khi cài đặt AutoProbe bật, console nối tủ thật và KHÔNG có lần chạy nào giữ tủ.</summary>
     private async Task AutoProbeLoop(CancellationToken ct)
     {
