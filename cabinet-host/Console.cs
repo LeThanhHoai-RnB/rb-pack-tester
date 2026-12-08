@@ -235,6 +235,23 @@ public sealed class RbConsole
         }
         return why.Count == 0 ? ("Pass", m == null ? "hoàn tất, không có tiêu chí model" : "đạt mọi tiêu chí của model") : ("Fail", string.Join("; ", why));
     }
+    /// <summary>Bảng tiêu chí nghiệm thu của model đối chiếu số đo (cùng ngưỡng với Judge). Rỗng khi model không đặt tiêu chí. skip = chưa đo được.</summary>
+    public static List<CritRow> Criteria(PackModel? m, bool socKnown, double socEnd, double vMin, double vMax, double tMax)
+    {
+        var rows = new List<CritRow>(); if (m == null) return rows;
+        var inv = CultureInfo.InvariantCulture; string F(double x) => x.ToString("0.#", inv);
+        if (m.SocEndMin is not null || m.SocEndMax is not null)
+        {
+            string lim = $"[{(m.SocEndMin is { } lo ? F(lo) : "−∞")}–{(m.SocEndMax is { } hi ? F(hi) : "+∞")}] %";
+            if (!socKnown) rows.Add(new CritRow { Key = "soc", Limit = lim, Measured = "", Status = "skip" });
+            else { bool ok = socEnd >= (m.SocEndMin ?? double.MinValue) && socEnd <= (m.SocEndMax ?? double.MaxValue); rows.Add(new CritRow { Key = "soc", Limit = lim, Measured = F(socEnd) + " %", Status = ok ? "pass" : "fail" }); }
+        }
+        bool vMeas = vMin <= vMax;
+        if (m.PackVMin is { } vl) rows.Add(new CritRow { Key = "vmin", Limit = "≥ " + F(vl) + " V", Measured = vMeas ? F(vMin) + " V" : "", Status = !vMeas ? "skip" : vMin >= vl ? "pass" : "fail" });
+        if (m.PackVMax is { } vh) rows.Add(new CritRow { Key = "vmax", Limit = "≤ " + F(vh) + " V", Measured = vMeas ? F(vMax) + " V" : "", Status = !vMeas ? "skip" : vMax <= vh ? "pass" : "fail" });
+        if (m.TempMax is { } th) { bool tMeas = tMax > double.MinValue; rows.Add(new CritRow { Key = "tmax", Limit = "≤ " + F(th) + " °C", Measured = tMeas ? F(tMax) + " °C" : "", Status = !tMeas ? "skip" : tMax <= th ? "pass" : "fail" }); }
+        return rows;
+    }
     private static readonly JsonSerializerOptions JW = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
     private string SetPath => Path.Combine(_dir, "settings.json");
     private string ModelsPath => Path.Combine(_dir, "models.json");
@@ -760,7 +777,12 @@ public sealed class RbConsole
         }
         object? kpi = recs.Count == 0 ? null : new { socFrom = recs[0].Soc, socTo = recs[^1].Soc, vMin = recs.Min(x => x.V), vMax = recs.Max(x => x.V),
             iMin = recs.Min(x => x.I), iMax = recs.Max(x => x.I), tMax = recs.Max(x => x.T), ah = recs[^1].CapacityAh };
-        return Json(new { run, count = recs.Count, points = pts, steps, kpi, anomalies, report = Report.Acceptance(run, pf, recs.Count), csv = p });
+        // Tiêu chí nghiệm thu của model đối chiếu số đo (dùng cùng ngưỡng với Judge)
+        var pmRun = LoadModels().FirstOrDefault(x => string.Equals(x.Name, run.Model, StringComparison.OrdinalIgnoreCase));
+        bool socKnown = recs.Any(r => r.Soc != 0);
+        var criteria = recs.Count == 0 ? new List<CritRow>()
+            : Criteria(pmRun, socKnown, recs[^1].Soc, recs.Min(x => x.V), recs.Max(x => x.V), recs.Max(x => x.T));
+        return Json(new { run, count = recs.Count, points = pts, steps, kpi, anomalies, criteria, report = Report.Acceptance(run, pf, recs.Count, criteria), csv = p });
     }
 
     // ── Thiết bị (CHỈ ĐỌC: thử kết nối TCP + truy vấn *IDN?; KHÔNG mở card DO, KHÔNG phát CAN) ────────────

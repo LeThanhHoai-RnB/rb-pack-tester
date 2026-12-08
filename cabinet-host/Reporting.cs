@@ -3,10 +3,19 @@ using System.Text;
 
 namespace RbCabinetHost;
 
-/// <summary>A5: sinh phiếu nghiệm thu (Markdown) cho 1 run + kết quả PASS/FAIL.</summary>
+/// <summary>Một dòng tiêu chí nghiệm thu: so số đo được với giới hạn của model. status: pass | fail | skip (chưa xét/chưa đo).</summary>
+public sealed class CritRow
+{
+    public string Key { get; set; } = "";       // soc | vmin | vmax | tmax — giao diện tự dịch nhãn theo khoá
+    public string Limit { get; set; } = "";      // chuỗi giới hạn, trung tính ngôn ngữ, vd "[29,5–31] %", "≥ 320 V"
+    public string Measured { get; set; } = "";   // số đo được, hoặc "" khi chưa đo
+    public string Status { get; set; } = "";     // pass | fail | skip
+}
+
+/// <summary>A5: sinh phiếu nghiệm thu (Markdown) cho 1 run + kết quả PASS/FAIL + bảng tiêu chí (nếu có).</summary>
 public static class Report
 {
-    public static string Acceptance(RunRecord run, PassFailResult pf, int sampleCount)
+    public static string Acceptance(RunRecord run, PassFailResult pf, int sampleCount, IReadOnlyList<CritRow>? criteria = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine($"# Phiếu nghiệm thu — {run.Model}");
@@ -15,6 +24,19 @@ public static class Report
         sb.AppendLine($"- Flow: {run.Flow} · Mẫu ghi: {sampleCount}");
         sb.AppendLine($"- **Kết quả: {(pf.Pass ? "✅ PASS" : "❌ FAIL")}**");
         sb.AppendLine($"- Chi tiết: {string.Join("; ", pf.Reasons)}");
+        if (criteria is { Count: > 0 })
+        {
+            sb.AppendLine();
+            sb.AppendLine("## Tiêu chí — số đo đối chiếu giới hạn");
+            sb.AppendLine("| Tiêu chí | Giới hạn | Đo được | Kết quả |");
+            sb.AppendLine("|---|---|---|---|");
+            foreach (var c in criteria)
+            {
+                string nm = c.Key switch { "soc" => "SOC cuối", "vmin" => "Áp thấp nhất", "vmax" => "Áp cao nhất", "tmax" => "Nhiệt cao nhất", _ => c.Key };
+                string st = c.Status switch { "pass" => "Đạt", "fail" => "Không đạt", _ => "Chưa xét" };
+                sb.AppendLine($"| {nm} | {c.Limit} | {(c.Measured == "" ? "—" : c.Measured)} | {st} |");
+            }
+        }
         return sb.ToString();
     }
 }
