@@ -151,3 +151,10 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - **Quyết định 08/12/2026 (anh Hoài):** rest-bus phát SAU bước cách điện là trình tự mặc định của `--rig-charge`. `--restbus-at-wake` trả về trình tự cũ (chỉ để đối chiếu). `--restbus-after-ins` còn được chấp nhận nhưng không cần nữa. Chưa thử ở nấc sạc/xả.
 
 - Quy trình thử 5 A (sạc → xả 60 s → nghỉ 30 s) với trình tự mặc định mới trên A9-1: Pass, tủ báo Complete, Stop 0x0302 rồi cắt có trình tự, 32 DO = 0; lịch sử `20261208-090929-588`. Cách điện đo thật 7062 kΩ trước khi phát rest-bus; Start ở t = 53,5 s; xả 0,085 Ah / 31 Wh; bước sạc bị bỏ qua ngay vì SOC BMS 28,5 % đã ≥ ngưỡng của quy trình thử (như hôm 07/12). DCIR ở bước 0 → −5 A: pack 320 mΩ, cell 2,40…3,00 mΩ (dòng nhỏ, độ tin cậy thấp).
+
+## 08/12/2026 — nội trở 30 A, nút Dừng, DBC offline, sạc bù
+
+- **Nội trở ở 30 A** (quy trình `dcir-30a`: xả 30 A → nghỉ → sạc 30 A → nghỉ, mỗi bước 30 s; lịch sử `20261208-091726-318`, Pass). R = ΔV/ΔI sau 10 s: lúc đặt dòng 300–306 mΩ (pack), cell 2,40…2,79 mΩ; lúc nhả dòng 233–237 mΩ, cell 1,83…2,10 mΩ. Sạc 0,250 Ah / xả 0,252 Ah.
+- **Nút "Dừng lần chạy" trên console** thử trên pack thật khi đang xả 5 A (lịch sử `20261208-092038-976`): RB gửi Stop 0x0302, dòng BMS về dưới 1 A sau 79 ms, giữ HV 532 ms rồi hạ yêu cầu HV, cắt có trình tự, 32 DO = 0; kết quả ghi "Stopped — người vận hành dừng".
+- **Quyết định 08/12/2026 (anh Hoài):** cảnh báo DC bit 58 (DBC offline) của tủ không làm RB dừng theo mặc định (RB tự đọc BMS qua CANET); `--stop-on-dbc-offline` để dừng như trước. `--allow-dbc-offline` không còn cần. Mọi cảnh báo khác của tủ vẫn dừng.
+- **Cân đối Ah của pack master** (từ log 07–08/12; các lần trước khi có telemetry tính theo dòng × thời gian trong log): sạc ≈ 3,84 Ah, xả ≈ 6,60 Ah -> thiếu ≈ 2,76 Ah so với lúc bắt đầu thử (sai số ước ±0,1 Ah). SOC BMS lúc bắt đầu thử 23,5 %, hiện báo 28,4 % (SOC BMS gần như không giảm khi xả).
