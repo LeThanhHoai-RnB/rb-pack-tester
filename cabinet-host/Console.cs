@@ -64,7 +64,9 @@ public sealed class RbConsole
         // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
         public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600;
         /// <summary>Kết nối WMS (hợp đồng e09) khai trên giao diện; null = dùng tham số dòng lệnh (--wms-port/--wms-bind/--bin-map) nếu có.</summary>
-        public WmsCfg? Wms { get; set; } }
+        public WmsCfg? Wms { get; set; }
+        /// <summary>Tự kiểm kết nối thiết bị mỗi 30 s khi tủ rảnh (chỉ thử TCP/cổng COM, không gửi lệnh nào). Mặc định tắt.</summary>
+        public bool AutoProbe { get; set; } }
     public sealed class WmsCfg { public bool Enabled { get; set; } public string Bind { get; set; } = "localhost"; public int Port { get; set; } = 8090; public string Key { get; set; } = "";
         public Dictionary<string, int> BinMap { get; set; } = new(StringComparer.OrdinalIgnoreCase); }
     private readonly object _wmsGate = new(); private WmsApi? _wms; private CancellationTokenSource? _wmsCts; private WmsCfg? _wmsArgs; private string _wmsState = "off";
@@ -129,6 +131,7 @@ public sealed class RbConsole
         WmsApply();
         return Json(new { ok = true });
     }
+    private sealed class AutoReq { public bool On { get; set; } }
     private sealed class WmsSave { public bool Enabled { get; set; } public string Bind { get; set; } = ""; public int Port { get; set; } = 8090; public string? Key { get; set; } public Dictionary<string, int>? BinMap { get; set; } }
     /// <summary>Khởi động chuỗi chạy có pack ở tiến trình riêng (mặc định: chính file chạy này với --rig-charge). Selftest thay bằng hàm giả.</summary>
     public Func<List<string>, string, Action<int>?, (bool ok, string msg)>? PackLauncher;
@@ -167,6 +170,7 @@ public sealed class RbConsole
         if (!st.PackRunChannels.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries).Contains(ch.ToString())) return (false, "pack_channel", "", "", "");
         if ((PackBusy ?? (() => { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return (false, "rig_busy", "", "", "");
         lock (_lock) if (_recording.Contains(ch)) return (false, "channel_busy", "", "", "");
+        lock (_probeGate) { }   // chờ lượt kiểm thiết bị đang dở (nếu có) xong rồi mới khởi động chuỗi có pack
         string id; try { id = _his.StartRun(new RunRecord { Model = pm.Name, Flow = "rig-charge", Channel = ch, BarCode = bc, Source = "live" }); } catch (Exception e) { return (false, "", "", "", "không tạo được lần chạy trong Lịch sử: " + e.Message); }
         var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--his-id", id, "--can-log",
             "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
@@ -435,7 +439,7 @@ public sealed class RbConsole
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
                 var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval };
-                { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; clean.Wms = cur.Wms; }   // phần chạy có pack chỉ sửa trong file của trạm
+                { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; clean.Wms = cur.Wms; clean.AutoProbe = cur.AutoProbe; }   // phần chạy có pack chỉ sửa trong file của trạm
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });
@@ -534,7 +538,14 @@ public sealed class RbConsole
                 return _his.GetRun(id) != null && File.Exists(p) ? (200, "text/csv; charset=utf-8", File.ReadAllText(p)) : Err(404, "no_run");
             }
             if (method == "GET" && path == "/api/devices") return (200, "application/json", Devices(probe: false));
-            if (method == "POST" && path == "/api/devices/probe") { _audit.Record(who, "device-probe"); return (200, "application/json", Devices(probe: true)); }
+            if (path == "/api/devices/auto")
+            {
+                if (method == "GET") return Json(new { on = LoadSettings().AutoProbe, live = _live, busy = _live && RigBusyNow() });
+                var aq = JsonSerializer.Deserialize<AutoReq>(reqBody, J) ?? new(); var cs = LoadSettings(); cs.AutoProbe = aq.On;
+                lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(cs, JW));
+                _audit.Record(who, "device-auto", aq.On ? "bật" : "tắt"); return Json(new { on = aq.On });
+            }
+            if (method == "POST" && path == "/api/devices/probe") { _audit.Record(who, "device-probe"); lock (_probeGate) return (200, "application/json", Devices(probe: true)); }
             if (method == "GET" && path == "/api/status") return Json(SoftwareStatus.Items);
             if (method == "POST" && path == "/api/flow/delete")
             {
@@ -765,7 +776,24 @@ public sealed class RbConsole
         ("PCI-1734", "DO ×32", "do", "none"),
     };
 
-    private string Devices(bool probe)
+    private readonly object _probeGate = new();
+    private bool RigBusyNow() { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }
+    /// <summary>Vòng tự kiểm: chỉ chạy khi cài đặt AutoProbe bật, console nối tủ thật và KHÔNG có lần chạy nào giữ tủ.</summary>
+    private async Task AutoProbeLoop(CancellationToken ct)
+    {
+        while (!ct.IsCancellationRequested)
+        {
+            try { await Task.Delay(30000, ct); } catch { return; }
+            try
+            {
+                if (!_live || !LoadSettings().AutoProbe || RigBusyNow()) continue;
+                lock (_probeGate) { if (!RigBusyNow()) Devices(probe: true, auto: true); }
+                Dashboard.CabinetInfoJson(refresh: true);
+            } catch { }
+        }
+    }
+
+    private string Devices(bool probe, bool auto = false)
     {
         lock (_lock) if (!probe || (_devCache != "" && Environment.TickCount64 - _devCacheAt < 5000))
             return _devCache != "" ? _devCache : JsonSerializer.Serialize(new { at = "", devices = DevList.Select(d => new Dev(d.name, d.addr, d.rk, false, d.check == "none" ? "do_skip" : "unchecked", "", "none")) });
@@ -774,6 +802,7 @@ public sealed class RbConsole
         static string Idn(string ip)
         { try { using var v = new VictorScpi(ip, 8010); return v.Connect(1200) ? v.Idn().Trim() : ""; } catch { return ""; } }
         static (bool, string, string) Canet(string ip) { bool a = Tcp(ip, 4001), b = Tcp(ip, 4003, 3000); return (a && b, "ports", $"4001 {(a ? "OK" : "✘")} · 4003 {(b ? "OK" : "✘")}"); }
+        static (bool, string, string) VictorTcp(string ip) { bool a = Tcp(ip, 8010); return (a, a ? "tcp_ok" : "tcp_fail", "8010"); }
         static (bool, string, string) Victor(string ip) { var s = Idn(ip); bool any = s != ""; s = new string(s.Where(ch => ch >= 0x20 && ch < 0x7F).ToArray()).Trim(); return (any, !any ? "noidn" : "idn", s == "" ? "?" : s); }   // bỏ byte không in được (Victor B trả rác trước "cmd err", đo 08/12/2026)
 #if RB_SERIAL
         string[] ports; try { ports = System.IO.Ports.SerialPort.GetPortNames(); } catch { ports = Array.Empty<string>(); }
@@ -783,8 +812,10 @@ public sealed class RbConsole
 #endif
         var jobs = new Func<(bool ok, string nk, string arg)>[]
         {
-            () => Canet("10.227.234.5"), () => Canet("10.227.234.6"), () => Victor("10.227.234.3"), () => Victor("10.227.234.4"),
-            () => { bool a = Tcp("192.168.1.20", 10001); return (a, a ? "cab_ok" : "cab_fail", ""); },
+            () => Canet("10.227.234.5"), () => Canet("10.227.234.6"),
+            // tự kiểm: Victor chỉ thử TCP (không gửi *IDN?), tủ lấy theo kết nối console đang giữ (không mở thêm kết nối)
+            () => auto ? VictorTcp("10.227.234.3") : Victor("10.227.234.3"), () => auto ? VictorTcp("10.227.234.4") : Victor("10.227.234.4"),
+            () => { bool a = auto ? Dashboard.CabinetConnected : Tcp("192.168.1.20", 10001); return (a, a ? "cab_ok" : "cab_fail", ""); },
             () => Com("COM5", "com_estop"), () => Com("COM6", "com_ok"),
             () => (false, "do_skip", ""),
         };
@@ -793,7 +824,7 @@ public sealed class RbConsole
             var d = DevList[k]; var (ok, nk, arg) = f();
             return new Dev(d.name, d.addr, d.rk, ok, nk, arg, nk is "no_serial" or "do_skip" ? "none" : d.check);
         }).ToList();
-        var json = JsonSerializer.Serialize(new { at = DateTime.Now.ToString("HH:mm:ss"), devices = res });
+        var json = JsonSerializer.Serialize(new { at = DateTime.Now.ToString("HH:mm:ss"), auto, devices = res });
         lock (_lock) { _devCache = json; _devCacheAt = Environment.TickCount64; }
         return json;
     }
@@ -806,6 +837,7 @@ public sealed class RbConsole
     {
         using var http = new HttpListener(); http.Prefixes.Add($"http://localhost:{port}/");
         try { http.Start(); } catch (Exception e) { Console.WriteLine($"  Console lỗi mở cổng {port} ({e.Message})."); return; }
+        _ = AutoProbeLoop(ct);
         ct.Register(() => { try { http.Stop(); } catch { } });
         while (!ct.IsCancellationRequested)
         {

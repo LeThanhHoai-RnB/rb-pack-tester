@@ -307,6 +307,8 @@ public static class Dashboard
 
     // ── Cho console thống nhất chạy cùng tiến trình (--console --live): cùng một kết nối tới tủ, cùng đường lệnh có E-STOP ──
     public static bool LiveOn => _ip.Length > 0;
+    /// <summary>Console đang giữ kết nối lệnh tới tủ và còn nhận realtime.</summary>
+    public static bool CabinetConnected { get { lock (Lock) return S.Connected; } }
     public static string LiveStateJson() { lock (Lock) { ApplyRig(); return JsonSerializer.Serialize(S); } }
     /// <summary>Đang có lần chạy hv/charge bằng dòng lệnh: console không nối tủ, nên ô kênh lấy số đo tủ do lần chạy đó đọc.</summary>
     private static void ApplyRig()
