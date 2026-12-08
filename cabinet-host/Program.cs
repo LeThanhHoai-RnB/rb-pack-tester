@@ -900,7 +900,9 @@ static int SelfTest(bool verbose = false)
             CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 0) == StartPhase.Error, "OCV: OcvSettleMs = 0 -> xét ngay như cũ");
             {   // --ins-req: xung yêu cầu trên một khung rest-bus (ID/bit do người chạy cấp)
                 var ir = RigCharge.ParseInsReq(new[] { "--ins-req", "217:1:40:15" })!.Value;
-                CHK(ir.id == 0x217 && ir.idx == 1 && ir.mask == 0x40 && ir.ms == 15000, "--ins-req: đọc đúng ID:BYTE:MASK:GIÂY");
+                CHK(ir.id == 0x217 && ir.idx == 1 && ir.mask == 0x40 && ir.ms == 15000 && ir.delay == 0, "--ins-req: đọc đúng ID:BYTE:MASK:GIÂY");
+                var ir5 = RigCharge.ParseInsReq(new[] { "--ins-req", "217:1:40:40:15" })!.Value; var c1 = new byte[] { 0, 0x43, 0, 0, 0, 0, 0, 0 }; var c2 = new byte[] { 0, 0x03, 0, 0, 0, 0, 0, 0 }; var c3 = new byte[] { 0, 0x43, 0, 0, 0, 0, 0, 0 };
+                CHK(ir5.delay == 40000 && ir5.ms == 15000 && !RigCharge.ApplyInsReq(ir5, c1, 39999) && c1[1] == 0x03 && RigCharge.ApplyInsReq(ir5, c2, 40000) && c2[1] == 0x43 && !RigCharge.ApplyInsReq(ir5, c3, 55000) && c3[1] == 0x03, "--ins-req 5 ô: xoá bit trong thời gian trễ, bật đủ số giây, rồi xoá");
                 var b1 = new byte[] { 0, 0x03, 0, 0, 0, 0, 0, 0 }; bool on1 = RigCharge.ApplyInsReq(ir, b1, 14999);
                 var b2 = new byte[] { 0, 0x43, 0, 0, 0, 0, 0, 0 }; bool on2 = RigCharge.ApplyInsReq(ir, b2, 15000);
                 CHK(on1 && b1[1] == 0x43 && !on2 && b2[1] == 0x03, "--ins-req: trong xung bật bit, hết xung xoá bit, không đụng bit khác");

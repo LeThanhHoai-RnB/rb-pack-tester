@@ -525,21 +525,22 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
-    /// <summary>--ins-req ID:BYTE:MASK:GIÂY (hex:thập phân:hex:giây) — xung yêu cầu trên một khung rest-bus: bật các bit MASK ở byte BYTE trong GIÂY giây đầu
+    /// <summary>--ins-req ID:BYTE:MASK:GIÂY (hex:thập phân:hex:giây) — xung yêu cầu trên một khung rest-bus: bật các bit MASK ở byte BYTE trong GIÂY giây (dạng 5 ô ID:BYTE:MASK:TRỄ:GIÂY: xoá bit trong TRỄ giây đầu rồi mới bật)
     /// kể từ lúc rest-bus chạy, sau đó xoá. Không có tuỳ chọn = phát đúng như hồ sơ. ID/bit do người chạy cấp, không nằm trong mã.</summary>
-    private static (uint id, int idx, byte mask, long ms)? _insReq;
-    public static (uint id, int idx, byte mask, long ms)? ParseInsReq(string[] a)
+    private static (uint id, int idx, byte mask, long ms, long delay)? _insReq;
+    public static (uint id, int idx, byte mask, long ms, long delay)? ParseInsReq(string[] a)
     {
         int i = Array.IndexOf(a, "--ins-req"); if (i < 0 || i + 1 >= a.Length) return null;
-        var t = a[i + 1].Split(':'); if (t.Length != 4) throw new ArgumentException("--ins-req cần dạng ID:BYTE:MASK:GIÂY, ví dụ 217:1:40:15");
-        uint id = Convert.ToUInt32(t[0], 16); int idx = int.Parse(t[1]); byte mask = Convert.ToByte(t[2], 16); double secs = double.Parse(t[3], System.Globalization.CultureInfo.InvariantCulture);
+        var t = a[i + 1].Split(':'); if (t.Length is not (4 or 5)) throw new ArgumentException("--ins-req cần dạng ID:BYTE:MASK:GIÂY hoặc ID:BYTE:MASK:TRỄ:GIÂY, ví dụ 217:1:40:15");
+        double delay = t.Length == 5 ? double.Parse(t[3], System.Globalization.CultureInfo.InvariantCulture) : 0; if (delay < 0 || delay > 600) throw new ArgumentException("--ins-req: TRỄ 0..600 s");
+        uint id = Convert.ToUInt32(t[0], 16); int idx = int.Parse(t[1]); byte mask = Convert.ToByte(t[2], 16); double secs = double.Parse(t[^1], System.Globalization.CultureInfo.InvariantCulture);
         if (idx < 1 || idx > 7 || mask == 0 || secs <= 0 || secs > 120) throw new ArgumentException("--ins-req: BYTE 1..7, MASK khác 0, GIÂY 0..120");
-        return (id, idx, mask, (long)(secs * 1000));
+        return (id, idx, mask, (long)(secs * 1000), (long)(delay * 1000));
     }
     /// <summary>Áp xung yêu cầu lên dữ liệu khung: trong thời gian xung bật bit, hết xung xoá bit. Trả true nếu đang bật.</summary>
-    public static bool ApplyInsReq((uint id, int idx, byte mask, long ms) r, byte[] d, long sinceMs)
+    public static bool ApplyInsReq((uint id, int idx, byte mask, long ms, long delay) r, byte[] d, long sinceMs)
     {
-        if (r.idx >= d.Length) return false; bool on = sinceMs < r.ms;
+        if (r.idx >= d.Length) return false; bool on = sinceMs >= r.delay && sinceMs < r.delay + r.ms;
         d[r.idx] = on ? (byte)(d[r.idx] | r.mask) : (byte)(d[r.idx] & ~r.mask); return on;
     }
     private static double _maxAh; private static int _cellCount; public static string StopReqPath => Path.Combine(Path.GetTempPath(), "rb-rig-stop.req");
@@ -807,7 +808,7 @@ public static class RigCharge
                 if (hvHeld) { hvHeld = false; Console.WriteLine($"  [dừng] giữ HV {Now() - stopAt} ms sau Stop (dòng BMS {fb.PackCur:F1} A) rồi mới hạ yêu cầu HV"); }
                 return false;
             }
-            long insReqT0 = -1; bool insReqOn = false;
+            long insReqT0 = -1; bool? insReqOn = null;
             for (int k = 0; k < prof.Frames.Count; k++)
             {
                 var f = prof.Frames[k]; byte rc = 0;

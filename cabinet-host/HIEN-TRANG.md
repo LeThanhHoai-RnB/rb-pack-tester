@@ -133,3 +133,11 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Mọi tín hiệu BMS phát (trừ bộ đếm/checksum/ô dự trữ và ô giá trị của khung đánh số) được giải mã theo DBC nạp lúc chạy, ghi `bms.csv` trong thư mục lần chạy (dòng 2 là đơn vị), tải được từ console.
 - Trang lần chạy có bảng "Toàn bộ tín hiệu BMS": giá trị mới nhất, min, max, số lần đổi; bấm dòng in đậm để vẽ đồ thị. Kiểm bằng phát lại phiên OP1: 150 tín hiệu, 45 tín hiệu có đổi.
 - Chưa chạy trên pack thật với bản này.
+
+## 08/12/2026 — vì sao BMS không đo cách điện trong lần chạy RB
+
+- Thử `--ins-req 217:1:40:15` (bit bật 15 s rồi tắt) trên A9-1: Pass, dừng an toàn, cách điện vẫn 3999 kΩ. Lịch sử `20261208-083031-589`. Giả thuyết "bit = yêu cầu đo" bị loại.
+- DBC: `BMS_VCU_Insulation_Mon_Sts` 1 = OFF, 0 = ON ("Feedback for the Insulation Monitoring signal"). Ở cả ba lần chạy RB, bit này về OFF khoảng 1,4 s sau khi BMS thức và giữ OFF -> BMS **không đo**, 3999 kΩ không phải số đo.
+- Log từng bước của Haosen (MongoDB, phiên OP1 13/08, chỉ đọc) + khung 0x305 cùng phiên: BMS+ đóng 0,02 s, KL15 1,52 s, chờ 10 s, **chưa phát rest-bus**; BMS tự đo (ON), số thật lúc ~13 s và ~24 s; Haosen đọc cách điện lúc 21,55 s (15916 kΩ); **sau đó** mới phát rest-bus kèm "Control_0x217_On" 15 s; BMS báo Mon_Sts = OFF 5,4 s sau khi rest-bus bắt đầu và giữ OFF suốt phiên.
+- Kết luận (đo được): Haosen đọc cách điện TRƯỚC khi phát rest-bus. RB phát rest-bus (có bit 0x40 của 0x217) ngay từ đầu nên BMS tắt đo trước khi kịp đo. SUY LUẬN chưa kiểm: chính bit 0x40 của 0x217 là lệnh tắt đo (có thể là khung khác trong rest-bus).
+- Đã thêm dạng `--ins-req ID:BYTE:MASK:TRỄ:GIÂY` (xoá bit trong TRỄ giây đầu rồi mới bật) để kiểm suy luận trên; có selftest. **Chưa chạy trên pack** — chờ duyệt.
