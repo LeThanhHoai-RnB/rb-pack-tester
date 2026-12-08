@@ -59,7 +59,69 @@ public sealed class RbConsole
     public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
     /// <summary>Thông tin một bên (khách hàng / nhà cung cấp) — in ở đầu báo cáo. Người dùng tự điền, không có giá trị mặc định.</summary>
     public sealed class Party { public string Name { get; set; } = ""; public string Address { get; set; } = ""; public string Phone { get; set; } = ""; public string Email { get; set; } = ""; public string Website { get; set; } = ""; public string Contact { get; set; } = ""; }
-    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true; }
+    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true;
+        // Chạy có pack (sạc/xả) từ nút Start: CHỈ model có tên trong PackRun mới được chạy; giá trị = tham số riêng của model cho chuỗi --rig-charge
+        // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
+        public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600; }
+    /// <summary>Khởi động chuỗi chạy có pack ở tiến trình riêng (mặc định: chính file chạy này với --rig-charge). Selftest thay bằng hàm giả.</summary>
+    public Func<List<string>, string, (bool ok, string msg)>? PackLauncher;
+    /// <summary>Đang có lần chạy có pack khác? Mặc định xem file trạng thái + khoá kết nối tủ; selftest thay bằng hàm giả.</summary>
+    public Func<bool>? PackBusy;
+    public PackModel? FindModel(string name) => LoadModels().FirstOrDefault(m => string.Equals(m.Name, name, StringComparison.OrdinalIgnoreCase));
+    public static List<string> SplitArgs(string s)
+    {
+        var o = new List<string>(); var sb = new System.Text.StringBuilder(); bool q = false, any = false;
+        foreach (char ch in s ?? "") { if (ch == '"') { q = !q; any = true; } else if (char.IsWhiteSpace(ch) && !q) { if (sb.Length > 0 || any) o.Add(sb.ToString()); sb.Clear(); any = false; } else sb.Append(ch); }
+        if (sb.Length > 0 || any) o.Add(sb.ToString()); return o;
+    }
+    /// <summary>Start với quy trình có sạc/xả: chạy CHUỖI CÓ PACK (crash-PWM, BMS, cách điện, HV, OCV, giám sát BMS) ở tiến trình riêng, không gửi thẳng xuống tủ.
+    /// Trả null nếu quy trình chỉ gồm bước nghỉ (đi đường cũ).</summary>
+    public (int status, string ctype, string body)? PackStart(int ch, string fname, string fpath, PackModel? pm, string bc, bool pauseAfter, string who)
+    {
+        string? notRest; try { notRest = RigCharge.RestOnlyProblem(TestFlow.Load(fpath)); } catch (Exception e) { return Err(400, "bad_flow: " + e.Message); }
+        if (notRest != null)
+        {
+            var st = LoadSettings();
+            if (pm == null) return Err(409, "pack_need_model");
+            if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
+            if (ApprovalState(pm) != "approved") return Err(409, "not_approved");          // chạy có pack: luôn cần model đã duyệt, không phụ thuộc cài đặt
+            if (bc == "") return Err(400, "need_barcode");
+            if (!st.PackRun.TryGetValue(pm.Name, out var extra)) return Err(409, "pack_not_configured");
+            if (!st.PackRunChannels.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries).Contains(ch.ToString())) return Err(409, "pack_channel");
+            if (pauseAfter) return Err(400, "pack_no_pause");
+            if ((PackBusy ?? (() => { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return Err(409, "rig_busy");
+            lock (_lock) if (_recording.Contains(ch)) return Err(409, "channel_busy");
+            var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--can-log",
+                "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
+            args.AddRange(SplitArgs(extra)); args.Add("--go");
+            string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
+            var res = (PackLauncher ?? SpawnPackRun)(args, plog);
+            _audit.Record(who, "pack-start", $"kênh {ch} · {fname} · {pm.Name} · {bc} · {(res.ok ? "đã khởi động" : "LỖI " + res.msg)}");
+            return res.ok
+                ? Json(new { ok = true, pack = true, log = $"Đã khởi động lần chạy CÓ PACK trên kênh {ch} ({res.msg}).\nModel {pm.Name} · quy trình {fname} · mã {bc}\nTheo dõi và dừng ở ô \"Lần chạy\" trên trang Tổng quan. Log: {plog}" })
+                : Json(new { ok = false, pack = true, log = "KHÔNG khởi động được lần chạy có pack: " + res.msg });
+        }
+        return null;
+    }
+    private static (bool ok, string msg) SpawnPackRun(List<string> args, string logPath)
+    {
+        try
+        {
+            string exe = Path.Combine(AppContext.BaseDirectory, "rb-cabinet-host.exe"), dll = Path.Combine(AppContext.BaseDirectory, "rb-cabinet-host.dll");
+            var psi = new System.Diagnostics.ProcessStartInfo { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true, WorkingDirectory = AppContext.BaseDirectory };
+            if (File.Exists(exe)) psi.FileName = exe; else { psi.FileName = "dotnet"; psi.ArgumentList.Add(dll); }
+            foreach (var a in args) psi.ArgumentList.Add(a);
+            Directory.CreateDirectory(Path.GetDirectoryName(logPath)!);
+            var p = System.Diagnostics.Process.Start(psi); if (p == null) return (false, "không khởi động được tiến trình");
+            var w = new StreamWriter(logPath, false, new System.Text.UTF8Encoding(false)) { AutoFlush = true }; object wl = new();
+            void Line(string? l) { if (l != null) lock (wl) try { w.WriteLine(l); } catch { } }
+            p.OutputDataReceived += (_, e) => Line(e.Data); p.ErrorDataReceived += (_, e) => Line(e.Data); p.EnableRaisingEvents = true;
+            p.Exited += (_, _) => { try { p.WaitForExit(2000); } catch { } lock (wl) try { w.WriteLine($"[console] tiến trình kết thúc, mã thoát {p.ExitCode}"); w.Dispose(); } catch { } };
+            p.BeginOutputReadLine(); p.BeginErrorReadLine();
+            return (true, $"pid {p.Id}");
+        }
+        catch (Exception e) { return (false, e.Message); }
+    }
     /// <summary>Một model pack: mẫu mã sản xuất (khớp đúng hoặc tiền tố kết thúc '*') + quy trình test gắn với model.</summary>
     public sealed class PackModel
     {
@@ -282,6 +344,7 @@ public sealed class RbConsole
                         fpath = Path.Combine(_dir, "flows", fname + ".json");
                         if (!File.Exists(fpath)) return Err(404, "no_flow");
                     }
+                    if (r.Op == "start" && fpath != null && PackStart(r.Channel, fname, fpath, livePm, bc, r.PauseAfter, who) is { } packRes) return packRes;
                     string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath, r.PauseAfter);
                     bool ok = log.Contains("KẾT QUẢ: OK");
                     _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")}{(fpath != null ? " · " + fname : "")}{(r.Op == "start" && model != "" ? " · " + model : "")}{(r.Op == "start" && bc != "" ? " · " + bc : "")} · {(ok ? "OK" : "LỖI")}");
@@ -296,6 +359,7 @@ public sealed class RbConsole
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
                 var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval };
+                { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; }   // phần chạy có pack chỉ sửa trong file của trạm
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });

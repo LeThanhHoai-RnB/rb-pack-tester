@@ -1258,6 +1258,29 @@ static int SelfTest(bool verbose = false)
         CHK(rbCon.Handle("GET", "/api/report", "?barcode=khong-co-ma-nay", "").body.Contains("\"runs\":[]") && rbCon.Handle("GET", "/api/report", "", "").status == 400, "Console: báo cáo theo mã sản xuất (rỗng / thiếu mã)");
         CHK(rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"none\"") && rbCon.Handle("POST", "/api/models/approve", "?name=M-A", "").status == 200
             && rbCon.Handle("GET", "/api/models", null, "").body.Contains("\"Approval\":\"approved\""), "Console: duyệt quy trình của model");
+        {   // Start với quy trình có sạc/xả trên console -> chuỗi có pack ở tiến trình riêng
+            rbCon.Handle("POST", "/api/flow", "?name=c1", "{\"name\":\"c1\",\"steps\":[{\"name\":\"C\",\"mode\":\"CC\",\"current\":5,\"cutoffs\":[{\"type\":\"Time\",\"cmp\":\"Ge\",\"value\":10,\"action\":\"Stop\"}]}]}");
+            rbCon.Handle("POST", "/api/models", null, "{\"name\":\"M-C\",\"pnPattern\":\"PNC*\",\"flow\":\"c1\"}");
+            string pk_c1 = Path.Combine(cdir, "flows", "c1.json"), pk_t1 = Path.Combine(cdir, "flows", "t1.json"); List<string>? pk_got = null; bool pk_busy = false;
+            rbCon.PackLauncher = (ar, lg) => { pk_got = ar; return (true, "giả"); }; rbCon.PackBusy = () => pk_busy;
+            int pk_St(RbConsole.PackModel? m, string fl, string fp, string bc, int ch = 1, bool pause = false) => rbCon.PackStart(ch, fl, fp, m, bc, pause, "st")?.status ?? -1;
+            string pk_Bd(RbConsole.PackModel? m, string bc) => rbCon.PackStart(1, "c1", pk_c1, m, bc, false, "st")?.body ?? "";
+            CHK(rbCon.PackStart(1, "t1", pk_t1, rbCon.FindModel("M-A"), "PN1-1", false, "st") == null, "Start có pack: quy trình chỉ có bước nghỉ -> đi đường cũ");
+            CHK(pk_Bd(null, "X").Contains("pack_need_model") && pk_Bd(rbCon.FindModel("M-C"), "PNC-1").Contains("not_approved") && pk_got == null, "Start có pack: thiếu model / model chưa duyệt -> từ chối");
+            rbCon.Handle("POST", "/api/models/approve", "?name=M-C", "");
+            CHK(pk_Bd(rbCon.FindModel("M-C"), "").Contains("need_barcode") && pk_Bd(rbCon.FindModel("M-C"), "PNC-1").Contains("pack_not_configured") && pk_got == null, "Start có pack: thiếu mã sản xuất / model chưa cấu hình chạy có pack -> từ chối");
+            var pk_sj = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(Path.Combine(cdir, "settings.json")))!.AsObject();
+            pk_sj["PackRun"] = new System.Text.Json.Nodes.JsonObject { ["M-C"] = "--cells 112 --profile \"C:/a b/p.json\"" }; File.WriteAllText(Path.Combine(cdir, "settings.json"), pk_sj.ToJsonString());
+            CHK(pk_Bd(rbCon.FindModel("M-C"), "PNC-1").Contains("pack_not_configured") == false && pk_got == null == false, "Start có pack: đủ điều kiện -> khởi động");
+            CHK(pk_got != null && pk_got.SequenceEqual(new[] { "--rig-charge", "1", "--stage", "charge", "--flow", pk_c1, "--model", "M-C", "--barcode", "PNC-1", "--his", cdir, "--can-log", "--max-secs", "3600", "--cells", "112", "--profile", "C:/a b/p.json", "--go" }),
+                "Start có pack: tham số chuỗi --rig-charge đúng (tham số riêng của model, đường dẫn có khoảng trắng, --go ở cuối)");
+            pk_got = null; pk_busy = true; bool pk_bz = pk_Bd(rbCon.FindModel("M-C"), "PNC-1").Contains("rig_busy"); pk_busy = false;
+            CHK(pk_bz && pk_St(rbCon.FindModel("M-C"), "c1", pk_c1, "PNC-1", ch: 2) == 409 && pk_St(rbCon.FindModel("M-C"), "c1", pk_c1, "PNC-1", pause: true) == 400 && pk_St(rbCon.FindModel("M-A"), "c1", pk_c1, "PN1-1") == 409 && pk_got == null,
+                "Start có pack: đang có lần chạy khác / kênh chưa cho phép / tạm dừng sau Start / sai quy trình của model -> từ chối");
+            rbCon.Handle("POST", "/api/settings", null, "{\"Station\":\"ST-2\"}");
+            CHK(File.ReadAllText(Path.Combine(cdir, "settings.json")).Contains("PackRun") && pk_Bd(rbCon.FindModel("M-C"), "PNC-1").Contains("\"ok\":true"), "Start có pack: lưu Cài đặt từ giao diện không làm mất cấu hình chạy có pack");
+            rbCon.PackLauncher = null; rbCon.PackBusy = null;
+        }
         {
             var jm = new RbConsole.PackModel { SocEndMin = 28, SocEndMax = 33, PackVMax = 400, TempMax = 45 };
             {   // job WMS -> console: không ở chế độ tủ thật thì từ chối, không ghi lần chạy
