@@ -149,3 +149,5 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Việc cần quyết: có lấy `--restbus-after-ins` làm trình tự mặc định hay không (hiện vẫn mặc định TẮT).
 
 - **Quyết định 08/12/2026 (anh Hoài):** rest-bus phát SAU bước cách điện là trình tự mặc định của `--rig-charge`. `--restbus-at-wake` trả về trình tự cũ (chỉ để đối chiếu). `--restbus-after-ins` còn được chấp nhận nhưng không cần nữa. Chưa thử ở nấc sạc/xả.
+
+- Quy trình thử 5 A (sạc → xả 60 s → nghỉ 30 s) với trình tự mặc định mới trên A9-1: Pass, tủ báo Complete, Stop 0x0302 rồi cắt có trình tự, 32 DO = 0; lịch sử `20261208-090929-588`. Cách điện đo thật 7062 kΩ trước khi phát rest-bus; Start ở t = 53,5 s; xả 0,085 Ah / 31 Wh; bước sạc bị bỏ qua ngay vì SOC BMS 28,5 % đã ≥ ngưỡng của quy trình thử (như hôm 07/12). DCIR ở bước 0 → −5 A: pack 320 mΩ, cell 2,40…3,00 mΩ (dòng nhỏ, độ tin cậy thấp).
