@@ -235,7 +235,9 @@ const liveBanner=s=>`<div class=banner style="background:#10261b;border-color:#1
 const rigTele=(r,en,f)=>{const c=(r.Cells||[]).filter(v=>v!=null),tp=(r.Temps||[]).filter(v=>v!=null),T=r.Tele||{},mv=c.length&&c.reduce((a,b)=>a+b,0)/c.length>100,u=mv?' mV':' V',d=mv?0:3;
  return (c.length?`<span>${en?'Cells':'Cell'} ${c.length}: ${Math.min(...c).toFixed(d)} … ${Math.max(...c).toFixed(d)}${u} · Δ ${(Math.max(...c)-Math.min(...c)).toFixed(d)}${u}</span>`:'')+(tp.length?`<span>${en?'Probes':'Đầu dò nhiệt'} ${tp.length}: ${Math.min(...tp).toFixed(0)} … ${Math.max(...tp).toFixed(0)} °C</span>`:'')
   +(T.AhChg!=null?`<span>Ah ${en?'in':'sạc'} ${f(T.AhChg,'',3)} · ${en?'out':'xả'} ${f(T.AhDis,'',3)}${T.DcirPackMohm!=null?' · DCIR pack '+f(T.DcirPackMohm,' mΩ'):''}</span>`:'')
+  +(!r.Done&&can('Operator')?`<button class=danger onclick="rigStop()">${en?'Stop this run':'Dừng lần chạy'}</button>`:'')
   +(r.HisId?`<a class=lnk onclick="page='his';hisSel='${esc(r.HisId)}';history.replaceState(null,'','#his:${esc(r.HisId)}');nav();render()">${en?'Charts, cells, resistance →':'Đồ thị, cell, nội trở →'}</a>`:'')};
+async function rigStop(){const en=lang==='en';if(!confirm(en?'Stop the running command-line test in sequence (Stop to cabinet, then HV off)?':'Dừng lần chạy đang diễn ra theo trình tự (Stop tới tủ, rồi cắt HV)?'))return;try{await post('/api/rig/stop',{})}catch(e){alert(t('err')+': '+e.message)}}
 const rigPanel=r=>{if(!r)return '';const f=(x,u,d)=>x==null?'—':(+x).toFixed(d==null?1:d)+u;const en=lang==='en';
  return `<div class=banner style="background:${r.Done?'#1a2230':'#2a2410'};border-color:${r.Done?'#35507a':'#8a6d1f'};color:#e8e2c8">
  <b>${en?'Command-line run':'Lần chạy bằng dòng lệnh'} · A9-${r.Ch} · ${esc(r.Stage)} · ${esc(r.Model||'')}</b> — ${r.Done?(en?'FINISHED':'ĐÃ XONG'):(en?'RUNNING':'ĐANG CHẠY')} · ${esc(r.At)} · t=${r.Elapsed}s

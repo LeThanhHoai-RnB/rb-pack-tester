@@ -90,7 +90,9 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
   - BMS trả lời 28 ID trên CANET 10.227.234.5 cổng 4001; cổng 4002 không có khung.
   - Tủ báo cảnh báo DC bit 58 (DBC offline) khoảng 1,7 s sau Start vì RB không gửi 0x0105/0x0106; tủ vẫn sạc/xả bình thường. Chạy cần cờ `--allow-dbc-offline`.
   - Realtime của tủ trễ 1–2 s sau Start/Stop; dòng của BMS (CAN) mới là số để đo. Sau lệnh Stop, dòng BMS về dưới 1 A trong 78–94 ms.
-  - Khi xả, SOC do BMS báo giảm chậm hơn nhiều so với Ah đếm được; khi sạc thì khớp. Chưa rõ nguyên nhân — không dùng riêng SOC của BMS làm điều kiện dừng xả.
+  - Khi xả, SOC do BMS báo giảm chậm hơn nhiều so với Ah đếm được; khi sạc thì khớp. Phiên Haosen cũ của OP1 cũng như vậy (xả 6,1 Ah, SOC chỉ giảm 1,8 %), tức là cách BMS tính, không phải do RB. Không dùng riêng SOC của BMS làm điều kiện dừng xả; dùng `--max-ah` để dừng theo Ah đếm được.
+  - Cách điện: BMS phát 5535 rồi 3999 kΩ ngay sau khi thức — đó là giá trị mặc định. Ở phiên Haosen, BMS thức 59 s rồi mới đóng HV và giá trị đổi thành số đo (14881 rồi 16577 kΩ) ở giây 13 và 24. RB trước đây đóng HV sau 2–3 s nên phép kiểm cách điện xét trên giá trị mặc định. Đã sửa: chờ 30 s (`--ins-settle`) rồi mới xét.
+  - Pack master: hai giá trị cell cuối (113, 114) trùng hệt giá trị 110, 111 ở mọi bản ghi; tổng 112 giá trị đầu khớp áp pack. Dùng `--cells 112` để bỏ hai ô dư.
   - BMS phát áp cell trong khung đánh số (38 khung × 3 giá trị = 114 giá trị) và 14 đầu dò nhiệt (2 khung × 7).
 - Tên cảnh báo DC: đối chiếu với bảng của phần mềm gốc (bit 4 pin thấp áp, bit 6 pin chưa nối, bit 17 khởi động thất bại, bit 58 DBC mất kết nối).
 
@@ -98,7 +100,7 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 - Job của RB-WMS (hợp đồng e09) đã ra được tủ thật A9-1 qua console (`--wms-port 8090 --wms-bind <IP> --bin-map bin-19=1`): chỉ model đã duyệt + quy trình bước nghỉ; bước sạc/xả theo job WMS chưa làm. RB-WMS đã gửi 3 job thật ngày 07/12/2026 (vòng đời job đúng hợp đồng); phía WMS đặt thời gian chờ 30 s vì tủ trả lời Start sau khoảng 5 s.
 - Số đo mở rộng (cell, đầu dò nhiệt, DCIR): đã kiểm bằng selftest và bằng file khung CAN của một phiên OP1 cũ; **chưa chạy trực tiếp với pack** sau khi thêm. Điểm còn mở: tổng 114 giá trị cell lớn hơn áp pack khoảng hai cell (chưa biết giá trị nào không phải cell thật); SOC từng cell BMS không phát; nội trở theo module cần biết cell nào thuộc module nào.
-- Lần chạy dòng lệnh chưa có cách dừng từ console (hiện dừng bằng Ctrl+C / Ctrl+Break hoặc E-STOP).
+- Lần chạy dòng lệnh dừng được từ console (nút Dừng lần chạy ở ô lần chạy, quyền Vận hành): dừng có trình tự như Ctrl+C. Chưa thử với pack thật.
 - Nấc `charge` dòng lệnh: mặc định sạc một bước tới SOC đích. Thêm `--flow <file>` thì chạy quy trình nhiều bước (xả → sạc → nghỉ): tủ tự đếm thời gian từng bước, PC xét SOC của BMS rồi gửi 0x0305 nhảy bước. Đường nhiều bước đã chạy với pack thật 07/12/2026.
 - Tên mã lỗi trong lịch sử lỗi của tủ (gdb 0x3101): chưa có nguồn.
 - Lệnh Reset quy trình (0x0306) và gán CAN/DBC (0x0106): **bị cấm gửi** ở mọi lối (giao diện, dòng lệnh, WMS) ngay tại cổng ghi.

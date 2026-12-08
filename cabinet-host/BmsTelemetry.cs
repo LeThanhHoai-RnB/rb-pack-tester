@@ -36,7 +36,9 @@ public sealed class BmsTelemetry
     private readonly Dictionary<string, long> _flags = new();
 
     public readonly Dictionary<string, double> Val = new();
-    public double[] Cells => _cell?.Data ?? Array.Empty<double>();
+    /// <summary>Số cell thật của pack (0 = lấy hết giá trị BMS gửi). BMS có thể gửi dư vài ô ở khung cuối.</summary>
+    public int CellCount;
+    public double[] Cells { get { var d = _cell?.Data ?? Array.Empty<double>(); return CellCount > 0 && d.Length > CellCount ? d[..CellCount] : d; } }
     public double[] Temps => _temp?.Data ?? Array.Empty<double>();
     public double AhChg, AhDis, WhChg, WhDis; private long _intAt = -1;
     public double AhNet => AhChg - AhDis;
@@ -93,7 +95,12 @@ public sealed class BmsTelemetry
             if (!want && !fault) continue;
             try
             {
-                if (want) { Val[key!] = SignalCodec.UnpackPhys(s, data); hit = true; }
+                if (want)
+                {
+                    if (s.Offset < 0 && SignalCodec.UnpackRaw(s, data) == 0) Val.Remove(key!);   // đáy thang của tín hiệu có độ lệch âm (vd nhiệt độ −40) = không có cảm biến
+                    else Val[key!] = SignalCodec.UnpackPhys(s, data);
+                    hit = true;
+                }
                 else if (s.Length <= 8 && !NoiseSig.IsMatch(s.Name))
                 {
                     long raw = SignalCodec.UnpackRaw(s, data);

@@ -387,7 +387,7 @@ public static class RigCharge
         _dcIgnore = a.Contains("--allow-dbc-offline") ? 1L << 58 : 0;
         if (_dcIgnore != 0) Console.WriteLine("  --allow-dbc-offline: cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
-        _canLog = a.Contains("--can-log");
+        _canLog = a.Contains("--can-log"); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
@@ -420,6 +420,7 @@ public static class RigCharge
         };
         var cfg = new StartConfig
         {
+            InsulationSettleMs = (long)Num(a, "--ins-settle", 30) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức
             OcvSettleMs = 3000,   // realtime của tủ trễ 1–2 s: cho điện áp đo tối đa 3 s để vào cửa sổ OCV (đã gặp 59 V lúc vừa HV ON, 07/12/2026)
             Channel = channel, StepGuid = Arg(a, "--guid") ?? Guid.NewGuid().ToString(), BarCode = Arg(a, "--barcode") ?? "",
             PhaseTimeoutMs = (long)Num(a, "--phase-timeout", 15) * 1000, NoFileStart = stage == "hv",
@@ -524,6 +525,7 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
+    private static double _maxAh; private static int _cellCount; public static string StopReqPath => Path.Combine(Path.GetTempPath(), "rb-rig-stop.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được người chạy chủ động cho qua (--allow-dbc-offline)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
@@ -801,7 +803,7 @@ public static class RigCharge
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
             var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar);
-            var tele = new BmsTelemetry(prof, dbc); using var tl = rh != null ? new TeleLog(rh.Dir, _canLog) : null;
+            var tele = new BmsTelemetry(prof, dbc) { CellCount = _cellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, _canLog) : null;
             void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
@@ -860,7 +862,8 @@ public static class RigCharge
                     {
                         pump.Tick(now);
                         if (runAt < 0) { runAt = now; baseDc = (rt?.DcAlarm ?? 0) | _dcIgnore; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
-                        res = userStop ? ("người vận hành bấm Ctrl+C", false)
+                        res = userStop ? (stopWho, false)
+                            : _maxAh > 0 && Math.Abs(tele.AhNet) >= _maxAh ? ($"đã đủ {_maxAh:0.###} Ah theo đếm dòng BMS (--max-ah)", true)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
                         if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
                         if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000)
@@ -879,7 +882,7 @@ public static class RigCharge
                     }
                     else
                     {
-                        if (userStop && orch.Phase is not (StartPhase.StopHvOff or StartPhase.StopKl15Off)) { res = ("người vận hành bấm Ctrl+C", false); orch.BeginStop(now, res.Value.why); }
+                        if (userStop && orch.Phase is not (StartPhase.StopHvOff or StartPhase.StopKl15Off)) { res = (stopWho, false); orch.BeginStop(now, res.Value.why); }
                         orch.Advance(fb, now);
                     }
                     // đo thời gian tủ hạ dòng sau Stop (số đo thật để quyết trình tự mở rơ-le)
@@ -893,7 +896,11 @@ public static class RigCharge
                     if (stopAt >= 0 && fallMs < 0 && Math.Abs(iAtStop) >= 1 && rt != null && rtAt > stopAt && Math.Abs(rt.I) < 1)
                     { fallMs = rtAt - stopAt; Console.WriteLine($"  [đo] dòng tủ từ {iAtStop:F1} A về dưới 1 A sau {fallMs} ms kể từ lúc gửi Stop"); }
                     if (orch.Note != lastNote) { lastNote = orch.Note; Console.WriteLine($"  t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); liveLog.Add($"t={now / 1000.0:F1}s [{orch.Phase}] {orch.Note}"); Ev("phase", $"{orch.Phase}: {orch.Note}"); nextLive = 0; }
-                    if (now >= nextLive) { nextLive = now + 500; Live(false, ""); }
+                    if (now >= nextLive)
+                    {
+                        nextLive = now + 500; Live(false, "");
+                        if (!userStop && File.Exists(StopReqPath)) { try { File.Delete(StopReqPath); } catch { } userStop = true; stopWho = "người vận hành bấm Dừng trên console"; Console.WriteLine($"  t={now / 1000.0:F1}s nhận yêu cầu dừng từ console"); }
+                    }
                     if (now >= nextRep)
                     {
                         nextRep = now + (orch.Phase == StartPhase.Running ? 2000 : 5000);

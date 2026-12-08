@@ -376,6 +376,12 @@ public sealed class RbConsole
             if (method == "GET" && path == "/api/runs")
                 return Json(_his.ListRuns().Take(200).Select(r => new { r.Id, r.Model, r.Flow, r.BarCode, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, samples = _his.SampleCount(r.Id) }));
             if (method == "GET" && path == "/api/run") return RunDetail(Q(query, "id") ?? "");
+            if (method == "POST" && path == "/api/rig/stop")
+            {   // yêu cầu lần chạy dòng lệnh (hv/charge) dừng có trình tự: ghi file yêu cầu, tiến trình đang chạy tự đọc
+                var rl = RigLive.Read(); if (rl == null || rl.Done) return Err(409, "no_rig_run");
+                File.WriteAllText(RigCharge.StopReqPath, who + " " + DateTime.Now.ToString("o")); _audit.Record(who, "rig-stop", $"kênh {rl.Ch} {rl.Stage}");
+                return Json(new { ok = true });
+            }
             if (method == "GET" && path == "/api/run/tele")
             {   // số đo mở rộng của lần chạy dòng lệnh (đồ thị, cell, đầu dò nhiệt, DCIR, sự kiện); lần chạy không có thì trả null
                 var id = SafeId(Q(query, "id") ?? ""); if (_his.GetRun(id) == null) return Err(404, "no_run");

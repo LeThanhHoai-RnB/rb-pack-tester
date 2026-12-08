@@ -32,6 +32,7 @@ public sealed class StartConfig
     public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
+    public long InsulationSettleMs;                  // thời gian chờ BMS đo cách điện sau khi thức, trước khi xét ngưỡng (giá trị đầu của BMS là số mặc định, chưa phải số đo); 0 = xét ngay
     public long OcvSettleMs;                         // thời gian cho điện áp đo vào cửa sổ OCV sau khi HV ON (realtime của tủ trễ 1–2 s); 0 = xét ngay
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
     public long StopStepTimeoutMs = 5000;            // dừng êm: hạn chờ mỗi bước (HV tắt / BMS ngủ); quá hạn vẫn cắt tiếp (fail-safe)
@@ -89,7 +90,7 @@ public sealed class StartOrchestrator
         if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
         if (Phase is StartPhase.StopHvOff or StartPhase.StopKl15Off) return AdvanceStop(fb, nowMs);
         // H1: phase CHỜ (BMS online / cách điện / HV) quá hạn -> ABORT, không giữ relay đóng mãi (giống E52 của tủ gốc).
-        if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs)
+        if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs + (Phase == StartPhase.Insulation ? _c.InsulationSettleMs : 0))
         { Abort($"timeout phase {Phase} (>{_c.PhaseTimeoutMs}ms)"); return Phase; }
         // A1: BMS cyclic keep-alive — BƠM khung đã đăng ký suốt cửa sổ wake→start (guard-gated; _pump.Reset() ở Kl15On).
         //   Pump rỗng (chưa register) -> no-op. Có specs + guard ARM -> phát khung BMS qua CANET mỗi nhịp.
@@ -124,6 +125,10 @@ public sealed class StartOrchestrator
                 case StartPhase.Insulation:
                     if (!_insulReqOn) { foreach (var (mg, sg, vl) in _c.InsulationReqSignals) _sim?.Set(mg, sg, vl); _insulReqOn = true; }   // 0x217 On
                     if (fb.InsulationKohm < 0) break;   // chưa có số đo -> chờ thiết bị cách điện
+                    if (nowMs - _phaseStart < _c.InsulationSettleMs)
+                    {   // BMS cần thời gian đo (rơ-le HV còn mở): giá trị ngay sau khi thức là số mặc định
+                        Note = $"chờ BMS đo cách điện {(nowMs - _phaseStart) / 5000 * 5}/{_c.InsulationSettleMs / 1000} s"; break;
+                    }
                     if (fb.InsulationKohm >= _c.InsulationMinKohm)
                     {
                         foreach (var (mg, sg, _) in _c.InsulationReqSignals) _sim?.Set(mg, sg, 0);                                          // 0x217 Off

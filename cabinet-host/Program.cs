@@ -898,6 +898,21 @@ static int SelfTest(bool verbose = false)
             CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 3000) == StartPhase.Running, "OCV: số đo lên chậm 1,5 s rồi vào cửa sổ -> chờ rồi chạy tiếp (OcvSettleMs = 3 s)");
             CHK(RunOcv(dt => 59, 3000) == StartPhase.Error, "OCV: quá 3 s vẫn ngoài cửa sổ -> dừng");
             CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 0) == StartPhase.Error, "OCV: OcvSettleMs = 0 -> xét ngay như cũ");
+            (StartPhase ph, long tPass) RunIns(Func<long, double> kohm, long settle)
+            {
+                var g2 = new SafetyGuard(new MockEstop(true)); g2.Arm(); var d2 = new MockDigitalOut();
+                var o2 = new StartOrchestrator(g2, new Pci1734Do(d2, g2), d2, new CanetPump(new MockCanPort(), g2), new GuardedWriter(new MockWriter(), g2),
+                    new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, NoFileStart = true, StepGuid = "G", InsulationSettleMs = settle, PhaseTimeoutMs = 5000, Steps = { new TestStep { Mode = StepMode.CC, Current = 5 } } });
+                var f2 = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 3999, HvSts = 2, PackVolt = 365 };
+                long tIns = -1, tPass = -1;
+                for (long ms = 0; ms <= 60000 && o2.Phase is not (StartPhase.Running or StartPhase.Error or StartPhase.Aborted); ms += 100)
+                { if (o2.Phase == StartPhase.Insulation && tIns < 0) tIns = ms; if (tIns >= 0) f2.InsulationKohm = kohm(ms - tIns); o2.Advance(f2, ms); if (tPass < 0 && o2.Phase > StartPhase.Insulation && tIns >= 0) tPass = ms - tIns; }
+                return (o2.Phase, tPass);
+            }
+            var i1 = RunIns(dt => dt < 20000 ? 3999 : 16000, 30000);
+            CHK(i1.ph == StartPhase.Running && i1.tPass >= 30000 && i1.tPass < 31000, "cách điện: chờ đủ 30 s cho BMS đo rồi mới xét ngưỡng (không tính quá giờ pha trong lúc chờ)");
+            CHK(RunIns(dt => dt < 20000 ? 3999 : 20, 30000).ph == StartPhase.Error, "cách điện: sau thời gian chờ, số đo thật dưới ngưỡng -> dừng (giá trị mặc định ban đầu không được dùng để cho qua)");
+            CHK(RunIns(dt => 3999, 0).tPass < 1000, "cách điện: InsulationSettleMs = 0 -> xét ngay như cũ");
         }
 
         var rpj = Path.Combine(Path.GetTempPath(), "rb-rigprof-" + Guid.NewGuid().ToString("N") + ".json");
@@ -919,6 +934,8 @@ static int SelfTest(bool verbose = false)
         CHK(tm.Cells.Length == 3 && tm.Cells[0] == 3200 && tm.Cells[1] == 3300 && tm.Cells[2] == 3250 && tcs.n == 3 && tcs.iMin == 0 && tcs.iMax == 1 && Math.Abs(tcs.sumV - 9.75) < 1e-9,
             "telemetry: khung cell đánh số -> cell thứ (n-1)·N+k, bỏ khung số 0 và ô không dùng, giá trị mV đổi ra V khi cộng");
         CHK(tm.Temps.Length == 1 && tm.Temps[0] == 26, "telemetry: khung đầu dò nhiệt đánh số, ô đầy thang bị bỏ");
+        tm.CellCount = 2; bool cc2 = tm.Cells.Length == 2 && tm.CellStats().n == 2; tm.CellCount = 0;
+        CHK(cc2 && tm.Cells.Length == 3, "telemetry: --cells N chỉ lấy N giá trị đầu (BMS gửi dư ô ở khung cuối)");
         tm.Feed(tdbc.ById(102)!, new byte[] { 0, 3, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 4, 0, 0, 0, 0, 0, 0 }); tm.Feed(tdbc.ById(102)!, new byte[] { 1, 5, 0, 0, 0, 0, 0, 0 });
         tm.Feed(tdbc.ById(103)!, new byte[] { 0xE4, 0x0C, 0, 0, 0, 0, 0, 0 });
         CHK(tm.FlagChanges.Count == 1 && tm.FlagChanges[0] == ("X_bErrA", 1L) && Math.Abs((tm.Get("CellVMax") ?? 0) - 3.3) < 1e-9, "telemetry: cờ lỗi BMS chỉ báo khi đổi giá trị (bỏ bộ đếm vòng); tín hiệu tổng hợp đọc theo hậu tố tên");
