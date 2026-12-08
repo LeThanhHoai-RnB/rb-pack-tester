@@ -706,7 +706,7 @@ public sealed class RbConsole
         static string Idn(string ip)
         { try { using var v = new VictorScpi(ip, 8010); return v.Connect(1200) ? v.Idn().Trim() : ""; } catch { return ""; } }
         static (bool, string, string) Canet(string ip) { bool a = Tcp(ip, 4001), b = Tcp(ip, 4003, 3000); return (a && b, "ports", $"4001 {(a ? "OK" : "✘")} · 4003 {(b ? "OK" : "✘")}"); }
-        static (bool, string, string) Victor(string ip) { var s = Idn(ip); return (s != "", s == "" ? "noidn" : "idn", s); }
+        static (bool, string, string) Victor(string ip) { var s = Idn(ip); bool any = s != ""; s = new string(s.Where(ch => ch >= 0x20 && ch < 0x7F).ToArray()).Trim(); return (any, !any ? "noidn" : "idn", s == "" ? "?" : s); }   // bỏ byte không in được (Victor B trả rác trước "cmd err", đo 08/12/2026)
 #if RB_SERIAL
         string[] ports; try { ports = System.IO.Ports.SerialPort.GetPortNames(); } catch { ports = Array.Empty<string>(); }
         (bool, string, string) Com(string n, string okKey) => ports.Contains(n) ? (true, okKey, n) : (false, "com_missing", n);

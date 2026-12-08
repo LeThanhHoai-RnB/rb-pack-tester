@@ -180,3 +180,11 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - **Báo cáo lần chạy**: `tools/bao_cao_lan_chay.py` đọc dữ liệu Lịch sử + quy trình + hồ sơ model lúc chạy (không có giới hạn nào ghi cứng trong mã) → HTML, in PDF bằng Edge headless; chèn được ảnh giao diện (`--img`). Báo cáo lần chạy 11:01 (7 trang, 4 ảnh) đã gửi anh Thành.
 - **Giao diện**: nhãn nút Start; khi lần chạy có pack đang giữ kết nối tủ, trang hiện đúng lý do thay cho chữ đỏ "MẤT KẾT NỐI". Hai thay đổi này **chưa qua lần chạy có pack nào**.
 - Kịch bản buổi 13:30: `KICH-BAN-NGHIEM-THU-20261208.md`.
+
+## 08/12/2026 trưa — thử lại toàn bộ giao diện, sửa hiển thị
+
+- Rà 10 trang (tiếng Việt, tiếng Anh, màn 375 px), phân quyền bằng tài khoản Chỉ xem tạm (mọi lệnh ghi trả 403), các đường chặn Start, mô phỏng, self-test giả lập: đạt.
+- Chạy có pack từ nút Start, A9-1: `20261208-113452…` bấm **Dừng lần chạy** lúc đang xả 52 A → dòng về dưới 1 A sau 109 ms; `20261208-113629-110` trọn quy trình nghiệm thu = **Đạt** (xả 3,670 Ah, sạc 3,659 Ah). Dòng "lần chạy có pack đang giữ kết nối tủ" hiện đúng trong lúc chạy.
+- Sửa hiển thị (đã kiểm trên giao diện): tên ô "Lần chạy có pack"; bỏ lặp "Stopped — Stopped"; câu xác nhận Start nói rõ hai loại quy trình; thẻ kênh rảnh hiện "—" thay cho "0.0 °C" và "1 / 0"; mở thẳng `#his:<mã>` chuyển đúng trang; kết quả `*IDN?` bỏ byte không in được.
+- **Khoá nút lệnh trực tiếp trên thẻ kênh khi lần chạy có pack đang giữ tủ** (chỉ ở giao diện, máy chủ chưa chặn): đã viết, **chưa thấy chạy trong một lần chạy thật**.
+- Còn nguyên: vài giây đầu sau Start vẫn hiện "MẤT KẾT NỐI"; cột Quy trình của Lịch sử ghi `rig-charge`; lần chạy 07/12 11:34 kẹt "Đang chạy" (không sửa dữ liệu đã ghi); Victor B có lần trả chuỗi rác cho `*IDN?` (11:30), lần sau trả đúng.
