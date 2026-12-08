@@ -38,7 +38,19 @@ public sealed class WmsApi
     public Dictionary<string, int> BinMap { get; } = new(StringComparer.OrdinalIgnoreCase);
     // Trạng thái cổng để giao diện hiển thị (trang Cài đặt → Kết nối WMS)
     public volatile bool Listening; public volatile string ListenError = ""; public long Requests; public volatile string LastFrom = "", LastAt = "", LastPath = "";
-    public List<object> JobsView(int max = 10) { lock (_jobs) return _jobs.Values.Reverse().Take(max).Select(JobView).ToList(); }
+    /// <summary>Bảng job cho giao diện: tự cập nhật trạng thái cuối theo Lịch sử (không chờ WMS gọi GET /jobs/{id}), kèm kết quả và lý do.</summary>
+    public List<object> JobsView(int max = 10)
+    {
+        lock (_jobs) return _jobs.Values.Reverse().Take(max).Select(j =>
+        {
+            RunRecord? run = null; try { run = j.RunId.Length > 0 ? _his.GetRun(j.RunId) : null; } catch { }
+            bool done = run != null && !string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase);
+            if (done && j.Status == "STARTED") j.Status = "COMPLETED";
+            bool pass = done && string.Equals(run!.Result, "Pass", StringComparison.OrdinalIgnoreCase);
+            return (object)new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error,
+                result = done ? (pass ? "PASS" : "FAIL") : "", cause = done && !pass ? (string.IsNullOrEmpty(run!.Reasons) ? run.Result : run.Reasons) : "" };
+        }).ToList();
+    }
     private static readonly string[] CtlOps = { "pause", "continue", "jump", "reset", "clear", "complete" };
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
