@@ -622,7 +622,8 @@ public sealed class RbConsole
         }
         return Json(new { barcode = bc, settings = LoadSettings(), model = runs.LastOrDefault()?.Model ?? "", verdict = last?.Result ?? "", printed = DateTime.Now.ToString("yyyy-MM-dd HH:mm"),
             criteriaRun = last?.Id ?? "", criteria = critRows,
-            runs = runs.Select(r => new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, r.Reasons, samples = _his.SampleCount(r.Id) }) });
+            runs = runs.Select(r => { var mm = Measured(r.Id); return new { r.Id, r.Model, r.Flow, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, r.Reasons, samples = mm.count,
+                socEnd = mm.socKnown ? (double?)Math.Round(mm.socEnd, 1) : null, tMax = mm.count > 0 && mm.tMax > double.MinValue ? (double?)Math.Round(mm.tMax, 0) : null }; }) });
     }
 
     private string LiveRecord(int ch, string flowName, string model, string barcode, PackModel? pm, bool autoStopOnProtect = false)
