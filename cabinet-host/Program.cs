@@ -921,6 +921,22 @@ static int SelfTest(bool verbose = false)
                 { if (o2.Phase == StartPhase.Insulation && tIns < 0) tIns = ms; if (tIns >= 0) f2.InsulationKohm = kohm(ms - tIns); o2.Advance(f2, ms); if (tPass < 0 && o2.Phase > StartPhase.Insulation && tIns >= 0) tPass = ms - tIns; }
                 return (o2.Phase, tPass);
             }
+            {   // --restbus-after-ins: không phát rest-bus trước khi đọc xong cách điện
+                var rb_g3 = new SafetyGuard(new MockEstop(true)); rb_g3.Arm(); var rb_d3 = new MockDigitalOut(); var rb_p3 = new CanetPump(new MockCanPort(), rb_g3); int rb_sent = 0; rb_p3.Add(0x10, 20, () => { rb_sent++; return new byte[8]; });
+                var rb_o3 = new StartOrchestrator(rb_g3, new Pci1734Do(rb_d3, rb_g3), rb_d3, rb_p3, new GuardedWriter(new MockWriter(), rb_g3),
+                    new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, NoFileStart = true, StepGuid = "G", InsulationSettleMs = 5000, RestBusAfterInsulation = true, RestBusSettleMs = 3000, PhaseTimeoutMs = 5000, Steps = { new TestStep { Mode = StepMode.CC, Current = 5 } } });
+                var rb_f3 = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 16000, HvSts = 2, PackVolt = 365 };
+                long rb_tIns3 = -1, rb_tFirst = -1, rb_tNext = -1;
+                for (long ms = 0; ms <= 60000 && rb_o3.Phase is not (StartPhase.Running or StartPhase.Error or StartPhase.Aborted); ms += 100)
+                { if (rb_o3.Phase == StartPhase.Insulation && rb_tIns3 < 0) rb_tIns3 = ms; rb_o3.Advance(rb_f3, ms); if (rb_sent > 0 && rb_tFirst < 0) rb_tFirst = ms - rb_tIns3; if (rb_tNext < 0 && rb_o3.Phase > StartPhase.Insulation && rb_tIns3 >= 0) rb_tNext = ms - rb_tIns3; }
+                CHK(rb_o3.Phase == StartPhase.Running && rb_tFirst >= 5000 && rb_tFirst < 5300 && rb_tNext >= 8000 && rb_tNext < 8400, "rest-bus sau cách điện: không phát khung nào trước khi cách điện đạt, phát rồi chờ RestBusSettleMs mới đi tiếp");
+                rb_f3 = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, InsulationKohm = 20, HvSts = 2, PackVolt = 365 }; rb_sent = 0;
+                var rb_g4 = new SafetyGuard(new MockEstop(true)); rb_g4.Arm(); var rb_d4 = new MockDigitalOut(); var rb_p4 = new CanetPump(new MockCanPort(), rb_g4); rb_p4.Add(0x10, 20, () => { rb_sent++; return new byte[8]; });
+                var rb_o4 = new StartOrchestrator(rb_g4, new Pci1734Do(rb_d4, rb_g4), rb_d4, rb_p4, new GuardedWriter(new MockWriter(), rb_g4),
+                    new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, NoFileStart = true, StepGuid = "G", InsulationSettleMs = 5000, RestBusAfterInsulation = true, PhaseTimeoutMs = 5000, Steps = { new TestStep { Mode = StepMode.CC, Current = 5 } } });
+                for (long ms = 0; ms <= 60000 && rb_o4.Phase is not (StartPhase.Running or StartPhase.Error or StartPhase.Aborted); ms += 100) rb_o4.Advance(rb_f3, ms);
+                CHK(rb_o4.Phase == StartPhase.Error && rb_sent == 0, "rest-bus sau cách điện: cách điện dưới ngưỡng -> dừng, không phát rest-bus");
+            }
             var i1 = RunIns(dt => dt < 20000 ? 3999 : 16000, 30000);
             CHK(i1.ph == StartPhase.Running && i1.tPass >= 30000 && i1.tPass < 31000, "cách điện: chờ đủ 30 s cho BMS đo rồi mới xét ngưỡng (không tính quá giờ pha trong lúc chờ)");
             CHK(RunIns(dt => dt < 20000 ? 3999 : 20, 30000).ph == StartPhase.Error, "cách điện: sau thời gian chờ, số đo thật dưới ngưỡng -> dừng (giá trị mặc định ban đầu không được dùng để cho qua)");

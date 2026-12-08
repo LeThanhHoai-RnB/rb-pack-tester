@@ -420,7 +420,8 @@ public static class RigCharge
         };
         var cfg = new StartConfig
         {
-            InsulationSettleMs = (long)Num(a, "--ins-settle", 30) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức
+            InsulationSettleMs = (long)Num(a, "--ins-settle", 30) * 1000,
+            RestBusAfterInsulation = a.Contains("--restbus-after-ins"), RestBusSettleMs = (long)Num(a, "--restbus-settle", 15) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức
             OcvSettleMs = 3000,   // realtime của tủ trễ 1–2 s: cho điện áp đo tối đa 3 s để vào cửa sổ OCV (đã gặp 59 V lúc vừa HV ON, 07/12/2026)
             Channel = channel, StepGuid = Arg(a, "--guid") ?? Guid.NewGuid().ToString(), BarCode = Arg(a, "--barcode") ?? "",
             PhaseTimeoutMs = (long)Num(a, "--phase-timeout", 15) * 1000, NoFileStart = stage == "hv",

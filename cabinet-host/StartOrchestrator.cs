@@ -32,6 +32,8 @@ public sealed class StartConfig
     public double OcvLow = 356, OcvHigh = 380;       // cửa sổ OCV (VF3 LFP)
     public double InsulationMinKohm = 50;            // ngưỡng cách điện (VinFast ≥50kΩ)
     public long BmsPowerSettleMs = 1500;             // BMS+ → KL15
+    /// <summary>Trình tự kiểu scheme gốc: KHÔNG phát rest-bus cho tới khi đọc xong cách điện (BMS tự đo khi chưa có khung VCU); đạt ngưỡng rồi mới phát rest-bus và chờ RestBusSettleMs trước khi đi tiếp.</summary>
+    public bool RestBusAfterInsulation; public long RestBusSettleMs = 15000;
     public long InsulationSettleMs;                  // thời gian chờ BMS đo cách điện sau khi thức, trước khi xét ngưỡng (giá trị đầu của BMS là số mặc định, chưa phải số đo); 0 = xét ngay
     public long OcvSettleMs;                         // thời gian cho điện áp đo vào cửa sổ OCV sau khi HV ON (realtime của tủ trễ 1–2 s); 0 = xét ngay
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
@@ -60,6 +62,7 @@ public sealed class StartOrchestrator
     private readonly StartConfig _c;
     private long _tBmsPower, _tR1, _tStop;
     private bool _insulReqOn, _r1Closed;
+    private long _rbStartAt = -1;                      // mốc bắt đầu phát rest-bus khi RestBusAfterInsulation
     private long _phaseStart;                          // mốc vào phase hiện tại (cho timeout H1)
     private StartPhase _lastPhase = StartPhase.Idle;
     // Chuỗi lệnh Start gửi xuống tủ: gửi 1 lệnh -> chờ tủ trả lời retValue = 0 -> mới gửi lệnh kế.
@@ -90,11 +93,13 @@ public sealed class StartOrchestrator
         if (!_g.WriteAllowed()) { Abort("E-STOP/guard mất an toàn"); return Phase; }
         if (Phase is StartPhase.StopHvOff or StartPhase.StopKl15Off) return AdvanceStop(fb, nowMs);
         // H1: phase CHỜ (BMS online / cách điện / HV) quá hạn -> ABORT, không giữ relay đóng mãi (giống E52 của tủ gốc).
-        if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs + (Phase == StartPhase.Insulation ? _c.InsulationSettleMs : 0))
+        if (IsWaitPhase(Phase) && _c.PhaseTimeoutMs > 0 && nowMs - _phaseStart > _c.PhaseTimeoutMs + (Phase == StartPhase.Insulation ? _c.InsulationSettleMs + (_c.RestBusAfterInsulation ? _c.RestBusSettleMs : 0) : 0))
         { Abort($"timeout phase {Phase} (>{_c.PhaseTimeoutMs}ms)"); return Phase; }
         // A1: BMS cyclic keep-alive — BƠM khung đã đăng ký suốt cửa sổ wake→start (guard-gated; _pump.Reset() ở Kl15On).
         //   Pump rỗng (chưa register) -> no-op. Có specs + guard ARM -> phát khung BMS qua CANET mỗi nhịp.
-        if (Phase is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation
+        bool holdRestBus = _c.RestBusAfterInsulation && _rbStartAt < 0 && Phase is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation;
+        if (holdRestBus) { }
+        else if (Phase is StartPhase.BmsWaking or StartPhase.BmsOnline or StartPhase.Insulation
             or StartPhase.ResistorDischarge or StartPhase.PrechargeC1 or StartPhase.HvRequested or StartPhase.HvOn
             or StartPhase.OcvChecked or StartPhase.Started)
             _pump.Tick(nowMs);
@@ -124,6 +129,11 @@ public sealed class StartOrchestrator
                     if (fb.HvilOk && fb.SysSts >= 1) Set("HVIL=0, Sys_STS ok", StartPhase.Insulation); break;
                 case StartPhase.Insulation:
                     if (!_insulReqOn) { foreach (var (mg, sg, vl) in _c.InsulationReqSignals) _sim?.Set(mg, sg, vl); _insulReqOn = true; }   // 0x217 On
+                    if (_rbStartAt >= 0)
+                    {   // cách điện đã đạt, rest-bus vừa bắt đầu: chờ BMS nhận khung VCU ổn định rồi mới đi tiếp
+                        if (nowMs - _rbStartAt < _c.RestBusSettleMs) { Note = $"rest-bus đã phát, chờ {(nowMs - _rbStartAt) / 5000 * 5}/{_c.RestBusSettleMs / 1000} s"; break; }
+                        Set("rest-bus ổn định sau khi đọc cách điện", StartPhase.ResistorDischarge); break;
+                    }
                     if (fb.InsulationKohm < 0) break;   // chưa có số đo -> chờ thiết bị cách điện
                     if (nowMs - _phaseStart < _c.InsulationSettleMs)
                     {   // BMS cần thời gian đo (rơ-le HV còn mở): giá trị ngay sau khi thức là số mặc định
@@ -132,6 +142,7 @@ public sealed class StartOrchestrator
                     if (fb.InsulationKohm >= _c.InsulationMinKohm)
                     {
                         foreach (var (mg, sg, _) in _c.InsulationReqSignals) _sim?.Set(mg, sg, 0);                                          // 0x217 Off
+                        if (_c.RestBusAfterInsulation) { _pump.Reset(); _rbStartAt = nowMs; Note = $"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT — bắt đầu phát rest-bus"; break; }
                         Set($"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT", StartPhase.ResistorDischarge);
                     }
                     else Set($"cách điện {fb.InsulationKohm:F0}kΩ < {_c.InsulationMinKohm:F0} — DỪNG", StartPhase.Error);
