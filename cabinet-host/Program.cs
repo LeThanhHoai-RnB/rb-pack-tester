@@ -898,6 +898,16 @@ static int SelfTest(bool verbose = false)
             CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 3000) == StartPhase.Running, "OCV: số đo lên chậm 1,5 s rồi vào cửa sổ -> chờ rồi chạy tiếp (OcvSettleMs = 3 s)");
             CHK(RunOcv(dt => 59, 3000) == StartPhase.Error, "OCV: quá 3 s vẫn ngoài cửa sổ -> dừng");
             CHK(RunOcv(dt => dt < 1500 ? 59 : 365, 0) == StartPhase.Error, "OCV: OcvSettleMs = 0 -> xét ngay như cũ");
+            {   // --ins-req: xung yêu cầu trên một khung rest-bus (ID/bit do người chạy cấp)
+                var ir = RigCharge.ParseInsReq(new[] { "--ins-req", "217:1:40:15" })!.Value;
+                CHK(ir.id == 0x217 && ir.idx == 1 && ir.mask == 0x40 && ir.ms == 15000, "--ins-req: đọc đúng ID:BYTE:MASK:GIÂY");
+                var b1 = new byte[] { 0, 0x03, 0, 0, 0, 0, 0, 0 }; bool on1 = RigCharge.ApplyInsReq(ir, b1, 14999);
+                var b2 = new byte[] { 0, 0x43, 0, 0, 0, 0, 0, 0 }; bool on2 = RigCharge.ApplyInsReq(ir, b2, 15000);
+                CHK(on1 && b1[1] == 0x43 && !on2 && b2[1] == 0x03, "--ins-req: trong xung bật bit, hết xung xoá bit, không đụng bit khác");
+                CHK(RigCharge.ParseInsReq(new[] { "--go" }) == null, "--ins-req: không có tuỳ chọn -> phát đúng như hồ sơ");
+                bool bad = false; try { RigCharge.ParseInsReq(new[] { "--ins-req", "217:0:40:15" }); } catch (ArgumentException) { bad = true; }
+                CHK(bad, "--ins-req: byte 0 (checksum) bị từ chối");
+            }
             (StartPhase ph, long tPass) RunIns(Func<long, double> kohm, long settle)
             {
                 var g2 = new SafetyGuard(new MockEstop(true)); g2.Arm(); var d2 = new MockDigitalOut();

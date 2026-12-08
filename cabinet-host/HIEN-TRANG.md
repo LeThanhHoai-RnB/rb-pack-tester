@@ -119,3 +119,11 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Git: `github.com/LeThanhHoai-RnB/rb-pack-tester`, nhánh `cabinet-host-p0` (mã nguồn + tài liệu này).
 - Google Drive: thư mục "RB Pack Tester" (bản đóng gói mã nguồn + tài liệu này); thư mục "A9-khao-sat" (gói khảo sát nội bộ chia 8 phần, tài liệu A9-PM-01…06 và HW-00…11).
 - Tài liệu thiết kế phần cứng HW-00…HW-11: `../hardware/` trong Git.
+
+## 08/12/2026 — cách điện BMS vẫn là giá trị mặc định
+
+- Nấc 2 (HV, giữ 30 s, `--ins-settle 30`) trên A9-1 với pack master: Pass, dừng có trình tự, 32 DO = 0. Lịch sử `20261208-081926-093`.
+- Chờ 30 s **không** làm đổi giá trị cách điện: khung 0x305 của BMS dừng ở giá trị thứ hai sau khi thức (3999 kΩ, bit Mon_Sts = 1) suốt lần chạy. Phiên Haosen OP1: cùng hai giá trị đầu, rồi 14881 kΩ ở 12,8 s và 16577 kΩ ở 23,9 s (Mon_Sts = 0).
+- Khác biệt đã thấy (đo, không suy đoán): log phát của Haosen (`D:\SystemPlatform\CanDebug`) cho thấy khung 0x217 có bit 0x40 ở byte 1 chỉ BẬT 15 s đầu rồi TẮT hẳn; RB phát khung này theo hồ sơ với bit đó BẬT suốt. Ý nghĩa bit là SUY LUẬN (khung không có trong DBC), chưa có xác nhận của VinFast.
+- Đã thêm tuỳ chọn `--ins-req ID:BYTE:MASK:GIÂY` (mặc định không dùng = phát như hồ sơ) để thử xung giống Haosen; có selftest. **Chưa chạy trên pack** — chờ anh Hoài duyệt.
+- Hệ quả hiện tại: bước cách điện của RB đang ĐẠT trên một giá trị mặc định của BMS, chưa phải số đo thật.

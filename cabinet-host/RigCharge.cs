@@ -387,7 +387,7 @@ public static class RigCharge
         _dcIgnore = a.Contains("--allow-dbc-offline") ? 1L << 58 : 0;
         if (_dcIgnore != 0) Console.WriteLine("  --allow-dbc-offline: cảnh báo DC bit 58 (DBC offline) của tủ KHÔNG làm RB dừng (RB tự đọc BMS qua CANET). Tủ tự vào Protect, cảnh báo khác, hay BMS bất thường thì vẫn dừng.");
         _sup = null; _flowNote = ""; _mode = stage; _step = (int)Num(a, "--step", 2); _stepGiven = a.Contains("--step"); _action = (byte)Num(a, "--action", 0); _nRest = Math.Clamp((int)Num(a, "--rest-steps", 1), 1, 10);
-        _canLog = a.Contains("--can-log"); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
+        _canLog = a.Contains("--can-log"); _insReq = ParseInsReq(a.ToArray()); _maxAh = Num(a, "--max-ah", 0); _cellCount = (int)Num(a, "--cells", 0);
         _hisDir = Arg(a, "--his"); _hisModel = Arg(a, "--model") ?? ""; _hisBar = Arg(a, "--barcode") ?? "";   // ghi lần chạy hv/charge vào Lịch sử console
         if (stage == "reset") { Console.WriteLine("Nấc reset đã bị KHOÁ: lệnh 0x0306 không được gửi từ RB (tủ thật từ chối cả 3 lần thử 07/12/2026, tham số chưa rõ)."); return 1; }
         if (stage is "jump" or "reset") stage = "startstop";   // dùng chung quy trình bước NGHỈ; lệnh cuối khác (0x0305 / 0x0306)
@@ -525,6 +525,23 @@ public static class RigCharge
         return null;
     }
     private static RigFlowSupervisor? _sup;
+    /// <summary>--ins-req ID:BYTE:MASK:GIÂY (hex:thập phân:hex:giây) — xung yêu cầu trên một khung rest-bus: bật các bit MASK ở byte BYTE trong GIÂY giây đầu
+    /// kể từ lúc rest-bus chạy, sau đó xoá. Không có tuỳ chọn = phát đúng như hồ sơ. ID/bit do người chạy cấp, không nằm trong mã.</summary>
+    private static (uint id, int idx, byte mask, long ms)? _insReq;
+    public static (uint id, int idx, byte mask, long ms)? ParseInsReq(string[] a)
+    {
+        int i = Array.IndexOf(a, "--ins-req"); if (i < 0 || i + 1 >= a.Length) return null;
+        var t = a[i + 1].Split(':'); if (t.Length != 4) throw new ArgumentException("--ins-req cần dạng ID:BYTE:MASK:GIÂY, ví dụ 217:1:40:15");
+        uint id = Convert.ToUInt32(t[0], 16); int idx = int.Parse(t[1]); byte mask = Convert.ToByte(t[2], 16); double secs = double.Parse(t[3], System.Globalization.CultureInfo.InvariantCulture);
+        if (idx < 1 || idx > 7 || mask == 0 || secs <= 0 || secs > 120) throw new ArgumentException("--ins-req: BYTE 1..7, MASK khác 0, GIÂY 0..120");
+        return (id, idx, mask, (long)(secs * 1000));
+    }
+    /// <summary>Áp xung yêu cầu lên dữ liệu khung: trong thời gian xung bật bit, hết xung xoá bit. Trả true nếu đang bật.</summary>
+    public static bool ApplyInsReq((uint id, int idx, byte mask, long ms) r, byte[] d, long sinceMs)
+    {
+        if (r.idx >= d.Length) return false; bool on = sinceMs < r.ms;
+        d[r.idx] = on ? (byte)(d[r.idx] | r.mask) : (byte)(d[r.idx] & ~r.mask); return on;
+    }
     private static double _maxAh; private static int _cellCount; public static string StopReqPath => Path.Combine(Path.GetTempPath(), "rb-rig-stop.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được người chạy chủ động cho qua (--allow-dbc-offline)
@@ -790,6 +807,7 @@ public static class RigCharge
                 if (hvHeld) { hvHeld = false; Console.WriteLine($"  [dừng] giữ HV {Now() - stopAt} ms sau Stop (dòng BMS {fb.PackCur:F1} A) rồi mới hạ yêu cầu HV"); }
                 return false;
             }
+            long insReqT0 = -1; bool insReqOn = false;
             for (int k = 0; k < prof.Frames.Count; k++)
             {
                 var f = prof.Frames[k]; byte rc = 0;
@@ -797,6 +815,11 @@ public static class RigCharge
                 {
                     var d = (byte[])f.init.Clone();
                     if (f.id == reqMsg.Id) SignalCodec.PackPhys(reqMsg.Sig(nReq!)!, HvReqOn() ? 1 : 0, d);
+                    if (_insReq is { } ir && f.id == ir.id)
+                    {
+                        if (insReqT0 < 0) insReqT0 = Now(); bool on = ApplyInsReq(ir, d, Now() - insReqT0);
+                        if (on != insReqOn) { insReqOn = on; Console.WriteLine($"  [0x{ir.id:X}] bit yêu cầu (byte {ir.idx}, mask 0x{ir.mask:X2}) -> {(on ? "BẬT" : "TẮT")} lúc {(Now() - insReqT0) / 1000.0:F1} s"); }
+                    }
                     if (f.protect && d.Length == 8) { d[1] = (byte)((d[1] & 0xF0) | (rc & 0x0F)); d[0] = Crc8.J1850Xor(d.AsSpan(1)); rc = (byte)((rc + 1) & 0x0F); }
                     return d;
                 });
