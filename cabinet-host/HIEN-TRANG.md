@@ -144,3 +144,6 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 - Thử `--ins-req 217:1:40:40:15` (bit 0x217 TẮT 40 s đầu): Pass, dừng an toàn, lịch sử `20261208-083543-397`. BMS vẫn báo tắt đo ~0,2 s sau khi KL15 đóng và rest-bus bắt đầu (hai việc này RB làm cùng lúc) -> **bit 0x40 của 0x217 không phải lệnh tắt đo**. Còn lại: một khung khác trong rest-bus, hoặc việc có rest-bus nói chung.
 - Đã thêm `--restbus-after-ins` (+ `--restbus-settle S`, mặc định 15): không phát rest-bus cho tới khi cách điện đạt, rồi phát và chờ S giây mới đi tiếp — đúng thứ tự Haosen. Mặc định TẮT; có selftest. **Chưa chạy trên pack** — chờ duyệt.
+
+- **Đã có số đo cách điện thật.** Chạy `--restbus-after-ins --ins-req 217:1:40:15` trên A9-1 (nấc 2, giữ HV 30 s): Pass, dừng an toàn, 32 DO = 0, lịch sử `20261208-084003-187`. Không có rest-bus thì BMS giữ đo (Mon_Sts = ON) và cập nhật ~3,5 s một lần: 5466 -> 6517 -> … -> 7042 kΩ sau ~30 s; bước cách điện xét trên 7042 kΩ. BMS báo tắt đo 0,1 s sau khi rest-bus bắt đầu; sau 15 s rest-bus, HV đóng bình thường (OCV 360,8 V).
+- Việc cần quyết: có lấy `--restbus-after-ins` làm trình tự mặc định hay không (hiện vẫn mặc định TẮT).
