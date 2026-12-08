@@ -421,7 +421,8 @@ public static class RigCharge
         var cfg = new StartConfig
         {
             InsulationSettleMs = (long)Num(a, "--ins-settle", 30) * 1000,
-            RestBusAfterInsulation = a.Contains("--restbus-after-ins"), RestBusSettleMs = (long)Num(a, "--restbus-settle", 15) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức
+            RestBusAfterInsulation = !a.Contains("--restbus-at-wake"),   // mặc định từ 08/12/2026 (anh Hoài duyệt): BMS chỉ đo cách điện khi chưa có rest-bus; --restbus-at-wake = trình tự cũ
+            RestBusSettleMs = (long)Num(a, "--restbus-settle", 15) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức
             OcvSettleMs = 3000,   // realtime của tủ trễ 1–2 s: cho điện áp đo tối đa 3 s để vào cửa sổ OCV (đã gặp 59 V lúc vừa HV ON, 07/12/2026)
             Channel = channel, StepGuid = Arg(a, "--guid") ?? Guid.NewGuid().ToString(), BarCode = Arg(a, "--barcode") ?? "",
             PhaseTimeoutMs = (long)Num(a, "--phase-timeout", 15) * 1000, NoFileStart = stage == "hv",
@@ -470,7 +471,7 @@ public static class RigCharge
             "startstop" when _mode == "jump" => $"  SẼ GỬI tới tủ: CHỈ 0x0305 nhảy tới bước {_step} của quy trình RB vừa Start trên kênh này -> theo dõi 8 s. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
             "startstop" when _mode == "reset" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {_nRest} bước NGHỈ) -> 0x0306 Reset quy trình (bước 1, action={_action}) -> theo dõi 8 s. Trước đó 0x0303 Tạm dừng nếu kênh chưa tạm dừng. Chỉ gửi khi quy trình đang chạy/tạm dừng (kênh Dừng/Hoàn tất/Lỗi: từ chối tại chỗ). KHÔNG relay, KHÔNG CAN.",
             "startstop" => $"  SẼ GỬI tới tủ: 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B, {(_flowNote != "" ? _flowNote : _nRest + " bước NGHỈ 60 s")}) -> 0x0301 Start{(_withPause ? " -> 0x0303 Tạm dừng -> 4 s -> 0x0304 Tiếp tục" : "")} {(_pauseAfter ? " -> 0x0303 Tạm dừng ngay -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : _noAutoStop ? " -> theo dõi 5 s. KHÔNG tự Stop (bấm Stop khi xong)." : $" -> theo dõi {Num(a, "--hold", 10):F0}s -> 0x0302 Stop -> theo dõi 8 s.")} KHÔNG relay, KHÔNG CAN. Bước nghỉ không xuất dòng/áp.",
-            "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> rest-bus -> cách điện -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
+            "hv" => $"  SẼ LÀM: crash-PWM -> BMS+ -> KL15 -> {(cfg.RestBusAfterInsulation ? "cách điện (BMS tự đo, chưa có rest-bus) -> rest-bus" : "rest-bus -> cách điện")} -> R1/C1 -> HvReq -> chờ HV ON -> so OCV -> GIỮ {lim.MaxSecs:F0}s -> cắt có trình tự. KHÔNG gửi lệnh nào xuống tủ.",
             _ when _sup != null => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; chạy {_flowNote}, dòng lớn nhất {lim.Amps} A; PC xét SOC của BMS để gửi 0x0305 nhảy bước{(RigFlowSupervisor.Needed(cfg.Steps) ? "" : " (quy trình này không có điều kiện cắt SOC phía PC)")}; dừng khi hết quy trình hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng. Đường nhiều bước CHƯA chạy với pack thật.",
             _ => $"  SẼ LÀM: như nấc hv, rồi 0x0211 ({adv.Length} B) -> 0x0202 ({add.Length} B) -> 0x0301; sạc {amps} A, dừng khi SOC ≥ {lim.SocTarget} % hoặc {lim.MaxSecs:F0}s hoặc có điều kiện dừng.",
         });

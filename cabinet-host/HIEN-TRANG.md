@@ -147,3 +147,5 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 
 - **Đã có số đo cách điện thật.** Chạy `--restbus-after-ins --ins-req 217:1:40:15` trên A9-1 (nấc 2, giữ HV 30 s): Pass, dừng an toàn, 32 DO = 0, lịch sử `20261208-084003-187`. Không có rest-bus thì BMS giữ đo (Mon_Sts = ON) và cập nhật ~3,5 s một lần: 5466 -> 6517 -> … -> 7042 kΩ sau ~30 s; bước cách điện xét trên 7042 kΩ. BMS báo tắt đo 0,1 s sau khi rest-bus bắt đầu; sau 15 s rest-bus, HV đóng bình thường (OCV 360,8 V).
 - Việc cần quyết: có lấy `--restbus-after-ins` làm trình tự mặc định hay không (hiện vẫn mặc định TẮT).
+
+- **Quyết định 08/12/2026 (anh Hoài):** rest-bus phát SAU bước cách điện là trình tự mặc định của `--rig-charge`. `--restbus-at-wake` trả về trình tự cũ (chỉ để đối chiếu). `--restbus-after-ins` còn được chấp nhận nhưng không cần nữa. Chưa thử ở nấc sạc/xả.
