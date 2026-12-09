@@ -738,7 +738,7 @@ public static partial class RigCharge
             Console.WriteLine(rt != null ? $"  realtime kênh {channel}: {rt.StatusName} V={rt.V:F2} I={rt.I:F2} DC=0x{rt.DcAlarm:X} AC=0x{rt.AcAlarm:X} event={rt.EventLog}" : "  CHƯA nhận realtime của tủ.");
             if (needCab && rt == null) { Console.WriteLine("  Không có realtime -> không gửi lệnh ghi."); return 1; }
 
-            if (stage is "startstop" or "charge") { int rc = CabinetReady(ip, channel); if (rc != 0) return rc; }
+            if (stage is "startstop" or "charge") { int rc = shared?.CabinetReadyFn != null ? shared.CabinetReadyFn(channel) : CabinetReady(ip, channel); if (rc != 0) return rc; }
 
             if (stage is "stop" or "clear" or "complete" or "hold" or "resume")
             {
@@ -845,10 +845,13 @@ public static partial class RigCharge
             ctx ??= new ChargeCtx { InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
             string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6"; int port = channel % 2 == 1 ? 4001 : 4003;
             var (vicIpDef, vicSrc) = VictorCrashSignal.ForChannel(channel);
-            Pci1734Daq dio; bool ownCard = shared == null;
+            IChannelDo dio; bool ownCard = shared == null;
             if (shared != null) dio = shared.Dio; else { dio = new Pci1734Daq(); dio.AllZero(); }   // shared: một card chung, dọn theo kênh = ZeroChannel
-            using var bus = new CanetTcp(canIp, port, 0);
-            if (!bus.Connect(4000)) { Console.WriteLine($"  KHÔNG nối CANET {canIp}:{port}"); if (ownCard) dio.Dispose(); return 1; }
+            if (shared?.CanEndpoint != null) (canIp, port) = shared.CanEndpoint(channel);
+            // shared: kết nối CANET do RigShared giữ tới khi kênh CUỐI xong (đóng một cổng làm CANET đóng luôn cổng kia — thực đo 09/12/2026)
+            CanetTcp? busNew = shared != null ? shared.BusFor(channel, canIp, port) : new CanetTcp(canIp, port, 0);
+            if (busNew == null || (shared == null && !busNew.Connect(4000))) { Console.WriteLine($"  KHÔNG nối CANET {canIp}:{port}"); if (shared == null) busNew?.Dispose(); if (ownCard) dio.Dispose(); return 1; }
+            var bus = busNew; using var busOwn = shared == null ? bus : null;   // chỉ kết nối RIÊNG (đường một kênh) mới đóng ở đây
             VictorScpi? vic = null; VictorCrashSignal? crash = null;   // vic != null = Victor RIÊNG của kênh (dispose cuối); shared Victor KHÔNG dispose ở đây
             if (!noCrash)
             {
@@ -905,9 +908,11 @@ public static partial class RigCharge
             var tele = new BmsTelemetry(prof, dbc) { CellCount = ctx.CellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath(channel)); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, ctx.CanLog) : null;
             void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
+            Action<bool, string>? liveRef = null;   // để khối catch bên dưới báo "đã xong" cho giao diện (Live là hàm cục bộ trong try)
             try
             {
                 bool trimDone = false; long nextLive = 0, lastDc = 0; string lastCab = ""; var liveLog = new List<string>();
+                liveRef = Live;
                 void Live(bool done, string result)
                 {
                     var ls = new RigLiveState { Ch = channel, Stage = stage, Model = ctx.HisModel ?? "", Phase = orch.Phase.ToString(), Note = orch.Note ?? "", At = DateTime.Now.ToString("HH:mm:ss"), Elapsed = Math.Round(Now() / 1000.0, 1), Done = done, Result = result,
@@ -916,7 +921,7 @@ public static partial class RigCharge
                         HisId = rh?.Id ?? "", Cells = tele.Cells.Select(x => RigLive.N(x)).ToArray(), Temps = tele.Temps.Select(x => RigLive.N(x)).ToArray(), Tele = tele.Val.ToDictionary(kv => kv.Key, kv => RigLive.N(kv.Value)) };
                     ls.Tele["AhChg"] = Math.Round(tele.AhChg, 3); ls.Tele["AhDis"] = Math.Round(tele.AhDis, 3); ls.Tele["WhChg"] = Math.Round(tele.WhChg, 1); ls.Tele["WhDis"] = Math.Round(tele.WhDis, 1);
                     if (tele.Dcir.Count > 0) ls.Tele["DcirPackMohm"] = tele.Dcir[^1].PackMohm;
-                    RigLive.Write(ls);
+                    RigLive.Write(ls, shared?.LivePathFn?.Invoke(channel));
                 }
                 while (orch.Phase is not (StartPhase.Stopped or StartPhase.Error or StartPhase.Aborted))
                 {
@@ -1019,6 +1024,23 @@ public static partial class RigCharge
                 tl?.CellsRow(Now() / 1000.0, tele); Ev("end", $"{orch.Phase} — {orch.Note} · Ah sạc {tele.AhChg:F3} · Ah xả {tele.AhDis:F3} · Wh sạc {tele.WhChg:F0} · Wh xả {tele.WhDis:F0}");
                 Console.WriteLine($"  [đếm] Ah sạc {tele.AhChg:F3} · Ah xả {tele.AhDis:F3} · Wh sạc {tele.WhChg:F0} · Wh xả {tele.WhDis:F0}");
                 Live(true, $"{orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why}" : ""));
+            }
+            catch (SafetyBlockedException ex)
+            {   // E-STOP nhấn ĐÚNG LÚC vòng lặp đang phát khung CAN / gửi lệnh (sau chỗ kiểm guard đầu vòng): lớp guard ném lỗi chặn.
+                // Trước 09/12/2026 lỗi này thoát thẳng ra khối dọn -> rơ-le mở mà CHƯA gửi Stop cho tủ (mô phỏng 2 kênh bắt được).
+                // Xử lý như mọi E-STOP: Abort gửi Stop 0x0302 trước rồi mới mở rơ-le; KHÔNG ném tiếp, kết thúc lần chạy bình thường (Aborted).
+                Console.WriteLine($"  t={Now() / 1000.0:F1}s E-STOP/guard chặn giữa vòng lặp kênh {channel} ({ex.Message}) -> dừng khẩn");
+                try { orch.Abort("E-STOP/guard mất an toàn"); } catch { }
+                try { Ev("end", $"Aborted — {orch.Note}"); liveRef?.Invoke(true, $"{orch.Phase} — {orch.Note}"); } catch { }
+            }
+            catch (Exception ex)
+            {   // Lỗi phần mềm/thiết bị phụ giữa chừng (09/12/2026: socket Victor hỏng làm luồng kênh chết SAU khi tủ đã Start):
+                // Abort gửi Stop 0x0302 xuống tủ TRƯỚC rồi mới cắt crash/KL15/BMS+ -> tủ không còn ra dòng vào pack đã mở HV.
+                Console.WriteLine($"  !! LỖI bất ngờ kênh {channel} ở pha {orch.Phase}: {ex}");
+                try { orch.Abort("lỗi phần mềm: " + ex.Message); Console.WriteLine(orch.AbortStopSent ? "  đã gửi Stop 0x0302 xuống tủ trước khi cắt KL15. [fail-safe]" : "  (chưa tới pha gửi lệnh xuống tủ hoặc không gửi được Stop)"); } catch { }
+                try { Ev("end", $"Aborted — lỗi phần mềm: {ex.Message}"); liveRef?.Invoke(true, "Aborted — lỗi phần mềm: " + ex.Message); } catch { }
+                try { rh?.End(false, false, "lỗi phần mềm: " + ex.Message); } catch { }
+                throw;
             }
             finally
             {

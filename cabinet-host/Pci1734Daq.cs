@@ -9,7 +9,7 @@ using Automation.BDaq;
 namespace RbCabinetHost;
 
 /// <summary>IDigitalOut thật trên PCI-1734 (InstantDoCtrl). device: vd "PCI-1734,BID#0".</summary>
-public sealed class Pci1734Daq : IDigitalOut, IDisposable
+public sealed class Pci1734Daq : IChannelDo
 {
     private readonly InstantDoCtrl _do = new();
     private readonly byte[] _ports;          // ảnh trạng thái từng port 8-bit

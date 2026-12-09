@@ -281,13 +281,19 @@ public static class Dashboard
         try { await Task.WhenAll(ping, listen, decode); } catch { }
     }
 
+    /// <summary>Lấy toàn bộ dữ liệu UDP đã nhận và XOÁ bộ đệm (không có gì mới -> mảng rỗng). Tách riêng để kiểm thử.</summary>
+    public static byte[] TakeCap(List<byte> cap) { lock (cap) { if (cap.Count == 0) return Array.Empty<byte>(); var b = cap.ToArray(); cap.Clear(); return b; } }
+
     // Định kỳ ghép mảnh + bóc 0x1001/0x1004 -> cập nhật kênh.
     private static async Task DecodeLoop(List<byte> cap, CancellationToken ct)
     {
         while (!ct.IsCancellationRequested)
         {
             try { await Task.Delay(300, ct); } catch { break; }
-            byte[] buf; lock (cap) { buf = cap.ToArray(); if (cap.Count > 16384) cap.RemoveRange(0, cap.Count - 4096); }
+            // LẤY RỒI XOÁ: mỗi vòng chỉ bóc dữ liệu MỚI nhận. Trước 09/12/2026 bộ đệm được giữ lại và bóc lại mỗi 300 ms, nên khi tủ NGỪNG gửi
+            // realtime thì bản ghi cũ vẫn được "làm mới" liên tục -> chuỗi sạc chạy trong console không bao giờ thấy "mất realtime của tủ".
+            byte[] buf = TakeCap(cap);
+            if (buf.Length == 0) continue;
             var msgs = SxRealtime.Scan(buf).ToList();
             var last = msgs.LastOrDefault(m => m.Cmd == 0x1001);
             var bms = msgs.LastOrDefault(m => m.Cmd == 0x1004);

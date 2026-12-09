@@ -437,6 +437,39 @@ static int SelfTest(bool verbose = false)
         CHK(string.Join("|", cs2.SetupCommands()) == "SOURce2:FUNCtion:SQUare:DCYCle 83|SOURce2:VOLTage 9.99|SOURce2:VOLTage:OFFSet 2.5|SOURce2:FREQuency 4.17|SOURce2:FUNCtion:ARBitrary CMOS", "crash-PWM: SCPI khớp scheme VF3 (83%/9,99V/2,5V/4,17Hz/CMOS, theo ngõ ra)");
         CHK(VictorCrashSignal.ForChannel(1) == ("10.227.234.3", 1) && VictorCrashSignal.ForChannel(2) == ("10.227.234.3", 2) && VictorCrashSignal.ForChannel(3) == ("10.227.234.4", 1) && VictorCrashSignal.ForChannel(4) == ("10.227.234.4", 2), "crash-PWM: kênh -> Victor A/B + SOURce1/2");
     }
+    {   // 09/12/2026: HAI luồng kênh dùng chung MỘT kết nối Victor -> hỏi/đáp phải nguyên khối, không lẫn sang nhau; trả lời muộn không bị câu hỏi sau nhận nhầm
+        var vl = new System.Net.Sockets.TcpListener(System.Net.IPAddress.Loopback, 0); vl.Start(); int vport = ((System.Net.IPEndPoint)vl.LocalEndpoint).Port;
+        var vsrv = Task.Run(() =>
+        {
+            try
+            {
+                using var c = vl.AcceptTcpClient(); using var ns = c.GetStream(); var sb = new System.Text.StringBuilder(); var b1 = new byte[1];
+                while (ns.Read(b1, 0, 1) == 1)
+                {
+                    if (b1[0] != '\n') { sb.Append((char)b1[0]); continue; }
+                    string q = sb.ToString(); sb.Clear();
+                    if (q == "SLOW?") { Thread.Sleep(350); var late = System.Text.Encoding.ASCII.GetBytes("LATE\n"); ns.Write(late, 0, late.Length); continue; }
+                    var r = System.Text.Encoding.ASCII.GetBytes(q == "OUTPut1?" ? "ON\n" : "OFF\n"); ns.Write(r, 0, 1); ns.Flush(); Thread.Sleep(1); ns.Write(r, 1, r.Length - 1);
+                }
+            }
+            catch { }
+        });
+        using var v2 = new VictorScpi("127.0.0.1", vport); bool vcon = v2.Connect(); int vbad = 0;
+        var vt1 = new Thread(() => { for (int k = 0; k < 120; k++) if (v2.Query("OUTPut1?") != "ON") Interlocked.Increment(ref vbad); });
+        var vt2 = new Thread(() => { for (int k = 0; k < 120; k++) if (v2.Query("OUTPut2?") != "OFF") Interlocked.Increment(ref vbad); });
+        vt1.Start(); vt2.Start(); vt1.Join(); vt2.Join();
+        CHK(vcon && vbad == 0, $"Victor dùng chung 2 luồng: 240 câu hỏi xen kẽ, không trả lời nào lẫn/sai ({vbad} sai)");
+        string vslow = "?", vnext = "?";
+        try { vslow = v2.Query("SLOW?", 100); Thread.Sleep(500); vnext = v2.Query("OUTPut1?"); } catch (Exception ex) { vnext = "LỖI " + ex.GetType().Name; }
+        CHK(vslow == "" && vnext == "ON", $"Victor: trả lời muộn của câu hỏi hết giờ bị bỏ, câu hỏi sau vẫn nhận đúng (sau hết giờ: '{vnext}')");
+        vl.Stop();
+    }
+    {   // 09/12/2026: bộ đệm realtime của giao diện phải LẤY RỒI XOÁ — tủ ngừng gửi thì không còn "số đo mới" giả
+        var capT = new List<byte> { 1, 2, 3 }; var c1 = Dashboard.TakeCap(capT); var c2 = Dashboard.TakeCap(capT);
+        CHK(c1.Length == 3 && c2.Length == 0 && capT.Count == 0, "Dashboard.TakeCap: lấy dữ liệu mới một lần rồi xoá; không có gì mới -> rỗng");
+        var simDo = new SimChannelDo(); simDo.SetBit(2, true); simDo.SetBit(10, true); simDo.ZeroChannel(1);
+        CHK(!simDo.GetBit(2) && simDo.GetBit(10) && simDo.Log.Count == 3, "SimChannelDo: dọn theo kênh không đụng kênh khác, có ghi nhật ký đổi bit");
+    }
     CHK(Hx(zc.Encode(0x085, new byte[] { 0x0A, 0, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 00 85 0A 00 00 00 00 00 00 00", "CANET13: 0x085 khớp byte DLL hãng");
     CHK(Hx(zc.Encode(0x217, new byte[] { 0xD4, 0x40, 0, 0, 0, 0, 0, 0 }, false, 0)) == "08 00 00 02 17 D4 40 00 00 00 00 00 00", "CANET13: 0x217 khớp byte DLL hãng");
     CHK(Hx(zc.Encode(0x123, new byte[] { 0x11, 0x22, 0x33 }, false, 0)) == "03 00 00 01 23 11 22 33 00 00 00 00 00", "CANET13: DLC 3 khớp byte DLL hãng");
@@ -2408,6 +2441,14 @@ if (a.Contains("--rig-io"))
 {
     int i = a.IndexOf("--rig-io");
     return RigIo(i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "PCI-1734,BID#0");
+}
+if (a.Contains("--sim-charge2"))
+{
+#if RB_DAQNAVI && RB_SERIAL
+    return RigSim.Run(a);
+#else
+    Console.WriteLine("--sim-charge2 cần bản build rig (-p:RbDaqnavi=true -p:RbSerial=true): nó chạy đúng đoạn mã nhiều kênh của bản rig với thiết bị giả."); return 1;
+#endif
 }
 if (a.Contains("--rig-charge")) return RigCharge.Run(a);
 if (a.Contains("--can-replay")) return RigCharge.CanReplay(a);

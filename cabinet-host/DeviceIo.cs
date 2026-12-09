@@ -12,6 +12,27 @@ public interface IDigitalOut
     string Name { get; }
 }
 
+/// <summary>Card DO dùng chung nhiều kênh (mỗi kênh một port 8 bit): thêm dọn theo kênh + dọn cả card. Thật = Pci1734Daq; mô phỏng = SimChannelDo.</summary>
+public interface IChannelDo : IDigitalOut, IDisposable
+{
+    void ZeroChannel(int ch);
+    void AllZero();
+}
+
+/// <summary>Card DO GIẢ cho mô phỏng nhiều kênh: ghi lại mọi lần đổi bit kèm thời điểm (để kiểm thứ tự "Stop trước, mở rơ-le sau").</summary>
+public sealed class SimChannelDo : IChannelDo
+{
+    private readonly bool[] _bits = new bool[32]; private readonly object _lk = new();
+    public readonly List<(long ms, int bit, bool on)> Log = new();
+    public int Count => 32; public string Name => "SIM-DO32";
+    public void SetBit(int bit, bool on) { lock (_lk) { if ((uint)bit >= 32 || _bits[bit] == on) return; _bits[bit] = on; Log.Add((Environment.TickCount64, bit, on)); } }
+    public bool GetBit(int bit) { lock (_lk) return (uint)bit < 32 && _bits[bit]; }
+    public void ZeroChannel(int ch) { for (int b = (ch - 1) * 8; b < ch * 8; b++) SetBit(b, false); }
+    public void AllZero() { for (int b = 0; b < 32; b++) SetBit(b, false); }
+    public bool AnyOn { get { lock (_lk) return _bits.Any(x => x); } }
+    public void Dispose() { AllZero(); }
+}
+
 /// <summary>Cổng CAN (ZLG CANET). Mock đếm/ghi khung; thật = socket 400x CAN-FD.</summary>
 public interface ICanPort
 {

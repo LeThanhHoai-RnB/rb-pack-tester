@@ -35,7 +35,7 @@ public sealed class LockedSxWriter : ISxWriter
 public sealed class RigShared
 {
     public SafetyGuard Guard = null!;          // một E-STOP COM5 + một guard, đã ARM; E-STOP mất -> mọi kênh dừng
-    public Pci1734Daq Dio = null!;             // một card; mỗi kênh một port (ZeroChannel) — KHÔNG AllZero giữa chừng
+    public IChannelDo Dio = null!;             // một card (thật: Pci1734Daq; mô phỏng: SimChannelDo); mỗi kênh một port (ZeroChannel) — KHÔNG AllZero giữa chừng
     public Pci1734Do Pci = null!;              // lớp relay qua guard (ghi bit có khoá trong Pci1734Daq)
     public ISxWriter CabWriter = null!;        // kết nối tủ 10001 dùng chung (LockedSxWriter), cabinet là server nên nhiều lệnh theo kênh OK
     public bool CabOk;                         // tủ đã nối + có realtime
@@ -44,6 +44,30 @@ public sealed class RigShared
     public readonly object VicLockA = new(), VicLockB = new();
     /// <summary>Victor + khoá cho một kênh (kênh 1,2 -> A; 3,4 -> B). null nếu nhóm chưa mở.</summary>
     public (VictorScpi? v, object lk) VictorFor(int ch) => ch <= 2 ? (VictorA, VicLockA) : (VictorB, VicLockB);
+
+    // ── Kết nối CANET GIỮ CHUNG tới khi kênh cuối xong ──
+    // Thực đo 09/12/2026 trên CANET 10.227.234.5: ĐÓNG kết nối một cổng (4001) thì CANET tự đóng luôn kết nối cổng kia (4003).
+    // Lần chạy song song đầu tiên: kênh 1 kết thúc -> đóng 4001 -> kênh 2 đang Running mất CAN, luồng chết. Vì vậy trong một tiến trình
+    // nhiều kênh, KHÔNG kênh nào tự đóng kết nối CANET của mình; tất cả đóng một lượt khi kênh cuối xong (CloseBuses).
+    private readonly Dictionary<int, CanetTcp> _bus = new();
+    /// <summary>Kết nối CANET của kênh: dùng lại nếu còn sống (bỏ dữ liệu cũ), không thì mở mới. null = không nối được.</summary>
+    public CanetTcp? BusFor(int ch, string ip, int port)
+    {
+        lock (_bus)
+        {
+            if (_bus.TryGetValue(ch, out var b)) { if (b.Alive) { b.Drain(); return b; } _bus.Remove(ch); try { b.Dispose(); } catch { } }
+            var n = new CanetTcp(ip, port, 0);
+            if (!n.Connect(4000)) { n.Dispose(); return null; }
+            _bus[ch] = n; return n;
+        }
+    }
+    public void CloseBuses() { lock (_bus) { foreach (var b in _bus.Values) try { b.Dispose(); } catch { } _bus.Clear(); } }
+
+    // ── Chỗ cắm cho MÔ PHỎNG (RigSim) — chạy thật để null ──
+    public Func<int, (string ip, int port)>? CanEndpoint;   // địa chỉ CANET giả theo kênh
+    public Func<int, int>? CabinetReadyFn;                   // thay cho đọc module DC ở cổng 10004 của tủ thật
+    public Func<int, string>? LivePathFn;                    // file trạng thái trực tiếp riêng (không lẫn vào giao diện thật)
+    public int VictorPort = 8010;
 }
 #endif
 
@@ -83,6 +107,8 @@ public static class ChargeManager
 {
     private static readonly object _gate = new();
     private static RigShared? _shared;
+    /// <summary>CHỈ dùng cho mô phỏng (--sim-charge2): dựng tài nguyên dùng chung GIẢ thay vì mở E-STOP/card thật.</summary>
+    public static Func<ISxWriter, Func<int, ChannelRt?>, bool, RigShared>? SimShared;
     private static readonly HashSet<int> _channels = new();
 
     public static int ActiveCount { get { lock (_gate) return _channels.Count; } }
@@ -98,6 +124,7 @@ public static class ChargeManager
             int ch = ctx.Channel;
             if (ch is < 1 or > 4) return (false, "kênh ngoài 1..4");
             if (_channels.Contains(ch)) return (false, $"kênh {ch} đang chạy");
+            if (_shared == null && SimShared != null) _shared = SimShared(cabWriter, rtOf, cabOk);   // mô phỏng: không mở E-STOP COM5, không mở card thật
             if (_shared == null)
             {
                 SafetyGuard guard; try { guard = RigEstop.Guard; } catch (Exception ex) { return (false, "không mở được E-STOP COM5: " + ex.Message); }
@@ -134,7 +161,7 @@ public static class ChargeManager
         bool groupA = ch <= 2;
         if ((groupA ? sh.VictorA : sh.VictorB) != null) return true;
         var (ipDef, _) = VictorCrashSignal.ForChannel(ch);
-        var v = new VictorScpi(victorArg ?? ipDef, 8010);
+        var v = new VictorScpi(victorArg ?? ipDef, sh.VictorPort);
         if (!v.Connect()) { v.Dispose(); why = $"KHÔNG nối Victor {(groupA ? "A" : "B")} ({victorArg ?? ipDef}) cho crash-PWM. Dùng --no-crash nếu trạm không cần."; return false; }
         if (groupA) sh.VictorA = v; else sh.VictorB = v;
         return true;
@@ -145,6 +172,7 @@ public static class ChargeManager
         var sh = _shared; _shared = null; if (sh == null) return;
         try { sh.Dio.AllZero(); } catch { }
         try { sh.Dio.Dispose(); } catch { }
+        try { sh.CloseBuses(); } catch { }   // CANET: đóng MỘT lượt khi không còn kênh nào chạy
         try { sh.VictorA?.Dispose(); } catch { }
         try { sh.VictorB?.Dispose(); } catch { }
         try { sh.Guard.Disarm(); } catch { }   // hạ ARM; guard/COM5 (RigEstop) giữ mở suốt đời tiến trình

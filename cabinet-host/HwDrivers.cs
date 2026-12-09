@@ -110,6 +110,11 @@ public sealed class CanetTcp : ICanPort, IDisposable
         return outp;
     }
 
+    /// <summary>Bỏ mọi dữ liệu còn trong bộ đệm nhận (dùng lại kết nối cho lần chạy mới của cùng kênh).</summary>
+    public void Drain() { _rxBuf.Clear(); if (_ns == null) return; try { var t = new byte[4096]; while (_ns.DataAvailable) if (_ns.Read(t, 0, t.Length) <= 0) break; } catch { } }
+    /// <summary>Kết nối còn sống? (CANET đã đóng phía nó -> socket "đọc được" mà không có byte nào).</summary>
+    public bool Alive { get { try { var sk = _tcp.Client; return _ns != null && sk != null && sk.Connected && !(sk.Poll(0, System.Net.Sockets.SelectMode.SelectRead) && sk.Available == 0); } catch { return false; } } }
+
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
 }
 
@@ -129,14 +134,23 @@ public sealed class VictorScpi : IDisposable
     { try { if (!_tcp.ConnectAsync(_ip, _port).Wait(timeoutMs)) return false; _ns = _tcp.GetStream(); return true; } catch { return false; } }
 
     /// <summary>Gửi 1 lệnh SCPI (tự thêm '\n').</summary>
-    public void Send(string scpi) { var b = Encoding.ASCII.GetBytes(scpi + "\n"); _ns!.Write(b, 0, b.Length); }
+    // Khoá trên CHÍNH kết nối: hai kênh (SOURce1/2) chung MỘT Victor, mỗi kênh một luồng. Không khoá thì câu hỏi/trả lời xen nhau
+    // (09/12/2026: kênh 1 đọc 'NON', kênh 2 đọc 'O' -> báo nhầm "mất crash-PWM"; đọc hết giờ làm hỏng socket -> luồng kênh kia chết).
+    private readonly object _io = new();
+    public void Send(string scpi) { var b = Encoding.ASCII.GetBytes(scpi + "\n"); lock (_io) _ns!.Write(b, 0, b.Length); }
 
-    /// <summary>Gửi query, đọc 1 dòng đáp.</summary>
+    /// <summary>Gửi query, đọc 1 dòng đáp. Gửi + đọc là MỘT thao tác nguyên khối (không luồng nào chen vào giữa).</summary>
     public string Query(string scpi, int timeoutMs = 1000)
     {
-        Send(scpi); _ns!.ReadTimeout = timeoutMs; var sb = new StringBuilder(); var buf = new byte[1];
-        try { while (_ns.Read(buf, 0, 1) == 1) { if (buf[0] == '\n') break; if (buf[0] != '\r') sb.Append((char)buf[0]); } } catch { }
-        return sb.ToString();
+        lock (_io)
+        {
+            // bỏ byte trả lời MUỘN của câu hỏi trước (đã hết giờ đọc): không để câu hỏi này (có thể của kênh khác) nhận nhầm trả lời cũ
+            try { var junk = new byte[256]; while (_ns!.DataAvailable) _ns.Read(junk, 0, junk.Length); } catch { }
+            var b = Encoding.ASCII.GetBytes(scpi + "\n"); _ns!.Write(b, 0, b.Length);
+            _ns.ReadTimeout = timeoutMs; var sb = new StringBuilder(); var buf = new byte[1];
+            try { while (_ns.Read(buf, 0, 1) == 1) { if (buf[0] == '\n') break; if (buf[0] != '\r') sb.Append((char)buf[0]); } } catch { }
+            return sb.ToString();
+        }
     }
     public string Idn() => Query("*IDN?");     // kiểm kết nối an toàn (không phát năng lượng)
     public void Dispose() { _ns?.Dispose(); _tcp.Dispose(); }
