@@ -2439,6 +2439,13 @@ if (a.Contains("--rig-bms-scan"))
     int ch = i + 1 < a.Count && int.TryParse(a[i + 1], out var c) ? c : 1;
     return RigBmsScan(ch, IntArg(a, "--secs", 3), ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc");
 }
+if (a.Contains("--rig-bms-multi"))
+{
+    int i = a.IndexOf("--rig-bms-multi");
+    string chArg = i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : "1,2";
+    int[] chs = chArg.Split(',').Select(s => int.TryParse(s.Trim(), out var c) ? c : 0).Where(c => c >= 1 && c <= 4).Distinct().ToArray();
+    return RigMulti.RunBmsMulti(chs, IntArg(a, "--secs", 30), ArgVal(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json", ArgVal(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc");
+}
 if (a.Contains("--victor-crash")) return VictorCrash(ArgVal(a, "--victor-crash") ?? "10.227.234.3", IntArg(a, "--secs", 10), IntArg(a, "--source", 1));
 if (a.Contains("--canet-listen")) return CanetListen(ArgVal(a, "--canet-listen") ?? "10.227.234.5", IntArg(a, "--port", 4001), IntArg(a, "--secs", 10));
 if (a.Contains("--estop-check")) return EstopCheck("COM5", 9600);
