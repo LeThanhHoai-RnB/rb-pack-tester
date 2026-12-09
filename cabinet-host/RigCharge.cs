@@ -606,7 +606,7 @@ public static partial class RigCharge
     {
         // Nhiều kênh trong một tiến trình: hỏi LẦN LƯỢT (khoá) + thử lại. Thực đo 09/12/2026: hai kênh cùng mở cổng 10004 một lúc,
         // tủ chỉ trả lời một bên -> kênh kia báo "không đọc được trạng thái module DC" và không chạy.
-        DcModule? mod = null;
+        SxGdb.DcModule? mod = null;
         lock (_gdbLock)
         {
             for (int k = 0; k < 3 && mod == null; k++)
