@@ -28,7 +28,8 @@ public sealed class SxState
     public List<ChanRow> Channels { get; set; } = new();
     public List<string> LastFrames { get; set; } = new();
     public string Note { get; set; } = "";
-    public RigLiveState? Rig { get; set; }     // lần chạy hv/charge bằng dòng lệnh (đang chạy hoặc vừa xong) — console hiển thị
+    public RigLiveState? Rig { get; set; }     // lần chạy hv/charge mới nhất đang chạy (để giữ tương thích phần hiển thị cũ)
+    public List<RigLiveState> Rigs { get; set; } = new();   // mọi kênh đang chạy/vừa xong (nhiều kênh song song in-process)
 }
 
 public static class Dashboard
@@ -321,11 +322,16 @@ public static class Dashboard
     public static string LiveStateJson() { lock (Lock) { ApplyRig(); return JsonSerializer.Serialize(S); } }
     /// <summary>Đang có lần chạy hv/charge bằng dòng lệnh: console không nối tủ, nên ô kênh lấy số đo tủ do lần chạy đó đọc.</summary>
     private static void ApplyRig()
-    {
-        var r = RigLive.Read(); S.Rig = r; if (r == null || r.Done) return;
-        var row = S.Channels.FirstOrDefault(x => x.Ch == r.Ch); if (row == null) return;
-        if (r.CabStatus != "") row.Status = r.CabStatus; if (r.CabV != null) row.V = r.CabV.Value; if (r.CabI != null) row.I = r.CabI.Value;
-        if (r.TempMax != null) row.T = r.TempMax.Value; if (r.CabStep != "") row.Step = r.CabStep; S.LastRt = r.At;
+    {   // nhiều kênh chạy sạc/HV song song (in-process): mỗi kênh một RigLive; phủ số đo tủ của từng kênh đang chạy lên ô kênh đó
+        var all = RigLive.ReadAll(); S.Rigs = all;
+        S.Rig = all.FirstOrDefault(r => !r.Done) ?? all.FirstOrDefault();
+        foreach (var r in all)
+        {
+            if (r.Done) continue;
+            var row = S.Channels.FirstOrDefault(x => x.Ch == r.Ch); if (row == null) continue;
+            if (r.CabStatus != "") row.Status = r.CabStatus; if (r.CabV != null) row.V = r.CabV.Value; if (r.CabI != null) row.I = r.CabI.Value;
+            if (r.TempMax != null) row.T = r.TempMax.Value; if (r.CabStep != "") row.Step = r.CabStep; S.LastRt = r.At;
+        }
     }
     public static string LiveOp(string op, int ch, int step, string? restFlow = null, bool pauseAfter = false) => RunOp(op, ch, step, restFlow, pauseAfter);
     public static ChannelRt? LiveRt(int ch) { lock (Lock) return Rt.TryGetValue(ch, out var r) ? r : null; }
