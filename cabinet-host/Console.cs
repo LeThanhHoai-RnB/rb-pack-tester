@@ -58,7 +58,7 @@ public sealed class RbConsole
     }
 
     public sealed class SimReq { public int Channel { get; set; } = 1; public string Flow { get; set; } = ""; public string Model { get; set; } = "VF3 CKD"; public string BarCode { get; set; } = ""; }
-    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
+    public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool WithPack { get; set; } public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
     /// <summary>Thông tin một bên (khách hàng / nhà cung cấp) — in ở đầu báo cáo. Người dùng tự điền, không có giá trị mặc định.</summary>
     public sealed class Party { public string Name { get; set; } = ""; public string Address { get; set; } = ""; public string Phone { get; set; } = ""; public string Email { get; set; } = ""; public string Website { get; set; } = ""; public string Contact { get; set; } = ""; }
     public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true;
@@ -148,10 +148,10 @@ public sealed class RbConsole
     }
     /// <summary>Start với quy trình có sạc/xả: chạy CHUỖI CÓ PACK (crash-PWM, BMS, cách điện, HV, OCV, giám sát BMS) ở tiến trình riêng, không gửi thẳng xuống tủ.
     /// Trả null nếu quy trình chỉ gồm bước nghỉ (đi đường cũ).</summary>
-    public (int status, string ctype, string body)? PackStart(int ch, string fname, string fpath, PackModel? pm, string bc, bool pauseAfter, string who)
+    public (int status, string ctype, string body)? PackStart(int ch, string fname, string fpath, PackModel? pm, string bc, bool pauseAfter, string who, bool withPack = false)
     {
         string? notRest; try { notRest = RigCharge.RestOnlyProblem(TestFlow.Load(fpath)); } catch (Exception e) { return Err(400, "bad_flow: " + e.Message); }
-        if (notRest == null) return null;
+        if (notRest == null && !withPack) return null;   // WithPack: quy trình toàn bước NGHỈ nhưng vẫn chạy CÓ PACK (đóng HV, dòng 0) — thử an toàn trước khi sạc/xả
         if (pm == null) return Err(409, "pack_need_model");
         if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
         if (pauseAfter) return Err(400, "pack_no_pause");
@@ -458,7 +458,7 @@ public sealed class RbConsole
                         fpath = Path.Combine(_dir, "flows", fname + ".json");
                         if (!File.Exists(fpath)) return Err(404, "no_flow");
                     }
-                    if (r.Op == "start" && fpath != null && PackStart(r.Channel, fname, fpath, livePm, bc, r.PauseAfter, who) is { } packRes) return packRes;
+                    if (r.Op == "start" && fpath != null && PackStart(r.Channel, fname, fpath, livePm, bc, r.PauseAfter, who, r.WithPack) is { } packRes) return packRes;
                     string log = Dashboard.LiveOp(r.Op, r.Channel, r.Step, fpath, r.PauseAfter);
                     bool ok = log.Contains("KẾT QUẢ: OK");
                     _audit.Record(who, "live-" + r.Op, $"kênh {r.Channel}{(r.Op == "jump" ? " bước " + r.Step : "")}{(fpath != null ? " · " + fname : "")}{(r.Op == "start" && model != "" ? " · " + model : "")}{(r.Op == "start" && bc != "" ? " · " + bc : "")} · {(ok ? "OK" : "LỖI")}");
