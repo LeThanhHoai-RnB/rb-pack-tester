@@ -1,4 +1,4 @@
-# RB Pack Tester — hiện trạng (07/12/2026)
+# RB Pack Tester — hiện trạng (cập nhật 09/12/2026)
 
 Tài liệu tóm tắt toàn bộ thông tin của phần mềm `rb-cabinet-host` (RB Pack Tester) tại thời điểm 07/12/2026.
 Chi tiết kỹ thuật từng phần: `README.md`, `RIG-CHECKLIST.md`, `TEST-REPORT.md`, `DRIVERS.md` cùng thư mục; kiến trúc tổng: `../HAOSEN-REPLACEMENT-ARCH.md`.
@@ -197,3 +197,19 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Trạm mới khai `bin-19` → kênh 1; bin khác bị từ chối REJECTED_BIN_UNKNOWN. Kênh 2–4 chưa có bin, chưa cắm pack, `PackRunChannels` = 1.
 - **Giao diện: Cài đặt → Kết nối WMS** (quyền Quản trị): bật/tắt, địa chỉ máy trạm (chọn trong các card mạng đang có), cổng, khoá X-API-Key (không hiện lại giá trị), bin của từng kênh; hiện trạng thái cổng, số lượt gọi, lượt gọi gần nhất, job gần đây. Lưu là mở lại cổng ngay, không cần khởi động lại console; từ chối khi đang có lần chạy. Cấu hình lưu trong `settings.json` (khoá `Wms`) và được ưu tiên hơn tham số dòng lệnh. Trang không đổi tường lửa Windows. **Mới kiểm trên console mô phỏng (lưu, kiểm lỗi nhập); phần mở cổng thật chưa kiểm.**
 - **Giao diện: Tổng quan → Kết nối và thiết bị** (bảng, tự làm mới 5 s): tủ sạc (trực tiếp: đang nối / lần chạy đang giữ / mất kết nối), 4 kênh, 4 module DC (theo lần đọc tủ gần nhất, có giờ đọc), BMS khi đang chạy, CANET A/B, Victor A/B, E-STOP, DWST5 (theo lần kiểm gần nhất, có giờ kiểm), RB-WMS (cổng đang nghe, số lượt gọi, lượt gọi gần nhất, bin). Thêm tuỳ chọn **tự kiểm mỗi 30 s khi tủ rảnh** (mặc định TẮT; chỉ thử TCP/cổng COM, không gửi `*IDN?`, không mở thêm kết nối tới tủ; ngưng khi có lần chạy; chuỗi có pack chờ lượt kiểm dở xong mới khởi động). Bảng đã chạy trên console thật 13:32; **vòng tự kiểm chưa bật thử**. Console đang chạy thật đã là bản có thẻ Kết nối WMS (cổng nghe đúng theo tham số khởi động; nút Lưu và áp dụng chưa thử trên tủ thật).
+
+## 09/12/2026 — chạy song song hai kênh A9-1 + A9-2 trong một tiến trình
+
+- **Kết quả trên tủ thật** (console, một tiến trình, có người trực E-STOP): A9-1 (model VF3 CKD NGHIEM THU) và A9-2 (model M-Green) chạy song song trọn quy trình xả 52 A → sạc 52 A → nghỉ 300 s, cả hai **Đạt**. Lịch sử `20261209-183221-866` (A9-1) và `20261209-183221-879` (A9-2). Dòng BMS đo 51,9–52,2 A so với tủ 52,0 A; số đo của tủ không mất lần nào trong 14 phút.
+- Các bước thử trước đó cùng buổi, đều ổn: hai kênh đóng HV nghỉ 20 s dòng 0; A9-1 sạc 5 A rồi bật A9-2 sạc 5 A, dừng lần lượt; A9-2 xả 10 A rồi bật A9-1 xả 50 A, dừng lần lượt. Bật/dừng kênh này khi kênh kia đang có dòng không ảnh hưởng nhau.
+- **Lỗi đã sửa** (commit `fd24b70`, `664b76f`, `efdd8dc`, `2bb084f`):
+  - CANET 10.227.234.5: PC đóng kết nối TCP cổng 4001 thì CANET tự đóng luôn cổng 4003 (thực đo, < 0,2 s). Kênh xong trước làm kênh còn chạy mất CAN. Nay kết nối CANET giữ chung trong `RigShared.BusFor`, chỉ đóng khi kênh cuối xong. **Không nối/đóng CANET bằng công cụ khác khi đang có lần chạy thật.** Chưa thử chiều ngược (4003 → 4001) và CANET .6.
+  - Victor dùng chung hai kênh: khoá từng lượt hỏi/đáp, bỏ byte trả lời muộn trước khi hỏi.
+  - Số đo realtime của tủ khi chạy trong console: bộ giải mã đọc lại bộ đệm cũ nên số đo cũ trông như mới; nay lấy-rồi-xoá (`Dashboard.TakeCap`), mất số đo thì phát hiện được.
+  - E-STOP nhấn giữa lúc kiểm khoá và lúc phát khung, hoặc lỗi phần mềm giữa chừng: trước đây rơ-le mở mà chưa gửi Stop; nay luôn gửi Stop (0x0302) trước.
+  - Cổng 10004 của tủ chỉ trả lời một bên hỏi tại một thời điểm: nay các kênh hỏi lần lượt, thử lại 3 lần.
+- **Tủ từ chối Start khi kênh đang Protect** (ret 786437 = mã 5, phụ 12): lệnh Xoá lỗi (0x0310) trả về 0 nhưng kênh không rời Protect; phải gửi Stop (0x0302) để kênh về "Stop" rồi mới Start được.
+- **Bộ mô phỏng 2 kênh**: `rb-cabinet-host.exe --sim-charge2 --scenario ok|canloss|rtloss|estop|all [--sim-flow <flow.json>] --profile2 … --dbc2 … --limits2 …` (bản build rig). Tủ, BMS, CANET, Victor, card DO, E-STOP đều giả trên 127.0.0.1, không chạm phần cứng. Kiểm: hai luồng kết thúc, mọi rơ-le mở, mỗi kênh một lệnh Start, không có 0x0306/0x0106, Stop đi trước khi mở KL15/BMS+.
+- Console: `POST /api/live/op` nhận thêm `WithPack` — quy trình toàn bước nghỉ vẫn chạy chuỗi có pack (đóng HV, dòng 0).
+- `PackRunChannels` trên trạm hiện là `1,2`.
+- **Còn mở**: A9-3 và A9-4 chưa chạy với phần mềm RB (CANET .6 và Victor thứ hai mới chỉ ping được); tiêu chí Đạt/Không đạt của M-Green đang sao từ VF3 CKD nghiệm thu, chưa phải tiêu chí VinFast cấp; BMS M-Green không báo trạng thái ngủ trong hạn chờ khi dừng (phần mềm cắt BMS+ theo hạn); một lần xả 52 A riêng A9-2 buổi chiều bị dừng bảo vệ do tủ ngừng gửi số đo khoảng 10 s, không lặp lại, chưa rõ nguyên nhân; trên trạm còn 6 model thử tạm (tên có "THU") dùng cho các bước thử ở trên, kết quả Đạt/Không đạt của chúng không có ý nghĩa nghiệm thu.
