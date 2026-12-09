@@ -170,7 +170,7 @@ public sealed class RbConsole
         if (bc == "") return (false, "need_barcode", "", "", "");
         if (!st.PackRun.TryGetValue(pm.Name, out var extra)) return (false, "pack_not_configured", "", "", "");
         if (!st.PackRunChannels.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries).Contains(ch.ToString())) return (false, "pack_channel", "", "", "");
-        if ((PackBusy ?? (() => { var rl = RigLive.Read(); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return (false, "rig_busy", "", "", "");
+        if ((PackBusy ?? (() => { var rl = RigLive.ReadCh(ch); return (rl != null && !rl.Done) || CabinetLinkLock.HeldByOther(); }))()) return (false, "rig_busy", "", "", "");   // bận theo KÊNH (nhiều kênh chạy song song in-process); link-lock = có subprocess --rig-* ngoài
         lock (_lock) if (_recording.Contains(ch)) return (false, "channel_busy", "", "", "");
         lock (_probeGate) { }   // chờ lượt kiểm thiết bị đang dở (nếu có) xong rồi mới khởi động chuỗi có pack
         string id; try { id = _his.StartRun(new RunRecord { Model = pm.Name, Flow = "rig-charge", Channel = ch, BarCode = bc, Source = "live" }); } catch (Exception e) { return (false, "", "", "", "không tạo được lần chạy trong Lịch sử: " + e.Message); }
@@ -179,10 +179,24 @@ public sealed class RbConsole
         args.AddRange(SplitArgs(extra)); args.Add("--go");
         string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
         void Orphan(string why) { try { var rec = _his.GetRun(id); if (rec != null && string.Equals(rec.Result, "running", StringComparison.OrdinalIgnoreCase)) { rec.Reasons = why; _his.SaveRun(rec); _his.EndRun(id, "Fail", DateTime.Now.ToString("o")); } } catch { } }
-        var res = (PackLauncher ?? SpawnPackRun)(args, plog, code => Orphan($"lần chạy có pack kết thúc trước khi ghi kết quả (mã thoát {code}) — xem {Path.GetFileName(plog)}"));
+        var res = (PackLauncher ?? LaunchPackRun)(args, plog, code => Orphan($"lần chạy có pack kết thúc trước khi ghi kết quả (mã thoát {code}) — xem {Path.GetFileName(plog)}"));
         if (!res.ok) Orphan("không khởi động được lần chạy có pack: " + res.msg);
         _audit.Record(who, "pack-start", $"kênh {ch} · {pm.Flow} · {pm.Name} · {bc} · {(res.ok ? "đã khởi động " + id : "LỖI " + res.msg)}");
         return (res.ok, "", id, plog, res.msg);
+    }
+    /// <summary>Khởi động chuỗi có pack: khi console nối tủ thật (--live) và build có card -> chạy IN-PROCESS (nhiều kênh dùng chung
+    /// MỘT card PCI-1734, writer + realtime của Dashboard); ngược lại -> tiến trình con như cũ. onExit(mã) gọi khi lần chạy kết thúc.</summary>
+    private (bool ok, string msg) LaunchPackRun(List<string> args, string logPath, Action<int>? onExit)
+    {
+#if RB_DAQNAVI && RB_SERIAL
+        if (_live && Dashboard.LiveOn)
+        {
+            try { Directory.CreateDirectory(Path.GetDirectoryName(logPath)!); File.WriteAllText(logPath, $"[console] chạy IN-PROCESS (dùng chung card PCI-1734) lúc {DateTime.Now:o}\n  args: {string.Join(' ', args)}\n  (nhật ký chi tiết: xem Lịch sử lần chạy + ô Lần chạy trên trang Tổng quan)\n"); } catch { }
+            int rc = RigCharge.StartInProcess(args, Dashboard.LiveCabWriter, Dashboard.LiveRt, Dashboard.CabinetConnected, onExit);
+            return rc == 0 ? (true, "in-process (dùng chung card)") : (false, $"in-process không khởi động được (mã {rc}) — xem console/{Path.GetFileName(logPath)}");
+        }
+#endif
+        return SpawnPackRun(args, logPath, onExit);
     }
     private static (bool ok, string msg) SpawnPackRun(List<string> args, string logPath, Action<int>? onExit)
     {

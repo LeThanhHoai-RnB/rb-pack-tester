@@ -5,10 +5,6 @@
 // MỌI lệnh năng lượng vẫn qua SafetyGuard; E-STOP dừng CẢ các kênh (guard dùng chung). Dọn theo kênh = ZeroChannel.
 namespace RbCabinetHost;
 
-/// <summary>Số đo realtime của tủ cho MỘT kênh + mốc cập nhật (đồng hồ của luồng kênh). Thay cho cặp biến rt/rtAt cục bộ
-/// để cùng một thân vòng lặp dùng được cho cả đường tự-nghe-UDP (subprocess) lẫn đường lấy realtime dùng chung (in-process).</summary>
-public sealed class RtView { public ChannelRt? Rt; public long At = -1; }
-
 /// <summary>Tham số RIÊNG của từng kênh cho một lần chạy sạc/HV. Đường subprocess đọc từ tham số dòng lệnh (static);
 /// đường in-process (nhiều kênh) truyền ctx riêng cho mỗi luồng để KHÔNG dùng chung static (tránh kênh này đè kênh kia).</summary>
 public sealed class ChargeCtx
@@ -48,5 +44,122 @@ public sealed class RigShared
     public readonly object VicLockA = new(), VicLockB = new();
     /// <summary>Victor + khoá cho một kênh (kênh 1,2 -> A; 3,4 -> B). null nếu nhóm chưa mở.</summary>
     public (VictorScpi? v, object lk) VictorFor(int ch) => ch <= 2 ? (VictorA, VicLockA) : (VictorB, VicLockB);
+}
+#endif
+
+#if RB_SERIAL
+/// <summary>MỘT E-STOP (COM5) + MỘT SafetyGuard dùng chung cả tiến trình: cổng serial chỉ mở được một lần, nên mọi đường
+/// (chuỗi sạc nhiều kênh, nút điều khiển của Dashboard) phải dùng chung. Mở một lần, giữ suốt đời tiến trình (không Dispose).</summary>
+public static class RigEstop
+{
+    private static readonly object _lk = new();
+    private static SerialEstop? _estop; private static SafetyGuard? _guard;
+    /// <summary>Guard dùng chung (lazy-open COM5). Ném nếu không mở được cổng (fail-loud — không im lặng bỏ qua E-STOP).</summary>
+    public static SafetyGuard Guard
+    {
+        get
+        {
+            lock (_lk)
+            {
+                if (_guard == null)
+                {
+                    _estop = new SerialEstop(); _guard = new SafetyGuard(_estop);
+                    System.Threading.Thread.Sleep(300);   // cho luồng poll COM5 có số đọc đầu
+                }
+                return _guard;
+            }
+        }
+    }
+    public static bool Opened { get { lock (_lk) return _guard != null; } }
+    public static string EstopInfo { get { lock (_lk) return _estop == null ? "chưa mở" : $"{_estop.Name} nhả/an toàn={_estop.EstopOk}"; } }
+}
+#endif
+
+#if RB_DAQNAVI && RB_SERIAL
+/// <summary>Điều phối chạy sạc/HV NHIỀU kênh trong MỘT tiến trình (console --live): mở tài nguyên dùng chung lần đầu
+/// (E-STOP/guard, card PCI-1734, writer tủ của Dashboard, realtime demux, Victor theo nhóm), mỗi kênh một luồng chạy
+/// RigCharge.RunHwShared; kênh cuối xong thì đóng card + Victor (guard COM5 giữ suốt đời). Kênh đang chạy không nhận lại.</summary>
+public static class ChargeManager
+{
+    private static readonly object _gate = new();
+    private static RigShared? _shared;
+    private static readonly HashSet<int> _channels = new();
+
+    public static int ActiveCount { get { lock (_gate) return _channels.Count; } }
+    public static bool IsBusy(int ch) { lock (_gate) return _channels.Contains(ch); }
+    public static IReadOnlyCollection<int> ActiveChannels { get { lock (_gate) return _channels.ToArray(); } }
+
+    /// <summary>Khởi động chuỗi sạc/HV cho MỘT kênh trên luồng nền, dùng chung tài nguyên. onDone(rc) gọi khi luồng kết thúc.
+    /// cabWriter/rtOf: kết nối tủ + realtime dùng chung (của Dashboard). Trả (ok, msg) — ok=false nếu không mở được tài nguyên.</summary>
+    public static (bool ok, string msg) Start(ChargeCtx ctx, ISxWriter cabWriter, Func<int, ChannelRt?> rtOf, bool cabOk, Action<int>? onDone)
+    {
+        lock (_gate)
+        {
+            int ch = ctx.Channel;
+            if (ch is < 1 or > 4) return (false, "kênh ngoài 1..4");
+            if (_channels.Contains(ch)) return (false, $"kênh {ch} đang chạy");
+            if (_shared == null)
+            {
+                SafetyGuard guard; try { guard = RigEstop.Guard; } catch (Exception ex) { return (false, "không mở được E-STOP COM5: " + ex.Message); }
+                if (!guard.Arm()) return (false, "KHÔNG ARM được (E-STOP nhấn/đứt/không echo) [fail-safe]");
+                Pci1734Daq dio; try { dio = new Pci1734Daq(); } catch (Exception ex) { return (false, "không mở được card PCI-1734: " + ex.Message + " (SystemPlatform/HSBT còn giữ? hoặc có lần chạy --rig-* khác?)"); }
+                try { dio.AllZero(); } catch (Exception ex) { try { dio.Dispose(); } catch { } return (false, "card không ghi được: " + ex.Message); }
+                _shared = new RigShared { Guard = guard, Dio = dio, Pci = new Pci1734Do(dio, guard), CabWriter = cabWriter, RtOf = rtOf, CabOk = cabOk };
+            }
+            var shared = _shared;
+            if (!ctx.NoCrash && !EnsureVictor(shared, ch, ctx.VictorArg, out string vwhy))
+            { if (_channels.Count == 0) CloseSharedLocked(); return (false, vwhy); }
+
+            _channels.Add(ch);
+            var th = new System.Threading.Thread(() =>
+            {
+                int rc = 4;
+                try { rc = RigCharge.RunHwShared(ctx, shared); }
+                catch (Exception ex) { Console.WriteLine($"[charge ch{ch}] LỖI luồng: {ex.Message}"); }
+                finally
+                {
+                    lock (_gate) { _channels.Remove(ch); if (_channels.Count == 0) CloseSharedLocked(); }
+                    try { onDone?.Invoke(rc); } catch { }
+                }
+            }) { IsBackground = true, Name = $"charge-ch{ch}" };
+            th.Start();
+            return (true, $"luồng charge-ch{ch} (đang chạy {_channels.Count} kênh, dùng chung card)");
+        }
+    }
+
+    /// <summary>Mở Victor cho nhóm của kênh nếu chưa mở (kênh 1,2 -> A/.3; 3,4 -> B/.4). victorArg ghi đè IP nhóm khi mở lần đầu.</summary>
+    private static bool EnsureVictor(RigShared sh, int ch, string? victorArg, out string why)
+    {
+        why = "";
+        bool groupA = ch <= 2;
+        if ((groupA ? sh.VictorA : sh.VictorB) != null) return true;
+        var (ipDef, _) = VictorCrashSignal.ForChannel(ch);
+        var v = new VictorScpi(victorArg ?? ipDef, 8010);
+        if (!v.Connect()) { v.Dispose(); why = $"KHÔNG nối Victor {(groupA ? "A" : "B")} ({victorArg ?? ipDef}) cho crash-PWM. Dùng --no-crash nếu trạm không cần."; return false; }
+        if (groupA) sh.VictorA = v; else sh.VictorB = v;
+        return true;
+    }
+
+    private static void CloseSharedLocked()   // gọi trong lock(_gate), khi không còn kênh chạy
+    {
+        var sh = _shared; _shared = null; if (sh == null) return;
+        try { sh.Dio.AllZero(); } catch { }
+        try { sh.Dio.Dispose(); } catch { }
+        try { sh.VictorA?.Dispose(); } catch { }
+        try { sh.VictorB?.Dispose(); } catch { }
+        try { sh.Guard.Disarm(); } catch { }   // hạ ARM; guard/COM5 (RigEstop) giữ mở suốt đời tiến trình
+        Console.WriteLine("[charge] kênh cuối đã xong -> đóng card + Victor, hạ ARM. [fail-safe]");
+    }
+}
+#endif
+
+#if RB_DAQNAVI && RB_SERIAL
+public static partial class RigCharge
+{
+    /// <summary>Entry cho ChargeManager: chạy chuỗi sạc/HV của MỘT kênh với tài nguyên dùng chung + ctx riêng.
+    /// adv/add không dùng ở nấc hv/charge (orchestrator tự dựng 0x0211/0x0202 từ cfg).</summary>
+    public static int RunHwShared(ChargeCtx ctx, RigShared shared)
+        => RunHw(ctx.Channel, ctx.Stage, ctx.Ip, ctx.Prof, ctx.Dbc, ctx.Cfg, ctx.Lim,
+                 Array.Empty<byte>(), Array.Empty<byte>(), ctx.VictorArg, ctx.NoCrash, ctx.HoldMs, shared, ctx);
 }
 #endif

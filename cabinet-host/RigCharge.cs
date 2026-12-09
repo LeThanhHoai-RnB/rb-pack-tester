@@ -396,7 +396,18 @@ public static partial class RigCharge
         return bad == 0 ? 0 : 2;
     }
 
-    public static int Run(List<string> a)
+    private static readonly object _runParseLock = new();   // chạy in-process nhiều kênh: khoá lúc PARSE (dùng chung static) rồi mới tách ctx
+
+    /// <summary>Chạy một lệnh --rig-* (subprocess, đồng bộ). Giữ nguyên hành vi cũ.</summary>
+    public static int Run(List<string> a) => RunCore(a, false, null, null, false, null);
+
+    /// <summary>Chạy chuỗi sạc/HV IN-PROCESS nhiều kênh (console --live): KHÔNG lấy link-lock, KHÔNG qua ViaDashboard — dựng ctx rồi
+    /// giao cho ChargeManager (mỗi kênh một luồng, dùng chung card/E-STOP/writer/realtime/Victor). Trả ngay sau khi khởi động.
+    /// Khoá lúc parse vì phần phân tích tham số dùng chung các static của RigCharge.</summary>
+    public static int StartInProcess(List<string> a, ISxWriter cabWriter, Func<int, ChannelRt?> rtOf, bool cabOk, Action<int>? onDone)
+    { lock (_runParseLock) return RunCore(a, true, cabWriter, rtOf, cabOk, onDone); }
+
+    private static int RunCore(List<string> a, bool inProcess, ISxWriter? cabWriter, Func<int, ChannelRt?>? rtOf, bool cabOk, Action<int>? onDone)
     {
         int channel = int.TryParse(Arg(a, "--rig-charge"), out var chv) ? chv : 1;
         string stage = (Arg(a, "--stage") ?? "cmd").ToLowerInvariant();
@@ -510,6 +521,19 @@ public static partial class RigCharge
         if (_hisDir != null && _hisModel == "" && _hisBar != "") _hisModel = RigHis.ModelOf(_hisDir, _hisBar);   // tự nhận model theo mẫu mã sản xuất của trang Model pack
         if (stage is "hv" or "charge") Console.WriteLine(_hisDir != null ? $"  ghi Lịch sử console: {_hisDir} · model \"{_hisModel}\" · mã sản xuất \"{_hisBar}\"" : "  KHÔNG ghi Lịch sử console (thêm --his <thư mục console> --model <tên> --barcode <mã> để ghi)");
         if (!go) { Console.WriteLine("  (chưa có --go: chỉ in kế hoạch, không mở thiết bị nào)"); return 0; }
+#if RB_DAQNAVI && RB_SERIAL
+        if (inProcess)
+        {   // IN-PROCESS nhiều kênh: chỉ nấc hv/charge; KHÔNG link-lock (Dashboard giữ kết nối), KHÔNG ViaDashboard. Dựng ctx riêng rồi giao ChargeManager.
+            if (stage is not ("hv" or "charge")) { Console.WriteLine("  in-process chỉ dùng cho nấc hv/charge."); return 1; }
+            var ictx = new ChargeCtx { Channel = channel, Stage = stage, Ip = ip, Prof = prof, Dbc = dbc, Cfg = cfg, Lim = lim,
+                NoCrash = a.Contains("--no-crash"), HoldMs = (long)Num(a, "--hold", 10) * 1000, VictorArg = Arg(a, "--victor"),
+                InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup,
+                HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
+            var rr = ChargeManager.Start(ictx, cabWriter!, rtOf!, cabOk, onDone);
+            Console.WriteLine(rr.ok ? $"  [in-process] đã khởi động {rr.msg}" : $"  [in-process] KHÔNG khởi động được: {rr.msg}");
+            return rr.ok ? 0 : 2;
+        }
+#endif
         if (stage is "hv" or "charge")
         {
             _linkLock = CabinetLinkLock.TryHold();

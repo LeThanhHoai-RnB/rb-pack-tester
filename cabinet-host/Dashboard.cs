@@ -39,6 +39,16 @@ public static class Dashboard
 
     // ── Một kết nối duy nhất tới tủ (10001): nhịp sống + lệnh điều khiển đi chung, như phần mềm gốc ──
     private static SxTcpWriter? _w; private static readonly object WLock = new();
+
+    /// <summary>ISxWriter dùng chung cho chuỗi sạc in-process (ChargeManager): khoá WLock quanh Send/Poll trên _w (ping loop
+    /// tái tạo _w khi tủ ngắt). Nhiều kênh gửi chung một kết nối; cabinet là server nên nhận lệnh theo kênh.</summary>
+    private sealed class LiveCabWriterImpl : ISxWriter
+    {
+        public string Name => "SX-WRITE live(dashboard):10001";
+        public byte Send(ushort cmd, byte[] payload) { lock (WLock) { if (_w == null) throw new InvalidOperationException("giao diện chưa nối tủ (10001)"); return _w.Send(cmd, payload); } }
+        public SxAck? Poll(ushort cmd, byte sn) { lock (WLock) return _w?.Poll(cmd, sn); }
+    }
+    public static ISxWriter LiveCabWriter { get; } = new LiveCabWriterImpl();
     private static readonly SemaphoreSlim CmdGate = new(1, 1);
     private static readonly Dictionary<int, ChannelRt> Rt = new();
     private static string _ip = "";
@@ -98,9 +108,8 @@ public static class Dashboard
             if (busy.Count > 0) { L($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> từ chối."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
             SxTcpWriter? w; lock (WLock) w = _w;
             if (w == null) { L("  Giao diện chưa nối được tủ (10001) -> không gửi."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
-            using var estop = new SerialEstop(); var guard = new SafetyGuard(estop);
-            Thread.Sleep(300);
-            L($"  E-STOP nhả/an toàn = {estop.EstopOk}");
+            SafetyGuard guard; try { guard = RigEstop.Guard; } catch (Exception ex) { L("  KHÔNG mở được E-STOP COM5: " + ex.Message); L("  KẾT QUẢ: LỖI"); return log.ToString(); }   // một E-STOP dùng chung cả tiến trình (RigEstop)
+            L($"  E-STOP: {RigEstop.EstopInfo}");
             if (!guard.Arm()) { L("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
             L($"  realtime kênh {sc.Ch}: {RtText(sc.Ch)}");
             lock (Lock) if (!Rt.ContainsKey(sc.Ch)) { L("  Không có realtime -> không gửi lệnh ghi."); L("  KẾT QUẢ: LỖI"); return log.ToString(); }
