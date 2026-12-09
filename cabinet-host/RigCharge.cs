@@ -601,11 +601,22 @@ public static partial class RigCharge
 
     /// <summary>Đo 07/12/2026: sau khi bấm Start trên tủ, phần động lực mất ~2 phút mới sẵn sàng; gửi 0x0301 sớm -> tủ từ chối mã 12.
     /// Sẵn sàng = module DC của kênh có truyền thông, trạng thái làm việc 0, bus đã lên. Trả 0 nếu sẵn sàng.</summary>
+    private static readonly object _gdbLock = new();
     private static int CabinetReady(string ip, int channel)
     {
-        using var gdb = new SxTcp();
-        var dcm = gdb.Connect(ip, 10004) ? gdb.ReadIds(SxCmd.GdbDcModule) : null;
-        var mod = dcm == null ? null : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcm)).FirstOrDefault(m => m.Module == channel);
+        // Nhiều kênh trong một tiến trình: hỏi LẦN LƯỢT (khoá) + thử lại. Thực đo 09/12/2026: hai kênh cùng mở cổng 10004 một lúc,
+        // tủ chỉ trả lời một bên -> kênh kia báo "không đọc được trạng thái module DC" và không chạy.
+        DcModule? mod = null;
+        lock (_gdbLock)
+        {
+            for (int k = 0; k < 3 && mod == null; k++)
+            {
+                if (k > 0) System.Threading.Thread.Sleep(700);
+                using var gdb = new SxTcp();
+                var dcm = gdb.Connect(ip, 10004) ? gdb.ReadIds(SxCmd.GdbDcModule) : null;
+                mod = dcm == null ? null : SxGdb.DecodeDcModule(SxGdb.PayloadFromBody(dcm)).FirstOrDefault(m => m.Module == channel);
+            }
+        }
         if (mod == null) { Console.WriteLine("  Không đọc được trạng thái module DC (cổng 10004) -> không gửi Start."); return 1; }
         Console.WriteLine($"  module DC kênh {channel}: truyền thông={mod.CommStatus} trạng thái={mod.WorkState} Vbus={mod.BusVolt:F0} V");
         if (mod.CommStatus != 0 || mod.WorkState != 0 || mod.BusVolt < 900)
