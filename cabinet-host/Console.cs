@@ -544,8 +544,9 @@ public sealed class RbConsole
             if (method == "GET" && path == "/api/run") return RunDetail(Q(query, "id") ?? "");
             if (method == "POST" && path == "/api/rig/stop")
             {   // yêu cầu lần chạy dòng lệnh (hv/charge) dừng có trình tự: ghi file yêu cầu, tiến trình đang chạy tự đọc
-                var rl = RigLive.Read(); if (rl == null || rl.Done) return Err(409, "no_rig_run");
-                File.WriteAllText(RigCharge.StopReqPath, who + " " + DateTime.Now.ToString("o")); _audit.Record(who, "rig-stop", $"kênh {rl.Ch} {rl.Stage}");
+                int.TryParse(Q(query, "ch"), out int sch);   // ?ch=n dừng đúng kênh đó; thiếu -> lần chạy đang chạy mới nhất
+                var rl = sch is >= 1 and <= 4 ? RigLive.ReadCh(sch) : RigLive.Read(); if (rl == null || rl.Done) return Err(409, "no_rig_run");
+                File.WriteAllText(RigCharge.StopReqPath(rl.Ch), who + " " + DateTime.Now.ToString("o")); _audit.Record(who, "rig-stop", $"kênh {rl.Ch} {rl.Stage}");
                 return Json(new { ok = true });
             }
             if (method == "GET" && path == "/api/run/tele")
@@ -741,10 +742,10 @@ public sealed class RbConsole
     public bool WmsStop(int ch)
     {
         if (!_live || !Dashboard.LiveOn || ch < 1 || ch > 4) return false;
-        var prl = RigLive.Read();
+        var prl = RigLive.ReadCh(ch);
         if (prl != null && !prl.Done && prl.Ch == ch)
         {   // đang chạy chuỗi có pack trên kênh này: console đã nhả kết nối tủ -> yêu cầu tiến trình đó dừng có trình tự (như nút Dừng lần chạy)
-            try { File.WriteAllText(RigCharge.StopReqPath, "wms " + DateTime.Now.ToString("o")); _audit.Record("wms", "rig-stop", $"kênh {ch} {prl.Stage}"); return true; } catch { return false; }
+            try { File.WriteAllText(RigCharge.StopReqPath(ch), "wms " + DateTime.Now.ToString("o")); _audit.Record("wms", "rig-stop", $"kênh {ch} {prl.Stage}"); return true; } catch { return false; }
         }
         bool ok = Dashboard.LiveOp("stop", ch, 2).Contains("KẾT QUẢ: OK");
         _audit.Record("wms", "live-stop", $"kênh {ch} · {(ok ? "OK" : "LỖI")}");

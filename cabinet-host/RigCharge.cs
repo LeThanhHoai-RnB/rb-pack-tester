@@ -66,24 +66,37 @@ public sealed class RigLiveState
 }
 public static class RigLive
 {
-    public static string PathOf => Path.Combine(Path.GetTempPath(), "rb-rig-live.json");
+    /// <summary>Mỗi kênh một file trạng thái (nhiều kênh chạy song song trong một tiến trình, không đè nhau).</summary>
+    public static string PathOf(int ch) => Path.Combine(Path.GetTempPath(), $"rb-rig-live-ch{ch}.json");
     public static double? N(double x) => double.IsNaN(x) || double.IsInfinity(x) ? null : Math.Round(x, 2);
     public static void Write(RigLiveState s, string? path = null)
     {
-        try { string p = path ?? PathOf, tmp = p + ".tmp"; File.WriteAllText(tmp, System.Text.Json.JsonSerializer.Serialize(s)); File.Move(tmp, p, true); } catch { }
+        try { string p = path ?? PathOf(s.Ch), tmp = p + ".tmp"; File.WriteAllText(tmp, System.Text.Json.JsonSerializer.Serialize(s)); File.Move(tmp, p, true); } catch { }
     }
-    /// <summary>Đọc trạng thái còn mới: đang chạy = file ghi trong 6 s gần đây; đã xong = giữ hiển thị 10 phút.</summary>
-    public static RigLiveState? Read(string? path = null)
+    /// <summary>Đọc một file trạng thái còn mới: đang chạy = ghi trong 6 s gần đây; đã xong = giữ hiển thị 10 phút.</summary>
+    private static RigLiveState? ReadFile(string p)
     {
         try
         {
-            string p = path ?? PathOf; if (!File.Exists(p)) return null;
+            if (!File.Exists(p)) return null;
             double age = (DateTime.UtcNow - File.GetLastWriteTimeUtc(p)).TotalSeconds;
             var s = System.Text.Json.JsonSerializer.Deserialize<RigLiveState>(File.ReadAllText(p)); if (s == null) return null;
             return age <= (s.Done ? 600 : 6) ? s : null;
         }
         catch { return null; }
     }
+    /// <summary>path != null: đọc đúng file đó (test / một kênh). path == null: quét 4 kênh, trả lần chạy ĐANG chạy mới nhất
+    /// (dùng cho kiểm "đang bận"); không có kênh nào đang chạy thì trả lần vừa xong mới nhất.</summary>
+    public static RigLiveState? Read(string? path = null)
+    {
+        if (path != null) return ReadFile(path);
+        RigLiveState? act = null, done = null;
+        for (int ch = 1; ch <= 4; ch++) { var s = ReadFile(PathOf(ch)); if (s == null) continue; if (!s.Done) act ??= s; else done = s; }
+        return act ?? done;
+    }
+    public static RigLiveState? ReadCh(int ch) => ReadFile(PathOf(ch));
+    /// <summary>Mọi kênh còn trạng thái mới (đang chạy hoặc vừa xong) — cho giao diện hiển thị nhiều kênh.</summary>
+    public static List<RigLiveState> ReadAll() { var l = new List<RigLiveState>(); for (int ch = 1; ch <= 4; ch++) { var s = ReadFile(PathOf(ch)); if (s != null) l.Add(s); } return l; }
 }
 
 public sealed class RigFlowSupervisor
@@ -301,7 +314,7 @@ public sealed class RigHis
     }
 }
 
-public static class RigCharge
+public static partial class RigCharge
 {
     private static string? Arg(List<string> a, string k) { int i = a.IndexOf(k); return i >= 0 && i + 1 < a.Count && !a[i + 1].StartsWith("--") ? a[i + 1] : null; }
     private static double Num(List<string> a, string k, double d) => double.TryParse(Arg(a, k), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : d;
@@ -551,7 +564,9 @@ public static class RigCharge
         if (r.idx >= d.Length) return false; bool on = sinceMs >= r.delay && sinceMs < r.delay + r.ms;
         d[r.idx] = on ? (byte)(d[r.idx] | r.mask) : (byte)(d[r.idx] & ~r.mask); return on;
     }
-    private static double _maxAh; private static int _cellCount; public static string StopReqPath => Path.Combine(Path.GetTempPath(), "rb-rig-stop.req");
+    private static double _maxAh; private static int _cellCount;
+    /// <summary>Yêu cầu dừng có trình tự cho MỘT kênh (console/WMS đặt file; luồng kênh thấy thì tự dừng). Mỗi kênh một file.</summary>
+    public static string StopReqPath(int ch) => Path.Combine(Path.GetTempPath(), $"rb-rig-stop-ch{ch}.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được được cho qua (mặc định bit 58 DBC offline; --stop-on-dbc-offline để dừng)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
@@ -647,25 +662,41 @@ public static class RigCharge
         catch (Exception ex) { Console.WriteLine($"  !! không gọi được giao diện: {ex.Message}"); return 3; }
     }
 #if RB_DAQNAVI && RB_SERIAL
-    private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash, long holdMs = 10000)
+    // shared != null: chạy IN-PROCESS nhiều kênh — dùng E-STOP/guard, card, writer tủ, realtime, Victor DÙNG CHUNG (không tự mở, không tự dọn chung).
+    // shared == null: đường subprocess cũ — tự mở mọi thứ như trước (không hồi quy). ctx != null: tham số riêng của kênh thay cho static.
+    private static int RunHw(int channel, string stage, string ip, RigProfile prof, Dbc dbc, StartConfig cfg, RigLimits lim, byte[] adv, byte[] add, string? victorArg, bool noCrash, long holdMs = 10000, RigShared? shared = null, ChargeCtx? ctx = null)
     {
-        using var estop = new SerialEstop();
-        var guard = new SafetyGuard(estop);
-        System.Threading.Thread.Sleep(300);
-        Console.WriteLine($"  E-STOP nhả/an toàn = {estop.EstopOk}");
-        if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); return 2; }
+        SerialEstop? estop = null; SafetyGuard guard;
+        if (shared != null) guard = shared.Guard;   // E-STOP/guard dùng chung, đã ARM ở ChargeManager
+        else
+        {
+            estop = new SerialEstop(); guard = new SafetyGuard(estop);
+            System.Threading.Thread.Sleep(300);
+            Console.WriteLine($"  E-STOP nhả/an toàn = {estop.EstopOk}");
+            if (!guard.Arm()) { Console.WriteLine("  KHÔNG ARM (E-STOP) -> dừng. [fail-safe]"); estop.Dispose(); return 2; }
+        }
 
-        using var writer = new SxTcpWriter(ip);
-        ChannelRt? rt = null; long rtAt = -1; var cap = new List<byte>();
+        SxTcpWriter? ownWriter = shared == null ? new SxTcpWriter(ip) : null;
+        ISxWriter writer = (ISxWriter?)ownWriter ?? shared!.CabWriter;   // shared: kết nối tủ dùng chung (LockedSxWriter)
+        ChannelRt? rt = null; long rtAt = -1; var cap = new List<byte>(); ChannelRt? lastSharedRt = null;
         long t0 = Environment.TickCount64; long Now() => Environment.TickCount64 - t0;
         using var cts = new CancellationTokenSource(); SxLifesync? life = null;
-        try { life = new SxLifesync(10000); _ = life.Listen((_, dg) => { lock (cap) cap.AddRange(dg); }, cts.Token); }
-        catch (Exception ex) { Console.WriteLine($"  KHÔNG mở được UDP 10000 ({ex.Message}) -> không có realtime của tủ."); if (stage != "hv") return 1; }
+        if (shared == null)   // tự nghe UDP 10000; shared: giao diện (Dashboard) nghe chung rồi demux theo kênh
+        {
+            try { life = new SxLifesync(10000); _ = life.Listen((_, dg) => { lock (cap) cap.AddRange(dg); }, cts.Token); }
+            catch (Exception ex) { Console.WriteLine($"  KHÔNG mở được UDP 10000 ({ex.Message}) -> không có realtime của tủ."); if (stage != "hv") { ownWriter?.Dispose(); estop?.Dispose(); return 1; } }
+        }
         long nextLife = 0, nextRt = 0;
         void Cabinet()
         {
             long now = Now();
-            if (now >= nextLife) { try { writer.LifeSync(); } catch { } nextLife = now + 3000; }
+            if (shared != null)
+            {   // realtime dùng chung: đổi tham chiếu = có bản mới -> ghi nhận mốc theo đồng hồ của luồng kênh này
+                var c = shared.RtOf(channel);
+                if (c != null && !ReferenceEquals(c, lastSharedRt)) { lastSharedRt = c; rt = c; rtAt = now; }
+                return;
+            }
+            if (now >= nextLife) { try { ownWriter!.LifeSync(); } catch { } nextLife = now + 3000; }
             if (now >= nextRt)
             {
                 nextRt = now + 1000; byte[] b; lock (cap) { b = cap.ToArray(); cap.Clear(); }
@@ -676,7 +707,7 @@ public static class RigCharge
         try
         {
             bool needCab = stage != "hv";
-            bool cabOk = writer.Connect();
+            bool cabOk = shared != null ? shared.CabOk : ownWriter!.Connect();
             Console.WriteLine($"  tủ {ip}:10001 = {(cabOk ? "đã nối" : "KHÔNG nối")}");
             if (!cabOk && needCab) return 1;
             if (cabOk) { long tw = Now(); while (Now() - tw < 4000 && guard.WriteAllowed()) { Cabinet(); System.Threading.Thread.Sleep(50); } }
@@ -786,19 +817,31 @@ public static class RigCharge
             }
 
             // ---- nấc hv / charge ----
+            // ctx == null (subprocess): tham số riêng của kênh lấy từ static (dòng lệnh). ctx != null (in-process nhiều kênh): từ ctx (không dùng chung static).
+            ctx ??= new ChargeCtx { InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
             string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6"; int port = channel % 2 == 1 ? 4001 : 4003;
             var (vicIpDef, vicSrc) = VictorCrashSignal.ForChannel(channel);
-            using var dio = new Pci1734Daq(); dio.AllZero();
+            Pci1734Daq dio; bool ownCard = shared == null;
+            if (shared != null) dio = shared.Dio; else { dio = new Pci1734Daq(); dio.AllZero(); }   // shared: một card chung, dọn theo kênh = ZeroChannel
             using var bus = new CanetTcp(canIp, port, 0);
-            if (!bus.Connect(4000)) { Console.WriteLine($"  KHÔNG nối CANET {canIp}:{port}"); return 1; }
-            VictorScpi? vic = null; VictorCrashSignal? crash = null;
+            if (!bus.Connect(4000)) { Console.WriteLine($"  KHÔNG nối CANET {canIp}:{port}"); if (ownCard) dio.Dispose(); return 1; }
+            VictorScpi? vic = null; VictorCrashSignal? crash = null;   // vic != null = Victor RIÊNG của kênh (dispose cuối); shared Victor KHÔNG dispose ở đây
             if (!noCrash)
             {
-                vic = new VictorScpi(victorArg ?? vicIpDef, 8010);
-                if (!vic.Connect()) { Console.WriteLine("  KHÔNG nối Victor (crash-PWM). Dùng --no-crash nếu trạm không cần."); vic.Dispose(); return 1; }
-                crash = new VictorCrashSignal(vic, vicSrc);
+                if (shared != null)
+                {
+                    var (sv, slk) = shared.VictorFor(channel);
+                    if (sv == null) { Console.WriteLine("  Victor dùng chung chưa mở cho nhóm kênh này -> không chạy."); if (ownCard) dio.Dispose(); return 1; }
+                    crash = new VictorCrashSignal(sv, vicSrc, scpiLock: slk);   // chung một Victor theo nhóm, mỗi kênh một SOURce, khoá quanh SCPI
+                }
+                else
+                {
+                    vic = new VictorScpi(victorArg ?? vicIpDef, 8010);
+                    if (!vic.Connect()) { Console.WriteLine("  KHÔNG nối Victor (crash-PWM). Dùng --no-crash nếu trạm không cần."); vic.Dispose(); return 1; }
+                    crash = new VictorCrashSignal(vic, vicSrc);
+                }
             }
-            var pci = new Pci1734Do(dio, guard); var pump = new CanetPump(bus, guard);
+            var pci = shared?.Pci ?? new Pci1734Do(dio, guard); var pump = new CanetPump(bus, guard);
             var fb = new RigFeedback();
             string? nHv = prof.Name(dbc, "HvSts", "HVOnOff_STS"), nSys = prof.Name(dbc, "SysSts", "Sys_STS"), nHvil = prof.Name(dbc, "Hvil", "HVIL_STS"),
                 nIns = prof.Name(dbc, "Insulation", "PackInsuRes"), nV = prof.Name(dbc, "PackVoltage", "HVPackVol_MEAS"), nI = prof.Name(dbc, "PackCurrent", "PackCur_MEAS"),
@@ -824,7 +867,7 @@ public static class RigCharge
                 {
                     var d = (byte[])f.init.Clone();
                     if (f.id == reqMsg.Id) SignalCodec.PackPhys(reqMsg.Sig(nReq!)!, HvReqOn() ? 1 : 0, d);
-                    if (_insReq is { } ir && f.id == ir.id)
+                    if (ctx.InsReq is { } ir && f.id == ir.id)
                     {
                         if (insReqT0 < 0) insReqT0 = Now(); bool on = ApplyInsReq(ir, d, Now() - insReqT0);
                         if (on != insReqOn) { insReqOn = on; Console.WriteLine($"  [0x{ir.id:X}] bit yêu cầu (byte {ir.idx}, mask 0x{ir.mask:X2}) -> {(on ? "BẬT" : "TẮT")} lúc {(Now() - insReqT0) / 1000.0:F1} s"); }
@@ -834,8 +877,8 @@ public static class RigCharge
                 });
             }
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
-            var rh = RigHis.Open(_hisDir, channel, stage, _hisModel, _hisBar, id: _hisId);
-            var tele = new BmsTelemetry(prof, dbc) { CellCount = _cellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, _canLog) : null;
+            var rh = RigHis.Open(ctx.HisDir, channel, stage, ctx.HisModel, ctx.HisBar, id: ctx.HisId);
+            var tele = new BmsTelemetry(prof, dbc) { CellCount = ctx.CellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath(channel)); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, ctx.CanLog) : null;
             void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             try
@@ -843,7 +886,7 @@ public static class RigCharge
                 bool trimDone = false; long nextLive = 0, lastDc = 0; string lastCab = ""; var liveLog = new List<string>();
                 void Live(bool done, string result)
                 {
-                    var ls = new RigLiveState { Ch = channel, Stage = stage, Model = _hisModel ?? "", Phase = orch.Phase.ToString(), Note = orch.Note ?? "", At = DateTime.Now.ToString("HH:mm:ss"), Elapsed = Math.Round(Now() / 1000.0, 1), Done = done, Result = result,
+                    var ls = new RigLiveState { Ch = channel, Stage = stage, Model = ctx.HisModel ?? "", Phase = orch.Phase.ToString(), Note = orch.Note ?? "", At = DateTime.Now.ToString("HH:mm:ss"), Elapsed = Math.Round(Now() / 1000.0, 1), Done = done, Result = result,
                         Hv = fb.HvSts, Sys = fb.SysSts, HvilOk = fb.HvilOk, InsKohm = fb.InsulationKohm, BmsV = fb.BmsVolt < 0 ? null : RigLive.N(fb.BmsVolt), BmsI = RigLive.N(fb.PackCur), Soc = fb.Soc < 0 ? null : RigLive.N(fb.Soc), TempMax = RigLive.N(fb.CellTempMax), AllowChg = fb.AllowChg < 0 ? null : RigLive.N(fb.AllowChg),
                         CabStatus = rt?.StatusName ?? "", CabV = rt != null ? RigLive.N(rt.V) : null, CabI = rt != null ? RigLive.N(rt.I) : null, CabStep = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "", Log = liveLog.TakeLast(14).ToList(),
                         HisId = rh?.Id ?? "", Cells = tele.Cells.Select(x => RigLive.N(x)).ToArray(), Temps = tele.Temps.Select(x => RigLive.N(x)).ToArray(), Tele = tele.Val.ToDictionary(kv => kv.Key, kv => RigLive.N(kv.Value)) };
@@ -881,26 +924,26 @@ public static class RigCharge
                     {   // E-STOP: Abort gửi 0x0302 Stop tới tủ rồi mở rơ-le NGAY, không chờ (anh Hoài quyết 07/12/2026)
                         orch.Abort("E-STOP/guard mất an toàn"); break;
                     }
-                    if (_sup != null && !trimDone && orch.Phase == StartPhase.OcvChecked)
+                    if (ctx.Sup != null && !trimDone && orch.Phase == StartPhase.OcvChecked)
                     {   // SOC ban đầu đã thoả điều kiện cắt của các bước đầu (vd pack SOC thấp, bước 1 là xả tới SOC cao hơn) -> không nạp các bước đó, tránh tủ xả/sạc một nhịp rồi mới nhảy
                         trimDone = true; int skip = RigFlowSupervisor.SkipLeading(cfg.Steps, fb.Soc);
                         if (skip > 0)
                         {
                             Console.WriteLine($"  [quy trình] SOC ban đầu {fb.Soc:F1}% đã thoả điều kiện cắt của {skip} bước đầu ({string.Join(", ", cfg.Steps.Take(skip).Select(x => x.Name))}) -> bỏ qua, nạp {cfg.Steps.Count - skip} bước còn lại");
-                            cfg.Steps = cfg.Steps.Skip(skip).ToList(); _sup = new RigFlowSupervisor(cfg.Steps);
+                            cfg.Steps = cfg.Steps.Skip(skip).ToList(); ctx.Sup = new RigFlowSupervisor(cfg.Steps);
                         }
                     }
                     if (orch.Phase == StartPhase.Running)
                     {
                         pump.Tick(now);
-                        if (runAt < 0) { runAt = now; baseDc = (rt?.DcAlarm ?? 0) | _dcIgnore; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
+                        if (runAt < 0) { runAt = now; baseDc = (rt?.DcAlarm ?? 0) | ctx.DcIgnore; baseAc = rt?.AcAlarm ?? 0; lim.PreStatus = rt != null ? (int)rt.Status : -1; }
                         res = userStop ? (stopWho, false)
-                            : _maxAh > 0 && Math.Abs(tele.AhNet) >= _maxAh ? ($"đã đủ {_maxAh:0.###} Ah theo đếm dòng BMS (--max-ah)", true)
+                            : ctx.MaxAh > 0 && Math.Abs(tele.AhNet) >= ctx.MaxAh ? ($"đã đủ {ctx.MaxAh:0.###} Ah theo đếm dòng BMS (--max-ah)", true)
                             : RigMonitor.Check(rt, rtAt < 0 ? long.MaxValue : now - rtAt, fb, now - fb.LastBmsMs, lim, now - runAt, baseDc, baseAc, stage == "charge", ref sawCharge);
-                        if (_sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
-                        if (res == null && _sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000 && RigFlowSupervisor.StepUsable((int)rt.Status))
+                        if (ctx.Sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
+                        if (res == null && ctx.Sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000 && RigFlowSupervisor.StepUsable((int)rt.Status))
                         {
-                            var fa = _sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now);
+                            var fa = ctx.Sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now);
                             if (fa.act == RigFlowSupervisor.Act.Finish) res = (fa.why, true);
                             else if (fa.act == RigFlowSupervisor.Act.Fault) res = (fa.why, false);
                             else if (fa.act == RigFlowSupervisor.Act.Jump)
@@ -931,7 +974,7 @@ public static class RigCharge
                     if (now >= nextLive)
                     {
                         nextLive = now + 500; Live(false, "");
-                        if (!userStop && File.Exists(StopReqPath)) { try { File.Delete(StopReqPath); } catch { } userStop = true; stopWho = "người vận hành bấm Dừng trên console"; Console.WriteLine($"  t={now / 1000.0:F1}s nhận yêu cầu dừng từ console"); }
+                        if (!userStop && File.Exists(StopReqPath(channel))) { try { File.Delete(StopReqPath(channel)); } catch { } userStop = true; stopWho = "người vận hành bấm Dừng trên console"; Console.WriteLine($"  t={now / 1000.0:F1}s nhận yêu cầu dừng từ console"); }
                     }
                     if (now >= nextRep)
                     {
@@ -957,8 +1000,10 @@ public static class RigCharge
             {
                 try { pci.SetLine(channel, ChLine.Kl15, false); } catch { }
                 System.Threading.Thread.Sleep(1000);
-                dio.AllZero(); crash?.Off(); vic?.Dispose();
-                Console.WriteLine("  KL15 OFF -> BMS+ OFF -> crash OFF; 32 DO = 0. [fail-safe]");
+                if (ownCard) dio.AllZero(); else dio.ZeroChannel(channel);   // shared: chỉ dọn port của kênh này, không đụng kênh khác đang chạy
+                crash?.Off(); vic?.Dispose();   // vic != null chỉ khi Victor RIÊNG của kênh; shared Victor KHÔNG dispose ở đây
+                Console.WriteLine(ownCard ? "  KL15 OFF -> BMS+ OFF -> crash OFF; 32 DO = 0. [fail-safe]" : $"  KL15 OFF -> BMS+ OFF -> crash OFF; DO kênh {channel} = 0. [fail-safe]");
+                if (ownCard) dio.Dispose();
             }
             foreach (var l in orch.CmdLog) Console.WriteLine(l);
             if (fallTrace.Count > 0) Console.WriteLine("  [đo BMS] dòng BMS sau Stop: " + string.Join(" · ", fallTrace));
@@ -967,7 +1012,7 @@ public static class RigCharge
             if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
             return orch.Phase == StartPhase.Stopped && res is { done: true } ? 0 : 4;
         }
-        finally { cts.Cancel(); life?.Dispose(); }
+        finally { cts.Cancel(); life?.Dispose(); ownWriter?.Dispose(); estop?.Dispose(); }
     }
 #endif
 }

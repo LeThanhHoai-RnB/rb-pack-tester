@@ -164,16 +164,17 @@ public interface ICrashSignal
 public sealed class VictorCrashSignal : ICrashSignal, IDisposable
 {
     private readonly VictorScpi _v;
+    private readonly object _lk;              // khoá SCPI: hai kênh (SOURce1/2) chung MỘT Victor -> không để Send/Query xen nhau
     private readonly int _src; private readonly double _freq, _ampl, _offs, _duty; private readonly string _wave;
     public string Name { get; }
 
     /// <summary>Kênh test -> (IP Victor, ngõ ra) theo scheme VF3 của trạm.</summary>
     public static (string ip, int source) ForChannel(int channel) => (channel <= 2 ? "10.227.234.3" : "10.227.234.4", channel % 2 == 1 ? 1 : 2);
 
-    public VictorCrashSignal(VictorScpi v, int source = 1, double freqHz = 4.17, double amplV = 9.99, double offsetV = 2.5, double dutyPct = 83.0, string wave = "CMOS")
+    public VictorCrashSignal(VictorScpi v, int source = 1, double freqHz = 4.17, double amplV = 9.99, double offsetV = 2.5, double dutyPct = 83.0, string wave = "CMOS", object? scpiLock = null)
     {
         if (source is not (1 or 2)) throw new ArgumentOutOfRangeException(nameof(source));
-        _v = v; _src = source; _freq = freqHz; _ampl = amplV; _offs = offsetV; _duty = dutyPct; _wave = wave; Name = $"{v.Name} SOURce{source} crash-PWM";
+        _v = v; _lk = scpiLock ?? new object(); _src = source; _freq = freqHz; _ampl = amplV; _offs = offsetV; _duty = dutyPct; _wave = wave; Name = $"{v.Name} SOURce{source} crash-PWM";
     }
 
     private static string F(double x) => x.ToString(CultureInfo.InvariantCulture);   // KHÔNG theo locale (tránh dấu phẩy)
