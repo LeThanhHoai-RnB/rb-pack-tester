@@ -113,6 +113,19 @@ def svg_chart(title, series, t0, t1, bands, w=720, h=246):
     return "".join(out)
 
 
+def logo_uri(data_dir, who):
+    """Logo của trạm (logo-vendor.* / logo-customer.* trong thư mục dữ liệu, ngoài Git) -> data URI; không có file -> ''."""
+    import base64
+    for ext, mime in (("png", "image/png"), ("jpg", "image/jpeg"), ("jpeg", "image/jpeg"), ("svg", "image/svg+xml"), ("webp", "image/webp")):
+        p = os.path.join(data_dir, f"logo-{who}.{ext}")
+        try:
+            if os.path.isfile(p) and 0 < os.path.getsize(p) <= 1_000_000:
+                return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode("ascii")
+        except OSError:
+            pass
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -277,6 +290,10 @@ def main():
     """
     H = []
     H.append(f"<!doctype html><html lang='vi'><head><meta charset='utf-8'><title>Báo cáo lần chạy {e(a.run)}</title><style>{css}</style></head><body>")
+    lv, lc = logo_uri(a.data, "vendor"), logo_uri(a.data, "customer")
+    if lv or lc:
+        im = lambda u: f"<img src='{u}' style='max-height:42pt;max-width:160pt' alt=''>" if u else "<span></span>"
+        H.append(f"<div style='display:flex;justify-content:space-between;align-items:center;margin-bottom:6pt'>{im(lv)}{im(lc)}</div>")
     H.append("<h1>BÁO CÁO CHẠY QUY TRÌNH SẠC / XẢ PACK</h1>")
     H.append(f"<div class='sub'>Phần mềm RB Pack Tester · {e(st.get('Plant', ''))} · {e(st.get('Line', ''))} · trạm {e(st.get('Station', ''))}</div>")
     H.append(table([], []).replace("<table>", "<table class='kv'>").replace("<tr></tr>", "") [:-8] + "".join(

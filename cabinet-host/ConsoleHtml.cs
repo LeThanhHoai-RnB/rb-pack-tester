@@ -13,6 +13,9 @@ body{margin:0;font:14px/1.45 system-ui,"Segoe UI",sans-serif;background:var(--bg
 nav{width:208px;flex:none;background:var(--panel);border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:2px}
 nav .brand{font-weight:700;font-size:16px;padding:4px 8px 12px}
 nav .brand small{display:block;font-weight:400;color:var(--mut);font-size:12px}
+.blogo{display:flex;gap:8px;align-items:center;margin-bottom:6px} .blogo:empty{display:none} .blogo img{max-height:30px;max-width:86px;background:#fff;border-radius:4px;padding:2px 4px}
+.llogo{display:flex;gap:16px;align-items:center;justify-content:center;margin-bottom:14px} .llogo:empty{display:none} .llogo img{max-height:54px;max-width:150px;background:#fff;border-radius:6px;padding:4px 8px}
+.rlogo{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px} .rlogo:empty{display:none} .rlogo img{max-height:46px;max-width:170px;background:#fff;border-radius:4px;padding:2px 6px}
 nav a{display:block;padding:8px 10px;border-radius:6px;color:var(--txt);text-decoration:none;cursor:pointer}
 nav a:hover{background:var(--panel2)} nav a.sel{background:var(--acc);color:#fff}
 nav .sp{flex:1} #lang{display:flex;gap:4px;padding:6px 4px}
@@ -46,7 +49,7 @@ h3.sec{margin:20px 0 8px;font-size:15px} .cellx{background:var(--panel);border:1
 @media(max-width:820px){body{flex-direction:column}nav{width:auto;flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}
  nav .brand{padding:6px 10px;white-space:nowrap} nav .brand small{display:none} nav a{white-space:nowrap} nav .sp{display:none} main{padding:14px 16px 30px} .two{grid-template-columns:1fr}}
 </style></head><body>
-<nav><div class=brand>RB Pack Tester<small id=brandsub></small></div><div id=menu style="display:contents"></div><div class=sp></div><div id=usr></div><div id=lang></div></nav>
+<nav><div class=brand><div id=blogo class=blogo></div>RB Pack Tester<small id=brandsub></small></div><div id=menu style="display:contents"></div><div class=sp></div><div id=usr></div><div id=lang></div></nav>
 <main id=main></main>
 <script>
 const L={vi:{_n:"Tiếng Việt",sub:"trạm test pack A9",
@@ -166,13 +169,14 @@ function nav(){$('#brandsub').textContent=t('sub');$('#menu').innerHTML=authed?P
 function go(p){page=p;location.hash=p;hisSel=null;nav();render()}
 /* ── cổng: tạo admin lần đầu / đăng nhập ── */
 function gate(){clearInterval(timer);timer=null;const su=me.setup;
- $('#main').innerHTML=`<div class="card login"><h1>${su?t('setup_t'):'RB Pack Tester'}</h1><p class=sub>${su?t('setup_s'):t('login_s')}</p><form id=lf>
+ $('#main').innerHTML=`<div class="card login"><div class=llogo>${logos()}</div><h1>${su?t('setup_t'):'RB Pack Tester'}</h1><p class=sub>${su?t('setup_s'):t('login_s')}</p><form id=lf>
   <label>${t('user')}<input id=lu autocomplete=username required></label><label>${t('pass')}<input id=lp type=password autocomplete="${su?'new-password':'current-password'}" required></label>
   ${su?`<label>${t('pass2')}<input id=lp2 type=password autocomplete=new-password required></label>`:''}<div class=row><button class=pri>${su?t('create'):t('login')}</button><span id=lm class=bad></span></div></form></div>`;
  $('#lu').focus();$('#lf').onsubmit=async ev=>{ev.preventDefault();$('#lm').textContent='';if(su&&$('#lp').value!==$('#lp2').value){$('#lm').textContent=t('mismatch');return}
   try{const r=await raw(su?'/api/setup':'/api/login',{method:'POST',body:JSON.stringify({user:$('#lu').value.trim(),pass:$('#lp').value})}),x=await r.json();
    if(!r.ok){$('#lm').textContent=em(x.error);if(x.error==='setup_done')boot();return}setTok(x.token);boot()}catch(e){$('#lm').textContent=t('err')+': '+e.message}}}
-async function boot(){clearInterval(timer);timer=null;try{const r=await raw('/api/me');me=await r.json()}catch(e){$('#main').innerHTML=`<p class=bad>${t('err')}: ${esc(e.message)}</p>`;return}
+let LOGO={vendor:'',customer:''};const limg=u=>u?`<img src="${u}" alt="">`:'';const logos=()=>limg(LOGO.vendor)+limg(LOGO.customer);
+async function boot(){clearInterval(timer);timer=null;try{LOGO=await(await raw('/api/logos')).json()}catch(e){}if($('#blogo'))$('#blogo').innerHTML=logos();try{const r=await raw('/api/me');me=await r.json()}catch(e){$('#main').innerHTML=`<p class=bad>${t('err')}: ${esc(e.message)}</p>`;return}
  authed=!me.auth||!!me.user;nav();authed?render():gate()}
 function head(k){return `<h1>${t(k+'_t')}</h1><p class=sub>${t(k+'_s')}</p>`}
 function render(){clearInterval(timer);timer=null;({over:pOver,chan:pChan,flow:pFlow,mdl:pMdl,his:pHis,dev:pDev,wiz:pWiz,stat:pStat,set:pSet,acc:pAcc})[page]()}
@@ -185,7 +189,7 @@ const stTag=s=>`<span class="tag ${s==='Running'?'run':s==='Pass'?'ok':s==='Fail
 let SET=null;const setGet=async()=>{try{SET=await api('/api/settings')}catch(e){}return SET};
 const party=(p,k)=>p&&(p.Name||p.Address||p.Phone||p.Email)?`<div><small class=mut>${t(k)}</small><div><b>${esc(p.Name)}</b></div><div>${esc(p.Address)}</div><div class=mut>${[p.Contact,p.Phone,p.Email,p.Website].filter(Boolean).map(esc).join(' · ')}</div></div>`:'';
 const rhead=()=>{const s=SET&&SET.settings;if(!s)return'';const a=party(s.Vendor,'vend'),b=party(s.Customer,'cust'),c=[s.Plant,s.Line,s.Station].filter(Boolean).map(esc).join(' · ');
- return a||b||c?`<div class="card rhead"><div class=two>${a||'<div></div>'}${b||'<div></div>'}</div>${c?`<div class=mut style="margin-top:6px">${t('stn')}: ${c}</div>`:''}</div>`:''};
+ const lg=LOGO.vendor||LOGO.customer?`<div class=rlogo>${limg(LOGO.vendor)||'<span></span>'}${limg(LOGO.customer)||'<span></span>'}</div>`:'';return a||b||c||lg?`<div class="card rhead">${lg}<div class=two>${a||'<div></div>'}${b||'<div></div>'}</div>${c?`<div class=mut style="margin-top:6px">${t('stn')}: ${c}</div>`:''}</div>`:''};
 const signs=()=>`<div class=signs><div>${t('sign_op')}</div><div>${t('sign_qc')}</div><div>${t('sign_cu')}</div></div>`;
 
 /* ── Cài đặt ── */

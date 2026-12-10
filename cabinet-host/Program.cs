@@ -889,6 +889,11 @@ static int SelfTest(bool verbose = false)
               RigLive.Write(new RigLiveState { Ch = 1, Stage = "charge", Phase = "Running", BmsV = RigLive.N(363.6), BmsI = RigLive.N(double.NaN), Soc = 23.5, Log = { "a" } }, rlp);
               var rlr = RigLive.Read(rlp); CHK(rlr != null && rlr.Ch == 1 && rlr.BmsV == 363.6 && rlr.BmsI == null && rlr.Log.Count == 1, "rig-live: ghi/đọc trạng thái lần chạy (NaN -> null)");
               File.SetLastWriteTimeUtc(rlp, DateTime.UtcNow.AddSeconds(-30)); CHK(RigLive.Read(rlp) == null, "rig-live: đang chạy mà file cũ quá 6 s -> coi như không có");
+              { string ld = Path.Combine(Path.GetTempPath(), "rb-logo-test-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(ld);
+                CHK(RbConsole.LogoDataUri(ld, "vendor") == "", "logo: không có file -> rỗng");
+                File.WriteAllBytes(Path.Combine(ld, "logo-vendor.png"), new byte[] { 1, 2, 3 });
+                CHK(RbConsole.LogoDataUri(ld, "vendor") == "data:image/png;base64,AQID" && RbConsole.LogoDataUri(ld, "customer") == "", "logo: file png -> data URI, bên kia vẫn rỗng");
+                try { Directory.Delete(ld, true); } catch { } }
               RigLive.Write(new RigLiveState { Ch = 1, Done = true, Result = "x" }, rlp); File.SetLastWriteTimeUtc(rlp, DateTime.UtcNow.AddSeconds(-30)); CHK(RigLive.Read(rlp)?.Done == true, "rig-live: lần chạy đã xong vẫn hiện trong 10 phút");
               try { File.Delete(rlp); } catch { } }
             CHK(RigFlowSupervisor.SkipLeading(F(), 15) == 1, "flow-sup: pack vào ở SOC thấp hơn ngưỡng xả -> bỏ bước xả, không nạp cho tủ");

@@ -407,6 +407,7 @@ public sealed class RbConsole
         try
         {
             if (method == "GET" && path == "/") return (200, "text/html; charset=utf-8", ConsoleHtml.Page);
+            if (method == "GET" && path == "/api/logos") return Json(new { vendor = LogoDataUri(_dir, "vendor"), customer = LogoDataUri(_dir, "customer") });
             if (AuthRoutes(method, path, reqBody, token) is { } ar) return ar;
 
             var me = _requireAuth ? _auth.Validate(token) : new AuthUser { Name = "local", Role = Role.Admin };
@@ -967,6 +968,22 @@ public sealed class RbConsole
         return json;
     }
 
+    /// <summary>Logo của trạm: file logo-vendor.* / logo-customer.* (png, jpg, svg, webp) trong thư mục dữ liệu, ngoài Git. Không có file -> "".
+    /// Trả data URI để nhúng thẳng vào trang và báo cáo (in PDF không cần tải thêm). Giới hạn 1 MB.</summary>
+    public static string LogoDataUri(string dir, string who)
+    {
+        foreach (var (ext, mime) in new[] { ("png", "image/png"), ("jpg", "image/jpeg"), ("jpeg", "image/jpeg"), ("svg", "image/svg+xml"), ("webp", "image/webp") })
+        {
+            try
+            {
+                string p = Path.Combine(dir, $"logo-{who}.{ext}"); if (!File.Exists(p)) continue;
+                var b = File.ReadAllBytes(p); if (b.Length == 0 || b.Length > 1_000_000) continue;
+                return $"data:{mime};base64,{Convert.ToBase64String(b)}";
+            }
+            catch { }
+        }
+        return "";
+    }
     private static (int, string, string) Json(object o) => (200, "application/json", JsonSerializer.Serialize(o, J));
     private static string? Q(string? q, string k)
     { if (string.IsNullOrEmpty(q)) return null; foreach (var kv in q.TrimStart('?').Split('&')) { var i = kv.IndexOf('='); if (i > 0 && kv[..i] == k) return Uri.UnescapeDataString(kv[(i + 1)..]); } return null; }
