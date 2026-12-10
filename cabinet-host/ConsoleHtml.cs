@@ -5,7 +5,7 @@ public static class ConsoleHtml
 {
     public const string Page = """
 <!doctype html><html lang=vi><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>RB Pack Tester</title>
+<title>RB Pack Tester</title><link rel=icon href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjAiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iOTQiIGhlaWdodD0iOTQiIHJ4PSIxOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDNkMWM3IiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNMTYgMjJoMjJhMTEgMTEgMCAwIDEgMCAyMmgtNGwxNCAxNkgzN0wyNCA0NXYxNWgtOHoiIGZpbGw9IiNCMzFGMkIiLz48cGF0aCBkPSJNNTIgMjJoMjRhOCA4IDAgMCAxIDQgMTUgOSA5IDAgMCAxLTQgMjNINTJ6bTggOHY4aDE0YTQgNCAwIDAgMCAwLTh6bTAgMTV2N2gxNWEzLjUgMy41IDAgMCAwIDAtN3oiIGZpbGw9IiMzRjkyRDIiLz48cmVjdCB4PSIxNiIgeT0iNjgiIHdpZHRoPSI2NCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNlOWU4ZTIiLz48cmVjdCB4PSIxNiIgeT0iNjgiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxMCIgcng9IjMiIGZpbGw9IiNCMzFGMkIiLz48cmVjdCB4PSIzMCIgeT0iNjgiIHdpZHRoPSIyMiIgaGVpZ2h0PSIxMCIgZmlsbD0iIzNGOTJEMiIvPjwvc3ZnPg==">
 <style>
 :root{--bg:#0b0f14;--panel:#121923;--panel2:#18212d;--line:#263243;--txt:#dce3ea;--mut:#8aa0b4;--acc:#2d6cdf;--ok:#3fbf7f;--warn:#e0a84a;--bad:#e0776a}
 *{box-sizing:border-box}
