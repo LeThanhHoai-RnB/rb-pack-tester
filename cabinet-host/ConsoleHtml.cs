@@ -150,6 +150,12 @@ let tok=null;try{tok=sessionStorage.getItem('rbtok')}catch(e){} const setTok=v=>
 let me={auth:false,user:'local',role:'Admin'},authed=false; const RANK={Viewer:0,Operator:1,Admin:2}, can=r=>(RANK[me.role]??-1)>=RANK[r];
 const em=c=>L[lang]['e_'+c]??L.vi['e_'+c]??String(c);
 let timer=null; const raw=(p,o={})=>fetch(p,Object.assign({},o,{headers:Object.assign({},o.headers,tok?{Authorization:'Bearer '+tok}:{})}));
+// hộp hỏi/báo vẽ ngay trong trang: hộp confirm/alert của trình duyệt bị một số khung nhúng tự trả lời "Hủy" nên nút Dừng không có tác dụng
+const dlg=(msg,yn)=>new Promise(res=>{const en=typeof lang!=='undefined'&&lang==='en',o=document.createElement('div');o.id='rbdlg';o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:9999;display:flex;align-items:center;justify-content:center';
+ o.innerHTML='<div class=card style="max-width:460px;margin:16px"><div style="white-space:pre-wrap;margin-bottom:14px"></div><div class=row style="justify-content:flex-end"></div></div>';o.firstChild.firstChild.textContent=msg;const row=o.firstChild.lastChild;
+ const b=(txt,v,cls,id)=>{const x=document.createElement('button');x.textContent=txt;x.id=id;if(cls)x.className=cls;x.onclick=()=>{o.remove();res(v)};row.appendChild(x);return x};
+ if(yn)b(en?'Cancel':'Hủy',false,'','rbdlgno');const ok=b(yn?(en?'Confirm':'Đồng ý'):'OK',true,'pri','rbdlgok');document.body.appendChild(o);ok.focus()});
+const ask=m=>dlg(m,true),note=m=>dlg(m,false);
 const api=async(p,o)=>{const r=await raw(p,o);if(r.status===401&&authed){authed=false;setTok(null);boot();throw new Error(em('login_required'))}
  const x=await r.json().catch(()=>({error:'bad json'}));if(!r.ok)throw new Error(em(x.error||r.status));return x};
 const post=(p,b)=>api(p,{method:'POST',body:typeof b==='string'?b:JSON.stringify(b)});
@@ -227,7 +233,7 @@ async function wmsCard(adm){const en=lang==='en',box=$('#wmsc');if(!box)return;l
  $('#wr').onclick=()=>wmsCard(adm);
  $('#ws').onclick=async()=>{const m=$('#wm'),bm={};let bad='';document.querySelectorAll('[data-wbin]').forEach(i=>i.value.split(',').map(x=>x.trim()).filter(Boolean).forEach(b=>{if(bm[b]&&bm[b]!==+i.dataset.wbin)bad=b;bm[b]=+i.dataset.wbin}));
   if(bad){m.className='bad';m.textContent=(en?'Bin declared on two channels: ':'Bin khai ở hai kênh: ')+bad;return}
-  if(!confirm(en?'Save and re-open the WMS port with this configuration?':'Lưu và mở lại cổng WMS theo cấu hình này?'))return;
+  if(!await ask(en?'Save and re-open the WMS port with this configuration?':'Lưu và mở lại cổng WMS theo cấu hình này?'))return;
   const o={Enabled:$('#we').checked,Bind:$('#wb').value,Port:+$('#wp').value,BinMap:bm};if($('#wkc').checked)o.Key='';else if($('#wk').value)o.Key=$('#wk').value;
   const E={wms_busy:en?'A run is in progress — try again when it has finished.':'Đang có lần chạy — thử lại khi xong.',wms_bad_bind:en?'That address is not on this PC.':'Địa chỉ này không có trên máy.',wms_bad_port:en?'Port must be 1024–65535.':'Cổng phải trong khoảng 1024–65535.',wms_bad_bin:en?'Bin names: letters, digits, - _ . only.':'Tên bin chỉ gồm chữ, số, - _ .',wms_bad_channel:en?'Channel must be 1–4.':'Kênh phải từ 1 tới 4.'};
   try{await post('/api/wms',o);m.className='ok';m.textContent=t('saved');setTimeout(()=>wmsCard(adm),900)}catch(e){m.className='bad';m.textContent=E[e.message]||e.message}}}
@@ -240,9 +246,9 @@ async function pMdl(){const adm=can('Admin');let flows=[],ms=[];try{flows=await 
  const nv=x=>x==null?'':x,rg=(a,b,u)=>a==null&&b==null?'':`${a??'…'}–${b??'…'} ${u}`,crit=m=>[m.SocEndMin!=null||m.SocEndMax!=null?'SOC '+rg(m.SocEndMin,m.SocEndMax,'%'):'',m.PackVMin!=null||m.PackVMax!=null?'V '+rg(m.PackVMin,m.PackVMax,'V'):'',m.TempMax!=null?'T ≤ '+m.TempMax+' °C':''].filter(Boolean).join(' · ')||'—',num=id=>$(id).value===''?null:+$(id).value;
  const draw=()=>{$('#mt').innerHTML=ms.length?`<tr><th>${t('model')} · ${t('pn')}<th>${t('flow')} · ${t('crit')}<th>${t('appr')}</tr>`+ms.map((m,i)=>`<tr style="vertical-align:top"><td><b>${esc(m.Name)}</b><div style="font-family:monospace;font-size:12px;word-break:break-all">${m.PnPattern?m.PnPattern.split(/[;,\s]+/).filter(x=>x).map(esc).join('<br>'):'—'}</div>${m.Note?`<div class=mut style="font-size:12px">${esc(m.Note)}</div>`:''}<td>${m.Flow?esc(m.Flow):`<span class="tag warn">${t('noflowSel')}</span>`}<div class=mut>${crit(m)}</div><td><span class="tag ${m.Approval==='approved'?'ok':m.Approval==='stale'?'bad':'warn'}">${t('ap_'+m.Approval)}</span>${m.Approval==='approved'?`<div class=mut>${esc(m.ApprovedBy)} · ${esc(m.ApprovedAt)}</div>`:''}${adm?`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${m.Flow&&m.Approval!=='approved'?`<button class=pri data-ma=${i}>${t('approve')}</button>`:''}<button data-me=${i}>${t('edit')}</button><button class=danger data-md=${i}>${t('del')}</button></div>`:''}</tr>`).join(''):`<tr><td class=mut>${t('nomdl')}</td></tr>`;
   document.querySelectorAll('[data-me]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.me];$('#mn').value=m.Name;$('#mp').value=m.PnPattern||'';$('#mfl').value=m.Flow||'';$('#mno').value=m.Note||'';$('#c1').value=nv(m.SocEndMin);$('#c2').value=nv(m.SocEndMax);$('#c3').value=nv(m.PackVMin);$('#c4').value=nv(m.PackVMax);$('#c5').value=nv(m.TempMax);$('#mn').focus()});
-  document.querySelectorAll('[data-ma]').forEach(b=>b.onclick=async()=>{const m=ms[+b.dataset.ma];try{await post('/api/models/approve?name='+encodeURIComponent(m.Name),'{}');ms=await api('/api/models');draw()}catch(e){alert(e.message)}});
+  document.querySelectorAll('[data-ma]').forEach(b=>b.onclick=async()=>{const m=ms[+b.dataset.ma];try{await post('/api/models/approve?name='+encodeURIComponent(m.Name),'{}');ms=await api('/api/models');draw()}catch(e){note(e.message)}});
   document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const m=ms[+b.dataset.md],c=$('#mcf');c.hidden=false;c.innerHTML=`<div class=row style="margin:0"><span>${t('confirmMdlDel')} «${esc(m.Name)}»?</span><button class=pri id=my>${t('yes')}</button><button id=mx>${t('no')}</button></div>`;
-   $('#mx').onclick=()=>{c.hidden=true};$('#my').onclick=async()=>{c.hidden=true;try{await post('/api/models/delete?name='+encodeURIComponent(m.Name),'{}');ms=await api('/api/models');draw()}catch(e){alert(e.message)}}})};
+   $('#mx').onclick=()=>{c.hidden=true};$('#my').onclick=async()=>{c.hidden=true;try{await post('/api/models/delete?name='+encodeURIComponent(m.Name),'{}');ms=await api('/api/models');draw()}catch(e){note(e.message)}}})};
  draw();if(adm)$('#mf').onsubmit=async ev=>{ev.preventDefault();try{await post('/api/models',{name:$('#mn').value.trim(),pnPattern:$('#mp').value.trim(),flow:$('#mfl').value,note:$('#mno').value,socEndMin:num('#c1'),socEndMax:num('#c2'),packVMin:num('#c3'),packVMax:num('#c4'),tempMax:num('#c5')});ms=await api('/api/models');draw();$('#mf').reset();$('#mm').className='ok';$('#mm').textContent=t('saved')}catch(e){$('#mm').className='bad';$('#mm').textContent=e.message}}}
 
 /* ── Báo cáo theo mã sản xuất ── */
@@ -269,7 +275,7 @@ const rigTele=(r,en,f)=>{const c=(r.Cells||[]).filter(v=>v!=null),tp=(r.Temps||[
   +(T.AhChg!=null?`<span>Ah ${en?'in':'sạc'} ${f(T.AhChg,'',3)} · ${en?'out':'xả'} ${f(T.AhDis,'',3)}${T.DcirPackMohm!=null?' · DCIR pack '+f(T.DcirPackMohm,' mΩ'):''}</span>`:'')
   +(!r.Done&&can('Operator')?`<button class=danger onclick="rigStop(${r.Ch})">${en?'Stop this run':'Dừng lần chạy'} (A9-${r.Ch})</button>`:'')
   +(r.HisId?`<a class=lnk onclick="page='his';hisSel='${esc(r.HisId)}';history.replaceState(null,'','#his:${esc(r.HisId)}');nav();render()">${en?'Charts, cells, resistance →':'Đồ thị, cell, nội trở →'}</a>`:'')};
-async function rigStop(ch){const en=lang==='en';if(!confirm((en?'Stop the running pack test on A9-':'Dừng lần chạy có pack trên A9-')+ch+(en?' in sequence (Stop to cabinet, then HV off)?':' theo trình tự (Stop tới tủ, rồi cắt HV)?')))return;try{await post('/api/rig/stop?ch='+ch,{})}catch(e){alert(t('err')+': '+e.message)}}
+async function rigStop(ch){const en=lang==='en';if(!await ask((en?'Stop the running pack test on A9-':'Dừng lần chạy có pack trên A9-')+ch+(en?' in sequence (Stop to cabinet, then HV off)?':' theo trình tự (Stop tới tủ, rồi cắt HV)?')))return;try{await post('/api/rig/stop?ch='+ch,{})}catch(e){note(t('err')+': '+e.message)}}
 const rigPanel=r=>{if(!r)return '';const f=(x,u,d)=>x==null?'—':(+x).toFixed(d==null?1:d)+u;const en=lang==='en';
  return `<div class=banner style="background:${r.Done?'#1a2230':'#2a2410'};border-color:${r.Done?'#35507a':'#8a6d1f'};color:#e8e2c8">
  <b>${en?'Pack run':'Lần chạy có pack'} · A9-${r.Ch} · ${esc(r.Stage)} · ${esc(r.Model||'')}</b> — ${r.Done?(en?'FINISHED':'ĐÃ XONG'):(en?'RUNNING':'ĐANG CHẠY')} · ${esc(r.At)} · t=${r.Elapsed}s
@@ -338,8 +344,8 @@ async function pChan(){let flows=[],models=[];try{flows=await api('/api/flows');
   <div class=mut>${esc(tn(c.Note))}</div>`+(lv?'':'</div>')});
   if(!$('#mdlist')){const dl=document.createElement('datalist');dl.id='mdlist';dl.innerHTML=models.map(m=>`<option value="${esc(m.Name)}">`).join('');$('#main').appendChild(dl)}
   if(lv)s.channels.forEach((c,i)=>{const e=$('#sm'+c.Ch);if(e)e.innerHTML=cards[i]});else $('#cc').innerHTML=cards.join('');
-  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.run;try{await post('/api/sim/start',{channel:n,flow:$('#f'+n).value,model:$('#m'+n).value,barcode:$('#b'+n).value})}catch(e){alert(e.message)}force=true;tick()});
-  document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=async()=>{try{await post('/api/sim/stop',{channel:+b.dataset.stop})}catch(e){alert(e.message)}force=true;tick()});
+  document.querySelectorAll('[data-run]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.run;try{await post('/api/sim/start',{channel:n,flow:$('#f'+n).value,model:$('#m'+n).value,barcode:$('#b'+n).value})}catch(e){note(e.message)}force=true;tick()});
+  document.querySelectorAll('[data-stop]').forEach(b=>b.onclick=async()=>{try{await post('/api/sim/stop',{channel:+b.dataset.stop})}catch(e){note(e.message)}force=true;tick()});
   document.querySelectorAll('[data-res]').forEach(b=>b.onclick=()=>{page='his';hisSel=b.dataset.res;history.replaceState(null,'','#his:'+hisSel);nav();render()})};
  let last='',force=true;const tick=async()=>{try{const s=await api('/api/channels');const sig=s.channels.map(c=>c.Status).join();
   const busy=document.activeElement&&['INPUT','SELECT'].includes(document.activeElement.tagName);
@@ -381,7 +387,7 @@ async function pFlow(){let names=[];try{names=await api('/api/flows')}catch(e){}
  $('#bn').onclick=()=>{fl={name:'new-flow',steps:[{name:'Rest',mode:'Rest',sp:0,volt:0,cut:'Time >= 60 Stop'}]};$('#fn').value=fl.name;$('#fr').textContent='—';draw()};
  $('#bs').onclick=async()=>{sync();try{const r=await post('/api/flow?name='+encodeURIComponent(fl.name),flowJsonChecked());say(t('saved')+': '+r.name);await names2()}catch(e){say(t('err')+': '+e.message,1)}};
  $('#bl').onclick=async()=>{const n=$('#fsel').value;if(!n)return;try{flowFrom(await api('/api/flow?name='+encodeURIComponent(n)));fl.name=n;$('#fn').value=n;draw();say('')}catch(e){say(t('err')+': '+e.message,1)}};
- $('#bd').onclick=async()=>{const n=$('#fsel').value;if(!n||!confirm(t('confirmFlowDel')+' "'+n+'"?'))return;try{await post('/api/flow/delete?name='+encodeURIComponent(n),'{}');await names2();say('')}catch(e){say(t('err')+': '+e.message,1)}};
+ $('#bd').onclick=async()=>{const n=$('#fsel').value;if(!n||!await ask(t('confirmFlowDel')+' "'+n+'"?'))return;try{await post('/api/flow/delete?name='+encodeURIComponent(n),'{}');await names2();say('')}catch(e){say(t('err')+': '+e.message,1)}};
  $('#bv').onclick=async()=>{sync();try{const r=await post('/api/validate',flowJsonChecked());$('#fr').textContent='state = '+r.state+'\n'+(r.transitions||[]).map(x=>`t=${x.t}s  SOC ${x.soc}%  ${tn(x.note)}`).join('\n')+'\n→ '+tn(r.note)}catch(e){$('#fr').textContent=t('err')+': '+e.message}};
  draw()}
 
@@ -502,7 +508,7 @@ async function pDev(){const op=can('Operator');$('#main').innerHTML=head('dev')+
   $('#dt').innerHTML=`<tr><th>${t('dname')}<th>${t('addr')}<th>${t('role')}<th>${t('state')}<th></tr>`+d.devices.map(x=>`<tr><td>${esc(x.name)}<td>${esc(x.addr)}<td class=mut>${esc(t('dr_'+x.rk))}
    <td><span class="tag ${x.check==='none'?'':x.ok?'ok':'bad'}">${x.check==='none'?t('nocheck'):x.ok?t('reach'):t('unreach')}</span><td class=mut>${esc(dnote(x))}</tr>`).join('')};
  const fail=e=>{$('#dt').innerHTML=`<tr><td class=bad>${t('err')}: ${esc(e.message)}</td></tr>`};
- $('#rf').onclick=async()=>{if(!confirm(t('probeWarn')))return;$('#rf').disabled=true;$('#at').textContent='…';try{show(await post('/api/devices/probe','{}'))}catch(e){fail(e)}$('#rf').disabled=false};
+ $('#rf').onclick=async()=>{if(!await ask(t('probeWarn')))return;$('#rf').disabled=true;$('#at').textContent='…';try{show(await post('/api/devices/probe','{}'))}catch(e){fail(e)}$('#rf').disabled=false};
  try{show(await api('/api/devices'))}catch(e){fail(e)}}
 
 /* ── Nghiệm thu ── */
@@ -528,7 +534,7 @@ async function pStat(){$('#main').innerHTML=head('stat')+`<div class=card id=upd
    else h+=`<div class=mut style="margin-top:8px">${t('up_none')}</div><div class=row style="margin-top:6px"><button id=uprf>${t('up_check')}</button></div>`;
    box.innerHTML=h;
    if($('#uprf'))$('#uprf').onclick=loadVer;
-   if($('#upgo'))$('#upgo').onclick=async()=>{if(!confirm(t('up_apply')+'?'))return;$('#upgo').disabled=true;box.insertAdjacentHTML('beforeend',`<div id=upm class=mut>…</div>`);try{const r=await post('/api/update','{}');$('#upm').innerHTML=`<b class="${r.ok?'ok':'bad'}">${r.ok?t('up_done'):t('up_fail')}</b><pre style="white-space:pre-wrap">${esc(r.log||'')}</pre>`}catch(e){$('#upm').innerHTML=`<b class=bad>${esc(e.message)}</b>`;$('#upgo').disabled=false}};
+   if($('#upgo'))$('#upgo').onclick=async()=>{if(!await ask(t('up_apply')+'?'))return;$('#upgo').disabled=true;box.insertAdjacentHTML('beforeend',`<div id=upm class=mut>…</div>`);try{const r=await post('/api/update','{}');$('#upm').innerHTML=`<b class="${r.ok?'ok':'bad'}">${r.ok?t('up_done'):t('up_fail')}</b><pre style="white-space:pre-wrap">${esc(r.log||'')}</pre>`}catch(e){$('#upm').innerHTML=`<b class=bad>${esc(e.message)}</b>`;$('#upgo').disabled=false}};
   }catch(e){box.innerHTML=`<span class=bad>${t('err')}: ${esc(e.message)}</span>`}}
  loadVer();
  try{const s=await api('/api/status');$('#lg').innerHTML=Object.keys(cls).map(k=>`<span class="tag ${cls[k]}">${t('lv_'+k)}: ${s.filter(x=>x.Level===k).length}</span>`).join('');
@@ -544,7 +550,7 @@ async function pAcc(){const adm=can('Admin');$('#main').innerHTML=head('acc')+(m
  if(me.auth)$('#pf').onsubmit=async ev=>{ev.preventDefault();try{await post('/api/password',{old:$('#po').value,pass:$('#pn').value});$('#pm').className='ok';$('#pm').textContent=t('changed');$('#pf').reset()}catch(e){$('#pm').className='bad';$('#pm').textContent=e.message}};
  if(!adm)return;
  const load=async()=>{try{const u=await api('/api/users');$('#ut').innerHTML=u.length?`<tr><th>${t('user')}<th>${t('role')}<th></tr>`+u.map(x=>`<tr><td>${esc(x.name)}<td>${t('r_'+x.role)}<td><button class=danger data-du="${esc(x.name)}" ${x.name===me.user?'disabled':''}>${t('del')}</button></tr>`).join(''):`<tr><td class=mut>—</td></tr>`;
-   document.querySelectorAll('[data-du]').forEach(b=>b.onclick=async()=>{if(!confirm(t('confirmDel')+' "'+b.dataset.du+'"?'))return;try{await post('/api/users/delete',{user:b.dataset.du})}catch(e){alert(e.message)}load()});
+   document.querySelectorAll('[data-du]').forEach(b=>b.onclick=async()=>{if(!await ask(t('confirmDel')+' "'+b.dataset.du+'"?'))return;try{await post('/api/users/delete',{user:b.dataset.du})}catch(e){note(e.message)}load()});
    const a=await api('/api/audit');$('#at2').innerHTML=`<tr><th>${t('when')}<th>${t('who')}<th>${t('action')}<th>${t('detail')}</tr>`+a.map(l=>{const c=csvRow(l);return `<tr><td>${esc((c[0]||'').replace('T',' ').slice(0,19))}<td>${esc(c[1])}<td>${esc(c[2])}<td class=mut>${esc(c[3]||'')}</tr>`}).join('')}catch(e){$('#ut').innerHTML=`<tr><td class=bad>${t('err')}: ${esc(e.message)}</td></tr>`}};
  $('#uf').onsubmit=async ev=>{ev.preventDefault();try{await post('/api/users',{user:$('#un').value.trim(),role:$('#ur').value,pass:$('#up').value});$('#um').className='ok';$('#um').textContent=t('saved');$('#uf').reset();load()}catch(e){$('#um').className='bad';$('#um').textContent=e.message}};
  load()}
