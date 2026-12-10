@@ -18,6 +18,8 @@ public sealed class RigFeedback : ICabinetFeedback
     public double InsulationKohm { get; set; } = -1;
     public double Soc = -1, PackCur = double.NaN, AllowChg = -1, BmsVolt = -1, CellTempMax = double.NaN;
     public long LastBmsMs = -1;
+    /// <summary>runMs lúc bắt đầu thấy dòng sạc vượt mức BMS cho phép (-1 = đang không vượt). Dùng để lọc mẫu đơn lẻ.</summary>
+    public long AllowOverSinceMs = -1;
 }
 
 public sealed class RigLimits
@@ -169,6 +171,8 @@ public static class RigMonitor
         double i = !double.IsNaN(bmsI) ? Math.Abs(bmsI) : !double.IsNaN(cabI) ? Math.Abs(cabI) : 0;
         return i >= 1;
     }
+    /// <summary>Dòng sạc phải vượt mức BMS cho phép liên tục bấy lâu mới dừng (lọc mẫu đơn lẻ).</summary>
+    public const int AllowOverHoldMs = 500;
     public static (string why, bool done)? Check(ChannelRt? rt, long rtAgeMs, RigFeedback fb, long bmsAgeMs, RigLimits lim,
         long runMs, long baseDc, long baseAc, bool started, ref bool sawCharge)
     {
@@ -181,7 +185,14 @@ public static class RigMonitor
         if (rtAgeMs > lim.RtSilentMs) return ($"mất realtime của tủ {rtAgeMs} ms", false);
         double iLim = lim.Amps * 1.1 + 2;
         if (!double.IsNaN(fb.PackCur) && Math.Abs(fb.PackCur) > iLim) return ($"dòng BMS đo {fb.PackCur:F1}A vượt {iLim:F1}A", false);
-        if (fb.AllowChg >= 0 && !double.IsNaN(fb.PackCur) && fb.PackCur > fb.AllowChg + 1)   /* chỉ dòng SẠC (dương): khung BMS thật cho thấy lúc xả mức cho phép sạc về 0 */ return ($"dòng {fb.PackCur:F1}A vượt mức BMS cho phép {fb.AllowChg:F1}A", false);
+        // chỉ dòng SẠC (dương): khung BMS thật cho thấy lúc xả mức cho phép sạc về 0. Phải vượt LIÊN TỤC AllowOverHoldMs mới dừng:
+        // thực đo 10/12/2026 trên A9-4, BMS phát một mẫu 0 A rồi trở lại, và mức cho phép với dòng đo nằm ở hai khung khác nhau.
+        if (fb.AllowChg >= 0 && !double.IsNaN(fb.PackCur) && fb.PackCur > fb.AllowChg + 1)
+        {
+            if (fb.AllowOverSinceMs < 0) fb.AllowOverSinceMs = runMs;
+            if (runMs - fb.AllowOverSinceMs >= AllowOverHoldMs) return ($"dòng {fb.PackCur:F1}A vượt mức BMS cho phép {fb.AllowChg:F1}A (liên tục {runMs - fb.AllowOverSinceMs} ms)", false);
+        }
+        else fb.AllowOverSinceMs = -1;
         if (rt == null) return null;
         if (Math.Abs(rt.I) > iLim) return ($"dòng tủ đo {rt.I:F1}A vượt {iLim:F1}A", false);
         if (!double.IsNaN(lim.VMax) && rt.V > lim.VMax) return ($"áp kênh {rt.V:F1}V vượt {lim.VMax:F1}V", false);

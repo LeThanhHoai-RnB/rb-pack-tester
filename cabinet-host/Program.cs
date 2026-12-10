@@ -928,7 +928,9 @@ static int SelfTest(bool verbose = false)
         var mf3 = Ok(); mf3.Soc = 31; CHK(C(Rt(), mf3) is { done: true }, "rig: SOC đạt mục tiêu -> kết thúc đạt");
         CHK(C(Rt(), Ok(), run: 600000) is { done: true }, "rig: hết thời gian -> kết thúc");
         CHK(C(Rt(i: 14), Ok()) is { done: false } && C(Rt(i: 12.9), Ok()) == null, "rig: dòng tủ vượt đặt 10 % + 2 A -> dừng");
-        var mf4 = Ok(); mf4.PackCur = 20; mf4.AllowChg = 15; ml.Amps = 30; CHK(C(Rt(i: 20), mf4) is { done: false }, "rig: dòng vượt mức BMS cho phép -> dừng"); ml.Amps = 10;
+        var mf4 = Ok(); mf4.PackCur = 20; mf4.AllowChg = 15; ml.Amps = 30; CHK(C(Rt(i: 20), mf4, run: 1000) == null && C(Rt(i: 20), mf4, run: 1400) == null && C(Rt(i: 20), mf4, run: 1500) is { done: false }, "rig: dòng vượt mức BMS cho phép LIÊN TỤC 500 ms -> dừng (mẫu đầu chưa dừng)");
+        mf4.AllowOverSinceMs = -1; mf4.AllowChg = 0; bool alw1 = C(Rt(i: 20), mf4, run: 1000) == null; mf4.AllowChg = 67; alw1 &= C(Rt(i: 20), mf4, run: 1100) == null && mf4.AllowOverSinceMs < 0; mf4.AllowChg = 0; alw1 &= C(Rt(i: 20), mf4, run: 1600) == null;
+        CHK(alw1, "rig: một mẫu 'cho phép 0 A' đơn lẻ rồi trở lại -> KHÔNG dừng, bộ đếm về 0"); ml.Amps = 10;
         CHK(C(Rt(v: 391), Ok()) is { done: false } && C(Rt(v: 300), Ok()) is { done: false } && C(Rt(v: 300), Ok(), run: 5000) == null, "rig: áp kênh ngoài ngưỡng -> dừng (áp thấp có 20 s ân hạn lúc khởi động)");
         CHK(C(Rt(dc: 1L << 56), Ok()) is { done: false } && C(Rt(dc: 1L << 8), Ok(), bdc: 1L << 8) == null, "rig: bit lỗi DC MỚI -> dừng; bit có sẵn trước Start thì bỏ qua");
         CHK(C(Rt(st: 4), Ok()) is { done: false } && C(Rt(st: 7), Ok()) is { done: true }, "rig: tủ Protect -> dừng; Complete -> kết thúc đạt");
@@ -2505,11 +2507,11 @@ if (a.Contains("--console"))
     string? liveIp = ArgVal(a, "--live");
     var con = new RbConsole(dir, requireAuth: needAuth, live: liveIp != null) { RepoDir = ArgVal(a, "--repo") };
     // --live <ip>: chạy luôn màn theo dõi (giữ kết nối tới tủ, nhận lệnh nội bộ ở cổng --dash-port) trong cùng tiến trình
-    if (liveIp != null) _ = Dashboard.Run(liveIp, IntArg(a, "--dash-port", 8080), IntArg(a, "--secs", 86400), false);
+    if (liveIp != null) { Dashboard.HttpCmdOff = true; AppDomain.CurrentDomain.ProcessExit += (_, _) => RunLife.StopAllAndWait(20000); _ = Dashboard.Run(liveIp, IntArg(a, "--dash-port", 8080), IntArg(a, "--secs", 86400), false); }
     Console.WriteLine($"[console] http://localhost:{IntArg(a, "--port", 8088)}/  · dữ liệu {dir}  · {(liveIp != null ? "TỦ THẬT " + liveIp + " (lệnh qua E-STOP)" : "MÔ PHỎNG (không điều khiển phần cứng)")}");
     Console.WriteLine(needAuth ? "[console] có đăng nhập — lần đầu mở trang sẽ tạo tài khoản quản trị (users.json chỉ lưu hash)."
                                : "[console] --no-auth: KHÔNG đăng nhập, mọi người dùng trên máy này có quyền Admin.");
-    using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(IntArg(a, "--secs", 86400)));
+    using var cts = RunLife.UntilIdleAfter(IntArg(a, "--secs", 86400));   // hết giờ mà còn lần chạy pack -> không thoát giữa chừng
     {   // cổng nhận job của RB-WMS (hợp đồng e09): cấu hình trên giao diện (Cài đặt → Kết nối WMS) được ưu tiên; chưa khai thì lấy tham số dòng lệnh
         RbConsole.WmsCfg? wargs = null;
         if (a.Contains("--wms-port"))
@@ -2521,6 +2523,7 @@ if (a.Contains("--console"))
         con.WmsApply(wargs);
     }
     await con.Serve(IntArg(a, "--port", 8088), cts.Token);
+    RunLife.StopAllAndWait(20000);
     return 0;
 }
 if (a.Contains("--wizard"))

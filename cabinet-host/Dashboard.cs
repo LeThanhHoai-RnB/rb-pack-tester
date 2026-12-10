@@ -153,6 +153,8 @@ public static class Dashboard
         return log.ToString();
     }
 
+    /// <summary>true khi chạy trong console (--console --live): cổng này chỉ để XEM, lệnh tới tủ phải đi qua console (đăng nhập, vai trò, duyệt model, nhật ký).</summary>
+    public static bool HttpCmdOff;
     public static async Task<int> Run(string? ip, int port, int secs, bool demo)
     {
         S.Demo = demo; S.Ip = ip ?? "";
@@ -160,7 +162,7 @@ public static class Dashboard
         S.Note = demo ? "DEMO — dữ liệu giả, không nối tủ."
                       : "Thật — CHỈ ĐỌC. Giải mã field realtime (0x1001/0x1004) là P0 kế, cần capture để chốt offset.";
 
-        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(secs));
+        using var cts = RunLife.UntilIdleAfter(secs);   // hết giờ mà còn lần chạy pack -> giữ kết nối tủ tới khi xong
         var bg = demo ? DemoLoop(cts.Token) : WaitLinkThenReal(ip ?? "192.168.1.20", cts.Token);
         var http = Serve(port, cts.Token);
         Console.WriteLine($"[dashboard] http://localhost:{port}/  ({(demo ? "DEMO" : "tủ " + ip)}) — {secs}s");
@@ -418,7 +420,7 @@ public static class Dashboard
                 if (cx0.Request.Url?.AbsolutePath == "/api/run")
                 {   // chỉ nhận từ chính máy này, POST, kèm header riêng (trang web lạ không gửi được)
                     ctype = "text/plain; charset=utf-8";
-                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1") { cx0.Response.StatusCode = 403; body = "từ chối"; }
+                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1" || HttpCmdOff) { cx0.Response.StatusCode = 403; body = HttpCmdOff ? "từ chối: lệnh tới tủ chỉ nhận qua console (có đăng nhập)" : "từ chối"; }
                     else
                     {
                         try
@@ -433,7 +435,7 @@ public static class Dashboard
                 else if (cx0.Request.Url?.AbsolutePath == "/api/op")
                 {
                     ctype = "text/plain; charset=utf-8";
-                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1" || S.Demo) { cx0.Response.StatusCode = 403; body = "từ chối"; }
+                    if (!cx0.Request.IsLocal || cx0.Request.HttpMethod != "POST" || cx0.Request.Headers["X-RB-Cmd"] != "1" || S.Demo || HttpCmdOff) { cx0.Response.StatusCode = 403; body = HttpCmdOff ? "từ chối: lệnh tới tủ chỉ nhận qua console (có đăng nhập)" : "từ chối"; }
                     else
                     {
                         string op = cx0.Request.QueryString["op"] ?? ""; int.TryParse(cx0.Request.QueryString["ch"], out int och);
@@ -525,4 +527,53 @@ async function runOp(op,c){if(busy)return;
 buildLang();applyStatic();tick().then(buildCtl);setInterval(tick,1000);
 </script></body></html>
 """;
+}
+
+/// <summary>Vòng đời tiến trình khi có lần chạy pack trong cùng tiến trình: không tự thoát lúc đang chạy; khi bị đóng thì yêu cầu dừng có trình tự trước.</summary>
+public static class RunLife
+{
+    public static int ActivePackRuns()
+    {
+#if RB_DAQNAVI && RB_SERIAL
+        return ChargeManager.ActiveCount;
+#else
+        return 0;
+#endif
+    }
+    /// <summary>Token hủy sau secs giây, NHƯNG nếu lúc đó còn lần chạy pack thì chờ tới khi không còn kênh nào chạy.</summary>
+    public static CancellationTokenSource UntilIdleAfter(int secs, Func<int>? active = null, int pollMs = 1000)
+    {
+        var cts = new CancellationTokenSource(); active ??= ActivePackRuns;
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                await Task.Delay(TimeSpan.FromSeconds(Math.Max(0, secs)));
+                bool said = false;
+                while (active() > 0)
+                {
+                    if (!said) { said = true; Console.WriteLine($"[vòng đời] hết {secs}s nhưng còn {active()} lần chạy pack -> CHƯA thoát, chờ chạy xong."); }
+                    await Task.Delay(pollMs);
+                }
+                cts.Cancel();
+            }
+            catch { }
+        });
+        return cts;
+    }
+    /// <summary>Tiến trình sắp thoát (đóng cửa sổ, kill mềm): yêu cầu mọi kênh đang chạy dừng có trình tự (Stop tới tủ rồi mở rơ-le) và chờ tối đa maxMs.</summary>
+    public static void StopAllAndWait(int maxMs)
+    {
+#if RB_DAQNAVI && RB_SERIAL
+        try
+        {
+            var chs = ChargeManager.ActiveChannels; if (chs.Count == 0) return;
+            Console.WriteLine($"[vòng đời] tiến trình đang thoát mà còn {chs.Count} lần chạy pack -> yêu cầu dừng có trình tự.");
+            foreach (int ch in chs) { try { File.WriteAllText(RigCharge.StopReqPath(ch), "tiến trình console thoát " + DateTime.Now.ToString("o")); } catch { } }
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            while (ChargeManager.ActiveCount > 0 && sw.ElapsedMilliseconds < maxMs) Thread.Sleep(100);
+        }
+        catch { }
+#endif
+    }
 }

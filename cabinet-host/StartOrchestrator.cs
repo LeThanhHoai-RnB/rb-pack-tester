@@ -11,7 +11,7 @@ public interface ICabinetFeedback
     bool BmsOnline { get; }   // 0x1004 thoát -1
     bool HvilOk { get; }      // HVIL = 0
     int SysSts { get; }       // BMS_Sys_STS (≥1 = sẵn sàng)
-    int HvSts { get; }        // BMS_HV_Sts (0 off, 2 HV ON, 3 DC charge)
+    int HvSts { get; }        // trạng thái HV của BMS: CHỉ 2 = HV On (BMS_HVOnOff_STS: 0 off, 1 precharge, 2 on, 3 = đóng HV THẤT BẠI)
     double PackVolt { get; }  // OCV để so cửa sổ
     double InsulationKohm { get; } // điện trở cách điện đo được (kΩ); <0 = chưa đo
 }
@@ -164,7 +164,7 @@ public sealed class StartOrchestrator
                     Set(_c.HvReqSignals.Count > 0 ? "HvReq=1 (VCU qua CAN) — chờ HV ON" : "HvReq (chưa cấu hình tín hiệu) — chờ HV ON", StartPhase.HvOn); break;
                 case StartPhase.HvOn:
                     if (_crash != null && !_crash.IsOn) { Abort("mất crash-PWM (Victor) khi chờ HV [H19]"); break; }  // đọc lại liên tục
-                    if (fb.HvSts >= 2)
+                    if (fb.HvSts == 2)   // CHỈ 2 = HV On. DBC VF3: BMS_HVOnOff_STS 3 = "Fail to HV on" -> không được coi là đã đóng (chờ tiếp, quá hạn thì dừng)
                     {   // Scheme VF3 bước 8: HV On xong -> MỞ lại C1 (tụ nạp chỉ dùng lúc precharge).
                         _pci.SetLine(_c.Channel, ChLine.Contactor, false);
                         Set("HV ON, C1 mở lại", StartPhase.OcvChecked);
@@ -264,12 +264,12 @@ public sealed class StartOrchestrator
         if (Phase == StartPhase.StopHvOff)
         {
             _pump.Tick(nowMs);                                   // BMS còn cần rest-bus để nhận HvReq=0
-            if (fb.HvSts < 2 || late)
+            if (fb.HvSts != 2 || late)
             {
                 for (int b = (_c.Channel - 1) * 8; b < (_c.Channel - 1) * 8 + 4; b++)
                     if (b != (_c.Channel - 1) * 8 + (int)ChLine.BmsPower) _do.SetBit(b, false);   // C1/R1/KL15 OFF, GIỮ BMS+
                 _pump.Reset(); _tStop = nowMs;
-                Set(late && fb.HvSts >= 2 ? "HV chưa báo tắt (quá hạn) — vẫn mở KL15, chờ BMS ngủ" : "HV tắt, KL15 mở — chờ BMS ngủ", StartPhase.StopKl15Off);
+                Set(late && fb.HvSts == 2 ? "HV chưa báo tắt (quá hạn) — vẫn mở KL15, chờ BMS ngủ" : "HV tắt, KL15 mở — chờ BMS ngủ", StartPhase.StopKl15Off);
             }
         }
         else if (fb.SysSts == _c.SleepSysSts || late)
