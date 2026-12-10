@@ -84,7 +84,8 @@ public sealed class RbConsole
             _wmsCts = null; _wms = null;
             if (!_live) { _wmsState = "sim"; return; }
             if (!c.Enabled) { _wmsState = "off"; return; }
-            var api = new WmsApi(_his, WmsStart, WmsStop, string.IsNullOrEmpty(c.Key) ? null : c.Key);
+            var api = new WmsApi(_his, WmsStart, WmsStop, string.IsNullOrEmpty(c.Key) ? null : c.Key, jobsFile: Path.Combine(_dir, "wms-jobs.json"));
+            api.ChannelBusy = ch => { var rl = RigLive.ReadCh(ch); bool b = rl != null && !rl.Done; lock (_lock) b |= _recording.Contains(ch); return b; };
             foreach (var kv in c.BinMap) if (kv.Value is >= 1 and <= 4) api.BinMap[kv.Key] = kv.Value;
             var cts = new CancellationTokenSource(); _wmsCts = cts; _wms = api; _wmsState = "on";
             Console.WriteLine($"[console] WMS e09 http://{c.Bind}:{c.Port}/jobs · bin→kênh: {api.BinMap.Count} mục · executor TỦ THẬT · key={(string.IsNullOrEmpty(c.Key) ? "tắt" : "BẬT")}");

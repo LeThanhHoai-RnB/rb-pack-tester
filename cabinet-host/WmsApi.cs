@@ -21,7 +21,14 @@ public sealed class JobReq
     public string Bin { get; set; } = "";
     public int? Channel { get; set; }       // tuỳ chọn; không có thì tra bảng bin→kênh của trạm
 }
-public sealed class JobState { public string JobId = "", RunId = "", Status = "", Bin = "", Error = ""; public int Channel; }
+public sealed class JobState
+{
+    public string JobId { get; set; } = ""; public string RunId { get; set; } = ""; public string Status { get; set; } = ""; public string Bin { get; set; } = ""; public string Error { get; set; } = "";
+    public int Channel { get; set; }
+    public string CreatedAt { get; set; } = "";
+    /// <summary>Thời điểm A9 xác nhận cho WMS lấy pack ra khỏi kênh (transfer-grant); rỗng = chưa.</summary>
+    public string GrantedAt { get; set; } = "";
+}
 
 public sealed class LoginReq { public string User { get; set; } = ""; public string Pass { get; set; } = ""; }
 
@@ -33,7 +40,12 @@ public sealed class WmsApi
     private readonly Func<string, int, int, (bool ok, string msg)>? _onCtl;   // op,channel,arg (pause/continue/jump/reset/clear/complete)
     private readonly string? _apiKey;
     private readonly AuthService? _auth;
-    private readonly Dictionary<string, JobState> _jobs = new();          // job_id → phiên (trong bộ nhớ: mất khi khởi động lại)
+    private readonly Dictionary<string, JobState> _jobs = new();          // job_id → phiên; có jobsFile thì lưu xuống đĩa, khởi động lại vẫn còn
+    private readonly string? _jobsFile;
+    private const int MaxJobsKept = 500;
+    private readonly Dictionary<string, object> _measured = new();        // run_id → số đo đã tính (chỉ lần chạy đã kết thúc)
+    /// <summary>Kênh còn đang chạy/đang dừng dở? Console nối vào; null = chỉ dựa vào trạng thái lần chạy trong Lịch sử.</summary>
+    public Func<int, bool>? ChannelBusy;
     /// <summary>Bảng bin → kênh của trạm (vd "bin-19" → 1). Rỗng + WMS không gửi channel → từ chối REJECTED_BIN_UNKNOWN.</summary>
     public Dictionary<string, int> BinMap { get; } = new(StringComparer.OrdinalIgnoreCase);
     // Trạng thái cổng để giao diện hiển thị (trang Cài đặt → Kết nối WMS)
@@ -45,9 +57,9 @@ public sealed class WmsApi
         {
             RunRecord? run = null; try { run = j.RunId.Length > 0 ? _his.GetRun(j.RunId) : null; } catch { }
             bool done = run != null && !string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase);
-            if (done && j.Status == "STARTED") j.Status = "COMPLETED";
+            if (done && j.Status == "STARTED") { j.Status = "COMPLETED"; SaveJobs(); }
             bool pass = done && string.Equals(run!.Result, "Pass", StringComparison.OrdinalIgnoreCase);
-            return (object)new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error,
+            return (object)new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error, granted_at = j.GrantedAt,
                 result = done ? (pass ? "PASS" : "FAIL") : "", cause = done && !pass ? (string.IsNullOrEmpty(run!.Reasons) ? run.Result : run.Reasons) : "" };
         }).ToList();
     }
@@ -55,8 +67,104 @@ public sealed class WmsApi
     private static readonly JsonSerializerOptions J = new() { PropertyNameCaseInsensitive = true };
 
     public WmsApi(IHisStore his, Func<StartReq, (bool, string)> onStart, Func<int, bool> onStop,
-                  string? apiKey = null, AuthService? auth = null, Func<string, int, int, (bool, string)>? onCtl = null)
-    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; _auth = auth; _onCtl = onCtl; }
+                  string? apiKey = null, AuthService? auth = null, Func<string, int, int, (bool, string)>? onCtl = null, string? jobsFile = null)
+    { _his = his; _onStart = onStart; _onStop = onStop; _apiKey = apiKey; _auth = auth; _onCtl = onCtl; _jobsFile = jobsFile; LoadJobs(); }
+
+    private static readonly JsonSerializerOptions JFile = new() { WriteIndented = true };
+    private void LoadJobs()
+    {
+        if (_jobsFile == null || !File.Exists(_jobsFile)) return;
+        try
+        {
+            var l = JsonSerializer.Deserialize<List<JobState>>(File.ReadAllText(_jobsFile), J) ?? new();
+            lock (_jobs) foreach (var j in l) if (!string.IsNullOrWhiteSpace(j.JobId)) _jobs[j.JobId] = j;
+        }
+        catch (Exception e) { Console.WriteLine($"  WMS: không đọc được {Path.GetFileName(_jobsFile)} ({e.Message}) — bắt đầu với danh sách job rỗng."); }
+    }
+    /// <summary>Ghi danh sách job xuống đĩa (ghi file tạm rồi đổi tên — mất điện giữa chừng không làm hỏng file cũ). Gọi khi đang giữ lock(_jobs).</summary>
+    private void SaveJobs()
+    {
+        if (_jobsFile == null) return;
+        try
+        {
+            while (_jobs.Count > MaxJobsKept) _jobs.Remove(_jobs.Keys.First());
+            string tmp = _jobsFile + ".tmp";
+            File.WriteAllText(tmp, JsonSerializer.Serialize(_jobs.Values.ToList(), JFile));
+            File.Move(tmp, _jobsFile, true);
+        }
+        catch (Exception e) { Console.WriteLine($"  WMS: không ghi được {Path.GetFileName(_jobsFile)} ({e.Message})."); }
+    }
+
+    /// <summary>Số đo của một lần chạy ĐÃ KẾT THÚC, tính từ samples.csv (dòng âm = xả, dương = sạc). Không có file mẫu -> chỉ có thời điểm.</summary>
+    public static Dictionary<string, object?> Measure(RunRecord run, string samplesCsv)
+    {
+        var inv = System.Globalization.CultureInfo.InvariantCulture;
+        var m = new Dictionary<string, object?> { ["started_at"] = run.StartIso, ["ended_at"] = run.EndIso };
+        if (DateTimeOffset.TryParse(run.StartIso, inv, System.Globalization.DateTimeStyles.None, out var t0) && DateTimeOffset.TryParse(run.EndIso, inv, System.Globalization.DateTimeStyles.None, out var t1))
+            m["duration_s"] = Math.Round((t1 - t0).TotalSeconds, 0);
+        if (string.IsNullOrEmpty(samplesCsv) || !File.Exists(samplesCsv)) return m;
+        double ahC = 0, ahD = 0, whC = 0, whD = 0, vMin = double.MaxValue, vMax = double.MinValue, tMax = double.MinValue; double? socStart = null, socEnd = null; int n = 0;
+        DateTimeOffset prevT = default; double prevV = 0, prevI = 0; bool hasPrev = false;
+        foreach (var ln in File.ReadLines(samplesCsv).Skip(1))
+        {
+            var c = ln.Split(','); if (c.Length < 7) continue;
+            if (!DateTimeOffset.TryParse(c[0], inv, System.Globalization.DateTimeStyles.None, out var t)) continue;
+            if (!double.TryParse(c[3], System.Globalization.NumberStyles.Float, inv, out var v) || !double.TryParse(c[4], System.Globalization.NumberStyles.Float, inv, out var i)) continue;
+            double.TryParse(c[5], System.Globalization.NumberStyles.Float, inv, out var tt); double.TryParse(c[6], System.Globalization.NumberStyles.Float, inv, out var soc);
+            n++; if (v < vMin) vMin = v; if (v > vMax) vMax = v; if (tt > tMax) tMax = tt;
+            if (soc != 0) { socStart ??= soc; socEnd = soc; }
+            if (hasPrev)
+            {
+                double dt = (t - prevT).TotalSeconds;
+                if (dt > 0 && dt <= 30)     // hở mẫu quá 30 s: không nội suy qua khoảng trống
+                {
+                    double ia = (i + prevI) / 2, pa = (v * i + prevV * prevI) / 2, dAh = ia * dt / 3600, dWh = pa * dt / 3600;
+                    if (dAh >= 0) { ahC += dAh; whC += dWh; } else { ahD -= dAh; whD -= dWh; }
+                }
+            }
+            prevT = t; prevV = v; prevI = i; hasPrev = true;
+        }
+        m["samples"] = n;
+        if (n == 0) return m;
+        m["soc_start"] = socStart is { } a ? Math.Round(a, 1) : null; m["soc_end"] = socEnd is { } b ? Math.Round(b, 1) : null;
+        // Lần chạy có pack ghi sẵn Ah cộng dồn theo chu kỳ nhanh (tele.csv) — chính xác hơn cộng từ mẫu 1–2 s, nên ưu tiên khi có.
+        string src = "samples";
+        try
+        {
+            string tele = Path.Combine(Path.GetDirectoryName(samplesCsv) ?? "", "tele.csv");
+            if (File.Exists(tele))
+            {
+                string? head = null, last = null;
+                foreach (var ln in File.ReadLines(tele)) { if (head == null) head = ln; else if (ln.Length > 0) last = ln; }
+                if (head != null && last != null)
+                {
+                    var h = head.Split(','); var l = last.Split(','); int ic = Array.IndexOf(h, "AhChg"), id = Array.IndexOf(h, "AhDis");
+                    if (ic >= 0 && id >= 0 && ic < l.Length && id < l.Length
+                        && double.TryParse(l[ic], System.Globalization.NumberStyles.Float, inv, out var tc) && double.TryParse(l[id], System.Globalization.NumberStyles.Float, inv, out var td))
+                    { ahC = Math.Abs(tc); ahD = Math.Abs(td); src = "tele"; }
+                }
+            }
+        }
+        catch { }
+        m["ah_charge"] = Math.Round(ahC, 3); m["ah_discharge"] = Math.Round(ahD, 3); m["ah_source"] = src; m["wh_charge"] = Math.Round(whC, 1); m["wh_discharge"] = Math.Round(whD, 1);
+        m["v_min"] = Math.Round(vMin, 1); m["v_max"] = Math.Round(vMax, 1); m["temp_max"] = tMax > double.MinValue ? Math.Round(tMax, 1) : null;
+        return m;
+    }
+    private object MeasuredOf(RunRecord run)
+    {
+        lock (_measured)
+        {
+            if (_measured.TryGetValue(run.Id, out var o)) return o;
+            Dictionary<string, object?> m; try { m = Measure(run, _his.SamplesCsvPath(run.Id)); } catch { m = new() { ["started_at"] = run.StartIso, ["ended_at"] = run.EndIso }; }
+            if (_measured.Count > 200) _measured.Clear();
+            _measured[run.Id] = m; return m;
+        }
+    }
+    private bool RunDone(JobState js, out RunRecord? run)
+    {
+        run = js.RunId.Length > 0 ? _his.GetRun(js.RunId) : null;
+        return run != null && !string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase);
+    }
 
     /// <summary>Xử lý 1 request (THUẦN — test offline). token = header X-Token (khi bật auth).</summary>
     public (int status, string json) Handle(string method, string path, string body, string? apiKey, string? token = null)
@@ -84,7 +192,7 @@ public sealed class WmsApi
                 lock (_jobs)
                 {
                     if (_jobs.TryGetValue(jr.JobId, out var old)) return Ok(JobView(old));      // trùng job_id → trả job đang có (idempotent)
-                    var js = new JobState { JobId = jr.JobId, Bin = jr.Bin };
+                    var js = new JobState { JobId = jr.JobId, Bin = jr.Bin, CreatedAt = DateTime.Now.ToString("o") };
                     _jobs[jr.JobId] = js;
                     int ch = jr.Channel ?? (BinMap.TryGetValue(jr.Bin, out var m) ? m : 0);
                     if (string.IsNullOrWhiteSpace(jr.Pack?.Pn) || string.IsNullOrWhiteSpace(jr.Pack?.Sn)) js.Status = "REJECTED_IDENTITY";
@@ -93,10 +201,41 @@ public sealed class WmsApi
                     else
                     {
                         js.Channel = ch;
-                        var (ok, res) = _onStart(new StartReq { Model = jr.Pack.Model, Channel = ch, BarCode = jr.Pack.Sn, Pn = jr.Pack.Pn });
+                        bool ok; string res;
+                        try { (ok, res) = _onStart(new StartReq { Model = jr.Pack.Model, Channel = ch, BarCode = jr.Pack.Sn, Pn = jr.Pack.Pn }); }
+                        catch (Exception e) { ok = false; res = e.Message; }
                         if (ok) { js.RunId = res; js.Status = "STARTED"; } else { js.Status = "REJECTED_START"; js.Error = res; }
                     }
+                    SaveJobs();
                     return Ok(JobView(js));
+                }
+            }
+            // WMS báo sắp lấy pack ra khỏi kênh. A9 chỉ XÁC NHẬN kênh không còn chạy — không phát lệnh nào xuống tủ.
+            // Kênh còn chạy / đang dừng dở -> 423 (WMS coi là từ chối và giữ job lại), KHÔNG trả 409 vì WMS hiểu 409 là "đã có".
+            if (method == "POST" && path.StartsWith("/jobs/") && path.EndsWith("/transfer-grant"))
+            {
+                if (_auth != null && !_auth.Require(token, Role.Operator)) return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
+                var jid = path["/jobs/".Length..^"/transfer-grant".Length];
+                string route = ""; object? rv = null;
+                if (!string.IsNullOrWhiteSpace(body))
+                {
+                    using var doc = JsonDocument.Parse(body);
+                    if (doc.RootElement.ValueKind == JsonValueKind.Object)
+                    {
+                        if (doc.RootElement.TryGetProperty("route", out var re) && re.ValueKind == JsonValueKind.String) route = re.GetString() ?? "";
+                        if (doc.RootElement.TryGetProperty("reservation_version", out var ve)) rv = ve.ValueKind == JsonValueKind.Number && ve.TryGetInt64(out var vn) ? vn : ve.ToString();
+                    }
+                }
+                lock (_jobs)
+                {
+                    if (!_jobs.TryGetValue(jid, out var js)) return (404, "{\"error\":\"not found\"}");
+                    bool done = RunDone(js, out _);
+                    if (js.Status == "STARTED" && !done) return (423, JsonSerializer.Serialize(new { error = "channel_charging", job_id = js.JobId, status = js.Status, channel = js.Channel }));
+                    if (js.Channel > 0 && ChannelBusy != null && ChannelBusy(js.Channel)) return (423, JsonSerializer.Serialize(new { error = "channel_busy", job_id = js.JobId, status = js.Status, channel = js.Channel }));
+                    if (done && js.Status == "STARTED") js.Status = "COMPLETED";
+                    if (js.GrantedAt == "") js.GrantedAt = DateTime.Now.ToString("o");
+                    SaveJobs();
+                    return Ok(new { job_id = js.JobId, granted = true, status = js.Status, channel = js.Channel, bin = js.Bin, route, reservation_version = rv, granted_at = js.GrantedAt });
                 }
             }
             if (method == "GET" && path.StartsWith("/jobs/"))
@@ -105,16 +244,18 @@ public sealed class WmsApi
                 var jid = wantResult ? rest[..^"/result".Length] : rest;
                 JobState? js; lock (_jobs) _jobs.TryGetValue(jid, out js);
                 if (js is null) return (404, "{\"error\":\"not found\"}");
-                var run = js.RunId.Length > 0 ? _his.GetRun(js.RunId) : null;
-                bool done = run != null && !string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase);
-                if (!wantResult) { if (done && js.Status == "STARTED") js.Status = "COMPLETED"; return Ok(JobView(js)); }
+                bool done = RunDone(js, out var run);
+                if (!wantResult) { if (done && js.Status == "STARTED") lock (_jobs) { js.Status = "COMPLETED"; SaveJobs(); } return Ok(JobView(js)); }
                 if (!done) return (200, "{\"result\":null}");
                 bool pass = string.Equals(run!.Result, "Pass", StringComparison.OrdinalIgnoreCase);
                 return Ok(new { result = new { process_result = pass ? "PASS" : "FAIL", event_id = run.Id, session_id = run.Id,
-                    measured = new { }, terminal_cause = pass ? null : (string.IsNullOrEmpty(run.Reasons) ? run.Result : run.Reasons) } });
+                    measured = MeasuredOf(run), terminal_cause = pass ? null : (string.IsNullOrEmpty(run.Reasons) ? run.Result : run.Reasons) } });
             }
             if (method == "GET" && path == "/api/status")
-                return Ok(new { app = "rb-cabinet-host", version = "wms-1", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count });
+            {
+                var chans = BinMap.OrderBy(kv => kv.Value).Select(kv => (object)new { channel = kv.Value, bin = kv.Key, busy = ChannelBusy?.Invoke(kv.Value) }).ToList();
+                return Ok(new { app = "rb-cabinet-host", version = "wms-2", time = DateTime.Now.ToString("o"), runs = _his.ListRuns().Count, channels = chans });
+            }
             if (method == "GET" && path == "/api/runs")
                 return Ok(_his.ListRuns());
             if (method == "GET" && path.StartsWith("/api/run/"))
@@ -150,7 +291,7 @@ public sealed class WmsApi
         catch (Exception e) { return (400, JsonSerializer.Serialize(new { error = e.Message })); }
     }
 
-    private static object JobView(JobState j) => new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error };
+    private static object JobView(JobState j) => new { job_id = j.JobId, status = j.Status, run_id = j.RunId, channel = j.Channel, bin = j.Bin, error = j.Error };   // giữ nguyên hình dạng: WMS so khớp khi gửi lại
     private static (int, string) Ok(object o) => (200, JsonSerializer.Serialize(o));
 
     // (CabinetExecutor ở cuối file — cầu API↔orchestrator.)

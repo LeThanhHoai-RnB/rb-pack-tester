@@ -631,6 +631,49 @@ static int SelfTest(bool verbose = false)
         CHK(wapi.Handle("POST", "/jobs", jb.Replace("J-1", "J-2").Replace("bin-9", "bin-x"), "secret").json.Contains("REJECTED_BIN_UNKNOWN"), "e09: bin lạ -> REJECTED_BIN_UNKNOWN");
         CHK(wapi.Handle("POST", "/jobs", "{\"job_id\":\"J-3\",\"bin\":\"bin-9\"}", "secret").json.Contains("REJECTED_IDENTITY"), "e09: thiếu pack.pn/sn -> REJECTED_IDENTITY");
         CHK(wapi.Handle("POST", "/jobs", jb, null).status == 401, "e09: sai khoá -> 401");
+        // transfer-grant + lưu job xuống đĩa + số đo trong kết quả (số liệu GIẢ)
+        string jf = Path.Combine(wtmp, "wms-jobs.json");
+        var hs2 = new FileHisStore(Path.Combine(wtmp, "his2"));
+        var api2 = new WmsApi(hs2, req => (true, hs2.StartRun(new RunRecord { Model = req.Model, Channel = req.Channel, BarCode = req.BarCode })), ch => true, null, jobsFile: jf);
+        api2.BinMap["bin-9"] = 2; bool busy2 = false; api2.ChannelBusy = ch => busy2;
+        CHK(api2.Handle("POST", "/jobs/K-1/transfer-grant", "{}", null).status == 404, "e09: transfer-grant job lạ -> 404");
+        CHK(api2.Handle("POST", "/jobs", jb.Replace("J-1", "K-1"), null).json.Contains("STARTED") && File.Exists(jf), "e09: job mới được ghi xuống đĩa");
+        CHK(api2.Handle("POST", "/jobs/K-1/transfer-grant", "{\"job_id\":\"K-1\",\"route\":\"out\",\"reservation_version\":3}", null).status == 423, "e09: transfer-grant khi đang chạy -> 423 (không cho lấy pack)");
+        var k1 = hs2.ListRuns().First();
+        var ts0 = DateTimeOffset.Now.AddMinutes(-10);
+        for (int wsi = 0; wsi <= 360; wsi++)   // 360 s xả 10 A rồi 360 s sạc 10 A ở 100 V -> 1 Ah / 100 Wh mỗi chiều
+            hs2.AddSample(k1.Id, new SampleRecord { TimeIso = ts0.AddSeconds(wsi).ToString("o"), StepName = "x", V = 100, I = -10, T = 25 + wsi / 100.0, Soc = 50 - wsi / 360.0 });
+        for (int wsi = 361; wsi <= 720; wsi++)
+            hs2.AddSample(k1.Id, new SampleRecord { TimeIso = ts0.AddSeconds(wsi).ToString("o"), StepName = "x", V = 100, I = 10, T = 28, Soc = 49 + (wsi - 360) / 360.0 });
+        hs2.EndRun(k1.Id, "Pass", DateTime.Now.ToString("o"));
+        // khởi động lại: đối tượng mới đọc lại file
+        var api3 = new WmsApi(hs2, req => (true, hs2.StartRun(new RunRecord { Model = req.Model })), ch => true, null, jobsFile: jf);
+        api3.BinMap["bin-9"] = 2; api3.ChannelBusy = ch => busy2; int runs3 = hs2.ListRuns().Count;
+        CHK(api3.Handle("GET", "/jobs/K-1", "", null).json.Contains("COMPLETED"), "e09: khởi động lại vẫn còn job (không 404)");
+        CHK(api3.Handle("POST", "/jobs", jb.Replace("J-1", "K-1"), null).status == 200 && hs2.ListRuns().Count == runs3, "e09: khởi động lại, WMS gửi lại cùng job_id -> KHÔNG start lần hai");
+        var k1res = api3.Handle("GET", "/jobs/K-1/result", "", null).json;
+        using (var kd = System.Text.Json.JsonDocument.Parse(k1res))
+        {
+            var me = kd.RootElement.GetProperty("result").GetProperty("measured");
+            double D(string k) => me.GetProperty(k).GetDouble();
+            // 360 s xả 10 A + ~1 s chuyển chiều (trung bình 0 A) + 359 s sạc 10 A
+            CHK(Math.Abs(D("ah_discharge") - 1.0) < 0.01 && Math.Abs(D("ah_charge") - 0.997) < 0.01 && Math.Abs(D("wh_discharge") - 100) < 1 && Math.Abs(D("wh_charge") - 99.7) < 1,
+                $"e09: measured Ah/Wh đúng theo mẫu (xả {D("ah_discharge")} Ah, sạc {D("ah_charge")} Ah)");
+            CHK(D("soc_start") == 50 && D("soc_end") == 50 && D("temp_max") == 28.6 && me.GetProperty("started_at").GetString() != "" && me.GetProperty("ended_at").GetString() != "", "e09: measured SOC đầu/cuối, nhiệt lớn nhất, thời điểm");
+        }
+        File.WriteAllText(Path.Combine(Path.GetDirectoryName(hs2.SamplesCsvPath(k1.Id))!, "tele.csv"), string.Join('\n', "t,phase,AhChg,AhDis", "1,x,0.1,0.2", "9,x,1.234,2.345", ""));
+        var mt = WmsApi.Measure(hs2.GetRun(k1.Id)!, hs2.SamplesCsvPath(k1.Id));
+        CHK((double)mt["ah_charge"]! == 1.234 && (double)mt["ah_discharge"]! == 2.345 && (string)mt["ah_source"]! == "tele", "e09: có tele.csv -> Ah lấy theo số cộng dồn của lần chạy");
+        busy2 = true;
+        CHK(api3.Handle("POST", "/jobs/K-1/transfer-grant", "{\"route\":\"out\"}", null).status == 423, "e09: lần chạy xong nhưng kênh còn bận -> 423");
+        busy2 = false;
+        var (gs, gj) = api3.Handle("POST", "/jobs/K-1/transfer-grant", "{\"job_id\":\"K-1\",\"route\":\"out\",\"reservation_version\":3}", null);
+        CHK(gs == 200 && gj.Contains("\"granted\":true") && gj.Contains("\"route\":\"out\"") && gj.Contains("\"reservation_version\":3"), "e09: kênh rảnh -> transfer-grant 200");
+        string GAt(string js) { using var gd = System.Text.Json.JsonDocument.Parse(js); return gd.RootElement.GetProperty("granted_at").GetString() ?? ""; }
+        var (gs2, gj2) = api3.Handle("POST", "/jobs/K-1/transfer-grant", "{}", null);
+        CHK(gs2 == 200 && GAt(gj) != "" && GAt(gj2) == GAt(gj), "e09: transfer-grant gọi lại -> vẫn 200, giữ thời điểm cũ");
+        CHK(api3.Handle("GET", "/api/status", "", null).json.Contains("\"channels\":[{\"channel\":2,\"bin\":\"bin-9\",\"busy\":false}]"), "e09: /api/status có danh sách kênh");
+        CHK(api3.Handle("POST", "/jobs/K-1/transfer-grant", "khong phai json", null).status == 400, "e09: transfer-grant body hỏng -> 400");
     }
     finally { try { Directory.Delete(wtmp, true); } catch { } }
 
