@@ -211,7 +211,8 @@ public sealed class WmsApi
                 }
             }
             // WMS báo sắp lấy pack ra khỏi kênh. A9 chỉ XÁC NHẬN kênh không còn chạy — không phát lệnh nào xuống tủ.
-            // Kênh còn chạy / đang dừng dở -> 423 (WMS coi là từ chối và giữ job lại), KHÔNG trả 409 vì WMS hiểu 409 là "đã có".
+            // Lần chạy còn đang chạy -> 423 (WMS coi là từ chối và giữ job lại), KHÔNG trả 409 vì WMS hiểu 409 là "đã có".
+            // A9 KHÔNG tự dừng tủ khi nhận lệnh này (kể cả reason RETURN_UNCHARGED) — anh Hoài quyết 10/12/2026: phải dừng trước rồi mới xin lấy pack.
             if (method == "POST" && path.StartsWith("/jobs/") && path.EndsWith("/transfer-grant"))
             {
                 if (_auth != null && !_auth.Require(token, Role.Operator)) return (403, "{\"error\":\"cần đăng nhập (Operator+)\"}");
@@ -231,7 +232,8 @@ public sealed class WmsApi
                     if (!_jobs.TryGetValue(jid, out var js)) return (404, "{\"error\":\"not found\"}");
                     bool done = RunDone(js, out _);
                     if (js.Status == "STARTED" && !done) return (423, JsonSerializer.Serialize(new { error = "channel_charging", job_id = js.JobId, status = js.Status, channel = js.Channel }));
-                    if (js.Channel > 0 && ChannelBusy != null && ChannelBusy(js.Channel)) return (423, JsonSerializer.Serialize(new { error = "channel_busy", job_id = js.JobId, status = js.Status, channel = js.Channel }));
+                    // Lần chạy đã xong nhưng kênh còn dừng dở (vài giây): 503 = "tạm bận" -> WMS tự thử lại (2/4/8/16 s), không treo job oan.
+                    if (js.Channel > 0 && ChannelBusy != null && ChannelBusy(js.Channel)) return (503,JsonSerializer.Serialize(new { error = "channel_busy", job_id = js.JobId, status = js.Status, channel = js.Channel }));
                     if (done && js.Status == "STARTED") js.Status = "COMPLETED";
                     if (js.GrantedAt == "") js.GrantedAt = DateTime.Now.ToString("o");
                     SaveJobs();
