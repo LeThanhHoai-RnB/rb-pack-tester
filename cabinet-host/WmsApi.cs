@@ -232,8 +232,9 @@ public sealed class WmsApi
                     if (!_jobs.TryGetValue(jid, out var js)) return (404, "{\"error\":\"not found\"}");
                     bool done = RunDone(js, out _);
                     if (js.Status == "STARTED" && !done) return (423, JsonSerializer.Serialize(new { error = "channel_charging", job_id = js.JobId, status = js.Status, channel = js.Channel }));
-                    // Lần chạy đã xong nhưng kênh còn dừng dở (vài giây): 503 = "tạm bận" -> WMS tự thử lại (2/4/8/16 s), không treo job oan.
-                    if (js.Channel > 0 && ChannelBusy != null && ChannelBusy(js.Channel)) return (503,JsonSerializer.Serialize(new { error = "channel_busy", job_id = js.JobId, status = js.Status, channel = js.Channel }));
+                    // Lần chạy đã xong nhưng kênh còn dừng dở (HV/rơ-le chưa xong): 423 -> WMS treo job, KHÔNG gửi lệnh hạ kệ.
+                    // KHÔNG dùng 503 cho tới khi WMS có bản vá "không gửi lệnh PLC khi grant chưa ACK": WMS 0.2.0 gặp 5xx vẫn gửi lệnh hạ kệ trong lúc chờ thử lại (anh Hoài quyết 10/12/2026).
+                    if (js.Channel > 0 && ChannelBusy != null && ChannelBusy(js.Channel)) return (423, JsonSerializer.Serialize(new { error = "channel_busy", job_id = js.JobId, status = js.Status, channel = js.Channel }));
                     if (done && js.Status == "STARTED") js.Status = "COMPLETED";
                     if (js.GrantedAt == "") js.GrantedAt = DateTime.Now.ToString("o");
                     SaveJobs();

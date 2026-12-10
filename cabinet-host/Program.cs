@@ -667,7 +667,7 @@ static int SelfTest(bool verbose = false)
         var mt = WmsApi.Measure(hs2.GetRun(k1.Id)!, hs2.SamplesCsvPath(k1.Id));
         CHK((double)mt["ah_charge"]! == 1.234 && (double)mt["ah_discharge"]! == 2.345 && (string)mt["ah_source"]! == "tele", "e09: có tele.csv -> Ah lấy theo số cộng dồn của lần chạy");
         busy2 = true;
-        CHK(api3.Handle("POST", "/jobs/K-1/transfer-grant", "{\"route\":\"out\"}", null).status == 503, "e09: lần chạy xong nhưng kênh còn dừng dở -> 503 tạm bận (WMS tự thử lại)");
+        CHK(api3.Handle("POST", "/jobs/K-1/transfer-grant", "{\"route\":\"out\"}", null).status == 423, "e09: lần chạy xong nhưng kênh còn dừng dở -> 423 (WMS treo job, không hạ kệ)");
         CHK(api3.Handle("GET", "/jobs/K-1", "", null).json.Contains("\"status\":\"COMPLETED\"") && !File.ReadAllText(jf).Contains("GrantedAt\": \"2"), "e09: bị từ chối thì chưa ghi nhận cho lấy pack");
         busy2 = false;
         var (gs, gj) = api3.Handle("POST", "/jobs/K-1/transfer-grant", "{\"job_id\":\"K-1\",\"route\":\"out\",\"reservation_version\":3}", null);
