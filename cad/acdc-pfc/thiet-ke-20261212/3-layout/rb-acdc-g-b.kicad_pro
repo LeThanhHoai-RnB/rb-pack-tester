@@ -1,0 +1,346 @@
+{
+ "board": {
+  "design_settings": {
+   "defaults": {},
+   "rules": {
+    "min_clearance": 0.2,
+    "min_track_width": 0.3,
+    "min_copper_edge_clearance": 0.5,
+    "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.25,
+    "min_through_hole_diameter": 0.3,
+    "min_via_diameter": 0.6,
+    "min_via_annular_width": 0.15
+   },
+   "rule_severities": {
+    "lib_footprint_issues": "ignore",
+    "lib_footprint_mismatch": "ignore",
+    "silk_over_copper": "ignore",
+    "silk_overlap": "ignore",
+    "silk_edge_clearance": "ignore",
+    "text_height": "ignore",
+    "text_thickness": "ignore",
+    "missing_courtyard": "ignore",
+    "solder_mask_bridge": "ignore",
+    "unconnected_items": "error",
+    "courtyards_overlap": "error",
+    "track_dangling": "ignore",
+    "via_dangling": "ignore",
+    "isolated_copper": "ignore"
+   }
+  }
+ },
+ "meta": {
+  "filename": "rb-acdc-g-b.kicad_pro",
+  "version": 3
+ },
+ "net_settings": {
+  "classes": [
+   {
+    "name": "Default",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "I1",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "I2",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "I3",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "I4",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "LV",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "R0",
+    "clearance": 0.2,
+    "track_width": 0.3,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   }
+  ],
+  "meta": {
+   "version": 4
+  },
+  "net_colors": null,
+  "netclass_assignments": null,
+  "netclass_patterns": [
+   {
+    "netclass": "LV",
+    "pattern": "+3V3"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "PWM_1B"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "GND"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "DRV_RDY"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "DRV_FLT_B#"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "DRV_RST#"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_C59_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "VDD_1B"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_R50_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_R51_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "G1B"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "E1B"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "VEE_1B"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "+15V_DRV"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_D15_1"
+   },
+   {
+    "netclass": "R0",
+    "pattern": "DCP"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "PWM_2B"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_C63_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "VDD_2B"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_R54_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_R55_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "G2B"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "PHB_SW"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "VEE_2B"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_D17_1"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "PWM_3B"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_C67_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "VDD_3B"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_R58_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_R59_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "G3B"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "E3B"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "VEE_3B"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_D19_1"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "PWM_4B"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_C71_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "VDD_4B"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_R62_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_R63_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "G4B"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "DCN"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "VEE_4B"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_D21_1"
+   }
+  ]
+ },
+ "pcbnew": {
+  "last_paths": {},
+  "page_layout_descr_file": ""
+ },
+ "schematic": {},
+ "sheets": [],
+ "text_variables": {}
+}

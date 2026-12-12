@@ -1,0 +1,45 @@
+Netlist rieng cua bo G-C - driver cong pha C (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1
++3V3               [ra ngoai] C78.1 C82.1 C86.1 C90.1 U13.VCC1 U14.VCC1 U15.VCC1 U16.VCC1 X27.3
+DCN                [ra ngoai] C87.2 C88.2 C89.1 D30.2 PS12.COM R80.2 U16.GND2 X26.8
+DCP                [ra ngoai] D23.2 X26.9
+DRV_FLT_C#         [ra ngoai] U13.FLT# U14.FLT# U15.FLT# U16.FLT# X27.9
+DRV_RDY            [ra ngoai] U13.RDY U14.RDY U15.RDY U16.RDY X27.10
+DRV_RST#           [ra ngoai] U13.RST# U14.RST# U15.RST# U16.RST# X27.11
+E1C                [ra ngoai] C75.2 C76.2 C77.1 D24.2 D25.2 PS9.COM R68.2 U13.GND2 X26.2
+E3C                [ra ngoai] C83.2 C84.2 C85.1 D28.2 D29.2 PS11.COM R76.2 U15.GND2 X26.6
+G1C                [ra ngoai] D24.1 R66.2 R67.2 R68.1 U13.CLAMP X26.1
+G2C                [ra ngoai] D26.1 R70.2 R71.2 R72.1 U14.CLAMP X26.3
+G3C                [ra ngoai] D28.1 R74.2 R75.2 R76.1 U15.CLAMP X26.5
+G4C                [ra ngoai] D30.1 R78.2 R79.2 R80.1 U16.CLAMP X26.7
+GND                [ra ngoai] C78.2 C82.2 C86.2 C90.2 PS10.GND PS11.GND PS12.GND PS9.GND U13.GND1 U13.IN- U14.GND1 U14.IN- U15.GND1 U15.IN- U16.GND1 U16.IN- X27.12 X27.2 X27.4
+Net-(C75-Pad1)     C75.1 R65.1 U13.DESAT
+Net-(C79-Pad1)     C79.1 R69.1 U14.DESAT
+Net-(C83-Pad1)     C83.1 R73.1 U15.DESAT
+Net-(C87-Pad1)     C87.1 R77.1 U16.DESAT
+Net-(D23-Pad1)     D23.1 R65.2
+Net-(D25-Pad1)     D25.1 R69.2
+Net-(D27-Pad1)     D27.1 R73.2
+Net-(D29-Pad1)     D29.1 R77.2
+Net-(R66-Pad1)     R66.1 U13.OUTH
+Net-(R67-Pad1)     R67.1 U13.OUTL
+Net-(R70-Pad1)     R70.1 U14.OUTH
+Net-(R71-Pad1)     R71.1 U14.OUTL
+Net-(R74-Pad1)     R74.1 U15.OUTH
+Net-(R75-Pad1)     R75.1 U15.OUTL
+Net-(R78-Pad1)     R78.1 U16.OUTH
+Net-(R79-Pad1)     R79.1 U16.OUTL
+PHC_SW             [ra ngoai] C79.2 C80.2 C81.1 D26.2 D27.2 PS10.COM R72.2 U14.GND2 X26.4
+PWM_1C             [ra ngoai] U13.IN+ X27.5
+PWM_2C             [ra ngoai] U14.IN+ X27.6
+PWM_3C             [ra ngoai] U15.IN+ X27.7
+PWM_4C             [ra ngoai] U16.IN+ X27.8
+VDD_1C             C76.1 PS9.+V U13.VCC2
+VDD_2C             C80.1 PS10.+V U14.VCC2
+VDD_3C             C84.1 PS11.+V U15.VCC2
+VDD_4C             C88.1 PS12.+V U16.VCC2
+VEE_1C             C77.2 PS9.-V U13.VEE2
+VEE_2C             C81.2 PS10.-V U14.VEE2
+VEE_3C             C85.2 PS11.-V U15.VEE2
+VEE_4C             C89.2 PS12.-V U16.VEE2

@@ -1,0 +1,118 @@
+/* afe_params.c - gia tri mac dinh cua bang tham so.
+ * Ky hieu nguon:
+ *   [02]   = 02-thong-so-va-tinh-toan.md        [00]  = 00-yeu-cau.md
+ *   [03]   = 2-mo-phong/03-ket-qua-mo-phong.md  [SIM] = 2-mo-phong/sim_afe.py (P0)
+ *   [DX]   = DE XUAT cua phien firmware, tai lieu thiet ke chua co so nay; ly do ghi ben canh; ky su phai chot. */
+#include "afe_params.h"
+
+void afe_params_default(afe_params_t *p)
+{
+    /* dinh muc */
+    p->vll_nom = 400.0f;            /* [02] muc 1 */
+    p->vll_nom_lo = 380.0f;         /* [00] #3-#4: luoi 380/400 V, dai lam viec 342..440 V = 380 - 10 % .. 400 + 10 % */
+    p->f_nom = 50.0f;               /* [02] */
+    p->p_rated = 50000.0f;          /* [00] #1 */
+    p->vdc_ref_nom = 1100.0f;       /* [00] #2 */
+    p->vdc_set_min = 1050.0f;       /* [DX] can duoi cua dai qua do cho phep [00] #10 */
+    p->vdc_set_max = 1120.0f;       /* [DX] 1120 + vot 22 V luc dao chieu ([03] muc 2b: 1122 V khi dat 1100) = 1142 < 1150 cua [00] #10 */
+
+    /* dieu khien - toan bo tu [SIM] */
+    p->l_c = 350e-6f;               /* L1 300 uH + L2 50 uH */
+    p->c_bus = 1500e-6f;            /* 3000 uF noi tiep 3000 uF */
+    p->kp_i = 1.54f;
+    p->ki_i = 677.0f;
+    p->kr6 = 600.0f;
+    p->wv = 376.9911184f;           /* 2*pi*60 */
+    p->k_np = 2.0f;
+    p->np_i_sat = 10.0f;
+    p->ff_load = 1.0f;
+    p->i_max = 135.0f;
+    p->dtc = 1.0f;
+    p->tdead = 1.5e-6f;             /* [02] */
+    p->dt_i_sat = 4.0f;
+    p->ff_a = 0.05f;
+    p->vn_tau = 0.02f;
+    p->vref_ramp = 2670.0f;
+    p->pll_kp = 178.0f;
+    p->pll_ki = 15791.0f;
+    p->ang_adv = 1.5f;              /* [DX] dung ly thuyet: lay mau tai t, ap dung tu t+Tc den t+2Tc, tam = t+1.5Tc.
+                                       [SIM] cong 1.5 vao goc DA tien 1 buoc (tuong duong 2.5); lech 0.56 do, kiem chung chay ca hai. */
+    p->p_ff_slew = 0.0f;            /* [DX] KHONG gioi han doc bu tai: neu tai that su nhay buoc ma bu tai bi ham 10 MW/s thi tu bus
+                                       phai ganh 500 J (dao 100 kW) -> bus vot ~1370 V, vuot nguong cat. Yeu cau 10b la rang buoc cua tang DC/DC. */
+    p->p_load_slew_warn = 12.0e6f;  /* [00] #10b: 10 MW/s, +20 % du sai so do */
+
+    /* bao ve nhanh */
+    p->oc_sw = 185.0f;              /* [DX] ngay duoi nguong cung +-190 A [02]; tren dinh qua do xau nhat 182 A [03] -> khong cat nham, chi du phong khi bo so sanh hong */
+    p->oc_sw_n = 2u;                /* [DX] 2 mau lien tiep (62 us) de bo qua 1 mau nhieu */
+    p->vhalf_ov = 600.0f;           /* [DX] duoi nguong cung 620 V/nua [02], tren 552 V xac lap + qua do */
+    p->vbus_ov = 1200.0f;           /* [DX] giua can tren qua do 1150 V [00] #10 va nguong cung 1240 V */
+    p->ov_n = 3u;
+    p->vg_ov_fast = 1.35f;          /* [DX] bien do tuc thoi > 135 % : tren muc dat lon nhat 30 % cua [00] #4 */
+    p->vg_ov_fast_n = 64u;          /* 2 ms */
+    p->island_jump_deg = 12.0f;     /* [DX] muc thuong dat cua ro-le nhay vec-to 6..12 do; buoc tai 100 kW qua bien ap uk 6 % chi lam nhay ~3 do */
+    p->island_jump_n = 64u;         /* 2 ms */
+
+    /* bao ve cham */
+    p->grid_v_pct = 10.0f;          /* [00] #4: muc dat 10/20/30 %, mac dinh 10 % = dung dai lam viec */
+    p->grid_v_tol_pct = 2.0f;       /* [DX] 2 % sai so do: nguong thuc = 335 V / 449 V, de khong cat nham ngay tai bien 342 / 440 V */
+    p->grid_v_ms = 1000u;           /* [DX] cap 1 cham 1 s de vuot qua sut ap ngan (thong le cac quy dinh dau noi, chua tra van ban) */
+    p->grid_v_pct_fast = 30.0f;     /* [00] #4: muc lon nhat */
+    p->grid_v_fast_ms = 100u;       /* [DX] cap 2 nhanh 5 chu ky */
+    p->grid_f_hz = 2.0f;            /* [00] #5: muc dat 1..5 Hz; chon 2 Hz de vung khong phat hien tach dao hep hon 5 Hz */
+    p->grid_f_ms = 200u;            /* [DX] 10 chu ky cho phep do tan on dinh */
+    p->unbal_pct = 10.0f;           /* [DX] luoi cong nghiep cho phep ~3 % ; mat 1 pha cho ~50 % -> 10 % khong cat nham ma van bat duoc */
+    p->unbal_ms = 1000u;
+    p->phase_loss_pct = 50.0f;      /* [DX] 1 pha duoi 50 % dinh muc */
+    p->phase_loss_ms = 60u;         /* 3 chu ky */
+    p->pll_unlock_ms = 100u;        /* [DX] */
+    p->rocof_hz_s = 5.0f;           /* [DX] rong de khong cat nham luc buoc tai; phai chinh theo do thuc te */
+    p->rocof_ms = 100u;
+    p->ai_k = 6.0f;                 /* [DX] A/Hz. Tai RLC Qf = 1, 50 kW: dQ/df cua tai = 2*P*Qf/f0 = 2000 var/Hz; bo bien doi phai > the:
+                                       1.5 * 326.6 V * k > 2000 -> k > 4.1 A/Hz; lay 6. */
+    p->ai_i_max = 15.0f;            /* [DX] 15 A -> 7.3 kvar -> day tan lech 3.7 Hz > muc cat 2 Hz. Neu dat grid_f_hz lon hon phai tang theo. */
+    p->vbus_uv_run = 900.0f;        /* [DX] duoi day qua do xau nhat 980 V (khong bu tai, [03]) va con tren ap chinh luu tu nhien 622 V */
+    p->vbus_uv_ms = 10u;
+    p->np_imbal = 50.0f;            /* [DX] lech 50 V -> nua cao = 575 V + gon, con duoi 600 V */
+    p->np_imbal_ms = 100u;
+    p->i_rms_cont = 85.0f;          /* [02] dong luoi luc luoi thap 342 V */
+    p->overload_pct = 110.0f;       /* [DX] 93.5 A; bo dieu khien tu gioi han 135 A dinh = 95.5 A hieu dung */
+    p->overload_ms = 10000u;
+    p->idc_oc = 65.0f;              /* [DX] 1.3 x 50 kW / 1050 V = 62 A; duoi cau chi DC 80 A [02] */
+    p->idc_oc_ms = 100u;
+    p->t_warn = 80.0f;              /* [DX] bat dau giam cong suat; tan nhiet thiet ke 85 do C o 45 do C moi truong [02] */
+    p->t_trip = 90.0f;              /* [DX] 5 K tren diem thiet ke */
+    p->t_trip_ms = 2000u;
+    p->fan_t_min = 40.0f;           /* [DX] */
+    p->fan_t_max = 70.0f;
+    p->fan_duty_min = 0.30f;
+    p->fan_rpm_min = 500.0f;        /* [DX] phu thuoc quat chon */
+    p->fan_fail_ms = 5000u;
+    p->aux_fb_ms = 200u;            /* [DX] contactor 115 A dong/nha thuong < 100 ms; x2 */
+    p->can_timeout_ms = 500u;       /* [DX] lenh gui chu ky 100 ms; mat 5 ban tin lien tiep */
+    p->slow_stall_n = 320u;         /* 10 ms */
+
+    /* trinh tu */
+    p->init_timeout_ms = 3000u;
+    p->grid_ok_ms = 1000u;          /* [DX] luoi phai dat lien tuc 1 s truoc khi cho khoi dong */
+    p->k6_settle_ms = 50u;
+    p->ss_ac_ratio = 0.90f;         /* [03]: bus > 90 % dinh luoi truoc khi dong K1 */
+    p->ss_ac_min_ms = 500u;         /* [02]: 547 V sau 0.5 s */
+    p->ss_ac_timeout_ms = 3000u;    /* [DX] 3 x thoi gian danh nghia 1 s [03] */
+    p->ss_ac_dead_ms = 200u;        /* [DX] sau 200 ms bus phai > 50 V, neu khong: K2 khong dong hoac bus chap */
+    p->ss_ac_dead_v = 50.0f;
+    p->k1_k2_overlap_ms = 200u;     /* [03]/ngspice: K2 mo 0.2 s sau khi K1 dong */
+    p->ramp_tol_v = 10.0f;
+    p->ramp_ok_ms = 50u;
+    p->ramp_timeout_ms = 2000u;     /* doc 2670 V/s: 566 -> 1100 V mat 0.2 s; x10 */
+    p->dc_precharge_en = 1u;
+    p->ss_dc_tol_v = 20.0f;         /* [DX] chenh ap khi dong K3 */
+    p->ss_dc_min_ms = 100u;
+    p->ss_dc_timeout_ms = 5000u;    /* [02]: 95 % sau 1 s voi tu cua chinh no; tu bus chung chua biet -> x5 */
+    p->k3_k5_overlap_ms = 100u;
+    p->stop_p_w = 1000.0f;
+    p->stop_wait_ms = 200u;         /* tang DC/DC ha 50 kW voi 10 MW/s mat 5 ms */
+    p->discharge_v = 60.0f;         /* [00] #15 */
+    p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 4.4 s; cho them 3 s roi bao loi */
+    p->restart_lock_ms = 10000u;    /* [DX] cho dien tro nap 22 Ohm (112 J/lan) va dien tro xa 1 kOhm (907 J/lan) nguoi; phai tinh lai theo dien tro chon */
+    p->flt_rst_ms = 10u;
+}

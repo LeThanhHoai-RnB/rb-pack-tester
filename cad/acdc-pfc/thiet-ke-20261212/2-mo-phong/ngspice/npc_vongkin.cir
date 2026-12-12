@@ -1,0 +1,125 @@
+* RB AC/DC - KIEM CHEO VONG KIN tren ngspice: cau NPC 3 muc (van ly tuong) + LCL + luoi + tu bus that,
+* bo dieu khien LIEN TUC bang nguon hanh vi: PLL + vong dong dq (PI + tach kenh + bu ap luoi) + vong ap bus (PI theo cong suat + bu tai).
+* Cung he so voi sim_afe.py (Kp_i 1.54, Ki_i 677, Kp_v 622 W/V, Ki_v 58630 W/V/s, PLL 178 / 15791). KHONG co: lay mau roi rac, dead-time,
+* bo cong huong bac 6, can bang diem giua. Tai: 0 -> +50 kW luc 0.05 s -> -50 kW luc 0.20 s. Sinh boi doan ma trong 03-ket-qua-mo-phong (muc 4b).
+.param Vm=326.6 w0=314.159265 Lc=350u
+Vtri tri 0 PULSE(0 1 0 31.2u 31.2u 50n 62.5u)
+Vpl pl 0 PWL(0 0 0.05 0 0.0501 50k 0.2 50k 0.2001 -50k)
+Va ga 0 SIN(0 {Vm} 50 0 0 90)
+Lga ga pa 50u
+Rpga ga pa 500
+Rga pa qa 5m
+L2a qa ra 50u
+Rp2a qa ra 500
+R2a ra fa 3m
+Rda fa fca 0.5
+Cfa fca nf 20u
+L1a fa ha 300u
+Rp1a fa ha 2k
+R1a ha ka 8m
+Vsa ka xa 0
+Bxa xa np V = v(spa)*v(dcp,np) - v(sna)*v(np,dcn)
+Bipa dcp np I = v(spa)*(-i(Vsa))
+Bina dcn np I = v(sna)*(-i(Vsa))
+Bma m0a 0 V = (v(ud)*cos(v(th)) - v(uq)*sin(v(th)))/550
+Rma m0a ma 1k
+Cma ma 0 5n
+Bspa spa 0 V = 0.5*(1+tanh(400*(v(ma)+v(z)-v(tri))))
+Bsna sna 0 V = 0.5*(1+tanh(400*(v(tri)-1-v(ma)-v(z))))
+Vb gb 0 SIN(0 {Vm} 50 0 0 -30)
+Lgb gb pb 50u
+Rpgb gb pb 500
+Rgb pb qb 5m
+L2b qb rb 50u
+Rp2b qb rb 500
+R2b rb fb 3m
+Rdb fb fcb 0.5
+Cfb fcb nf 20u
+L1b fb hb 300u
+Rp1b fb hb 2k
+R1b hb kb 8m
+Vsb kb xb 0
+Bxb xb np V = v(spb)*v(dcp,np) - v(snb)*v(np,dcn)
+Bipb dcp np I = v(spb)*(-i(Vsb))
+Binb dcn np I = v(snb)*(-i(Vsb))
+Bmb m0b 0 V = (v(ud)*cos(v(th)-2.0943951) - v(uq)*sin(v(th)-2.0943951))/550
+Rmb m0b mb 1k
+Cmb mb 0 5n
+Bspb spb 0 V = 0.5*(1+tanh(400*(v(mb)+v(z)-v(tri))))
+Bsnb snb 0 V = 0.5*(1+tanh(400*(v(tri)-1-v(mb)-v(z))))
+Vc gc 0 SIN(0 {Vm} 50 0 0 -150)
+Lgc gc pc 50u
+Rpgc gc pc 500
+Rgc pc qc 5m
+L2c qc rc 50u
+Rp2c qc rc 500
+R2c rc fc 3m
+Rdc fc fcc 0.5
+Cfc fcc nf 20u
+L1c fc hc 300u
+Rp1c fc hc 2k
+R1c hc kc 8m
+Vsc kc xc 0
+Bxc xc np V = v(spc)*v(dcp,np) - v(snc)*v(np,dcn)
+Bipc dcp np I = v(spc)*(-i(Vsc))
+Binc dcn np I = v(snc)*(-i(Vsc))
+Bmc m0c 0 V = (v(ud)*cos(v(th)+2.0943951) - v(uq)*sin(v(th)+2.0943951))/550
+Rmc m0c mc 1k
+Cmc mc 0 5n
+Bspc spc 0 V = 0.5*(1+tanh(400*(v(mc)+v(z)-v(tri))))
+Bsnc snc 0 V = 0.5*(1+tanh(400*(v(tri)-1-v(mc)-v(z))))
+Rnf nf 0 10Meg
+Rnp np 0 10Meg
+C1 dcp np 3000u ic=550
+C2 np dcn 3000u ic=550
+Rb1 dcp np 50k
+Rb2 np dcn 50k
+Bload dcp dcn I = v(pl)/max(v(dcp,dcn),100)
+Bz z 0 V = -0.5*(max(max(v(ma),v(mb)),v(mc))+min(min(v(ma),v(mb)),v(mc)))
+* --- do luong trong khung dq (bien do bat bien); dong duong = tu bo bien doi ra luoi
+Bvd vd0 0 V = 0.6666667*(v(pa)*cos(v(th)) + v(pb)*cos(v(th)-2.0943951) + v(pc)*cos(v(th)+2.0943951))
+Bvq vq0 0 V = -0.6666667*(v(pa)*sin(v(th)) + v(pb)*sin(v(th)-2.0943951) + v(pc)*sin(v(th)+2.0943951))
+Bid id 0 V = -0.6666667*(i(Vsa)*cos(v(th)) + i(Vsb)*cos(v(th)-2.0943951) + i(Vsc)*cos(v(th)+2.0943951))
+Biq iq 0 V = 0.6666667*(i(Vsa)*sin(v(th)) + i(Vsb)*sin(v(th)-2.0943951) + i(Vsc)*sin(v(th)+2.0943951))
+Rfd vd0 vd 1k
+Cfd vd 0 20n ic=326.6
+Rfq vq0 vq 1k
+Cfq vq 0 20n ic=0
+* (loc do ap luoi 20 us + dien tro dap song song cuon cam: de ngspice hoi tu)
+* --- PLL
+Bth 0 th I = w0 + 178*v(vq)/Vm + v(xpll)
+Cth th 0 1 ic=0
+Rth th 0 1G
+Bxpll 0 xpll I = 15791*v(vq)/Vm
+Cxpll xpll 0 1 ic=0
+Rxpll xpll 0 1G
+* --- vong ap bus (dau ra la cong suat), bu tai
+Bev ev 0 V = 1100 - v(dcp,dcn)
+Bxv 0 xv I = 58630*v(ev)
+Cxv xv 0 1 ic=0
+Rxv xv 0 1G
+Bidr idr 0 V = max(min(-(622*v(ev) + v(xv) + v(pl))/(1.5*max(v(vd),100)), 135), -135)
+* --- vong dong
+Bxid 0 xid I = 677*(v(idr)-v(id))
+Cxid xid 0 1 ic=0
+Rxid xid 0 1G
+Bxiq 0 xiq I = 677*(0-v(iq))
+Cxiq xiq 0 1 ic=0
+Rxiq xiq 0 1G
+Bud ud 0 V = v(vd) + 1.54*(v(idr)-v(id)) + v(xid) - w0*Lc*v(iq)
+Buq uq 0 V = v(vq) + 1.54*(0-v(iq)) + v(xiq) + w0*Lc*v(id)
+.options method=gear reltol=2e-3 abstol=1e-6 vntol=1e-4 itl4=60
+.control
+set noaskquit
+tran 2u 0.35 0 0.5u uic
+let vdc = v(dcp)-v(dcn)
+let iga = i(Va)
+let vpa = v(pa)
+let v1 = v(dcp)-v(np)
+let i1a = -i(Vsa)
+let idm = v(id)
+let idrf = v(idr)
+linearize vdc iga vpa v1 i1a idm idrf
+wrdata npc_vongkin.txt vdc iga vpa v1 i1a idm idrf
+.endc
+.end

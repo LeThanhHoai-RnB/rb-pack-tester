@@ -1,0 +1,170 @@
+Netlist rieng cua bo C - dieu khien (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_DRV           [ra ngoai] C133.1 PS20.VOUT X29.1 X30.1 X31.1
++15V_H             [ra ngoai] C134.1 PS21.+VO X32.1 X33.1 X34.1 X35.1
++24V               [ra ngoai] C130.1 D37.2 D38.2 J6.1 J8.1 PS18.VIN PS20.VIN PS21.VIN X38.1
++24V_IN            F6.1 J7.1
++24V_SAFE          [ra ngoai] D31.2 D32.2 D33.2 D34.2 D35.2 D36.2 J6.2 R201.1 X37.1 X37.2
++3V3               [ra ngoai] C118.1 C119.1 C120.1 C121.1 C122.1 C123.1 C132.1 J3.1 L7.1 PS19.VOUT R176.1 R177.1 R187.1 R210.1 R211.1 R212.1 R81.1 R82.1 R83.1 R84.1 U38.H U38.VCC U39.VCC U40.VCC U41.VCC U42.VCC U43.VCC U44.VDD U45.VCC1 U46.C X29.3 X30.3 X31.3
++3V3A              [ra ngoai] C124.1 C125.1 L7.2 R171.1 R174.1 R180.1 R182.1 R184.1 U18.V+ U20.V+ U22.V+ U24.V+ U26.V+ U28.V+ U29.V+ U30.V+ U31.V+ U32.V+ U33.V+ U34.V+ U35.V+ U36.V+ U37.VIN U44.VDDA U44.VREF+ X28.13
++5V                [ra ngoai] C131.1 PS17.VIN PS18.VOUT PS19.VIN X28.15
++5V_CAN            J5.4 PS17.+V U45.VCC2
+-15V_H             [ra ngoai] C135.1 PS21.-VO X32.3 X33.3 X34.3 X35.3
+ADC_IA             C104.1 R155.2 U44.ADC_IA
+ADC_IB             C106.1 R160.2 U44.ADC_IB
+ADC_IC             C108.1 R165.2 U44.ADC_IC
+ADC_IDC            C110.1 R170.2 U44.ADC_IDC
+ADC_T1             C113.1 R181.2 U44.ADC_T1
+ADC_T2             C114.1 R183.2 U44.ADC_T2
+ADC_T3             C115.1 R185.2 U44.ADC_T3
+ADC_VDCN           C100.1 R139.2 U36.2IN- U44.ADC_VDCN
+ADC_VDCP           C98.1 R128.2 U36.1IN- U44.ADC_VDCP
+ADC_VGA            C92.1 R95.2 U44.ADC_VGA
+ADC_VGB            C94.1 R106.2 U44.ADC_VGB
+ADC_VGC            C96.1 R117.2 U44.ADC_VGC
+ADC_VOUT           C102.1 R150.2 U44.ADC_VOUT
+ADDR0              SW1.1 U44.ADDR0
+ADDR1              SW1.2 U44.ADDR1
+ADDR2              SW1.3 U44.ADDR2
+ADDR3              SW1.4 U44.ADDR3
+AGND               [ra ngoai] C100.2 C102.2 C103.2 C104.2 C105.2 C106.2 C107.2 C108.2 C109.2 C110.2 C111.2 C113.2 C114.2 C115.2 C124.2 C125.2 C134.2 C135.2 C92.2 C94.2 C96.2 C98.2 PS21.COM R126.1 R137.1 R148.1 R151.2 R156.2 R161.2 R166.2 R173.2 R175.2 R186.1 U18.V- U20.V- U22.V- U24.V- U26.V- U28.V- U29.V- U30.V- U31.V- U32.V- U33.V- U34.V- U35.V- U36.V- U37.GND U44.VSSA X28.14 X36.2 X36.4 X36.6
+CAN_H              J5.1 R188.1 U45.CANH
+CAN_L              J5.2 JP1.2 U45.CANL
+CAN_RX             U44.CAN_RX U45.RXD
+CAN_TERM           JP1.1 R188.2
+CAN_TX             U44.CAN_TX U45.TXD
+COIL_K1            [ra ngoai] D31.1 Q13.D X37.3
+COIL_K2            [ra ngoai] D32.1 Q14.D X37.4
+COIL_K3            [ra ngoai] D33.1 Q15.D X37.5
+COIL_K4            [ra ngoai] D34.1 Q16.D X37.6
+COIL_K5            [ra ngoai] D35.1 Q17.D X37.7
+COIL_K6            [ra ngoai] D36.1 Q18.D X37.8
+DRV_FLT_A#         [ra ngoai] R81.2 U38.C X29.9
+DRV_FLT_B#         [ra ngoai] R82.2 U38.D X30.9
+DRV_FLT_C#         [ra ngoai] R83.2 U38.E X31.9
+DRV_RDY            [ra ngoai] R84.2 U38.G X29.10 X30.10 X31.10
+DRV_RST#           [ra ngoai] U44.DRV_RST# X29.11 X30.11 X31.11
+EPO_OK             R202.1 U38.F U44.EPO_OK U46.E
+FAN_PWM            R209.1 U44.FAN_PWM
+FAN_SW             J8.2 Q19.D
+FAN_TACH           J8.3 R210.2 U44.FAN_TACH
+FAULT_LATCHED      R179.1 U39.Q
+FLT_RST#           U39.R# U44.FLT_RST#
+GND                [ra ngoai] C112.2 C116.2 C117.2 C118.2 C119.2 C120.2 C121.2 C122.2 C123.2 C126.2 C127.2 C128.2 C129.2 C130.2 C131.2 C132.2 C133.2 D38.1 J3.6 J4.3 J7.2 PS17.GND PS18.GND PS19.GND PS20.GND PS21.GND Q13.S Q14.S Q15.S Q16.S Q17.S Q18.S Q19.S R179.2 R186.2 R190.2 R192.2 R194.2 R196.2 R198.2 R200.2 R202.2 R204.2 R206.2 R208.2 SW1.5 SW1.6 SW1.7 SW1.8 U38.GND U39.GND U40.GND U41.GND U42.GND U43.GND U44.VSS U45.GND1 U46.K X28.16 X29.12 X29.2 X29.4 X30.12 X30.2 X30.4 X31.12 X31.2 X31.4
+GND_CAN            J5.3 PS17.COM U45.GND2
+IAMP_IA            R155.1 U29.IN- U29.OUT U30.1IN- U30.2IN+
+IAMP_IB            R160.1 U31.IN- U31.OUT U32.1IN- U32.2IN+
+IAMP_IC            R165.1 U33.IN- U33.OUT U34.1IN- U34.2IN+
+IHALL_A            [ra ngoai] R151.1 R152.1 X32.2
+IHALL_B            [ra ngoai] R156.1 R157.1 X33.2
+IHALL_C            [ra ngoai] R161.1 R162.1 X34.2
+IHALL_DC           [ra ngoai] R166.1 R167.1 X35.2
+K1_AUX             [ra ngoai] R203.1 X38.2
+K1_AUX_M           C127.1 R203.2 R204.1 U44.K1_AUX
+K1_CMD             R189.1 U44.K1_CMD
+K2_CMD             R191.1 U44.K2_CMD
+K3_AUX             [ra ngoai] R205.1 X38.3
+K3_AUX_M           C128.1 R205.2 R206.1 U44.K3_AUX
+K3_CMD             R193.1 U44.K3_CMD
+K4_AUX             [ra ngoai] R207.1 X38.4
+K4_AUX_M           C129.1 R207.2 R208.1 U44.K4_AUX
+K4_CMD             R195.1 U44.K4_CMD
+K5_CMD             R197.1 U44.K5_CMD
+K6_CMD             R199.1 U44.K6_CMD
+LED_FLT            D40.2 U44.LED_FLT
+LED_RUN            D39.2 U44.LED_RUN
+MCU_PWM_1A         U41.1A U44.HRTIM_1A
+MCU_PWM_1B         U42.1A U44.HRTIM_1B
+MCU_PWM_1C         U43.1A U44.HRTIM_1C
+MCU_PWM_2A         U41.2A U44.HRTIM_2A
+MCU_PWM_2B         U42.2A U44.HRTIM_2B
+MCU_PWM_2C         U43.2A U44.HRTIM_2C
+MCU_PWM_3A         U41.3A U44.HRTIM_3A
+MCU_PWM_3B         U42.3A U44.HRTIM_3B
+MCU_PWM_3C         U43.3A U44.HRTIM_3C
+MCU_PWM_4A         U41.4A U44.HRTIM_4A
+MCU_PWM_4B         U42.4A U44.HRTIM_4B
+MCU_PWM_4C         U43.4A U44.HRTIM_4C
+NRST               C126.1 J3.5 R187.2 U44.NRST
+NTC1               [ra ngoai] R180.2 R181.1 X36.1
+NTC2               [ra ngoai] R182.2 R183.1 X36.3
+NTC3               [ra ngoai] R184.2 R185.1 X36.5
+Net-(C103-Pad1)    C103.1 R152.2 R153.1
+Net-(C105-Pad1)    C105.1 R157.2 R158.1
+Net-(C107-Pad1)    C107.1 R162.2 R163.1
+Net-(C109-Pad1)    C109.1 R167.2 R168.1
+Net-(C112-Pad1)    C112.1 R178.2 U40.A
+Net-(D37-Pad1)     D37.1 F6.2
+Net-(D39-Pad1)     D39.1 R211.2
+Net-(D40-Pad1)     D40.1 R212.2
+Net-(Q13-PadG)     Q13.G R189.2 R190.1
+Net-(Q14-PadG)     Q14.G R191.2 R192.1
+Net-(Q15-PadG)     Q15.G R193.2 R194.1
+Net-(Q16-PadG)     Q16.G R195.2 R196.1
+Net-(Q17-PadG)     Q17.G R197.2 R198.1
+Net-(Q18-PadG)     Q18.G R199.2 R200.1
+Net-(Q19-PadG)     Q19.G R209.2
+Net-(R102-Pad2)    R102.2 R104.2 U20.IN+
+Net-(R103-Pad2)    R103.2 R105.1 U20.IN-
+Net-(R105-Pad2)    R105.2 R106.1 U20.OUT
+Net-(R113-Pad2)    R113.2 R115.2 U22.IN+
+Net-(R114-Pad2)    R114.2 R116.1 U22.IN-
+Net-(R116-Pad2)    R116.2 R117.1 U22.OUT
+Net-(R124-Pad2)    R124.2 R126.2 U24.IN+
+Net-(R125-Pad2)    R125.2 R127.1 U24.IN-
+Net-(R127-Pad2)    R127.2 R128.1 U24.OUT
+Net-(R135-Pad2)    R135.2 R137.2 U26.IN+
+Net-(R136-Pad2)    R136.2 R138.1 U26.IN-
+Net-(R138-Pad2)    R138.2 R139.1 U26.OUT
+Net-(R146-Pad2)    R146.2 R148.2 U28.IN+
+Net-(R147-Pad2)    R147.2 R149.1 U28.IN-
+Net-(R149-Pad2)    R149.2 R150.1 U28.OUT
+Net-(R153-Pad2)    R153.2 R154.2 U29.IN+
+Net-(R158-Pad2)    R158.2 R159.2 U31.IN+
+Net-(R163-Pad2)    R163.2 R164.2 U33.IN+
+Net-(R168-Pad2)    R168.2 R169.2 U35.IN+
+Net-(R170-Pad1)    R170.1 U35.IN- U35.OUT
+Net-(R201-Pad2)    R201.2 U46.A
+Net-(R91-Pad2)     R91.2 R93.2 U18.IN+
+Net-(R92-Pad2)     R92.2 R94.1 U18.IN-
+Net-(R94-Pad2)     R94.2 R95.1 U18.OUT
+Net-(U38-PadY)     U38.Y U39.S#
+OC_FLT#            R176.2 U30.1OUT U30.2OUT U32.1OUT U32.2OUT U34.1OUT U34.2OUT U38.A
+OC_REFN            R172.2 R173.1 U30.2IN- U32.2IN- U34.2IN-
+OC_REFP            R171.2 R172.1 U30.1IN+ U32.1IN+ U34.1IN+
+OSC_IN             C116.1 U44.OSC_IN Y1.1
+OSC_OUT            C117.1 U44.OSC_OUT Y1.2
+OV_FLT#            R177.2 U36.1OUT U36.2OUT U38.B
+OV_REF             R174.2 R175.1 U36.1IN+ U36.2IN+
+PWM_1A             [ra ngoai] U41.1Y X29.5
+PWM_1B             [ra ngoai] U42.1Y X30.5
+PWM_1C             [ra ngoai] U43.1Y X31.5
+PWM_2A             [ra ngoai] U41.2Y X29.6
+PWM_2B             [ra ngoai] U42.2Y X30.6
+PWM_2C             [ra ngoai] U43.2Y X31.6
+PWM_3A             [ra ngoai] U41.3Y X29.7
+PWM_3B             [ra ngoai] U42.3Y X30.7
+PWM_3C             [ra ngoai] U43.3Y X31.7
+PWM_4A             [ra ngoai] U41.4Y X29.8
+PWM_4B             [ra ngoai] U42.4Y X30.8
+PWM_4C             [ra ngoai] U43.4Y X31.8
+PWM_EN_INNER       U40.Y U41.2B U41.3B U42.2B U42.3B U43.2B U43.3B
+PWM_EN_OUTER       R178.1 U39.Q# U41.1B U41.4B U42.1B U42.4B U43.1B U43.4B U44.HRTIM_FLT
+SWCLK              J3.3 U44.SWCLK
+SWDIO              J3.2 U44.SWDIO
+SWO                J3.4 U44.SWO
+UART_RX            J4.2 U44.UART_RX
+UART_TX            J4.1 U44.UART_TX
+VREF_1V65          C111.1 R104.1 R115.1 R154.1 R159.1 R164.1 R169.1 R93.1 U37.VOUT
+VS_VDCN_N          [ra ngoai] R136.1 X28.10
+VS_VDCN_P          [ra ngoai] R135.1 X28.9
+VS_VDCP_N          [ra ngoai] R125.1 X28.8
+VS_VDCP_P          [ra ngoai] R124.1 X28.7
+VS_VGA_N           [ra ngoai] R92.1 X28.2
+VS_VGA_P           [ra ngoai] R91.1 X28.1
+VS_VGB_N           [ra ngoai] R103.1 X28.4
+VS_VGB_P           [ra ngoai] R102.1 X28.3
+VS_VGC_N           [ra ngoai] R114.1 X28.6
+VS_VGC_P           [ra ngoai] R113.1 X28.5
+VS_VOUT_N          [ra ngoai] R147.1 X28.12
+VS_VOUT_P          [ra ngoai] R146.1 X28.11

@@ -1,0 +1,27 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+FL1,CMC 3P 100A ~0.5mH,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",,1 - Cong suat
+J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat
+J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat
+K1,"Contactor 3P 115A AC-1, cuon 24VDC","Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO",,1 - Cong suat
+K3,Contactor DC 1500V 150A,"Contactor DC 1500 VDC / 150 A (kieu EV), cuon 24 VDC, tiep diem phu",,1 - Cong suat
+K4,Contactor DC 1500V 150A,"Contactor DC 1500 VDC / 150 A (kieu EV), cuon 24 VDC, tiep diem phu",,1 - Cong suat
+L1,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
+L2,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
+L3,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
+L4,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
+L5,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
+L6,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
+R1,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
+R2,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat
+R3,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
+R4,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat
+R5,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
+R6,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat
+R31,1k xung>=1kJ,"Dien tro xa 1 k, chiu xung >= 1 kJ, co cau chi nhiet",,1 - Cong suat
+R32,220R xung>=1kJ,"Dien tro nap DC 220 Ohm, chiu xung >= 1 kJ",,1 - Cong suat
+RT1,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve
+RT2,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve
+RT3,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve

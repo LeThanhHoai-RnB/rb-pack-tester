@@ -1,0 +1,532 @@
+VERSION "RB_ACDC 0.1"
+
+NS_ :
+
+BS_:
+
+BU_: RB_STATION RB_ACDC_M01 RB_ACDC_M02 RB_ACDC_M03 RB_ACDC_M04
+
+BO_ 257 RB_ACDC_Cmd_M01: 8 RB_STATION
+ SG_ Run : 0|1@1+ (1,0) [0|1] "" RB_ACDC_M01
+ SG_ FaultReset : 1|1@1+ (1,0) [0|1] "" RB_ACDC_M01
+ SG_ Mode : 2|2@1+ (1,0) [0|3] "" RB_ACDC_M01
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] "" RB_ACDC_M01
+ SG_ VbusSet : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_ACDC_M01
+ SG_ PLimRect : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M01
+ SG_ PLimRegen : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M01
+
+BO_ 385 RB_ACDC_Status_M01: 8 RB_ACDC_M01
+ SG_ State : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ GridOk : 10|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PllLock : 11|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ EpoOk : 12|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ HwTrip : 13|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ Derating : 14|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ StartInhibit : 15|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Cmd : 16|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K2Cmd : 17|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Cmd : 18|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Cmd : 19|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K5Cmd : 20|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K6Cmd : 21|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Aux : 22|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Aux : 23|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Aux : 24|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ ModeAct : 25|2@1+ (1,0) [0|3] "" RB_STATION
+ SG_ CurLimit : 27|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ WarnAny : 28|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ LoadSlewWarn : 29|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AliveCounter : 40|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ Addr : 44|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ PAvail : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+
+BO_ 513 RB_ACDC_MeasAC_M01: 8 RB_ACDC_M01
+ SG_ Vll : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Irms : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Freq : 32|16@1+ (0.01,0) [0|655.35] "Hz" RB_STATION
+ SG_ Pac : 48|16@1- (0.01,0) [-327.68|327.67] "kW" RB_STATION
+
+BO_ 641 RB_ACDC_MeasDC_M01: 8 RB_ACDC_M01
+ SG_ Vbus : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vnp : 16|16@1- (0.1,0) [-3276.8|3276.7] "V" RB_STATION
+ SG_ Vout : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Idc : 48|16@1- (0.1,0) [-3276.8|3276.7] "A" RB_STATION
+
+BO_ 769 RB_ACDC_MeasAux_M01: 8 RB_ACDC_M01
+ SG_ T1 : 0|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T2 : 8|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T3 : 16|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ FanDuty : 24|8@1+ (1,0) [0|255] "%" RB_STATION
+ SG_ Qac : 32|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_STATION
+ SG_ Unbal : 48|8@1+ (0.5,0) [0|127.5] "%" RB_STATION
+ SG_ LoadSlewMax : 56|8@1+ (1,0) [0|255] "MW/s" RB_STATION
+
+BO_ 897 RB_ACDC_Fault_M01: 8 RB_ACDC_M01
+ SG_ FaultBits : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|65535] "" RB_STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|255] "" RB_STATION
+
+BO_ 1025 RB_ACDC_Vph_M01: 8 RB_ACDC_M01
+ SG_ Va : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vb : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vc : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Rocof : 48|16@1- (0.01,0) [-327.68|327.67] "Hz/s" RB_STATION
+
+BO_ 1153 RB_ACDC_Iph_M01: 8 RB_ACDC_M01
+ SG_ Ia : 0|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ib : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ic : 32|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ IpkHold : 48|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+
+BO_ 1281 RB_ACDC_Info_M01: 8 RB_ACDC_M01
+ SG_ FwMajor : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AddrEcho : 24|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ PRated : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+ SG_ VbusNom : 48|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+
+BO_ 258 RB_ACDC_Cmd_M02: 8 RB_STATION
+ SG_ Run : 0|1@1+ (1,0) [0|1] "" RB_ACDC_M02
+ SG_ FaultReset : 1|1@1+ (1,0) [0|1] "" RB_ACDC_M02
+ SG_ Mode : 2|2@1+ (1,0) [0|3] "" RB_ACDC_M02
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] "" RB_ACDC_M02
+ SG_ VbusSet : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_ACDC_M02
+ SG_ PLimRect : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M02
+ SG_ PLimRegen : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M02
+
+BO_ 386 RB_ACDC_Status_M02: 8 RB_ACDC_M02
+ SG_ State : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ GridOk : 10|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PllLock : 11|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ EpoOk : 12|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ HwTrip : 13|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ Derating : 14|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ StartInhibit : 15|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Cmd : 16|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K2Cmd : 17|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Cmd : 18|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Cmd : 19|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K5Cmd : 20|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K6Cmd : 21|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Aux : 22|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Aux : 23|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Aux : 24|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ ModeAct : 25|2@1+ (1,0) [0|3] "" RB_STATION
+ SG_ CurLimit : 27|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ WarnAny : 28|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ LoadSlewWarn : 29|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AliveCounter : 40|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ Addr : 44|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ PAvail : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+
+BO_ 514 RB_ACDC_MeasAC_M02: 8 RB_ACDC_M02
+ SG_ Vll : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Irms : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Freq : 32|16@1+ (0.01,0) [0|655.35] "Hz" RB_STATION
+ SG_ Pac : 48|16@1- (0.01,0) [-327.68|327.67] "kW" RB_STATION
+
+BO_ 642 RB_ACDC_MeasDC_M02: 8 RB_ACDC_M02
+ SG_ Vbus : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vnp : 16|16@1- (0.1,0) [-3276.8|3276.7] "V" RB_STATION
+ SG_ Vout : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Idc : 48|16@1- (0.1,0) [-3276.8|3276.7] "A" RB_STATION
+
+BO_ 770 RB_ACDC_MeasAux_M02: 8 RB_ACDC_M02
+ SG_ T1 : 0|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T2 : 8|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T3 : 16|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ FanDuty : 24|8@1+ (1,0) [0|255] "%" RB_STATION
+ SG_ Qac : 32|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_STATION
+ SG_ Unbal : 48|8@1+ (0.5,0) [0|127.5] "%" RB_STATION
+ SG_ LoadSlewMax : 56|8@1+ (1,0) [0|255] "MW/s" RB_STATION
+
+BO_ 898 RB_ACDC_Fault_M02: 8 RB_ACDC_M02
+ SG_ FaultBits : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|65535] "" RB_STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|255] "" RB_STATION
+
+BO_ 1026 RB_ACDC_Vph_M02: 8 RB_ACDC_M02
+ SG_ Va : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vb : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vc : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Rocof : 48|16@1- (0.01,0) [-327.68|327.67] "Hz/s" RB_STATION
+
+BO_ 1154 RB_ACDC_Iph_M02: 8 RB_ACDC_M02
+ SG_ Ia : 0|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ib : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ic : 32|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ IpkHold : 48|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+
+BO_ 1282 RB_ACDC_Info_M02: 8 RB_ACDC_M02
+ SG_ FwMajor : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AddrEcho : 24|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ PRated : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+ SG_ VbusNom : 48|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+
+BO_ 259 RB_ACDC_Cmd_M03: 8 RB_STATION
+ SG_ Run : 0|1@1+ (1,0) [0|1] "" RB_ACDC_M03
+ SG_ FaultReset : 1|1@1+ (1,0) [0|1] "" RB_ACDC_M03
+ SG_ Mode : 2|2@1+ (1,0) [0|3] "" RB_ACDC_M03
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] "" RB_ACDC_M03
+ SG_ VbusSet : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_ACDC_M03
+ SG_ PLimRect : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M03
+ SG_ PLimRegen : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M03
+
+BO_ 387 RB_ACDC_Status_M03: 8 RB_ACDC_M03
+ SG_ State : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ GridOk : 10|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PllLock : 11|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ EpoOk : 12|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ HwTrip : 13|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ Derating : 14|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ StartInhibit : 15|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Cmd : 16|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K2Cmd : 17|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Cmd : 18|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Cmd : 19|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K5Cmd : 20|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K6Cmd : 21|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Aux : 22|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Aux : 23|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Aux : 24|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ ModeAct : 25|2@1+ (1,0) [0|3] "" RB_STATION
+ SG_ CurLimit : 27|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ WarnAny : 28|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ LoadSlewWarn : 29|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AliveCounter : 40|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ Addr : 44|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ PAvail : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+
+BO_ 515 RB_ACDC_MeasAC_M03: 8 RB_ACDC_M03
+ SG_ Vll : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Irms : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Freq : 32|16@1+ (0.01,0) [0|655.35] "Hz" RB_STATION
+ SG_ Pac : 48|16@1- (0.01,0) [-327.68|327.67] "kW" RB_STATION
+
+BO_ 643 RB_ACDC_MeasDC_M03: 8 RB_ACDC_M03
+ SG_ Vbus : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vnp : 16|16@1- (0.1,0) [-3276.8|3276.7] "V" RB_STATION
+ SG_ Vout : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Idc : 48|16@1- (0.1,0) [-3276.8|3276.7] "A" RB_STATION
+
+BO_ 771 RB_ACDC_MeasAux_M03: 8 RB_ACDC_M03
+ SG_ T1 : 0|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T2 : 8|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T3 : 16|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ FanDuty : 24|8@1+ (1,0) [0|255] "%" RB_STATION
+ SG_ Qac : 32|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_STATION
+ SG_ Unbal : 48|8@1+ (0.5,0) [0|127.5] "%" RB_STATION
+ SG_ LoadSlewMax : 56|8@1+ (1,0) [0|255] "MW/s" RB_STATION
+
+BO_ 899 RB_ACDC_Fault_M03: 8 RB_ACDC_M03
+ SG_ FaultBits : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|65535] "" RB_STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|255] "" RB_STATION
+
+BO_ 1027 RB_ACDC_Vph_M03: 8 RB_ACDC_M03
+ SG_ Va : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vb : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vc : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Rocof : 48|16@1- (0.01,0) [-327.68|327.67] "Hz/s" RB_STATION
+
+BO_ 1155 RB_ACDC_Iph_M03: 8 RB_ACDC_M03
+ SG_ Ia : 0|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ib : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ic : 32|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ IpkHold : 48|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+
+BO_ 1283 RB_ACDC_Info_M03: 8 RB_ACDC_M03
+ SG_ FwMajor : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AddrEcho : 24|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ PRated : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+ SG_ VbusNom : 48|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+
+BO_ 260 RB_ACDC_Cmd_M04: 8 RB_STATION
+ SG_ Run : 0|1@1+ (1,0) [0|1] "" RB_ACDC_M04
+ SG_ FaultReset : 1|1@1+ (1,0) [0|1] "" RB_ACDC_M04
+ SG_ Mode : 2|2@1+ (1,0) [0|3] "" RB_ACDC_M04
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|15] "" RB_ACDC_M04
+ SG_ VbusSet : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_ACDC_M04
+ SG_ PLimRect : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M04
+ SG_ PLimRegen : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_ACDC_M04
+
+BO_ 388 RB_ACDC_Status_M04: 8 RB_ACDC_M04
+ SG_ State : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ GridOk : 10|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ PllLock : 11|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ EpoOk : 12|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ HwTrip : 13|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ Derating : 14|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ StartInhibit : 15|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Cmd : 16|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K2Cmd : 17|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Cmd : 18|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Cmd : 19|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K5Cmd : 20|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K6Cmd : 21|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K1Aux : 22|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K3Aux : 23|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ K4Aux : 24|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ ModeAct : 25|2@1+ (1,0) [0|3] "" RB_STATION
+ SG_ CurLimit : 27|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ WarnAny : 28|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ LoadSlewWarn : 29|1@1+ (1,0) [0|1] "" RB_STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AliveCounter : 40|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ Addr : 44|4@1+ (1,0) [0|15] "" RB_STATION
+ SG_ PAvail : 48|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+
+BO_ 516 RB_ACDC_MeasAC_M04: 8 RB_ACDC_M04
+ SG_ Vll : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Irms : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Freq : 32|16@1+ (0.01,0) [0|655.35] "Hz" RB_STATION
+ SG_ Pac : 48|16@1- (0.01,0) [-327.68|327.67] "kW" RB_STATION
+
+BO_ 644 RB_ACDC_MeasDC_M04: 8 RB_ACDC_M04
+ SG_ Vbus : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vnp : 16|16@1- (0.1,0) [-3276.8|3276.7] "V" RB_STATION
+ SG_ Vout : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Idc : 48|16@1- (0.1,0) [-3276.8|3276.7] "A" RB_STATION
+
+BO_ 772 RB_ACDC_MeasAux_M04: 8 RB_ACDC_M04
+ SG_ T1 : 0|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T2 : 8|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ T3 : 16|8@1+ (1,-40) [-40|215] "degC" RB_STATION
+ SG_ FanDuty : 24|8@1+ (1,0) [0|255] "%" RB_STATION
+ SG_ Qac : 32|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_STATION
+ SG_ Unbal : 48|8@1+ (0.5,0) [0|127.5] "%" RB_STATION
+ SG_ LoadSlewMax : 56|8@1+ (1,0) [0|255] "MW/s" RB_STATION
+
+BO_ 900 RB_ACDC_Fault_M04: 8 RB_ACDC_M04
+ SG_ FaultBits : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|65535] "" RB_STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|255] "" RB_STATION
+
+BO_ 1028 RB_ACDC_Vph_M04: 8 RB_ACDC_M04
+ SG_ Va : 0|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vb : 16|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Vc : 32|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+ SG_ Rocof : 48|16@1- (0.01,0) [-327.68|327.67] "Hz/s" RB_STATION
+
+BO_ 1156 RB_ACDC_Iph_M04: 8 RB_ACDC_M04
+ SG_ Ia : 0|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ib : 16|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ Ic : 32|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+ SG_ IpkHold : 48|16@1+ (0.1,0) [0|6553.5] "A" RB_STATION
+
+BO_ 1284 RB_ACDC_Info_M04: 8 RB_ACDC_M04
+ SG_ FwMajor : 0|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ AddrEcho : 24|8@1+ (1,0) [0|255] "" RB_STATION
+ SG_ PRated : 32|16@1+ (0.1,0) [0|6553.5] "kW" RB_STATION
+ SG_ VbusNom : 48|16@1+ (0.1,0) [0|6553.5] "V" RB_STATION
+
+CM_ SG_ 257 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
+CM_ SG_ 257 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
+CM_ SG_ 257 Mode "chieu cong suat cho phep";
+CM_ SG_ 257 AliveCounter "phai doi sau moi ban tin";
+CM_ SG_ 257 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 257 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
+CM_ SG_ 257 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
+CM_ BO_ 257 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
+CM_ SG_ 385 Ready "1 = tang DC/DC duoc phep mang tai";
+CM_ SG_ 385 HwTrip "chot bao ve cung dang cat";
+CM_ SG_ 385 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
+CM_ SG_ 385 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 385 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
+CM_ SG_ 385 PAvail "cong suat kha dung sau giam theo nhiet";
+CM_ BO_ 385 "Trang thai mo-dun.";
+CM_ SG_ 513 Vll "ap day hieu dung trung binh 3 pha";
+CM_ SG_ 513 Irms "dong hieu dung trung binh 3 pha";
+CM_ SG_ 513 Pac "duong = luoi -> bus (chinh luu)";
+CM_ BO_ 513 "So do phia luoi.";
+CM_ SG_ 641 Vnp "nua tren - nua duoi";
+CM_ SG_ 641 Vout "ap cong DC sau K3/K4";
+CM_ SG_ 641 Idc "duong = ra tang DC/DC";
+CM_ BO_ 641 "So do phia DC.";
+CM_ SG_ 769 Qac "duong = phat ra luoi";
+CM_ SG_ 769 Unbal "thanh phan thu tu nghich / thuan";
+CM_ SG_ 769 LoadSlewMax "doc cong suat tai cho phep (yeu cau 10b)";
+CM_ BO_ 769 "Nhiet do, quat, cong suat phan khang.";
+CM_ BO_ 897 "Bitmap loi (bit n = ma loi n) va canh bao. Gui ngay khi bitmap doi.";
+CM_ BO_ 1025 "Ap tung pha.";
+CM_ SG_ 1153 IpkHold "dinh dong lon nhat tu lan xoa loi gan nhat";
+CM_ BO_ 1153 "Dong tung pha.";
+CM_ BO_ 1281 "Phien ban va dinh muc.";
+CM_ SG_ 258 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
+CM_ SG_ 258 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
+CM_ SG_ 258 Mode "chieu cong suat cho phep";
+CM_ SG_ 258 AliveCounter "phai doi sau moi ban tin";
+CM_ SG_ 258 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 258 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
+CM_ SG_ 258 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
+CM_ BO_ 258 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
+CM_ SG_ 386 Ready "1 = tang DC/DC duoc phep mang tai";
+CM_ SG_ 386 HwTrip "chot bao ve cung dang cat";
+CM_ SG_ 386 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
+CM_ SG_ 386 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 386 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
+CM_ SG_ 386 PAvail "cong suat kha dung sau giam theo nhiet";
+CM_ BO_ 386 "Trang thai mo-dun.";
+CM_ SG_ 514 Vll "ap day hieu dung trung binh 3 pha";
+CM_ SG_ 514 Irms "dong hieu dung trung binh 3 pha";
+CM_ SG_ 514 Pac "duong = luoi -> bus (chinh luu)";
+CM_ BO_ 514 "So do phia luoi.";
+CM_ SG_ 642 Vnp "nua tren - nua duoi";
+CM_ SG_ 642 Vout "ap cong DC sau K3/K4";
+CM_ SG_ 642 Idc "duong = ra tang DC/DC";
+CM_ BO_ 642 "So do phia DC.";
+CM_ SG_ 770 Qac "duong = phat ra luoi";
+CM_ SG_ 770 Unbal "thanh phan thu tu nghich / thuan";
+CM_ SG_ 770 LoadSlewMax "doc cong suat tai cho phep (yeu cau 10b)";
+CM_ BO_ 770 "Nhiet do, quat, cong suat phan khang.";
+CM_ BO_ 898 "Bitmap loi (bit n = ma loi n) va canh bao. Gui ngay khi bitmap doi.";
+CM_ BO_ 1026 "Ap tung pha.";
+CM_ SG_ 1154 IpkHold "dinh dong lon nhat tu lan xoa loi gan nhat";
+CM_ BO_ 1154 "Dong tung pha.";
+CM_ BO_ 1282 "Phien ban va dinh muc.";
+CM_ SG_ 259 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
+CM_ SG_ 259 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
+CM_ SG_ 259 Mode "chieu cong suat cho phep";
+CM_ SG_ 259 AliveCounter "phai doi sau moi ban tin";
+CM_ SG_ 259 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 259 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
+CM_ SG_ 259 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
+CM_ BO_ 259 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
+CM_ SG_ 387 Ready "1 = tang DC/DC duoc phep mang tai";
+CM_ SG_ 387 HwTrip "chot bao ve cung dang cat";
+CM_ SG_ 387 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
+CM_ SG_ 387 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 387 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
+CM_ SG_ 387 PAvail "cong suat kha dung sau giam theo nhiet";
+CM_ BO_ 387 "Trang thai mo-dun.";
+CM_ SG_ 515 Vll "ap day hieu dung trung binh 3 pha";
+CM_ SG_ 515 Irms "dong hieu dung trung binh 3 pha";
+CM_ SG_ 515 Pac "duong = luoi -> bus (chinh luu)";
+CM_ BO_ 515 "So do phia luoi.";
+CM_ SG_ 643 Vnp "nua tren - nua duoi";
+CM_ SG_ 643 Vout "ap cong DC sau K3/K4";
+CM_ SG_ 643 Idc "duong = ra tang DC/DC";
+CM_ BO_ 643 "So do phia DC.";
+CM_ SG_ 771 Qac "duong = phat ra luoi";
+CM_ SG_ 771 Unbal "thanh phan thu tu nghich / thuan";
+CM_ SG_ 771 LoadSlewMax "doc cong suat tai cho phep (yeu cau 10b)";
+CM_ BO_ 771 "Nhiet do, quat, cong suat phan khang.";
+CM_ BO_ 899 "Bitmap loi (bit n = ma loi n) va canh bao. Gui ngay khi bitmap doi.";
+CM_ BO_ 1027 "Ap tung pha.";
+CM_ SG_ 1155 IpkHold "dinh dong lon nhat tu lan xoa loi gan nhat";
+CM_ BO_ 1155 "Dong tung pha.";
+CM_ BO_ 1283 "Phien ban va dinh muc.";
+CM_ SG_ 260 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
+CM_ SG_ 260 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
+CM_ SG_ 260 Mode "chieu cong suat cho phep";
+CM_ SG_ 260 AliveCounter "phai doi sau moi ban tin";
+CM_ SG_ 260 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 260 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
+CM_ SG_ 260 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
+CM_ BO_ 260 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
+CM_ SG_ 388 Ready "1 = tang DC/DC duoc phep mang tai";
+CM_ SG_ 388 HwTrip "chot bao ve cung dang cat";
+CM_ SG_ 388 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
+CM_ SG_ 388 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 388 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
+CM_ SG_ 388 PAvail "cong suat kha dung sau giam theo nhiet";
+CM_ BO_ 388 "Trang thai mo-dun.";
+CM_ SG_ 516 Vll "ap day hieu dung trung binh 3 pha";
+CM_ SG_ 516 Irms "dong hieu dung trung binh 3 pha";
+CM_ SG_ 516 Pac "duong = luoi -> bus (chinh luu)";
+CM_ BO_ 516 "So do phia luoi.";
+CM_ SG_ 644 Vnp "nua tren - nua duoi";
+CM_ SG_ 644 Vout "ap cong DC sau K3/K4";
+CM_ SG_ 644 Idc "duong = ra tang DC/DC";
+CM_ BO_ 644 "So do phia DC.";
+CM_ SG_ 772 Qac "duong = phat ra luoi";
+CM_ SG_ 772 Unbal "thanh phan thu tu nghich / thuan";
+CM_ SG_ 772 LoadSlewMax "doc cong suat tai cho phep (yeu cau 10b)";
+CM_ BO_ 772 "Nhiet do, quat, cong suat phan khang.";
+CM_ BO_ 900 "Bitmap loi (bit n = ma loi n) va canh bao. Gui ngay khi bitmap doi.";
+CM_ BO_ 1028 "Ap tung pha.";
+CM_ SG_ 1156 IpkHold "dinh dong lon nhat tu lan xoa loi gan nhat";
+CM_ BO_ 1156 "Dong tung pha.";
+CM_ BO_ 1284 "Phien ban va dinh muc.";
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 257 100;
+BA_ "GenMsgCycleTime" BO_ 385 50;
+BA_ "GenMsgCycleTime" BO_ 513 100;
+BA_ "GenMsgCycleTime" BO_ 641 50;
+BA_ "GenMsgCycleTime" BO_ 769 500;
+BA_ "GenMsgCycleTime" BO_ 897 200;
+BA_ "GenMsgCycleTime" BO_ 1025 200;
+BA_ "GenMsgCycleTime" BO_ 1153 200;
+BA_ "GenMsgCycleTime" BO_ 1281 1000;
+BA_ "GenMsgCycleTime" BO_ 258 100;
+BA_ "GenMsgCycleTime" BO_ 386 50;
+BA_ "GenMsgCycleTime" BO_ 514 100;
+BA_ "GenMsgCycleTime" BO_ 642 50;
+BA_ "GenMsgCycleTime" BO_ 770 500;
+BA_ "GenMsgCycleTime" BO_ 898 200;
+BA_ "GenMsgCycleTime" BO_ 1026 200;
+BA_ "GenMsgCycleTime" BO_ 1154 200;
+BA_ "GenMsgCycleTime" BO_ 1282 1000;
+BA_ "GenMsgCycleTime" BO_ 259 100;
+BA_ "GenMsgCycleTime" BO_ 387 50;
+BA_ "GenMsgCycleTime" BO_ 515 100;
+BA_ "GenMsgCycleTime" BO_ 643 50;
+BA_ "GenMsgCycleTime" BO_ 771 500;
+BA_ "GenMsgCycleTime" BO_ 899 200;
+BA_ "GenMsgCycleTime" BO_ 1027 200;
+BA_ "GenMsgCycleTime" BO_ 1155 200;
+BA_ "GenMsgCycleTime" BO_ 1283 1000;
+BA_ "GenMsgCycleTime" BO_ 260 100;
+BA_ "GenMsgCycleTime" BO_ 388 50;
+BA_ "GenMsgCycleTime" BO_ 516 100;
+BA_ "GenMsgCycleTime" BO_ 644 50;
+BA_ "GenMsgCycleTime" BO_ 772 500;
+BA_ "GenMsgCycleTime" BO_ 900 200;
+BA_ "GenMsgCycleTime" BO_ 1028 200;
+BA_ "GenMsgCycleTime" BO_ 1156 200;
+BA_ "GenMsgCycleTime" BO_ 1284 1000;
+
+VAL_ 257 Mode 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 385 State 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 385 ModeAct 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 385 FirstFault 31 "GRID_OV_FAST" 30 "DC_OC" 29 "TASK_OVERRUN" 28 "ADDR" 27 "SELFTEST" 26 "CAN_TIMEOUT" 25 "DISCHARGE" 24 "SS_DC" 23 "BUS_RAMP" 22 "SS_AC" 21 "KDC_FB" 20 "K1_FB" 19 "FAN" 18 "NTC" 17 "OVERTEMP" 16 "NP_IMBAL" 15 "BUS_UV" 14 "BUS_OV" 13 "ISLAND" 12 "PLL_UNLOCK" 11 "PHASE_SEQ" 10 "PHASE_LOSS" 9 "GRID_UNBAL" 8 "GRID_UF" 7 "GRID_OF" 6 "GRID_UV" 5 "GRID_OV" 4 "AC_OVERLOAD" 3 "SW_OC" 2 "HW_TRIP" 1 "EPO" 0 "NONE" ;
+VAL_ 897 StateAtFault 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 258 Mode 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 386 State 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 386 ModeAct 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 386 FirstFault 31 "GRID_OV_FAST" 30 "DC_OC" 29 "TASK_OVERRUN" 28 "ADDR" 27 "SELFTEST" 26 "CAN_TIMEOUT" 25 "DISCHARGE" 24 "SS_DC" 23 "BUS_RAMP" 22 "SS_AC" 21 "KDC_FB" 20 "K1_FB" 19 "FAN" 18 "NTC" 17 "OVERTEMP" 16 "NP_IMBAL" 15 "BUS_UV" 14 "BUS_OV" 13 "ISLAND" 12 "PLL_UNLOCK" 11 "PHASE_SEQ" 10 "PHASE_LOSS" 9 "GRID_UNBAL" 8 "GRID_UF" 7 "GRID_OF" 6 "GRID_UV" 5 "GRID_OV" 4 "AC_OVERLOAD" 3 "SW_OC" 2 "HW_TRIP" 1 "EPO" 0 "NONE" ;
+VAL_ 898 StateAtFault 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 259 Mode 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 387 State 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 387 ModeAct 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 387 FirstFault 31 "GRID_OV_FAST" 30 "DC_OC" 29 "TASK_OVERRUN" 28 "ADDR" 27 "SELFTEST" 26 "CAN_TIMEOUT" 25 "DISCHARGE" 24 "SS_DC" 23 "BUS_RAMP" 22 "SS_AC" 21 "KDC_FB" 20 "K1_FB" 19 "FAN" 18 "NTC" 17 "OVERTEMP" 16 "NP_IMBAL" 15 "BUS_UV" 14 "BUS_OV" 13 "ISLAND" 12 "PLL_UNLOCK" 11 "PHASE_SEQ" 10 "PHASE_LOSS" 9 "GRID_UNBAL" 8 "GRID_UF" 7 "GRID_OF" 6 "GRID_UV" 5 "GRID_OV" 4 "AC_OVERLOAD" 3 "SW_OC" 2 "HW_TRIP" 1 "EPO" 0 "NONE" ;
+VAL_ 899 StateAtFault 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 260 Mode 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 388 State 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;
+VAL_ 388 ModeAct 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;
+VAL_ 388 FirstFault 31 "GRID_OV_FAST" 30 "DC_OC" 29 "TASK_OVERRUN" 28 "ADDR" 27 "SELFTEST" 26 "CAN_TIMEOUT" 25 "DISCHARGE" 24 "SS_DC" 23 "BUS_RAMP" 22 "SS_AC" 21 "KDC_FB" 20 "K1_FB" 19 "FAN" 18 "NTC" 17 "OVERTEMP" 16 "NP_IMBAL" 15 "BUS_UV" 14 "BUS_OV" 13 "ISLAND" 12 "PLL_UNLOCK" 11 "PHASE_SEQ" 10 "PHASE_LOSS" 9 "GRID_UNBAL" 8 "GRID_UF" 7 "GRID_OF" 6 "GRID_UV" 5 "GRID_OV" 4 "AC_OVERLOAD" 3 "SW_OC" 2 "HW_TRIP" 1 "EPO" 0 "NONE" ;
+VAL_ 900 StateAtFault 10 "FAULT" 9 "DISCHARGE" 8 "STOPPING" 7 "RUN" 6 "CLOSE_DC" 5 "PRECHG_DC" 4 "BUS_RAMP" 3 "CLOSE_K1" 2 "PRECHG_AC" 1 "STANDBY" 0 "INIT" ;

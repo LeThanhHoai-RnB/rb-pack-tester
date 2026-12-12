@@ -1,0 +1,57 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C91,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+C93,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+C95,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+C97,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+C99,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+C101,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
+PS13,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS14,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS15,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS16,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+R85,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R86,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R87,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R88,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R89,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R90,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve
+R96,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R97,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R98,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R99,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R100,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R101,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve
+R107,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R108,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R109,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R110,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R111,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R112,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve
+R118,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R119,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R120,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R121,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R122,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R123,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do luong va bao ve
+R129,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R130,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R131,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R132,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R133,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R134,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do luong va bao ve
+R140,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R141,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R142,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R143,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R144,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
+R145,3k3 0.1%,R 3k3 0.1% 25 ppm,,3 - Do luong va bao ve
+U17,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U19,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U21,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U23,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U25,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U27,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+X18,Ap luoi tu bo P2,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo
+X19,Ap bus tu bo P1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
+X20,Ap cong DC (sau K3/K4),"Giac cao ap 2 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
+X21,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),,5 - Giac noi giua cac bo

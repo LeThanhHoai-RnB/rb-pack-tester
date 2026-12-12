@@ -1,0 +1,21 @@
+Netlist rieng cua bo P2 - loc luoi + nap mem AC (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++24V_SAFE          [ra ngoai] K2.A1 X16.1
+CFT_A              [ra ngoai] C4.1 X14.1
+CFT_B              [ra ngoai] C8.1 X14.2
+CFT_C              [ra ngoai] C12.1 X14.3
+CF_N               C12.2 C4.2 C8.2
+COIL_K2            [ra ngoai] K2.A2 X16.2
+MOV_N              GDT1.1 RV1.2 RV2.2 RV3.2
+PE                 [ra ngoai] C11.2 C3.2 C7.2 GDT1.2 X15.1
+PRE_A              [ra ngoai] K2.2 X13.1
+PRE_B              [ra ngoai] K2.4 X13.2
+PRE_C              [ra ngoai] K2.6 X13.3
+VC_A               [ra ngoai] C2.1 C3.1 K2.1 X12.1
+VC_B               [ra ngoai] C6.1 C7.1 K2.3 X12.2
+VC_C               [ra ngoai] C10.1 C11.1 K2.5 X12.3
+VG_A               [ra ngoai] C1.1 RV1.1 X11.1 X17.1
+VG_B               [ra ngoai] C5.1 RV2.1 X11.2 X17.2
+VG_C               [ra ngoai] C9.1 RV3.1 X11.3 X17.3
+XN_CONV            C10.2 C2.2 C6.2
+XN_GRID            C1.2 C5.2 C9.2

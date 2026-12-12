@@ -1,0 +1,60 @@
+Doi chieu 192 chan tren bo P1 voi netlist schematic (rb-acdc.net): 0 chan lech
+Quy uoc ten: net tu dat 'Net-(X-PadN)' cua schematic -> 'N_X_N' tren PCB. Chan thu cap Hall (V+,V-,M) noi bang giac cam cua cam bien, khong nam tren bo.
+Net chi co tren PCB: KE2x/KE4x = chan emitter Kelvin cua mo-dun (cung net PHx_SW / DCN trong schematic, chi di len bo driver); +24V_SAFE_K5/_K6 = +24V_SAFE tai tung giac cuon ro-le (noi nhau qua bo day).
+
+Lop dien ap cua tung net:
+DCP          DCP
+N_C19_2      MU
+NP           NP
+N_C21_2      ML
+DCN          DCN
+N_C23_2      MU
+N_C25_2      ML
+N_C27_2      MU
+N_C29_2      ML
+N_C31_2      MU
+N_C33_2      ML
+N_C35_2      MU
+N_C37_2      ML
+N_C39_2      MU
+N_C41_2      ML
+PHA_SW       SWA
+G1A          E1A
+E1A          E1A
+G2A          SWA
+KE2A         SWA
+G3A          E3A
+E3A          E3A
+G4A          DCN
+KE4A         DCN
+AC_A         ACA
+PHB_SW       SWB
+G1B          E1B
+E1B          E1B
+G2B          SWB
+KE2B         SWB
+G3B          E3B
+E3B          E3B
+G4B          DCN
+KE4B         DCN
+AC_B         ACB
+PHC_SW       SWC
+G1C          E1C
+E1C          E1C
+G2C          SWC
+KE2C         SWC
+G3C          E3C
+E3C          E3C
+G4C          DCN
+KE4C         DCN
+AC_C         ACC
+N_F4_2       DCPF
+DCF_N        DCNF
+DCF_P        DCPF
+OUT_P        OUTP
+PRE_DC       OUTP
++24V_SAFE_K5 LV
+COIL_K5      LV
+DIS_R        DIS
++24V_SAFE_K6 LV
+COIL_K6      LV

@@ -1,0 +1,22 @@
+ERC report (2026-12-12T18:38:37, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /1 - Cong suat/
+
+***** Sheet /2 - Gate driver/
+
+***** Sheet /3 - Do luong va bao ve/
+
+***** Sheet /4 - Dieu khien/
+
+***** Sheet /5 - Giac noi giua cac bo/
+
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+ ** Ignored checks:
+    - Four connection points are joined together
+    - SPICE model issue
+    - Library symbol issue
+    - Assigned footprint doesn't match footprint filters

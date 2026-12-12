@@ -1,0 +1,45 @@
+Netlist rieng cua bo G-B - driver cong pha B (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1
++3V3               [ra ngoai] C62.1 C66.1 C70.1 C74.1 U10.VCC1 U11.VCC1 U12.VCC1 U9.VCC1 X25.3
+DCN                [ra ngoai] C71.2 C72.2 C73.1 D22.2 PS8.COM R64.2 U12.GND2 X24.8
+DCP                [ra ngoai] D15.2 X24.9
+DRV_FLT_B#         [ra ngoai] U10.FLT# U11.FLT# U12.FLT# U9.FLT# X25.9
+DRV_RDY            [ra ngoai] U10.RDY U11.RDY U12.RDY U9.RDY X25.10
+DRV_RST#           [ra ngoai] U10.RST# U11.RST# U12.RST# U9.RST# X25.11
+E1B                [ra ngoai] C59.2 C60.2 C61.1 D16.2 D17.2 PS5.COM R52.2 U9.GND2 X24.2
+E3B                [ra ngoai] C67.2 C68.2 C69.1 D20.2 D21.2 PS7.COM R60.2 U11.GND2 X24.6
+G1B                [ra ngoai] D16.1 R50.2 R51.2 R52.1 U9.CLAMP X24.1
+G2B                [ra ngoai] D18.1 R54.2 R55.2 R56.1 U10.CLAMP X24.3
+G3B                [ra ngoai] D20.1 R58.2 R59.2 R60.1 U11.CLAMP X24.5
+G4B                [ra ngoai] D22.1 R62.2 R63.2 R64.1 U12.CLAMP X24.7
+GND                [ra ngoai] C62.2 C66.2 C70.2 C74.2 PS5.GND PS6.GND PS7.GND PS8.GND U10.GND1 U10.IN- U11.GND1 U11.IN- U12.GND1 U12.IN- U9.GND1 U9.IN- X25.12 X25.2 X25.4
+Net-(C59-Pad1)     C59.1 R49.1 U9.DESAT
+Net-(C63-Pad1)     C63.1 R53.1 U10.DESAT
+Net-(C67-Pad1)     C67.1 R57.1 U11.DESAT
+Net-(C71-Pad1)     C71.1 R61.1 U12.DESAT
+Net-(D15-Pad1)     D15.1 R49.2
+Net-(D17-Pad1)     D17.1 R53.2
+Net-(D19-Pad1)     D19.1 R57.2
+Net-(D21-Pad1)     D21.1 R61.2
+Net-(R50-Pad1)     R50.1 U9.OUTH
+Net-(R51-Pad1)     R51.1 U9.OUTL
+Net-(R54-Pad1)     R54.1 U10.OUTH
+Net-(R55-Pad1)     R55.1 U10.OUTL
+Net-(R58-Pad1)     R58.1 U11.OUTH
+Net-(R59-Pad1)     R59.1 U11.OUTL
+Net-(R62-Pad1)     R62.1 U12.OUTH
+Net-(R63-Pad1)     R63.1 U12.OUTL
+PHB_SW             [ra ngoai] C63.2 C64.2 C65.1 D18.2 D19.2 PS6.COM R56.2 U10.GND2 X24.4
+PWM_1B             [ra ngoai] U9.IN+ X25.5
+PWM_2B             [ra ngoai] U10.IN+ X25.6
+PWM_3B             [ra ngoai] U11.IN+ X25.7
+PWM_4B             [ra ngoai] U12.IN+ X25.8
+VDD_1B             C60.1 PS5.+V U9.VCC2
+VDD_2B             C64.1 PS6.+V U10.VCC2
+VDD_3B             C68.1 PS7.+V U11.VCC2
+VDD_4B             C72.1 PS8.+V U12.VCC2
+VEE_1B             C61.2 PS5.-V U9.VEE2
+VEE_2B             C65.2 PS6.-V U10.VEE2
+VEE_3B             C69.2 PS7.-V U11.VEE2
+VEE_4B             C73.2 PS8.-V U12.VEE2

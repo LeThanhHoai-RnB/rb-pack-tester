@@ -1,0 +1,25 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C1,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C2,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C3,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat
+C4,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat
+C5,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C6,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C7,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat
+C8,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat
+C9,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C10,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat
+C11,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat
+C12,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat
+GDT1,GDT 600V 20kA,Ong phong khi 600 V,,1 - Cong suat
+K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat
+RV1,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
+RV2,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
+RV3,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
+X11,Luoi sau cau chi (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X12,Sau cuon chan CM / truoc K1 (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X14,Tu 3 dien tro dap Rd ve tu loc Cf,Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X15,PE,Coc M4 noi dat,,5 - Giac noi giua cac bo
+X16,Cuon K2 (tu bo C),Header 2 chan co khoa,,5 - Giac noi giua cac bo
+X17,Lay mau ap luoi sang bo S,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo

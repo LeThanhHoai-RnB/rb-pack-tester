@@ -1,0 +1,61 @@
+Netlist rieng cua bo S - do ap cach ly (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++3V3A              [ra ngoai] U17.VDD2 U19.VDD2 U21.VDD2 U23.VDD2 U25.VDD2 U27.VDD2 X21.13
++5V                [ra ngoai] PS13.VIN PS14.VIN PS15.VIN PS16.VIN X21.15
++5V_ISO_G          PS13.+V U17.VDD1 U19.VDD1 U21.VDD1
++5V_ISO_N          PS15.+V U25.VDD1
++5V_ISO_O          PS16.+V U27.VDD1
++5V_ISO_P          PS14.+V U23.VDD1
+AGND               [ra ngoai] U17.GND2 U19.GND2 U21.GND2 U23.GND2 U25.GND2 U27.GND2 X21.14
+DCN                [ra ngoai] C99.2 PS15.COM R134.2 U25.GND1 X19.3
+DCP                [ra ngoai] R118.1 X19.1
+GND                [ra ngoai] PS13.GND PS14.GND PS15.GND PS16.GND X21.16
+GN_REF             C91.2 C93.2 C95.2 PS13.COM R101.2 R112.2 R90.2 U17.GND1 U19.GND1 U21.GND1
+NP                 [ra ngoai] C97.2 PS14.COM R123.2 R129.1 U23.GND1 X19.2
+Net-(C101-Pad1)    C101.1 R144.2 R145.1 U27.IN
+Net-(C91-Pad1)     C91.1 R89.2 R90.1 U17.IN
+Net-(C93-Pad1)     C93.1 R100.2 R101.1 U19.IN
+Net-(C95-Pad1)     C95.1 R111.2 R112.1 U21.IN
+Net-(C97-Pad1)     C97.1 R122.2 R123.1 U23.IN
+Net-(C99-Pad1)     C99.1 R133.2 R134.1 U25.IN
+Net-(R100-Pad1)    R100.1 R99.2
+Net-(R107-Pad2)    R107.2 R108.1
+Net-(R108-Pad2)    R108.2 R109.1
+Net-(R109-Pad2)    R109.2 R110.1
+Net-(R110-Pad2)    R110.2 R111.1
+Net-(R118-Pad2)    R118.2 R119.1
+Net-(R119-Pad2)    R119.2 R120.1
+Net-(R120-Pad2)    R120.2 R121.1
+Net-(R121-Pad2)    R121.2 R122.1
+Net-(R129-Pad2)    R129.2 R130.1
+Net-(R130-Pad2)    R130.2 R131.1
+Net-(R131-Pad2)    R131.2 R132.1
+Net-(R132-Pad2)    R132.2 R133.1
+Net-(R140-Pad2)    R140.2 R141.1
+Net-(R141-Pad2)    R141.2 R142.1
+Net-(R142-Pad2)    R142.2 R143.1
+Net-(R143-Pad2)    R143.2 R144.1
+Net-(R85-Pad2)     R85.2 R86.1
+Net-(R86-Pad2)     R86.2 R87.1
+Net-(R87-Pad2)     R87.2 R88.1
+Net-(R88-Pad2)     R88.2 R89.1
+Net-(R96-Pad2)     R96.2 R97.1
+Net-(R97-Pad2)     R97.2 R98.1
+Net-(R98-Pad2)     R98.2 R99.1
+OUT_N              [ra ngoai] C101.2 PS16.COM R145.2 U27.GND1 X20.2
+OUT_P              [ra ngoai] R140.1 X20.1
+VG_A               [ra ngoai] R85.1 X18.1
+VG_B               [ra ngoai] R96.1 X18.2
+VG_C               [ra ngoai] R107.1 X18.3
+VS_VDCN_N          [ra ngoai] U25.OUTN X21.10
+VS_VDCN_P          [ra ngoai] U25.OUTP X21.9
+VS_VDCP_N          [ra ngoai] U23.OUTN X21.8
+VS_VDCP_P          [ra ngoai] U23.OUTP X21.7
+VS_VGA_N           [ra ngoai] U17.OUTN X21.2
+VS_VGA_P           [ra ngoai] U17.OUTP X21.1
+VS_VGB_N           [ra ngoai] U19.OUTN X21.4
+VS_VGB_P           [ra ngoai] U19.OUTP X21.3
+VS_VGC_N           [ra ngoai] U21.OUTN X21.6
+VS_VGC_P           [ra ngoai] U21.OUTP X21.5
+VS_VOUT_N          [ra ngoai] U27.OUTN X21.12
+VS_VOUT_P          [ra ngoai] U27.OUTP X21.11

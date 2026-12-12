@@ -1,0 +1,42 @@
+* RB AC/DC - doi chieu cheo: cau NPC 3 muc (van ly tuong, nguon hanh vi) + LCL + luoi, VONG HO
+* M = 0.595, goc som 2 do, bus co dinh +-550 V, fsw 16 kHz, PWM song mang PD lay mau tu nhien + thu tu khong min-max
+.param Vm=326.6 M=0.595 dl=0.0349066 w=314.159265
+Va ga 0 SIN(0 {Vm} 50 0 0 90)
+Vb gb 0 SIN(0 {Vm} 50 0 0 -30)
+Vc gc 0 SIN(0 {Vm} 50 0 0 -150)
+Vtri tri 0 PULSE(0 1 0 31.25u 31.25u 1n 62.5u)
+Bra ra 0 V = M*cos(w*time+dl)
+Brb rb 0 V = M*cos(w*time+dl-2.0943951)
+Brc rc 0 V = M*cos(w*time+dl+2.0943951)
+Bz z 0 V = -0.5*(max(max(v(ra),v(rb)),v(rc))+min(min(v(ra),v(rb)),v(rc)))
+Bca ca 0 V = 550*( (v(ra)+v(z)) > v(tri) ? 1 : ( (v(ra)+v(z)) > (v(tri)-1) ? 0 : -1 ) )
+Bcb cb 0 V = 550*( (v(rb)+v(z)) > v(tri) ? 1 : ( (v(rb)+v(z)) > (v(tri)-1) ? 0 : -1 ) )
+Bcc cc 0 V = 550*( (v(rc)+v(z)) > v(tri) ? 1 : ( (v(rc)+v(z)) > (v(tri)-1) ? 0 : -1 ) )
+.subckt phase g c nf ns
+Lg g a1 100u
+Rg a1 a3 8m
+Rd a3 a3c 0.5
+Cf a3c nf 20u
+L1 a3 a4 300u
+R1 a4 a5 8m
+Vs a5 x 0
+Rx x c 1u
+.ends
+* cau: diem sao cua 3 nguon bo bien doi tha noi (3 day) -> them nguon thu tu khong tu do qua nut ns
+Xa ga cax nf 0 phase
+Xb gb cbx nf 0 phase
+Xc gc ccx nf 0 phase
+Ea cax ns ca 0 1
+Eb cbx ns cb 0 1
+Ec ccx ns cc 0 1
+Rns ns 0 10Meg
+Rnf nf 0 10Meg
+.control
+set noaskquit
+tran 2u 0.2 0 0.4u uic
+let i1a = i(v.xa.vs)
+let i2a = -i(Va)
+linearize i1a i2a
+wrdata npc_vongho.txt i1a i2a
+.endc
+.end

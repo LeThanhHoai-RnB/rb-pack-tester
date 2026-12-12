@@ -1,0 +1,30 @@
+﻿So,Ten khoi,So luong,Khoi luong uoc tinh [kg]
+1,"Quat 120x120x38 (4 cai)",4,1.4
+2,"Tan nhiet nhom: de 15 + canh 90",1,8.7
+3,"Mo-dun NPC 122x62 (3 cai)",3,1.0
+4,"Bo P1 cong suat + DC-link 460x385",1,1.3
+5,"Bo driver cong (3 cai, cam dung)",3,0.3
+6,"Tam ngan cach dien 2 mm (duoi gian tu, lam tran khoang gio)",1,0.4
+7,"Cuon L1 300 uH (3 cuon)",3,30.0
+8,"Cau chi DC (2 cai)",2,0.3
+9,"Cam bien Hall (3 AC + 1 DC)",4,0.4
+10,"Vach ngan thep (luc | dieu khien)",1,2.6
+11,"Bo dieu khien C 160x120 (dung, tren vach)",1,0.3
+12,"Nguon phu 24 V 150 W",1,0.9
+13,"Cau dau dieu khien + ro-le an toan",1,0.6
+14,"Giac mat truoc: CAN x2, 24 V, E-STOP, den",1,0.3
+15,"Contactor K1 3P 115 A",1,2.5
+16,"Cuon loc dong pha",1,3.0
+17,"Bo P2 loc luoi + soft start AC (dung)",1,1.5
+18,"Cuon L2 50 uH (3 cuon)",3,9.0
+19,"Dien tro nap AC 22 Ohm (3 cai, bat day vo)",3,0.6
+20,"Dien tro nap DC 220 Ohm / xa 1 kOhm",2,0.9
+21,"Contactor DC K3, K4",2,2.4
+22,"Cau dau luoi L1 L2 L3 (M8) - mat sau",1,0.6
+23,"Cau dau DC+ DC- (M8) - mat sau",1,0.5
+24,"Coc noi dat PE M8",1,0.1
+25,"Tu bus D35 x 50",24,2.0
+26,"Vo thep (day 1,5 + vach + nap 1,2)",1,26.0
+27,"Day dan, thanh cai",1,5.0
+28,"Oc vit, gia do, tru cach dien",1,3.0
+,"TONG",,105.7

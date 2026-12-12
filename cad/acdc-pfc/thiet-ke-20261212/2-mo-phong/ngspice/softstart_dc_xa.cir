@@ -1,0 +1,23 @@
+* RB AC/DC - (a) soft start DC: nap tu tu bus DC chung 1100 V qua K5 + 220 Ohm ; (b) xa tu qua K6 + 1 kOhm
+Vbus bus 0 1100
+S5 bus n1 k5 0 SWM
+Rpre n1 capa 220
+Ca capa 0 1500u ic=0
+Vk5 k5 0 PWL(0 0 0.01 0 0.0101 1)
+Cb capb 0 1500u ic=1100
+S6 capb n2 k6 0 SWM
+Rdis n2 0 1000
+Vk6 k6 0 PWL(0 0 0.01 0 0.0101 1)
+.model SWM SW(Vt=0.5 Vh=0.1 Ron=10m Roff=1G)
+.control
+tran 1m 10 0 1m uic
+meas tran t_nap_95 when v(capa)=1045
+meas tran t_xa_60V when v(capb)=60
+meas tran ipk_nap max i(Vbus)
+let pr = (v(n1)-v(capa))*(v(n1)-v(capa))/220
+meas tran e_rpre integ pr from=0 to=10
+let pd = v(n2)*v(n2)/1000
+meas tran e_rdis integ pd from=0 to=10
+wrdata softstart_dc.txt v(capa) v(capb)
+.endc
+.end

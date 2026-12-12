@@ -1,0 +1,74 @@
+* RB AC/DC - soft start AC: nap 2 nua tu bus qua R nap + diode cua cau NPC, roi dong K1 (ngspice)
+* K2 dong luc 20 ms (nap qua 3 x R nap), K1 dong luc 1.0 s, K2 mo luc 1.2 s. PWM chua chay.
+.param Vm=326.6 RPRE=22
+Va ga 0 SIN(0 {Vm} 50 0 0 0)
+Vb gb 0 SIN(0 {Vm} 50 0 0 -120)
+Vc gc 0 SIN(0 {Vm} 50 0 0 -240)
+Vk2 k2 0 PWL(0 0 0.02 0 0.0201 1 1.2 1 1.2001 0)
+Vk1 k1 0 PWL(0 0 1.0 0 1.0001 1)
+.model SWM SW(Vt=0.5 Vh=0.1 Ron=2m Roff=50Meg)
+.model DP D(Is=1e-8 Rs=6m N=2 BV=1400 Cjo=1n)
+.subckt phase g ac k1 k2 nf
+Lg g a0 50u
+Rpg g a0 500
+Rg a0 a1 5m
+S2 a1 ar k2 0 SWM
+Rpre ar a2 {RPRE}
+S1 a1 a2 k1 0 SWM
+L2 a2 a3x 50u
+Rp2 a2 a3x 500
+R2 a3x a3 3m
+Rd a3 a3c 0.5
+Cf a3c nf 20u
+L1 a3 a4x 300u
+Rp1 a3 a4x 2k
+R1 a4x ac 8m
+.ends
+.subckt leg ac dcp np dcn
+D2 ac n12 DP
+D1 n12 dcp DP
+D4 dcn n34 DP
+D3 n34 ac DP
+D5 np n12 DP
+D6 n34 np DP
+Rs1 n12 dcp 1Meg
+Rs2 ac n12 1Meg
+Rs3 n34 ac 1Meg
+Rs4 dcn n34 1Meg
+.ends
+Xpa ga aca k1 k2 nf phase
+Xpb gb acb k1 k2 nf phase
+Xpc gc acc k1 k2 nf phase
+Rnf nf 0 10Meg
+Xla aca dcp np dcn leg
+Xlb acb dcp np dcn leg
+Xlc acc dcp np dcn leg
+C1 dcp np 3000u ic=0
+C2 np dcn 3000u ic=0
+Rb1 dcp np 50k
+Rb2 np dcn 50k
+Rnp np 0 10Meg
+.options method=gear reltol=2e-3 abstol=1e-7 vntol=1e-4 itl4=60
+.ic v(dcp)=0 v(dcn)=0 v(np)=0
+.control
+set noaskquit
+tran 200u 1.5 0 20u uic
+let vbus = v(dcp)-v(dcn)
+let vr = v(xpa.ar)-v(xpa.a2)
+let pr = vr*vr/22
+let ia = -i(Va)
+let bal = v(dcp)+v(dcn)-2*v(np)
+meas tran vbus_100ms find vbus at=0.1
+meas tran vbus_300ms find vbus at=0.3
+meas tran vbus_500ms find vbus at=0.5
+meas tran vbus_990ms find vbus at=0.99
+meas tran vbus_end find vbus at=1.45
+meas tran lech_2nua find bal at=0.99
+meas tran i_nap_max max ia from=0.02 to=0.99
+meas tran i_dongK1_max max ia from=1.0 to=1.1
+meas tran i_dongK1_min min ia from=1.0 to=1.1
+meas tran e_Rnap_1pha integ pr from=0 to=1.2
+* (bo linearize: ban ngspice nay ghi 0 sau ~1.008 s)
+wrdata softstart_ac.txt vbus ia vr
+.endc
+.end

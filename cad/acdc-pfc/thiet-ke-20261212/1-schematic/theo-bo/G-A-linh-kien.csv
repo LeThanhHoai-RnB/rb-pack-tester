@@ -1,0 +1,51 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C43,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver
+C44,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C45,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C46,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver
+C47,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver
+C48,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C49,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C50,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver
+C51,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver
+C52,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C53,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C54,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver
+C55,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver
+C56,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C57,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver
+C58,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver
+D7,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver
+D8,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
+D9,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver
+D10,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
+D11,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver
+D12,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
+D13,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver
+D14,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
+PS1,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
+PS2,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
+PS3,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
+PS4,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
+R33,1k,R 1 k 1% 0805,,2 - Gate driver
+R34,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R35,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R36,10k,R 10 k 0805,,2 - Gate driver
+R37,1k,R 1 k 1% 0805,,2 - Gate driver
+R38,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R39,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R40,10k,R 10 k 0805,,2 - Gate driver
+R41,1k,R 1 k 1% 0805,,2 - Gate driver
+R42,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R43,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R44,10k,R 10 k 0805,,2 - Gate driver
+R45,1k,R 1 k 1% 0805,,2 - Gate driver
+R46,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R47,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R48,10k,R 10 k 0805,,2 - Gate driver
+U5,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U6,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U7,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U8,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+X22,Cam len bo P1 (chan phu mo-dun),O cam cao ap 9 cuc,,5 - Giac noi giua cac bo
+X23,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo

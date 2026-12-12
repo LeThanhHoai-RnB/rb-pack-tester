@@ -1,0 +1,45 @@
+Netlist rieng cua bo G-A - driver cong pha A (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_DRV           [ra ngoai] PS1.VIN PS2.VIN PS3.VIN PS4.VIN X23.1
++3V3               [ra ngoai] C46.1 C50.1 C54.1 C58.1 U5.VCC1 U6.VCC1 U7.VCC1 U8.VCC1 X23.3
+DCN                [ra ngoai] C55.2 C56.2 C57.1 D14.2 PS4.COM R48.2 U8.GND2 X22.8
+DCP                [ra ngoai] D7.2 X22.9
+DRV_FLT_A#         [ra ngoai] U5.FLT# U6.FLT# U7.FLT# U8.FLT# X23.9
+DRV_RDY            [ra ngoai] U5.RDY U6.RDY U7.RDY U8.RDY X23.10
+DRV_RST#           [ra ngoai] U5.RST# U6.RST# U7.RST# U8.RST# X23.11
+E1A                [ra ngoai] C43.2 C44.2 C45.1 D8.2 D9.2 PS1.COM R36.2 U5.GND2 X22.2
+E3A                [ra ngoai] C51.2 C52.2 C53.1 D12.2 D13.2 PS3.COM R44.2 U7.GND2 X22.6
+G1A                [ra ngoai] D8.1 R34.2 R35.2 R36.1 U5.CLAMP X22.1
+G2A                [ra ngoai] D10.1 R38.2 R39.2 R40.1 U6.CLAMP X22.3
+G3A                [ra ngoai] D12.1 R42.2 R43.2 R44.1 U7.CLAMP X22.5
+G4A                [ra ngoai] D14.1 R46.2 R47.2 R48.1 U8.CLAMP X22.7
+GND                [ra ngoai] C46.2 C50.2 C54.2 C58.2 PS1.GND PS2.GND PS3.GND PS4.GND U5.GND1 U5.IN- U6.GND1 U6.IN- U7.GND1 U7.IN- U8.GND1 U8.IN- X23.12 X23.2 X23.4
+Net-(C43-Pad1)     C43.1 R33.1 U5.DESAT
+Net-(C47-Pad1)     C47.1 R37.1 U6.DESAT
+Net-(C51-Pad1)     C51.1 R41.1 U7.DESAT
+Net-(C55-Pad1)     C55.1 R45.1 U8.DESAT
+Net-(D11-Pad1)     D11.1 R41.2
+Net-(D13-Pad1)     D13.1 R45.2
+Net-(D7-Pad1)      D7.1 R33.2
+Net-(D9-Pad1)      D9.1 R37.2
+Net-(R34-Pad1)     R34.1 U5.OUTH
+Net-(R35-Pad1)     R35.1 U5.OUTL
+Net-(R38-Pad1)     R38.1 U6.OUTH
+Net-(R39-Pad1)     R39.1 U6.OUTL
+Net-(R42-Pad1)     R42.1 U7.OUTH
+Net-(R43-Pad1)     R43.1 U7.OUTL
+Net-(R46-Pad1)     R46.1 U8.OUTH
+Net-(R47-Pad1)     R47.1 U8.OUTL
+PHA_SW             [ra ngoai] C47.2 C48.2 C49.1 D10.2 D11.2 PS2.COM R40.2 U6.GND2 X22.4
+PWM_1A             [ra ngoai] U5.IN+ X23.5
+PWM_2A             [ra ngoai] U6.IN+ X23.6
+PWM_3A             [ra ngoai] U7.IN+ X23.7
+PWM_4A             [ra ngoai] U8.IN+ X23.8
+VDD_1A             C44.1 PS1.+V U5.VCC2
+VDD_2A             C48.1 PS2.+V U6.VCC2
+VDD_3A             C52.1 PS3.+V U7.VCC2
+VDD_4A             C56.1 PS4.+V U8.VCC2
+VEE_1A             C45.2 PS1.-V U5.VEE2
+VEE_2A             C49.2 PS2.-V U6.VEE2
+VEE_3A             C53.2 PS3.-V U7.VEE2
+VEE_4A             C57.2 PS4.-V U8.VEE2
