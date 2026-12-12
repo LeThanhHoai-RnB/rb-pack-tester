@@ -28,6 +28,7 @@ SCEN = {
     # bien the cua rieng firmware (khong co trong bang tham chieu)
     "chinh-nhieu-2lsb": (dict(), dict(noise=2.0), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
     "chinh-goc-2.5": (dict(), dict(set={"par.ang_adv": 2.5}), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
+    "bien-ap-6-thap-meo-ai-14": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(set={"par.ai_k": 14.0, "par.ai_i_max": 30.0}), [(86.6, 1.41, 0.9988), (82.6, 0.70, 0.9992), (21.4, 3.01, 0.9968)], (1084, 1122, 182)),
     "bien-ap-6-goc-2.5": (TR6, dict(set={"par.ang_adv": 2.5}), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
 }
 
@@ -38,6 +39,12 @@ def run_scen(name, verbose=True):
     r = Rig(plant_kw=dict(pk, C_ext=100e-6), noise_lsb=opt.get("noise", 0.0))
     for k, v in opt.get("set", {}).items(): r.fw.set(k, v)
     r.p_slew = opt.get("p_slew", 0.0); r.load = load_std
+    mx = dict(jump=0.0)
+    def hook(rig):
+        if rig.t_run is not None:
+            j = abs(rig.fw.get("pll.jump_rad"))
+            if j > mx["jump"]: mx["jump"] = j
+    r.on_sample = hook
     if r.boot() is None: return dict(name=name, err="khong ra khoi INIT: %s" % r.fw.fault_names())
     r.cmd["Run"] = 1
     pl = r.run(TEND, max_s=8.0, verbose=verbose)
@@ -53,6 +60,8 @@ def run_scen(name, verbose=True):
     vdc = rec[m, 8] + rec[m, 9]
     res["tr"] = (float(vdc.min()), float(vdc.max()), float(np.abs(rec[m, 1:4]).max()), float(np.abs(rec[:, 1:4]).max()),
                  float(max(rec[:, 8].max(), rec[:, 9].max())), float(np.abs(rec[m, 8] - rec[m, 9]).max()))
+    lg = np.array(r.mslog, dtype=float); lg = lg[lg[:, 1] >= tr]
+    res["isl"] = (float(np.abs(lg[:, 9]).max()), mx["jump"] * 57.2958, float(lg[:, 4].min()), float(lg[:, 4].max()), float(np.abs(lg[:, 7]).max()))
     # nang bus: thoi gian tu bat xung toi Ready, dinh dong luc bat xung
     m0 = t < tr
     res["ramp"] = (tr - float(t[0]), float(np.abs(rec[m0, 1:4]).max()) if m0.any() else 0.0, float((rec[m0, 8] + rec[m0, 9]).max()) if m0.any() else 0.0)
@@ -76,6 +85,7 @@ def fmt(res):
     a = res["tr"]; b = res["ref_tr"]; c = res["ramp"]
     L += ["", "Qua do tu luc co tai: Vdc %.0f .. %.0f V (tham chieu %d .. %d), dong L1 dinh %.0f A (tham chieu %d); nua bus lon nhat %.0f V; lech diem giua lon nhat %.0f V." % (
         a[0], a[1], b[0], b[1], a[2], b[2], a[4], a[5]),
+          "Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat %.1f Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat %.1f do (nguong 20 do giu 2 ms), f do duoc %.2f .. %.2f Hz, |iq| chong dao lon nhat %.1f A." % res["isl"],
           "Nang bus: %.0f ms tu luc bat xung toi Ready, dong dinh %.0f A, bus cao nhat %.0f V." % (c[0] * 1e3, c[1], c[2]), ""]
     return "\n".join(L)
 

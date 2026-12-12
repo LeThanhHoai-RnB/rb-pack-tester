@@ -1,0 +1,20 @@
+Kiem tra dau noi (gen_dau_noi.py): 53 cap/bo day + 3 cho cam truc tiep, 188 loi day; 127 net da kiem lien thong; 0 LOI
+
+
+
+Luu y (15):
+FL1.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+FL1.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+FL1.5: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+J2.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+J2.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.4: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.5: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K1.6: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K3.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+L1.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+L3.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+L5.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)

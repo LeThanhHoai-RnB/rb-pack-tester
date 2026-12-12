@@ -156,11 +156,6 @@
     "wire_width": 6
    }
   ],
-  "meta": {
-   "version": 4
-  },
-  "net_colors": null,
-  "netclass_assignments": null,
   "netclass_patterns": [
    {
     "netclass": "LV",

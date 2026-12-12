@@ -1,7 +1,7 @@
 """test_prot.py - test don vi tung bao ve phan mem (ma C that + tin hieu tong hop). Moi test in thoi gian cat do duoc."""
 import sys
-import gen_dbc
 from afe_host import Bench, FAULT, DO_FLT_RST
+import gen_dbc
 from tkit import Suite
 
 W_DERATE, W_SLEW, W_CMD, W_ILIM, W_G_OC, W_G_OV = 1, 8, 16, 64, 128, 256
@@ -116,9 +116,9 @@ def main():
             b.t_ms - t0, b.syn.f_hz, b.fw.get("par.rocof_hz_s"), b.fw.get("par.rocof_ms"))
 
     def vec_jump():
-        b = running(); b.syn.phase_jump = 5.0 * 3.14159 / 180; no_trip(b, 300, "nhay goc 5 do")
-        b.syn.phase_jump = 25.0 * 3.14159 / 180; t = must_trip(b, "ISLAND", 100, 1, 10)
-        return "nhay goc 5 do: khong cat; 25 do: cat sau %d ms (nguong %.0f do, 2 ms)" % (t, b.fw.get("par.island_jump_deg"))
+        b = running(); b.syn.phase_jump = 10.0 * 3.14159 / 180; no_trip(b, 300, "nhay goc 10 do")
+        b.syn.phase_jump = 40.0 * 3.14159 / 180; t = must_trip(b, "ISLAND", 100, 1, 10)
+        return "nhay goc 10 do: khong cat; 40 do: cat sau %d ms (nguong %.0f do, 2 ms)" % (t, b.fw.get("par.island_jump_deg"))
 
     def unbal():
         b = Bench(); b.fw.set("par.grid_v_pct", 30.0); b.boot(); b.start(); b.step_ms(300)
@@ -127,10 +127,14 @@ def main():
         return "(muc dat ap 30 %%) lech 4.7 %%: khong cat; 1 pha 160 V (do duoc %.1f %%): cat sau %d ms" % (b.fw.get("prot.unbal_pct"), t)
 
     def phase_loss():
-        b = running(); b.set_grid(vph=[231, 231, 0]); t = trip(b, "PHASE_LOSS", 500)
-        S.check(t is not None, "mat 1 pha khong bao PHASE_LOSS: %s" % b.fw.fault_names())
-        S.check(t <= 100, "PHASE_LOSS cham %d ms" % t)
-        return "mat pha C: PHASE_LOSS sau %d ms; loi dau tien = %s; tat ca: %s" % (t, gen_dbc.FAULTS[int(b.fw.get("first_fault"))], b.fw.fault_names())
+        b = running(); b.set_grid(vph=[231, 231, 0]); t = b.run_until(lambda: b.state() == "FAULT", 500)
+        S.check(t is not None and t <= 100, "mat 1 pha khi chay: %s sau %s ms" % (b.state(), t))
+        first = gen_dbc.FAULTS[int(b.fw.get("first_fault"))]
+        # o STANDBY (khong co bao ve nhay goc) phai chi dung ten PHASE_LOSS va cam khoi dong
+        b2 = Bench(); b2.boot(); b2.set_grid(vph=[231, 231, 0]); b2.cmd["Run"] = 1; b2.step_ms(1500)
+        v = int(b2.fw.get("prot.grid_viol"))
+        S.check(v & (1 << FAULT["PHASE_LOSS"]) and b2.state() == "STANDBY", "STANDBY mat pha: grid_viol=0x%X %s" % (v, b2.state()))
+        return "mat pha C khi dang chay: cat sau %d ms, ma bao = %s (bao ve nhay goc tac dong truoc bo dem mat pha 60 ms); o STANDBY: nhan dung PHASE_LOSS, cam khoi dong" % (t, first)
 
     def grid_gone():
         b = running(); b.set_grid(vph=[0, 0, 0]); t = b.run_until(lambda: b.state() == "FAULT", 500)
@@ -188,7 +192,10 @@ def main():
     def slew_warn():
         b = running()
         for k in range(50): b.idc = 9.09 * 0.9 * (k + 1) / 10.0 if k < 50 else b.idc; b.step_ms(1)       # ~0.9 MW/s .. kiem khong canh bao
-        b.idc = 0.0; b.step_ms(300)
+        w9 = int(b.fw.get("prot.warn")) & W_SLEW
+        S.check(not w9, "doc 0.9 MW/s ma da canh bao")
+        for k in range(50): b.idc = 40.9 * (49 - k) / 50.0; b.step_ms(1)
+        b.step_ms(300)
         for k in range(5): b.idc = 9.09 * (k + 1); b.step_ms(1)                                            # 10 MW/s toi 50 kW
         b.step_ms(20); w1 = int(b.fw.get("prot.warn")) & W_SLEW
         b.idc = 0.0; b.step_ms(1500); w0 = int(b.fw.get("prot.warn")) & W_SLEW

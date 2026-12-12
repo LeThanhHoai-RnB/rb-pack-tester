@@ -22,7 +22,7 @@ static const ent_t tab[] = {
     /* tham so */
     EF(par.vll_nom), EF(par.vll_nom_lo), EF(par.grid_v_tol_pct), EF(par.f_nom), EF(par.p_rated), EF(par.vdc_ref_nom), EF(par.vdc_set_min), EF(par.vdc_set_max),
     EF(par.l_c), EF(par.c_bus), EF(par.kp_i), EF(par.ki_i), EF(par.kr6), EF(par.wv), EF(par.k_np), EF(par.np_i_sat),
-    EF(par.ff_load), EF(par.i_max), EF(par.dtc), EF(par.tdead), EF(par.dt_i_sat), EF(par.ff_a), EF(par.vn_tau),
+    EF(par.ff_load), EF(par.i_max), EF(par.p_lim_margin), EF(par.dtc), EF(par.tdead), EF(par.dt_i_sat), EF(par.ff_a), EF(par.vn_tau),
     EF(par.vref_ramp), EF(par.pll_kp), EF(par.pll_ki), EF(par.ang_adv), EF(par.p_ff_slew), EF(par.p_load_slew_warn),
     EF(par.oc_sw), EU(par.oc_sw_n), EF(par.vhalf_ov), EF(par.vbus_ov), EU(par.ov_n), EF(par.vg_ov_fast), EU(par.vg_ov_fast_n),
     EF(par.island_jump_deg), EU(par.island_jump_n),

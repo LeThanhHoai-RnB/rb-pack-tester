@@ -33,7 +33,7 @@ SX, SY = 870, 1030          # hinh chieu canh (nhin tu ben phai): mat truoc o be
 def top(x, y, dx, dy): return TX + x, TY + (d.D - y - dy), dx, dy
 def front(x, z, dx, dz): return FX + x, FY + (d.H - z - dz), dx, dz
 def side(y, z, dy, dz): return SX + y, SY + (d.H - z - dz), dy, dz
-text(20, 14, "RB AC/DC 50 kW - VỎ VÀ BỐ TRÍ CƠ KHÍ MÔ-ĐUN - 3 hình chiếu, tỉ lệ 1:1 theo mm (1 đơn vị vẽ = 1 mm) - bản nháp 12/12/2026, cần kỹ sư cơ khí duyệt", 15, b=True)
+text(20, 14, "RB AC/DC 50 kW - VỎ VÀ BỐ TRÍ CƠ KHÍ MÔ-ĐUN - 3 hình chiếu, tỉ lệ 1:1 theo mm (1 đơn vị vẽ = 1 mm) - bản nháp 13/12/2026, cần kỹ sư cơ khí duyệt", 15, b=True)
 text(TX, TY - 40, "HÌNH CHIẾU BẰNG (nhìn từ trên, đã bỏ nắp) - mặt trước ở phía dưới", 12, b=True)
 text(FX, FY - 40, "HÌNH CHIẾU ĐỨNG (nhìn từ mặt trước)", 12, b=True); text(SX, SY - 40, "HÌNH CHIẾU CẠNH (nhìn từ bên phải) - mặt trước ở bên trái", 12, b=True)
 rect(*top(0, 0, d.W, d.D), fill="#fbfbfb", lw=2); rect(*front(0, 0, d.W, d.H), fill="#fbfbfb", lw=2); rect(*side(0, 0, d.D, d.H), fill="#fbfbfb", lw=2)
@@ -61,7 +61,7 @@ rect(TX + vx, TY - 6, vw, 6, fill="#888"); text(TX + vx + vw / 2, TY - 22, "cử
 rect(SX + d.D - 4, SY + d.H - vz - vh, 4, vh, fill="#888")
 for i in range(4): circ(FX + 30 + 120 * i + 60, FY + d.H - 75, 57, None, "#1565c0")
 for xx in (150, 270, 390): line(TX + xx, TY + d.D + 30, TX + xx, TY + d.D + 8, "#1565c0", 2); line(TX + xx - 5, TY + d.D + 16, TX + xx, TY + d.D + 8, "#1565c0", 2); line(TX + xx + 5, TY + d.D + 16, TX + xx, TY + d.D + 8, "#1565c0", 2)
-text(TX + 420, TY + d.D + 12, "GIÓ VÀO (mặt trước) → tản nhiệt → cuộn L1 → ra mặt sau", 11, "#1565c0", True)
+text(TX + 420, TY + d.D + 12, "GIÓ VÀO (mặt trước) → tản nhiệt → cuộn 300 µH → ra mặt sau", 11, "#1565c0", True)
 dimh(TX, TX + d.W, TY + d.D + 60, "680"); dimv(TX - 30, TY, TY + d.D, "800")
 dimh(FX, FX + d.W, FY + d.H + 40, "680"); dimv(FX - 30, FY, FY + d.H, "300"); dimh(SX, SX + d.D, SY + d.H + 40, "800"); dimv(SX + d.D + 60, SY, SY + d.H, "300")
 dimh(TX + d.X0, TX + d.X0 + d.PW, TY + d.D - d.Y0 + 22, "bo P1: 460"); dimv(TX + d.W + 45, TY + d.D - d.Y0 - d.PH, TY + d.D - d.Y0, "385")
@@ -78,7 +78,8 @@ for s in ("Vỏ: thép mạ kẽm, đáy + 4 vách dày 1,5 mm, nắp 1,2 mm; k�
           "Cấp bảo vệ mục tiêu: IP20 (lỗ thông gió ≤ 5 mm). Cổng lực ở mặt sau, điều khiển ở mặt trước.",
           "Màu: cam = mạch lực, nâu = cuộn cảm, xám = tản nhiệt/điện trở, xanh lá = điều khiển, xanh dương = quạt, vàng = tấm cách điện.",
           "Khối là hộp bao giữ chỗ; kích thước linh kiện thật phải lấy theo datasheet khi chọn mã.",
-          "Nằm dưới bo P1, không ghi số trên hình chiếu bằng: 2 tản nhiệt, 6 tấm cách điện, 7 cuộn L1. Hình chiếu cạnh đã bỏ vách ngăn 10."):
+          "Nằm dưới bo P1, không ghi số trên hình chiếu bằng: 2 tản nhiệt, 6 tấm cách điện, 7 cuộn 300 µH. Hình chiếu cạnh đã bỏ vách ngăn 10.",
+          "Bo P2 (17) nằm ngang trên giá đỡ ở z = 205, che các khối 18, 30, 32 bên dưới trên hình chiếu bằng."):
     text(lx, ly, s, 11); ly += 18
 im.save(os.path.join(here, "ban-ve-3-hinh-chieu.png"))
 open(os.path.join(here, "ban-ve-3-hinh-chieu.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="100%%" height="100%%" fill="white"/>%s</svg>' % (CW, CH, CW, CH, "\n".join(svg)))

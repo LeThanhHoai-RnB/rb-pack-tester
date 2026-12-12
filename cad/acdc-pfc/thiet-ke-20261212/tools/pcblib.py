@@ -91,9 +91,9 @@ def footprint(c):
     if part == "DCDC": return "DCDC_SIP3_GIUCHO", [P("VIN", -2.5, 0, 1.6, 1.6, 0.9), P("GND", 0, 0, 1.6, 1.6, 0.9), P("VOUT", 2.5, 0, 1.6, 1.6, 0.9)], (12, 8)
     if part == "DCDC2": return "DCDC_SIP5_GIUCHO", [P("VIN", -7.5, 0, 1.6, 1.6, 0.9), P("GND", -5, 0, 1.6, 1.6, 0.9), P("+VO", 2.5, 0, 1.6, 1.6, 0.9), P("COM", 5, 0, 1.6, 1.6, 0.9), P("-VO", 7.5, 0, 1.6, 1.6, 0.9)], (22, 10)
     if part == "DIP4": return "DIP_SW4_GIUCHO", dual(["1", "2", "3", "4"], ["8", "7", "6", "5"], 4.0, pl=2.0, w=1.5, h=1.5, th=0.8), (10, 10)
-    if part == "REL3":   # ro-le 3 cuc: tiep diem 1-2, 3-4, 5-6; cuon A1, A2 cach xa tiep diem
-        return "RELAY_3P_GIUCHO", [P(str(2 * k + 1), (k - 1) * 10.0, -7.5, 3.0, 3.0, 1.6) for k in range(3)] + [P(str(2 * k + 2), (k - 1) * 10.0, 7.5, 3.0, 3.0, 1.6) for k in range(3)] + \
-               [P("A1", -5, 26, 2.0, 2.0, 1.0), P("A2", 5, 26, 2.0, 2.0, 1.0)], (34, 60)
+    if part == "REL3":   # ro-le 3 cuc: tiep diem 1-2, 3-4, 5-6 (2 hang, ra day len tren / xuong duoi); cuon A1, A2 o canh ben, cach tiep diem >= 14 mm
+        return "RELAY_3P_GIUCHO", [P(str(2 * k + 1), (k - 1) * 10.0 + 8, -7.5, 3.0, 3.0, 1.6) for k in range(3)] + [P(str(2 * k + 2), (k - 1) * 10.0 + 8, 7.5, 3.0, 3.0, 1.6) for k in range(3)] + \
+               [P("A1", -22, -5, 2.0, 2.0, 1.0), P("A2", -22, 5, 2.0, 2.0, 1.0)], (54, 30)
     if part == "MCU":
         from_l = [n for n in MCU_ORDER[0] if n in pins]; from_r = [n for n in MCU_ORDER[1] if n in pins]
         sides = [from_l[:25], from_l[25:] + from_r[25:], from_r[:25], []]
@@ -343,7 +343,7 @@ class Board:
         pro = dict(board=dict(design_settings=dict(defaults={}, rules=dict(min_clearance=CLR, min_track_width=TW, min_copper_edge_clearance=0.5, min_hole_clearance=0.25, min_hole_to_hole=0.25, min_through_hole_diameter=0.3,
                                                                               min_via_diameter=0.6, min_via_annular_width=0.15), rule_severities=sev)),
                    meta=dict(filename=nm + ".kicad_pro", version=3),
-                   net_settings=dict(classes=[nc("Default")] + [nc(c) for c in classes], meta=dict(version=4), net_colors=None, netclass_assignments=None,
+                   net_settings=dict(classes=[nc("Default")] + [dict(nc(c), **getattr(s, "ncrule", {}).get(c, {})) for c in classes],      # ncrule: {lop: dict(clearance=, track_width=, via_diameter=, via_drill=)} meta=dict(version=4), net_colors=None, netclass_assignments=None,
                                      netclass_patterns=[dict(netclass=s.cls(n), pattern=n) for n in s.nets[1:]]),
                    pcbnew=dict(last_paths={}, page_layout_descr_file=""), schematic={}, sheets=[], text_variables={})
         json.dump(pro, open("%s/%s.kicad_pro" % (out, nm), "w", encoding="utf-8"), indent=1)
@@ -367,12 +367,12 @@ class Board:
         kinds = {}
         for k in re.findall(r'^\[(\w+)\]', t, re.M): kinds[k] = kinds.get(k, 0) + 1
         return nv, nu, kinds
-    def freeroute(s, out, keepouts=(), passes=30):
+    def freeroute(s, out, keepouts=(), passes=30, timeout=1800, reuse=False):
         """Di day phan con lai bang Freerouting: xuat DSN (kem vung cam tam thoi), chay Freerouting khong giao dien, nhap SES vao bo goc."""
         import pcbnew
         pcb = os.path.abspath("%s/%s.kicad_pcb" % (out, s.name)); tmp = os.path.join(ROOT, "tools", "freerouting", "tam"); os.makedirs(tmp, exist_ok=True)
         dsn = os.path.join(tmp, s.name + ".dsn"); ses = os.path.join(tmp, s.name + ".ses")
-        for q in (dsn, ses):
+        for q in ((dsn,) if reuse else (dsn, ses)):
             if os.path.exists(q): os.remove(q)
         bd = pcbnew.LoadBoard(pcb); mm = pcbnew.FromMM
         for (x1, y1, x2, y2) in keepouts:
@@ -383,8 +383,10 @@ class Board:
         cmd = [JAVA, "-Djava.awt.headless=true", "-jar", os.path.basename(FRJAR),      # duong dan tuong doi: Java khong mo duoc duong dan co dau tieng Viet truyen qua tham so
                "--gui.enabled=false", "--api_server.enabled=false", "--usage_and_diagnostic_data.disable_analytics=true",
                "--router.max_passes=%d" % passes, "-mt", "1", "-de", "tam/%s.dsn" % s.name, "-do", "tam/%s.ses" % s.name]
-        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800, cwd=os.path.dirname(FRJAR))
-        open(os.path.join(tmp, s.name + ".log"), "w", encoding="utf-8").write((r.stdout or "") + "\n" + (r.stderr or ""))
+        log = os.path.join(tmp, s.name + ".log")
+        if not (reuse and os.path.exists(ses)):          # reuse=True: dung lai file SES da co (bo lon di day lau), chi can dat lai linh kien y nhu cu
+            with open(log, "w", encoding="utf-8") as lf: subprocess.run(cmd, stdout=lf, stderr=subprocess.STDOUT, timeout=timeout, cwd=os.path.dirname(FRJAR))
+        class r: stdout = open(log, encoding="utf-8", errors="replace").read()
         if not os.path.exists(ses): raise RuntimeError("Freerouting khong tao file SES - xem tools/freerouting/tam/%s.log" % s.name)
         # Doc file SES (S-expression) va ghi day/via vao file PCB. SES chua CA day co san (co dinh) lan day moi -> thay toan bo segment/via trong file.
         tok = re.findall(r'"[^"]*"|[()]|[^\s()]+', open(ses, encoding="utf-8").read()); pos = [0]
@@ -405,7 +407,8 @@ class Board:
                     for a, b in zip(pts, pts[1:]):
                         if a != b: seg.append('(segment (start %s %s) (end %s %s) (width %s) (layer "%s") (net %d))' % (f(a[0]), f(a[1]), f(b[0]), f(b[1]), f(max(TW, float(pth[2]) * k)), pth[1], nid))      # Freerouting doi khi bop day o chan IC -> giu be rong toi thieu TW, DRC se kiem lai
             for v in find(net, "via"):
-                via.append('(via (at %s %s) (size %s) (drill %s) (layers "F.Cu" "B.Cu") (net %d))' % (f(float(v[2]) * k), f(-float(v[3]) * k), f(VIA_D), f(VIA_DR), nid))
+                m = re.search(r"_(\d+):(\d+)_um", v[1]); vd, vr = (int(m.group(1)) / 1000.0, int(m.group(2)) / 1000.0) if m else (VIA_D, VIA_DR)
+                via.append('(via (at %s %s) (size %s) (drill %s) (layers "F.Cu" "B.Cu") (net %d))' % (f(float(v[2]) * k), f(-float(v[3]) * k), f(vd), f(vr), nid))
         lines = [x for x in open(pcb, encoding="utf-8").read().split("\n") if not x.startswith("(segment ") and not x.startswith("(via ")]
         while lines and lines[-1].strip() in ("", ")"): lines.pop()
         open(pcb, "w", encoding="utf-8").write("\n".join(lines + seg + via) + "\n)\n")

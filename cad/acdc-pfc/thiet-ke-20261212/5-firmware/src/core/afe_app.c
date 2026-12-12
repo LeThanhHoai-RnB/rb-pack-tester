@@ -86,8 +86,8 @@ void afe_app_slow(afe_app_t *a, const afe_slow_in_t *in, afe_slow_out_t *out)
 
     /* gioi han dong tu gioi han cong suat (CAN), giam cong suat theo nhiet va che do chieu */
     vdn = afe_maxf(a->pll.vdn, 100.0f);
-    ilim_r = afe_minf(p->i_max, a->can.p_lim_rect * a->prot.derate / (1.5f * vdn));
-    ilim_g = afe_minf(p->i_max, a->can.p_lim_regen * a->prot.derate / (1.5f * vdn));
+    ilim_r = afe_minf(p->i_max, p->p_lim_margin * a->can.p_lim_rect * a->prot.derate / (1.5f * vdn));
+    ilim_g = afe_minf(p->i_max, p->p_lim_margin * a->can.p_lim_regen * a->prot.derate / (1.5f * vdn));
     if (a->can.mode == AFE_MODE_RECT_ONLY) ilim_g = 0.0f;
     if (a->can.mode == AFE_MODE_REGEN_ONLY) ilim_r = 0.0f;
     if (a->seq.state != AFE_ST_RUN) { ilim_r = p->i_max; ilim_g = p->i_max; }   /* luc nang bus khong ap gioi han cua tram */

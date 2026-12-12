@@ -16,8 +16,8 @@ K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,
 RV1,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
 RV2,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
 RV3,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
-X11,Luoi sau cau chi (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
-X12,Sau cuon chan CM / truoc K1 (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X11,Luoi sau cau chi nhanh (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
+X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X14,Tu 3 dien tro dap Rd ve tu loc Cf,Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X15,PE,Coc M4 noi dat,,5 - Giac noi giua cac bo

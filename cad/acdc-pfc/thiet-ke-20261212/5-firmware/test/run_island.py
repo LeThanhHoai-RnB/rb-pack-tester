@@ -46,7 +46,7 @@ def main():
     a = [x for x in sys.argv[1:] if not x.startswith("-")]
     p_kw = float(a[0]) if a else 50.0; qf = float(a[1]) if len(a) > 1 else 1.0
     L = ["### Thu tach dao: tra luoi %.0f kW, tai RLC Qf = %.1f, cat luoi luc Ready + %.2f s" % (p_kw, qf, T_OPEN), "",
-         "| Bien the | Dong luoi con lai truoc khi cat [A dinh] | Thoi gian cat [ms] | Loi dau tien | f luc cat [Hz] | f min..max sau cat [Hz] | |iq| chong dao lon nhat [A] |", "|---|---|---|---|---|---|---|"]
+         "| Bien the | Dong luoi con lai truoc khi cat [A dinh] | Thoi gian cat [ms] | Loi dau tien | f luc cat [Hz] | f PLL min..max sau cat (gom ca sau khi khoa xung) [Hz] | |iq| chong dao lon nhat [A] |", "|---|---|---|---|---|---|---|"]
     for lab, k, mm in (("chu dong, mac dinh", None, 0.0), ("chu dong TAT (ai_k = 0)", 0.0, 0.0), ("chu dong DAO DAU", "neg", 0.0),
                        ("chu dong, tai lech +5 % P", None, 5.0)):
         if k == "neg":

@@ -1,0 +1,5 @@
+  DAT        muc trung binh = m tren ca dai -1..+1          2001 diem, sai so muc trung binh lon nhat 0.00100 (1 buoc = 0.00002)
+  DAT        xung doi xung quanh giua chu ky                m=0.4: CMP1=12750 CMP2=29750 (giua chu ky 21250)
+  DAT        diem bien m = 0, +1, -1                        m=0 [65520, 21274, 24, 65520] | m=+1 [24, 65520, 24, 65520] | m=-1 [65520, 21274, 65520, 21274]
+  DAT        gia tri so sanh hop le                         moi gia tri trong [24, 42476] hoac = NEVER
+== test_pwm_map: 4 / 4 dat (0.0 s)

@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1250" width="1820" height="1250">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30.0" y="40.0" font-family="Arial" font-size="22" font-weight="bold" fill="#000000">Sơ đồ đấu nối 1/2 — mạch lực, nhánh cao áp và dây lấy mẫu</text>
+<text x="30.0" y="63.0" font-family="Arial" font-size="13" fill="#444444">Mỗi đường là một bó dây; nhãn = mã cáp và số lõi × loại dây. Chi tiết từng lõi: bang-cap.md, bang-dau-day-theo-giac.md.</text>
+<polyline points="240.0,175.0 170.0,175.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="380.0,175.0 450.0,175.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="600.0,175.0 680.0,175.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="840.0,175.0 960.0,175.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="1240.0,175.0 1120.0,175.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="1364.6,220.0 1540.0,419.3" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<polyline points="1319.7,930.0 1540.0,680.3" fill="none" stroke="#8e44ad" stroke-width="4.0"/>
+<polyline points="1030.0,975.0 1190.0,975.0" fill="none" stroke="#8e44ad" stroke-width="4.0"/>
+<polyline points="105.0,220.0 105.0,930.0" fill="none" stroke="#2e8b57" stroke-width="2.0"/>
+<polyline points="880.0,975.0 170.0,975.0" fill="none" stroke="#2e8b57" stroke-width="2.0"/>
+<polyline points="551.0,630.0 163.2,930.0" fill="none" stroke="#2e8b57" stroke-width="2.0"/>
+<polyline points="575.3,330.0 539.6,220.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="592.3,390.0 619.1,500.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="613.4,330.0 717.4,220.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="781.2,500.0 1010.0,398.3" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="837.0,220.0 1025.1,330.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="650.0,333.6 960.0,207.5" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="650.0,361.3 760.0,363.5" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="700.0,500.0 800.0,400.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="1540.0,533.6 1380.0,510.7" fill="none" stroke="#b565c9" stroke-width="2.0"/>
+<polyline points="1540.0,573.0 1380.0,605.0" fill="none" stroke="#b565c9" stroke-width="2.0"/>
+<polyline points="1359.4,740.0 1540.0,623.9" fill="none" stroke="#d4a017" stroke-width="2.0"/>
+<polyline points="1230.0,780.1 1140.0,786.2" fill="none" stroke="#d4a017" stroke-width="2.0"/>
+<polyline points="1230.0,751.5 800.0,616.7" fill="none" stroke="#d4a017" stroke-width="2.0"/>
+<polyline points="1243.8,810.0 1030.0,932.1" fill="none" stroke="#d4a017" stroke-width="2.0"/>
+<rect x="40.0" y="130.0" width="130.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="97.0" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">J1</text>
+<text x="73.2" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cầu đấu lưới</text>
+<text x="62.5" y="194.5" font-family="Arial" font-size="11" fill="#000000">L1 L2 L3 PE (M8)</text>
+<rect x="240.0" y="130.0" width="140.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="289.5" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">F1–F3</text>
+<text x="282.8" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cầu chì aR</text>
+<text x="295.8" y="194.5" font-family="Arial" font-size="11" fill="#000000">125 A</text>
+<rect x="450.0" y="130.0" width="150.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="512.5" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">FL1</text>
+<text x="498.8" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cuộn chặn</text>
+<text x="502.5" y="194.5" font-family="Arial" font-size="11" fill="#000000">đồng pha</text>
+<rect x="680.0" y="130.0" width="160.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="751.0" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">K1</text>
+<text x="727.3" y="177.5" font-family="Arial" font-size="11" fill="#000000">Contactor AC</text>
+<text x="737.5" y="194.5" font-family="Arial" font-size="11" fill="#000000">3P 115 A</text>
+<rect x="960.0" y="130.0" width="160.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="1011.2" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">L1 L3 L5</text>
+<text x="992.0" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cuộn cảm phía lưới</text>
+<text x="1016.0" y="194.5" font-family="Arial" font-size="11" fill="#000000">3 × 50 µH</text>
+<rect x="1240.0" y="130.0" width="170.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="1296.2" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">L2 L4 L6</text>
+<text x="1280.8" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cuộn cảm phía bộ</text>
+<text x="1277.5" y="194.5" font-family="Arial" font-size="11" fill="#000000">biến đổi 3 × 300 µH</text>
+<rect x="1540.0" y="100.0" width="230.0" height="900.0" fill="#eef3f8" stroke="#000000" stroke-width="1.5"/>
+<text x="1635.0" y="496.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Bo P1</text>
+<text x="1607.2" y="510.0" font-family="Arial" font-size="11" fill="#000000">công suất + DC-link</text>
+<text x="1655.0" y="527.0" font-family="Arial" font-size="11" fill="#000000"></text>
+<text x="1625.0" y="544.0" font-family="Arial" font-size="11" fill="#000000">X1: AC (M6)</text>
+<text x="1600.2" y="561.0" font-family="Arial" font-size="11" fill="#000000">X2: DC (M6) + OUT_P</text>
+<text x="1619.5" y="578.0" font-family="Arial" font-size="11" fill="#000000">X3: điện trở xả</text>
+<text x="1606.8" y="595.0" font-family="Arial" font-size="11" fill="#000000">X4: điện trở nạp DC</text>
+<text x="1608.5" y="612.0" font-family="Arial" font-size="11" fill="#000000">X7: lấy mẫu áp bus</text>
+<rect x="520.0" y="330.0" width="130.0" height="60.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="554.5" y="357.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">FB1–FB9</text>
+<text x="533.0" y="371.0" font-family="Arial" font-size="11" fill="#000000">Cầu chì nhánh 10×38</text>
+<rect x="1230.0" y="740.0" width="150.0" height="70.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="1275.0" y="763.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">FS1–FS8</text>
+<text x="1258.8" y="777.5" font-family="Arial" font-size="11" fill="#000000">Cầu chì dây đo 1 A</text>
+<text x="1271.5" y="794.5" font-family="Arial" font-size="11" fill="#000000">(gắn trên dây)</text>
+<rect x="1010.0" y="330.0" width="150.0" height="70.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="1054.0" y="353.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R1 R3 R5</text>
+<text x="1045.8" y="367.5" font-family="Arial" font-size="11" fill="#000000">Điện trở nạp AC</text>
+<text x="1064.2" y="384.5" font-family="Arial" font-size="11" fill="#000000">3 × 22 Ω</text>
+<rect x="760.0" y="330.0" width="150.0" height="70.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="804.0" y="353.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R2 R4 R6</text>
+<text x="796.5" y="367.5" font-family="Arial" font-size="11" fill="#000000">Điện trở dập Rd</text>
+<text x="812.8" y="384.5" font-family="Arial" font-size="11" fill="#000000">3 × 0,5 Ω</text>
+<rect x="470.0" y="500.0" width="330.0" height="130.0" fill="#eef3f8" stroke="#000000" stroke-width="1.5"/>
+<text x="615.0" y="545.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Bo P2</text>
+<text x="578.8" y="559.0" font-family="Arial" font-size="11" fill="#000000">lọc lưới + nạp mềm AC</text>
+<text x="539.8" y="576.0" font-family="Arial" font-size="11" fill="#000000">X11 lưới · X12 trước K1 · X13 ra R nạp</text>
+<text x="532.8" y="593.0" font-family="Arial" font-size="11" fill="#000000">X14 từ Rd · X15 PE · X17 lấy mẫu áp lưới</text>
+<rect x="880.0" y="740.0" width="260.0" height="110.0" fill="#eef3f8" stroke="#000000" stroke-width="1.5"/>
+<text x="994.0" y="783.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Bo S</text>
+<text x="978.0" y="797.5" font-family="Arial" font-size="11" fill="#000000">đo áp cách ly</text>
+<text x="927.0" y="814.5" font-family="Arial" font-size="11" fill="#000000">X18 lưới · X19 bus · X20 cổng DC</text>
+<rect x="1230.0" y="470.0" width="150.0" height="60.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="1292.0" y="497.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R31</text>
+<text x="1265.5" y="511.0" font-family="Arial" font-size="11" fill="#000000">Điện trở xả 1 kΩ</text>
+<rect x="1230.0" y="590.0" width="150.0" height="60.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
+<text x="1292.0" y="617.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R32</text>
+<text x="1249.5" y="631.0" font-family="Arial" font-size="11" fill="#000000">Điện trở nạp DC 220 Ω</text>
+<rect x="1190.0" y="930.0" width="180.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="1258.0" y="963.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">K3, K4</text>
+<text x="1247.0" y="977.5" font-family="Arial" font-size="11" fill="#000000">Contactor DC</text>
+<text x="1247.0" y="994.5" font-family="Arial" font-size="11" fill="#000000">1500 V 150 A</text>
+<rect x="880.0" y="930.0" width="150.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="947.0" y="963.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">J2</text>
+<text x="911.8" y="977.5" font-family="Arial" font-size="11" fill="#000000">Cầu đấu cổng DC</text>
+<text x="909.5" y="994.5" font-family="Arial" font-size="11" fill="#000000">DC+ DC− PE (M8)</text>
+<rect x="40.0" y="930.0" width="130.0" height="90.0" fill="#e8f4ea" stroke="#000000" stroke-width="1.5"/>
+<text x="80.2" y="972.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Cọc PE</text>
+<text x="69.0" y="986.0" font-family="Arial" font-size="11" fill="#000000">nối đất vỏ (M8)</text>
+<rect x="183.5" y="160.0" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="192.8" y="173.0" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W01</text>
+<text x="187.5" y="186.0" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="393.5" y="160.0" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="402.8" y="173.0" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W02</text>
+<text x="397.5" y="186.0" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="618.5" y="160.0" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="627.8" y="173.0" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W03</text>
+<text x="622.5" y="186.0" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="878.5" y="160.0" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="887.8" y="173.0" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W04</text>
+<text x="882.5" y="186.0" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="1158.5" y="160.0" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="1167.8" y="173.0" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W05</text>
+<text x="1162.5" y="186.0" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="1430.8" y="304.7" width="43.0" height="30.0" fill="#ffffff" stroke="#c0392b" stroke-width="1.0"/>
+<text x="1440.0" y="317.7" font-family="Arial" font-size="12" font-weight="bold" fill="#c0392b">W06</text>
+<text x="1434.8" y="330.7" font-family="Arial" font-size="10" fill="#333333">3 × A35</text>
+<rect x="1394.4" y="790.2" width="71.0" height="30.0" fill="#ffffff" stroke="#8e44ad" stroke-width="1.0"/>
+<text x="1398.4" y="803.2" font-family="Arial" font-size="12" font-weight="bold" fill="#8e44ad">W07 + W22</text>
+<text x="1420.9" y="816.2" font-family="Arial" font-size="10" fill="#333333">3 lõi</text>
+<rect x="1088.2" y="960.0" width="43.5" height="30.0" fill="#ffffff" stroke="#8e44ad" stroke-width="1.0"/>
+<text x="1097.8" y="973.0" font-family="Arial" font-size="12" font-weight="bold" fill="#8e44ad">W08</text>
+<text x="1092.2" y="986.0" font-family="Arial" font-size="10" fill="#333333">2 × D16</text>
+<rect x="80.2" y="560.0" width="49.5" height="30.0" fill="#ffffff" stroke="#2e8b57" stroke-width="1.0"/>
+<text x="92.8" y="573.0" font-family="Arial" font-size="12" font-weight="bold" fill="#2e8b57">W09</text>
+<text x="84.2" y="586.0" font-family="Arial" font-size="10" fill="#333333">2 × PE16</text>
+<rect x="500.2" y="960.0" width="49.5" height="30.0" fill="#ffffff" stroke="#2e8b57" stroke-width="1.0"/>
+<text x="512.8" y="973.0" font-family="Arial" font-size="12" font-weight="bold" fill="#2e8b57">W09</text>
+<text x="504.2" y="986.0" font-family="Arial" font-size="10" fill="#333333">2 × PE16</text>
+<rect x="335.1" y="765.0" width="44.0" height="30.0" fill="#ffffff" stroke="#2e8b57" stroke-width="1.0"/>
+<text x="344.8" y="778.0" font-family="Arial" font-size="12" font-weight="bold" fill="#2e8b57">W10</text>
+<text x="339.1" y="791.0" font-family="Arial" font-size="10" fill="#333333">1 × PE4</text>
+<rect x="531.2" y="260.0" width="52.5" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="545.2" y="273.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W11</text>
+<text x="535.2" y="286.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5K</text>
+<rect x="570.2" y="430.0" width="71.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="574.2" y="443.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W12 + W14</text>
+<text x="586.7" y="456.0" font-family="Arial" font-size="10" fill="#333333">6 × A2.5</text>
+<rect x="639.2" y="260.0" width="52.5" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="653.2" y="273.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W13</text>
+<text x="643.2" y="286.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5K</text>
+<rect x="872.6" y="434.2" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="883.4" y="447.2" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W15</text>
+<text x="876.6" y="460.2" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
+<rect x="904.8" y="260.0" width="52.5" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="918.8" y="273.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W16</text>
+<text x="908.8" y="286.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5K</text>
+<rect x="778.8" y="255.5" width="52.5" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="792.8" y="268.5" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W17</text>
+<text x="782.8" y="281.5" font-family="Arial" font-size="10" fill="#333333">3 × A2.5K</text>
+<rect x="682.0" y="347.4" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="692.8" y="360.4" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W18</text>
+<text x="686.0" y="373.4" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
+<rect x="727.0" y="435.0" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="737.8" y="448.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W19</text>
+<text x="731.0" y="461.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
+<rect x="1436.8" y="507.1" width="46.5" height="30.0" fill="#ffffff" stroke="#b565c9" stroke-width="1.0"/>
+<text x="1447.8" y="520.1" font-family="Arial" font-size="12" font-weight="bold" fill="#b565c9">W20</text>
+<text x="1440.8" y="533.1" font-family="Arial" font-size="10" fill="#333333">2 × D2.5</text>
+<rect x="1436.8" y="574.0" width="46.5" height="30.0" fill="#ffffff" stroke="#b565c9" stroke-width="1.0"/>
+<text x="1447.8" y="587.0" font-family="Arial" font-size="12" font-weight="bold" fill="#b565c9">W21</text>
+<text x="1440.8" y="600.0" font-family="Arial" font-size="10" fill="#333333">2 × D2.5</text>
+<rect x="1423.2" y="667.0" width="53.0" height="30.0" fill="#ffffff" stroke="#d4a017" stroke-width="1.0"/>
+<text x="1437.5" y="680.0" font-family="Arial" font-size="12" font-weight="bold" fill="#d4a017">W23</text>
+<text x="1427.2" y="693.0" font-family="Arial" font-size="10" fill="#333333">3 × HV0.5</text>
+<rect x="1130.2" y="768.1" width="109.5" height="30.0" fill="#ffffff" stroke="#d4a017" stroke-width="1.0"/>
+<text x="1134.2" y="781.1" font-family="Arial" font-size="12" font-weight="bold" fill="#d4a017">W24 + W26 + W28</text>
+<text x="1162.5" y="794.1" font-family="Arial" font-size="10" fill="#333333">8 × HV0.5</text>
+<rect x="988.5" y="669.1" width="53.0" height="30.0" fill="#ffffff" stroke="#d4a017" stroke-width="1.0"/>
+<text x="1002.8" y="682.1" font-family="Arial" font-size="12" font-weight="bold" fill="#d4a017">W25</text>
+<text x="992.5" y="695.1" font-family="Arial" font-size="10" fill="#333333">3 × HV0.5</text>
+<rect x="1110.4" y="856.1" width="53.0" height="30.0" fill="#ffffff" stroke="#d4a017" stroke-width="1.0"/>
+<text x="1124.6" y="869.1" font-family="Arial" font-size="12" font-weight="bold" fill="#d4a017">W27</text>
+<text x="1114.4" y="882.1" font-family="Arial" font-size="10" fill="#333333">2 × HV0.5</text>
+<text x="40.0" y="1063.0" font-family="Arial" font-size="13" font-weight="bold" fill="#000000">Chú giải</text>
+<polyline points="40.0,1080.0 74.0,1080.0" fill="none" stroke="#c0392b" stroke-width="4.0"/>
+<text x="82.0" y="1083.0" font-family="Arial" font-size="11" fill="#000000">A35 — Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)</text>
+<polyline points="40.0,1099.0 74.0,1099.0" fill="none" stroke="#8e44ad" stroke-width="4.0"/>
+<text x="82.0" y="1102.0" font-family="Arial" font-size="11" fill="#000000">D16 — Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C</text>
+<polyline points="40.0,1118.0 74.0,1118.0" fill="none" stroke="#2e8b57" stroke-width="2.0"/>
+<text x="82.0" y="1121.0" font-family="Arial" font-size="11" fill="#000000">PE16 — Dây nối đất vàng-xanh 16 mm²</text>
+<polyline points="40.0,1137.0 74.0,1137.0" fill="none" stroke="#2e8b57" stroke-width="2.0"/>
+<text x="82.0" y="1140.0" font-family="Arial" font-size="11" fill="#000000">PE4 — Dây nối đất vàng-xanh 4 mm²</text>
+<polyline points="40.0,1156.0 74.0,1156.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<text x="82.0" y="1159.0" font-family="Arial" font-size="11" fill="#000000">A2.5 — Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C</text>
+<polyline points="40.0,1175.0 74.0,1175.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<text x="82.0" y="1178.0" font-family="Arial" font-size="11" fill="#000000">A2.5K — Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)</text>
+<polyline points="40.0,1194.0 74.0,1194.0" fill="none" stroke="#b565c9" stroke-width="2.0"/>
+<text x="82.0" y="1197.0" font-family="Arial" font-size="11" fill="#000000">D2.5 — Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép</text>
+<polyline points="40.0,1213.0 74.0,1213.0" fill="none" stroke="#d4a017" stroke-width="2.0"/>
+<text x="82.0" y="1216.0" font-family="Arial" font-size="11" fill="#000000">HV0.5 — Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi</text>
+<text x="30.0" y="1237.0" font-family="Arial" font-size="11" fill="#777777">RB AC/DC 50 kW — bản nháp 13/12/2026 — sinh từ netlist bằng tools/gen_dau_noi.py — chưa được kỹ sư duyệt, không dùng để sản xuất</text>
+</svg>

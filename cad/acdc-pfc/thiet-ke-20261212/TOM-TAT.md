@@ -44,7 +44,9 @@ Thay đổi so với `HW-01-acdc-pfc.md`: bus 800 V → 1100 V và cầu 2 mức
 2c. Cuộn L1 đã nâng yêu cầu bão hòa lên ≥ 200 A (đỉnh quá độ mô phỏng 165 A).
 3. Các khoảng cách cách điện (12,5 / 6,3 / 14 mm…) ghi theo trí nhớ về IEC 62477-1 / 60664-1, chưa tra bản tiêu chuẩn.
 4. Footprint trên P1 là hình giữ chỗ; chưa chọn mã linh kiện thật.
-5. Chỉ bo P1 có PCB. Bo lọc lưới, 3 bo driver, bo điều khiển mới có vị trí và schematic, chưa đi mạch. Trên P1 chưa đặt mạch đo áp bus.
+5. **Cả 7 bo đã có PCB (12/12/2026), KiCad DRC 0 vi phạm, 0 chỗ chưa nối trên từng bo**: P1 (thêm giắc X7–X10), P2, S, G-A/B/C, C. Đây là bản chứng minh đi được mạch và giữ đủ khoảng cách điện, chưa phải bản sản xuất: footprint giữ chỗ, sơ đồ chân MCU tạm, bề rộng dây chưa tính theo dòng, bo C đặt linh kiện tự động. Chi tiết và 7 điểm cần biết ở `3-layout/04-layout-va-quy-tac.md` mục 2b. Tín hiệu và chân giắc bo C không đổi so với `1-schematic/theo-bo/giao-tiep-giua-cac-bo.md`.
+5b. **Đấu nối giữa các bo (13/12/2026)**: 53 cáp / 188 lõi + 3 chỗ cắm bo–bo, 127 net liên thông, 0 lỗi so với netlist. Schematic thêm **17 cầu chì gắn khung** (FB1–FB9 cho các nhánh 2,5 mm² rẽ từ mạch 125 A, FS1–FS8 cho dây lấy mẫu cao áp sang bo S); nay có 566 linh kiện, ERC 0 lỗi. Tên net sau cầu chì đổi trên bo P2 và S; **bo C không đổi tín hiệu hay chân giắc**; thêm cầu đấu XT1 12 cực ngoài bo. Còn mở: đoạn dây điện trở nạp AC về K1 chưa có cầu chì; cỡ cầu chì nhánh chưa phối hợp với MOV; chưa biết nguồn phụ 24 V lấy điện từ đâu; giắc quạt J8 chỉ có một đường cho 4 quạt. Xem `6-dau-noi/07-dau-noi-va-danh-sach-cap.md`.
+5c. **Mô hình 3D cập nhật (13/12/2026)**: kích thước bo thật, thêm bo S, cầu chì, điện trở dập; 81 khối, 0 chồng lấn, vẫn 680 × 800 × 300 mm, ~109 kg. Bo P2 phải nằm ngang trên giá đỡ. Thanh cái mới ở mức chọn tiết diện (`4-vo/08-thanh-cai.md`): 7 thanh ngắn, phần lưới còn lại giữ cáp mềm; chưa có bản vẽ gia công, chưa có trong mô hình 3D.
 6. Vòng kín đã kiểm chéo bằng ngspice với bộ điều khiển liên tục (khớp ~1 %), nhưng phần rời rạc hóa, dead-time và cân bằng điểm giữa chỉ có trên mô hình tự viết; cả hai đều dùng van lý tưởng; chưa có vọt áp do điện cảm ký sinh, bão hòa cuộn cảm, nhiễu đo.
 7. Chưa mô phỏng: ngắn mạch và phối hợp cầu chì, sụt áp/mất pha lưới, chống tách đảo, nhiều mô-đun song song, EMI, nhiệt.
 8. Chưa thiết kế từ cho L1/L2, chưa thiết kế nguồn phụ chi tiết, chưa có firmware.
@@ -63,6 +65,8 @@ Thay đổi so với `HW-01-acdc-pfc.md`: bus 800 V → 1100 V và cầu 2 mức
 | `3-layout/05-tinh-nhiet-va-vo.md` | Tính tản nhiệt sơ bộ, quạt, yêu cầu vỏ |
 | `3-layout/04-layout-va-quy-tac.md`, `bo-tri-tong-the.png`, `rb-acdc-p1.kicad_pcb`, `p1-render-tren.png`, `p1-drc.rpt` | Layout, quy tắc, bo P1 |
 | `4-vo/06-vo-thiet-bi.md`, `ban-ve-3-hinh-chieu.png`, `rb-acdc-50kw-vo.step` | Vỏ: tài liệu, bản vẽ, mô hình 3D |
+| `4-vo/08-thanh-cai.md` | Thanh cái: chọn tiết diện, danh sách 7 thanh, yêu cầu cách điện (sơ bộ) |
+| `6-dau-noi/07-dau-noi-va-danh-sach-cap.md`, `so-do-dau-noi-luc.png`, `so-do-dau-noi-tin-hieu.png`, `bang-cap.md`, `bang-dau-day-theo-giac.md` | Đấu nối giữa các bo: 47 cáp, 171 lõi, kiểm chéo với netlist 0 lỗi; 8 điểm kỹ sư cần quyết |
 | `bom-theo-loai.csv` | BOM theo loại linh kiện |
 | `tools/` | Các bộ sinh: schematic, PCB, hình, chạy ngspice |
 

@@ -27,6 +27,8 @@ void afe_params_default(afe_params_t *p)
     p->np_i_sat = 10.0f;
     p->ff_load = 1.0f;
     p->i_max = 135.0f;
+    p->p_lim_margin = 1.15f;        /* [DX] gioi han cong suat tinh o phia DC; dong AC can them ton hao (~2.5 %) va phan du de vong ap keo bus ve.
+                                     * Thu vong kin: dat dung 1.00 thi o 50 kW chinh luu bus tut 1066 V va khong hoi lai. */
     p->dtc = 1.0f;
     p->tdead = 1.5e-6f;             /* [02] */
     p->dt_i_sat = 4.0f;
@@ -49,7 +51,8 @@ void afe_params_default(afe_params_t *p)
     p->ov_n = 3u;
     p->vg_ov_fast = 1.35f;          /* [DX] bien do tuc thoi > 135 % : tren muc dat lon nhat 30 % cua [00] #4 */
     p->vg_ov_fast_n = 64u;          /* 2 ms */
-    p->island_jump_deg = 12.0f;     /* [DX] muc thuong dat cua ro-le nhay vec-to 6..12 do; buoc tai 100 kW qua bien ap uk 6 % chi lam nhay ~3 do */
+    p->island_jump_deg = 20.0f;     /* [DX] thu vong kin: dao chieu 100 kW tuc thi qua bien ap uk 6 % + luoi 342 V lam goc nhay toi 14 do (khong giu du 2 ms);
+                                     * 12 do (muc thuong dat cua ro-le nhay vec-to) qua sat -> nang len 20 do. Voi doc tai 10 MW/s goc nhay chi 4 do. */
     p->island_jump_n = 64u;         /* 2 ms */
 
     /* bao ve cham */
@@ -67,9 +70,10 @@ void afe_params_default(afe_params_t *p)
     p->pll_unlock_ms = 100u;        /* [DX] */
     p->rocof_hz_s = 5.0f;           /* [DX] rong de khong cat nham luc buoc tai; phai chinh theo do thuc te */
     p->rocof_ms = 100u;
-    p->ai_k = 6.0f;                 /* [DX] A/Hz. Tai RLC Qf = 1, 50 kW: dQ/df cua tai = 2*P*Qf/f0 = 2000 var/Hz; bo bien doi phai > the:
-                                       1.5 * 326.6 V * k > 2000 -> k > 4.1 A/Hz; lay 6. */
-    p->ai_i_max = 15.0f;            /* [DX] 15 A -> 7.3 kvar -> day tan lech 3.7 Hz > muc cat 2 Hz. Neu dat grid_f_hz lon hon phai tang theo. */
+    p->ai_k = 14.0f;                /* [DX] A/Hz. Tai RLC Qf = 2.5, 50 kW: dQ/df cua tai = 2*P*Qf/f0 = 5000 var/Hz; bo bien doi phai > the:
+                                       1.5 * 326.6 V * k > 5000 -> k > 10.2 A/Hz; lay 14. (Muc cu 6 A/Hz chi du cho Qf = 1:
+                                       mo hinh khong cat duoc tai Qf = 2.5 - anh Hoai chot 14 A/Hz ngay 13/12/2026.) */
+    p->ai_i_max = 30.0f;            /* [DX] 30 A -> 14.7 kvar -> day tan lech 2.9 Hz (tai Qf = 2.5) > muc cat 2 Hz. Neu dat grid_f_hz lon hon phai tang theo. */
     p->vbus_uv_run = 900.0f;        /* [DX] duoi day qua do xau nhat 980 V (khong bu tai, [03]) va con tren ap chinh luu tu nhien 622 V */
     p->vbus_uv_ms = 10u;
     p->np_imbal = 50.0f;            /* [DX] lech 50 V -> nua cao = 575 V + gon, con duoi 600 V */

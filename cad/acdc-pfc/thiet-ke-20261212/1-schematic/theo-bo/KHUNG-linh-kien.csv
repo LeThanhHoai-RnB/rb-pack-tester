@@ -2,7 +2,24 @@
 F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
 F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
 F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+FB1,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat
+FB2,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",,1 - Cong suat
+FB3,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",,1 - Cong suat
+FB4,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat
+FB5,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",,1 - Cong suat
+FB6,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",,1 - Cong suat
+FB7,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat
+FB8,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",,1 - Cong suat
+FB9,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",,1 - Cong suat
 FL1,CMC 3P 100A ~0.5mH,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",,1 - Cong suat
+FS1,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS2,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS3,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS4,gPV 1A 1500VDC 10x38,"Cau chi day do 1 A 10x38 (gPV 1500 VDC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS5,gPV 1A 1500VDC 10x38,"Cau chi day do 1 A 10x38 (gPV 1500 VDC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS6,gPV 1A 1500VDC 10x38,"Cau chi day do 1 A 10x38 (gPV 1500 VDC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS7,gPV 1A 1500VDC 10x38,"Cau chi day do 1 A 10x38 (gPV 1500 VDC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
+FS8,gPV 1A 1500VDC 10x38,"Cau chi day do 1 A 10x38 (gPV 1500 VDC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
 J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat
 J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat
 K1,"Contactor 3P 115A AC-1, cuon 24VDC","Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO",,1 - Cong suat

@@ -40,7 +40,7 @@ static uint32_t cnt_n(uint32_t *c, int cond, uint32_t n)
 
 float afe_prot_iq_antiisland(const afe_app_t *a)
 {
-    if (!a->ai_enable || a->par.ai_k <= 0.0f) return 0.0f;
+    if (!a->ai_enable || a->par.ai_k == 0.0f) return 0.0f;   /* am = dao dau, chi de thu */
     return afe_clampf(a->par.ai_k * (a->pll.f_hz - a->par.f_nom), -a->par.ai_i_max, a->par.ai_i_max);
 }
 

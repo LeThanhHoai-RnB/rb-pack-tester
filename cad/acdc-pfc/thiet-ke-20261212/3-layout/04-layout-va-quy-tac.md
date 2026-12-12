@@ -7,10 +7,10 @@
 | Bo | Kích thước | Nội dung | Mức hoàn thành |
 |---|---|---|---|
 | **P1 — công suất + DC-link** | 460 × 385 mm, 4 lớp, đồng 105 µm (3 oz), dày 2,4 mm | 3 mô-đun NPC (bắt vít từ mặt dưới, nằm trên tản nhiệt), 6 tụ film sát chân mô-đun, 24 tụ bus + 24 điện trở cân bằng, cầu chì DC, Hall DC, rơ-le nạp DC K5, rơ-le xả K6, 3 Hall AC, cọc ra cuộn cảm và ra contactor | **Có file KiCad PCB, đã đặt linh kiện, đi mạch lực, DRC 0 lỗi** |
-| P2 — lọc lưới + soft start AC | ~150 × 240 mm, 2 lớp 70 µm | Cầu chì AC, MOV/GDT, tụ X/Y, K2, giắc ra 3 điện trở nạp, Cf + Rd, lấy mẫu áp lưới | Mới có vị trí trong bản bố trí tổng thể |
-| G1–G3 — driver cổng (3 bo giống nhau) | ~120 × 70 mm, 4 lớp | 4 kênh driver cách ly + 4 nguồn cách ly, cắm đứng lên 8 chân G/E của mỗi mô-đun | Mới có vị trí |
-| **S — đo áp cách ly (bo mới, thêm 12/12)** | ~150 × 100 mm, 4 lớp (ước) | 6 kênh chia áp 2 MΩ + khuếch đại cách ly, 4 nguồn cách ly 5 V; nhận dây cao áp từ P1, P2 và cổng DC, trả tín hiệu vi sai về bo C qua cáp dẹt | **Chưa có PCB** |
-| C — điều khiển | ~160 × 120 mm, 4 lớp | MCU, bảo vệ cứng, đo lường phía thấp áp, CAN-FD, nguồn phụ, điều khiển rơ-le | Mới có vị trí |
+| **P2 — lọc lưới + nạp mềm AC** | 325 × 170 mm, 2 lớp 70 µm | MOV/GDT, tụ X2/Y2, 3 tụ lọc Cf 20 µF, rơ-le nạp mềm K2, đầu dây ra 3 điện trở nạp và 3 điện trở dập, lấy mẫu áp lưới sang bo S. Bo mắc rẽ nhánh, dòng 100 A không đi qua | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **G-A, G-B, G-C — driver cổng (3 bo cùng layout)** | 120 × 82 mm, 4 lớp | 4 kênh driver cách ly + 4 nguồn cách ly, đứng thẳng trên P1, cắm vào hàng 9 chân X8/X9/X10 cạnh mỗi mô-đun | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **S — đo áp cách ly** | 170 × 104 mm, 4 lớp | 6 kênh chia áp 2 MΩ (5 điện trở 2512 nối tiếp) + khuếch đại cách ly, 4 nguồn cách ly 5 V; nhận dây cao áp từ P1 (X7), P2 (X17) và cổng DC, trả tín hiệu vi sai về bo C | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **C — điều khiển** | 220 × 160 mm, 4 lớp | MCU, 10 kênh đo, bảo vệ cứng, logic khoá xung, CAN cách ly, lái 6 cuộn rơ-le/contactor, nguồn phụ; 13 giắc ra các bo khác | **Có PCB, DRC 0 vi phạm** (mục 2b) |
 | Gắn khung (không trên bo) | — | K1, K3, K4, cuộn L1/L2, cuộn lọc đồng pha, 5 điện trở nạp/xả vỏ nhôm, quạt, nguồn 24 V | Trong bản bố trí tổng thể |
 
 **Tách schematic theo bo (12/12/2026).** Mỗi linh kiện trong schematic có trường `Bo` (P1, P2, S, G-A, G-B, G-C, C hoặc KHUNG); trang 5 của schematic vẽ toàn bộ giắc nối giữa các bo. Danh sách linh kiện, netlist riêng và bảng chân giắc của từng bo nằm ở `1-schematic/theo-bo/` (sinh bằng `tools/tach_bo.py`). Số linh kiện: P1 90, P2 24, S 56, mỗi bo G 50, C 203, gắn khung 26. Phép kiểm tự động: 101 net đi qua từ hai bo trở lên, bo nào có chân trên net đó cũng có giắc — 0 lỗi.
@@ -26,8 +26,8 @@ Bản bố trí tổng thể: `bo-tri-tong-the.png` (khung 800 × 520 mm, gió t
 | `rb-acdc-p1.kicad_pcb` | Bo P1, mở bằng KiCad 10 |
 | `rb-acdc-p1.kicad_dru` | 253 luật khoảng cách theo cặp lớp điện áp (sinh tự động) |
 | `rb-acdc-p1.kicad_pro` | Gán 55 net vào 22 lớp điện áp |
-| `p1-drc.rpt` | Báo cáo DRC của KiCad: **0 vi phạm, 0 chỗ chưa nối** |
-| `p1-doi-chieu-net.txt` | Đối chiếu 184 chân trên bo với netlist schematic: **0 chân lệch** |
+| `p1-drc.rpt` | Báo cáo DRC của KiCad: **0 vi phạm, 0 chỗ chưa nối** (chạy lại 12/12 sau khi thêm X7–X10) |
+| `p1-doi-chieu-net.txt` | Đối chiếu 216 chân trên bo với netlist schematic: **0 chân lệch** |
 | `p1-vi-tri.csv` | Tọa độ 83 footprint |
 | `p1-render-tren.png`, `p1-lop/*.svg` | Hình nhìn từ trên và 4 lớp đồng |
 
@@ -35,7 +35,42 @@ Sinh lại: `python tools/gen_pcb.py` rồi `kicad-cli pcb drc --refill-zones --
 
 **Footprint đều là hình giữ chỗ tự vẽ** (mô-đun 122 × 62 mm, tụ Ø35 chân cách 10 mm, Hall, rơ-le, cầu chì…). Khi chọn mã linh kiện thật phải thay kích thước theo datasheet rồi chạy lại DRC.
 
-Chưa có trên P1: chuỗi điện trở đo áp bus + khuếch đại cách ly (đã chừa vùng bên trái), giắc NTC của mô-đun, lỗ đỡ giữa giàn tụ, lớp phủ và nhãn cảnh báo.
+**Bổ sung 12/12/2026 trên P1:**
+
+- **X7** — 3 đầu dây cao áp DCP / NP / DCN (cách nhau 20 mm) ở mép trái, đưa áp bus sang bo S. Mỗi đầu nối vào đúng mặt phẳng của nó.
+- **X8, X9, X10** — hàng 9 chân cho bo driver G-A, G-B, G-C, đặt cách cột chân G/E của mô-đun 6 mm. Tám chân nối thẳng sang 8 chân G/E phụ của mô-đun bằng dây 0,6 mm dài dưới 20 mm; chân thứ 9 là DCP cho mạch DESAT của van trên cùng. Chân emitter lấy từ chân Kelvin của mô-đun, không lấy từ thanh cái lực.
+- Luật khoảng cách giữa emitter van ngoài và nút pha cùng pha (E1–SW, SW–E3) đổi từ 12,5 mm xuống **6,3 mm**: điện áp đặt lên van trong Q2/Q3 bị đi-ốt kẹp ở nửa bus (550 V), không phải cả bus. Bo driver dùng cùng quy ước. **Kỹ sư cần xác nhận điểm này**, vì nó là chỗ duy nhất tôi nới luật so với bản trước.
+
+Chưa có trên P1: giắc NTC của mô-đun, lỗ đỡ giữa giàn tụ, lớp phủ và nhãn cảnh báo.
+
+## 2b. Các bo còn lại — file và cách kiểm (thêm 12/12/2026)
+
+| Bo | File (trong `3-layout/`) | Footprint / net | Dây / via | Luật cách điện | KiCad DRC |
+|---|---|---|---|---|---|
+| G-A, G-B, G-C | `rb-acdc-g-a/b/c.kicad_pcb` | 50 / 43 mỗi bo | 395–411 đoạn / 96–100 via | 15 cặp lớp: 14 mm cao áp–hạ áp; 6,3 mm giữa hai đảo kề; 12,5 mm giữa đảo không kề | **0 vi phạm, 0 chỗ chưa nối** |
+| S | `rb-acdc-s.kicad_pcb` | 56 / 59 | 220 / 33 | 88 cặp lớp: 14 mm tới hạ áp; 12,5 mm giữa 4 miền G/P/N/O; 6,3 mm pha–pha và nửa bus; 4 mm giữa hai nút kề của chuỗi chia áp | **0 / 0** |
+| P2 | `rb-acdc-p2.kicad_pcb` | 24 / 19 | 89 / 0 | Mọi net lưới cách nhau ≥ 6,3 mm, dây 3 mm; cuộn rơ-le 24 V cách mạch lưới ≥ 14 mm | **0 / 0** |
+| C | `rb-acdc-c.kicad_pcb` | 203 / 168 | 2035 / 342 | Toàn hạ áp (≤ 24 V): khe hở 0,2 mm, dây 0,25 mm | **0 / 0** |
+
+Mỗi bo có kèm `.kicad_pro` (lớp net), `.kicad_dru` (luật khoảng cách), `-drc.rpt` (báo cáo DRC), `-vi-tri.csv` (toạ độ linh kiện), `-render.png` (hình nhìn từ trên).
+
+**Cập nhật 13/12/2026.** Schematic thêm 17 cầu chì gắn khung (9 cầu chì nhánh, 8 cầu chì dây đo). Không bo nào đổi hình dạng hay linh kiện; chỉ tên net phía sau cầu chì đổi trên P2 (`FVG_*`, `FVC_*`) và S (`S_VG_*`, `S_DCP`, `S_NP`, `S_DCN`, `S_OUT_P`, `S_OUT_N`). Cả 7 bo đã được sinh lại từ netlist mới và chạy lại DRC: 0 vi phạm, 0 chỗ chưa nối; P1 đối chiếu 216 chân, lệch 0.
+
+**Cách làm.** Bộ sinh nằm ở `tools/gen_pcb_g.py`, `gen_pcb_s.py`, `gen_pcb_p2.py`, `gen_pcb_c.py`, dùng chung thư viện `tools/pcblib.py`. Chạy bằng Python của KiCad, đứng ở thư mục `thiet-ke-20261212`.
+
+- Phần cao áp của bo G và S: bộ đi dây tự viết, mỗi net chỉ được đi trong vùng của nó (đảo, hành lang chuỗi điện trở, dải chân tham chiếu). Khoảng cách điện do hình học vùng bảo đảm, rồi KiCad DRC kiểm lại bằng luật theo cặp lớp.
+- Phần hạ áp của bo G và S, mạch lưới của P2, toàn bộ bo C: **Freerouting 2.6.0** (tải 12/12/2026 từ trang phát hành chính thức trên GitHub, đã đối chiếu SHA-256; nằm ở `tools/freerouting/`, chạy bằng OpenJDK 25 có sẵn trên máy). Một dải cấm chắn ngang khe cách ly để dây hạ áp không sang được vùng cao áp.
+- Bo C mất khoảng 5 phút đi dây; chạy `gen_pcb_c.py --dung-lai` để dùng lại kết quả cũ, `--chi-dat` để chỉ đặt linh kiện.
+
+**Những điểm phải biết trước khi dùng các bo này:**
+
+1. **Footprint là hình giữ chỗ**, chưa theo datasheet. Sơ đồ chân MCU trên bo C là sơ đồ tạm (chỉ một cặp VDD/VSS); khi chốt chân bằng CubeMX phải đặt lại và đi dây lại.
+2. **Bề rộng dây chưa tính theo dòng** trên bo G, S, C: mọi dây đều 0,25–0,3 mm, kể cả đường nguồn 24 V, 15 V và đường cổng IGBT (đỉnh vài ampe). Bản thật phải nới các đường này. Bo P2 dùng dây 3 mm cho ≤ 16 A, chưa tính dòng gợn qua tụ Cf.
+3. **Đặt linh kiện bo C là xếp hàng tự động theo nhóm chức năng**, chưa tối ưu: tụ lọc nguồn chưa nằm sát chân MCU, thạch anh chưa sát chân dao động, mạch đo chưa được che chắn. Kết quả chứng minh mạch đi được trên 4 lớp ở cỡ 220 × 160 mm, không phải layout để sản xuất.
+4. Bo S: 3 đầu dây cao áp đặt rời theo cột từng kênh (không phải giắc tiêu chuẩn); 2 lỗ bắt phía cao áp phải dùng **trụ nhựa**. Schematic bo S chưa có tụ lọc nguồn cho hai phía của khuếch đại cách ly — cần bổ sung ở schematic.
+5. Bo G: đứng thẳng, cao 82 mm trên mặt P1 — phải đưa vào mô hình 3D để kiểm va chạm với vỏ. Lớp trong 2 phía hạ áp được Freerouting dùng làm lớp tín hiệu.
+6. Rơ-le K2 trên P2 là hình giữ chỗ với cuộn dây đặt lệch sang cạnh (cách tiếp điểm ≥ 14 mm); loại rơ-le thật có thể khác, khi đó phải bố trí lại.
+7. Khoảng cách 4 mm / 6,3 mm / 12,5 mm / 14 mm là giá trị thiết kế theo trí nhớ về IEC 62477-1 / 60664-1, chưa tra bảng gốc.
 
 ## 3. Cách xếp lớp và vòng chuyển mạch
 

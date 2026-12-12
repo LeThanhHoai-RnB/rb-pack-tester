@@ -1,4 +1,4 @@
-Doi chieu 192 chan tren bo P1 voi netlist schematic (rb-acdc.net): 0 chan lech
+Doi chieu 216 chan tren bo P1 voi netlist schematic (rb-acdc.net): 0 chan lech
 Quy uoc ten: net tu dat 'Net-(X-PadN)' cua schematic -> 'N_X_N' tren PCB. Chan thu cap Hall (V+,V-,M) noi bang giac cam cua cam bien, khong nam tren bo.
 Net chi co tren PCB: KE2x/KE4x = chan emitter Kelvin cua mo-dun (cung net PHx_SW / DCN trong schematic, chi di len bo driver); +24V_SAFE_K5/_K6 = +24V_SAFE tai tung giac cuon ro-le (noi nhau qua bo day).
 

@@ -1,0 +1,756 @@
+{
+ "board": {
+  "design_settings": {
+   "defaults": {},
+   "rules": {
+    "min_clearance": 0.2,
+    "min_track_width": 0.25,
+    "min_copper_edge_clearance": 0.5,
+    "min_hole_clearance": 0.25,
+    "min_hole_to_hole": 0.25,
+    "min_through_hole_diameter": 0.3,
+    "min_via_diameter": 0.6,
+    "min_via_annular_width": 0.15
+   },
+   "rule_severities": {
+    "lib_footprint_issues": "ignore",
+    "lib_footprint_mismatch": "ignore",
+    "silk_over_copper": "ignore",
+    "silk_overlap": "ignore",
+    "silk_edge_clearance": "ignore",
+    "text_height": "ignore",
+    "text_thickness": "ignore",
+    "missing_courtyard": "ignore",
+    "solder_mask_bridge": "ignore",
+    "unconnected_items": "error",
+    "courtyards_overlap": "error",
+    "track_dangling": "ignore",
+    "via_dangling": "ignore",
+    "isolated_copper": "ignore"
+   }
+  }
+ },
+ "meta": {
+  "filename": "rb-acdc-c.kicad_pro",
+  "version": 3
+ },
+ "net_settings": {
+  "classes": [
+   {
+    "name": "Default",
+    "clearance": 0.2,
+    "track_width": 0.25,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "Default",
+    "clearance": 0.2,
+    "track_width": 0.25,
+    "via_diameter": 0.7,
+    "via_drill": 0.3,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   }
+  ],
+  "netclass_patterns": [
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGA_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGA_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGB_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGB_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGC_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VGC_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VDCP_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VDCP_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VDCN_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VDCN_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VOUT_P"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VS_VOUT_N"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+3V3A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "AGND"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+5V"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "GND"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R91_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R92_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R94_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VREF_1V65"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VGA"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R102_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R103_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R105_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VGB"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R113_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R114_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R116_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VGC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R124_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R125_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R127_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VDCP"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R135_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R136_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R138_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VDCN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R146_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R147_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R149_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_VOUT"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+15V_H"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IHALL_A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "-15V_H"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C103_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R153_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IAMP_IA"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_IA"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OC_FLT#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OC_REFP"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OC_REFN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IHALL_B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C105_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R158_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IAMP_IB"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_IB"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IHALL_C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C107_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R163_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IAMP_IC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_IC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "IHALL_DC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C109_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R168_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R170_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_IDC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OV_REF"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OV_FLT#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+3V3"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "NTC1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_T1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "NTC2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_T2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "NTC3"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADC_T3"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "NRST"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "SWDIO"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "SWCLK"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "SWO"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OSC_IN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "OSC_OUT"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "UART_TX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "UART_RX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADDR0"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADDR1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADDR2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ADDR3"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K1_AUX_M"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K3_AUX_M"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K4_AUX_M"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "EPO_OK"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "LED_RUN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "LED_FLT"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_1A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_2A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_3A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_4A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_1B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_2B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_3B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_4B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_1C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_2C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_3C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_4C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_EN_OUTER"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FLT_RST#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_RST#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_TX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_RX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K1_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K2_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K3_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K4_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K5_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K6_CMD"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_PWM"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_TACH"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_FLT_A#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_FLT_B#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_FLT_C#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_RDY"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_U38_Y"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAULT_LATCHED"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C112_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_EN_INNER"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_1A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_2A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_4A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_3A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_1B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_2B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_4B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_3B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_1C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_2C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_4C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_3C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+15V_DRV"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+5V_CAN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_H"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_L"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "GND_CAN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_TERM"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q13_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+24V_SAFE"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q14_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q15_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K3"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q16_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K4"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q17_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K5"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q18_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "COIL_K6"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K1_AUX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K3_AUX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K4_AUX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+24V"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_R201_2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_SW"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_Q19_G"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_D39_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_D40_1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "+24V_IN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_D37_1"
+   }
+  ]
+ },
+ "pcbnew": {
+  "last_paths": {},
+  "page_layout_descr_file": ""
+ },
+ "schematic": {},
+ "sheets": [],
+ "text_variables": {}
+}

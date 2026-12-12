@@ -7,6 +7,7 @@ def names(b): return [s for _, s in b.trace]
 def t_of(b, st): return next(t for t, s in b.trace if s == st)
 
 def expect_fault(S, b, code, where=None):
+    b.step_ms(1)                                   # tac vu 1 ms bao loi -> ngat ke tiep (31 us) khoa xung
     f = b.fw.fault_names()
     S.check(b.state() == "FAULT", "khong vao FAULT (dang %s)" % b.state())
     S.check(code in f, "mong doi %s, co %s" % (code, f))
@@ -27,6 +28,7 @@ def main():
             if d != last[0]: edges.append((b.t_ms, d, b.pwm)); last[0] = d
             return b.state() in ("RUN", "FAULT")
         b.cmd["Run"] = 1; b.run_until(watch, 20000)
+        for _ in range(3): b.step_ms(1); watch()
         S.check(b.state() == "RUN", "khong toi RUN: %s %s" % (b.state(), b.fw.fault_names()))
         want = ["INIT", "STANDBY", "PRECHG_AC", "CLOSE_K1", "BUS_RAMP", "PRECHG_DC", "CLOSE_DC", "RUN"]
         S.check(names(b) == want, "chuoi trang thai %s" % names(b))
@@ -47,7 +49,7 @@ def main():
         S.check(t is not None, "khong ve STANDBY: %s %s" % (b.state(), b.fw.fault_names()))
         S.check(names(b)[-3:] == ["STOPPING", "DISCHARGE", "STANDBY"], "chuoi dung %s" % names(b)[-4:])
         S.check(b.v < 60.0, "bus con %.0f V" % b.v)
-        td = t_of(b, "STANDBY") - [tt for tt, s in b.trace if s == "DISCHARGE"][-1]
+        td = b.trace[-1][0] - b.trace[-2][0]
         S.check(td <= 5000, "xa mat %d ms > 5 s" % td)
         return "dung mat %d ms, rieng xa bus %d ms (yeu cau <= 5000), bus cuoi %.0f V" % (t, td, b.v)
 
@@ -129,9 +131,11 @@ def main():
 
     def epo_run():
         b = Bench(); b.boot(); b.start(); b.step_ms(100); b.epo_ok = False; b.step_ms(1)
-        S.check(b.dout & 0x3F == 0 and not b.pwm, "sau 1 ms mat EPO: dout=0x%X pwm=%d" % (b.dout, b.pwm))
+        S.check(b.dout & 0x3F == 0 and int(b.fw.get("pwm_req")) == 0, "sau 1 ms mat EPO: dout=0x%X pwm_req=%d" % (b.dout, int(b.fw.get("pwm_req"))))
+        k, pwm, _ = b.fw.fast_synth(b.syn, 2, 0)
+        S.check(not pwm, "ngat ke tiep chua khoa xung")
         expect_fault(S, b, "EPO", 7)
-        return "mat EPO khi RUN: khoa xung + nha moi cuon day trong 1 ms"
+        return "mat EPO khi RUN: tac vu 1 ms nha moi cuon day + bo yeu cau xung; xung tat trong 2 ngat ke tiep (62 us)"
 
     def grid_inhibit():
         b = Bench(vll=300.0); b.boot(); b.cmd["Run"] = 1; b.step_ms(3000)

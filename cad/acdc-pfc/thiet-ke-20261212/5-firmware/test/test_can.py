@@ -1,7 +1,7 @@
 """test_can.py - kiem afe_can.c doi chieu voi bang dinh nghia trong can/gen_dbc.py (cung nguon sinh ra file DBC)."""
 import math, sys
-import gen_dbc
 from afe_host import Bench, ST
+import gen_dbc
 from tkit import Suite
 
 def main():

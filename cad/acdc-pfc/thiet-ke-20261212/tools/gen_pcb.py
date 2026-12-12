@@ -45,6 +45,7 @@ def pair_clear(a, b):
     if a == b: return None
     if a == "LV" or b == "LV": return LV_HV
     if {a[:2], b[:2]} == {"SW", "AC"} and a[2] == b[2]: return 3.2      # hai dau cam bien Hall cung pha
+    if {a[:2], b[:2]} in ({"E1", "SW"}, {"E3", "SW"}) and a[2] == b[2]: return 6.3   # ap dat len van trong Q2 / Q3 bi diode kep o nua bus (550 V), khong phai ca bus - cung quy uoc voi bo driver G
     (l1, h1), (l2, h2) = RANGE[a], RANGE[b]
     return creep(max(abs(h1 - l2), abs(h2 - l1)))
 
@@ -174,15 +175,37 @@ track([(33, 30), (33, 54)], 2.0, "DIS_R", ("F.Cu", "B.Cu"))
 par("X6", "2", net("K6", "A2")); fp("X6", VALS["X6"], 10, 72, [("1", 0, 0, 2.0, 1.0, net("K6", "A1") + "_K6"), ("2", 0, 4, 2.0, 1.0, net("K6", "A2"))], body(-2.5, -2.5, 2.5, 6.5), "HEADER_2P_P4")
 track([(8, 49), (5, 49), (5, 72), (10, 72)], 0.6, net("K6", "A1") + "_K6"); track([(8, 59), (14, 62), (14, 76), (10, 76)], 0.6, net("K6", "A2"))
 
+# ------------------------------------------------------------------ 5b) giac sang bo S (do ap bus) va 3 hang chan cam bo driver cong
+# X7: 3 dau day cao ap DCP / NP / DCN, moi dau noi vao mat phang cua no bang 1 doan day tren dung lop cua mat phang do.
+x7 = {SCH["X7"][p_]: p_ for p_ in SCH["X7"]}; X7Y = dict(DCP=110, NP=130, DCN=150)
+fp("X7", VALS["X7"], 30, 130, [(x7[n_], 0, X7Y[n_] - 130, 3.0, 1.5, n_) for n_ in ("DCP", "NP", "DCN")], body(-5, -25, 5, 25), "DAU_DAY_CAO_AP_3P_P20")
+for n_, L_ in (("DCP", "In1.Cu"), ("NP", "F.Cu"), ("DCN", "In2.Cu")): track([(30, X7Y[n_]), (58, X7Y[n_])], 1.5, n_, (L_,)); par("X7", x7[n_], n_)
+# X8..X10: hang 9 chan khop voi o cam canh duoi bo driver G-A/B/C (bo driver dung thang, song song canh trai mo-dun).
+# Chan 1..8 noi thang sang 8 chan G/E phu cua mo-dun; chan emitter lay tu chan Kelvin (KE2x / KE4x) chu khong lay tu thanh cai luc. Chan 9 = DCP cho mach DESAT cua van tren cung.
+GOFF = [18, 22, 45, 49, 72, 76, 99, 103]; GY0 = MODY - (GOFF[0] + GOFF[-1]) / 2.0          # canh giua hang chan G/E theo tam mo-dun -> chan DCP o y = GY0
+for k, cx in enumerate(MODX):
+    ph = "ABC"[k]; ref = "X%d" % (8 + k); hx = cx - 64; sw = "PH%s_SW" % ph
+    auxn = ["G1" + ph, "E1" + ph, "G2" + ph, "KE2" + ph, "G3" + ph, "E3" + ph, "G4" + ph, "KE4" + ph]
+    sch = [SCH[ref][str(i + 1)] for i in range(9)]
+    assert sch == ["G1" + ph, "E1" + ph, "G2" + ph, sw, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DCP"], (ref, sch)
+    fp(ref, VALS[ref], hx, GY0, [(str(i + 1), 0, GOFF[i], 1.9, 1.0, auxn[i]) for i in range(8)] + [("9", 0, 0, 2.5, 1.3, "DCP")],
+       [rect(-2.5, -3, 2.5, 106, "F.SilkS", 0.2), rect(-3, -3.5, 3, 106.5, "F.CrtYd", 0.05), rect(-4, -6, 4, 114, "Cmts.User", 0.15)], "HANG_CHAN_BO_DRIVER_9P")
+    for i in range(8):
+        yh, ya = GY0 + GOFF[i], MODY + AUXY[i]; up = yh < ya                               # di kieu bac thang, moi day 1 ranh doc rieng (hx+2 / hx+4) de 2 day cua 1 cap khong cat nhau
+        xv = hx + (4 if (i % 2 == 0) == up else 2)
+        track([(hx, yh), (xv, yh), (xv, ya), (cx - 58, ya)], 0.6, auxn[i])
+        if i not in (3, 7): par(ref, str(i + 1), auxn[i])                                  # chan 4 va 8: Kelvin emitter, xem ghi chu trong p1-doi-chieu-net.txt
+    par(ref, "9", "DCP")
+    if hx < 54: track([(hx, GY0), (58, GY0)], 1.0, "DCP", ("In1.Cu",))                     # pha A: hang chan nam ngoai mat phang DC -> keo 1 doan tren lop In1
 # ------------------------------------------------------------------ 6) lo bat, vien bo, ghi chu
 for i, (x, y) in enumerate([(6, 6), (454, 6), (6, 379), (454, 379), (230, 8), (30, 200), (170, 379), (310, 379)]):
     fp("H%d" % (i + 1), "Lo bat M4 (tru cach dien)", x, y, [("", 0, 0, 4.5, 4.5, None, "np")], [circ(4.5, "Cmts.User", 0.15)], "LO_M4")
 grect(0, 0, W, H, "Edge.Cuts", 0.2)
-grect(8, 95, 50, 190, "Cmts.User"); gtext("VUNG DO AP BUS", 10, 100, sz=2.2); gtext("(chuoi dien tro HV + khuech dai", 10, 105, sz=1.6); gtext(" cach ly, trang 3 - chua dat)", 10, 108.5, sz=1.6)
+grect(8, 95, 50, 165, "Cmts.User"); gtext("X7: AP BUS SANG BO S", 10, 99, sz=1.8)
 grect(34, 239, 446, 311, "Cmts.User"); gtext("TAN NHIET + 3 MO-DUN O MAT DUOI (bo bat vit len chan mo-dun)", 120, 316, sz=2.4)
 gtext("GIAN TU DC-LINK: F.Cu = NP | In1 = DCP | In2 = DCN | B.Cu = NP (xep chong, dien cam vong nho)", 60, 15, sz=2.4)
 gtext("RA DC", 380, 15, sz=2.4); gtext("XA TU", 12, 22, sz=2.4); gtext("RA CUON CAM L1 (AC)", 400, 372, sz=2.2)
-gtext("Bo mach driver cong (3 bo) cam len 8 chan G/E canh trai moi mo-dun", 40, 236, sz=1.8)
+gtext("Bo driver cong G-A/B/C dung thang, cam len hang 9 chan X8/X9/X10 ben trai moi mo-dun", 60, 322, sz=1.8)
 gtext("RB AC/DC P1 - BO CONG SUAT + DC-LINK - BAN THIET KE NHAP 12/12/2026 - CHUA DUOC KY SU DTCS DUYET, KHONG DUA DI SAN XUAT", 20, 383.3, "F.SilkS", 1.6)
 
 # ------------------------------------------------------------------ ghi file

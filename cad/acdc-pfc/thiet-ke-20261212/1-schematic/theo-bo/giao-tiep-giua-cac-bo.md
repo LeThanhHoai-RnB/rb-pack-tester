@@ -18,13 +18,13 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 |---|---|---|
 | 1 | DCF_P | KHUNG |
 | 2 | DCF_N | KHUNG |
-| 3 | OUT_P | S, KHUNG |
+| 3 | OUT_P | KHUNG |
 
 **X3 — Dau day dien tro xa (gan khung)** (Dau day 2 cuc cao ap, buoc >= 12.5 mm)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | S, G-A, G-B, G-C, KHUNG |
+| 1 | DCP | G-A, G-B, G-C, KHUNG |
 | 2 | DIS_R | KHUNG |
 
 **X4 — Dau day dien tro nap DC (gan khung)** (Dau day 2 cuc cao ap)
@@ -32,7 +32,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | Chân | Net | Nối tới |
 |---|---|---|
 | 1 | PRE_DC | KHUNG |
-| 2 | OUT_P | S, KHUNG |
+| 2 | OUT_P | KHUNG |
 
 **X5 — Cuon K5 (tu bo C)** (Header 2 chan co khoa)
 
@@ -52,9 +52,9 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | S, G-A, G-B, G-C, KHUNG |
-| 2 | NP | S |
-| 3 | DCN | S, G-A, G-B, G-C |
+| 1 | DCP | G-A, G-B, G-C, KHUNG |
+| 2 | NP | KHUNG |
+| 3 | DCN | G-A, G-B, G-C, KHUNG |
 
 **X8 — Giac bo driver G-A** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
 
@@ -67,8 +67,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3A | G-A |
 | 6 | E3A | G-A |
 | 7 | G4A | G-A |
-| 8 | DCN | S, G-A, G-B, G-C |
-| 9 | DCP | S, G-A, G-B, G-C, KHUNG |
+| 8 | DCN | G-A, G-B, G-C, KHUNG |
+| 9 | DCP | G-A, G-B, G-C, KHUNG |
 
 **X9 — Giac bo driver G-B** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
 
@@ -81,8 +81,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3B | G-B |
 | 6 | E3B | G-B |
 | 7 | G4B | G-B |
-| 8 | DCN | S, G-A, G-B, G-C |
-| 9 | DCP | S, G-A, G-B, G-C, KHUNG |
+| 8 | DCN | G-A, G-B, G-C, KHUNG |
+| 9 | DCP | G-A, G-B, G-C, KHUNG |
 
 **X10 — Giac bo driver G-C** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
 
@@ -95,26 +95,26 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3C | G-C |
 | 6 | E3C | G-C |
 | 7 | G4C | G-C |
-| 8 | DCN | S, G-A, G-B, G-C |
-| 9 | DCP | S, G-A, G-B, G-C, KHUNG |
+| 8 | DCN | G-A, G-B, G-C, KHUNG |
+| 9 | DCP | G-A, G-B, G-C, KHUNG |
 
 ## Bo P2 - loc luoi + nap mem AC
 
-**X11 — Luoi sau cau chi (3 day)** (Dau day 3 cuc 400 VAC 16 A)
+**X11 — Luoi sau cau chi nhanh (3 day)** (Dau day 3 cuc 400 VAC 16 A)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | VG_A | S, KHUNG |
-| 2 | VG_B | S, KHUNG |
-| 3 | VG_C | S, KHUNG |
+| 1 | FVG_A | KHUNG |
+| 2 | FVG_B | KHUNG |
+| 3 | FVG_C | KHUNG |
 
-**X12 — Sau cuon chan CM / truoc K1 (3 day)** (Dau day 3 cuc 400 VAC 16 A)
+**X12 — Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)** (Dau day 3 cuc 400 VAC 16 A)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | VC_A | KHUNG |
-| 2 | VC_B | KHUNG |
-| 3 | VC_C | KHUNG |
+| 1 | FVC_A | KHUNG |
+| 2 | FVC_B | KHUNG |
+| 3 | FVC_C | KHUNG |
 
 **X13 — Ra 3 dien tro nap AC (gan khung)** (Dau day 3 cuc 400 VAC 16 A)
 
@@ -149,9 +149,9 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | VG_A | S, KHUNG |
-| 2 | VG_B | S, KHUNG |
-| 3 | VG_C | S, KHUNG |
+| 1 | FVG_A | KHUNG |
+| 2 | FVG_B | KHUNG |
+| 3 | FVG_C | KHUNG |
 
 ## Bo S - do ap cach ly
 
@@ -159,24 +159,24 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | VG_A | P2, KHUNG |
-| 2 | VG_B | P2, KHUNG |
-| 3 | VG_C | P2, KHUNG |
+| 1 | S_VG_A | KHUNG |
+| 2 | S_VG_B | KHUNG |
+| 3 | S_VG_C | KHUNG |
 
 **X19 — Ap bus tu bo P1** (Giac cao ap 3 cuc, buoc >= 12.5 mm)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | P1, G-A, G-B, G-C, KHUNG |
-| 2 | NP | P1 |
-| 3 | DCN | P1, G-A, G-B, G-C |
+| 1 | S_DCP | KHUNG |
+| 2 | S_NP | KHUNG |
+| 3 | S_DCN | KHUNG |
 
 **X20 — Ap cong DC (sau K3/K4)** (Giac cao ap 2 cuc, buoc >= 12.5 mm)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | OUT_P | P1, KHUNG |
-| 2 | OUT_N | KHUNG |
+| 1 | S_OUT_P | KHUNG |
+| 2 | S_OUT_N | KHUNG |
 
 **X21 — Tin hieu do ap ve bo C** (Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi))
 
@@ -212,8 +212,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3A | P1 |
 | 6 | E3A | P1 |
 | 7 | G4A | P1 |
-| 8 | DCN | P1, S, G-B, G-C |
-| 9 | DCP | P1, S, G-B, G-C, KHUNG |
+| 8 | DCN | P1, G-B, G-C, KHUNG |
+| 9 | DCP | P1, G-B, G-C, KHUNG |
 
 **X23 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 
@@ -245,8 +245,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3B | P1 |
 | 6 | E3B | P1 |
 | 7 | G4B | P1 |
-| 8 | DCN | P1, S, G-A, G-C |
-| 9 | DCP | P1, S, G-A, G-C, KHUNG |
+| 8 | DCN | P1, G-A, G-C, KHUNG |
+| 9 | DCP | P1, G-A, G-C, KHUNG |
 
 **X25 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 
@@ -278,8 +278,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | G3C | P1 |
 | 6 | E3C | P1 |
 | 7 | G4C | P1 |
-| 8 | DCN | P1, S, G-A, G-B |
-| 9 | DCP | P1, S, G-A, G-B, KHUNG |
+| 8 | DCN | P1, G-A, G-B, KHUNG |
+| 9 | DCP | P1, G-A, G-B, KHUNG |
 
 **X27 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 

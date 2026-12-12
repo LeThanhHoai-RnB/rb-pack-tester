@@ -1,0 +1,72 @@
+"""gen_pcb_c.py - bo C: dieu khien (MCU, do luong, bao ve cung, lai ro-le, nguon phu). Chay tu thu muc thiet-ke-20261212.
+Toan bo la ha ap (<= 24 V) nen khong co luat cach dien cao ap. 4 lop: In1 = GND toan bo; In2 = AGND (nua trai, mach do) + 3V3 (nua phai, mach so).
+Dat linh kien theo nhom chuc nang (xep hang tu dong trong tung o), di day bang Freerouting.
+Tham so:  --chi-dat  = chi dat linh kien va kiem chong lan, khong di day."""
+import sys, os, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import pcblib
+from pcblib import *
+src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_schematic.py"), encoding="utf-8").read()
+env = {}; exec(src[src.index("MCU_L = ["):src.index('box("MCU"')], env); pcblib.MCU_ORDER = ([n for n in env["MCU_L"] if n], [n for n in env["MCU_R"] if n])   # thu tu chan TAM, lay tu schematic
+pcblib.TW = 0.25                                         # day tin hieu 0,25 mm: buoc chan MCU 0,5 mm can du khe ho 0,2 mm
+OUT = "3-layout"; W, H = 220.0, 160.0; XS = 74.0          # XS: ranh gioi nua tuong tu (trai) / nua so (phai) tren lop In2
+comps = load("C"); b = Board("rb-acdc-c", W, H, "RB AC/DC BO C DIEU KHIEN")
+b.region = lambda n: None; b.cls = lambda n: "Default"; b.clear = lambda a, c: 0
+used = []
+def put(r, x, y, rot=0):
+    bw, bh = footprint(comps[r])[2]
+    if rot in (90, 270): bw, bh = bh, bw
+    b.add(r, comps[r], x, y, rot); used.append((r, x - bw / 2 - 0.25, y - bh / 2 - 0.25, x + bw / 2 + 0.25, y + bh / 2 + 0.25))
+def box(refs, x, y, w, gap=2.0, title=None):
+    """xep cac linh kien thanh hang tu trai sang phai trong o rong w, tu dong xuong hang; tra ve y day o."""
+    if isinstance(refs, str): title = title or refs; refs = group(comps, refs)
+    rows, row, cx = [], [], x
+    for r in refs:
+        bw = footprint(comps[r])[2][0]
+        if row and cx + bw > x + w: rows.append(row); row, cx = [], x
+        row.append(r); cx += bw + gap
+    rows.append(row); cy = y
+    if title: b.text(title, x, cy + 0.6, 0.8); cy += 1.8
+    for row in rows:
+        rh = max(footprint(comps[r])[2][1] for r in row); yc = math.ceil(cy + rh / 2 + 0.9); cx = x      # +0.9: cho chu ky hieu phia tren
+        for r in row:
+            bw = footprint(comps[r])[2][0]; xc = math.ceil(cx + bw / 2); put(r, xc, yc); cx = xc + bw / 2 + gap
+        cy = yc + rh / 2 + gap * 0.6
+    return cy
+X = dict(zip(["VS", "GA", "GB", "GC", "HA", "HB", "HC", "HDC", "NTC", "COIL", "AUX"], group(comps, "X")))
+# ---- nua trai: mach do (tuong tu)
+put(X["VS"], 20, 7)
+for k in range(6): box("VS%d" % k, 4 + (k % 2) * 35, 13 + (k // 2) * 14, 31)
+for k, c in enumerate(("HA", "HB", "HC", "HDC")):
+    put(X[c], 5, 66 + k * 17, 90); box("IS%d" % k, 11, 57 + k * 17, 60)
+box("THR", 4, 125, 68)
+for k in range(3): box("NTC%d" % k, 4 + k * 23, 141, 20)
+put(X["NTC"], 30, 155)
+# ---- giua: MCU
+put(group(comps, "MCU")[0], 108, 52)
+box("DEC", 84, 22, 44); box("DBG", 84, 2, 40); box("XTAL", 84, 64, 18); box("RST", 104, 64, 12); box("PU", 118, 64, 22); box("ADDR", 141, 24, 12)
+# ---- phai: logic khoa xung + giac ra 3 bo driver, CAN cach ly
+box("LOG", 146, 40, 50, gap=2.5)
+for k, c in enumerate(("GA", "GB", "GC")): put(X[c], 213, 46 + k * 26, 90)
+box("CAN", 150, 2, 66, gap=3.0)
+# ---- duoi: lai cuon contactor, tiep diem phu, EPO, quat, nguon phu
+for k in range(6): box("DRV%d" % (k + 1), 80 + (k % 3) * 20, 78 + (k // 3) * 14, 17)
+for k in range(3): box("AUX%d" % k, 80 + k * 20, 107, 17)
+box("EPO", 80, 118, 32); box("FAN", 80, 130, 58)
+put(X["COIL"], 96, 155); put(X["AUX"], 124, 155)
+box("PSU", 144, 100, 60, gap=2.5)
+for x, y in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)): b.hole(x, y)
+miss = set(comps) - {u[0] for u in used}; assert not miss, ("chua dat", miss)
+bad = [(a[0], c[0]) for i, a in enumerate(used) for c in used[i + 1:] if a[1] < c[3] and c[1] < a[3] and a[2] < c[4] and c[2] < a[4]]
+bad += [(a[0], "mep bo") for a in used if a[1] < 0.5 or a[2] < 0.5 or a[3] > W - 0.5 or a[4] > H - 0.5]
+bad += [(a[0], "lo vit") for a in used for hx, hy in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)) if a[1] < hx + 3.5 and hx - 3.5 < a[3] and a[2] < hy + 3.5 and hy - 3.5 < a[4]]
+print("dat %d linh kien, chong lan: %d" % (len(used), len(bad)), bad[:30])
+b.plane("GND", "In1.Cu", 1.5, 1.5, W - 1.5, H - 1.5)
+b.plane("AGND", "In2.Cu", 1.5, 1.5, XS, H - 1.5); b.plane("+3V3", "In2.Cu", XS + 1.0, 1.5, W - 1.5, H - 1.5)
+b.text("NUA TUONG TU (AGND)", 4, H - 1.5 - 3, 1.0, "Cmts.User"); b.text("NUA SO (GND, 3V3)", XS + 4, H - 1.5 - 3, 1.0, "Cmts.User")
+b.route(skip=set(b.nets[1:])); nr = b.write(OUT)
+if bad or "--chi-dat" in sys.argv: b.render(OUT); sys.exit(1 if bad else 0)
+nf = b.freeroute(OUT, passes=30, timeout=1700, reuse="--dung-lai" in sys.argv)   # --dung-lai: dung ket qua Freerouting da co
+print("   Freerouting them %d doan day, %d via" % nf)
+v, u = b.finish(OUT, nr); b.render(OUT)
+sys.exit(1 if v or u else 0)

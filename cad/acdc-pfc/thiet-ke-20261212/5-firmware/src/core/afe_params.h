@@ -24,6 +24,7 @@ typedef struct {
     float np_i_sat;         /* A: id bao hoa cho he so can bang */
     float ff_load;          /* he so bu tai tu Hall DC (1 = bu du) */
     float i_max;            /* A dinh: gioi han dong dat */
+    float p_lim_margin;     /* he so du khi doi gioi han cong suat (phia DC) -> gioi han dong AC */
     float dtc;              /* he so bu dead-time (1 = bu du) */
     float tdead;            /* s */
     float dt_i_sat;         /* A: dong bao hoa ham dau cua bu dead-time */

@@ -190,6 +190,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
         if (a->can.clear_req && !run && s->t_state >= 100u) {
             a->fault_slow = 0u;
             a->clear_fast_req = 1u;              /* ngat se xoa fault_fast, hw_guess, dinh dong */
+            a->hw_trip_en = 0u;                  /* chot cung con giu toi khi INIT phat xung FLT_RST#: tam bo qua, neu khong ngat se bao lai ngay */
             a->first_fault = 0u; a->faults_logged = 0u;
             go(a, AFE_ST_INIT);
         }

@@ -70,6 +70,10 @@ X5,"Cuon K5 (tu bo C)",HEADER_2P_P4,449,130
 X3,"Dau day dien tro xa (gan khung)",DAU_DAY_2P_P24,57,30
 K6,"Ro-le xa NC 1.5kVDC",RELAY_HV_GIUCHO,33,54
 X6,"Cuon K6 (tu bo C)",HEADER_2P_P4,10,72
+X7,"Lay mau ap bus sang bo S",DAU_DAY_CAO_AP_3P_P20,30,130
+X8,"Giac bo driver G-A",HANG_CHAN_BO_DRIVER_9P,36,214.5
+X9,"Giac bo driver G-B",HANG_CHAN_BO_DRIVER_9P,176,214.5
+X10,"Giac bo driver G-C",HANG_CHAN_BO_DRIVER_9P,316,214.5
 H1,"Lo bat M4 (tru cach dien)",LO_M4,6,6
 H2,"Lo bat M4 (tru cach dien)",LO_M4,454,6
 H3,"Lo bat M4 (tru cach dien)",LO_M4,6,379

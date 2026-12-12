@@ -6,13 +6,13 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 
 | Hạng mục | Trạng thái |
 |---|---|
-| Mã thuật toán C (lớp `src/core`, 16 file, ~1 700 dòng) | Đã viết. **CHƯA biên dịch, CHƯA chạy** – máy này không có trình biên dịch C nào (đã tìm gcc, clang, tcc, cl, zig, arm-none-eabi-gcc: không có). |
-| Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file, ~590 dòng) | Đã viết ở mức thanh ghi theo trí nhớ về RM0440. **Chưa biên dịch cho ARM**, chưa đối chiếu CubeMX. |
-| Bảng bản tin CAN + file DBC | Đã sinh: `can/rb_acdc.dbc` (4 mô-đun), `can/bang-ban-tin.md`. Script sinh chạy được. |
-| Mô hình mạch lực dùng cho kiểm chứng (`test/plant.py`) | **Đã chạy**: trùng tuyệt đối với `2-mo-phong/sim_afe.py` (xem mục 3). |
-| Test trình tự, bảo vệ, CAN, PWM, vòng kín, tách đảo | Đã viết xong script (19 + 26 test đơn vị, 8 kịch bản vòng kín, 4 biến thể tách đảo). **Chưa chạy được** vì cần thư viện C đã biên dịch. |
+| Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
+| Test đơn vị | **55 / 55 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 26. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 15 / 15 file, 0 cảnh báo; mã 17,8 kB, RAM 2,1 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
+| CAN | `can/rb_acdc.dbc` (36 bản tin = 9 × 4 mô-đun, 264 tín hiệu), `can/bang-ban-tin.md`. Test xác nhận firmware phát/nhận đúng theo chính bảng sinh ra DBC. |
+| Chống tách đảo | Thử trên mô hình với mức mặc định 14 A/Hz, ±30 A (anh Hoài chốt 13/12/2026): cắt sau 114 ms với tải RLC hệ số phẩm chất 1 và 132 ms với hệ số 2,5 (mục 6). Chưa thử nhiều mô-đun song song, chưa thử theo IEC 62116. |
 
-Nghĩa là: mọi con số về dòng lưới, THD, PF, thời gian cắt bảo vệ… **chưa có**. Khi có trình biên dịch, chạy 4 lệnh ở mục 9 là ra số; chắc chắn sẽ phải sửa lỗi biên dịch và chỉnh vài ngưỡng (xem mục 8).
+Mọi kết quả là trên **mô hình**, chưa có gì chạy trên phần cứng.
 
 ## 2. Cấu trúc
 
@@ -40,14 +40,60 @@ Lớp core chỉ giao tiếp với phần cứng qua 4 cấu trúc (`afe_fast_in
 
 Câu hỏi cách ly (biến áp 50 Hz hay DC/DC cách ly): firmware không phụ thuộc lựa chọn này. Điện cảm rò biến áp chỉ là tham số của mô hình thử (kịch bản `bien-ap-6`).
 
-## 3. Đã chạy thật trên máy này
+## 3. Kết quả chạy thật trên máy này (mô hình)
 
-1. **Bản sao mô hình mạch lực** (`test/test_plant_copy.py`, Python của KiCad có numpy):
-   so với `sim_afe.py` ở vòng hở, 30 720 mẫu – lệch lớn nhất **0,000000** trên dòng L1, dòng lưới và áp điểm đấu nối; dòng đỉnh bản gốc 172,928 A = bản sao 172,928 A. Kết luận: mô hình dùng để thử firmware đúng là mô hình của phiên thiết kế.
-2. **Sinh DBC** (`can/gen_dbc.py 4`): ra file 532 dòng, 9 bản tin × 4 mô-đun.
-3. Kiểm cú pháp toàn bộ script Python: đạt.
+Cách thử: đúng mã C của firmware (biên dịch thành thư viện) điều khiển mô hình mạch lực chuyển mạch `test/plant.py`. Mô hình này là bản sao phần mạch lực của `2-mo-phong/sim_afe.py`, đã kiểm trùng tuyệt đối với bản gốc (30 720 mẫu, lệch 0,000000; dòng đỉnh 172,928 A ở cả hai). ADC được lượng tử 12 bit, thang đo tính độc lập trong Python từ trị số linh kiện.
 
-Ngoài 3 mục trên, chưa có gì được chạy.
+Mỗi kịch bản chạy trọn: INIT → nạp mềm AC → đóng K1 → nâng bus → nạp mềm DC → đóng K3 → RUN → tải 50 kW → đảo chiều −50 kW tức thì → 12,5 kW.
+
+### 3.1 Xác lập – firmware / bảng mô phỏng (`bang-ket-qua.md`)
+
+| Kịch bản | Chế độ | Dòng lưới [A] | THD [%] | PF | Dòng L1 đỉnh [A] |
+|---|---|---|---|---|---|
+| chính (400 V, Lg 50 µH) | chỉnh lưu 50 kW | 72,7 / 72,6 | 0,67 / 0,64 | 0,9997 / 0,9998 | 105 / 105 |
+| | trả lưới 50 kW | 71,7 / 71,7 | 0,68 / 0,71 | 0,9998 / 0,9998 | 104 / 104 |
+| | chỉnh lưu 12,5 kW | 18,2 / 18,2 | 3,31 / 3,43 | 0,9959 / 0,9961 | 28 / 28 |
+| biến áp uk 6 % | chỉnh lưu 50 kW | 73,5 / 73,5 | 0,48 / 0,46 | 0,9997 / 0,9997 | 106 / 107 |
+| | trả lưới 50 kW | 71,0 / 71,0 | 0,49 / 0,44 | 0,9998 / 0,9997 | 103 / 103 |
+| | chỉnh lưu 12,5 kW | 18,3 / 18,2 | 2,76 / 2,54 | 0,9962 / 0,9966 | 29 / 29 |
+| biến áp 6 % + lưới 342 V + méo 5th 3 % / 7th 2 % | chỉnh lưu 50 kW | 86,6 / 86,6 | 1,31 / 1,41 | 0,9988 / 0,9988 | 126 / 126 |
+| | trả lưới 50 kW | 82,6 / 82,6 | 0,69 / 0,70 | 0,9992 / 0,9992 | 121 / 121 |
+| | chỉnh lưu 12,5 kW | 21,4 / 21,4 | 3,28 / 3,01 | 0,9966 / 0,9968 | 35 / 35 |
+| lưới yếu (Lg 300 µH) | chỉnh lưu 50 kW | 72,6 / 72,6 | 0,59 / 0,57 | 0,9997 / 0,9997 | 106 / 106 |
+| | trả lưới 50 kW | 71,8 / 71,8 | 0,55 / 0,54 | 0,9998 / 0,9997 | 104 / 104 |
+| chính + nhiễu ADC 2 bước | chỉnh lưu 50 kW | 72,6 / 72,6 | 0,51 / 0,64 | 0,9997 / 0,9998 | 106 / 105 |
+
+Bus xác lập 1 100,0 V ở mọi kịch bản; gợn bus 0,3–2,5 V; gợn điểm giữa 1,5–6,5 V; lệch điểm giữa trung bình 0,0 V.
+
+### 3.2 Quá độ (từ lúc có tải tới hết) – firmware / bảng mô phỏng
+
+| Kịch bản | Bus thấp nhất [V] | Bus cao nhất [V] | Dòng L1 đỉnh [A] | Nửa bus lớn nhất [V] |
+|---|---|---|---|---|
+| chính | 1 091 / 1 091 | 1 114 / 1 112 | 126 / 137 | 558 |
+| biến áp 6 % | 1 084 / 1 086 | 1 122 / 1 120 | 150 / 164 | 562 |
+| biến áp 6 % + 342 V + méo | 1 080 / 1 084 | 1 124 / 1 122 | 173 / 182 | 563 |
+| như trên, tải dốc 10 MW/s | 1 094 / 1 094 | 1 105 / 1 105 | 143 / 127 | 553 |
+| lưới yếu | 1 087 / 1 089 | 1 119 / 1 117 | 148 / 158 | 560 |
+
+- Không kịch bản nào chạm bảo vệ: dòng đỉnh xấu nhất 173 A (ngưỡng phần mềm 185 A, cứng 190 A); nửa bus 563 V (ngưỡng 600 / 620 V).
+- Nâng bus: 531–581 ms từ lúc bật xung tới Ready, dòng đỉnh 32–34 A, bus vọt cao nhất 1 107 V.
+- Dòng đỉnh quá độ của firmware lệch bảng mô phỏng −15 … +16 A do thời điểm đổi tải rơi vào góc pha khác; phần chênh +16 A ở kịch bản dốc 10 MW/s chưa truy nguyên nhân.
+- Góc bù trễ 1,5 hay 2,5 chu kỳ: kết quả gần như trùng nhau (THD 0,67 so với 0,66 %; quá độ như nhau) → giữ 1,5.
+
+### 3.3 Test đơn vị (55 / 55 đạt) – vài số chính
+
+- Khởi động: từ lệnh chạy tới RUN 1 310 ms (K1 đóng ở 550 ms, bật xung 781 ms, nạp DC 1 051 ms, K3 1 179 ms). Dừng: 4 454 ms, riêng xả bus 4 320 ms (yêu cầu ≤ 5 s; mô hình xả 1 kΩ × 1 500 µF).
+- Từng bước khởi động hỏng đều ra đúng mã lỗi: K2 không đóng 252 ms; nạp AC thiếu áp 3 052 ms; K1/K3/K4 không báo đóng 201 ms; không nâng được bus 2 002 ms; K5 không đóng 5 002 ms; rơ-le xả kẹt 8 000 ms.
+- Thời gian cắt đo được: quá dòng 187 A → 1 ms (180 A không cắt); bus 1 210 V → 1 ms; nửa bus 605 V → 1 ms; bus 890 V → 10 ms; lệch điểm giữa 60 V → 100 ms; lưới 458 V / 325 V → 1 010 ms; 530 V / 255 V → 130 ms; biên độ 140 % → 2 ms; quá/thấp tần → trong 10 ms sau khi vượt ngưỡng đủ lâu; quá tải 100 A → 10 010 ms; DC 70 A → 100 ms; quá nhiệt 95 °C → 2 068 ms; NTC hỏng 1 000 ms; quạt dừng 5 000 ms; mất CAN 472 ms; bộ đếm sống đứng yên 572 ms.
+- Lưới 342 V và 440 V chạy 2,5 s không cắt nhầm.
+- EPO: tác vụ 1 ms nhả mọi cuộn dây, xung tắt trong 2 ngắt kế tiếp (62 µs).
+- Watchdog hai chiều: tác vụ 1 ms treo → ngắt tự khoá xung sau 10,0 ms; ngắt dừng → báo sau 5 ms.
+
+### 3.4 Lỗi tìm được nhờ chạy thử (đã sửa)
+
+1. Xoá lỗi chốt cứng không bao giờ thành công: ngắt báo lại HW_TRIP trước khi INIT kịp phát xung xoá chốt. Đã sửa trong `afe_seq.c`.
+2. Giới hạn công suất mặc định 50 kW đổi thẳng ra giới hạn dòng AC làm bus tụt còn 1 066 V ở 50 kW chỉnh lưu và không hồi lại (thiếu phần cho tổn hao). Đã thêm hệ số dư 1,15 (`p_lim_margin`).
+3. Ngưỡng nhảy góc 12° quá sát: đảo chiều 100 kW qua biến áp làm góc nhảy tới 14°. Đã nâng lên 20°.
 
 ## 4. Thuật toán (ngắt 32 kHz)
 
@@ -62,7 +108,7 @@ Cấu trúc và hệ số lấy từ `2-mo-phong/sim_afe.py`:
 
 Hai điểm khác bản mô phỏng, cần biết:
 
-- **Góc bù trễ**: firmware bù 1,5 chu kỳ điều khiển tính từ góc lúc lấy mẫu (tham số `ang_adv`). Bản mô phỏng thực tế bù 2,5. Đã có kịch bản chạy cả hai để chọn.
+- **Góc bù trễ**: firmware bù 1,5 chu kỳ điều khiển tính từ góc lúc lấy mẫu (tham số `ang_adv`); bản mô phỏng thực tế bù 2,5. Đã chạy cả hai, kết quả như nhau (mục 3.2).
 - **Dốc công suất 10 MW/s (yêu cầu 10b)**: đây là ràng buộc cho tầng DC/DC. Firmware AC→DC **không** tự giới hạn dốc của tín hiệu bù tải (nếu tải nhảy bậc thật mà bù bị giới hạn, bus sẽ vọt xa hơn). Firmware chỉ đo dốc tải, bật cảnh báo `LOAD_SLEW` khi vượt 12 MW/s và công bố giới hạn trên CAN.
 
 ## 5. Máy trạng thái
@@ -113,9 +159,27 @@ Bổ sung cho bảo vệ cứng (bộ so sánh ±190 A, 620 V/nửa bus, DESAT, 
 
 **Chống tách đảo (khi trả lưới)** – phương pháp:
 
-- Thụ động: quá/thấp áp, quá/thấp tần, tốc độ đổi tần 5 Hz/s trong 100 ms, nhảy góc pha 12° trong 2 ms.
-- Chủ động: hồi tiếp dương dòng phản kháng theo lệch tần, 6 A/Hz, kẹp ±15 A. Lý do chọn 6 A/Hz: tải RLC hệ số phẩm chất 1 ở 50 kW cần hơn 4,1 A/Hz mới mất ổn định.
-- Giới hạn: dấu của hồi tiếp **chưa xác nhận** (script `run_island.py` chạy cả hai dấu để chốt); chưa thử theo IEC 62116; vùng không phát hiện tăng khi tải có hệ số phẩm chất cao hoặc nhiều mô-đun song song; ngưỡng tốc độ đổi tần và nhảy góc có thể cắt nhầm khi đảo chiều tải qua biến áp – phải xem kết quả vòng kín.
+- Thụ động: quá/thấp áp, quá/thấp tần, tốc độ đổi tần 5 Hz/s giữ 100 ms, nhảy góc pha 20° giữ 2 ms.
+- Chủ động: hồi tiếp dương dòng phản kháng theo lệch tần, 14 A/Hz, kẹp ±30 A (mặc định từ 13/12/2026; trước đó 6 A/Hz, ±15 A).
+
+Kết quả thử trên mô hình (đang trả lưới, tải RLC cộng hưởng 50 Hz cân bằng công suất, cắt lưới; `test/ket-qua/tach-dao-*.md`):
+
+| Trường hợp | Chủ động 14 A/Hz | Tắt chủ động | Đảo dấu |
+|---|---|---|---|
+| 50 kW, hệ số phẩm chất 1 | cắt sau **114 ms** | không cắt trong 2,1 s (tần số đứng ở 49,54 Hz) | không cắt |
+| 50 kW, hệ số 1, tải lệch +5 % | cắt sau 115 ms | – | – |
+| 12,5 kW, hệ số 1 | cắt sau 13 ms | cắt sau 108 ms | không cắt trong 2,1 s |
+| 50 kW, hệ số phẩm chất 2,5 | cắt sau **132 ms** | không cắt trong 2,1 s | không cắt |
+| 50 kW, hệ số 2,5, tải lệch +5 % | cắt sau 134 ms | – | – |
+
+- Dấu hồi tiếp hiện tại là đúng (đảo dấu làm đảo ổn định hơn).
+- Chỉ bảo vệ thụ động thì **không đủ** ở trường hợp tải cân bằng.
+- Mức cũ 6 A/Hz, ±15 A chỉ cắt được tải hệ số phẩm chất 1 (120 ms) và **bỏ sót** tải hệ số 2,5; vì vậy mặc định đã nâng lên 14 A/Hz, ±30 A. Với mức mới, cả 9 kịch bản vòng kín chạy lại đều không cắt nhầm (dòng phản kháng chống đảo lúc đảo chiều tải lên tới 19,6 A).
+- Cái giá: lưới lệch 0,2 Hz → khoảng 2,8 A phản kháng; lệch 0,5 Hz → 7 A, PF ở 12,5 kW còn khoảng 0,93 (tính tay, chưa mô phỏng lưới lệch tần).
+- Chưa kiểm: nhiều mô-đun song song trên lưới yếu, và thử theo IEC 62116.
+- Độ dư chống cắt nhầm khi đảo chiều tải 100 kW tức thì qua biến áp 6 %: tốc độ đổi tần đo được tới 14 Hz/s (ngưỡng 5 Hz/s nhưng phải giữ 100 ms – không cắt), góc nhảy tới 14° (ngưỡng 20°). Với dốc tải 10 MW/s: 12 Hz/s và 4°. Hai ngưỡng này phải chỉnh lại bằng đo thực tế.
+- Mất 1 pha khi đang chạy: cắt sau 7 ms nhưng mã báo là ISLAND (bảo vệ nhảy góc tác động trước bộ đếm mất pha 60 ms).
+- Chưa thử theo IEC 62116; chưa xét nhiều mô-đun song song.
 
 ## 7. CAN
 
@@ -142,6 +206,7 @@ Tất cả nằm trong `src/hal_stm32g474/board_config.h`, **chưa chốt**:
 - ADC: 5 bộ lấy mẫu đồng thời, kích bởi HRTIM ở đầu và giữa chu kỳ sóng mang; số kênh là giữ chỗ.
 - GPIO: K1…K6 ở PD8…PD13; FLT_RST#, DRV_RST# ở PD14, PD15; EPO và tiếp điểm phụ ở PE2…PE5; DIP ở PC0…PC3; FDCAN1 ở PD0/PD1.
 - Chưa viết: file khởi động, linker script, `system_stm32g4xx.c`, đo tốc độ quạt (để CubeMX sinh).
+- Giới hạn công suất qua CAN được hiểu là công suất phía DC; giới hạn dòng AC = 1,15 × mức đó. Tầng DC/DC phải tự giữ tải trong `PAvail` – bo AC→DC không thể ép tải.
 
 Phát hiện ở phần cứng khi đọc schematic (báo cho phiên thiết kế, firmware không sửa được):
 
@@ -150,23 +215,28 @@ Phát hiện ở phần cứng khi đọc schematic (báo cho phiên thiết k�
 3. Nguồn 15 V / 24 V không được giám sát.
 4. Hệ số khuếch đại của khuếch đại cách ly đo áp chưa rõ (đang giả định 1).
 
-## 9. Cách chạy lại (sau khi có trình biên dịch C)
+## 9. Cách chạy lại
 
-Dùng Python của KiCad (có numpy): `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe`, đứng trong `5-firmware/test`:
+Đã cài trên máy này (12/12/2026, anh Hoài cho phép): gói Python `ziglang` 0.17.1 trong Python của KiCad; Arm GNU Toolchain 14.2.rel1 giải nén tại `C:\Users\h\tools\arm-gnu` (không sửa PATH); header CMSIS của ST/ARM trong `5-firmware/build/cmsis`.
+
+Dùng `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe`, đứng trong `5-firmware/test`:
 
 ```
 python build_host.py            biên dịch core → build/afe_host.dll
-python test_pwm_map.py          ánh xạ PWM
-python test_can.py              CAN + DBC
+python test_pwm_map.py          4 test ánh xạ PWM
+python test_can.py              6 test CAN + DBC
 python test_seq.py              19 test trình tự
 python test_prot.py             26 test bảo vệ
-python run_closed_loop.py       8 kịch bản vòng kín, ghi test/ket-qua/vong-kin-*.md
-python run_island.py            thử tách đảo, ghi test/ket-qua/tach-dao-*.md
+python run_closed_loop.py       9 kịch bản vòng kín (~10 s mỗi cái) → test/ket-qua/vong-kin-*.md
+python run_island.py 50 1       thử tách đảo (P kW, hệ số phẩm chất) → test/ket-qua/tach-dao-*.md
+python build_arm.py             biên dịch thử cho Cortex-M4F (không liên kết, không nạp)
 ```
+
+Lưu ý: trình biên dịch Arm không mở được đường dẫn có dấu tiếng Việt (`Khảo Sát`), nên script tự chuyển vào `5-firmware` và dùng đường dẫn tương đối.
 
 ## 10. Việc phải làm khi bring-up
 
-1. Cài trình biên dịch, chạy hết mục 9, sửa lỗi, chỉnh ngưỡng, điền số vào tài liệu này.
+1. Xem xét mã và các ngưỡng *đề xuất*; kiểm lại mức chống tách đảo 14 A/Hz, ±30 A theo tiêu chuẩn đấu nối và khi chạy nhiều mô-đun song song.
 2. Chốt sơ đồ chân bằng CubeMX; sửa `board_config.h`; đối chiếu từng thanh ghi HRTIM/ADC/FDCAN với RM0440.
 3. Sửa mạch đo dòng hoặc ngưỡng bộ so sánh (phát hiện 1) trước khi vẽ PCB bo C.
 4. Trên bo, chưa cấp điện lực: đo 12 kênh PWM bằng máy hiện sóng – dead-time 1,5 µs, thứ tự tắt van ngoài trước, mức an toàn khi reset, phản ứng khi kéo FLT1.
