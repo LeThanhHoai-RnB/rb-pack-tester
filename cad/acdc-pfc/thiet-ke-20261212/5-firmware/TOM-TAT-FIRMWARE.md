@@ -653,3 +653,15 @@ Nhận xét:
 - Bàn thử tổng hợp (không có công suất lưới) coi mọi dòng DC là lệch; test cảnh báo dốc tải vì vậy tắt giám sát bù tải (`ff_chk_w` = 0) — chỉ là giới hạn của bàn thử.
 
 **Kiểm tra:** 87 / 87 test đơn vị; Arm 17 / 17 file, 0 cảnh báo. Chưa chạy trên chip.
+
+### 18.11 Ngưỡng 50 ms với tầng DC/DC phản ứng chậm (13/12/2026, sau commit 1dd5d99, mã firmware không đổi)
+
+Kịch bản `hall-*-tre-50` và `hall-*-tre-100` trong `test/run_parallel.py`: như mục 18.9, `ff_chk_ms` = 50, tầng DC/DC hạ dốc xuống 1 MW/s sau `FfLost` 50 ms hoặc 100 ms. Tải đảo chiều ở t = 0,30 s. Kết quả giống nhau với biến áp riêng và lõi chung 25 %.
+
+| Kiểu hỏng (mô-đun 2) | `FfLost` lúc | DC/DC trễ 20 ms | trễ 50 ms | trễ 100 ms |
+|---|---|---|---|---|
+| Đọc 0 A từ trước khi có tải | 0,030 s | chạy, 860–940 V | chạy, 843–940 V | chạy, 843–940 V |
+| Đọc 0 A, hỏng lúc 0,15 s | 0,218 s | chạy, 845–940 V | chạy, 845–940 V | **cả 4 cắt quá áp, 968 V** (hạ dốc lúc 0,318 s, sau khi tải đã đảo) |
+| Đọc một nửa | 0,118 s | chạy, 844–902 V | chạy, 844–902 V | chạy, 844–902 V |
+
+Kết luận: không có ngưỡng trễ "đạt / không đạt" cố định. Điều quyết định là dốc đã được hạ **trước** lần đổi tải lớn kế tiếp hay chưa. Khoảng hở tính từ lúc cảm biến hỏng = ~68 ms phát hiện + độ trễ của tầng DC/DC: khoảng 90 ms nếu DC/DC phản ứng trong 20 ms, 120 ms nếu 50 ms, 170 ms nếu 100 ms. Một lần đảo tải 10 MW/s rơi vào khoảng hở đó thì cả 4 mô-đun cắt quá áp. Nửa bus cao nhất khi chạy được: 471 V (cách ngưỡng 475 V 4 V).

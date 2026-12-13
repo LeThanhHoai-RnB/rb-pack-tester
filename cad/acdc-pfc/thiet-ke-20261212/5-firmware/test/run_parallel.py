@@ -149,6 +149,13 @@ SCEN = {
     "hall-gain05-tu-dau-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "gain05", -1.0))),
     "khong-hong-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(follow=4e6, set={"par.ff_chk_ms": 50}, hall=(2, "none", 9.0))),
     "khong-hong-nhanh-doc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 50}, hall=(2, "none", 9.0))),
+    # nguong mac dinh 50 ms, tang DC/DC ha doc cham hon: 50 ms va 100 ms sau FfLost
+    "hall-zero-tu-dau-tre-50": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.05, hall=(2, "zero", -1.0))),
+    "hall-zero-0.15-tre-50": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.05, hall=(2, "zero", 0.15))),
+    "hall-gain05-tu-dau-tre-50": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.05, hall=(2, "gain05", -1.0))),
+    "hall-zero-tu-dau-tre-100": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.1, hall=(2, "zero", -1.0))),
+    "hall-zero-0.15-tre-100": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.1, hall=(2, "zero", 0.15))),
+    "hall-gain05-tu-dau-tre-100": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.1, hall=(2, "gain05", -1.0))),
     "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
     "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }
