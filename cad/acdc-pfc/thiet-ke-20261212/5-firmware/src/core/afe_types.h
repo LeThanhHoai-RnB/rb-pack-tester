@@ -71,7 +71,7 @@ typedef enum {
     AFE_F_OVERTEMP = 17,
     AFE_F_NTC = 18,           /* NTC ho / chap */
     AFE_F_FAN = 19,
-    AFE_F_K1_FB = 20,         /* tiep diem phu K1 khong khop lenh */
+    AFE_F_K1_FB = 20,         /* tiep diem phu K1 khong khop lenh (K1 dinh / khong dong / dut day K1_AUX) */
     AFE_F_KDC_FB = 21,        /* tiep diem phu K3/K4 khong khop lenh */
     AFE_F_SS_AC = 22,         /* nap mem AC that bai / qua thoi gian */
     AFE_F_BUS_RAMP = 23,      /* nang bus that bai / qua thoi gian */

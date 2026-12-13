@@ -61,7 +61,7 @@ void afe_params_default(afe_params_t *p)
                                        phai ganh 500 J (dao 100 kW) -> bus vot ~1370 V, vuot nguong cat. Yeu cau 10b la rang buoc cua tang DC/DC. */
     p->p_load_slew_warn = 12.0e6f;  /* [00] #10b: 10 MW/s, +20 % du sai so do */
     p->p_slew_nom = 10.0e6f;        /* [00] #10b */
-    p->p_slew_ff_lost = 2.5e6f;     /* [00] #10c: anh Hoai dong y 13/12/2026 */
+    p->p_slew_ff_lost = 1.0e6f;     /* [00] #10c: anh Hoai duyet 1 MW/s 13/12/2026 (2.5 MW/s van cat qua ap khi co droop) */
     p->ff_chk_w = 10000.0f;         /* [DX] 20 % dinh muc; ton hao ~2 % */
     p->ff_chk_ms = 300u;            /* [DX] */
 
@@ -139,8 +139,9 @@ void afe_params_default(afe_params_t *p)
     p->stop_wait_ms = 200u;         /* tang DC/DC ha 50 kW voi 10 MW/s mat 5 ms */
     p->discharge_v = 60.0f;         /* [00] #15 */
     p->discharge_rel_v = 40.0f;     /* phien thiet ke 13/12/2026: K6 (G9KJ-1A) chi duoc nha khi bus < 40 V */
-    p->k1_aux_en = 0u;              /* K1 = 3 x Omron G9KA-1A han bo, KHONG co tiep diem phu */
-    p->k1_time_ms = 50u;            /* [DX] chua doi chieu datasheet G9KA: thoi gian dong / nha + du phong */
+    p->k1_aux_en = 1u;              /* K1 = 3 x Omron G9KA-1A1B-E (anh Hoai duyet 13/12): 3 tiep diem phu thuong dong noi tiep ve K1_AUX */
+    p->k1_reclose_ms = 5000u;       /* mach hut-giu cuon K1: tu 10 uF xa qua 100 kOhm -> sau khi ha K1_CMD phai cho >= 5 s moi duoc nang lai (phien thiet ke 13/12) */
+    p->k1_time_ms = 50u;          /* G9KA-1A theo datasheet K335-E1-13 (phien thiet ke doc 13/12): dong <= 30 ms, nha <= 20 ms (ma -1A1B-E); 50 ms = co du phong */
     p->k1_open_i = 5.0f;            /* [DX] tren nhieu + lech offset cua cam bien (~1 A), rat nho so voi dong dinh muc 102 A dinh */
     p->k1_open_ok_ms = 5u;          /* [DX] */
     p->k1_open_wait_ms = 200u;      /* [DX] sau khoa xung dong qua cuon cam tat trong < 1 ms neu bus > dinh ap luoi */

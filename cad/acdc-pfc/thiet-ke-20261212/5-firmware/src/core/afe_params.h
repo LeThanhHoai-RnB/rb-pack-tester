@@ -118,6 +118,7 @@ typedef struct {
     float discharge_v;
     uint32_t discharge_timeout_ms;
     float discharge_rel_v;      /* dang xa: chi nha K6 khi ap bus duoi muc nay */
+    uint32_t k1_reclose_ms;     /* ms toi thieu giua luc ha va luc nang lai lenh K1 */
     uint32_t k1_aux_en;         /* 1 = K1 co tiep diem phu ve chan K1_AUX; 0 = khong co (ro-le han bo), dung uoc luong theo thoi gian */
     uint32_t k1_time_ms;        /* thoi gian coi nhu K1 da dong / da nha sau lenh (khi khong co tiep diem phu) */
     float k1_open_i;            /* chi mo K1 khi dinh dong pha duoi muc nay ... */

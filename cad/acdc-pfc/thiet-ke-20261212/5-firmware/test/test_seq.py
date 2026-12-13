@@ -74,14 +74,33 @@ def main():
         return "bus chi len %.0f V (< 90 %% dinh): loi sau %d ms" % (b.v, b.trace[-1][0] - t_of(b, "PRECHG_AC"))
 
     def k1_fb():
-        # K1 la ro-le han bo khong co tiep diem phu: K1 khong dong thi sau khi K2 mo bus khong nang len duoc
+        # K1 co tiep diem phu (mac dinh): khong dong / dut day -> K1_FB
         b = Bench(); b.boot(); b.fail["k1_aux"] = True; b.start()
-        S.check(b.state() == "FAULT" and ("BUS_RAMP" in b.fw.fault_names() or "BUS_UV" in b.fw.fault_names()), "K1 khong dong ma khong bao loi: %s %s" % (b.state(), b.fw.fault_names()))
-        r1 = "K1 khong dong (khong tiep diem phu): loi %s sau %d ms tu lenh dong K1" % (b.fw.fault_names(), b.trace[-1][0] - t_of(b, "CLOSE_K1"))
-        # tuy chon co tiep diem phu (k1_aux_en = 1): van bao K1_FB nhu cu
-        b = Bench(); b.fw.set("par.k1_aux_en", 1); b.k1_has_aux = True; b.boot(); b.fail["k1_aux"] = True; b.start()
         expect_fault(S, b, "K1_FB")
-        return r1 + "; voi k1_aux_en = 1: K1_FB"
+        # tuy chon khong tiep diem phu (k1_aux_en = 0): K1 khong dong thi sau khi K2 mo bus khong nang len duoc
+        b = Bench(); b.fw.set("par.k1_aux_en", 0); b.k1_has_aux = False; b.boot(); b.fail["k1_aux"] = True; b.start()
+        S.check(b.state() == "FAULT" and ("BUS_RAMP" in b.fw.fault_names() or "BUS_UV" in b.fw.fault_names()), "K1 khong dong ma khong bao loi: %s %s" % (b.state(), b.fw.fault_names()))
+        return "K1 khong dong: K1_FB; voi k1_aux_en = 0: %s sau %d ms tu lenh dong K1" % (b.fw.fault_names(), b.trace[-1][0] - t_of(b, "CLOSE_K1"))
+
+    def k1_weld_aux():
+        # K1 dinh: sau lenh mo, tiep diem phu van bao dong -> K1_FB, khong dong K6
+        b = Bench(); b.boot(); b.start(); b.step_ms(300)
+        b.fail["k1_weld"] = True; b.cmd["Run"] = 0
+        k6 = 0
+        for _ in range(3000):
+            b.step_ms(1); k6 += 1 if (b.dout & 0x20) else 0
+        S.check("K1_FB" in b.fw.fault_names() and b.state() == "FAULT", "K1 dinh: %s %s" % (b.state(), b.fw.fault_names()))
+        S.check(k6 == 0, "K1 dinh ma K6 van dong %d ms (dien tro xa noi vao luoi chinh luu)" % k6)
+        return "K1 dinh khi dung: K1_FB, K6 khong dong (0 ms)"
+
+    def k1_reclose():
+        b = Bench(); b.fw.set("par.restart_lock_ms", 0); b.boot(); b.start(); b.step_ms(300)
+        b.cmd["Run"] = 0; b.run_until(lambda: not (b.dout & 1), 5000); t0 = b.t_ms if hasattr(b, "t_ms") else None
+        n = 0; b.cmd["Run"] = 1
+        while not (b.dout & 1) and n < 20000: b.step_ms(1); n += 1
+        S.check(5000 <= n < 20000, "K1 duoc lenh dong lai sau %d ms (yeu cau >= 5000)" % n)
+        return "lenh K1 ha roi nang lai: cach nhau %d ms (>= 5000)" % n
+
 
     def bus_ramp():
         b = Bench(); b.boot(); b.fail["no_boost"] = True; b.start()
@@ -175,7 +194,8 @@ def main():
         t = b.run_until(lambda: not (b.dout & DO_K1), 100)
         S.check(t is not None and t <= 12 and "K1_FB" not in b.fw.fault_names(), "dong ve 0 ma K1 khong mo dung luc: %s ms, %s" % (t, b.fw.fault_names()))
         t6 = b.run_until(lambda: bool(b.dout & DO_K6), 500)
-        S.check(k6_bad == 0 and t6 is not None and t6 >= 40, "K6 dong khi K1 chua mo han (som %s ms, sai %d ms)" % (t6, k6_bad))
+        S.check(k6_bad == 0 and t6 is not None and t6 >= 25,   # K6 chi dong sau khi tiep diem phu K1 bao mo (mo hinh: 30 ms)
+                 "K6 dong khi K1 chua mo han (som %s ms, sai %d ms)" % (t6, k6_bad))
         return "loi khi dang chay: K1 giu 80 ms khi dong con 60 A, mo %d ms sau khi dong ve 0; K6 chi dong %d ms sau lenh mo K1" % (t, t6)
 
     def k1_open_timeout():
@@ -196,7 +216,7 @@ def main():
         r = b.run_until(w, 12000)
         S.check(r is not None and b.v < 41.0, "khong ve STANDBY / K6 nha khi bus con %.1f V (cho phep < 40 V + sai so do 1 V)" % b.v)
         S.check(ev["pwm_off"] <= ev["k3_open"] <= ev["k1_cmd_off"] < ev["k6_on"], "thu tu sai: %s" % ev)
-        S.check(ev["k6_on"] - ev["k1_cmd_off"] >= 50, "K6 dong qua som sau lenh mo K1: %d ms" % (ev["k6_on"] - ev["k1_cmd_off"]))
+        S.check(ev["k6_on"] - ev["k1_cmd_off"] >= 25, "K6 dong qua som sau lenh mo K1: %d ms" % (ev["k6_on"] - ev["k1_cmd_off"]))
         b.cmd["Run"] = 1; b.step_ms(5)
         return "dung binh thuong: khoa xung -> K3/K4 mo -> K1 mo (+%d ms) -> K6 dong (+%d ms) -> K6 nha khi bus %.0f V" % (ev["k1_cmd_off"] - ev["k3_open"], ev["k6_on"] - ev["k1_cmd_off"], b.v)
 
@@ -275,7 +295,7 @@ def main():
                       ("nang bus that bai", bus_ramp), ("nap DC: K5 khong dong", ss_dc), ("K4 khong co tiep diem phu", k4_fb),
                       ("K3 khong co tiep diem phu", k3_fb), ("K3 dinh tiep diem khi dung", k3_weld), ("xa bus that bai", discharge_fail),
                       ("K1 chi mo khi dong ve 0 (loi)", k1_zero_current), ("K1: het thoi gian cho dong ve 0", k1_open_timeout), ("thu tu dung: xung -> K3/K4 -> K1 -> K6", k1_stop_order), ("khong khoi dong khi dang xa", no_start_while_discharging),
-                      ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: bus giu muc chinh luu -> nghi K1 dinh", fault_k1_weld_guess), ("FAULT: xa binh thuong", fault_normal_discharge),
+                      ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: bus giu muc chinh luu -> nghi K1 dinh", fault_k1_weld_guess), ("K1 dinh: tiep diem phu", k1_weld_aux), ("K1: cho 5 s truoc khi dong lai", k1_reclose), ("FAULT: xa binh thuong", fault_normal_discharge),
                       ("huy khoi dong giua chung", abort_precharge), ("quy tac xoa loi", reset_rules), ("EPO khi dang chay", epo_run),
                       ("luoi xau: cam khoi dong", grid_inhibit), ("dia chi DIP = 0", addr0), ("bus DC chung co dien san", live_bus),
                       ("chot cung luc khoi dong", hw_latch_boot)):

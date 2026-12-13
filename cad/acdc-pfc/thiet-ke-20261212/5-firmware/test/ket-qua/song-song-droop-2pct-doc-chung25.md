@@ -5,9 +5,9 @@ Bien ap: phan ro CHUNG 130 uH + 10 mOhm (so cap + luoi, mang dong ca 4 mo-dun); 
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.4 | 44.1 / 57.2 / 48.7 / 50.5 | 7.1 | 65.4 / 85.1 / 72.3 / 75.0 | 0.33 / 0.34 / 0.31 / 0.34 | 0.9997 / 0.9998 / 0.9997 / 0.9997 |
-| tra luoi 200 kW | 898.8 | -57.7 / -41.7 / -51.4 / -48.8 | 8.2 | 81.2 / 58.9 / 72.5 / 68.8 | 0.34 / 0.52 / 0.30 / 0.39 | 0.9998 / 0.9997 / 0.9998 / 0.9998 |
-| chinh luu 50 kW | 874.9 | 5.9 / 20.4 / 10.5 / 13.2 | 7.9 | 8.8 / 29.8 / 15.4 / 19.2 | 3.73 / 0.80 / 2.20 / 1.53 | 0.9851 / 0.9987 / 0.9952 / 0.9969 |
+| chinh luu 200 kW | 860.4 | 44.1 / 57.2 / 48.7 / 50.5 | 7.1 | 65.4 / 85.1 / 72.3 / 75.0 | 0.32 / 0.32 / 0.31 / 0.33 | 0.9997 / 0.9998 / 0.9997 / 0.9997 |
+| tra luoi 200 kW | 898.8 | -57.7 / -41.7 / -51.4 / -48.8 | 8.2 | 81.2 / 58.9 / 72.5 / 68.8 | 0.33 / 0.51 / 0.32 / 0.38 | 0.9998 / 0.9997 / 0.9998 / 0.9998 |
+| chinh luu 50 kW | 874.9 | 6.0 / 20.4 / 10.5 / 13.2 | 7.9 | 8.8 / 29.8 / 15.4 / 19.2 | 3.62 / 0.75 / 2.24 / 1.57 | 0.9856 / 0.9987 / 0.9951 / 0.9969 |
 
 Bus chung tu luc Ready: 847 .. 899 V.
 
@@ -15,13 +15,13 @@ Bus chung tu luc Ready: 847 .. 899 V.
 |---|---|---|---|---|---|
 | 1 | RUN | khong | 0x200 | 128 | 451 |
 | 2 | RUN | khong | 0x200 | 130 | 450 |
-| 3 | RUN | khong | 0x200 | 125 | 451 |
-| 4 | RUN | khong | 0x200 | 128 | 450 |
+| 3 | RUN | khong | 0x200 | 124 | 451 |
+| 4 | RUN | khong | 0x200 | 127 | 450 |
 
-- mo-dun 1: t = 1840 ms: bat xung, bus 566 V; t = 2451 ms: ca 4 mo-dun Ready, bus chung 880 V
-- mo-dun 2: t = 1840 ms: bat xung, bus 566 V
-- mo-dun 3: t = 1840 ms: bat xung, bus 566 V
-- mo-dun 4: t = 1840 ms: bat xung, bus 566 V
+- mo-dun 1: t = 2801 ms: bat xung, bus 566 V; t = 3401 ms: ca 4 mo-dun Ready, bus chung 880 V
+- mo-dun 2: t = 2801 ms: bat xung, bus 566 V
+- mo-dun 3: t = 2801 ms: bat xung, bus 566 V
+- mo-dun 4: t = 2801 ms: bat xung, bus 566 V
 
-Thoi gian chay: 126 s.
+Thoi gian chay: 146 s.
 

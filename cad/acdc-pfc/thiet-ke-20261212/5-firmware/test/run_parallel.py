@@ -118,6 +118,8 @@ SCEN = {
     "droop-1pct":      (8.8, GV_CAL, load_std, WIN_STD, 0.75, {}),
     "khong-droop":   (0.0,  GV_CAL, load_std, WIN_STD, 0.75, {}),
     "bu-tai-khong-loc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(set={"par.ff_tau": 0.0})),
+    "mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=4e6, set={"par.ff_load": 0.0})),
+    "mat-bu-tai-doc-2.5": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=10e6, set={"par.ff_load": 0.0})),
     "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
     "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }

@@ -31,7 +31,7 @@ void afe_seq_init(afe_app_t *a)
     s->join_live = 0u;
     s->state_at_fault = AFE_ST_INIT;
     s->dis_ms = 0u; s->dis_v0 = 0.0f; s->dis_hold = 0u; s->dis_on = 0u;
-    s->k1_est = 0u; s->k1_tmr = 0u; s->i_win = 0.0f;
+    s->k1_est = 0u; s->k1_tmr = 0u; s->k1_off_ms = 0u; s->i_win = 0.0f;
     a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; a->hw_trip_en = 0u;
 }
 
@@ -120,6 +120,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
         uint32_t cmd = (s->dout & AFE_DO_K1) ? 1u : 0u;
         if (cmd != s->k1_est) { if (++s->k1_tmr >= p->k1_time_ms) { s->k1_est = cmd; s->k1_tmr = 0u; } }
         else s->k1_tmr = 0u;
+        if (cmd) s->k1_off_ms = 0u; else if (s->k1_off_ms < 0xFFFFFFFFu) s->k1_off_ms++;
     }
 
     if (s->t_state < 0xFFFFFFFFu) s->t_state++;
@@ -163,9 +164,12 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
         s->dout = idle_k6(a, in, vdc, 0u);              /* xa not neu bus con >= discharge_v; binh thuong K6 mo */
         a->prot.warn &= ~(AFE_W_START_INHIBIT | AFE_W_RESTART_WAIT);
         if (run) {
-            if (s->t_restart < p->restart_lock_ms) a->prot.warn |= AFE_W_RESTART_WAIT;
-            else if (!a->prot.grid_ok || a->prot.temp_max > p->t_warn || s->dis_on) a->prot.warn |= AFE_W_START_INHIBIT;   /* dang xa: chua khoi dong */
-            else go(a, AFE_ST_PRECHG_AC);
+            /* hai ly do cho doc lap, bao ca hai de tram biet dang cho gi */
+            uint32_t wait = (s->t_restart < p->restart_lock_ms || s->k1_off_ms < p->k1_reclose_ms) ? 1u : 0u;
+            uint32_t inh = (!a->prot.grid_ok || a->prot.temp_max > p->t_warn || s->dis_on) ? 1u : 0u;   /* dang xa: chua khoi dong */
+            if (wait) a->prot.warn |= AFE_W_RESTART_WAIT;
+            if (inh) a->prot.warn |= AFE_W_START_INHIBIT;
+            if (!wait && !inh) go(a, AFE_ST_PRECHG_AC);
         }
         break;
 

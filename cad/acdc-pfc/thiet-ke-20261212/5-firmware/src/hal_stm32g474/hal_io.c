@@ -80,7 +80,9 @@ uint32_t hal_io_read(void)
 {
     uint32_t idr = BRD_PORT_IN->IDR, d = 0u;
     if (idr & (1u << BRD_PIN_EPO_OK)) d |= AFE_DI_EPO_OK;
-    if (idr & (1u << BRD_PIN_K1_AUX)) d |= AFE_DI_K1_AUX;
+    /* K1_AUX: 3 tiep diem phu THUONG DONG noi tiep tu +24 V. Chan cao = ca 3 tiep diem chinh MO; thap = it nhat mot ro-le dong
+     * (hoac dinh, hoac dut day). Dao muc o day: AFE_DI_K1_AUX = 1 nghia la "K1 khong mo het". */
+    if (!(idr & (1u << BRD_PIN_K1_AUX))) d |= AFE_DI_K1_AUX;
     if (idr & (1u << BRD_PIN_K3_AUX)) d |= AFE_DI_K3_AUX;
     if (idr & (1u << BRD_PIN_K4_AUX)) d |= AFE_DI_K4_AUX;
     idr = BRD_PORT_FLT->IDR;                                          /* muc thap = loi -> dao thanh 1 = dang bao loi */

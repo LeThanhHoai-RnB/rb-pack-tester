@@ -105,7 +105,7 @@ MESSAGES = [
         S("Derating", 14, 1), S("StartInhibit", 15, 1, note="co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro"),
         S("K1Cmd", 16, 1), S("K2Cmd", 17, 1), S("K3Cmd", 18, 1), S("K4Cmd", 19, 1), S("K5Cmd", 20, 1),
         S("K6Cmd", 21, 1, note="1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai)"),
-        S("K1Aux", 22, 1, note="K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do"), S("K3Aux", 23, 1), S("K4Aux", 24, 1),
+        S("K1Aux", 22, 1, note="1 = it nhat mot trong 3 ro-le K1 dang dong (3 tiep diem phu thuong dong noi tiep)"), S("K3Aux", 23, 1), S("K4Aux", 24, 1),
         S("ModeAct", 25, 2, vt=MODES), S("CurLimit", 27, 1), S("WarnAny", 28, 1),
         S("LoadSlewWarn", 29, 1, note="tai DC doi nhanh hon 10 MW/s"),
         S("PqActive", 30, 1, note="1 = dang chay ung dung P/Q"),
@@ -162,7 +162,7 @@ MESSAGES = [
     ]),
     ("Diag", 0x700, "RB_ACDC", 100, "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.", [
         S("WarnBits32", 0, 32, note="bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST"),
-        S("SlewLimit", 32, 16, factor=0.1, unit="MW/s", note="doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)"),
+        S("SlewLimit", 32, 16, factor=0.1, unit="MW/s", note="doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 1 khi mat bu tai (yeu cau 10c)"),
         S("FfLost", 48, 1, note="1 = bu tai (Hall DC) khong hop le hoac bi tat"),
     ]),
     ("PQCmd", 0x680, "RB_STATION", 100, "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.", [

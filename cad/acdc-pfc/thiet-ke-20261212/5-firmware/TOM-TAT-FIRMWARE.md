@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **85 / 85 đạt**: PWM 4, CAN 6, trình tự 27, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **87 / 87 đạt**: PWM 4, CAN 6, trình tự 29, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -554,4 +554,41 @@ Giới hạn: Hall DC chết ở 0 lúc không tải chỉ lộ ra ~300 ms sau b
 ### 18.5 Kiểm tra
 
 85 / 85 test đơn vị (trình tự 27, bảo vệ 28); Arm 17 / 17 file, 0 cảnh báo; 43 kịch bản một mô-đun + 3 tách đảo + 6 P/Q + 36 lượt 4 mô-đun chạy lại với mã cuối. Chưa chạy trên chip.
+
+
+### 18.6 Mất bù tải: thử các mức dốc (13/12/2026, chỉ đổi tham số, mã không đổi)
+
+Nguyên nhân lệch với phiên thiết kế đã rõ: mô phỏng của họ không có droop và không kiểm ngưỡng nửa bus. Một mô-đun, biến áp 6 %, `ff_load` = 0:
+
+| Biến thể | Bus thấp–cao nhất | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| Dốc 2,5 MW/s (giá trị đang trong mã và yêu cầu 10c) | 814–949 V | 475 V | **cắt quá áp** |
+| Dốc 2,5 MW/s, ngưỡng nửa bus 480 V | 814–949 V | 476 V | chạy, cách ngưỡng 950 V 1 V |
+| Dốc 2,5 MW/s, droop về 0 | 829–932 V | 468 V | chạy, ngoài dải 840–920 V |
+| **Dốc 1 MW/s** | 841–919 V | 461 V | chạy, trong dải |
+| Dốc 1 MW/s, droop về 0 | 857–902 V | 452 V | chạy |
+
+Anh Hoài duyệt 1 MW/s ngày 13/12/2026 ("Đồng ý cả hai, làm tiếp đi"; "Đổi 1 MW/s"): `p_slew_ff_lost` = 1 MW/s, yêu cầu 10c đã sửa. Các chỗ ghi 2,5 MW/s ở mục 18.3 đọc là 1 MW/s.
+
+### 18.7 Cập nhật cuối ngày 13/12/2026 (mã cuối)
+
+**4 mô-đun chung bus, cả bốn mất bù tải** (droop 17,6 V, tải 0 ↔ 200 ↔ −200 kW):
+
+| Dốc mỗi mô-đun | Bus thấp–cao nhất | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| 1 MW/s, biến áp riêng | 839–920 V | 461 V | chạy |
+| 1 MW/s, lõi chung 25 % | 839–920 V | 461 V | chạy |
+| 2,5 MW/s, biến áp riêng | 812–966 V | 481 V | cả 4 cắt quá áp |
+| 2,5 MW/s, lõi chung 25 % | 811–962 V | 479 V | cả 4 cắt quá áp |
+
+Chưa thử: chỉ một trong bốn mô-đun mất bù tải. Ở 1 MW/s các mô-đun còn bật cảnh báo "tải đổi nhanh" (ngưỡng đã hạ còn 1,2 MW/s, dòng trao đổi giữa các mô-đun vượt ngưỡng này) — cảnh báo thừa, chưa xử lý.
+
+**K1 đổi sang Omron G9KA-1A1B-E có tiếp điểm phụ** (anh Hoài duyệt 13/12; thay cho phần "K1 không có tiếp điểm phụ" ở mục 17):
+- Ba tiếp điểm phụ thường đóng mắc nối tiếp về chân K1_AUX: chân cao = cả ba tiếp điểm chính mở. Lớp phần cứng (`hal_io.c`) đảo mức, nên trong lõi `AFE_DI_K1_AUX` = 1 nghĩa là "K1 chưa mở hết".
+- `k1_aux_en` = 1 (mặc định): K1 không đóng, K1 dính, đứt dây K1_AUX đều báo `K1_FB`. Không phân biệt được pha; một rơ-le không đóng trong khi hai rơ-le kia đóng thì KHÔNG phát hiện được bằng tiếp điểm phụ (lộ ra qua lỗi mất cân bằng / nâng bus).
+- K6 chỉ đóng sau khi tiếp điểm phụ báo K1 đã mở. Test: K1 dính lúc dừng → `K1_FB`, K6 đóng 0 ms.
+- Thời gian theo datasheet (phiên thiết kế đọc): đóng ≤ 30 ms, nhả ≤ 20 ms. Chế độ không tiếp điểm phụ (`k1_aux_en` = 0, ước lượng 50 ms) vẫn còn và có test.
+- Mạch hút–giữ cuộn làm bằng phần cứng; ràng buộc: sau khi hạ lệnh K1 phải chờ ≥ 5 s mới nâng lại → `k1_reclose_ms` = 5 000. Lần khởi động đầu sau cấp nguồn vì vậy chậm tối đa 5 s. Cảnh báo `RESTART_WAIT` và `START_INHIBIT` nay báo độc lập.
+
+**Kiểm tra với mã cuối:** 87 / 87 test đơn vị (trình tự 29, bảo vệ 28); Arm 17 / 17 file, 0 cảnh báo. Toàn bộ kịch bản dài (20 một mô-đun, 3 tách đảo: 116 / 133 / 16 ms, 6 P/Q, 40 lượt 4 mô-đun) chạy với mã có tiếp điểm phụ K1 và 1 MW/s; sau đó chỉ đổi `k1_reclose_ms` 2 → 5 s và cách báo hai cảnh báo chờ, chạy lại 2 kịch bản (một mô-đun mặc định, 4 mô-đun mất bù tải 1 MW/s) cho kết quả giống hệt — **chưa chạy lại đủ sau hai thay đổi nhỏ này**. Chưa chạy trên chip.
 

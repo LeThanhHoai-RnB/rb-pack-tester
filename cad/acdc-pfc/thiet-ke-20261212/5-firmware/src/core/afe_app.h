@@ -98,6 +98,7 @@ typedef struct {
     uint32_t dis_on;            /* 1 = dang xa (K6 dang hut) */
     uint32_t k1_est;            /* uoc luong trang thai K1 khi khong co tiep diem phu: 1 = dong */
     uint32_t k1_tmr;
+    uint32_t k1_off_ms;         /* ms tu luc lenh K1 ha (bao hoa) */
     float    i_win;             /* dinh |dong pha| trong 1 ms vua qua (lay tu ngat) */
     uint32_t dis_ms;            /* ms trong cua so kiem xa hien tai */
     float    dis_v0;            /* ap bus dau cua so */

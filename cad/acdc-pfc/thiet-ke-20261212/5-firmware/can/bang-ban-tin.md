@@ -38,7 +38,7 @@ Trang thai mo-dun.
 | K4Cmd | 19 | 1 | không | 1 | 0 |  |  |
 | K5Cmd | 20 | 1 | không | 1 | 0 |  |  |
 | K6Cmd | 21 | 1 | không | 1 | 0 |  | 1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai) |
-| K1Aux | 22 | 1 | không | 1 | 0 |  | K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do |
+| K1Aux | 22 | 1 | không | 1 | 0 |  | 1 = it nhat mot trong 3 ro-le K1 dang dong (3 tiep diem phu thuong dong noi tiep) |
 | K3Aux | 23 | 1 | không | 1 | 0 |  |  |
 | K4Aux | 24 | 1 | không | 1 | 0 |  |  |
 | ModeAct | 25 | 2 | không | 1 | 0 |  | 0=BIDIR, 1=RECT_ONLY, 2=REGEN_ONLY |
@@ -163,7 +163,7 @@ Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi
 | Tín hiệu | Bit đầu | Độ dài | Dấu | Hệ số | Offset | Đơn vị | Ghi chú |
 |---|---|---|---|---|---|---|---|
 | WarnBits32 | 0 | 32 | không | 1 | 0 |  | bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST |
-| SlewLimit | 32 | 16 | không | 0.1 | 0 | MW/s | doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c) |
+| SlewLimit | 32 | 16 | không | 0.1 | 0 | MW/s | doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 1 khi mat bu tai (yeu cau 10c) |
 | FfLost | 48 | 1 | không | 1 | 0 |  | 1 = bu tai (Hall DC) khong hop le hoac bi tat |
 
 ## RB_ACDC_PQCmd — ID 0x680 + n — trạm → mô-đun, chu kỳ 100 ms

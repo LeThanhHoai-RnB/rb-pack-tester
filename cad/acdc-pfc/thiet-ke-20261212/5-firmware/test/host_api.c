@@ -23,7 +23,7 @@ static const ent_t tab[] = {
     EF(par.vll_nom), EF(par.vll_nom_lo), EF(par.grid_v_tol_pct), EF(par.f_nom), EF(par.p_rated), EF(par.vdc_ref_nom), EF(par.vdc_set_min), EF(par.vdc_set_max),
     EF(par.l_c), EF(par.c_bus), EF(par.kp_i), EF(par.ki_i), EF(par.kr6), EF(par.wv), EF(par.k_np), EF(par.np_i_sat),
     EF(par.ff_load), EF(par.droop_v), EF(par.droop_tau), EF(par.ff_tau), EF(par.i_max), EF(par.p_lim_margin), EF(par.dtc), EF(par.tdead), EF(par.dt_i_sat), EF(par.ff_a), EF(par.vn_tau),
-    EF(par.vref_ramp), EF(par.pll_kp), EF(par.pll_ki), EF(par.ang_adv), EF(par.p_ff_slew), EF(par.p_load_slew_warn), EF(par.p_slew_nom), EF(par.p_slew_ff_lost), EF(par.ff_chk_w), EU(par.ff_chk_ms), EF(prot.pdc_f), EF(prot.pac_f), EU(prot.ff_lost),
+    EF(par.vref_ramp), EF(par.pll_kp), EF(par.pll_ki), EF(par.ang_adv), EF(par.p_ff_slew), EF(par.p_load_slew_warn), EU(par.k1_reclose_ms), EU(seq.k1_off_ms), EF(par.p_slew_nom), EF(par.p_slew_ff_lost), EF(par.ff_chk_w), EU(par.ff_chk_ms), EF(prot.pdc_f), EF(prot.pac_f), EU(prot.ff_lost),
     EF(par.oc_sw), EU(par.oc_sw_n), EF(par.vhalf_ov), EF(par.vbus_ov), EU(par.ov_n), EF(par.vg_ov_fast), EU(par.vg_ov_fast_n),
     EF(par.island_jump_deg), EU(par.island_jump_n),
     EF(par.grid_v_pct), EU(par.grid_v_ms), EF(par.grid_v_pct_fast), EU(par.grid_v_fast_ms), EF(par.grid_f_hz), EU(par.grid_f_ms),

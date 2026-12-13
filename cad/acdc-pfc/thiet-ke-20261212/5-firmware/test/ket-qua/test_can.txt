@@ -4,4 +4,4 @@
   DAT        kep lenh ngoai dai, bo lenh sai                1300 V -> kep 895 V + canh bao; Mode 3 -> bo ca ban tin
   DAT        loc theo dia chi mo-dun                        dia chi 2: bo ID 0x103, nhan ID 0x102
   DAT        file DBC khop bang dinh nghia                  rb_acdc.dbc: 52 ban tin, 324 tin hieu (4 mo-dun)
-== test_can: 6 / 6 dat (0.2 s)
+== test_can: 6 / 6 dat (0.3 s)
