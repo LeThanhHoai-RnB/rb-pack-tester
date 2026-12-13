@@ -233,7 +233,22 @@ def main():
         S.check(b.rx["Fault"], "khong co ban tin Fault")
         return "nhat ky: ma %d (BUS_OV) luc t = %d ms, trang thai RUN, bus %.0f V; ban tin Fault: %s" % (e["code"], e["t_ms"], e["vdc"], b.rx["Fault"])
 
-    for title, fn in (("qua dong tuc thoi phan mem", sw_oc), ("qua tai AC 110 % / 10 s", overload), ("qua dong DC", dc_oc), ("chot bao ve cung + xoa", hw_trip),
+    def hw_cause():
+        # chan bao loi (1 = dang bao loi): OV 0x20, DRV_B 0x80, LATCHED 0x200
+        b = running(); b.di_flt = 0x80; b.step_ms(20)
+        S.check(b.state() == "RUN" and int(b.fw.get("prot.hw_cause")) == 0, "chan bao loi don le (chot chua cat) ma da ghi nguyen nhan / dung may")
+        b.di_flt = 0x20 | 0x80 | 0x200; b.hw_latch = True; b.fail["latch_stuck"] = True
+        must_trip(b, "HW_TRIP", 20, 1, 1)
+        b.di_flt = 0x200; b.step_ms(300)                       # chan nguyen nhan nha, chot con giu
+        w = b.rx["Fault"]["WarnBits"]
+        S.check((w & (1 << 8)) and (w & (1 << 14)) and not (w & ((1 << 13) | (1 << 15))), "WarnBits 0x%X: mong doi OV (bit 8) + DRV_B (bit 14)" % w)
+        b.di_flt = 0; b.fail["latch_stuck"] = False; b.hw_latch = False
+        b.cmd["Run"] = 0; b.step_ms(250); b.cmd["FaultReset"] = 1
+        r = b.run_until(lambda: b.state() == "STANDBY", 6000); b.cmd["FaultReset"] = 0; b.step_ms(250)
+        S.check(r is not None and int(b.fw.get("prot.hw_cause")) == 0 and not (b.rx["Fault"]["WarnBits"] & 0xE100), "xoa loi khong xoa nguyen nhan")
+        return "chot cat khi OV_FLT# + DRV_FLT_B# bao loi -> canh bao bit 8 + 14 giu toi khi xoa loi; chan bao loi don le khong dung may"
+
+    for title, fn in (("qua dong tuc thoi phan mem", sw_oc), ("qua tai AC 110 % / 10 s", overload), ("qua dong DC", dc_oc), ("chot bao ve cung + xoa", hw_trip), ("nguyen nhan chot cung tu chan bao loi", hw_cause),
                       ("qua ap bus / nua bus", bus_ov), ("thap ap bus khi chay", bus_uv), ("lech diem giua", np_imbal),
                       ("qua ap luoi 2 cap", grid_ov), ("thap ap luoi 2 cap", grid_uv), ("qua ap luoi tuc thoi", grid_ov_fast),
                       ("qua / thap tan", grid_f), ("tach dao: toc do doi tan", rocof), ("tach dao: nhay goc pha", vec_jump),

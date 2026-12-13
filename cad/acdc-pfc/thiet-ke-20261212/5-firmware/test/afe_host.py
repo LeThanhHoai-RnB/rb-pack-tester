@@ -151,7 +151,7 @@ class Bench:
         if pq is not None: self.fw.can_rx(gen_dbc.msg_id("PQCmd", self.addr), gen_dbc.encode("PQCmd", PSet=pq[0], QSet=pq[1]))
 
     def _din(self):
-        return (DI_EPO if self.epo_ok else 0) | (DI_K1 if self.aux[1] else 0) | (DI_K3 if self.aux[3] else 0) | (DI_K4 if self.aux[4] else 0)
+        return (DI_EPO if self.epo_ok else 0) | (DI_K1 if self.aux[1] else 0) | (DI_K3 if self.aux[3] else 0) | (DI_K4 if self.aux[4] else 0) | getattr(self, "di_flt", 0)
 
     def _contactors(self):
         for k, bit, fa, weld in ((1, DO_K1, "k1_aux", "k1_weld"), (3, DO_K3, "k3_aux", "k3_weld"), (4, DO_K4, "k4_aux", None)):

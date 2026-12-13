@@ -101,12 +101,23 @@ typedef enum {
 #define AFE_W_NVM_FAIL        (1u << 10)  /* ghi flash that bai */
 #define AFE_W_PQ_BUS_LIMIT    (1u << 11)  /* che do P/Q: lenh P bi bop vi ap bus cham cua so cho phep */
 #define AFE_W_PQ_CMD_LOST     (1u << 12)  /* mat ban tin PQCmd: lenh P, Q ve 0 */
+#define AFE_W_HW_TRIP_DRV_A   (1u << 13)  /* chot cung cat, luc do DRV_FLT_A# dang bao loi (driver pha A: DESAT / UVLO) */
+#define AFE_W_HW_TRIP_DRV_B   (1u << 14)
+#define AFE_W_HW_TRIP_DRV_C   (1u << 15)
+/* bit 7 / 8 (HW_TRIP_GUESS_OC / OV): dat khi chan OC_FLT# / OV_FLT# bao loi luc chot cat, HOAC khi ngat suy doan tu so do */
 
 /* ---- ngo vao so (tac vu cham) ---- */
 #define AFE_DI_EPO_OK   (1u << 0)   /* 1 = vong EPO kin */
 #define AFE_DI_K1_AUX   (1u << 1)   /* 1 = K1 dong */
 #define AFE_DI_K3_AUX   (1u << 2)
 #define AFE_DI_K4_AUX   (1u << 3)
+/* duong bao loi cua mach bao ve cung (bo C, them 13/12/2026). Lop HAL da dao muc: 1 = DANG BAO LOI. Chi de chan doan. */
+#define AFE_DI_OC_FLT   (1u << 4)   /* OC_FLT#  : bo so sanh qua dong +-190 A */
+#define AFE_DI_OV_FLT   (1u << 5)   /* OV_FLT#  : bo so sanh qua ap nua bus */
+#define AFE_DI_DRV_A    (1u << 6)   /* DRV_FLT_A# */
+#define AFE_DI_DRV_B    (1u << 7)
+#define AFE_DI_DRV_C    (1u << 8)
+#define AFE_DI_LATCHED  (1u << 9)   /* FAULT_LATCHED: chot da cat (du phong cho ngo FLT cua HRTIM) */
 
 /* ---- ngo ra so ---- */
 #define AFE_DO_K1       (1u << 0)   /* contactor AC chinh */

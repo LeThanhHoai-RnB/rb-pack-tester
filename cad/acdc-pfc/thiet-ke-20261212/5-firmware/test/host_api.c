@@ -49,7 +49,7 @@ static const ent_t tab[] = {
     EF(ctrl.pl_lp), EF(ctrl.pl_droop), EF(ctrl.vref_eff), EF(ctrl.id_lim_rect), EF(ctrl.id_lim_regen), EU(ctrl.sat_i), EU(ctrl.sat_v),
     EU(prot.grid_viol), EU(prot.grid_ok), EU(prot.pll_lock), EF(prot.vrms_avg), EF(prot.vrms_max), EF(prot.vrms_min), EF(prot.irms_max),
     EF(prot.unbal_pct), EF(prot.rocof), EF(prot.temp[0]), EF(prot.temp[1]), EF(prot.temp[2]), EF(prot.temp_max), EF(prot.derate),
-    EU(prot.warn), EU(prot.hw_guess), EF(prot.i_pk_hold),
+    EU(prot.warn), EU(prot.hw_guess), EU(prot.hw_cause), EF(prot.i_pk_hold),
     EU(seq.state), EU(seq.t_state), EU(seq.phase), EU(seq.dout), EU(seq.ready), EU(seq.state_at_fault), EU(seq.t_restart), EU(seq.join_live),
     EU(can.run_cmd), EU(can.mode), EF(can.vset), EF(can.p_lim_rect), EF(can.p_lim_regen), EU(can.rx_age_ms),
     EU(fault_fast), EU(fault_slow), EU(pwm_req), EU(pwm_on), EU(ai_enable), EU(grid_prot_on), EU(hw_trip_en),

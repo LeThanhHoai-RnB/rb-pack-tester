@@ -77,6 +77,7 @@ typedef struct {
     float derate;               /* 0.5..1 */
     uint32_t warn;              /* chi tac vu cham ghi */
     uint32_t hw_guess;          /* chi ngat ghi: suy doan nguyen nhan chot cung (AFE_W_HW_TRIP_GUESS_*) */
+    uint32_t hw_cause;          /* chi tac vu cham ghi: nguyen nhan doc tu chan bao loi luc chot cat (bit canh bao 7, 8, 13..15) */
 } afe_prot_t;
 
 /* ---- trinh tu ---- */

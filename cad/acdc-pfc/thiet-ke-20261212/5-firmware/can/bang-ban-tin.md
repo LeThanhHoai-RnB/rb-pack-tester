@@ -218,6 +218,9 @@ Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. 
 | 10 | NVM_FAIL |
 | 11 | PQ_BUS_LIMIT |
 | 12 | PQ_CMD_LOST |
+| 13 | HW_TRIP_DRV_A |
+| 14 | HW_TRIP_DRV_B |
+| 15 | HW_TRIP_DRV_C |
 
 ## Bảng tham số chỉnh được qua RB_ACDC_ParReq
 

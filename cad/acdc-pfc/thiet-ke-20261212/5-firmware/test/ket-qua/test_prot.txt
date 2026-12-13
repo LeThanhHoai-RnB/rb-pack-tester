@@ -2,6 +2,7 @@
   DAT        qua tai AC 110 % / 10 s                        90 A rms / 12 s: khong cat; 100 A rms: cat sau 10010 ms (nguong 93.5 A, 10000 ms)
   DAT        qua dong DC                                    60 A: khong cat; 70 A: cat sau 100 ms (nguong 65 A, 100 ms)
   DAT        chot bao ve cung + xoa                         chot cung: khoa xung trong 1 ms, doan nguyen nhan = qua dong; xoa loi co phat xung FLT_RST#, ve STANDBY
+  DAT        nguyen nhan chot cung tu chan bao loi          chot cat khi OV_FLT# + DRV_FLT_B# bao loi -> canh bao bit 8 + 14 giu toi khi xoa loi; chan bao loi don le khong dung may
   DAT        qua ap bus / nua bus                           bus 1180 V: khong cat; 1210 V: cat 1 ms. Nua bus 595 V: khong; 605 V: cat 1 ms
   DAT        thap ap bus khi chay                           bus 920 V: khong cat; 890 V: cat sau 10 ms (nguong 900 V, 10 ms)
   DAT        lech diem giua                                 lech diem giua 40 V: khong cat; 60 V: cat sau 100 ms
@@ -24,4 +25,4 @@
   DAT        tu kiem offset cam bien dong                   offset cam bien dong 40 A (124 buoc ADC): loi SELFTEST; 10 A: chap nhan, offset hoc duoc 2079.0 buoc (mong doi 2079.0)
   DAT        che do + gioi han cong suat + kep lenh         mac dinh 117 / 117 A; PLim 25 / 10 kW -> 59 / 23 A; chi chinh luu -> tra luoi 0.0 A; chi tra luoi -> chinh luu 0.0 A; VbusSet 1300 V kep ve 1120 V + canh bao
   DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2630 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
-== test_prot: 26 / 26 dat (3.5 s)
+== test_prot: 27 / 27 dat (3.6 s)

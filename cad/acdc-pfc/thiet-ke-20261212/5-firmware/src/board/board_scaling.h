@@ -2,12 +2,10 @@
  * KHONG phu thuoc vi dieu khien (dung duoc ca tren may tinh).
  * CHUA CHOT: do loi cua khuech dai cach ly (U17..U27) chua co ma linh kien -> gia dinh = 1.
  *
- * !!! PHAT HIEN CAN PHIEN THIET KE XEM LAI (mach do dong, U29/U31/U33/U35):
- *   Theo netlist: Hall 1:2000 -> R tai 10 Ohm (5 mV/A) -> 1k + 10k vao IN+, 10k tu VREF 1.65 V vao IN+, op-amp dem.
- *   Tinh ra: V_adc = 0.864 V + 2.381 mV/A  (tam 0.864 V, KHONG phai 1.65 V).
- *   Nhung nguong so sanh qua dong OC_REFP/OC_REFN = 2.124 V / 1.176 V chi khop +-190 A neu V_adc = 1.65 V + 2.5 mV/A.
- *   Voi mach hien tai, o dong 0 A dien ap 0.864 V < 1.176 V -> OC_FLT# se bao loi lien tuc.
- *   Firmware dung Y DINH THIET KE (1.65 V + 2.5 mV/A). Offset dong duoc tu chuan luc khoi dong nen chi do loi phu thuoc mach. */
+ * Mach do dong (U29/U31/U33/U35): Hall 1:2000 -> R tai 10 Ohm (5 mV/A) -> tang dich muc.
+ *   Phien thiet ke da sua 13/12/2026 (TOM-TAT.md muc 5n): dien tro dich muc 11 k noi +3V3A -> V_adc = 1.65 V + 2.5 mV/A,
+ *   khop nguong so sanh qua dong OC_REFP / OC_REFN = 2.124 V / 1.176 V (+-190 A). Truoc do la 0.864 V + 2.381 mV/A (sai).
+ *   Cac he so duoi day von da theo 1.65 V + 2.5 mV/A nen KHONG doi. Offset dong van duoc tu chuan luc khoi dong. */
 #ifndef BOARD_SCALING_H
 #define BOARD_SCALING_H
 
@@ -23,7 +21,7 @@
 
 #define BRD_HALL_RATIO      2000.0f
 #define BRD_HALL_BURDEN     10.0f
-#define BRD_I_STAGE_GAIN    0.5f                       /* y dinh thiet ke, xem canh bao tren */
+#define BRD_I_STAGE_GAIN    0.5f                       /* 10k / (10k + 10k) sau khi sua mach, xem ghi chu tren */
 #define BRD_I_V_PER_A       (BRD_HALL_BURDEN / BRD_HALL_RATIO * BRD_I_STAGE_GAIN)   /* 2.5 mV/A */
 
 /* don vi SI tren moi buoc ADC */

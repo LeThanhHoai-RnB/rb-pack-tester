@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **74 / 74 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 26, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **75 / 75 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -216,9 +216,9 @@ Tất cả nằm trong `src/hal_stm32g474/board_config.h`, **chưa chốt**:
 
 Phát hiện ở phần cứng khi đọc schematic (báo cho phiên thiết kế, firmware không sửa được):
 
-1. **Mạch đo dòng lệch với bộ so sánh quá dòng.** Theo netlist, tầng đo cho 0,864 V + 2,381 mV/A; ngưỡng bộ so sánh 2,124 V / 1,176 V lại giả định 1,65 V + 2,5 mV/A. Với trị số hiện tại, ở 0 A điện áp đã nằm dưới ngưỡng dưới → chốt quá dòng **luôn tác động**. Firmware đang dùng thang theo ý định thiết kế (1,65 V + 2,5 mV/A).
-2. Các đường OC_FLT#, OV_FLT#, DRV_FLT#, FAULT_LATCHED không về MCU → firmware chỉ biết "chốt cứng đã cắt" và phải đoán nguyên nhân.
-3. Nguồn 15 V / 24 V không được giám sát.
+1. **Mạch đo dòng lệch với bộ so sánh quá dòng.** Theo netlist, tầng đo cho 0,864 V + 2,381 mV/A; ngưỡng bộ so sánh 2,124 V / 1,176 V lại giả định 1,65 V + 2,5 mV/A. Với trị số hiện tại, ở 0 A điện áp đã nằm dưới ngưỡng dưới → chốt quá dòng **luôn tác động**. Firmware đang dùng thang theo ý định thiết kế (1,65 V + 2,5 mV/A). **→ Phiên thiết kế đã sửa 13/12/2026** (điện trở dịch mức 11 k nối +3V3A): nay là 1,65 V + 2,5 mV/A, đúng với hệ số firmware đang dùng nên mã không đổi; chưa đo trên bo.
+2. Các đường OC_FLT#, OV_FLT#, DRV_FLT#, FAULT_LATCHED không về MCU → firmware chỉ biết "chốt cứng đã cắt" và phải đoán nguyên nhân. **→ Đã nối 13/12/2026** về PD2–PD7. Firmware đọc 6 chân này mỗi 1 ms; khi chốt cứng cắt thì ghi nguyên nhân vào cảnh báo (bit 7 quá dòng, bit 8 quá áp nửa bus, bit 13/14/15 driver pha A/B/C), giữ tới khi xoá lỗi. Chỉ để chẩn đoán, không tự dừng máy. Xung báo lỗi ngắn hơn 1 ms có thể lọt, khi đó vẫn còn phần suy đoán cũ. Chưa kiểm cực tính và điện trở kéo trên bo.
+3. Nguồn 15 V / 24 V không được giám sát. Phiên thiết kế dự kiến đưa về PA2/PA3 ở lần sửa layout sau; firmware chưa đọc.
 4. Hệ số khuếch đại của khuếch đại cách ly đo áp chưa rõ (đang giả định 1).
 
 ## 9. Cách chạy lại
@@ -232,7 +232,7 @@ python build_host.py            biên dịch core → build/afe_host.dll
 python test_pwm_map.py          4 test ánh xạ PWM
 python test_can.py              6 test CAN + DBC
 python test_seq.py              19 test trình tự
-python test_prot.py             26 test bảo vệ
+python test_prot.py             27 test bảo vệ
 python test_nvm.py              11 test lưu tham số + hiệu chuẩn
 python test_pq.py               8 test lệnh P/Q (không có mạch lực)
 python run_pq.py                ứng dụng P/Q vòng kín với mạch lực (6 kịch bản, mỗi cái ~1 phút) → test/ket-qua/pq-*.md
@@ -412,3 +412,18 @@ Bus 1 076–1 122 V ở ba dòng đầu là do điện trở 0,5 Ω của nguồ
 - Đo tại điểm đo áp lưới của mô-đun (sau biến áp); công suất tại điểm đấu nối nhà máy lệch thêm phần tổn hao và điện kháng biến áp.
 
 **Phần giữ bus không đổi sau khi thêm mục 12 và 13:** chạy lại 13 kịch bản một mô-đun, 3 phép thử tách đảo (115 / 132 / 16 ms) và 18 kịch bản 4 mô-đun (AC độc lập + lõi chung 25 %): mọi con số trùng với trước khi sửa; khác biệt duy nhất là cảnh báo mới `NVM_DEFAULT` (0x200) vì mô hình không có bản lưu.
+
+## 14. Đối chiếu trình tự với contactor DC mới (K3, K4 = TE ECP150BHBADA, anh Hoài chọn 13/12/2026)
+
+Số liệu do phiên thiết kế đọc từ datasheet TE; phiên firmware chưa tự đọc datasheet. Không đổi mã.
+
+| Yêu cầu của contactor | Firmware hiện tại | Kết luận |
+|---|---|---|
+| Không đóng K3 và K4 cùng lúc (mỗi cuộn hút 50 W trong ~0,2 s) | K4 đóng trước; K3 chỉ đóng sau ít nhất 120 ms và khi áp hai phía lệch < 20 V | Cách nhau 120 ms, ngắn hơn 0,2 s: **hai xung hút có thể chồng nhau ~80 ms**. Muốn tách hẳn thì nâng `ss_dc_min_ms` từ 100 lên 250 ms (đề xuất, chưa đổi) |
+| Cấp điện cuộn dạng bậc, không PWM, giữ ≥ 0,2 s | Ngõ ra rơ-le là mức logic, không PWM | Đạt. Lệnh dừng đến trong 0,2 s đầu sẽ nhả cuộn sớm: chưa chặn |
+| Đóng ≤ 50 ms, nhả ≤ 20 ms | Lỗi lệch tiếp điểm phụ sau `aux_fb_ms`; khi dừng chờ thêm 20 ms sau khi tiếp điểm phụ nhả | Đạt: `aux_fb_ms` = 200 ms, gấp 4 lần thời gian đóng tối đa |
+| Cắt được 150 A ở 1 500 V (2 500 lần) | Dừng bình thường: hạ tải, khoá xung rồi mới mở (cắt gần 0 A). Lỗi: mở ngay dưới tải | Đạt; mỗi lần dừng do lỗi khi đang mang tải tiêu một lần trong 2 500 lần cắt |
+| Tiếp điểm phụ không phải loại gương | Firmware dùng tiếp điểm phụ để phát hiện dính tiếp điểm | **Giới hạn:** tiếp điểm chính dính mà tiếp điểm phụ vẫn nhả thì firmware không biết. Bù lại bằng so áp `Vout` với bus sau khi mở (chưa viết) |
+
+Nếu K5 (nạp) cũng đổi sang ECP150B thì hiện K4 và K5 được đóng **cùng một mili-giây** ở bước nạp mềm DC, phải tách ra. Nếu K6 (xả) thành loại thường mở thì logic xả phải đảo và mất tính "mất điện là tự xả". Hai mục này chờ anh Hoài quyết, chưa sửa.
+

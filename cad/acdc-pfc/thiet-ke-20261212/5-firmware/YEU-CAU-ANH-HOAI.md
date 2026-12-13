@@ -50,5 +50,5 @@ Chỉ đạo tiếp theo: "làm cà hai theo tuần tự" (lưu tham số + hi�
    - Chạy độc lập tạo lưới và nguồn cho motor: cần phiên thiết kế cho biết phần cứng có định hỗ trợ không (bộ lọc đầu ra, dây trung tính, nguồn phụ khi không có lưới).
 7. **Tiêu chuẩn lưới (yêu cầu 4):** vượt qua sụt áp đòi nguồn phụ 15 V / 24 V và cuộn hút contactor giữ được khi lưới sụt sâu trong vài trăm ms; cần biết nguồn phụ lấy từ đâu.
 8. **Lưu tham số:** dùng flash trong của STM32G474, không cần thêm linh kiện. Nếu muốn nhật ký sự cố dài hạn thì cần thêm bộ nhớ ngoài (chưa yêu cầu).
-9. **Lỗi phần cứng đã báo trước đó, chưa xử lý:** thang đo dòng không khớp ngưỡng so sánh quá dòng, đường báo lỗi chưa nối về chip, nguồn 15 / 24 V chưa giám sát, hệ số khuếch đại bộ cách ly chưa ghi.
+9. **Lỗi phần cứng đã báo trước đó, chưa xử lý:** thang đo dòng không khớp ngưỡng so sánh quá dòng, đường báo lỗi chưa nối về chip, nguồn 15 / 24 V chưa giám sát, hệ số khuếch đại bộ cách ly chưa ghi. **Cập nhật cuối ngày 13/12/2026:** phiên thiết kế đã sửa thang đo dòng và nối 6 đường báo lỗi về chip (PD2–PD7), firmware đã đọc; còn lại giám sát nguồn 15 / 24 V.
 10. **Chân đã thống nhất:** VDCN PE10 (ADC5 kênh 14), VOUT PE11 (kênh 15), NTC1 PE12 (kênh 16), NTC2 PE8 (kênh 6), NTC3 PE9 (ADC3 kênh 2), đo tốc độ quạt PB5, cổng gỡ lỗi PC10 / PC11.

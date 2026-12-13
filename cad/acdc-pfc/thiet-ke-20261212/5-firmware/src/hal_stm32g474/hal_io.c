@@ -37,6 +37,7 @@ void hal_io_init(void)
     /* ngo vao */
     pin_mode(BRD_PORT_IN, BRD_PIN_EPO_OK, 0u); pin_mode(BRD_PORT_IN, BRD_PIN_K1_AUX, 0u);
     pin_mode(BRD_PORT_IN, BRD_PIN_K3_AUX, 0u); pin_mode(BRD_PORT_IN, BRD_PIN_K4_AUX, 0u);
+    { uint32_t i; for (i = BRD_PIN_OC_FLT_N; i <= BRD_PIN_FAULT_LATCHED; i++) pin_mode(BRD_PORT_FLT, i, 0u); }   /* PD2..PD7: vao */
     for (i = 0; i < 4u; i++) { pin_mode(BRD_PORT_ADDR, BRD_PIN_ADDR0 + i, 0u); pin_pull(BRD_PORT_ADDR, BRD_PIN_ADDR0 + i, 1u); }
 
     /* HRTIM: 12 ngo ra + FLT1 [TAM] */
@@ -82,6 +83,13 @@ uint32_t hal_io_read(void)
     if (idr & (1u << BRD_PIN_K1_AUX)) d |= AFE_DI_K1_AUX;
     if (idr & (1u << BRD_PIN_K3_AUX)) d |= AFE_DI_K3_AUX;
     if (idr & (1u << BRD_PIN_K4_AUX)) d |= AFE_DI_K4_AUX;
+    idr = BRD_PORT_FLT->IDR;                                          /* muc thap = loi -> dao thanh 1 = dang bao loi */
+    if (!(idr & (1u << BRD_PIN_OC_FLT_N)))    d |= AFE_DI_OC_FLT;
+    if (!(idr & (1u << BRD_PIN_OV_FLT_N)))    d |= AFE_DI_OV_FLT;
+    if (!(idr & (1u << BRD_PIN_DRV_FLT_A_N))) d |= AFE_DI_DRV_A;
+    if (!(idr & (1u << BRD_PIN_DRV_FLT_B_N))) d |= AFE_DI_DRV_B;
+    if (!(idr & (1u << BRD_PIN_DRV_FLT_C_N))) d |= AFE_DI_DRV_C;
+    if (idr & (1u << BRD_PIN_FAULT_LATCHED))  d |= AFE_DI_LATCHED;
     return d;
 }
 

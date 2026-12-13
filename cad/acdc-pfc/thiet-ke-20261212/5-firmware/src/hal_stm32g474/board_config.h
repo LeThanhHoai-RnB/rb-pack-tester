@@ -89,6 +89,15 @@
 #define BRD_PIN_K1_AUX          3u      /* cao = dong (chia ap 24 V -> 3.1 V) */
 #define BRD_PIN_K3_AUX          4u
 #define BRD_PIN_K4_AUX          5u
+/* duong bao loi ve MCU (bo C sua 13/12/2026, so-do-chan-mcu.csv): cong D, muc THAP = loi (rieng FAULT_LATCHED: CAO = da cat).
+ * Chua kiem tren bo: co can keo len trong chip hay mach ngoai da co. */
+#define BRD_PORT_FLT            GPIOD
+#define BRD_PIN_OC_FLT_N        2u
+#define BRD_PIN_OV_FLT_N        3u
+#define BRD_PIN_DRV_FLT_A_N     4u
+#define BRD_PIN_DRV_FLT_B_N     5u
+#define BRD_PIN_DRV_FLT_C_N     6u
+#define BRD_PIN_FAULT_LATCHED   7u
 #define BRD_PORT_ADDR           GPIOC
 #define BRD_PIN_ADDR0           0u      /* DIP noi GND khi ON, keo len trong MCU -> doc dao */
 /* ADDR1..3 = PC1..PC3 */

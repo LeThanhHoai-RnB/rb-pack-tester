@@ -28,7 +28,7 @@ void afe_prot_init(afe_app_t *a)
     s->vrms_avg = s->vrms_max = s->vrms_min = s->irms_max = 0.0f;
     s->unbal_pct = 0.0f; s->rocof = 0.0f;
     s->temp[0] = s->temp[1] = s->temp[2] = 25.0f; s->temp_max = 25.0f;
-    s->derate = 1.0f; s->warn = 0u; s->hw_guess = 0u;
+    s->derate = 1.0f; s->warn = 0u; s->hw_guess = 0u; s->hw_cause = 0u;
 }
 
 /* dem so mau lien tiep; tra 1 khi du n */
@@ -206,6 +206,15 @@ void afe_prot_slow(afe_app_t *a, const afe_slow_in_t *in)
         if (tmr(&s->t_fan, p->fan_rpm_min > 0.0f && a->fan_duty >= p->fan_duty_min && a->fan_duty > 0.0f && in->fan_rpm < p->fan_rpm_min,
                 p->fan_fail_ms))
             flt |= AFE_FBIT(AFE_F_FAN);
+    }
+
+    /* ---- nguyen nhan chot cung: doc chan bao loi moi 1 ms khi chot dang cat (xung ngan hon 1 ms co the lot: con hw_guess du phong) ---- */
+    if (a->hw_trip_en && (a->hw_trip_now || (in->din & AFE_DI_LATCHED))) {
+        if (in->din & AFE_DI_OC_FLT) s->hw_cause |= AFE_W_HW_TRIP_GUESS_OC;
+        if (in->din & AFE_DI_OV_FLT) s->hw_cause |= AFE_W_HW_TRIP_GUESS_OV;
+        if (in->din & AFE_DI_DRV_A)  s->hw_cause |= AFE_W_HW_TRIP_DRV_A;
+        if (in->din & AFE_DI_DRV_B)  s->hw_cause |= AFE_W_HW_TRIP_DRV_B;
+        if (in->din & AFE_DI_DRV_C)  s->hw_cause |= AFE_W_HW_TRIP_DRV_C;
     }
 
     /* ---- EPO, tiep diem phu ---- */

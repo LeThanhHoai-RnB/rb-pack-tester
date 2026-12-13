@@ -119,7 +119,7 @@ uint32_t afe_can_tx(afe_app_t *a, afe_can_frame_t *out, uint32_t max)
     const afe_seq_t *s = &a->seq;
     const uint32_t n = a->addr;
     const uint32_t faults = afe_app_faults(a);
-    const uint32_t warn = pr->warn | pr->hw_guess;
+    const uint32_t warn = pr->warn | pr->hw_guess | pr->hw_cause;
     const float vdc = a->m.v1 + a->m.v2;
     uint32_t k = 0u, t;
     uint8_t *d;

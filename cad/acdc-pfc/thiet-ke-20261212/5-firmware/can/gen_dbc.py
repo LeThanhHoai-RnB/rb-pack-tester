@@ -22,7 +22,7 @@ FAULT_VI = {1: "Mat EPO_OK", 2: "Chot cung cat (qua dong +-190 A / qua ap 620 V 
             31: "Qua ap luoi tuc thoi"}
 WARNS = {0: "TEMP_DERATE", 1: "GRID_NOT_OK", 2: "START_INHIBIT", 3: "LOAD_SLEW", 4: "CMD_RANGE", 5: "RESTART_WAIT",
          6: "I_LIMIT", 7: "HW_TRIP_GUESS_OC", 8: "HW_TRIP_GUESS_OV", 9: "NVM_DEFAULT", 10: "NVM_FAIL", 11: "PQ_BUS_LIMIT",
-         12: "PQ_CMD_LOST"}
+         12: "PQ_CMD_LOST", 13: "HW_TRIP_DRV_A", 14: "HW_TRIP_DRV_B", 15: "HW_TRIP_DRV_C"}
 PAR_OPS = {1: "READ", 2: "WRITE", 3: "SAVE", 4: "DEFAULTS", 5: "UNLOCK", 6: "READ_IDX", 7: "INFO"}
 PAR_RES = {0: "OK", 1: "E_ID", 2: "E_RANGE", 3: "E_BUSY", 4: "E_LOCKED", 5: "E_FAIL", 6: "E_OP"}
 PAR_UNLOCK_KEY = 0x52424346
