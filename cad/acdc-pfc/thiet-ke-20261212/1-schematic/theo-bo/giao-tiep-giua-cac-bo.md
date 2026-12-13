@@ -8,16 +8,16 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | AC_A | KHUNG |
-| 2 | AC_B | KHUNG |
-| 3 | AC_C | KHUNG |
+| 1 | PHA_SW | G-A, KHUNG |
+| 2 | PHB_SW | G-B, KHUNG |
+| 3 | PHC_SW | G-C, KHUNG |
 
-**X2 — Coc DC ra K3, K4 (M6) va OUT_P (M5)** (Coc dong M6/M5 han len PCB)
+**X2 — Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)** (Coc dong M6/M5 han len PCB)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCF_P | KHUNG |
-| 2 | DCF_N | KHUNG |
+| 1 | DCP | G-A, G-B, G-C, KHUNG |
+| 2 | DCN | G-A, G-B, G-C, KHUNG |
 | 3 | OUT_P | KHUNG |
 
 **X3 — Dau day dien tro xa (gan khung)** (Dau day 2 cuc cao ap, buoc >= 12.5 mm)
@@ -27,19 +27,19 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | DCP | G-A, G-B, G-C, KHUNG |
 | 2 | DIS_R | KHUNG |
 
-**X4 — Dau day dien tro nap DC (gan khung)** (Dau day 2 cuc cao ap)
+**X4 — Dau day mach nap DC: tu sau cam bien dong (DCF_P) va ra dien tro nap** (Dau day 2 cuc cao ap)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | PRE_DC | KHUNG |
-| 2 | OUT_P | KHUNG |
+| 1 | DCF_P | KHUNG |
+| 2 | PRE_DC | KHUNG |
 
 **X5 — Cuon K5 (tu bo C)** (Header 2 chan co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
 | 1 | +24V_SAFE | P2, C, KHUNG |
-| 2 | COIL_K5 | C |
+| 2 | COIL_K5 | C, KHUNG |
 
 **X6 — Cuon K6 (tu bo C)** (Header 2 chan co khoa)
 
@@ -63,7 +63,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1A | G-A |
 | 2 | E1A | G-A |
 | 3 | G2A | G-A |
-| 4 | PHA_SW | G-A |
+| 4 | PHA_SW | G-A, KHUNG |
 | 5 | G3A | G-A |
 | 6 | E3A | G-A |
 | 7 | G4A | G-A |
@@ -77,7 +77,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1B | G-B |
 | 2 | E1B | G-B |
 | 3 | G2B | G-B |
-| 4 | PHB_SW | G-B |
+| 4 | PHB_SW | G-B, KHUNG |
 | 5 | G3B | G-B |
 | 6 | E3B | G-B |
 | 7 | G4B | G-B |
@@ -91,7 +91,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1C | G-C |
 | 2 | E1C | G-C |
 | 3 | G2C | G-C |
-| 4 | PHC_SW | G-C |
+| 4 | PHC_SW | G-C, KHUNG |
 | 5 | G3C | G-C |
 | 6 | E3C | G-C |
 | 7 | G4C | G-C |
@@ -145,13 +145,13 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | +24V_SAFE | P1, C, KHUNG |
 | 2 | COIL_K2 | C |
 
-**X17 — Lay mau ap luoi sang bo S** (Giac cao ap 3 cuc, buoc >= 6.3 mm)
+**X17 — Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo)** (Giac cao ap 3 cuc, buoc >= 6.3 mm)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | FVG_A | KHUNG |
-| 2 | FVG_B | KHUNG |
-| 3 | FVG_C | KHUNG |
+| 1 | S_VG_A | S |
+| 2 | S_VG_B | S |
+| 3 | S_VG_C | S |
 
 ## Bo S - do ap cach ly
 
@@ -159,9 +159,9 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | S_VG_A | KHUNG |
-| 2 | S_VG_B | KHUNG |
-| 3 | S_VG_C | KHUNG |
+| 1 | S_VG_A | P2 |
+| 2 | S_VG_B | P2 |
+| 3 | S_VG_C | P2 |
 
 **X19 — Ap bus tu bo P1** (Giac cao ap 3 cuc, buoc >= 12.5 mm)
 
@@ -208,7 +208,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1A | P1 |
 | 2 | E1A | P1 |
 | 3 | G2A | P1 |
-| 4 | PHA_SW | P1 |
+| 4 | PHA_SW | P1, KHUNG |
 | 5 | G3A | P1 |
 | 6 | E3A | P1 |
 | 7 | G4A | P1 |
@@ -219,7 +219,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-B, G-C, C |
+| 1 | +24V_DRV | G-B, G-C, C |
 | 2 | GND | S, G-B, G-C, C |
 | 3 | +3V3 | G-B, G-C, C |
 | 4 | GND | S, G-B, G-C, C |
@@ -241,7 +241,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1B | P1 |
 | 2 | E1B | P1 |
 | 3 | G2B | P1 |
-| 4 | PHB_SW | P1 |
+| 4 | PHB_SW | P1, KHUNG |
 | 5 | G3B | P1 |
 | 6 | E3B | P1 |
 | 7 | G4B | P1 |
@@ -252,7 +252,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-A, G-C, C |
+| 1 | +24V_DRV | G-A, G-C, C |
 | 2 | GND | S, G-A, G-C, C |
 | 3 | +3V3 | G-A, G-C, C |
 | 4 | GND | S, G-A, G-C, C |
@@ -274,7 +274,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | G1C | P1 |
 | 2 | E1C | P1 |
 | 3 | G2C | P1 |
-| 4 | PHC_SW | P1 |
+| 4 | PHC_SW | P1, KHUNG |
 | 5 | G3C | P1 |
 | 6 | E3C | P1 |
 | 7 | G4C | P1 |
@@ -285,7 +285,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-A, G-B, C |
+| 1 | +24V_DRV | G-A, G-B, C |
 | 2 | GND | S, G-A, G-B, C |
 | 3 | +3V3 | G-A, G-B, C |
 | 4 | GND | S, G-A, G-B, C |
@@ -382,7 +382,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-A, G-B, G-C |
+| 1 | +24V_DRV | G-A, G-B, G-C |
 | 2 | GND | S, G-A, G-B, G-C |
 | 3 | +3V3 | G-A, G-B, G-C |
 | 4 | GND | S, G-A, G-B, G-C |
@@ -399,7 +399,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-A, G-B, G-C |
+| 1 | +24V_DRV | G-A, G-B, G-C |
 | 2 | GND | S, G-A, G-B, G-C |
 | 3 | +3V3 | G-A, G-B, G-C |
 | 4 | GND | S, G-A, G-B, G-C |
@@ -416,7 +416,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_DRV | G-A, G-B, G-C |
+| 1 | +24V_DRV | G-A, G-B, G-C |
 | 2 | GND | S, G-A, G-B, G-C |
 | 3 | +3V3 | G-A, G-B, G-C |
 | 4 | GND | S, G-A, G-B, G-C |
@@ -433,33 +433,33 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_H | P1 |
-| 2 | IHALL_A | P1 |
-| 3 | -15V_H | P1 |
+| 1 | +15V_H | KHUNG |
+| 2 | IHALL_A | KHUNG |
+| 3 | -15V_H | KHUNG |
 
 **X33 — Cam bien Hall B** (Giac 3 chan co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_H | P1 |
-| 2 | IHALL_B | P1 |
-| 3 | -15V_H | P1 |
+| 1 | +15V_H | KHUNG |
+| 2 | IHALL_B | KHUNG |
+| 3 | -15V_H | KHUNG |
 
 **X34 — Cam bien Hall C** (Giac 3 chan co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_H | P1 |
-| 2 | IHALL_C | P1 |
-| 3 | -15V_H | P1 |
+| 1 | +15V_H | KHUNG |
+| 2 | IHALL_C | KHUNG |
+| 3 | -15V_H | KHUNG |
 
 **X35 — Cam bien Hall DC** (Giac 3 chan co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +15V_H | P1 |
-| 2 | IHALL_DC | P1 |
-| 3 | -15V_H | P1 |
+| 1 | +15V_H | KHUNG |
+| 2 | IHALL_DC | KHUNG |
+| 3 | -15V_H | KHUNG |
 
 **X36 — 3 NTC tan nhiet** (Giac 6 chan co khoa)
 
@@ -482,7 +482,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 4 | COIL_K2 | P2 |
 | 5 | COIL_K3 | KHUNG |
 | 6 | COIL_K4 | KHUNG |
-| 7 | COIL_K5 | P1 |
+| 7 | COIL_K5 | P1, KHUNG |
 | 8 | COIL_K6 | P1 |
 
 **X38 — Tiep diem phu K1, K3, K4** (Giac 4 chan co khoa)

@@ -1,0 +1,36 @@
+﻿Tin hieu (schematic bo C),Chan MCU,Chuc nang ngoai vi,Nguon,Trang thai
+HRTIM_1A / 3A,PA8 / PA9,HRTIM1 CHA1 / CHA2 (AF13),firmware board_config.h,khop datasheet DS12288 Rev 6
+HRTIM_2A / 4A,PA10 / PA11,HRTIM1 CHB1 / CHB2 (AF13),firmware,khop
+HRTIM_1B / 3B,PB12 / PB13,HRTIM1 CHC1 / CHC2 (AF13),firmware,khop
+HRTIM_2B / 4B,PB14 / PB15,HRTIM1 CHD1 / CHD2 (AF13),firmware,khop
+HRTIM_1C / 3C,PC8 / PC9,HRTIM1 CHE1 / CHE2 (AF3),firmware,khop
+HRTIM_2C / 4C,PC6 / PC7,HRTIM1 CHF1 / CHF2 (AF13),firmware,khop
+HRTIM_FLT,PA12,HRTIM1 FLT1 (AF13),firmware,khop
+ADC_IA / ADC_VGA,PA0 / PA1,ADC1 IN1 / IN2,firmware,khop
+ADC_IB / ADC_VGB,PA6 / PA7,ADC2 IN3 / IN4,firmware,khop
+ADC_IC / ADC_VGC,PB0 / PB1,ADC3 IN12 / IN1,firmware,khop
+ADC_VDCP / ADC_IDC,PE14 / PE15,ADC4 IN1 / IN2,firmware,khop
+ADC_VDCN,PE10,firmware ghi ADC5 kenh 8,firmware,FIRMWARE SAI - datasheet: PE10 = ADC345_IN14 -> kenh 14
+ADC_VOUT,PE11,firmware ghi ADC5 kenh 9,firmware,FIRMWARE SAI - datasheet: PE11 = ADC345_IN15 -> kenh 15
+ADC_T1,PE12,firmware ghi ADC5 kenh 10,firmware,FIRMWARE SAI - datasheet: PE12 = ADC345_IN16 -> kenh 16
+ADC_T2,PE8,firmware ghi ADC5 kenh 6,firmware,khop
+ADC_T3,PE9,firmware ghi ADC5 kenh 7,firmware,FIRMWARE SAI - datasheet: PE9 = ADC3_IN2 (khong co tren ADC5) -> doc NTC3 bang ADC3 kenh 2
+K1_CMD .. K6_CMD,PD8 .. PD13,GPIO ra,firmware,khop (luu y: PD10-PD13 cung la kenh 7-10 cua ADC3/4/5)
+FLT_RST# / DRV_RST#,PD14 / PD15,GPIO ra,firmware,khop
+LED_RUN / LED_FLT,PE0 / PE1,GPIO ra,firmware,khop
+EPO_OK,PE2,GPIO vao,firmware,khop
+K1_AUX / K3_AUX / K4_AUX,PE3 / PE4 / PE5,GPIO vao,firmware,khop
+ADDR0 .. ADDR3,PC0 .. PC3,GPIO vao keo len,firmware,khop
+FAN_PWM,PB4,TIM3 CH1 (AF2),firmware hal_io.c,khop
+FAN_TACH,PB5 (de xuat; datasheet co TIM3_CH2),TIM3 CH2 bat xung,DE XUAT - firmware chua gan chan,cho phien firmware xac nhan
+CAN_RX / CAN_TX,PD0 / PD1,FDCAN1 (AF9),firmware,khop
+UART_TX / UART_RX,PC10 / PC11 (de xuat; datasheet co USART3_TX / RX),USART3,DE XUAT - firmware chua dung UART,cho phien firmware xac nhan
+SWDIO / SWCLK / SWO,PA13 / PA14 / PB3,SWD,co dinh theo chip,khop
+NRST,PG10,reset,co dinh theo chip,khop
+OSC_IN / OSC_OUT,PF0 / PF1,thach anh,co dinh theo chip,khop
+VBAT,chan 6,nguon RTC/backup,datasheet,da them vao schematic 13/12 - noi +3V3
+OC_FLT# / OV_FLT#,PD2 / PD3,GPIO vao (muc thap = loi),them 13/12 theo de nghi phien firmware,firmware chua doc
+DRV_FLT_A# / B# / C#,PD4 / PD5 / PD6,GPIO vao (muc thap = loi),them 13/12,firmware chua doc
+FAULT_LATCHED,PD7,GPIO vao (cao = chot da cat),them 13/12,firmware chua doc
+MON_24V,PA2,ADC1_IN3 (chia ap 100k/10k + 100 nF: 24 V -> 2.18 V),schematic 13/12,MOI - firmware chua doc; kenh doc tu datasheet
+MON_DRV,PA3,ADC1_IN4 (chia ap 100k/10k + 100 nF: nhanh 24 V driver sau cau chi -> 2.18 V),schematic 13/12 (doi ten tu MON_15V khi nguon cong chuyen sang 24 V),MOI - firmware chua doc; kenh ADC nen kiem lai

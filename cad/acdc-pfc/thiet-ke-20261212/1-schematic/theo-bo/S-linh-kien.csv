@@ -5,10 +5,18 @@ C95,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
 C97,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
 C99,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
 C101,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve
-PS13,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
-PS14,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
-PS15,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
-PS16,DC/DC cach ly 1W 5V,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+C103,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C104,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C105,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C106,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C107,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C108,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C109,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+C110,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do luong va bao ve
+PS13,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS14,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS15,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
+PS16,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do luong va bao ve
 R85,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
 R86,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
 R87,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
@@ -45,12 +53,16 @@ R142,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con n
 R143,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
 R144,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve
 R145,3k3 0.1%,R 3k3 0.1% 25 ppm,,3 - Do luong va bao ve
-U17,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
-U19,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
-U21,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
-U23,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
-U25,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
-U27,KD cach ly tang cuong,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U17,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U19,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U21,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U23,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U25,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U27,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve
+U29,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do luong va bao ve
+U30,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do luong va bao ve
+U31,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do luong va bao ve
+U32,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do luong va bao ve
 X18,Ap luoi tu bo P2,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo
 X19,Ap bus tu bo P1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
 X20,Ap cong DC (sau K3/K4),"Giac cao ap 2 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo

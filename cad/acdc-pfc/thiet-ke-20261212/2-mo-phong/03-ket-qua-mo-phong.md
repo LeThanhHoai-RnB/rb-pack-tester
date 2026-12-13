@@ -45,7 +45,7 @@ Biến áp 63 kVA được mô hình bằng điện cảm rò nối tiếp phía
 | uk 6 % + lưới thấp 342 V + méo sẵn | 1,41 % | 0,70 % | 3,0 % | 0,9988 | 1084–1122 V | **182 A** |
 | uk 8 % (640 µH, thử biên) | 0,43 % | 0,41 % | 2,3 % | 0,9997 | đến 1123 V | 169 A |
 
-Kết luận: sau khi sửa, thiết kế ổn định với biến áp uk 4–8 %, chất lượng dòng còn tốt hơn trước; **có thể bỏ cuộn L2 50 µH** khi có biến áp (chưa bỏ trong schematic, chờ số thật của biến áp). Việc sửa cũng cải thiện trường hợp không có biến áp.
+Kết luận: sau khi sửa, thiết kế ổn định với biến áp uk 4–8 %, chất lượng dòng còn tốt hơn trước; **có thể bỏ cuộn L2 50 µH** khi có biến áp (đã bỏ trong schematic từ 13/12/2026; điện cảm rò của biến áp thay vai trò L2). Việc sửa cũng cải thiện trường hợp không có biến áp.
 
 Điểm còn sát: đỉnh dòng 182 A khi đảo chiều tức thời +50 → −50 kW lúc lưới thấp, chỉ cách ngưỡng cắt cứng 190 A có 8 A và cách mức bão hòa yêu cầu của L1 (200 A) 18 A. Đảo chiều tức thời 100 kW là trường hợp khắc nghiệt hơn thực tế (tầng DC/DC đổi chiều có dốc). **Anh Hoài chốt 12/12/2026: giới hạn dốc công suất**, không đổi phần cứng. Thử trên trường hợp xấu nhất (uk 6 % + lưới thấp + méo sẵn, đảo +50 → −50 kW):
 
@@ -94,7 +94,7 @@ Bảng số đầy đủ (kể cả dòng trung bình/hiệu dụng qua từng v
 | Vòng dòng | — | Kp 1,54 Ω, Ki 677 Ω/s, giới hạn 135 A | |
 | Lọc tín hiệu bù áp lưới | ~1,5 kHz | **~260 Hz** | Chống dao động khi có biến áp; giảm THD lúc lưới méo |
 | Điện áp dùng để đổi công suất → dòng đặt | áp lưới tức thời | **áp lưới lọc 20 ms** | Bỏ vòng hồi tiếp dương gây dao động 550 Hz ở chế độ nạp với biến áp uk 6 % |
-| L1 / L2 / Cf / Rd / fsw | 300 µH / 50 µH / 20 µF / 0,5 Ω / 16 kHz | giữ nguyên | Đạt chỉ tiêu, cộng hưởng 5,4 kHz được dập tốt |
+| L1 / L2 / Cf / Rd / fsw | 300 µH / 50 µH / 20 µF / 0,5 Ω / 16 kHz | bỏ cuộn 50 µH từ 13/12/2026 (điện cảm rò biến áp 320–640 µH thay thế) | Số 5,4 kHz là của bộ lọc cũ; với biến áp, cộng hưởng khoảng 2,5–2,9 kHz. Rd đã mô phỏng lại 13/12 (0,5 Ω và 1 Ω đều ổn định, giữ 0,5 Ω — bảng cuối file) |
 | Tụ bus | 2 × 3000 µF | giữ nguyên về điện dung | Nhưng dòng gợn 47 A rms mỗi nửa (~7,9 A mỗi tụ) là **điểm phải xem lại khi chọn tụ** |
 
 Các giá trị 22 Ω và ±190 A đã được cập nhật vào schematic (ERC lại: 0 lỗi).
@@ -144,3 +144,64 @@ Dùng Python đi kèm KiCad (`%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe`
 ## 7. Chưa mô phỏng
 
 Ngắn mạch và phối hợp cầu chì; sụt áp/mất pha lưới và chống tách đảo; vọt áp lúc cắt do điện cảm ký sinh; nhiệt; EMI; nhiều mô-đun chạy song song (dòng vòng); khởi động khi bus DC chung đã có điện.
+
+## Bổ sung 13/12/2026: điện trở dập Rd 0,5 Ω so với 1 Ω (sau khi bỏ cuộn 50 µH)
+
+Lý do chạy: Rd = 0,5 Ω được tính theo cộng hưởng 5,4 kHz của bộ lọc cũ; với biến áp, cộng hưởng xuống khoảng 2,5–2,9 kHz và cùng công thức cho khoảng 1 Ω. Chạy mô hình vòng kín (`sim_afe.py bien-ap-6-bo-L2 Lg=… Rd=…`), không có cuộn L2, ba mức điện cảm rò.
+
+| Điện cảm rò (uk) | Rd | THD 50 kW | THD 12,5 kW | Đỉnh dòng quá độ | Tổn hao Rd (3 pha) |
+|---|---|---|---|---|---|
+| 320 µH (4 %) | 0,5 Ω | 0,66 % | 3,47 % | 161 A | 11 W |
+| 320 µH (4 %) | 1,0 Ω | 0,65 % | 3,43 % | 161 A | 22 W |
+| 480 µH (6 %) | 0,5 Ω | 0,56 % | 2,91 % | 167 A | 11 W |
+| 480 µH (6 %) | 1,0 Ω | 0,50 % | 3,37 % | 167 A | 22 W |
+| 640 µH (8 %) | 0,5 Ω | 0,51 % | 3,10 % | 173 A | 11 W |
+| 640 µH (8 %) | 1,0 Ω | 0,47 % | 3,22 % | 171 A | 22 W |
+
+Kết luận: cả hai trị số đều ổn định ở cả ba mức; chênh lệch về méo và đỉnh dòng nằm trong sai số của mô hình, còn tổn hao tăng gấp đôi với 1 Ω. **Giữ Rd = 0,5 Ω.** Footprint điện trở trên bo lọc chịu được cả hai trị số, nên có thể đổi khi đo thật.
+
+Chưa mô phỏng: (1) biến áp lõi chung cấp 4 mô-đun cùng lúc — mô hình hiện chỉ có một mô-đun; (2) mô hình không có khâu dập chủ động riêng nên không có phép thử "tắt dập chủ động"; (3) dung sai tụ lọc và điện cảm L1 theo dòng.
+
+Ghi chú về năng lượng điện trở nạp AC: con số 112 J mỗi điện trở là từ ngspice (nguồn chỉnh lưu ba pha, có dòng qua tụ lọc AC). Phép tính tay "năng lượng tụ bus 224 J chia 3 ≈ 75 J" bỏ qua hai thành phần đó nên thấp hơn; dùng số ngspice để chọn điện trở.
+
+## Bổ sung 13/12/2026: mô phỏng vòng kín ở bus 880 V
+
+Anh Hoài chốt bus 880 V ngày 13/12. Chạy lại `sim_afe.py` với `Vdc_ref=880`, không có cuộn L2, các thông số điều khiển giữ nguyên (chưa chỉnh lại cho bus mới). File kết quả: `ket-qua/bus880-*.json`.
+
+| Trường hợp | THD 50 kW chỉnh lưu / trả lưới | THD 12,5 kW | Gợn điểm giữa | Tổn hao ở 50 kW | Bus cao nhất cả lần chạy | Đỉnh dòng quá độ |
+|---|---|---|---|---|---|---|
+| Lưới 400 V, uk 6 % | 0,41 % / 0,45 % | 2,45 % | 6,7–7,2 V | 2,17 % (bus 1100 V: 2,41 %) | 914 V | 153 A |
+| Lưới 440 V (+10 %), uk 6 % | 0,49 % / 0,51 % | 3,11 % | 6,7–7,1 V | 1,93 % | 917 V | 138 A |
+| Lưới 400 V, uk 4 % | 0,47 % / 0,52 % | 2,91 % | 6,7–7,2 V | 2,17 % | 908 V | 151 A |
+| Lưới 400 V, uk 8 % | 0,44 % / 0,42 % | 2,25 % | 6,7–7,2 V | 2,18 % | **921 V** | 156 A |
+| Lưới 342 V + méo, uk 6 %, có giới hạn dốc 10 MW/s | 1,43 % / 0,62 % | 2,76 % | 6,9–7,4 V | 2,66 % | 886 V | 125 A |
+
+Nhận xét:
+- Ổn định ở mọi trường hợp, kể cả lưới +10 % (tỉ số điều chế cao nhất). Méo dòng và tổn hao tốt hơn bus 1100 V; tổn hao đóng cắt giảm khoảng 20 % (579 → 465 W).
+- Gợn điểm giữa tăng nhẹ (6,0 → 6,7–7,2 V) như dự đoán; nửa bus cao nhất ở xác lập 442 V.
+- **Vọt áp khi đảo chiều tải đột ngột (không giới hạn dốc) lên 908–921 V**, tức chạm mép trên dải 840–920 V ở trường hợp uk 8 %. Vẫn dưới ngưỡng quá áp phần mềm 950 V và ngưỡng cứng 977 V. Có giới hạn dốc 10 MW/s (yêu cầu 10b) thì chỉ 886 V.
+- Chưa có số bus thấp nhất trong quá độ (kết quả chỉ in giá trị nhỏ nhất của cả lần chạy, là lúc khởi động); cần cho dự phòng điện áp của tầng DC/DC.
+- Chưa mô phỏng: 4 mô-đun chung bus có chia tải; vọt áp khi tầng DC/DC cắt tải tức thời lúc đang trả lưới; thông số điều khiển chưa chỉnh lại cho bus 880 V.
+
+### Bus 880 V: vọt và sụt áp khi tải nhảy bậc 0 ↔ 50 kW ↔ −50 kW (13/12/2026)
+
+Kịch bản `khong-bu-tai` với `Vdc_ref=880`, uk 6 %, không cuộn L2. "Bù tải" = bộ AC/DC biết trước công suất tầng DC/DC (tín hiệu feed-forward). Số là của một mô-đun; 4 mô-đun chung bus chưa mô phỏng.
+
+| Bù tải | Giới hạn dốc công suất | Bus thấp nhất | Bus cao nhất | So với ngưỡng phần mềm 950 V |
+|---|---|---|---|---|
+| Đủ (100 %) | không | 852 V | 895 V | Đạt |
+| Một nửa (50 %) | không | 802 V | 918 V | Đạt |
+| Không có | không | 728 V | **954 V** | **Vượt → ngắt** |
+| Không có | 10 MW/s | 746 V | **951 V** | **Vượt → ngắt** |
+| Không có | 2,5 MW/s | 826 V | 927 V | Đạt |
+| Không có, vòng áp nhanh gấp đôi (120 Hz) | 10 MW/s | 830 V | 912 V | Đạt (chưa kiểm ổn định ở các trường hợp khác) |
+
+Kết luận:
+- Dự phòng tới 1000 V của contactor **giữ được khi có bù tải**. Khi mất bù tải, bus chạm ngưỡng phần mềm 950 V và mô-đun ngắt — an toàn nhưng là ngắt ngoài ý muốn, và đỉnh 954 V chỉ cách ngưỡng cứng danh định (977 V) 23 V.
+- Bus thấp nhất 852 V khi có bù tải cho pack tối đa khoảng 809 V (tỉ số 0,95); không có bù tải thì bus sụt tới 728–746 V, tầng DC/DC mất dư áp với pack trên khoảng 690 V.
+- Sai số ngưỡng quá áp cứng (ước tính của tôi): điện trở 0,1 %, khuếch đại cách ly khoảng ±0,3 %, nguồn chuẩn 3,3 V analog khoảng ±1 % → ngưỡng thật nằm trong khoảng 962–992 V. Vẫn dưới 1000 V nhưng mép trên chỉ còn 8 V. Dùng điện áp chuẩn chính xác (0,1 %) cho OV_REF sẽ thu hẹp về khoảng 973–981 V; chưa sửa.
+
+Phương án giữ dự phòng (chưa áp dụng, cần chọn):
+1. Giữ 880 V; firmware coi bù tải là bắt buộc và tự hạ giới hạn dốc xuống 2,5 MW/s khi tín hiệu bù tải mất hoặc không hợp lệ; lấy OV_REF từ điện áp chuẩn chính xác. **Đề xuất của tôi.**
+2. Như 1 và tăng băng thông vòng áp lên khoảng 120 Hz (phải kiểm lại ổn định ở lưới yếu và biến áp 8 %).
+3. Hạ điểm đặt xuống 860 V: thêm 20 V phía trên nhưng pack tối đa còn khoảng 790 V khi có bù tải.

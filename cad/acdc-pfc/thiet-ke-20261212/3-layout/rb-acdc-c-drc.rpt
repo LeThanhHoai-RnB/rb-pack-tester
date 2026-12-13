@@ -1,8 +1,20 @@
 ** Drc report for rb-acdc-c.kicad_pcb **
-** Created on 2026-12-13T00:34:17 **
+** Created on 2026-12-13T11:09:45 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 3 DRC violations **
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1820 mm)
+    Local override; error
+    @(100.2500 mm, 52.5000 mm): Pad NRST [NRST] of U44 on F.Cu
+    @(100.9342 mm, 53.0000 mm): Track [ADDR0] on F.Cu, length 0.4026 mm
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1465 mm)
+    Local override; error
+    @(115.1160 mm, 54.0000 mm): Track [K5_CMD] on F.Cu, length 0.4371 mm
+    @(115.7500 mm, 54.5000 mm): Pad K4_CMD [K4_CMD] of U44 on F.Cu
+[clearance]: Clearance violation ( clearance 0.2000 mm; actual 0.1984 mm)
+    Local override; error
+    @(108.4447 mm, 45.1820 mm): Track [DRV_FLT_B#] on F.Cu, length 1.1502 mm
+    @(107.7713 mm, 45.3976 mm): Via [FAULT_LATCHED] on F.Cu - B.Cu
 
 ** Found 0 unconnected pads **
 

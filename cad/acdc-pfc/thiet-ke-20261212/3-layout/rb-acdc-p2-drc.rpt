@@ -1,10 +1,126 @@
 ** Drc report for rb-acdc-p2.kicad_pcb **
-** Created on 2026-12-13T08:47:00 **
+** Created on 2026-12-13T11:04:23 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 23 DRC violations **
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4027 mm)
+    Rule: netclass 'AC'; error
+    @(90.0527 mm, 10.8158 mm): Track [FVG_A] on B.Cu, length 41.2957 mm
+    @(80.0000 mm, 15.0000 mm): PTH pad 1 [PE] of X15
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3780 mm)
+    Rule: netclass 'AC'; error
+    @(36.9124 mm, 11.4720 mm): Track [FVG_A] on B.Cu, length 7.1153 mm
+    @(40.4518 mm, 20.0000 mm): Track [MOV_N] on B.Cu, length 19.5482 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4102 mm)
+    Rule: netclass 'AC'; error
+    @(18.0602 mm, 63.9419 mm): Track [FVG_B] on F.Cu, length 23.9419 mm
+    @(10.0000 mm, 50.0000 mm): PTH pad 3 [FVG_C] of X11
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3795 mm)
+    Rule: netclass 'AC'; error
+    @(10.0000 mm, 119.0000 mm): PTH pad 3 [S_VG_C] of X17
+    @(12.4721 mm, 127.5298 mm): Track [FVG_B] on B.Cu, length 12.0603 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3769 mm)
+    Rule: netclass 'AC'; error
+    @(100.0000 mm, 50.0000 mm): Track [FVC_C] on B.Cu, length 36.2783 mm
+    @(90.0527 mm, 52.1115 mm): Track [FVG_A] on B.Cu, length 17.0102 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3851 mm)
+    Rule: netclass 'AC'; error
+    @(78.5000 mm, 68.0000 mm): Track [N_C3_2] on F.Cu, length 9.5000 mm
+    @(95.7889 mm, 59.4649 mm): Track [S_VG_A] on F.Cu, length 41.7734 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3942 mm)
+    Rule: netclass 'AC'; error
+    @(49.0000 mm, 135.0000 mm): Track [XN_GRID] on F.Cu, length 25.0000 mm
+    @(47.0203 mm, 145.1036 mm): Track [S_VG_C] on F.Cu, length 36.9161 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4358 mm)
+    Rule: netclass 'AC'; error
+    @(93.5000 mm, 100.0000 mm): Track [PE] on B.Cu, length 16.0000 mm
+    @(102.0807 mm, 103.5615 mm): Track [FVG_A] on B.Cu, length 7.0281 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3770 mm)
+    Rule: netclass 'AC'; error
+    @(49.0000 mm, 110.0000 mm): Track [XN_GRID] on F.Cu, length 25.0000 mm
+    @(52.5381 mm, 76.4730 mm): Track [FVG_B] on F.Cu, length 7.0862 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3829 mm)
+    Rule: netclass 'AC'; error
+    @(40.4518 mm, 20.0000 mm): Track [MOV_N] on B.Cu, length 19.5482 mm
+    @(30.0000 mm, 18.3844 mm): Track [FVG_A] on B.Cu, length 9.7756 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4307 mm)
+    Rule: netclass 'AC'; error
+    @(93.5000 mm, 68.0000 mm): Track [PE] on B.Cu, length 37.4767 mm
+    @(102.0807 mm, 64.1395 mm): Track [FVG_A] on B.Cu, length 39.4220 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4037 mm)
+    Rule: netclass 'AC'; error
+    @(101.1548 mm, 64.8308 mm): Track [S_VG_A] on F.Cu, length 7.5885 mm
+    @(93.5000 mm, 68.0000 mm): PTH pad 2 [PE] of RY1
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3919 mm)
+    Rule: netclass 'AC'; error
+    @(21.0000 mm, 85.0000 mm): PTH pad 1 [FVG_A] of C1
+    @(27.0513 mm, 68.0000 mm): Track [S_VG_A] on F.Cu, length 24.1142 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4048 mm)
+    Rule: netclass 'AC'; error
+    @(101.1548 mm, 118.0000 mm): Track [S_VG_A] on F.Cu, length 53.1692 mm
+    @(93.5000 mm, 100.0000 mm): PTH pad 2 [PE] of RY3
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3997 mm)
+    Rule: netclass 'AC'; error
+    @(21.0000 mm, 135.0000 mm): Track [FVG_C] on B.Cu, length 24.2779 mm
+    @(17.4363 mm, 143.5274 mm): Track [FVG_B] on B.Cu, length 7.0204 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4464 mm)
+    Rule: netclass 'AC'; error
+    @(81.6036 mm, 145.1036 mm): Track [S_VG_C] on F.Cu, length 34.5833 mm
+    @(68.0000 mm, 154.0000 mm): PTH pad 1 [FVG_C] of FS3
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3884 mm)
+    Rule: netclass 'AC'; error
+    @(45.4519 mm, 76.4730 mm): Track [FVG_B] on F.Cu, length 34.5802 mm
+    @(49.0000 mm, 110.0000 mm): Track [XN_GRID] on F.Cu, length 25.0000 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3774 mm)
+    Rule: netclass 'AC'; error
+    @(52.9726 mm, 143.5274 mm): Track [FVG_B] on B.Cu, length 35.5363 mm
+    @(21.0000 mm, 135.0000 mm): Track [FVG_C] on B.Cu, length 24.2779 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3813 mm)
+    Rule: netclass 'AC'; error
+    @(59.0000 mm, 82.9349 mm): Track [FVG_B] on F.Cu, length 9.1385 mm
+    @(49.0000 mm, 110.0000 mm): Track [XN_GRID] on F.Cu, length 25.0000 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3797 mm)
+    Rule: netclass 'AC'; error
+    @(21.0000 mm, 85.0000 mm): PTH pad 1 [FVG_A] of C1
+    @(13.2703 mm, 92.1894 mm): Track [FVG_B] on B.Cu, length 23.4576 mm
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.3864 mm)
+    Rule: netclass 'AC'; error
+    @(60.6123 mm, 4.9636 mm): Track [FVG_A] on B.Cu, length 23.5882 mm
+    @(80.0000 mm, 15.0000 mm): PTH pad 1 [PE] of X15
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4170 mm)
+    Rule: netclass 'AC'; error
+    @(84.2005 mm, 4.9636 mm): Track [FVG_A] on B.Cu, length 8.2763 mm
+    @(80.0000 mm, 15.0000 mm): PTH pad 1 [PE] of X15
+[clearance]: Clearance violation (netclass 'AC' clearance 6.4500 mm; actual 6.4307 mm)
+    Rule: netclass 'AC'; error
+    @(102.0807 mm, 64.1395 mm): Track [FVG_A] on B.Cu, length 39.4220 mm
+    @(93.5000 mm, 84.0000 mm): Track [PE] on B.Cu, length 16.0000 mm
 
-** Found 0 unconnected pads **
+** Found 6 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(59.0000 mm, 57.0737 mm): Track [FVG_A] on B.Cu, length 10.9263 mm
+    @(21.0000 mm, 85.0000 mm): PTH pad 1 [FVG_A] of C1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(10.0000 mm, 110.0000 mm): PTH pad 2 [S_VG_B] of X17
+    @(98.0000 mm, 136.0000 mm): Track [S_VG_B] on F.Cu, length 7.5000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(316.2500 mm, 19.8500 mm): PTH pad 2 [CF_N] of C4
+    @(316.2500 mm, 74.8500 mm): Track [CF_N] on B.Cu, length 34.7000 mm
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(316.2500 mm, 74.8500 mm): Track [CF_N] on B.Cu, length 34.7000 mm
+    @(316.2500 mm, 95.1500 mm): PTH pad 2 [CF_N] of C8
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(316.2500 mm, 95.1500 mm): PTH pad 2 [CF_N] of C8
+    @(316.2500 mm, 129.8500 mm): PTH pad 2 [CF_N] of C12
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(316.2500 mm, 129.8500 mm): PTH pad 2 [CF_N] of C12
+    @(316.2500 mm, 150.1500 mm): PTH pad 2 [CF_N] of C12
 
 ** Found 0 Footprint errors **
 

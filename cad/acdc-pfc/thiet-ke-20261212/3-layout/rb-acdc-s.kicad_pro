@@ -319,7 +319,7 @@
    },
    {
     "netclass": "G0",
-    "pattern": "+5V_ISO_G"
+    "pattern": "+3V3_ISO_G"
    },
    {
     "netclass": "G0",
@@ -431,7 +431,7 @@
    },
    {
     "netclass": "P0",
-    "pattern": "+5V_ISO_P"
+    "pattern": "+3V3_ISO_P"
    },
    {
     "netclass": "P0",
@@ -467,7 +467,7 @@
    },
    {
     "netclass": "N0",
-    "pattern": "+5V_ISO_N"
+    "pattern": "+3V3_ISO_N"
    },
    {
     "netclass": "N0",
@@ -507,7 +507,7 @@
    },
    {
     "netclass": "O0",
-    "pattern": "+5V_ISO_O"
+    "pattern": "+3V3_ISO_O"
    },
    {
     "netclass": "O0",
@@ -528,6 +528,22 @@
    {
     "netclass": "LV",
     "pattern": "GND"
+   },
+   {
+    "netclass": "G0",
+    "pattern": "+VRAW_ISO_G"
+   },
+   {
+    "netclass": "P0",
+    "pattern": "+VRAW_ISO_P"
+   },
+   {
+    "netclass": "N0",
+    "pattern": "+VRAW_ISO_N"
+   },
+   {
+    "netclass": "O0",
+    "pattern": "+VRAW_ISO_O"
    }
   ]
  },

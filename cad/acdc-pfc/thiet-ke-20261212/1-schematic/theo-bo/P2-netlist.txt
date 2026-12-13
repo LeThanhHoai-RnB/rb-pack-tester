@@ -9,9 +9,9 @@ COIL_K2            [ra ngoai] K2.A2 X16.2
 FVC_A              [ra ngoai] C2.1 K2.1 X12.1
 FVC_B              [ra ngoai] C6.1 K2.3 X12.2
 FVC_C              [ra ngoai] C10.1 K2.5 X12.3
-FVG_A              [ra ngoai] C1.1 C3.1 RV1.1 X11.1 X17.1
-FVG_B              [ra ngoai] C5.1 C7.1 RV2.1 X11.2 X17.2
-FVG_C              [ra ngoai] C11.1 C9.1 RV3.1 X11.3 X17.3
+FVG_A              [ra ngoai] C1.1 C3.1 FS1.1 RV1.1 X11.1
+FVG_B              [ra ngoai] C5.1 C7.1 FS2.1 RV2.1 X11.2
+FVG_C              [ra ngoai] C11.1 C9.1 FS3.1 RV3.1 X11.3
 MOV_N              GDT1.1 RV1.2 RV2.2 RV3.2
 Net-(C11-Pad2)     C11.2 RY3.1
 Net-(C3-Pad2)      C3.2 RY1.1
@@ -20,5 +20,8 @@ PE                 [ra ngoai] GDT1.2 RY1.2 RY2.2 RY3.2 X15.1
 PRE_A              [ra ngoai] K2.2 X13.1
 PRE_B              [ra ngoai] K2.4 X13.2
 PRE_C              [ra ngoai] K2.6 X13.3
+S_VG_A             [ra ngoai] FS1.2 X17.1
+S_VG_B             [ra ngoai] FS2.2 X17.2
+S_VG_C             [ra ngoai] FS3.2 X17.3
 XN_CONV            C10.2 C2.2 C6.2
 XN_GRID            C1.2 C5.2 C9.2

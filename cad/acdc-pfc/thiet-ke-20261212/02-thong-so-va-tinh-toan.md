@@ -18,7 +18,7 @@
 
 ## 2. Vì sao bus 1100 V thay cho 800 V
 
-- Pack cần test có điện áp tới khoảng 1000 V. Nếu tầng DC/DC phía sau là kiểu hạ áp (đơn giản, hiệu suất cao, hai chiều) thì bus phải **cao hơn** điện áp pack lớn nhất, cộng dự trữ điều khiển. 800 V không đủ; 1100 V cho dự trữ ~10 %.
+- (Giả định cũ, đã bị thay 13/12/2026: anh Hoài cho biết pack cao nhất dưới 800 V — xem 00-yeu-cau mục 1b và hồ sơ 15 bổ sung (6).) Pack cần test có điện áp tới khoảng 1000 V. Nếu tầng DC/DC phía sau là kiểu hạ áp (đơn giản, hiệu suất cao, hai chiều) thì bus phải **cao hơn** điện áp pack lớn nhất, cộng dự trữ điều khiển. 800 V không đủ; 1100 V cho dự trữ ~10 %.
 - A9 cũng chạy bus ~1100 V, khớp với lập luận này.
 - Với bus 1100 V, cầu 2 mức cần van 1700 V (đắt, tổn hao đóng cắt lớn). Cầu **3 mức NPC** để mỗi van chỉ chịu nửa bus (550 V) nên dùng được van 1200 V, gợn dòng cuộn cảm giảm một nửa, nhiễu thấp hơn. Kiểu T cần van ngoài ≥ 1700 V nên không chọn.
 - Hệ quả phải chấp nhận: 12 van + 6 diode kẹp, phải cân bằng điểm giữa, khoảng cách cách điện lớn (xem tài liệu 04), linh kiện DC phải chịu 1100–1500 V.
@@ -37,16 +37,16 @@ Anh Hoài đã chốt giữ bus 1100 V (12/12/2026).
 | L2 (phía lưới) | chọn L2 ≈ L1/6 | 50 µH — **đã bỏ khỏi schematic 13/12/2026**: điện cảm rò của biến áp cách ly (ước 320–480 µH) thay thế. Cộng hưởng khi đó ước 2,6–2,9 kHz. Đã mô phỏng không có cuộn này với uk 4 %, 6 % và 8 % (13/12): ổn định, THD 0,4–0,7 % ở 50 kW cả hai chiều, PF 0,9997, đỉnh dòng quá độ 161–173 A khi đảo chiều tức thời (ngưỡng cắt 190 A). Nếu biến áp thật có uk < 4 %: thêm cuộn kháng nối tiếp cạnh biến áp |
 | Cf | công suất phản kháng 3·2π·50·Cf·230² ≤ 2 % | 20 µF → 1,0 kvar (2 %) |
 | Cộng hưởng LCL | 1/(2π√(L1∥L2 · Cf)) | 5,4 kHz (4,1 kHz khi lưới có thêm 50 µH) — nằm giữa 10·50 Hz và fsw/2 Số này là của bộ lọc cũ có cuộn 50 µH; từ 13/12/2026 xem dòng L2 ở trên |
-| Rd (dập cộng hưởng) | ≈ 1/(3·2π·fres·Cf) | 0,5 Ω, tổn hao ~12 W (mô phỏng) |
+| Rd (dập cộng hưởng) | ≈ 1/(3·2π·fres·Cf) | 0,5 Ω, tổn hao ~12 W (mô phỏng). Trị số này tính với cộng hưởng 5,4 kHz của bộ lọc cũ; với biến áp (2,5–2,9 kHz) công thức cho khoảng 0,93–1,07 Ω — đã mô phỏng so sánh 13/12: cả 0,5 Ω và 1 Ω đều ổn định với uk 4/6/8 %, 1 Ω chỉ làm tổn hao gấp đôi (22 W) → giữ 0,5 Ω; bảng ở cuối 03-ket-qua-mo-phong.md |
 | Tụ bus | mỗi nửa 6 chuỗi × (2 tụ 1000 µF/400 V nối tiếp) | 3000 µF mỗi nửa, 1500 µF toàn bus, năng lượng 907 J ở 1100 V |
 | Điện áp trên mỗi tụ | 550 V / 2 | 275 V (69 % định mức 400 V) |
 | Điện trở cân bằng | 150 kΩ / tụ | 0,5 W mỗi điện trở, tổng 12 W |
-| Xả thụ động | 100 kΩ tương đương × 1500 µF | τ = 150 s → dưới 60 V sau ~7 phút |
-| Xả chủ động | K6 (thường đóng) + 1 kΩ | dưới 60 V sau 4,4 s (ngspice); điện trở chịu 907 J |
+| Xả thụ động | 100 kΩ tương đương × 1500 µF | τ = 150 s → dưới 60 V sau ~6,7 phút ở bus 880 V |
+| Xả chủ động | K6 (thường đóng) + 1 kΩ | Bus 880 V (tính tay 13/12): dưới 60 V sau 4,0 s; điện trở chịu 581 J. K6 nay thường MỞ, đóng chủ động. (Bus 1100 V cũ: 4,4 s, 907 J theo ngspice) |
 | Nạp AC | K2 + 3 × 22 Ω | bus 547 V sau 0,5 s; dòng đỉnh 13 A; 112 J mỗi điện trở (ngspice) |
-| Nạp DC | K5 + 220 Ω | 95 % sau 1 s; 907 J (ngspice) |
+| Nạp DC | K5 + 220 Ω | 95 % sau 1 s; 581 J ở bus 880 V (tính tay; 907 J ở 1100 V theo ngspice) |
 | Ngưỡng quá dòng cứng | cửa sổ so sánh trên tín hiệu Hall | ±190 A (1,56 × dòng đỉnh lúc lưới thấp) |
-| Ngưỡng quá áp cứng | so sánh từng nửa bus | 620 V mỗi nửa |
+| Ngưỡng quá áp cứng | so sánh từng nửa bus | **488 V mỗi nửa (976 V)** từ 13/12 (bus 880 V). Ngưỡng lấy từ IC điện áp chuẩn 2,5 V 0,1 % qua chia 1,10 k/10 k (2,252 V), không còn phụ thuộc nguồn 3,3 V analog; sai số ước tính của tôi khoảng ±0,5 % (971–981 V), chủ yếu do khuếch đại cách ly. Trước: 620 V |
 | Cầu chì AC / DC | aR 125 A 690 VAC / aR 80 A 1500 VDC | ≥ 1,25 × dòng làm việc lớn nhất |
 | Tổn hao bán dẫn | mô phỏng, thông số IGBT **giả định** | ~1,06 kW ở 50 kW; ~1,27 kW lúc lưới thấp |
 | Tản nhiệt | (85 °C − 45 °C) / 1,27 kW | cần ≤ 0,03 K/W → gió cưỡng bức, 3 quạt 120 mm |
@@ -139,3 +139,23 @@ Vị trí biến áp (giả định 63 kVA kiểu khô: khoảng 700 × 400 × 6
 2. Thông số tổn hao IGBT là giả định, chưa lấy từ datasheet của mô-đun cụ thể.
 3. Thiết kế từ của L1/L2 (lõi, số vòng, nhiệt) chưa làm; mới có điện cảm và dòng bão hòa yêu cầu.
 4. Chưa thiết kế lọc EMI theo phép đo; trị số tụ X/Y và cuộn đồng pha là ước lượng ban đầu.
+
+## Bổ sung 13/12/2026: đổi bus từ 1100 V xuống 880 V
+
+Anh Hoài chốt "Bus 880 V" ngày 13/12 (pack cao nhất dưới 800 V; contactor DC TE ECK100B 1000 V có sẵn). Các mục ở trên còn ghi theo 1100 V thì đọc lại theo bảng này; số "tính tay" là của tôi, chưa qua ngspice.
+
+| Hạng mục | Bus 1100 V (cũ) | Bus 880 V (mới) | Nguồn số |
+|---|---|---|---|
+| Dải quá độ cho phép | 1050–1150 V | 840–920 V | Yêu cầu 10 |
+| Quá áp phần mềm / cứng | 1180 / 1240 V | 950 / 977 V | Điện trở chia 4,64 k / 10 k |
+| Dòng DC ở 50 kW | 45 A | 57 A | Tính tay |
+| Dòng pha lưới | 72 A (84 A lúc lưới 342 V) | không đổi | — |
+| Tỉ số điều chế ở lưới 400 V / 440 V | 0,59 / 0,65 | 0,74 / 0,82 | Tính tay |
+| Điện áp mỗi tụ hoá (2 nối tiếp mỗi nửa) | 275 V | 220 V trên tụ 400 V | Tính tay |
+| Năng lượng tụ bus | 908 J | 581 J | Tính tay |
+| Công suất mỗi điện trở cân bằng 150 k | 0,50 W | 0,32 W | Tính tay |
+| Cầu chì DC 80 A | tải 56 % | tải 71 % — chưa đối chiếu đường cong giảm tải theo nhiệt độ của hãng | Tính tay |
+| Pack cao nhất sạc được (DC/DC hạ áp, tỉ số 0,95 giả định) | ~997 V | ~798 V | Tính tay |
+| Contactor K3/K4 | cần loại 1500 V | TE ECK100BH5AAA 1000 V, dự phòng 23 V so với ngưỡng quá áp cứng | Datasheet TE 11/24 |
+
+Kết quả mô phỏng vòng kín ở 880 V: xem cuối `2-mo-phong/03-ket-qua-mo-phong.md`.

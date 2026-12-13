@@ -23,10 +23,10 @@ D11,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Ga
 D12,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
 D13,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver
 D14,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Gate driver
-PS1,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
-PS2,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
-PS3,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
-PS4,DC/DC cach ly 2W +15/-8V,"DC/DC cach ly 2 W vao 15 V ra +15/-8 V, cach ly tang cuong, Cio <= 5 pF",,2 - Gate driver
+PS1,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
+PS2,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
+PS3,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
+PS4,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
 R33,1k,R 1 k 1% 0805,,2 - Gate driver
 R34,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
 R35,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
@@ -43,9 +43,9 @@ R45,1k,R 1 k 1% 0805,,2 - Gate driver
 R46,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
 R47,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
 R48,10k,R 10 k 0805,,2 - Gate driver
-U5,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
-U6,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
-U7,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
-U8,"Driver cach ly IGBT, DESAT+clamp","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U5,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U6,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U7,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
+U8,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
 X22,Cam len bo P1 (chan phu mo-dun),O cam cao ap 9 cuc,,5 - Giac noi giua cac bo
 X23,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo

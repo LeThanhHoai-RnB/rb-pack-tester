@@ -55,8 +55,8 @@
    },
    {
     "name": "AC",
-    "clearance": 6.3,
-    "track_width": 3.0,
+    "clearance": 6.45,
+    "track_width": 4.0,
     "via_diameter": 2.0,
     "via_drill": 1.0,
     "bus_width": 12,
@@ -100,6 +100,18 @@
    {
     "netclass": "AC",
     "pattern": "FVG_C"
+   },
+   {
+    "netclass": "AC",
+    "pattern": "S_VG_A"
+   },
+   {
+    "netclass": "AC",
+    "pattern": "S_VG_B"
+   },
+   {
+    "netclass": "AC",
+    "pattern": "S_VG_C"
    },
    {
     "netclass": "AC",

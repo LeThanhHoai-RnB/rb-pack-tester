@@ -250,7 +250,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_C103_1"
+    "pattern": "N_C111_1"
    },
    {
     "netclass": "Default",
@@ -282,7 +282,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_C105_1"
+    "pattern": "N_C113_1"
    },
    {
     "netclass": "Default",
@@ -302,7 +302,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_C107_1"
+    "pattern": "N_C115_1"
    },
    {
     "netclass": "Default",
@@ -322,7 +322,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_C109_1"
+    "pattern": "N_C117_1"
    },
    {
     "netclass": "Default",
@@ -335,6 +335,10 @@
    {
     "netclass": "Default",
     "pattern": "ADC_IDC"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "VREF_2V5"
    },
    {
     "netclass": "Default",
@@ -374,19 +378,35 @@
    },
    {
     "netclass": "Default",
-    "pattern": "NRST"
+    "pattern": "+24V"
    },
    {
     "netclass": "Default",
-    "pattern": "SWDIO"
+    "pattern": "MON_24V"
    },
    {
     "netclass": "Default",
-    "pattern": "SWCLK"
+    "pattern": "+24V_DRV"
    },
    {
     "netclass": "Default",
-    "pattern": "SWO"
+    "pattern": "MON_DRV"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "EPO_OK"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K1_AUX_M"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K3_AUX_M"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K4_AUX_M"
    },
    {
     "netclass": "Default",
@@ -398,11 +418,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "UART_TX"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "UART_RX"
+    "pattern": "NRST"
    },
    {
     "netclass": "Default",
@@ -422,51 +438,7 @@
    },
    {
     "netclass": "Default",
-    "pattern": "K1_AUX_M"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "K3_AUX_M"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "K4_AUX_M"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "EPO_OK"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "LED_RUN"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "LED_FLT"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_1A"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_2A"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_3A"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_4A"
-   },
-   {
-    "netclass": "Default",
     "pattern": "MCU_PWM_1B"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_2B"
    },
    {
     "netclass": "Default",
@@ -474,43 +446,11 @@
    },
    {
     "netclass": "Default",
+    "pattern": "MCU_PWM_2B"
+   },
+   {
+    "netclass": "Default",
     "pattern": "MCU_PWM_4B"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_1C"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_2C"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_3C"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "MCU_PWM_4C"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "PWM_EN_OUTER"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "FLT_RST#"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "DRV_RST#"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "CAN_TX"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "CAN_RX"
    },
    {
     "netclass": "Default",
@@ -538,11 +478,71 @@
    },
    {
     "netclass": "Default",
-    "pattern": "FAN_PWM"
+    "pattern": "FLT_RST#"
    },
    {
     "netclass": "Default",
-    "pattern": "FAN_TACH"
+    "pattern": "DRV_RST#"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_2C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_4C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_1C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_3C"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_1A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_3A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_2A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "MCU_PWM_4A"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "PWM_EN_OUTER"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "SWDIO"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "SWCLK"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "UART_TX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "UART_RX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_RX"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "CAN_TX"
    },
    {
     "netclass": "Default",
@@ -558,19 +558,39 @@
    },
    {
     "netclass": "Default",
-    "pattern": "DRV_RDY"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "N_U38_Y"
-   },
-   {
-    "netclass": "Default",
     "pattern": "FAULT_LATCHED"
    },
    {
     "netclass": "Default",
-    "pattern": "N_C112_1"
+    "pattern": "SWO"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_PWM"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_TACH"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "LED_RUN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "LED_FLT"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "DRV_RDY"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_U43_Y"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C121_1"
    },
    {
     "netclass": "Default",
@@ -626,11 +646,11 @@
    },
    {
     "netclass": "Default",
-    "pattern": "+15V_DRV"
+    "pattern": "+5V_CAN"
    },
    {
     "netclass": "Default",
-    "pattern": "+5V_CAN"
+    "pattern": "GND_CAN"
    },
    {
     "netclass": "Default",
@@ -639,10 +659,6 @@
    {
     "netclass": "Default",
     "pattern": "CAN_L"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "GND_CAN"
    },
    {
     "netclass": "Default",
@@ -711,10 +727,6 @@
    {
     "netclass": "Default",
     "pattern": "K4_AUX"
-   },
-   {
-    "netclass": "Default",
-    "pattern": "+24V"
    },
    {
     "netclass": "Default",

@@ -1,6 +1,6 @@
 Netlist rieng cua bo G-B - driver cong pha B (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
-+15V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1
++24V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1
 +3V3               [ra ngoai] C62.1 C66.1 C70.1 C74.1 U10.VCC1 U11.VCC1 U12.VCC1 U9.VCC1 X25.3
 DCN                [ra ngoai] C71.2 C72.2 C73.1 D22.2 PS8.COM R64.2 U12.GND2 X24.8
 DCP                [ra ngoai] D15.2 X24.9

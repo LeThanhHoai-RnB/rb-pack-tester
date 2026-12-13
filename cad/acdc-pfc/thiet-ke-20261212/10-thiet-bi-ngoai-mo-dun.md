@@ -78,3 +78,7 @@ Hệ quả cần biết: xung trên ~6 kA tới được P2 sẽ làm đứt c�
 4. Bộ giám sát cách điện cho mạng nổi — chưa thiết kế.
 
 Nguồn đã tra: [datasheet NDR-240 (bản do Arrow đăng)](https://static6.arrow.com/aropdfconversion/b798e4d6cda5e38bd63d82629636cbf6a8bac4fc/ndr240spec.pdf), [catalog Mean Well trang 29](https://www.meanwell.com/catalog/product/files/basic-html/page29.html), [Phoenix Contact 2909635](https://www.phoenixcontact.com/product/2909635), [Mersen cầu chì gG 10×38](https://us.mersen.com/en/products/ferrule-fuse-links-10x38-gg-400-690vac).
+
+## Bổ sung 13/12/2026 — biến áp một lõi bốn thứ cấp
+
+Theo phiên firmware, anh Hoài đã chốt **một biến áp 250 kVA, 4 cuộn thứ cấp riêng, mỗi cuộn 63 kVA** (chấp nhận hỏng biến áp thì dừng cả 4 kênh). Yêu cầu thêm khi đặt hàng, lấy từ kết quả mô phỏng của firmware: điện áp ngắn mạch sơ cấp–thứ cấp 4 % tính trên 63 kVA; giữa hai thứ cấp bất kỳ ≥ 1,5 lần giá trị đó (điện kháng rò phía sơ cấp không quá 25 % tổng). Dòng này thay cho mức "uk 4–6 %" ở bảng trên. Cuộn sơ cấp đặt theo lưới từng thị trường (400 V 50 Hz, 480 V 60 Hz…); thứ cấp luôn 400 V. Chưa có nhà chế tạo xác nhận.

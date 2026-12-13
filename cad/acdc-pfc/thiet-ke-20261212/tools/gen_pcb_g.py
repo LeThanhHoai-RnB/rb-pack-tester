@@ -41,7 +41,8 @@ for ph in "ABC":
     b.add(xh, comps[xh], 0, 66 + DY + DH, 0, fp=("O_CAM_CAO_AP_9_CUC", [P(str(i + 1), hx[i], 0, 1.9, 1.9, 1.0) for i in range(9)], (0.2, 0.2)))
     b.add(xl, comps[xl], 60, 6, 0)
     b.hole(4, 4); b.hole(W - 4, 4)
-    b.rect(0.5, LV_Y2 + 0.3, W - 0.5, HV_Y1 - 0.3); b.text("KHE CACH LY 14 mm - KHONG DAT DONG", 30, 26.5 + DY, 1.2, "Cmts.User")
+    b.rect(0.5, LV_Y2 + 0.3, W - 0.5, HV_Y1 - 0.3); b.text("KHE CACH LY 14.5 mm - KHONG DAT DONG", 30, 23.0 + DY, 1.2, "Cmts.User")
+    for k in range(4): b.rect(OX[k] - 2, LV_Y2 + 5.75, OX[k] + IW + 2, LV_Y2 + 8.75, "Edge.Cuts", 0.15)   # ranh phay 3 mm duoi driver va DC/DC cach ly; cau noi 3 mm giua cac ranh
     b.text("HA AP (tu bo C)", 2, 10, 1.2); b.text("CANH NAY CAM XUONG BO P1", 30, 70 + DY + DH, 1.2)
     b.route(skip=lvn); nr = b.write(OUT)                          # cao ap: bo di day theo vung cach ly (tu viet)
     nf = b.freeroute(OUT, keepouts=[(0, LV_Y2 + 0.3, W, HV_Y1 - 0.3)])  # ha ap: Freerouting; dai cam chan ngang khe cach ly nen day ha ap khong sang duoc vung cao ap

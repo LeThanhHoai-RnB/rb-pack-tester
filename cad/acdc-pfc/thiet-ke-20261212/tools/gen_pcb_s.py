@@ -6,7 +6,7 @@ Ha ap: Freerouting."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pcblib import *
-OUT = "3-layout"; W, H = 170.0, 104.0
+OUT = "3-layout"; W, H = 206.0, 104.0
 LV_Y2, HV_Y1, YC = 25.0, 39.5, 32.0                 # vung ha ap y <= 25; vung cao ap y >= 39.5; linh kien bac khe dat tam y = 32
 BY2 = 49.0                                          # day "dai chan" (muc tham chieu cua tung mien)
 RY = [87.5, 78.5, 69.5, 60.5, 51.5]                 # tam 5 dien tro cua chuoi, tu giac (duoi) len khuech dai (tren)
@@ -14,10 +14,10 @@ YT, YX = 90.5, 98.0                                 # chan tren cung cua chuoi (
 HW = 2.3                                            # nua be rong hanh lang cua chuoi
 comps = load("S"); b = Board("rb-acdc-s", W, H, "RB AC/DC BO S DO AP CACH LY")
 #        kenh: (nhom, mien, x cot, ten lop)
-CH = [("VS0", "G", 14.0, "GA"), ("VS1", "G", 26.0, "GB"), ("VS2", "G", 38.0, "GC"), ("VS3", "P", 74.0, "P"), ("VS4", "N", 109.0, "N"), ("VS5", "O", 143.0, "O")]
-BAND = dict(G=(8, 56), P=(69.5, 90), N=(104, 125), O=(138, 165))           # pham vi x cua dai chan tung mien
-PSX = dict(G=50.0, P=85.0, N=120.0, O=160.0)
-REFC = dict(NP=(84.5, 89.5), DCN=(119.5, 124.5), OUT_N=(159.0, 164.0))      # hanh lang dua day tham chieu tu giac len dai chan
+CH = [("VS0", "G", 14.0, "GA"), ("VS1", "G", 26.0, "GB"), ("VS2", "G", 38.0, "GC"), ("VS3", "P", 74.0, "P"), ("VS4", "N", 122.0, "N"), ("VS5", "O", 170.0, "O")]
+BAND = dict(G=(8, 58), P=(69.5, 105), N=(117.5, 153), O=(165.5, 201))           # pham vi x cua dai chan tung mien
+PSX = dict(G=50.0, P=97.0, N=145.0, O=193.0); LDX = dict(G=20.5, P=83.0, N=131.0, O=179.0); PSY = 29.0   # nguon RHV2 45x15 bac qua khe; LDX: cot on ap 3,3 V + 2 tu
+REFC = dict(NP=(84.5, 89.5), DCN=(132.5, 137.5), OUT_N=(186.0, 191.0))      # hanh lang dua day tham chieu tu giac len dai chan
 lvn = {"+3V3A", "AGND", "+5V", "GND"} | {n for c in comps.values() for n in c["pins"].values() if n.startswith("VS_")}
 cls, reg = {n: "LV" for n in lvn}, {n: "LV" for n in lvn}
 b.regions = dict(LV=[(1, 1, W - 1, LV_Y2)])
@@ -43,7 +43,10 @@ xn = CH[4][2]
 b.regions["NP"] = [(BAND["P"][0], HV_Y1, BAND["P"][1], BY2), (REFC["NP"][0], HV_Y1, REFC["NP"][1], H - 3), (REFC["NP"][0], 94.0, xn + HW, H - 3), (xn - HW, YT, xn + HW, H - 3)]
 b.regions["DCN"] = [(BAND["N"][0], HV_Y1, BAND["N"][1], BY2), (REFC["DCN"][0], HV_Y1, REFC["DCN"][1], H - 3)]
 b.regions["OUT_N"] = [(BAND["O"][0], HV_Y1, BAND["O"][1], BY2), (REFC["OUT_N"][0], HV_Y1, REFC["OUT_N"][1], H - 3)]
-for r, d in zip(group(comps, "ISO"), "GPNO"): b.add(r, comps[r], PSX[d], YC, 90)   # nguon cach ly 5 V cua tung mien, bac qua khe
+for i, (r, d) in enumerate(zip(group(comps, "ISO"), "GPNO")):
+    b.add(r, comps[r], PSX[d], PSY, 90)             # chan vao y = 9.95 / 12.49 (ha ap), chan ra y = 42.97 / 48.05 (mien cao ap), x = PSX - 6
+    ld, c1, c2 = group(comps, "LDO%d" % i); raw = comps[ld]["pins"]["VIN"]; cls[raw] = d + "0"; reg[raw] = d + "0"
+    b.add(ld, comps[ld], LDX[d], 41.5); b.add(c1, comps[c1], LDX[d], 45.0); b.add(c2, comps[c2], LDX[d], 47.5)   # nguon cach ly 5 V cua tung mien, bac qua khe
 b.region = lambda n: reg[n]; b.cls = lambda n: cls[n]
 def clear(a, c):
     if a == c: return 0
@@ -65,11 +68,13 @@ b.plane("AGND", "In1.Cu", 1.5, 1.5, W - 1.5, LV_Y2); b.plane("GND", "In2.Cu", 1.
 x18, x19, x20, x21 = group(comps, "X")
 def hv(ref, pins):                                 # dau day cao ap dat roi theo cot cua tung kenh; goc footprint = chan 1
     x0 = pins[0][1]; b.add(ref, comps[ref], x0, YX, 0, fp=("DAU_DAY_CAO_AP_ROI", [P(n, x - x0, 0, 2.5, 2.5, 1.3) for n, x in pins], (3.0, 3.0)))
-hv(x18, [("1", 14.0), ("2", 26.0), ("3", 38.0)]); hv(x19, [("1", 74.0), ("2", 87.0), ("3", 122.0)]); hv(x20, [("1", 143.0), ("2", 161.5)])
-b.add(x21, comps[x21], W / 2, 6, 0)
-b.hole(4, 4); b.hole(W - 4, 4); b.hole(63, H - 5); b.hole(131.5, H - 5)
-b.text("TRU NHUA", 58, H - 9.5, 0.9); b.text("TRU NHUA", 126.5, H - 9.5, 0.9)
-b.rect(0.5, LV_Y2 + 0.3, W - 0.5, HV_Y1 - 0.3); b.text("KHE CACH LY 14 mm - KHONG DAT DONG", 55, 32.5, 1.2, "Cmts.User")
+hv(x18, [("1", 14.0), ("2", 26.0), ("3", 38.0)]); hv(x19, [("1", 74.0), ("2", 87.0), ("3", 135.0)]); hv(x20, [("1", 170.0), ("2", 188.5)])
+b.add(x21, comps[x21], 28, 6, 0)
+b.hole(4, 4); b.hole(W - 4, 4); b.hole(63, H - 5); b.hole(152, H - 5)
+b.text("TRU NHUA", 58, H - 9.5, 0.9); b.text("TRU NHUA", 147, H - 9.5, 0.9)
+b.rect(0.5, LV_Y2 + 0.3, W - 0.5, HV_Y1 - 0.3); b.text("KHE CACH LY 14 mm - KHONG DAT DONG", 55, LV_Y2 + 2.5, 1.2, "Cmts.User")
+_ym = (LV_Y2 + HV_Y1) / 2
+for _x1, _x2 in ((6, 62), (66, 128), (132, W - 6)): b.rect(_x1, _ym - 1.5, _x2, _ym + 1.5, "Edge.Cuts", 0.15)   # ranh phay 3 mm duoi khuech dai / DC/DC cach ly; cau noi 4 mm
 b.text("HA AP (ve bo C)", 2, 10, 1.2)
 for d, t in (("G", "MIEN G: LUOI 400 VAC"), ("P", "MIEN P: DCP-NP"), ("N", "MIEN N: NP-DCN"), ("O", "MIEN O: CONG DC 1100 V")): b.text(t, BAND[d][0], 52.5 if d == "G" else 36.5, 1.0, "F.SilkS" if d == "G" else "Cmts.User")
 b.route(skip=lvn); nr = b.write(OUT)

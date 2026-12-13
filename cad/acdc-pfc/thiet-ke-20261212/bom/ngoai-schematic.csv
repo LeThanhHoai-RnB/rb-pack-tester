@@ -1,0 +1,25 @@
+Nhom,Vi tri,Mo ta / yeu cau,Gia tri,So luong,Ky hieu,Loai
+2 Lam mat va nguon phu,Mat truoc,"Quat huong truc 120x120x38, 24 VDC, 4 day PWM + tach, >= 0.085 m3/s, >= 300 Pa",Quat 120x38,4,M1-M4,mua
+2 Lam mat va nguon phu,Mat truoc tang tren,"Quat huong truc 80x80x25, 24 VDC, PWM + tach",Quat 80x25,2,M5-M6,mua
+2 Lam mat va nguon phu,Day vo,"Tan nhiet nhom de 440x140x15, canh 98x1.5x90, <= 0.03 K/W o 0.25 m3/s",Tan nhiet,1,HS1,gia cong
+2 Lam mat va nguon phu,Mat truoc,"Luoi loc bui + khung quat 120 mm",Loc bui 120,4,-,mua
+2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Nguon DIN 24 V 240 W -> DA DUYET tang len 480 W, vao 100-240 VAC",Nguon 24V 480W,1,PS-AUX,mua
+2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Mo-dun dem 24 V (giu nguon khi luoi sut) - DE XUAT, chua co trong thiet ke",Dem 24V,1,-,mua
+2 Lam mat va nguon phu,Ray DIN,"Cau chi 8 A + de cho nhanh quat 24 V",Cau chi 8A,1,-,mua
+2 Lam mat va nguon phu,Mat sau,"Giac vao 230 V phu co cau chi",Giac 230V,1,-,mua
+2 Lam mat va nguon phu,Mo-dun NPC,"Keo / tam tan nhiet cho mo-dun",TIM,3,-,mua
+3 Co khi,Vo,"Ray DIN 35 mm",Ray DIN,~0.6 m,-,mua
+3 Co khi,Vo,"Tru do bo mach M3/M4 kim loai va nhua, cac co",Tru bo mach,~40,-,mua
+3 Co khi,Vo,"Oc vit M3-M8, dem venh, dai oc tan (chua liet ke chi tiet)",Oc vit,1 bo,-,mua
+3 Co khi,Vo,"Vong dem cao su lo luon cap 32 mm",Grommet 32,3,-,mua
+3 Co khi,Vo,"Nhan canh bao dien ap cao, nhan noi dat",Nhan,1 bo,-,mua
+4 Day cap,Bo day,"Dau cot M8 cho day 35 mm2",Cot 35-8,~16,-,mua
+4 Day cap,Bo day,"Dau cot M6/M8 cho day 16 mm2 (1,5 kV)",Cot 16,~8,-,mua
+4 Day cap,Bo day,"Dau cot kim / vong cho day 0,5-2,5 mm2, ong co nhiet, day rut (chua liet ke chi tiet)",Vat tu dau day,1 bo,-,mua
+4 Day cap,Bo day,"Loi ferit / loi chan dong pha cho cong DC (de xuat EMC, chua co trong thiet ke)",Loi CM DC,1,-,mua
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Bien ap cach ly 250 kVA, 4 thu cap 400 V x 63 kVA, uk 4 %, man chan, dat rieng",Bien ap 250 kVA,1,T1,dat rieng
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Ap-to-mat 3 cuc 400 A phia so cap (chinh theo bien ap that)",MCCB 400A,1,Q0,mua
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Ap-to-mat 3 cuc 100 A cho tung thu cap",MCCB 100A,4,Q1-Q4,mua
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Chong set Type 2, 3 cuc + PE, co tiep diem bao, dat o so cap",SPD Type 2,1,F0,mua
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Bo giam sat cach dien cho mang IT 1100 V DC (chua thiet ke)",IMD,1,-,mua
+5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun),Tu phan phoi,"Thanh cai bus DC chung + cau chi DC tung nhanh (chua thiet ke)",Bus DC chung,1 bo,-,chua thiet ke

@@ -35,10 +35,8 @@ D3,D5B kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D4,D6B kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D5,D5C kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D6,D6C kep 1200V,Diode kep trong module NPC,,1 - Cong suat
-F4,aR 80A 1500VDC,Cau chi DC aR 80 A / 1500 VDC,,1 - Cong suat
-F5,aR 80A 1500VDC,Cau chi DC aR 80 A / 1500 VDC,,1 - Cong suat
-K5,Ro-le soft start DC 1.5kVDC,Ro-le cao ap NO 1.5 kVDC 10 A,,1 - Cong suat
-K6,Ro-le xa NC 1.5kVDC,Ro-le cao ap tiep diem thuong DONG (NC) 1.5 kVDC 5 A,,1 - Cong suat
+F4,gPV 2A 1500VDC 10x85,"Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85 (CHUA CHON MA, chua tinh phoi hop voi dien tro xa)",,1 - Cong suat
+K6,"Omron G9KJ-1A (xa, thuong MO)","Ro-le cao ap NO 1.5 kVDC, dong 25 A / mang 5 A, han bo mach (xa tu: dong chu dong, chi nha khi bus < 40 V)",,1 - Cong suat
 Q1,S1A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
 Q2,S2A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
 Q3,S3A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
@@ -75,14 +73,10 @@ R27,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat
 R28,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat
 R29,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat
 R30,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat
-U1,Hall vong kin +-300Apk 1:2000,"Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat
-U2,Hall vong kin +-300Apk 1:2000,"Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat
-U3,Hall vong kin +-300Apk 1:2000,"Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat
-U4,Hall vong kin +-150A 1:2000,"Cam bien dong Hall vong kin +-150 A, cap +-15 V",,1 - Cong suat
 X1,Coc AC ra cuon L1 (3 x M6),"Coc dong M6 han len PCB, 100 A",,5 - Giac noi giua cac bo
-X2,"Coc DC ra K3, K4 (M6) va OUT_P (M5)",Coc dong M6/M5 han len PCB,,5 - Giac noi giua cac bo
+X2,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",Coc dong M6/M5 han len PCB,,5 - Giac noi giua cac bo
 X3,Dau day dien tro xa (gan khung),"Dau day 2 cuc cao ap, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
-X4,Dau day dien tro nap DC (gan khung),Dau day 2 cuc cao ap,,5 - Giac noi giua cac bo
+X4,Dau day mach nap DC: tu sau cam bien dong (DCF_P) va ra dien tro nap,Dau day 2 cuc cao ap,,5 - Giac noi giua cac bo
 X5,Cuon K5 (tu bo C),Header 2 chan co khoa,,5 - Giac noi giua cac bo
 X6,Cuon K6 (tu bo C),Header 2 chan co khoa,,5 - Giac noi giua cac bo
 X7,Lay mau ap bus sang bo S,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo

@@ -1,6 +1,6 @@
 Netlist rieng cua bo G-C - driver cong pha C (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
-+15V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1
++24V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1
 +3V3               [ra ngoai] C78.1 C82.1 C86.1 C90.1 U13.VCC1 U14.VCC1 U15.VCC1 U16.VCC1 X27.3
 DCN                [ra ngoai] C87.2 C88.2 C89.1 D30.2 PS12.COM R80.2 U16.GND2 X26.8
 DCP                [ra ngoai] D23.2 X26.9

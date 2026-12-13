@@ -1,6 +1,6 @@
 PCB statistics report
 =====================
-- Date: 12/13/2026 8:59:44 AM
+- Date: 12/13/2026 9:37:51 AM
 - Project: rb-acdc-p2
 - Board name: rb-acdc-p2
 
@@ -9,8 +9,8 @@ Board
 - Width: 325.0000 mm
 - Height: 170.0000 mm
 - Area: 55250.00 mm²
-- Front copper area: 2905.369 mm²
-- Back copper area: 3944.904 mm²
+- Front copper area: 3286.158 mm²
+- Back copper area: 6263.365 mm²
 - Min track clearance: 2.2000 mm
 - Min track width: 0.3000 mm
 - Min drill diameter: 0.9000 mm
@@ -31,7 +31,7 @@ Pads
 
 Vias
 ----
-- Through vias: 1
+- Through vias: 3
 - Blind vias: 0
 - Buried vias: 0
 - Micro vias: 0
@@ -56,6 +56,6 @@ Drill holes
 |    14 | Round | 1.0000 mm | 1.0000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
 |     6 | Round | 4.3000 mm | 4.3000 mm |   NPTH |     Pad |        F.Cu |       B.Cu |
 |     3 | Round | 1.3000 mm | 1.3000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
+|     3 | Round | 1.0000 mm | 1.0000 mm |    PTH |     Via |        F.Cu |       B.Cu |
 |     2 | Round | 0.9000 mm | 0.9000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
 |     1 | Round | 4.3000 mm | 4.3000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
-|     1 | Round | 1.0000 mm | 1.0000 mm |    PTH |     Via |        F.Cu |       B.Cu |

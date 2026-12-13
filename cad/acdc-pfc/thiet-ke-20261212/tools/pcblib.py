@@ -63,15 +63,18 @@ def footprint(c):
         if cls.startswith("Tu X2"): return "CAP_X2_BOX_32x18_P28", two(pins, 14.0, 2.4, 2.4, 1.2), (32, 18)
         if cls.startswith("Tu Y2"): return "CAP_Y2_P10", two(pins, 5.0, 2.2, 2.2, 1.0), (13, 6)
         if cls.startswith("Dien tro dap tu Y"): return "R_TRUC_2W_P15", two(pins, 7.5, 2.2, 2.2, 1.0), (18, 5)
-        if cls.startswith("Tu loc AC MKP"): return "CAP_MKP_BOX_58x45_P52", two(pins, 26.0, 3.2, 3.2, 1.6), (58, 45)
+        if cls.startswith("Tu loc AC MKP"):   # Vishay MKP1847H62035..5 (doc 26067, 10/2024): ban 4 chan, P1 = 52.5, P2 = 20.3, lo 1.7, chan 1.2; than 57.5 x 35 x 50
+            a, b2 = sorted(pins); return "MKP1847H_4PIN_P52", [P(a, -26.25, -10.15, 3.2, 3.2, 1.7), P(a, -26.25, 10.15, 3.2, 3.2, 1.7), P(b2, 26.25, -10.15, 3.2, 3.2, 1.7), P(b2, 26.25, 10.15, 3.2, 3.2, 1.7)], (59.3, 37.0)
         return "RC_0805", two(pins, 1.0, 0.9, 1.2), (3.2, 1.6)
     if part == "MOV_V":
-        return ("GDT_P10" if cls.startswith("Ong phong") else "MOV_D20_P10"), two(pins, 5.0, 2.4, 2.4, 1.2), (22, 8)
+        return ("GDT_P10" if cls.startswith("Ong phong") else "MOV_D20_P10"), two(pins, 5.0, 2.4, 2.4, 1.3), (22, 8)   # TDK S20K510: buoc chan 10, chan 1.0, rong 21.5, day 7.1 (khop). GDT: chua doi chieu
     if part == "CP_V": return "CAP_RADIAL_D10_P5", [P(sorted(pins)[0], 0, -2.5, 1.8, 1.8, 0.9), P(sorted(pins)[1], 0, 2.5, 1.8, 1.8, 0.9)], (10.5, 10.5)
     if part in ("D_H", "D_V", "DU_V"):
         if "noi tiep" in cls: return "D_2x_NOI_TIEP_P9", two(pins, 4.5, 1.5, 2.0), (11, 2.8)
         if "1.5 kW" in cls or "5 A" in cls: return "D_SMC", two(pins, 3.5, 2.0, 3.0), (9.5, 6.4)
         return "D_SMA", two(pins, 2.0, 1.4, 1.6), (5.8, 3.0)
+    if part == "FUSE_H" and "10x38" in cls:   # 2 kep Schurter CSO 0751.050x (1500 V, 32 A): moi kep 2 chan lo 2.35 cach 15, lo giua 3.4; hai kep cach tam 30. Lo giua noi cung net voi kep
+        a, b2 = sorted(pins); return "FUSE_10x38_2xCSO", [P(a, -22.5, 0, 4.0, 4.0, 2.35), P(a, -15.0, 0, 4.6, 4.6, 3.4), P(a, -7.5, 0, 4.0, 4.0, 2.35), P(b2, 7.5, 0, 4.0, 4.0, 2.35), P(b2, 15.0, 0, 4.6, 4.6, 3.4), P(b2, 22.5, 0, 4.0, 4.0, 2.35)], (52, 14)
     if part == "FUSE_H": return "FUSE_5x20_HOLDER_P22", two(pins, 11.0, 2.4, 2.4, 1.3), (25, 8)
     if part == "XTAL_H": return "XTAL_SMD_P4", two(pins, 2.0, 1.4, 2.0), (6, 3.6)
     if part == "NMOS":
@@ -84,17 +87,38 @@ def footprint(c):
     if part == "AND8": return "SO12_GIUCHO_P1", dual(["A", "B", "C", "D", "E", "GND"], ["VCC", "F", "G", "H", "", "Y"], 2.5), (7.4, 7.0)
     if part == "AND4": return "SO14_GIUCHO_P1", dual(["1A", "1B", "1Y", "2A", "2B", "2Y", "GND"], ["VCC", "4B", "4A", "4Y", "3B", "3A", "3Y"], 2.5), (7.4, 8.0)
     if part == "OPTO": return "OPTO_4_GIUCHO", dual(["A", "K"], ["C", "E"], 4.0, pl=2.0), (10.4, 5.0)
-    if part == "ISOCAN": return "SO8W_CACH_LY_GIUCHO", dual(["VCC1", "TXD", "RXD", "GND1"], ["VCC2", "CANH", "CANL", "GND2"], 5.0), (12.4, 5.0)
+    if part == "ISOCAN":      # TI ISO1042 DW-16 (SLLSF09F): pad 2.0x0.6, buoc 1.27, tam hang 9.3
+        return "SOIC16W_ISO1042", dual(["VCC1", "GND1", "TXD", "NC", "RXD", "NC", "NC", "GND1"], ["VCC2", "GND2", "NC", "CANH", "CANL", "VCC2", "GND2", "GND2"], 4.65, pl=1.27, w=2.0, h=0.6), (11.4, 10.3)
+    if part == "ISOCAN_CU": return "SO8W_CACH_LY_GIUCHO", dual(["VCC1", "TXD", "RXD", "GND1"], ["VCC2", "CANH", "CANL", "GND2"], 5.0), (12.4, 5.0)
     if part == "GDRV": return "SO14_CACH_LY_SIEU_RONG_GIUCHO", dual(["VCC1", "IN+", "IN-", "RDY", "FLT#", "RST#", "GND1"], ["DESAT", "VCC2", "OUTH", "OUTL", "CLAMP", "GND2", "VEE2"], 8.0), (14.0, 8.0)
-    if part == "ISOAMP": return "SO8_CACH_LY_SIEU_RONG_GIUCHO", dual(["VDD1", "IN", "GND1"], ["VDD2", "OUTP", "OUTN", "GND2"], 8.0, pl=1.5, pr=1.0), (14.0, 5.0)
+    if part == "ISOAMP":      # TI AMC1411 DWL (SBASAA7A): pad 1.875x0.6, buoc 1.27, tam hang 16.475 (kieu toi uu duong ro). Chan 3 SHTDN noi GND1
+        return "SOIC8_DWL_AMC1411", dual(["VDD1", "IN", "GND1", "GND1"], ["VDD2", "OUTP", "OUTN", "GND2"], 8.2375, pl=1.27, w=1.875, h=0.6), (17.4, 6.5)
+    if part == "ISOAMP_CU": return "SO8_CACH_LY_SIEU_RONG_GIUCHO", dual(["VDD1", "IN", "GND1"], ["VDD2", "OUTP", "OUTN", "GND2"], 8.0, pl=1.5, pr=1.0), (14.0, 5.0)
     if part == "ISODCDC": return "DCDC_CACH_LY_SIP_GIUCHO", [P("VIN", -8, -1.5, 1.6, 1.6, 0.9), P("GND", -8, 1.5, 1.6, 1.6, 0.9), P("+V", 8, -2.5, 1.6, 1.6, 0.9), P("COM", 8, 0, 1.6, 1.6, 0.9), P("-V", 8, 2.5, 1.6, 1.6, 0.9)], (20, 9)
-    if part == "ISO5": return "DCDC_CACH_LY_SIP_GIUCHO", [P("VIN", -8, -1.5, 1.6, 1.6, 0.9), P("GND", -8, 1.5, 1.6, 1.6, 0.9), P("+V", 8, -1.5, 1.6, 1.6, 0.9), P("COM", 8, 1.5, 1.6, 1.6, 0.9)], (20, 8)
+    if part == "ISO5" and "tang cuong" not in cls:   # RECOM R1SX-0505/H (REV 7/2023): pad 1.27x2.54, buoc 2.54, tam hang 9.53; chan 1 -Vin, 2 +Vin, 4 -Vout, 5 +Vout, 8 NC
+        return "R1SX_SMD", [P("GND", -3.81, 4.765, 1.27, 2.54), P("VIN", -1.27, 4.765, 1.27, 2.54), P("COM", 3.81, 4.765, 1.27, 2.54), P("+V", 3.81, -4.765, 1.27, 2.54), P("NC", -3.81, -4.765, 1.27, 2.54)], (12.75, 11.1)
+    if part == "ISO5":        # RECOM RHV2-0505S/R20 (REV 1/2022): SIP16 45x15x17, chan 1 +Vin, 2 -Vin, 14 -Vout, 16 +Vout; hang chan cach mep dai 1.5. Lo 0.8 mm la GIA DINH (chan 0.5x0.25)
+        return "RHV2_SIP16", [P("VIN", -19.05, 6.0, 1.6, 1.6, 0.8), P("GND", -16.51, 6.0, 1.6, 1.6, 0.8), P("COM", 13.97, 6.0, 1.6, 1.6, 0.8), P("+V", 19.05, 6.0, 1.6, 1.6, 0.8)], (45.0, 15.0)
+    if part == "ISO5_CU": return "DCDC_CACH_LY_SIP_GIUCHO", [P("VIN", -8, -1.5, 1.6, 1.6, 0.9), P("GND", -8, 1.5, 1.6, 1.6, 0.9), P("+V", 8, -1.5, 1.6, 1.6, 0.9), P("COM", 8, 1.5, 1.6, 1.6, 0.9)], (20, 8)
+    if part == "DCDC" and cls.startswith("Module/IC buck"):   # RECOM RPMB-3.0 (REV 1/2020): LGA 25 pad 1.06, luoi 5x5 buoc 2.29; hang A-E, cot 1-5
+        fn = {"A1": "VIN", "A2": "VIN", "A5": "VOUT", "B5": "VOUT", "C5": "VOUT", "C1": "NC", "D1": "NC", "E1": "NC", "E2": "NC", "E5": "NC"}   # C5 = Sense noi Vout; C1 CTRL de ho = bat; E5 Trim de ho
+        return "RPMB_LGA25", [P(fn.get("ABCDE"[r] + str(c + 1), "GND"), (c - 2) * 2.29, (r - 2) * 2.29, 1.06, 1.06) for r in range(5) for c in range(5)], (12.19, 12.19)
     if part == "DCDC": return "DCDC_SIP3_GIUCHO", [P("VIN", -2.5, 0, 1.6, 1.6, 0.9), P("GND", 0, 0, 1.6, 1.6, 0.9), P("VOUT", 2.5, 0, 1.6, 1.6, 0.9)], (12, 8)
-    if part == "DCDC2": return "DCDC_SIP5_GIUCHO", [P("VIN", -7.5, 0, 1.6, 1.6, 0.9), P("GND", -5, 0, 1.6, 1.6, 0.9), P("+VO", 2.5, 0, 1.6, 1.6, 0.9), P("COM", 5, 0, 1.6, 1.6, 0.9), P("-VO", 7.5, 0, 1.6, 1.6, 0.9)], (22, 10)
+    if part == "DCDC2":       # Traco THD 10-2423N (Rev 10/2026): DIP-24 31.8x20.3, buoc 2.54, hang cach 15.22. Lo khoan 1.1 mm la GIA DINH
+        fn = {1: "NC", 2: "GND", 3: "GND", 9: "COM", 11: "-VO", 14: "+VO", 16: "COM", 22: "VIN", 23: "VIN"}
+        return "THD10_DIP24", [P(nm, ((n - 1) if n <= 12 else (24 - n)) * 2.54 - 13.97, 7.61 if n <= 12 else -7.61, 2.0, 2.0, 1.1) for n, nm in fn.items()], (31.8, 20.3)
+    if part == "DCDC2_CU": return "DCDC_SIP5_GIUCHO", [P("VIN", -7.5, 0, 1.6, 1.6, 0.9), P("GND", -5, 0, 1.6, 1.6, 0.9), P("+VO", 2.5, 0, 1.6, 1.6, 0.9), P("COM", 5, 0, 1.6, 1.6, 0.9), P("-VO", 7.5, 0, 1.6, 1.6, 0.9)], (22, 10)
     if part == "DIP4": return "DIP_SW4_GIUCHO", dual(["1", "2", "3", "4"], ["8", "7", "6", "5"], 4.0, pl=2.0, w=1.5, h=1.5, th=0.8), (10, 10)
     if part == "REL3":   # ro-le 3 cuc: tiep diem 1-2, 3-4, 5-6 (2 hang, ra day len tren / xuong duoi); cuon A1, A2 o canh ben, cach tiep diem >= 14 mm
         return "RELAY_3P_GIUCHO", [P(str(2 * k + 1), (k - 1) * 10.0 + 8, -7.5, 3.0, 3.0, 1.6) for k in range(3)] + [P(str(2 * k + 2), (k - 1) * 10.0 + 8, 7.5, 3.0, 3.0, 1.6) for k in range(3)] + \
                [P("A1", -22, -5, 2.0, 2.0, 1.0), P("A2", -22, 5, 2.0, 2.0, 1.0)], (54, 30)
+    if part == "MCU" and MCU_PINS:                    # so chan THAT theo datasheet: MCU_PINS[i] = ten chan (chuc nang hoac ten cong) cua chan so i + 1
+        o = []
+        for i, nm in enumerate(MCU_PINS):
+            s, k = divmod(i, 25); t = (k - 12) * 0.5
+            x, y, w, h = [(-7.75, t, 1.2, 0.3), (t, 7.75, 0.3, 1.2), (7.75, -t, 1.2, 0.3), (-t, -7.75, 0.3, 1.2)][s]
+            o.append(P(nm, x, y, w, h))
+        return "LQFP100_P0.5_STM32G474V", o, (14, 14)
     if part == "MCU":
         from_l = [n for n in MCU_ORDER[0] if n in pins]; from_r = [n for n in MCU_ORDER[1] if n in pins]
         sides = [from_l[:25], from_l[25:] + from_r[25:], from_r[:25], []]
@@ -102,11 +126,12 @@ def footprint(c):
         for s, names in enumerate(sides):
             for i in range(25):
                 nm = names[i] if i < len(names) else "NC%d" % (s * 25 + i + 1); t = (i - 12) * 0.5
-                x, y, w, h = [(-8.0, t, 1.5, 0.28), (t, 8.0, 0.28, 1.5), (8.0, -t, 1.5, 0.28), (-t, -8.0, 0.28, 1.5)][s]
+                x, y, w, h = [(-7.75, t, 1.2, 0.3), (t, 7.75, 0.3, 1.2), (7.75, -t, 1.2, 0.3), (-t, -7.75, 0.3, 1.2)][s]
                 o.append(P(nm, x, y, w, h))
         return "LQFP100_P0.5_CHAN_TAM", o, (14, 14)
     raise KeyError("chua co footprint cho %s (%s)" % (part, cls))
 MCU_ORDER = ([], [])
+MCU_PINS = []
 
 # ------------------------------------------------------------------ bo mach
 class Board:
@@ -139,7 +164,9 @@ class Board:
             if p["th"]: o.append('(pad "%s" thru_hole circle (at %s %s) (size %s %s) (drill %s) (layers "*.Cu" "*.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), f(p["th"]), ns))
             else: o.append('(pad "%s" smd rect (at %s %s) (size %s %s) (layers "F.Cu" "F.Paste" "F.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), ns))
             ax, ay = x + dx, y + dy
-            assert abs(ax / G - round(ax / G)) < 1e-6 and abs(ay / G - round(ay / G)) < 1e-6, ("chan lech luoi", ref, p["n"], ax, ay)
+            gx, gy = round(ax / G) * G, round(ay / G) * G      # chan lech luoi: file KiCad giu vi tri that, bo di day dung diem luoi gan nhat (phai nam trong pad)
+            assert abs(gx - ax) <= w / 2 - 0.02 and abs(gy - ay) <= h / 2 - 0.02, ("diem luoi gan nhat nam ngoai pad", ref, p["n"], ax, ay, w, h)
+            ax, ay = gx, gy
             s.pads.append(dict(ref=ref, pin=p["n"], net=net, x=ax, y=ay, w=w, h=h, th=p["th"]))
         missing = set(c["pins"]) - {p["n"] for p in pads}
         assert not missing, ("footprint thieu chan", ref, c["part"], missing)
