@@ -90,11 +90,16 @@ def footprint(c):
     if part == "ISOCAN":      # TI ISO1042 DW-16 (SLLSF09F): pad 2.0x0.6, buoc 1.27, tam hang 9.3
         return "SOIC16W_ISO1042", dual(["VCC1", "GND1", "TXD", "NC", "RXD", "NC", "NC", "GND1"], ["VCC2", "GND2", "NC", "CANH", "CANL", "VCC2", "GND2", "GND2"], 4.65, pl=1.27, w=2.0, h=0.6), (11.4, 10.3)
     if part == "ISOCAN_CU": return "SO8W_CACH_LY_GIUCHO", dual(["VCC1", "TXD", "RXD", "GND1"], ["VCC2", "CANH", "CANL", "GND2"], 5.0), (12.4, 5.0)
-    if part == "GDRV": return "SO14_CACH_LY_SIEU_RONG_GIUCHO", dual(["VCC1", "IN+", "IN-", "RDY", "FLT#", "RST#", "GND1"], ["DESAT", "VCC2", "OUTH", "OUTL", "CLAMP", "GND2", "VEE2"], 8.0), (14.0, 8.0)
+    if part == "GDRV":        # TI UCC21750 DW-16 (SLUSD78C): kieu pad "HV / isolation option" 1.65x0.6, buoc 1.27, tam hang 9.75 -> duong ro 8.1 mm. Ve quay 180 do: so cap (chan 9-16) ben trai
+        # chan 1 AIN noi COM (khong dung), chan 16 APWM de ho
+        return "SOIC16W_UCC21750_HV", dual(["GND1", "IN+", "IN-", "RDY", "FLT#", "RST#", "VCC1", "NC"], ["VEE2", "CLAMP", "OUTL", "VCC2", "OUTH", "GND2", "DESAT", "GND2"], 4.875, pl=1.27, w=1.65, h=0.6), (11.8, 10.5)
     if part == "ISOAMP":      # TI AMC1411 DWL (SBASAA7A): pad 1.875x0.6, buoc 1.27, tam hang 16.475 (kieu toi uu duong ro). Chan 3 SHTDN noi GND1
         return "SOIC8_DWL_AMC1411", dual(["VDD1", "IN", "GND1", "GND1"], ["VDD2", "OUTP", "OUTN", "GND2"], 8.2375, pl=1.27, w=1.875, h=0.6), (17.4, 6.5)
     if part == "ISOAMP_CU": return "SO8_CACH_LY_SIEU_RONG_GIUCHO", dual(["VDD1", "IN", "GND1"], ["VDD2", "OUTP", "OUTN", "GND2"], 8.0, pl=1.5, pr=1.0), (14.0, 5.0)
-    if part == "ISODCDC": return "DCDC_CACH_LY_SIP_GIUCHO", [P("VIN", -8, -1.5, 1.6, 1.6, 0.9), P("GND", -8, 1.5, 1.6, 1.6, 0.9), P("+V", 8, -2.5, 1.6, 1.6, 0.9), P("COM", 8, 0, 1.6, 1.6, 0.9), P("-V", 8, 2.5, 1.6, 1.6, 0.9)], (20, 9)
+    if part == "ISODCDC":     # Murata MGJ1D241505MPC (KDC_MGJ1_C01 trang 17): 8 chan SMD 2 hang, pad 1.00x2.30, buoc 2.54, chan 2 -> chan 3 cach 10.92 (qua vach cach ly), hai hang cach 13.97
+        # (13.97 la khoang cach hang: SUY RA tu bo cuc van ban cua ban ve, chua xem duoc hinh). Chan 1 -Vin, 2 NA, 3/4 -Vout, 5 +Vout, 6 0V, 7 NC, 8 +Vin
+        return "MGJ1_SMD8", [P("GND", -8.0, -6.985, 1.0, 2.3), P("NC", -5.46, -6.985, 1.0, 2.3), P("-V", 5.46, -6.985, 1.0, 2.3), P("-V", 8.0, -6.985, 1.0, 2.3),
+                             P("+V", 8.0, 6.985, 1.0, 2.3), P("COM", 5.46, 6.985, 1.0, 2.3), P("NC", -5.46, 6.985, 1.0, 2.3), P("VIN", -8.0, 6.985, 1.0, 2.3)], (20.4, 16.6)
     if part == "ISO5" and "tang cuong" not in cls:   # RECOM R1SX-0505/H (REV 7/2023): pad 1.27x2.54, buoc 2.54, tam hang 9.53; chan 1 -Vin, 2 +Vin, 4 -Vout, 5 +Vout, 8 NC
         return "R1SX_SMD", [P("GND", -3.81, 4.765, 1.27, 2.54), P("VIN", -1.27, 4.765, 1.27, 2.54), P("COM", 3.81, 4.765, 1.27, 2.54), P("+V", 3.81, -4.765, 1.27, 2.54), P("NC", -3.81, -4.765, 1.27, 2.54)], (12.75, 11.1)
     if part == "ISO5":        # RECOM RHV2-0505S/R20 (REV 1/2022): SIP16 45x15x17, chan 1 +Vin, 2 -Vin, 14 -Vout, 16 +Vout; hang chan cach mep dai 1.5. Lo 0.8 mm la GIA DINH (chan 0.5x0.25)
@@ -161,7 +166,10 @@ class Board:
         for p in pads:
             dx, dy = R(p["x"], p["y"]); w, h = (p["h"], p["w"]) if rot in (90, 270) else (p["w"], p["h"])
             net = c["pins"].get(p["n"]); ns = ' (net %d "%s")' % (s.nid(net), net) if net else ""
-            if p["th"]: o.append('(pad "%s" thru_hole circle (at %s %s) (size %s %s) (drill %s) (layers "*.Cu" "*.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), f(p["th"]), ns))
+            if p.get("slot"):      # lo ranh ma (chan det cua ro-le cong suat): slot = (dai theo x, rong theo y) truoc khi quay
+                sw, sh_ = (p["slot"][1], p["slot"][0]) if rot in (90, 270) else p["slot"]
+                o.append('(pad "%s" thru_hole oval (at %s %s) (size %s %s) (drill oval %s %s) (layers "*.Cu" "*.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), f(sw), f(sh_), ns))
+            elif p["th"]: o.append('(pad "%s" thru_hole circle (at %s %s) (size %s %s) (drill %s) (layers "*.Cu" "*.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), f(p["th"]), ns))
             else: o.append('(pad "%s" smd rect (at %s %s) (size %s %s) (layers "F.Cu" "F.Paste" "F.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), ns))
             ax, ay = x + dx, y + dy
             gx, gy = round(ax / G) * G, round(ay / G) * G      # chan lech luoi: file KiCad giu vi tri that, bo di day dung diem luoi gan nhat (phai nam trong pad)
@@ -179,6 +187,10 @@ class Board:
         s.items.append('(gr_text "%s" (at %s %s) (layer "%s") (effects (font (size %s %s) (thickness %s)) (justify left)))' % (t, f(x), f(y), layer, f(sz), f(sz), f(sz * 0.13)))
     def rect(s, x1, y1, x2, y2, layer="Cmts.User", w=0.15):
         s.items.append('(gr_rect (start %s %s) (end %s %s) (stroke (width %s) (type solid)) (fill none) (layer "%s"))' % (f(x1), f(y1), f(x2), f(y2), f(w), layer))
+    def wire(s, net, pts, layer="B.Cu", w=TW):
+        """day dat tay (co dinh): Freerouting giu nguyen va noi tiep vao."""
+        for a, c in zip(pts, pts[1:]):
+            s.items.append('(segment (start %s %s) (end %s %s) (width %s) (layer "%s") (net %d))' % (f(a[0]), f(a[1]), f(c[0]), f(c[1]), f(w), layer, s.nid(net)))
     def plane(s, net, layer, x1, y1, x2, y2):
         """mat dong lop trong; cac chan SMD cua net nay se duoc tha via xuong mat dong."""
         s.planes.setdefault(net, []).append((x1, y1, x2, y2)); s.zones.append((net, layer, x1, y1, x2, y2))
@@ -445,6 +457,40 @@ class Board:
         return s.nfr
     def render(s, out):
         subprocess.run([KICAD, "pcb", "render", "--side", "top", "-w", "1800", "-h", str(int(1800 * s.H / s.W)), "--zoom", "0.95", "-o", "%s/%s-render.png" % (out, s.name), "%s/%s.kicad_pcb" % (out, s.name)], capture_output=True, text=True)
+    def neckdown(s, out, w=0.18, loops=6):
+        """Thu hep cuc bo cac doan day bi DRC bao thieu khoang cach (Freerouting dat day lech luoi vai chuc um canh pad IC chan day).
+        Chi dong toi doan day duoc neu trong bao cao; be rong day nho nhat cua bo thanh w (ghi vao .kicad_pro). Tra ve so doan da thu hep."""
+        import pcbnew
+        pcb = "%s/%s.kicad_pcb" % (out, s.name); pro = "%s/%s.kicad_pro" % (out, s.name); done = 0
+        for _ in range(loops):
+            t = open("%s/%s-drc.rpt" % (out, s.name), encoding="utf-8").read()
+            hits = re.findall(r'@\(([\d.]+) mm, ([\d.]+) mm\): Track \[([^\]]+)\] on (\S+?),', "\n".join(b for b in re.split(r'(?m)^(?=\[)', t) if b.startswith("[clearance]")))
+            if not hits: break
+            bd = pcbnew.LoadBoard(pcb); n = 0
+            for x, y, net, lay in hits:
+                x, y = float(x), float(y)
+                for tr in bd.GetTracks():
+                    if tr.GetClass() != "PCB_TRACK" or tr.GetNetname() != net or tr.GetLayerName() != lay: continue
+                    if any(abs(pcbnew.ToMM(q.x) - x) < 0.003 and abs(pcbnew.ToMM(q.y) - y) < 0.003 for q in (tr.GetStart(), tr.GetEnd())) and pcbnew.ToMM(tr.GetWidth()) > w + 1e-6:
+                        tr.SetWidth(pcbnew.FromMM(w)); n += 1
+            if not n:                       # da hep het co roi ma van thieu: day cac dau mut cua doan day ra xa pad 0,05 mm (keo theo cac doan cung net chung dau mut)
+                for blk in re.split(r'(?m)^(?=\[)', t):
+                    m = re.search(r'@\(([\d.]+) mm, ([\d.]+) mm\): Track \[([^\]]+)\] on (\S+?),', blk); mp = re.search(r'@\(([\d.]+) mm, ([\d.]+) mm\): Pad ', blk)
+                    if not (blk.startswith("[clearance]") and m and mp): continue
+                    x, y, px, py = float(m.group(1)), float(m.group(2)), float(mp.group(1)), float(mp.group(2)); net, lay = m.group(3), m.group(4)
+                    trs = [tr for tr in bd.GetTracks() if tr.GetClass() == "PCB_TRACK" and tr.GetNetname() == net and tr.GetLayerName() == lay]
+                    seg = [tr for tr in trs if any(abs(pcbnew.ToMM(q.x) - x) < 0.003 and abs(pcbnew.ToMM(q.y) - y) < 0.003 for q in (tr.GetStart(), tr.GetEnd()))]
+                    for q in ({(tr.GetStart().x, tr.GetStart().y) for tr in seg} | {(tr.GetEnd().x, tr.GetEnd().y) for tr in seg}):
+                        dx, dy = pcbnew.ToMM(q[0]) - px, pcbnew.ToMM(q[1]) - py; d = (dx * dx + dy * dy) ** 0.5 or 1.0
+                        nq = pcbnew.VECTOR2I(q[0] + pcbnew.FromMM(0.05 * dx / d), q[1] + pcbnew.FromMM(0.05 * dy / d))
+                        for tr in trs:
+                            if (tr.GetStart().x, tr.GetStart().y) == q: tr.SetStart(nq); n += 1
+                            if (tr.GetEnd().x, tr.GetEnd().y) == q: tr.SetEnd(nq); n += 1
+                if not n: break
+            pcbnew.SaveBoard(pcb, bd); done += n
+            j = json.load(open(pro, encoding="utf-8")); j["board"]["design_settings"]["rules"]["min_track_width"] = w; json.dump(j, open(pro, "w", encoding="utf-8"), indent=1)
+            s.drc(out)
+        return done
     def finish(s, out, nrule):
         nv, nu, kinds = s.drc(out)
         print("%s: %s x %s mm, %d footprint, %d net, %d doan day, %d via, %d luat cach dien | di day hong %d | DRC %d vi pham, %d chan chua noi %s" % (

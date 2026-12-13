@@ -1,51 +1,43 @@
 
-== dong 35 um moi lop; do tang nhiet cho phep 20 K ==
-Duong dong                                          can A   chiu A du phong  ket luan
-P1  vung dong pha SW (mo-dun -> Hall), 4 lop         85.0    170.7     2.0x  DAT
-P1  vung dong pha AC (Hall -> coc ra), 4 lop         85.0    151.3     1.8x  DAT
-P1  mat phang DCP (1 lop trong, rong ~200)           66.0     75.6     1.1x  SAT
-P1  mat phang DCN (1 lop trong, rong ~200)           66.0     75.6     1.1x  SAT
-P1  mat phang NP (2 lop ngoai, rong ~200)            47.0    302.3     6.4x  DAT
-P1  nhanh ra DC 10 mm, 4 lop (F4, K3)                50.0     51.7     1.0x  SAT
-P1  chan tu bus 5 mm, 2 lop ngoai                     7.9     20.8     2.6x  DAT
-P1  mach nap DC 2 mm, 2 lop ngoai                     3.0     10.7     3.6x  DAT
-P1  mach xa tu 2 mm, 2 lop ngoai                      1.0     10.7    10.7x  DAT
-P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf)           10.0      8.9     0.9x  THIEU
-
 == dong 70 um moi lop; do tang nhiet cho phep 20 K ==
 Duong dong                                          can A   chiu A du phong  ket luan
-P1  vung dong pha SW (mo-dun -> Hall), 4 lop         85.0    282.2     3.3x  DAT
-P1  vung dong pha AC (Hall -> coc ra), 4 lop         85.0    250.0     2.9x  DAT
+P1  thanh pha (mo-dun -> coc AC), 2 lop trong ~55 mm     85.0     98.0     1.2x  SAT
+P1  thanh pha, 4 lop (doan khong co day cong, 68 mm)     85.0    342.8     4.0x  DAT
 P1  mat phang DCP (1 lop trong, rong ~200)           66.0    124.9     1.9x  DAT
 P1  mat phang DCN (1 lop trong, rong ~200)           66.0    124.9     1.9x  DAT
 P1  mat phang NP (2 lop ngoai, rong ~200)            47.0    499.6    10.6x  DAT
-P1  nhanh ra DC 10 mm, 4 lop (F4, K3)                50.0     85.4     1.7x  DAT
 P1  chan tu bus 5 mm, 2 lop ngoai                     7.9     34.4     4.4x  DAT
-P1  mach nap DC 2 mm, 2 lop ngoai                     3.0     17.7     5.9x  DAT
-P1  mach xa tu 2 mm, 2 lop ngoai                      1.0     17.7    17.7x  DAT
+R   bo ro-le AC: mat dong 25 mm, 4 lop               85.0    166.0     2.0x  DAT
 P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf)           10.0     14.7     1.5x  SAT
 
 == ngoai 105 um, trong 70 um; do tang nhiet cho phep 20 K ==
 Duong dong                                          can A   chiu A du phong  ket luan
-P1  vung dong pha SW (mo-dun -> Hall), 4 lop         85.0    346.5     4.1x  DAT
-P1  vung dong pha AC (Hall -> coc ra), 4 lop         85.0    307.0     3.6x  DAT
+P1  thanh pha (mo-dun -> coc AC), 2 lop trong ~55 mm     85.0     98.0     1.2x  SAT
+P1  thanh pha, 4 lop (doan khong co day cong, 68 mm)     85.0    420.9     5.0x  DAT
 P1  mat phang DCP (1 lop trong, rong ~200)           66.0    124.9     1.9x  DAT
 P1  mat phang DCN (1 lop trong, rong ~200)           66.0    124.9     1.9x  DAT
 P1  mat phang NP (2 lop ngoai, rong ~200)            47.0    670.4    14.3x  DAT
-P1  nhanh ra DC 10 mm, 4 lop (F4, K3)                50.0    104.9     2.1x  DAT
 P1  chan tu bus 5 mm, 2 lop ngoai                     7.9     46.2     5.9x  DAT
-P1  mach nap DC 2 mm, 2 lop ngoai                     3.0     23.8     7.9x  DAT
-P1  mach xa tu 2 mm, 2 lop ngoai                      1.0     23.8    23.8x  DAT
+R   bo ro-le AC: mat dong 25 mm, 4 lop               85.0    203.8     2.4x  DAT
+P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf)           10.0     14.7     1.5x  SAT
+
+== dong 105 um ca 4 lop (P1 va bo R ghi tren ban ve); do tang nhiet cho phep 20 K ==
+Duong dong                                          can A   chiu A du phong  ket luan
+P1  thanh pha (mo-dun -> coc AC), 2 lop trong ~55 mm     85.0    131.5     1.5x  DAT
+P1  thanh pha, 4 lop (doan khong co day cong, 68 mm)     85.0    460.0     5.4x  DAT
+P1  mat phang DCP (1 lop trong, rong ~200)           66.0    167.6     2.5x  DAT
+P1  mat phang DCN (1 lop trong, rong ~200)           66.0    167.6     2.5x  DAT
+P1  mat phang NP (2 lop ngoai, rong ~200)            47.0    670.4    14.3x  DAT
+P1  chan tu bus 5 mm, 2 lop ngoai                     7.9     46.2     5.9x  DAT
+R   bo ro-le AC: mat dong 25 mm, 4 lop               85.0    222.7     2.6x  DAT
 P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf)           10.0     14.7     1.5x  SAT
 
 Nguon con so dong:
-  P1  vung dong pha SW (mo-dun -> Hall), 4 lop: dong luoi khi luoi thap 342 V (mo phong)
-  P1  vung dong pha AC (Hall -> coc ra), 4 lop: nhu tren
+  P1  thanh pha (mo-dun -> coc AC), 2 lop trong ~55 mm: dong luoi khi luoi thap 342 V (mo phong); lop ngoai bi day cong khoet nen KHONG tinh
+  P1  thanh pha, 4 lop (doan khong co day cong, 68 mm): nhu tren
   P1  mat phang DCP (1 lop trong, rong ~200): 45 A DC + 47 A rms gon tu (mo phong) -> can bac hai
   P1  mat phang DCN (1 lop trong, rong ~200): nhu tren
   P1  mat phang NP (2 lop ngoai, rong ~200): dong gon diem giua (mo phong)
-  P1  nhanh ra DC 10 mm, 4 lop (F4, K3): 45 A DC dinh muc, 50 A khi bus thap
   P1  chan tu bus 5 mm, 2 lop ngoai: dong gon moi tu (mo phong)
-  P1  mach nap DC 2 mm, 2 lop ngoai: dong nap ngan han, uoc luong
-  P1  mach xa tu 2 mm, 2 lop ngoai: 1100 V / dien tro xa, ngan han, uoc luong
+  R   bo ro-le AC: mat dong 25 mm, 4 lop: dong luoi khi luoi thap (mo phong)
   P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf): 1,45 A co ban + gon dong cat; 10 A la can tren GIA DINH, chua mo phong rieng

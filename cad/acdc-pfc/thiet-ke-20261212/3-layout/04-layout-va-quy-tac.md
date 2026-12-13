@@ -117,3 +117,64 @@ Tổn hao bán dẫn ~1,06 kW ở 50 kW, tới ~1,27 kW khi lưới thấp (mô 
 
 - Theo loại: `../bom-theo-loai.csv` (127 dòng, 511 linh kiện, ghi yêu cầu kỹ thuật thay cho mã hãng).
 - Từng linh kiện: `../1-schematic/bom-day-du.csv`.
+
+## Cập nhật 13/12/2026 (sau khi chốt bus 880 V, phương án B)
+
+| Bo | Kích thước | Tình trạng | Ghi chú |
+|---|---|---|---|
+| S (đo áp) | 206 × 104 | DRC 0 vi phạm, 0 chân hở | Footprint thật |
+| G-A/B/C (driver) | **156 × 82** (trước 120 × 82) | DRC 0 vi phạm, 0 chân hở | UCC21750 footprint thật (đường rò 8,1 mm); MGJ1D241505MPC theo datasheet, khoảng cách hai hàng 13,97 mm là suy ra — phải kiểm. Khe cách ly bo = 8 mm (giới hạn của linh kiện), có rãnh phay. Tụ, điện trở, diode vẫn là footprint chung |
+| P2 (lọc lưới) | **325 × 205** (trước 325 × 170) | DRC 0 vi phạm, 0 chân hở | Thêm dải 35 mm phía dưới cho 3 cầu chì dây đo + giắc X17. Khoảng cách lưới ≥ 6,3 mm. Dây: 4 mm (dòng chính tụ lọc, nạp), 2 mm (nhánh X2/Y2/chống sét), 1 mm (dây đo sau cầu chì) |
+| C (điều khiển) | 220 × 160 | Đang đi dây lại theo schematic 590 linh kiện | — |
+| P1 (công suất) | 460 × 385 | **CHƯA cập nhật** — còn bản cũ (mô-đun giữ chỗ, còn Hall, K5/K6) | Vướng: (1) luật 12,5 mm giữa hai mạng chênh cả bus không khớp với khoảng cách chân thật của mô-đun Vincotech (khoảng 10 mm) → kỹ sư phải chốt khoảng cách chức năng; (2) chưa đọc được kích thước bao, lỗ bắt tản nhiệt và chiều nhìn của bảng toạ độ chân; (3) bo driver nay dài 156 mm, phải bố trí lại quanh mô-đun |
+| Bo rơ-le AC (mới) | — | **CHƯA vẽ** | Toạ độ lỗ chân G9KA chưa đọc được; mạch hạ áp giữ cuộn chưa thiết kế; chờ chọn mã có/không tiếp điểm phụ |
+
+File sản xuất trong `9-gia-cong/pcb/` là bản cũ, chưa xuất lại.
+
+## Cập nhật 13/12/2026 (2) — sau khi đọc được bản vẽ datasheet (Poppler)
+
+| Bo | Kích thước | Tình trạng | Ghi chú |
+|---|---|---|---|
+| S (đo áp) | 206 × 104 | DRC 0 vi phạm, 0 chân hở | Dựng lại theo schematic 594 linh kiện |
+| G-A/B/C (driver) | 156 × 82 | DRC 0 vi phạm, 0 chân hở | Footprint MGJ1 đã đối chiếu với hình trang 17 (hai hàng cách 13,97 mm: đúng) |
+| P2 (lọc lưới) | 325 × 205 | DRC 0 vi phạm, 0 chân hở | — |
+| **P1 (công suất)** | **470 × 400** (trước 460 × 385) | **DRC 0 vi phạm, 0 chân hở**, đối chiếu 188 chân với netlist: 0 lệch | Làm lại, xem mục dưới |
+| **R (rơ-le AC, mới)** | **250 × 122** | **DRC 0 vi phạm, 0 chân hở** | Xem mục dưới |
+| C (điều khiển) | 220 × 160 | Xem dòng cuối tài liệu | — |
+
+File sản xuất (Gerber, khoan, toạ độ) của S, G-A/B/C, P2, P1, R đã xuất lại vào `9-gia-cong/pcb/` bằng `tools/xuat_san_xuat.sh`.
+
+### Bo P1 làm lại (`tools/gen_pcb.py`)
+
+- **Mô-đun thật:** footprint 46 chân Vincotech flow2 theo bảng toạ độ trang 33, đặt quay 180° (hàng DC hướng về giàn tụ, hàng pha hướng về cọc AC). Lỗ Ø12 cho 2 tháp bắt vít tản nhiệt (cách nhau 93 mm), 4 lỗ Ø2,7 cho trụ bắt bo (lưới 82 × 39) kèm vùng cấm đồng bán kính 3,5 mm. Chân TM11/12/14/15 và hai chân nhiệt điện trở để hở.
+- **Hướng đặt chân là điểm phải kiểm trước tiên:** tôi hiểu bảng toạ độ là hình nhìn từ phía chân (phía PCB) nên không lật gương. Nếu hiểu sai thì toàn bộ footprint bị lật. Phải đối chiếu với file 3D/CAD của hãng.
+- **Thanh pha:** Ph1 và Ph2 của mô-đun nối nhau trên bo bằng mặt đồng 4 lớp rồi xuống cọc M6. Hai lớp trong nguyên vẹn (~55 mm), hai lớp ngoài bị dây cổng khoét. Ước IPC-2221: 131 A cho phép so với 85 A cần (1,5 lần) nếu chỉ tính hai lớp trong, đồng 105 µm.
+- **Dây cổng:** 4 kênh đi xuống qua khe giữa các nhóm chân pha tới hàng 9 chân của bo driver. Kênh 1–3 trên mặt trên, kênh 4 (thế DCN) trên mặt dưới để cắt chéo kênh 3 ở lớp khác. Dây cổng dài 45–110 mm (pha B dài hơn 20 mm) — dài hơn mong muốn, do bo driver dài 156 mm; cần kỹ sư đánh giá điện cảm vòng cổng.
+- **Bo driver:** đứng thẳng, song song cạnh dưới mô-đun. Bo dài 156 mm > bước mô-đun 140 mm nên bo pha B lùi xuống 20 mm so với A và C. Khe giữa hai bo driver kề nhau khoảng 20 mm trừ chiều cao linh kiện.
+- **Chân 9 (DCP cho DESAT):** một dây 1 mm trên lớp In1 từ mặt phẳng DCP xuống hàng chân.
+- **Bỏ khỏi bo:** cầu chì F4/F5, cảm biến Hall, K5/K6 (đã ra khung). X4, X5, X6 vẫn còn trong netlist bo P1 nhưng không đặt (chỉ là điểm nối dây cũ) — cần xoá khỏi schematic ở lần sửa sau.
+- **Cọc DC:** X2.1 = DCP và X2.2 = DCN (M6, cách nhau 45 mm) đi ra cầu chì trên khung; X2.3 = OUT_P là cọc đỡ dây, không nối gì trên bo.
+
+**Khoảng cách cách điện trên P1 — ANH HOÀI ĐÃ DUYỆT 13/12 phương án phíp CTI ≥ 600 (3,2 / 5,0 mm); hai con số chờ kỹ sư đối chiếu bảng gốc IEC 60664-1.** Chân mô-đun chỉ cách nhau 7,7 mm (nhóm chênh nửa bus, 440 V) và 10 mm (chênh cả bus, 880 V); trừ đường kính pad còn 5,3 mm và 7,7 mm. Luật cũ (phíp thường, nhóm vật liệu IIIa: 6,3 mm và 12,5 mm) không thể đạt ở chân mô-đun. Bản này dùng luật cho phíp CTI ≥ 600 (nhóm vật liệu I): 3,2 mm đến 630 V và 5,0 mm đến 1000 V, áp cho cả bo P1, và ghi "PHÍP CTI ≥ 600" lên bo. Các con số này là giá trị thiết kế nhớ theo IEC 60664-1, CHƯA ĐỐI CHIẾU bản tiêu chuẩn. Phương án khác: phíp thường + phay rãnh giữa các nhóm chân + phủ keo (rãnh cắt vào mặt phẳng DC xếp chồng, tăng điện cảm), hoặc đổi mô-đun.
+
+### Bo R — rơ-le AC K1 (`tools/gen_pcb_r.py`)
+
+- 3 × Omron G9KA-1A1B-E, lỗ chân theo hình trang 5 datasheet (2 rãnh 3,8 × 26 cách 31,7; 2 lỗ cuộn 1,8 × 3,0 cách 31; 2 lỗ tiếp điểm phụ 1,4 × 2,0 cách 10,7). Vị trí ngang của cặp lỗ tiếp điểm phụ là đo trên hình, không có kích thước ghi — phải kiểm bằng file CAD của Omron.
+- Dòng chính: cọc M6 → mặt đồng 25 mm × 4 lớp × 105 µm → chân rơ-le. Ước IPC-2221 chịu 223 A so với 85 A cần.
+- 3 điện trở giữ cuộn 100 Ω 5 W (mỗi rơ-le một cái), 3 tiếp điểm phụ nối tiếp, giắc 5 chân về bo C (+24V_SAFE, COIL_K1, COIL_K1H, +24V, K1_AUX).
+- Cách điện: hai đầu tiếp điểm cùng pha 3,2 mm (bị giới hạn bởi rơ-le: hai rãnh cách nhau 5,7 mm); pha–pha 6,3 mm; lưới–hạ áp 14 mm.
+- **Lệch với schematic:** schematic vẫn vẽ K1 là một ký hiệu và điện trở giữ là một ký hiệu "3 ×", thuộc nhóm KHUNG; bo R tự tách thành K1A/B/C, RHA/B/C, 6 cọc M6 và giắc XR1. Cần đưa bo R thành một bo riêng trong schematic ở lần sửa sau. Cọc M6 và giắc XR1 chưa có trong BOM.
+
+### Bo C — kết quả cuối 13/12
+
+Đi dây lại theo schematic 594 linh kiện (214 linh kiện, 173 mạng, 2390 đoạn dây, 379 via): **DRC 0 vi phạm, 0 chân hở.** Freerouting để lại 5 chỗ thiếu 0,02–0,055 mm so với luật 0,2 mm cạnh chân vi điều khiển; `pcblib.neckdown()` đã thu hẹp riêng 10 đoạn dây đó từ 0,3 xuống 0,18 mm và dịch 4 đầu mút 0,05 mm. Vì vậy bề rộng dây nhỏ nhất của bo C là 0,18 mm (khoảng cách nhỏ nhất vẫn 0,2 mm) — nằm trong khả năng thường của xưởng PCB nhưng phải ghi khi đặt hàng. File sản xuất đã xuất lại.
+
+**Tất cả 9 bo (S, G-A, G-B, G-C, P2, P1, R, C) hiện DRC 0 vi phạm, 0 chân hở và khớp schematic 594 linh kiện**, trừ hai chỗ lệch đã nêu (X4/X5/X6 không đặt trên P1; bo R chưa là bo riêng trong schematic).
+
+### Sau khi sửa schematic (13/12, cuối ngày)
+
+Bo R nay là bo riêng trong schematic (K1, R33, X4, X5, X6); trên PCB tách thành K1A/B/C, R33A/B/C, cọc X4-1..3 (lưới vào) và X5-1..3 (ra cuộn cảm), giắc X6. P1 không còn linh kiện nào bị bỏ sót (79 linh kiện, đối chiếu 188 chân: 0 lệch). P1 và R đã dựng lại và xuất lại file; các bo khác không đổi netlist nên giữ nguyên.
+
+### Bo P1 bản hẹp 414 × 400 (13/12, để vừa rack 19 inch)
+
+Bước mô-đun 140 → 122 mm (MODX 85 / 207 / 329), mặt phẳng DC thu về x = 44…400, cọc DC X2 dời về x = 375, cọc AC X1 ở x = 93 / 215 / 337. Một dây DCP lớp trong của pha B phải né hàng chân driver pha A (đi vòng bên phải chân 8 của X8). Kết quả: 72 footprint, 44 mạng, đối chiếu 188 chân lệch 0, **DRC 0 vi phạm, 0 chân hở**; file sản xuất đã xuất lại. Schematic không đổi. Hệ quả cơ khí: ba bo driver chồng nhau 34 mm theo chiều dài (xem hồ sơ 16 mục 5).

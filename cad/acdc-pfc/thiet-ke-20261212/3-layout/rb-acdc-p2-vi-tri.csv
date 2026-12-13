@@ -1,6 +1,6 @@
 ﻿Ky hieu,Gia tri,Footprint giu cho,X [mm],Y [mm],Goc
 X11,"Luoi sau cau chi nhanh (3 day)",DAUDAY_1x3_P10,10,40,90
-X17,"Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo)",HV_1x3_P9,10,110,90
+X17,"Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo)",HV_1x3_P9,250,188,0
 RV1,"S20K510 6.5kA",MOV_D20_P10,35,20,0
 RV2,"S20K510 6.5kA",MOV_D20_P10,35,40,0
 RV3,"S20K510 6.5kA",MOV_D20_P10,35,60,0
@@ -18,9 +18,9 @@ C7,"Y2 4.7nF",CAP_Y2_P10,64,84,0
 RY2,"68R 2W dap Y",R_TRUC_2W_P15,86,84,0
 C11,"Y2 4.7nF",CAP_Y2_P10,64,100,0
 RY3,"68R 2W dap Y",R_TRUC_2W_P15,86,100,0
-FS1,"1A 690VAC 10x38",FUSE_10x38_2xCSO,83,118,0
-FS2,"1A 690VAC 10x38",FUSE_10x38_2xCSO,83,136,0
-FS3,"1A 690VAC 10x38",FUSE_10x38_2xCSO,83,154,0
+FS1,"1A 690VAC 10x38",FUSE_10x38_2xCSO,180,187,0
+FS2,"1A 690VAC 10x38",FUSE_10x38_2xCSO,110,187,0
+FS3,"1A 690VAC 10x38",FUSE_10x38_2xCSO,40,187,0
 X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",DAUDAY_1x3_P10,100,40,90
 K2,"Ro-le soft start AC 3P 16A 440VAC",RELAY_3P_GIUCHO,212,100,0
 X13,"Ra 3 dien tro nap AC (gan khung)",DAUDAY_1x3_P10,220,140,0

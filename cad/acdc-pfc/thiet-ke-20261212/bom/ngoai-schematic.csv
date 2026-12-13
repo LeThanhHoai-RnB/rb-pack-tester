@@ -1,8 +1,8 @@
 Nhom,Vi tri,Mo ta / yeu cau,Gia tri,So luong,Ky hieu,Loai
-2 Lam mat va nguon phu,Mat truoc,"Quat huong truc 120x120x38, 24 VDC, 4 day PWM + tach, >= 0.085 m3/s, >= 300 Pa",Quat 120x38,4,M1-M4,mua
+2 Lam mat va nguon phu,Mat truoc,"Quat huong truc 120x120x38, 24 VDC, 4 day PWM + tach, >= 0.085 m3/s, >= 300 Pa",Quat 120x38,3,M1-M3,mua
 2 Lam mat va nguon phu,Mat truoc tang tren,"Quat huong truc 80x80x25, 24 VDC, PWM + tach",Quat 80x25,2,M5-M6,mua
-2 Lam mat va nguon phu,Day vo,"Tan nhiet nhom de 440x140x15, canh 98x1.5x90, <= 0.03 K/W o 0.25 m3/s",Tan nhiet,1,HS1,gia cong
-2 Lam mat va nguon phu,Mat truoc,"Luoi loc bui + khung quat 120 mm",Loc bui 120,4,-,mua
+2 Lam mat va nguon phu,Day vo,"Tan nhiet nhom de 380x140x15, canh 85x1.5x90, <= 0.027 K/W o 0.19 m3/s (ban rack 19 inch)",Tan nhiet,1,HS1,gia cong
+2 Lam mat va nguon phu,Mat truoc,"Luoi loc bui + khung quat 120 mm",Loc bui 120,3,-,mua
 2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Nguon DIN 24 V 240 W -> DA DUYET tang len 480 W, vao 100-240 VAC",Nguon 24V 480W,1,PS-AUX,mua
 2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Mo-dun dem 24 V (giu nguon khi luoi sut) - DE XUAT, chua co trong thiet ke",Dem 24V,1,-,mua
 2 Lam mat va nguon phu,Ray DIN,"Cau chi 8 A + de cho nhanh quat 24 V",Cau chi 8A,1,-,mua

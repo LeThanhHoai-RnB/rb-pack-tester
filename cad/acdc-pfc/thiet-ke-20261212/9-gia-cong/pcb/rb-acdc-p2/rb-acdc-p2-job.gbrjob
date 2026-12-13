@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-13T09:37:50+07:00"
+    "CreationDate": "2026-12-13T12:22:12+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -15,7 +15,7 @@
     },
     "Size": {
       "X": 325.15,
-      "Y": 170.15
+      "Y": 205.15
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -32,47 +32,47 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "rb-acdc-p2-F_Cu.gbr",
+      "Path": "rb-acdc-p2-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-B_Cu.gbr",
+      "Path": "rb-acdc-p2-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-F_Paste.gbr",
+      "Path": "rb-acdc-p2-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-B_Paste.gbr",
+      "Path": "rb-acdc-p2-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-F_Silkscreen.gbr",
+      "Path": "rb-acdc-p2-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-B_Silkscreen.gbr",
+      "Path": "rb-acdc-p2-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-p2-F_Mask.gbr",
+      "Path": "rb-acdc-p2-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "rb-acdc-p2-B_Mask.gbr",
+      "Path": "rb-acdc-p2-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "rb-acdc-p2-Edge_Cuts.gbr",
+      "Path": "rb-acdc-p2-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }

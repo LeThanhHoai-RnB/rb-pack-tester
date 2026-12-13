@@ -1,39 +1,42 @@
 ﻿So,Ten khoi,So luong,Khoi luong uoc tinh [kg]
-1,"Quat 120x120x38 (4 cai)",4,1.4
-2,"Tan nhiet nhom: de 15 + canh 90",1,8.7
-3,"Mo-dun NPC 122x62 (3 cai)",3,1.0
-4,"Bo P1 cong suat + DC-link 460x385",1,1.3
-5,"Bo driver cong G 120x82 (3 cai, cam dung len P1)",3,0.4
-6,"Tam ngan cach dien 2 mm (duoi gian tu, lam tran khoang gio)",1,0.4
-7,"Cuon 300 uH phia bo bien doi L2 L4 L6",3,30.0
-8,"Cau chi DC (2 cai)",2,0.3
-9,"Cam bien Hall (3 AC + 1 DC)",4,0.4
-10,"Vach ngan thep (luc | dieu khien)",1,2.6
-11,"Bo dieu khien C 220x160 (dung, tren vach)",1,0.5
-12,"Nguon phu 24 V 240 W kieu ray DIN 63x125x114 (ray bat day vo)",1,1.0
-13,"Cau dau dieu khien + ro-le an toan",1,0.6
+1,"Quat 120x120x38 (3 cai)",3,1.0
+2,"Tan nhiet nhom 380x140: de 15 + canh 90",1,7.5
+3,"Mo-dun NPC Vincotech flow2 107x47 (3 cai)",3,0.6
+4,"Bo P1 cong suat + DC-link 414x400",1,1.4
+5,"Bo driver cong G 156x82 (3 cai, cam dung len P1)",3,0.4
+6,"Tam ngan cach dien 2 mm (duoi gian tu, lam tran khoang gio)",1,0.3
+7,"Cuon 300 uH phia bo bien doi L2 L4 L6 (2 duoi P1 + 1 o khoang sau)",3,30.0
+8,"Cau chi DC F5, F6 gBat 80 A NH1XL (xep 2 tang tren su do, cach contactor >= 30 mm)",2,0.9
+9,"Cam bien Hall LEM LA 205-S (3 AC + 1 DC)",4,0.4
+10,"San khoang dieu khien: thep 1,5 mm o cao do 245",1,2.2
+11,"Bo dieu khien C 220x160 (nam ngang tren tru 12 mm)",1,0.5
+12,"Nguon phu 24 V 240 W 125x114x63 (dat nam)",1,1.0
+13,"Cau dau dieu khien XT1",1,0.6
 14,"Giac mat truoc: CAN x2, 24 V, E-STOP, den",1,0.3
-15,"Contactor K1 3P 115 A",1,2.5
-16,"Cuon loc dong pha",1,3.0
-17,"Bo P2 325x170 loc luoi + nap mem AC (nam ngang tren 4 tru M5 xuong day)",1,1.9
-19,"Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong, canh K1)",3,0.6
-20,"Dien tro nap DC 220 Ohm / xa 1 kOhm",2,0.9
-21,"Contactor DC K3, K4",2,2.4
+15,"Bo R ro-le AC K1 250x122 (dung sat vach trai, 3 ro-le G9KA)",1,1.1
+16,"Cuon loc dong pha FL1",1,3.0
+17,"Bo P2 325x205 loc luoi + nap mem AC (nam ngang tren san sau, tru 12 mm)",1,2.1
+19,"Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong)",3,0.6
+20,"Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31",2,0.9
+21,"Contactor DC TE ECK100B (4 cai: K3 K4 K5 K6)",4,0.7
 22,"Cau dau luoi L1 L2 L3 (M8) - mat sau",1,0.6
 23,"Cau dau DC+ DC- (M8) - mat sau",1,0.5
-24,"Coc noi dat PE M8 (giua J1 va cua thoat gio)",1,0.1
-25,"Tu bus D35 x 50",24,2.0
-29,"Bo S do ap cach ly 170x104 (dung, mat luc cua vach)",1,0.2
-30,"Dien tro dap Rd 0,5 Ohm R2 R4 R6 (bat day vo)",3,0.6
+24,"Coc noi dat PE M8 (mat sau)",1,0.1
+25,"Tu bus D35 x 70",24,2.6
+29,"Bo S do ap cach ly 206x104 (nam ngang tren san sau, tru 12 mm)",1,0.3
+30,"Dien tro dap Rd 0,5 Ohm R2 R4 R6 (xep chong)",3,0.6
 31,"Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)",1,1.2
 32,"De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)",1,0.6
-33,"Cau chi day do FS (8 cai, kieu gan tren day)",8,0.4
-34,"Quat 80x80x25 cho tang tren (2 cai, de xuat 13/12)",2,0.2
-35,"De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat K1)",1,0.2
-36,"Tru do bo P2 M5 x 145 (4 cai, cach dien)",4,0.1
+33,"Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)",5,0.2
+34,"Quat 80x80x25 cho tang giua (2 cai)",2,0.2
+35,"De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat bo R)",1,0.2
 37,"Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)",3,0.8
-38,"Giac 230 V phu (mat sau, khoang phai)",1,0.1
-26,"Vo thep (day 1,5 + vach + nap 1,2)",1,26.0
+38,"Giac 230 V phu (mat sau)",1,0.1
+39,"Cau chi nhanh xa F4 10x85 (de gan khung)",1,0.1
+40,"Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc",1,0.6
+41,"Tam cach dien 2 mm giua bo R va vach trai",1,0.1
+42,"San sau: thep 2 mm o cao do 175, do bo P2 va bo S",1,2.2
+26,"Vo thep (day 1,5 + vach + nap 1,2)",1,24.0
 27,"Day dan, thanh cai",1,5.0
 28,"Oc vit, gia do, tru cach dien",1,3.0
-,"TONG",,101.8
+,"TONG",,98.8

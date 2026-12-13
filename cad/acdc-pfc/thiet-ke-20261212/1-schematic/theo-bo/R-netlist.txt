@@ -1,0 +1,13 @@
+Netlist rieng cua bo R - ro-le AC K1 (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++24V               [ra ngoai] K1.13 X6.4
++24V_SAFE          [ra ngoai] K1.A1 X6.1
+COIL_K1            [ra ngoai] K1.A2 R33.1 X6.2
+COIL_K1H           [ra ngoai] R33.2 X6.3
+K1_AUX             [ra ngoai] K1.14 X6.5
+LM_A               [ra ngoai] K1.2 X5.1
+LM_B               [ra ngoai] K1.4 X5.2
+LM_C               [ra ngoai] K1.6 X5.3
+VC_A               [ra ngoai] K1.1 X4.1
+VC_B               [ra ngoai] K1.3 X4.2
+VC_C               [ra ngoai] K1.5 X4.3

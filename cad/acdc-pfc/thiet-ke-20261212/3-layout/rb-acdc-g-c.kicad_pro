@@ -159,15 +159,11 @@
   "netclass_patterns": [
    {
     "netclass": "LV",
-    "pattern": "+3V3"
+    "pattern": "GND"
    },
    {
     "netclass": "LV",
     "pattern": "PWM_1C"
-   },
-   {
-    "netclass": "LV",
-    "pattern": "GND"
    },
    {
     "netclass": "LV",
@@ -182,20 +178,12 @@
     "pattern": "DRV_RST#"
    },
    {
-    "netclass": "I1",
-    "pattern": "N_C75_1"
+    "netclass": "LV",
+    "pattern": "+3V3"
    },
    {
     "netclass": "I1",
-    "pattern": "VDD_1C"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_R66_1"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_R67_1"
+    "pattern": "VEE_1C"
    },
    {
     "netclass": "I1",
@@ -203,15 +191,27 @@
    },
    {
     "netclass": "I1",
+    "pattern": "N_R68_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "VDD_1C"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_R67_1"
+   },
+   {
+    "netclass": "I1",
     "pattern": "E1C"
    },
    {
     "netclass": "I1",
-    "pattern": "VEE_1C"
+    "pattern": "N_C75_1"
    },
    {
     "netclass": "LV",
-    "pattern": "+15V_DRV"
+    "pattern": "+24V_DRV"
    },
    {
     "netclass": "I1",
@@ -227,19 +227,7 @@
    },
    {
     "netclass": "I2",
-    "pattern": "N_C79_1"
-   },
-   {
-    "netclass": "I2",
-    "pattern": "VDD_2C"
-   },
-   {
-    "netclass": "I2",
-    "pattern": "N_R70_1"
-   },
-   {
-    "netclass": "I2",
-    "pattern": "N_R71_1"
+    "pattern": "VEE_2C"
    },
    {
     "netclass": "I2",
@@ -247,11 +235,23 @@
    },
    {
     "netclass": "I2",
+    "pattern": "N_R72_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "VDD_2C"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_R71_1"
+   },
+   {
+    "netclass": "I2",
     "pattern": "PHC_SW"
    },
    {
     "netclass": "I2",
-    "pattern": "VEE_2C"
+    "pattern": "N_C79_1"
    },
    {
     "netclass": "I2",
@@ -263,19 +263,7 @@
    },
    {
     "netclass": "I3",
-    "pattern": "N_C83_1"
-   },
-   {
-    "netclass": "I3",
-    "pattern": "VDD_3C"
-   },
-   {
-    "netclass": "I3",
-    "pattern": "N_R74_1"
-   },
-   {
-    "netclass": "I3",
-    "pattern": "N_R75_1"
+    "pattern": "VEE_3C"
    },
    {
     "netclass": "I3",
@@ -283,11 +271,23 @@
    },
    {
     "netclass": "I3",
+    "pattern": "N_R76_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "VDD_3C"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_R75_1"
+   },
+   {
+    "netclass": "I3",
     "pattern": "E3C"
    },
    {
     "netclass": "I3",
-    "pattern": "VEE_3C"
+    "pattern": "N_C83_1"
    },
    {
     "netclass": "I3",
@@ -299,19 +299,7 @@
    },
    {
     "netclass": "I4",
-    "pattern": "N_C87_1"
-   },
-   {
-    "netclass": "I4",
-    "pattern": "VDD_4C"
-   },
-   {
-    "netclass": "I4",
-    "pattern": "N_R78_1"
-   },
-   {
-    "netclass": "I4",
-    "pattern": "N_R79_1"
+    "pattern": "VEE_4C"
    },
    {
     "netclass": "I4",
@@ -319,11 +307,23 @@
    },
    {
     "netclass": "I4",
+    "pattern": "N_R80_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "VDD_4C"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_R79_1"
+   },
+   {
+    "netclass": "I4",
     "pattern": "DCN"
    },
    {
     "netclass": "I4",
-    "pattern": "VEE_4C"
+    "pattern": "N_C87_1"
    },
    {
     "netclass": "I4",

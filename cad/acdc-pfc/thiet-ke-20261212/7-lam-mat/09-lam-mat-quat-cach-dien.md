@@ -149,3 +149,7 @@ Ngưỡng 80/90 °C đang đặt là an toàn. Mô hình dự báo đế ~74 °C
 4. Bản bo C sau: thêm đầu vào báo tốc độ cho từng quạt.
 5. Quyết hệ nối đất / vị trí cách ly, rồi mới chốt khe cách điện cao áp–hạ áp.
 6. Xét lại chỗ đặt bo P2 để tránh nhiệt cuộn cảm.
+
+## Cập nhật 13/12/2026 — khung rack 19 inch
+
+Tản nhiệt thu còn 380 × 140 (85 cánh, khe 3 mm), 3 quạt 120 × 38 thay vì 4. Chạy lại `tinh_nhiet.py` (cùng giả định quạt và mô-đun): lưu lượng 0,191 m³/s (trước 0,246), Rth 0,0272 K/W (trước 0,0232); lưới 342 V ở 45 °C: đế 79 °C, Tj IGBT 107 °C (trước 74 / 102). Hỏng một quạt: đế 83 °C, Tj 111 °C. Các con số phía trên tài liệu này là của bản 4 quạt. Chưa tính: khoang điều khiển tầng trên (không có gió cưỡng bức), 2 quạt 80 mm tầng giữa.

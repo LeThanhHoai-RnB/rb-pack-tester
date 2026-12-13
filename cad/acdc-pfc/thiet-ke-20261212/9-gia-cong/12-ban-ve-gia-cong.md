@@ -7,22 +7,32 @@ Bản nháp 13/12/2026. **Không phát hành cho xưởng.** Đây là bộ file
 | Thư mục / file | Nội dung |
 |---|---|
 | `pcb/<tên bo>/` | Cho từng bo trong 7 bo: Gerber các lớp, file khoan (lỗ mạ và không mạ riêng) kèm bản đồ khoan PDF, file tọa độ linh kiện, thống kê bo |
-| `co-khi/GC-01 … GC-07` | 7 bản vẽ chi tiết, mỗi bản có PNG (xem), SVG và DXF (lớp CAT = cắt, GAP = đường gấp, THAM_KHAO = không gia công) |
+| `co-khi/GC-01 … GC-09` | 9 bản vẽ chi tiết (GC-08 giá Hall AC, GC-09 tấm cách điện bo R thêm 13/12), mỗi bản có PNG (xem), SVG và DXF (lớp CAT = cắt, GAP = đường gấp, THAM_KHAO = không gia công) |
 | `co-khi/danh-muc-chi-tiet.csv` | Danh mục chi tiết, vật liệu, số lượng |
 
 Sinh lại bản vẽ cơ khí: `python tools/gen_gia_cong.py` (lấy kích thước từ `4-vo/vo_data.py`).
 
 ## 2. PCB
 
-| Bo | Kích thước | Lớp đồng | Dày | Ghi chú đặt hàng (đề xuất) |
+| Bo | Kích thước | Lớp đồng | Dày | Ghi chú đặt hàng |
 |---|---|---|---|---|
-| P1 công suất | 460 × 385 | 4 | 2,4 mm | Đồng dày (đề xuất 105 µm lớp ngoài); FR-4 Tg ≥ 170, CTI ≥ 400 (đề xuất, vì 1100 V) |
-| P2 lọc lưới | 325 × 170 | 2 | 1,6 mm | Đồng 70 µm; CTI ≥ 400 |
-| S đo áp | 170 × 104 | 4 | 1,6 mm | CTI ≥ 400; phủ bảo vệ phía cao áp |
-| G-A, G-B, G-C driver | 120 × 82 | 4 | 1,6 mm | Ba bo giống nhau về mạch, khác file |
-| C điều khiển | 220 × 160 | 4 | 1,6 mm | Tiêu chuẩn |
+| P1 công suất | **414 × 400** (bản hẹp cho rack 19 inch) | 4 | 2,4 mm | **FR-4 CTI ≥ 600 (PLC 0) — anh Hoài duyệt 13/12.** Mã mong muốn: Shengyi S1600 hoặc tương đương (S1151G; KB-6160C là ứng viên, CHƯA xác nhận số CTI). Đồng 105 µm cả 4 lớp. Tg mong muốn ≥ 170 — xem câu hỏi cho xưởng bên dưới |
+| R rơ-le AC | 250 × 122 | 4 | 2,4 mm | Đồng 105 µm cả 4 lớp; lỗ rãnh mạ (chân dẹt rơ-le); CTI ≥ 400 |
+| P2 lọc lưới | 325 × 205 | 2 | 1,6 mm | Đồng 70 µm; CTI ≥ 400 |
+| S đo áp | 206 × 104 | 4 | 1,6 mm | CTI ≥ 400; phủ bảo vệ phía cao áp |
+| G-A, G-B, G-C driver | 156 × 82 | 4 | 1,6 mm | Ba bo giống nhau về mạch, khác file; có rãnh phay cách ly |
+| C điều khiển | 220 × 160 | 4 | 1,6 mm | Dây nhỏ nhất 0,18 mm, khoảng cách nhỏ nhất 0,2 mm |
 
-Trạng thái: cả 7 bo qua kiểm luật (DRC) 0 vi phạm, 0 chân chưa nối tại thời điểm xuất. Trước khi đặt PCB thật còn phải: thay footprint giữ chỗ bằng footprint theo datasheet, tính bề rộng dây theo dòng, nới khe cách điện cao áp–hạ áp (xem `7-lam-mat/09`, mục 6), đưa cầu chì dây đo lên bo P1/P2, và soát lại độ dày đồng. Số lớp và độ dày đồng của P1 cần kiểm trong file trước khi báo giá.
+Trạng thái 13/12: cả 9 bo qua kiểm luật (DRC) 0 vi phạm, 0 chân chưa nối, khớp schematic 594 linh kiện. File trong `pcb/<tên bo>/`, xuất bằng `tools/xuat_san_xuat.sh`.
+
+### Câu hỏi phải gửi xưởng PCB kèm hồ sơ báo giá (bước 5)
+
+1. Phíp CTI ≥ 600 (Shengyi S1600 / S1151G hoặc tương đương) cho bo P1 dày 2,4 mm: có tồn kho không, thời gian chờ vật liệu bao lâu? (Có xưởng ghi vật liệu ít dùng phải chờ 7–20 ngày.)
+2. Tg thực của loại phíp CTI 600 xưởng đề xuất là bao nhiêu? Hồ sơ mong muốn Tg ≥ 170; chưa xác nhận được S1600 đạt mức này. **Nếu không có loại vừa CTI 600 vừa Tg 170 thì phải trình anh Hoài chọn** (ưu tiên CTI hay Tg).
+3. Trên loại phíp đó xưởng làm được đồng 105 µm (3 oz) cả lớp trong lẫn lớp ngoài không? Khoảng cách/bề rộng dây nhỏ nhất ở 105 µm là bao nhiêu (P1 đang dùng dây 0,5 mm, khoảng cách ≥ 0,5 mm)?
+4. Xưởng xác nhận số CTI bằng chứng từ nào (datasheet vật liệu, chứng chỉ UL)?
+
+Điều kiện kèm quyết định CTI ≥ 600: hai khoảng cách 3,2 mm (đến 630 V) và 5,0 mm (đến 1000 V) trên P1 **chờ kỹ sư đối chiếu với bảng gốc của IEC 60664-1** (hiện ghi theo trí nhớ, chưa có nguồn).
 
 ## 3. Chi tiết cơ khí
 
@@ -49,3 +59,11 @@ Sau khi sửa: 89 khối, 0 chồng lấn; danh sách cáp 0 lỗi. Hai lỗi n�
 2. Kỹ sư cơ khí: bù gấp, ghép góc, gân tăng cứng, điểm treo/tay cầm cho khối ~102 kg, bản vẽ lắp.
 3. Lắp thử bằng mẫu in 3D hoặc bìa cho thanh cái và đường cáp 35 mm².
 4. Sơn, nhãn cảnh báo, điểm nối đất từng tấm.
+
+## 6. Cập nhật 13/12/2026 (lần 3)
+
+Bản vẽ cơ khí đã sinh lại theo bố trí mới (`16-ho-so-duyet-co-khi.md`): thân vỏ có thêm 8 lỗ Ø4,5 cho 4 contactor ECK100B và vị trí mới của trụ P2, chân giá cầu chì; tản nhiệt có 6 lỗ M5 bắt mô-đun flow2 (2 lỗ/mô-đun, cách 93 mm — đối chiếu bản vẽ hãng trước khi khoan); thêm GC-08, GC-09. Chữ ở mục 3–5 phía trên còn theo bản cũ ở vài chỗ (số bản vẽ, tên K1).
+
+## 7. Cập nhật 13/12/2026 (lần 4) — khung rack 19 inch
+
+Vỏ đổi sang 440 × 840 × 355 (8U). Bản vẽ cơ khí nay gồm 11 chi tiết: GC-01 thân vỏ, GC-02 nắp, GC-03 sàn khoang điều khiển (thay vách ngăn), GC-04 giá cầu chì lưới, GC-05 tấm cách điện dưới tụ, GC-06 thanh cái, GC-07 tản nhiệt 380 × 140 (85 cánh), GC-08 giá Hall, GC-09 tấm cách điện bo R, GC-10 tai rack 8U, GC-11 sàn sau. Lỗ rack trên GC-10 ghi theo trí nhớ về EIA-310 — phải đối chiếu trước khi gia công.

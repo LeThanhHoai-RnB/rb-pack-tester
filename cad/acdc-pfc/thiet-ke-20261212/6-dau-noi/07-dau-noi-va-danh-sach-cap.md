@@ -82,3 +82,13 @@ Số liệu hiện tại: **55 cáp, 191 lõi**, 0 lỗi so với netlist (thay 
 | 3. Chống sét | Bộ chống sét chính loại lắp ray đặt ở **sơ cấp biến áp**, cầu chì dự phòng theo hãng — nằm ngoài mô-đun, chưa chọn mã. Varistor trên bo P2 giữ làm bảo vệ tinh; cỡ cầu chì FB1/4/7 phải lấy theo datasheet varistor khi chọn mã |
 | 4. Cuộn 50 µH phía lưới | **Đã bỏ** (L1, L3, L5 và cáp W05). K1 nối thẳng sang cuộn 300 µH. Nhánh tụ lọc trích ở đầu vào cuộn 300 µH. Điều kiện: biến áp có điện áp ngắn mạch ≥ 4 % |
 | 5. Nguồn phụ | 240 W, lấy 230 V từ phía sơ cấp biến áp qua giắc riêng ở mặt sau (cáp W66), áp-tô-mát 6 A ở tủ đầu vào |
+
+## 7. Cập nhật 13/12/2026 (lần 3) — theo bo R và linh kiện chuyển ra khung
+
+Các bảng và sơ đồ trong thư mục này đã sinh lại; chữ ở mục 1–6 còn nhắc K1 contactor và Hall trên P1 là của bản cũ. Hiện hành: 52 cáp + 3 chỗ cắm, 199 lõi, 130 mạng kiểm với schematic, 0 lỗi, 20 lưu ý (2 chân để trống có chủ ý, còn lại là đầu cực có 2 dây).
+
+- Lưới: FL1 → cọc X4 bo R → (rơ-le K1) → cọc X5 → cuộn 300 µH → cáp luồn qua Hall U1–U3 → cọc X1 của P1 (W03, W04, W06).
+- DC: X2 của P1 → cầu chì F5/F6 → (F5 luồn qua Hall U4) → K3/K4 → J2 (W07, W08). Nhánh nạp K5 + R32 và nhánh xả R31 + K6 + F4 đấu trên khung (W20, W21).
+- Bo R ↔ cầu đấu XT1: một cáp 5 lõi (W42): cuộn hút, cuộn giữ, +24 V, tiếp điểm phụ.
+- Contactor ECK100B có sẵn dây cuộn và dây tiếp điểm phụ dài 300 mm, không có giắc: nối dài về XT1.
+- Dây áp lưới P2 X17 → S X18 đi thẳng (cầu chì FS1–3 đã nằm trên P2).

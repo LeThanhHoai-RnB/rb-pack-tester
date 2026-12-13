@@ -39,3 +39,7 @@ Tổng khoảng 1,95 m đồng thanh, nặng chừng 1,1 kg.
 - Mặt tiếp xúc mạ thiếc; bu-lông thép cấp 8.8 có vòng đệm vênh hoặc đệm đĩa; mô-men siết lấy theo hãng contactor và cầu chì.
 - Lỗ: 6,6 mm cho M6, 9 mm cho M8; tâm lỗ cách mép đầu thanh ≥ 10 mm.
 - Thanh DC gắn lên cọc hàn trên bo P1 không được truyền lực uốn vào bo: phải có trụ đỡ riêng cách cọc ≤ 60 mm, hoặc dùng đoạn nối mềm (đồng lá) ở đầu phía P1.
+
+## 5. Cập nhật 13/12/2026 (lần 3)
+
+Tuyến DC đổi theo bố trí mới: TC4/TC5 = P1 X2 → cầu chì F5/F6; TC6/TC7 = K3/K4 (cọc M5, thanh rộng 15 mm vì hai cọc contactor cách nhau 17,8 mm) → J2. Chiều dài vẫn là ước lượng, chưa có vị trí uốn. Danh sách cáp hiện dùng dây mềm cho mọi tuyến; tuyến nào dùng thanh cái cần kỹ sư chốt (xem `16-ho-so-duyet-co-khi.md` mục 3).

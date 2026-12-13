@@ -27,22 +27,22 @@ PS9,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 
 PS10,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
 PS11,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
 PS12,MGJ1D241505TMC +15/-5V 1W,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",,2 - Gate driver
-R65,1k,R 1 k 1% 0805,,2 - Gate driver
-R66,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R67,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R68,10k,R 10 k 0805,,2 - Gate driver
-R69,1k,R 1 k 1% 0805,,2 - Gate driver
-R70,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R71,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R72,10k,R 10 k 0805,,2 - Gate driver
-R73,1k,R 1 k 1% 0805,,2 - Gate driver
-R74,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R75,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R76,10k,R 10 k 0805,,2 - Gate driver
-R77,1k,R 1 k 1% 0805,,2 - Gate driver
-R78,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R79,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
-R80,10k,R 10 k 0805,,2 - Gate driver
+R66,1k,R 1 k 1% 0805,,2 - Gate driver
+R67,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R68,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R69,10k,R 10 k 0805,,2 - Gate driver
+R70,1k,R 1 k 1% 0805,,2 - Gate driver
+R71,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R72,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R73,10k,R 10 k 0805,,2 - Gate driver
+R74,1k,R 1 k 1% 0805,,2 - Gate driver
+R75,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R76,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R77,10k,R 10 k 0805,,2 - Gate driver
+R78,1k,R 1 k 1% 0805,,2 - Gate driver
+R79,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R80,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver
+R81,10k,R 10 k 0805,,2 - Gate driver
 U13,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
 U14,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
 U15,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver

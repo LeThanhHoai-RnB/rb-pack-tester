@@ -1,35 +1,35 @@
 TINH NHIET SO BO - mo hinh giai tich, thong so quat va mo-dun la GIA DINH (xem dau file)
 
-1) Quet khe canh (canh day 1.5 mm, cao 90, de 440 x 140), quat 100 %:
+1) Quet khe canh (canh day 1.5 mm, cao 90, de 380 x 140), quat 100 %:
    khe[mm] so canh  Q tong[m3/s] (CFM)   v khe[m/s]  dp[Pa]  Rth de-gio[K/W]
-    2.0    126      0.206 (436)           7.8        159     0.0199
-    2.5    110      0.225 (476)           7.8        139     0.0215
-    3.0     98      0.246 (521)           8.0        115     0.0232
-    3.5     88      0.252 (535)           7.8        108     0.0254
-    4.0     80      0.257 (544)           7.7        103     0.0276
-    5.0     68      0.263 (558)           7.4         96     0.0320
-    6.0     59      0.267 (565)           7.2         92     0.0365
-   -> chon khe 3,0 mm (gan toi uu, con cho bui): 98 canh
+    2.0    109      0.167 (354)           7.3        141     0.0229
+    2.5     95      0.181 (385)           7.3        120     0.0249
+    3.0     85      0.191 (404)           7.1        106     0.0272
+    3.5     76      0.202 (428)           7.3         88     0.0295
+    4.0     69      0.205 (435)           7.1         83     0.0322
+    5.0     59      0.210 (445)           6.8         76     0.0374
+    6.0     51      0.212 (450)           6.7         72     0.0428
+   -> chon khe 3,0 mm (gan toi uu, con cho bui): 85 canh
 
 2) Diem lam viec va nhiet do, quat 100 %, moi truong 45 C:
-   Q = 0.246 m3/s (521 CFM), ap 115 Pa, v khe 8.0 m/s, h = 37 W/m2K, hieu suat canh 0.63, Rth = 0.0232 K/W
-   luoi 400 V: de tan nhiet 70 C | Tj IGBT 93 C | Tj diode 89 C | gio sau tan nhiet 49 C | gio ra 51 C
-   luoi 342 V: de tan nhiet 74 C | Tj IGBT 102 C | Tj diode 98 C | gio sau tan nhiet 50 C | gio ra 53 C
+   Q = 0.191 m3/s (404 CFM), ap 106 Pa, v khe 7.1 m/s, h = 36 W/m2K, hieu suat canh 0.64, Rth = 0.0272 K/W
+   luoi 400 V: de tan nhiet 74 C | Tj IGBT 97 C | Tj diode 93 C | gio sau tan nhiet 50 C | gio ra 53 C
+   luoi 342 V: de tan nhiet 79 C | Tj IGBT 107 C | Tj diode 103 C | gio sau tan nhiet 51 C | gio ra 55 C
 
 3) Do nhay (luoi 342 V, 45 C): Tj IGBT khi gia dinh thay doi
-   co so                                Q 0.246 m3/s  Rth 0.0232  de 74 C  Tj 102 C
-   quat yeu 20 %                        Q 0.208 m3/s  Rth 0.0245  de 76 C  Tj 104 C
-   khong co tam dan gio (bypass 40 %)   Q 0.252 m3/s  Rth 0.0258  de 78 C  Tj 106 C
-   ton that ngoai tan nhiet gap doi (loc ban) Q 0.214 m3/s  Rth 0.0243  de 76 C  Tj 104 C
-   1 quat hong (3 quat)                 Q 0.199 m3/s  Rth 0.0249  de 76 C  Tj 104 C
-   bui bam: khe con 2,5 mm              Q 0.215 m3/s  Rth 0.0217  de 73 C  Tj 101 C
+   co so                                Q 0.191 m3/s  Rth 0.0272  de 79 C  Tj 107 C
+   quat yeu 20 %                        Q 0.165 m3/s  Rth 0.0285  de 81 C  Tj 109 C
+   khong co tam dan gio (bypass 40 %)   Q 0.202 m3/s  Rth 0.0301  de 83 C  Tj 111 C
+   ton that ngoai tan nhiet gap doi (loc ban) Q 0.176 m3/s  Rth 0.0279  de 80 C  Tj 108 C
+   1 quat hong (con 2 quat)             Q 0.144 m3/s  Rth 0.0299  de 83 C  Tj 111 C
+   bui bam: khe con 2,5 mm              Q 0.174 m3/s  Rth 0.0252  de 77 C  Tj 105 C
 
 4) Theo toc do quat (luoi 342 V): cong suat toi da giu de <= 85 C o 45 C va 30 C
-   quat  30 %: Q 0.061 m3/s, Rth 0.0417 K/W, ton hao mo-dun cho phep  959 W (45 C) / 1319 W (30 C), dien quat ~3 W
-   quat  40 %: Q 0.086 m3/s, Rth 0.0349 K/W, ton hao mo-dun cho phep 1147 W (45 C) / 1577 W (30 C), dien quat ~7 W
-   quat  50 %: Q 0.111 m3/s, Rth 0.0310 K/W, ton hao mo-dun cho phep 1289 W (45 C) / 1772 W (30 C), dien quat ~14 W
-   quat  60 %: Q 0.136 m3/s, Rth 0.0285 K/W, ton hao mo-dun cho phep 1401 W (45 C) / 1926 W (30 C), dien quat ~24 W
-   quat  70 %: Q 0.161 m3/s, Rth 0.0268 K/W, ton hao mo-dun cho phep 1494 W (45 C) / 2054 W (30 C), dien quat ~38 W
-   quat  80 %: Q 0.186 m3/s, Rth 0.0254 K/W, ton hao mo-dun cho phep 1573 W (45 C) / 2163 W (30 C), dien quat ~57 W
-   quat  90 %: Q 0.212 m3/s, Rth 0.0244 K/W, ton hao mo-dun cho phep 1642 W (45 C) / 2257 W (30 C), dien quat ~82 W
-   quat 100 %: Q 0.246 m3/s, Rth 0.0232 K/W, ton hao mo-dun cho phep 1723 W (45 C) / 2369 W (30 C), dien quat ~112 W
+   quat  30 %: Q 0.050 m3/s, Rth 0.0494 K/W, ton hao mo-dun cho phep  810 W (45 C) / 1114 W (30 C), dien quat ~2 W
+   quat  40 %: Q 0.070 m3/s, Rth 0.0410 K/W, ton hao mo-dun cho phep  975 W (45 C) / 1341 W (30 C), dien quat ~5 W
+   quat  50 %: Q 0.090 m3/s, Rth 0.0363 K/W, ton hao mo-dun cho phep 1101 W (45 C) / 1514 W (30 C), dien quat ~10 W
+   quat  60 %: Q 0.110 m3/s, Rth 0.0333 K/W, ton hao mo-dun cho phep 1202 W (45 C) / 1652 W (30 C), dien quat ~18 W
+   quat  70 %: Q 0.130 m3/s, Rth 0.0311 K/W, ton hao mo-dun cho phep 1285 W (45 C) / 1767 W (30 C), dien quat ~29 W
+   quat  80 %: Q 0.150 m3/s, Rth 0.0295 K/W, ton hao mo-dun cho phep 1356 W (45 C) / 1865 W (30 C), dien quat ~43 W
+   quat  90 %: Q 0.170 m3/s, Rth 0.0282 K/W, ton hao mo-dun cho phep 1418 W (45 C) / 1950 W (30 C), dien quat ~61 W
+   quat 100 %: Q 0.191 m3/s, Rth 0.0272 K/W, ton hao mo-dun cho phep 1473 W (45 C) / 2025 W (30 C), dien quat ~84 W

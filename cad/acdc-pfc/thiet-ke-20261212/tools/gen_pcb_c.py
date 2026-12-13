@@ -67,7 +67,7 @@ box("CAN", 150, 2, 66, gap=3.0)
 # ---- duoi: lai cuon contactor, tiep diem phu, EPO, quat, nguon phu
 for k in range(6): box("DRV%d" % (k + 1), 80 + (k % 3) * 20, 78 + (k // 3) * 14, 17)
 for k in range(3): box("AUX%d" % k, 80 + k * 20, 107, 17)
-box("EPO", 80, 118, 32); box("FAN", 80, 130, 58)
+box("EPO", 80, 118, 32); box("FAN", 80, 130, 58); box("K1PICK", 142, 80, 30)
 put(X["COIL"], 96, 155); put(X["AUX"], 124, 155)
 box("PSU", 142, 98, 62, gap=1.5)
 for x, y in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)): b.hole(x, y)
@@ -83,5 +83,9 @@ b.route(skip=set(b.nets[1:])); nr = b.write(OUT)
 if bad or "--chi-dat" in sys.argv: b.render(OUT); sys.exit(1 if bad else 0)
 nf = b.freeroute(OUT, passes=45, timeout=2100, reuse="--dung-lai" in sys.argv)   # --dung-lai: dung ket qua Freerouting da co
 print("   Freerouting them %d doan day, %d via" % nf)
-v, u = b.finish(OUT, nr); b.render(OUT)
+v, u = b.finish(OUT, nr)
+if v and not u:
+    nn = b.neckdown(OUT)            # vai doan day canh pad vi dieu khien thieu 0,03-0,06 mm: thu hep rieng doan do xuong 0,18 mm
+    v, u, kinds = b.drc(OUT); print("   thu hep %d doan day xuong 0,18 mm -> DRC %d vi pham, %d chan chua noi %s" % (nn, v, u, kinds or ""))
+b.render(OUT)
 sys.exit(1 if v or u else 0)

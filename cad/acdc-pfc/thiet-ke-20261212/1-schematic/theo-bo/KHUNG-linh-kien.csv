@@ -2,6 +2,7 @@
 F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
 F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
 F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F4,gPV 2A 1500VDC 10x85,"Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85, lop du phong thu hai (chong ngan mach nhanh xa; KHONG bao ve qua tai dien tro - viec do la firmware nha K6). CHUA CHON MA",,1 - Cong suat
 F5,gBat 80A 1500VDC NH1XL,"Cau chi DC gBat 80 A / 1500 VDC, NH1XL bat bu-long len thanh cai",,1 - Cong suat
 F6,gBat 80A 1500VDC NH1XL,"Cau chi DC gBat 80 A / 1500 VDC, NH1XL bat bu-long len thanh cai",,1 - Cong suat
 FB1,gG 20A 500VAC 10x38,"Cau chi nhanh gG 20 A / 500 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat
@@ -24,10 +25,10 @@ FS7,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 
 FS8,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,3 - Do luong va bao ve
 J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat
 J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat
-K1,3 x Omron G9KA-1A (ro-le han bo),"Ro-le han bo AC 1 cuc 800 VAC / 260 A (Omron G9KA-1A), 3 cai = 1 cai moi pha, chi dong/mo khi dong = 0, cuon phai ha ap giu 45 %",,1 - Cong suat
 K3,TE ECK100BH5AAA 1000V,"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
 K4,TE ECK100BH5AAA 1000V,"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
 K5,TE ECK100BH5AAA 1000V (nap DC),"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
+K6,"TE ECK100BH5AAA 1000V (xa, thuong MO)","Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
 L2,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
 L4,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
 L6,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat

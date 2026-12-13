@@ -1,0 +1,8 @@
+(version 1)
+# Luat khoang cach theo cap lop dien ap - sinh tu dong (gia tri thiet ke, can ky su doi chieu tieu chuan)
+(rule "ACA-ACB" (condition "(A.NetClass == 'ACA' && B.NetClass == 'ACB') || (A.NetClass == 'ACB' && B.NetClass == 'ACA')") (constraint clearance (min 6.3mm)))
+(rule "ACA-ACC" (condition "(A.NetClass == 'ACA' && B.NetClass == 'ACC') || (A.NetClass == 'ACC' && B.NetClass == 'ACA')") (constraint clearance (min 6.3mm)))
+(rule "ACA-LV" (condition "(A.NetClass == 'ACA' && B.NetClass == 'LV') || (A.NetClass == 'LV' && B.NetClass == 'ACA')") (constraint clearance (min 14mm)))
+(rule "ACB-ACC" (condition "(A.NetClass == 'ACB' && B.NetClass == 'ACC') || (A.NetClass == 'ACC' && B.NetClass == 'ACB')") (constraint clearance (min 6.3mm)))
+(rule "ACB-LV" (condition "(A.NetClass == 'ACB' && B.NetClass == 'LV') || (A.NetClass == 'LV' && B.NetClass == 'ACB')") (constraint clearance (min 14mm)))
+(rule "ACC-LV" (condition "(A.NetClass == 'ACC' && B.NetClass == 'LV') || (A.NetClass == 'LV' && B.NetClass == 'ACC')") (constraint clearance (min 14mm)))

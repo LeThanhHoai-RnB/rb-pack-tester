@@ -16,7 +16,7 @@
 | 9 | Gợn áp bus | ≤ 1 % | Đề xuất; mô phỏng đạt |
 | 10 | Đáp ứng bước tải 0 ↔ 50 kW và đảo chiều | bus trong 840–920 V (trước 13/12: 1050–1150 V ở bus 1100 V) | Đề xuất; mô phỏng đạt khi có bù tải |
 | 10b | Dốc công suất | Lệnh công suất của tầng DC/DC đổi không nhanh hơn **10 MW/s** (đảo chiều 100 kW trong ≥ 10 ms) | **Anh Hoài chốt 12/12/2026**; mô phỏng: đỉnh dòng xấu nhất giảm từ 182 A xuống 127 A |
-| 10c | Bù tải (feed-forward công suất) | Tầng DC/DC **bắt buộc** gửi công suất của nó cho bộ AC→DC. Khi tín hiệu mất hoặc không hợp lệ, giới hạn dốc công suất tự hạ xuống **2,5 MW/s** | **Anh Hoài chốt 13/12/2026** ("Đồng ý" với phương án 1). Mô phỏng ở bus 880 V: có bù tải 852–895 V; mất bù tải + 10 MW/s vọt 951 V (vượt ngưỡng 950 V); mất bù tải + 2,5 MW/s: 826–927 V |
+| 10c | Bù tải (feed-forward công suất) | Bù tải là **bắt buộc**. Nguồn tín hiệu (theo firmware, 13/12): cảm biến Hall DC của chính mô-đun (Idc × Vbus), không phải bản tin từ tầng DC/DC. Mất bù tải = Hall DC hỏng/lệch (lệch > 10 kW so với công suất lưới trong 300 ms) → firmware báo FfLost và SlewLimit = **1 MW/s** trên CAN (anh Hoài đồng ý 13/12; trước ghi 2,5 MW/s — cả hai mô hình cho thấy 2,5 MW/s vẫn ngắt quá áp khi có droop) (0x700 + địa chỉ); **tầng DC/DC phải đọc SlewLimit và tự hạ dốc xuống 1 MW/s**, bộ AC→DC không tự giới hạn được dốc tải | **Anh Hoài chốt 13/12/2026** ("Đồng ý" với phương án 1). Mô phỏng ở bus 880 V: có bù tải 852–895 V; mất bù tải + 10 MW/s vọt 951 V (vượt ngưỡng 950 V); mất bù tải + 2,5 MW/s: 826–927 V |
 | 11 | Nhiệt độ môi trường | 0–45 °C đủ công suất, gió cưỡng bức | Đề xuất |
 | 12 | Độ cao lắp đặt | ≤ 2000 m | Đề xuất |
 | 13 | Ghép song song | 1–4 mô-đun trên bus DC chung (50–200 kW) | Đề xuất; **chưa thiết kế chia dòng và chưa mô phỏng** |

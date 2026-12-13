@@ -205,3 +205,58 @@ Phương án giữ dự phòng (chưa áp dụng, cần chọn):
 1. Giữ 880 V; firmware coi bù tải là bắt buộc và tự hạ giới hạn dốc xuống 2,5 MW/s khi tín hiệu bù tải mất hoặc không hợp lệ; lấy OV_REF từ điện áp chuẩn chính xác. **Đề xuất của tôi.**
 2. Như 1 và tăng băng thông vòng áp lên khoảng 120 Hz (phải kiểm lại ổn định ở lưới yếu và biến áp 8 %).
 3. Hạ điểm đặt xuống 860 V: thêm 20 V phía trên nhưng pack tối đa còn khoảng 790 V khi có bù tải.
+
+### Số liệu của phiên firmware ở bus 880 V (13/12/2026) — mô hình của phiên đó, tôi chưa chạy lại độc lập
+
+Mã C thật + mô hình mạch lực của phiên firmware. Droop 2 % = 17,6 V ở 50 kW (bus xác lập 862,4–897,6 V); lệnh đặt bus kẹp 840–895 V; quá áp phần mềm 950 V tổng / 475 V mỗi nửa; thấp áp 700 V.
+
+| Trường hợp (bước tải 0 ↔ 50 ↔ −50 kW) | Bus thấp nhất – cao nhất |
+|---|---|
+| 1 mô-đun, có droop, bù tải lọc 1 ms, KHÔNG giới hạn dốc | 837–930 V (nửa bus cao nhất 466 V) |
+| 4 mô-đun chung bus, 4 biến áp riêng, không giới hạn dốc | 838–930 V |
+| 4 mô-đun, lõi chung 25 %, không giới hạn dốc | 832–937 V |
+| 4 mô-đun, lưới 342 V, không giới hạn dốc | 828–938 V |
+| Có giới hạn dốc 10 MW/s | 847–899 V |
+| Không droop + lõi chung 25 % (không phải mặc định) | cả 4 mô-đun ngắt quá áp ở 964 V |
+
+Nhận xét của tôi:
+- Với giới hạn dốc 10 MW/s (yêu cầu 10b) bus nằm trong dải 840–920 V và cách 1000 V của contactor hơn 100 V. Không có giới hạn dốc thì vượt dải 920 V, còn khoảng 12 V tới ngưỡng phần mềm 950 V → giới hạn dốc ở tầng DC/DC là điều kiện bắt buộc, không phải tuỳ chọn.
+- Nửa bus cao nhất 472 V (droop 1 %, lõi chung) chỉ cách ngưỡng phần mềm 475 V có 3 V: dễ ngắt nhầm. Chưa xử lý.
+- Droop phải bật: biến thể không droop ngắt ở 964 V.
+- Số của hai mô hình khác nhau (mô hình Python của tôi: có bù tải, không giới hạn dốc 852–895 V; firmware: 837–930 V). Khác biệt chưa được đối chiếu; lấy số xấu hơn (của firmware) để đánh giá.
+- Ngưỡng quá áp cứng thống nhất: **488 V mỗi nửa (976 V tổng)**, ước 971–981 V. Số 490/980 V ở bảng cũ là làm tròn.
+
+### Đối chiếu hai mô hình khi mất bù tải (13/12/2026)
+
+Phiên firmware báo: mất bù tải, có droop 17,6 V → bước tức thì 787–952 V; 10 MW/s 790–951 V; **2,5 MW/s 814–949 V, nửa bus 475 V → vẫn ngắt quá áp**. Mô hình của tôi lúc đầu cho 826–927 V ở 2,5 MW/s vì không có droop và không kiểm ngưỡng nửa bus. Sau khi thêm droop (xấp xỉ, theo công suất đặt lọc 10 ms):
+
+| Mất bù tải, droop 17,6 V | Bus | Nửa bus cao nhất |
+|---|---|---|
+| 2,5 MW/s | 817–935 V | 469 V |
+| 1 MW/s | 844–915 V | 459 V |
+| 2,5 MW/s + vòng áp 120 Hz | 857–903 V | 453 V |
+
+Kết luận: con số 2,5 MW/s trong yêu cầu 10c **không đủ** khi có droop (mô hình firmware: ngắt; mô hình của tôi: còn 15 V). Phương án: hạ dốc dự phòng xuống 1 MW/s (đề xuất của tôi, chờ firmware kiểm bằng mã thật), hoặc tạm bỏ droop khi mất bù tải, hoặc tăng băng thông vòng áp. Chưa đổi yêu cầu 10c; cần anh Hoài quyết sau khi firmware có số.
+
+**Firmware kiểm bằng mã thật (13/12), mất bù tải, một mô-đun:** 2,5 MW/s + droop → 814–949 V, nửa bus 475 V, ngắt; 2,5 MW/s không droop → 829–932 V; **1 MW/s + droop → 841–919 V, nửa bus 461 V, đạt**; 1 MW/s không droop → 857–902 V. Cả hai mô hình cùng kết luận: dốc dự phòng phải là 1 MW/s, giữ droop. Chưa thử 4 mô-đun chung bus khi mất bù tải. Yêu cầu 10c vẫn ghi 2,5 MW/s, chờ anh Hoài quyết.
+
+### 13/12 — 4 mô-đun chung bus, cả bốn mất bù tải (số của phiên firmware, mô hình của họ; tôi chưa chạy lại độc lập)
+
+| Dốc mỗi mô-đun | Bus | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| 1 MW/s, droop 17,6 V | 839–920 V | 461 V | Chạy (biến áp riêng và lõi chung 25 %) |
+| 2,5 MW/s, droop 17,6 V | 811–966 V | — | Cả 4 cắt quá áp |
+
+Một mô-đun, 1 MW/s: 841–919 V. Chưa thử: chỉ một trong bốn mô-đun mất bù tải. Nguồn: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.6–18.7.
+
+### 13/12 — chỉ MỘT trong 4 mô-đun mất bù tải (số của phiên firmware, mô hình của họ; tôi chưa chạy lại độc lập)
+
+4 mô-đun chung bus, droop 17,6 V, mô-đun 2 mất bù tải (ff_load = 0), tải 0 → 200 → −200 → 50 kW.
+
+| Dốc tải | Bus | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| 1 MW/s mỗi mô-đun | 857–924 V | 463 V | Cả 4 chạy (vượt dải 920 V 3–4 V) |
+| 10 MW/s | 840–966 V | 481 V | Cả 4 cắt quá áp |
+| Bước tức thì | 827–970 V | 482 V | Cả 4 cắt quá áp; 970 V cách ngưỡng cứng 976 V chỉ 6 V (mép thấp ước 971 V: 1 V) |
+
+Hệ quả cho yêu cầu 10c: (1) tầng DC/DC phải lấy SlewLimit NHỎ NHẤT trong các mô-đun; (2) firmware cần ~300 ms để phát hiện mất bù tải, nên một lần đảo tải lớn rơi vào khoảng đó vẫn làm dừng cả trạm. Giới hạn phép thử: đặt ff_load = 0, chưa mô phỏng cảm biến Hall DC hỏng thật. Nguồn: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.8.

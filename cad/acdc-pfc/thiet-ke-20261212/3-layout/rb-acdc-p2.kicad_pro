@@ -71,6 +71,23 @@
     "wire_width": 6
    },
    {
+    "name": "ACS",
+    "clearance": 6.45,
+    "track_width": 2.0,
+    "via_diameter": 2.0,
+    "via_drill": 1.0,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
     "name": "LV",
     "clearance": 0.2,
     "track_width": 0.3,
@@ -86,31 +103,48 @@
     "pcb_color": "rgba(0, 0, 0, 0.000)",
     "schematic_color": "rgba(0, 0, 0, 0.000)",
     "wire_width": 6
+   },
+   {
+    "name": "SENSE",
+    "clearance": 6.45,
+    "track_width": 1.0,
+    "via_diameter": 2.0,
+    "via_drill": 1.0,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
    }
   ],
   "netclass_patterns": [
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "FVG_A"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "FVG_B"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "FVG_C"
    },
    {
-    "netclass": "AC",
+    "netclass": "SENSE",
     "pattern": "S_VG_A"
    },
    {
-    "netclass": "AC",
+    "netclass": "SENSE",
     "pattern": "S_VG_B"
    },
    {
-    "netclass": "AC",
+    "netclass": "SENSE",
     "pattern": "S_VG_C"
    },
    {
@@ -118,11 +152,11 @@
     "pattern": "MOV_N"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "PE"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "XN_GRID"
    },
    {
@@ -130,7 +164,7 @@
     "pattern": "FVC_A"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "XN_CONV"
    },
    {
@@ -142,15 +176,15 @@
     "pattern": "FVC_C"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "N_C3_2"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "N_C7_2"
    },
    {
-    "netclass": "AC",
+    "netclass": "ACS",
     "pattern": "N_C11_2"
    },
    {

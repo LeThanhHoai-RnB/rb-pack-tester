@@ -1,0 +1,6 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+K1,3 x Omron G9KA-1A1B-E (ro-le han bo),"Ro-le han bo AC 1 cuc 1000 VAC / 300 A co tiep diem phu NC kieu mirror (Omron G9KA-1A1B-E), 3 cai = 1 cai moi pha, chi dong/mo khi dong = 0, cuon 24 V 6 W phai ha ap giu 41-55 %",,1 - Cong suat
+R33,3 x 100R 5W (giu K1),"Dien tro giu cuon K1 100 Ohm 5 W day quan, 3 cai (1 cai noi tiep moi cuon ro-le, dat tren bo ro-le AC)",,1 - Cong suat
+X4,"BO R: coc luoi vao K1 (3 x M6, tu cuon chan CM)","Coc dong M6 han len PCB, 100 A",,5 - Giac noi giua cac bo
+X5,BO R: coc ra cuon cam L (3 x M6),"Coc dong M6 han len PCB, 100 A",,5 - Giac noi giua cac bo
+X6,BO R: cuon + tiep diem phu K1 (ve bo C),Giac 5 chan 5.08 mm co khoa,,5 - Giac noi giua cac bo

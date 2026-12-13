@@ -8,17 +8,17 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 # ---- khong khi o ~55 C
 RHO, CP, NU, KA, PR = 1.08, 1007.0, 1.85e-5, 0.0284, 0.70
 KAL = 200.0                                  # W/mK nhom dun
-# ---- tan nhiet (khoi 2 trong vo_data: de 15 + canh 90, 440 x 140)
-WB, LB, HF, TB = 0.440, 0.140, 0.090, 0.015  # rong, dai theo chieu gio, cao canh, day de
+# ---- tan nhiet (khoi 2 trong vo_data: de 15 + canh 90, 380 x 140 - khung rack 19 inch, 3 quat)
+WB, LB, HF, TB = 0.380, 0.140, 0.090, 0.015  # rong, dai theo chieu gio, cao canh, day de
 # ---- quat 120x38 loai ap cao: GIA DINH Qmax 0.085 m3/s (180 CFM), Pmax 300 Pa, dac tuyen P = Pmax (1 - (Q/Qmax)^1.5) o 100 % toc do
-NFAN, QMAX, PMAX, FEXP = 4, 0.085, 300.0, 1.5
+NFAN, QMAX, PMAX, FEXP = 3, 0.085, 300.0, 1.5
 FAN_W_MAX = 28.0                             # W dien moi quat o 100 % (gia dinh; 24 V x ~1.2 A)
 # ---- ton hao (tai lieu 05): 3 mo-dun len tan nhiet
 P_MOD = {"400 V": 1057.0, "342 V": 1266.0}; P_KHAC = {"400 V": 615.0, "342 V": 775.0}   # cuon cam + tu + khac (toa vao gio / vo)
 P_IGBT = {"400 V": 93.0, "342 V": 112.0}; P_DIODE = {"400 V": 45.0, "342 V": 54.0}
 RTH_IGBT, RTH_DIODE = 0.05 + 0.20, 0.08 + 0.35  # vo-tan + moi noi-vo (gia dinh)
 K_SAU = 6.0                                  # ton that ngoai tan nhiet, tinh tren van toc ong gio: luoi + tam loc bui dau vao ~3, cuon cam ~1.5, cua thoat duc lo ~1.5 - GIA DINH
-A_DUCT = 0.480 * 0.120                       # tiet dien khoang gio duoi
+A_DUCT = 0.437 * 0.120                       # tiet dien khoang gio duoi
 BYPASS = 0.15                                # phan gio khong qua khe canh du da co tam dan gio - GIA DINH
 
 def heatsink(Q, tf, gap):
@@ -55,7 +55,7 @@ def op_point(spd, tf, gap):
 out = []
 def P(s=""): out.append(s); print(s)
 P("TINH NHIET SO BO - mo hinh giai tich, thong so quat va mo-dun la GIA DINH (xem dau file)")
-P("\n1) Quet khe canh (canh day 1.5 mm, cao 90, de 440 x 140), quat 100 %:")
+P("\n1) Quet khe canh (canh day 1.5 mm, cao 90, de 380 x 140), quat 100 %:")
 P("   khe[mm] so canh  Q tong[m3/s] (CFM)   v khe[m/s]  dp[Pa]  Rth de-gio[K/W]")
 best = None
 for g in (2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0):
@@ -71,7 +71,7 @@ for k in ("400 V", "342 V"):
     ths = 45 + P_MOD[k] * r; tout = 45 + (P_MOD[k] + P_KHAC[k]) / (RHO * Q * CP); tmid = 45 + P_MOD[k] / (RHO * Q * CP)
     P("   luoi %s: de tan nhiet %.0f C | Tj IGBT %.0f C | Tj diode %.0f C | gio sau tan nhiet %.0f C | gio ra %.0f C" % (k, ths, ths + P_IGBT[k] * RTH_IGBT, ths + P_DIODE[k] * RTH_DIODE, tmid, tout))
 P("\n3) Do nhay (luoi 342 V, 45 C): Tj IGBT khi gia dinh thay doi")
-for name, kw in (("co so", {}), ("quat yeu 20 %", dict(q=0.8)), ("khong co tam dan gio (bypass 40 %)", dict(bp=0.40)), ("ton that ngoai tan nhiet gap doi (loc ban)", dict(ks=12.0)), ("1 quat hong (3 quat)", dict(nf=3)), ("bui bam: khe con 2,5 mm", dict(gap=0.0025))):
+for name, kw in (("co so", {}), ("quat yeu 20 %", dict(q=0.8)), ("khong co tam dan gio (bypass 40 %)", dict(bp=0.40)), ("ton that ngoai tan nhiet gap doi (loc ban)", dict(ks=12.0)), ("1 quat hong (con 2 quat)", dict(nf=2)), ("bui bam: khe con 2,5 mm", dict(gap=0.0025))):
     q0, bp0, ks0, nf0 = QMAX, BYPASS, K_SAU, NFAN
     QMAX = q0 * kw.get("q", 1.0); BYPASS = kw.get("bp", bp0); K_SAU = kw.get("ks", ks0); NFAN = kw.get("nf", nf0)
     gg = kw.get("gap", GAP); Qx = op_point(1.0, TF + (GAP - gg), gg); rx = heatsink(Qx * (1 - BYPASS), TF + (GAP - gg), gg)[0]

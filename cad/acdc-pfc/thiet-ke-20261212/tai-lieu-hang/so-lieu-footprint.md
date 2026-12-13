@@ -57,3 +57,43 @@ Giắc Molex 5046 4 chân bước 2,5: 1 = +Vc, 2 = M, 3 = −Vc, 4 = NC. Bao 66
 
 ## TE ECP150BHBADA — datasheet 12/24
 Chỉ có bản thường mở. 1500 V DC, 350 A; cắt 150 A/1500 V 2500 lần; cuộn 24 V hút 50 W (0,2 s), giữ 5 W; 104 × 75,5 × 108, 1,3 kg; cọc M6.
+
+## TI UCC21750 (driver cổng) — đọc từ SLUSD78C ngày 13/12
+- Vỏ DW SOIC-16: thân 7,4–7,6 × 10,1–10,5 mm, bước chân 1,27 mm, chân rộng 0,31–0,51 mm.
+- Pad kiểu "HV / isolation": 0,6 × 1,65 mm, hai hàng cách 9,75 mm (suy ra là tâm–tâm vì 9,75 − 1,65 = 8,1 mm đường rò ghi trên bản vẽ). Kiểu IPC: pad dài 2 mm, hàng 9,3 mm, đường rò 7,3 mm.
+- Chân: 1 AIN (không dùng → nối COM), 2 DESAT, 3 COM, 4 OUTH, 5 VDD, 6 OUTL, 7 CLMPI, 8 VEE | 9 GND, 10 IN+, 11 IN−, 12 RDY, 13 FLT, 14 RST/EN, 15 VCC, 16 APWM (để hở).
+- Cách điện: tăng cường, khe/đường rò > 8 mm, CTI > 600 (nhóm vật liệu I), VIOWM 1500 Vrms / 2121 VDC, VIMP 8 kV.
+- Nguồn: VCC 3,0–5,5 V; VDD–COM 13–33 V; VDD–VEE ≤ 33 V; UVLO VDD bật 12,0 V điển hình. Dòng tĩnh VDD 4 mA điển hình (5,9 mA tối đa).
+- DESAT 9,15 V điển hình, dòng nạp 500 µA; tắt mềm 400 mA; đỉnh 10 A; RST/EN có điện trở kéo xuống 50 kΩ bên trong.
+
+## Murata MGJ1D241505 (nguồn cổng) — đọc từ KDC_MGJ1_C01 trang 17, ngày 13/12
+- Mã bản dán trong datasheet này là **MGJ1D241505MPC** (không thấy hậu tố "TMC" tôi ghi trước đó → phải kiểm lại mã đặt hàng).
+- 8 chân dán, hai hàng; pad khuyến nghị 1,00 × 2,30 mm, bước 2,54 mm; chân 2 → chân 3 cách 10,92 mm (qua vạch cách ly). Khoảng cách hai hàng 13,97 mm là SUY RA từ bố cục chữ của bản vẽ, chưa xem được hình → phải kiểm trước khi đặt bo.
+- Chân: 1 −Vin, 2 NA (không nối), 3 và 4 −Vout, 5 +Vout, 6 0V, 7 NC, 8 +Vin. (Bảng chân tôi ghi ở lần trước khác bảng này → bảng cũ bỏ.)
+- Thân khoảng 19,94 × 14,99 × 4,41 mm, 2,3 g. Đường rò/khe hở ghi 9 mm (không phải 14 mm như tôi ghi trước); thử cách ly 5,7 kVDC.
+- Ra +15 V 50 mA và −5 V 50 mA; vào 21,6–26,4 V; tải tối thiểu 10 % (dưới 5 % điện áp ra có thể lên 1,25 lần).
+
+## Vincotech 30-FT12NIA200H7-LG00F18 — bổ sung 13/12
+- Điện tích cổng Qg = 1428 nC điển hình (VGE 0/15 V, 960 V, 200 A) cho cả hai nhóm van; không có điện trở cổng trong; bảng tổn hao dùng Rg 2 Ω.
+- Ước tính của tôi: ở 16 kHz dòng trung bình mỗi cổng ≈ 1428 nC × 16 kHz ≈ 23 mA (khoảng 30 mA nếu tính biên −5/+15 V) + 4–6 mA dòng tĩnh driver → 27–36 mA trên 50 mA của MGJ1: đủ, dư khoảng 30 %.
+- Chân hàn Ø1 mm; 46 chân, toạ độ X 0–70,9, Y 0–36,9 (bảng trang 33). Vít tản nhiệt M5, 3–6 N·m; đáy PCB cách mặt tản nhiệt 12 hoặc 13 mm.
+- Kích thước bao và vị trí lỗ bắt vít: CHƯA ĐỌC ĐƯỢC (bản vẽ chỉ có số 107,2 / 93 / 82 / 47 / Ø5,5 không gắn được với chi tiết).
+
+## Omron G9KA (rơ-le AC K1) — đọc từ K335-E1-13 (bản sao của nhà phân phối), ngày 13/12
+- Đóng ≤ 30 ms; nhả ≤ 10 ms (1A, 1A-E), ≤ 20 ms (1A1B-E).
+- Cuộn 24 VDC: 208 mA, 115,2 Ω, khoảng 5 W (1A, 1A-E); 250 mA, 96 Ω, khoảng 6 W (1A1B-E). Hút ≤ 75 %, nhả 5–35 %.
+- Bắt buộc hạ áp giữ: cấp 100–120 % định mức trong 0,1–3 s rồi giữ ở 45–60 % (41–55 % với 1A1B-E); công suất giữ khoảng 1 W.
+- Cuộn phải có diode + zener (hoặc varistor): zener khoảng 2 lần áp cuộn, diode chịu ngược ≥ 10 lần áp cuộn.
+- Tiếp điểm 1A: mang 260 A ở 85 °C, 800 VAC; cắt 50 A 30.000 lần; khe 4,0 mm; ≤ 0,2 mΩ. Cuộn–tiếp điểm: 5 kVAC, xung 10 kV, đường rò 12,5 mm / khe 10,32 mm (cách điện cơ bản).
+- **G9KA-1A1B-E có tiếp điểm phụ thường đóng kiểu "mirror contact" (IEC 60947-4-1 phụ lục F), 1 A 30 VDC** → dùng được để phát hiện tiếp điểm chính bị dính.
+- Kích thước: 1A 51 × 51 × 47,2 mm; 1A-E/1A1B-E 51 × 56,7 × 54,5 mm (số nào là chiều cao: theo thứ tự bản vẽ, chưa chắc).
+- Lỗ PCB: 1A có 2 rãnh 4,0 × 16,0 và 2 rãnh 1,8 × 3,0; 1A-E có 2 rãnh 3,8 × 26,0 và 2 rãnh 1,8 × 3,0. **Toạ độ từng lỗ và chân nào là cuộn/tiếp điểm: CHƯA ĐỌC ĐƯỢC** (bản vẽ là hình). Chịu ngắn mạch và tiết diện đồng khuyến nghị: không có trong datasheet.
+
+## Đọc từ HÌNH bản vẽ ngày 13/12 (sau khi cài Poppler)
+- **Murata MGJ1 (trang 17):** xác nhận hàng trên chân 1, 2 | 3, 4; hàng dưới 8, 7 | 6, 5; chân 2 → 3 cách 10,92; hai hàng cách 13,97; pad 1,00 × 2,30. Footprint đã vẽ khớp.
+- **Omron G9KA-1A1B-E (trang 5, nhìn từ ĐÁY):** 2 rãnh tiếp điểm 3,8 × 26,0, tâm cách nhau 31,7 (chân 2, 3); 2 lỗ cuộn 1,8 × 3,0 cách nhau 31, thấp hơn hàng tiếp điểm 34,3 (chân 1, 4, cuộn không phân cực); 2 lỗ tiếp điểm phụ 1,4 × 2,0 cách nhau 10,7, thấp hơn hàng tiếp điểm 17,7 + 22,1 = 39,8 (chân 6) và 17,7 + 24,3 = 42,0 (chân 5). Vị trí ngang của cặp lỗ phụ (đối xứng qua tâm) là đo trên hình, không có kích thước ghi. Thân 51 × 56,7, cao 58,4 (kể cả chân 61).
+- **Vincotech flow2 (Flow2-4T13-PD + datasheet trang 33):** bao 107,2 × 47; 2 lỗ bắt tản nhiệt Ø5,5 cách nhau 93 trên đường tâm dài (vùng đầu vít Ø10,7); 4 trụ bắt bo (lỗ Ø2,2) theo lưới 82 ± 0,2 × 39 ± 0,2; vùng chân 76 × 44,6; đáy PCB cách mặt tản nhiệt 12 (13) mm. Bảng toạ độ chân là hình chiếu nhìn từ phía chân (phía PCB): chân 23 ở góc dưới trái, X sang phải, Y lên trên → đặt lên bo KHÔNG lật gương.
+- Sơ đồ trang 34 xác nhận: T11 (G11/S11) giữa DC+1 và TM11; T13 (G13/S13) giữa TM11 và Ph1; T14 (G14/S14) giữa Ph2 và TM12; T12 (G12/S12) giữa TM12 và DC−2. S1 = T11, S2 = T13, S3 = T14, S4 = T12.
+
+## TE ECK100BH5AAA — datasheet "High Voltage DC Contactor ECK100B Series" trang 3 (đọc từ hình 13/12)
+Thân trụ Ø39,5 (phần dưới Ø35); tai bắt 55,1 rộng, 2 lỗ Ø4,4 cách nhau 46,3 (vít M4, 1,8–2,5 N·m; lỗ khoan trên khung 2 × Ø4,5). Cao tổng 57,8 (thân 52,7). 2 cọc chính M5 ở mặt trên, cách nhau 17,8 (3,5–4,4 N·m). Dây cuộn và dây tiếp điểm phụ là dây mềm 20 AWG dài 300 mm (không có giắc). Nặng 0,18 kg. Không lắp cọc chính quay xuống dưới.

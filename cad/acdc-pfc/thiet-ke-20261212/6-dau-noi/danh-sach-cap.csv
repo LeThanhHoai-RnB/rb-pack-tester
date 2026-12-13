@@ -1,59 +1,56 @@
 ﻿Ma cap,Nhom,Ten / tuyen,Loai day,Tiet dien loi [mm2],So loi,Chieu dai uoc luong [mm],Ghi chu
-W01,Mạch lực và nối đất,Cầu đấu lưới J1 → cầu chì F1–F3,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,450,Đầu cốt M8
+W01,Mạch lực và nối đất,Cầu đấu lưới J1 → cầu chì F1–F3,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,700,Đầu cốt M8
 W02,Mạch lực và nối đất,Cầu chì F1–F3 → cuộn chặn đồng pha FL1,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,350,
-W03,Mạch lực và nối đất,FL1 → contactor K1 (phía lưới),"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,400,
-W04,Mạch lực và nối đất,K1 (phía tải) → cuộn cảm 300 µH,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,800,Cuộn 50 µH phía lưới đã bỏ 13/12/2026 (điện cảm rò biến áp cách ly thay thế)
-W06,Mạch lực và nối đất,Cuộn 300 µH → cọc AC X1 trên bo P1,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,700,"Đầu cốt M6; dây mang điện áp xung PWM — đi sát tấm đáy, xa dây tín hiệu"
-W07,Mạch lực và nối đất,"Cọc DC X2 trên P1 → contactor K3, K4","Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C",16.0,2,750,Đầu cốt M6; đi sát nhau thành cặp
-W08,Mạch lực và nối đất,"K3, K4 → cầu đấu cổng DC J2","Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C",16.0,2,650,Đầu cốt M8
-W09,Mạch lực và nối đất,"Nối đất: J1, J2 → cọc PE vỏ",Dây nối đất vàng-xanh 16 mm²,16.0,2,850,
-W10,Mạch lực và nối đất,Nối đất bo P2 (X15) → cọc PE vỏ,Dây nối đất vàng-xanh 4 mm²,4.0,1,750,Đường xả của bộ chống sét — càng ngắn càng tốt
-W11,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,550,"Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ"
-W12,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X)","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,500,Sau cầu chì 20 A
-W13,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Trước K1 → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,400,"Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ"
-W14,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y)","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,450,Sau cầu chì 20 A
-W15,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","P2 X13 → 3 điện trở nạp AC R1, R3, R5","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,700,Sau cầu chì 20 A
-W16,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Điện trở nạp AC → cầu chì FB10–12,"Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,500,Sau cầu chì 20 A
-W16A,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",K1 phía tải → cầu chì FB10–12 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,350,Đế cầu chì bắt sát K1; giữ ngắn nhất có thể; cách điện kép
-W17,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,550,Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt
+W03,Mạch lực và nối đất,FL1 → cọc lưới X4 trên bo rơ-le R,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,550,Đầu cốt M6
+W04,Mạch lực và nối đất,Cọc X5 trên bo rơ-le R → cuộn cảm 300 µH,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,3,750,Đầu cốt M6; cuộn L6 nằm ở khoang sau nên pha C ngắn hơn
+W06,Mạch lực và nối đất,Cuộn 300 µH → luồn qua cảm biến Hall U1–U3 → cọc AC X1 trên bo P1,"Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái)",35.0,6,950,"MỘT sợi cáp liền cho mỗi pha, luồn qua lỗ cảm biến (bảng tách làm 2 đoạn để kiểm net; chiều dài là tổng 2 đoạn). Mang điện áp xung PWM — đi trong khe 26 mm bên trái tản nhiệt rồi lên mép trước bo, xa dây tín hiệu; đầu cốt M6"
+W07,Mạch lực và nối đất,"Cọc DC X2 trên P1 → cầu chì DC F5, F6","Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C",16.0,2,600,"Đầu cốt M6; đi sát nhau thành cặp; đoạn CHƯA có bảo vệ — giữ ngắn, cách điện kép"
+W08,Mạch lực và nối đất,"F5 → luồn qua Hall U4 → K3, K5; F6 → K4; K3, K4 → cầu đấu cổng DC J2","Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C",16.0,5,800,"F5 → K3 là một sợi liền luồn qua lỗ U4. Cọc contactor M5, cọc J2 M8"
+W09,Mạch lực và nối đất,"Nối đất: J1, J2 → cọc PE vỏ",Dây nối đất vàng-xanh 16 mm²,16.0,2,400,
+W10,Mạch lực và nối đất,Nối đất bo P2 (X15) → cọc PE vỏ,Dây nối đất vàng-xanh 4 mm²,4.0,1,500,Đường xả của bộ chống sét — càng ngắn càng tốt
+W11,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,350,"Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ"
+W12,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X)","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,550,Sau cầu chì 20 A
+W13,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Cọc lưới X4 của bo R → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,350,"Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ"
+W14,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y)","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,500,Sau cầu chì 20 A
+W15,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","P2 X13 → 3 điện trở nạp AC R1, R3, R5","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,650,Sau cầu chì 20 A
+W16,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Điện trở nạp AC → cầu chì FB10–12,"Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,600,Sau cầu chì 20 A
+W16A,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Cọc X5 của bo R (phía tải K1) → cầu chì FB10–12 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,400,Đế cầu chì bắt sát bo R; giữ ngắn nhất có thể; cách điện kép
+W17,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ),"Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác)",2.5,3,650,Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt
 W18,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)","FB3/6/9 → 3 điện trở dập Rd (R2, R4, R6)","Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,550,"Sau cầu chì 25 A; ngắn, xoắn 3 sợi"
-W19,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Điện trở dập Rd → P2 X14 (tụ lọc Cf),"Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,550,"Ngắn, xoắn 3 sợi"
-W20,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",P1 X3 → điện trở xả R31,"Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép",2.5,2,950,1100 V DC; sau cầu chì DC F4 trên P1
-W21,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",P1 X4 → điện trở nạp DC R32,"Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép",2.5,2,750,1100 V DC
-W22,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Cọc OUT_P (M5) trên P1 X2 → K3 phía cổng DC,"Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép",2.5,1,650,"Đường nạp mềm DC, 5 A đỉnh"
+W19,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Điện trở dập Rd → P2 X14 (tụ lọc Cf),"Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C",2.5,3,750,"Ngắn, xoắn 3 sợi"
+W20,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",P1 X3 → điện trở xả R31 → K6 → cầu chì F4 → DC−,"Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép",2.5,5,950,"1000 V DC; F4 2 A gPV bảo vệ ngắn mạch nhánh xả; đoạn X3.1–R31 và F6–F4 CHƯA có bảo vệ: ngắn, cách điện kép"
+W21,"Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)",Nhánh nạp DC: K3 (phía bus) → K5 → điện trở nạp R32 → K3 (phía cổng),"Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép",2.5,3,600,"1000 V DC, 5 A đỉnh; sau cầu chì F5"
 W23,Dây lấy mẫu cao áp sang bo S,P1 X7 → cầu chì dây đo FS4–FS6 (đoạn chưa có bảo vệ),"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,300,"Giữ ngắn nhất có thể, đi tách khỏi vỏ"
-W24,Dây lấy mẫu cao áp sang bo S,FS4–FS6 → S X19 (áp bus),"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,800,Sau cầu chì 1 A 1500 V DC
-W25,Dây lấy mẫu cao áp sang bo S,P2 X17 → cầu chì dây đo FS1–FS3,"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,450,Đã sau cầu chì nhánh 20 A
-W26,Dây lấy mẫu cao áp sang bo S,FS1–FS3 → S X18 (áp lưới),"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,450,Sau cầu chì 1 A
-W27,Dây lấy mẫu cao áp sang bo S,"Cầu đấu cổng DC J2 → cầu chì dây đo FS7, FS8 (đoạn chưa có bảo vệ)","Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,2,350,"Giữ ngắn nhất có thể, đi tách khỏi vỏ"
-W28,Dây lấy mẫu cao áp sang bo S,"FS7, FS8 → S X20 (áp cổng DC)","Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,2,750,Sau cầu chì 1 A 1500 V DC
-W30,Tín hiệu,Tín hiệu đo áp: S X21 ↔ C X28 (nối 1–1),"Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm",0.14,16,450,Mỗi cặp vi sai VS_*_P/N nằm trên một đôi xoắn
-W31,Tín hiệu,PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,750,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
-W32,Tín hiệu,PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,600,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
-W33,Tín hiệu,PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,450,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
-W34,Tín hiệu,Cảm biến Hall U1 (trên P1) ↔ C X32,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,700,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
-W35,Tín hiệu,Cảm biến Hall U2 (trên P1) ↔ C X33,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,550,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
-W36,Tín hiệu,Cảm biến Hall U3 (trên P1) ↔ C X34,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,400,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
-W37,Tín hiệu,Cảm biến Hall U4 (trên P1) ↔ C X35,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,550,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
-W38,Tín hiệu,3 NTC tản nhiệt ↔ C X36 (3 đôi),"Đôi dây xoắn 0,25 mm²",0.25,6,700,"NTC loại đầu cốt cách điện, bắt lên đế tản nhiệt cạnh từng mô-đun"
-W40,Điều khiển 24 V (qua cầu đấu XT1),C X37 → cầu đấu XT1 (cực 1–8),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,8,600,Cực 1–2 của XT1 bắc cầu thành thanh +24V_SAFE 8 ngả
+W24,Dây lấy mẫu cao áp sang bo S,FS4–FS6 → S X19 (áp bus),"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,750,Sau cầu chì 1 A 1500 V DC
+W25,Dây lấy mẫu cao áp sang bo S,P2 X17 → S X18 (áp lưới; cầu chì dây đo FS1–FS3 nằm trên bo P2),"Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,3,500,Sau cầu chì nhánh 20 A và cầu chì 1 A trên P2
+W27,Dây lấy mẫu cao áp sang bo S,"Cầu đấu cổng DC J2 → cầu chì dây đo FS7, FS8 (đoạn chưa có bảo vệ)","Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,2,400,"Giữ ngắn nhất có thể, đi tách khỏi vỏ"
+W28,Dây lấy mẫu cao áp sang bo S,"FS7, FS8 → S X20 (áp cổng DC)","Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi",0.5,2,600,Sau cầu chì 1 A 1500 V DC
+W30,Tín hiệu,Tín hiệu đo áp: S X21 ↔ C X28 (nối 1–1),"Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm",0.14,16,950,Mỗi cặp vi sai VS_*_P/N nằm trên một đôi xoắn
+W31,Tín hiệu,PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,300,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
+W32,Tín hiệu,PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,400,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
+W33,Tín hiệu,PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1),"Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm",0.14,12,500,Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C
+W34,Tín hiệu,Cảm biến Hall U1 (gắn khung) ↔ C X32,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,450,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
+W35,Tín hiệu,Cảm biến Hall U2 (gắn khung) ↔ C X33,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,450,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
+W36,Tín hiệu,Cảm biến Hall U3 (gắn khung) ↔ C X34,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,650,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
+W37,Tín hiệu,Cảm biến Hall U4 (gắn khung) ↔ C X35,"Cáp 3 lõi 0,25 mm² có bọc chống nhiễu",0.25,3,1250,"Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C"
+W38,Tín hiệu,3 NTC tản nhiệt ↔ C X36 (3 đôi),"Đôi dây xoắn 0,25 mm²",0.25,6,650,"NTC loại đầu cốt cách điện, bắt lên đế tản nhiệt cạnh từng mô-đun"
+W40,Điều khiển 24 V (qua cầu đấu XT1),C X37 → cầu đấu XT1 (cực 1–9),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,9,600,Cực 1–2 của XT1 bắc cầu thành thanh +24V_SAFE 8 ngả
 W41,Điều khiển 24 V (qua cầu đấu XT1),C X38 → cầu đấu XT1 (cực 9–12),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,4,600,Cực 9 bắc cầu thành thanh +24V 3 ngả
-W42,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K1,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,950,Một đôi xoắn cho mỗi cuộn
-W43,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K3,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,450,Một đôi xoắn cho mỗi cuộn
-W44,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K4,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,550,Một đôi xoắn cho mỗi cuộn
-W45,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K2 (giắc X16 trên bo P2),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,900,Một đôi xoắn cho mỗi cuộn
-W46,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K5 (giắc X5 trên bo P1),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,450,Một đôi xoắn cho mỗi cuộn
-W47,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K6 (giắc X6 trên bo P1),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,900,Một đôi xoắn cho mỗi cuộn
-W48,Điều khiển 24 V (qua cầu đấu XT1),XT1 → tiếp điểm phụ K1,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,950,Một đôi xoắn
-W49,Điều khiển 24 V (qua cầu đấu XT1),XT1 → tiếp điểm phụ K3,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,450,Một đôi xoắn
-W50,Điều khiển 24 V (qua cầu đấu XT1),XT1 → tiếp điểm phụ K4,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,550,Một đôi xoắn
+W42,Điều khiển 24 V (qua cầu đấu XT1),"XT1 → bo rơ-le R giắc X6 (cuộn hút + giữ K1, tiếp điểm phụ)","Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,5,1000,Cáp 5 lõi; K1_AUX = 3 tiếp điểm thường đóng nối tiếp
+W43,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K3,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,750,Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt
+W44,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K4,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,800,Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt
+W45,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K2 (giắc X16 trên bo P2),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,700,Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt
+W46,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K5,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,800,Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt
+W47,Điều khiển 24 V (qua cầu đấu XT1),XT1 → cuộn K6,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,850,Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt
+W49,Điều khiển 24 V (qua cầu đấu XT1),XT1 → tiếp điểm phụ K3,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,750,Một đôi xoắn
+W50,Điều khiển 24 V (qua cầu đấu XT1),XT1 → tiếp điểm phụ K4,"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,800,Một đôi xoắn
 W60,Thiết bị chưa có trong schematic,Nguồn phụ 24 V → C J7,"Dây 1,5 mm², 300 V",1.5,2,500,Nguồn phụ 240 W (chưa chọn mã)
 W66,Thiết bị chưa có trong schematic,Giắc 230 V phụ (mặt sau) → nguồn phụ,"Dây 1,5 mm², 300 V",1.5,2,1000,"230 V lấy từ PHÍA SƠ CẤP biến áp cách ly (lưới đã nối đất), qua áp-tô-mát riêng 6 A ở tủ đầu vào; không lấy từ mạng nổi"
-W61,Thiết bị chưa có trong schematic,C J8 → đường điều tốc và báo tốc độ của quạt (quạt 4 dây),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,750,"J8.2 là cực máng hở: kéo xuống = quạt chậm, hở mạch = quạt 100 %. J8.1 để trống. Chỉ quạt số 1 báo tốc độ"
-W65,Thiết bị chưa có trong schematic,Nguồn phụ 24 V → cầu chì quạt FQ 8 A → 6 quạt,"Dây 1,5 mm², 300 V",1.5,2,700,"Quạt lấy điện thẳng từ nguồn phụ, không qua bo C"
-W62,Thiết bị chưa có trong schematic,C J6 → giắc E-STOP mặt trước (tiếp điểm thường đóng),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,550,Mạch an toàn: đứt dây = cắt +24V_SAFE
-W63,Thiết bị chưa có trong schematic,C J5 → 2 giắc CAN mặt trước (vào/ra),"Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu",0.22,4,550,Bọc chống nhiễu nối vỏ tại mặt trước
-W64,Thiết bị chưa có trong schematic,"Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE",Dây nối đất vàng-xanh 4 mm²,4.0,4,1400,Mỗi phần kim loại một dây riêng về cọc PE
+W61,Thiết bị chưa có trong schematic,C J8 → đường điều tốc và báo tốc độ của quạt (quạt 4 dây),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,650,"J8.2 là cực máng hở: kéo xuống = quạt chậm, hở mạch = quạt 100 %. J8.1 để trống. Chỉ quạt số 1 báo tốc độ"
+W65,Thiết bị chưa có trong schematic,Nguồn phụ 24 V → cầu chì quạt FQ 8 A → 6 quạt,"Dây 1,5 mm², 300 V",1.5,2,650,"Quạt lấy điện thẳng từ nguồn phụ, không qua bo C"
+W62,Thiết bị chưa có trong schematic,C J6 → giắc E-STOP mặt trước (tiếp điểm thường đóng),"Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn",0.75,2,600,Mạch an toàn: đứt dây = cắt +24V_SAFE
+W63,Thiết bị chưa có trong schematic,C J5 → 2 giắc CAN mặt trước (vào/ra),"Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu",0.22,4,600,Bọc chống nhiễu nối vỏ tại mặt trước
+W64,Thiết bị chưa có trong schematic,"Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE",Dây nối đất vàng-xanh 4 mm²,4.0,4,1100,Mỗi phần kim loại một dây riêng về cọc PE
 W70,Cắm trực tiếp bo–bo,Bo driver G-A X22 cắm lên P1 X8,"Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây",0.0,9,0,Không dây; cần chốt cơ khí giữ bo đứng
 W71,Cắm trực tiếp bo–bo,Bo driver G-B X24 cắm lên P1 X9,"Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây",0.0,9,0,Không dây; cần chốt cơ khí giữ bo đứng
 W72,Cắm trực tiếp bo–bo,Bo driver G-C X26 cắm lên P1 X10,"Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây",0.0,9,0,Không dây; cần chốt cơ khí giữ bo đứng

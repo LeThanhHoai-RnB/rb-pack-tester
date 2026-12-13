@@ -81,7 +81,7 @@ for b in blk(1):                                        # quat 120
 for b in blk(34):                                       # quat 80
     cx, cz = b[3] + 40, b[5] + 40; g.circ(ox + cx, fz(cz), 76); g.holes([(ox + cx + a, fz(cz + c)) for a in (-35.75, 35.75) for c in (-35.75, 35.75)], 4.5)
 b = blk(14)[0]; g.rect(ox + b[3] + 5, fz(b[5] + b[8] - 5), b[6] - 10, b[8] - 10); g.text(ox + b[3] + 8, fz(b[5] + b[8]) + 4, "giắc mặt trước", 8)
-g.text(ox + 10, 8, "MẶT TRƯỚC (4 quạt Ø114, lỗ 4×Ø4,5 bước 105; 2 quạt Ø76, bước 71,5)", 9)
+g.text(ox + 10, 8, "MẶT TRƯỚC (3 quạt Ø114, lỗ 4×Ø4,5 bước 105; 2 quạt Ø76, bước 71,5) — tai rack 8U: GC-10", 9)
 # mat sau (tam tren): z=0 o canh gap y = oy+D
 rz = lambda z: oy + D + z
 vx, vz, vw, vh = d.VENT; g.rect(ox + vx, rz(vz), vw, vh); g.text(ox + vx + 8, rz(vz + vh / 2), "cửa thoát gió: đục lỗ Ø6 bước 9 so le (~40 % hở)", 8)
@@ -91,14 +91,14 @@ b = blk(24)[0]; g.circ(ox + b[3] + 15, rz(b[5] + 15), 9); g.text(ox + b[3] - 8, 
 b = blk(38)[0]; g.rect(ox + b[3] - 12, rz(b[5]), 28, b[8]); g.text(ox + b[3] - 60, rz(b[5] + 15), "230 V", 8)
 g.text(ox + 10, oy + D + H - 16, "MẶT SAU", 9)
 # day: lo tru P2, chan gia cau chi; cac khoi khac ve tham khao
-for b in blk(36): g.circ(ox + b[3] + 6, oy + b[4] + 6, 5.5)
-g.text(ox + 335, oy + 676, "4 × Ø5,5 trụ đỡ bo P2 (169+6 / 474+6 ; 509+6 / 659+6)", 7)
-for x in (26 + 1.5, 151 + 1.5):
-    for y in (653 + 20, 653 + 94): g.circ(ox + x + (-12 if x < 100 else 12), oy + y, 6.5)
-for no in (2, 7, 15, 16, 19, 20, 21, 30, 32, 35, 12, 13):
+for b in blk(21): g.holes([(ox + b[3] + b[6] / 2 + a, oy + b[4] + b[7] / 2) for a in (-23.15, 23.15)], 4.5)
+g.text(ox + 250, oy + 470, "8 × Ø4,5: 4 contactor ECK100B (2 lỗ cách 46,3)", 7)
+lg = sorted(b[3] for b in blk(37) if b[6] == 3)
+for k, x in enumerate(lg):
+    for y in (633 + 20, 633 + 94): g.circ(ox + x + 1.5 + (-12 if k == 0 else 12), oy + y, 6.5)
+for no in (2, 7, 9, 15, 16, 19, 20, 21, 30, 32, 35, 39, 12, 13):
     for b in blk(no):
         if b[5] <= 25: g.rect(ox + b[3], oy + b[4], b[6], b[7], "ref"); g.text(ox + b[3] + 3, oy + b[4] + b[7] / 2, "(%d)" % no, 7)
-g.line(ox + 515.75, oy + T, ox + 515.75, oy + 480, "ref"); g.text(ox + 520, oy + 470, "vách GC-03", 7)
 g.text(ox + 10, oy + 55, "ĐÁY — số trong ngoặc = số khối trong 4-vo/khoi-luong.csv; lỗ bắt các khối này chờ linh kiện thật", 9)
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-02 nap
@@ -107,16 +107,16 @@ g.rect(0, 0, W + 40, D + 40); g.rect(20, 20, W, D, "bend"); g.dimh(0, W + 40, 0,
 pts = [(20 + x, 10) for x in range(40, int(W), 150)] + [(20 + x, D + 30) for x in range(40, int(W), 150)] + [(10, 20 + y) for y in range(40, int(D), 144)] + [(W + 30, 20 + y) for y in range(40, int(D), 144)]
 g.holes(pts, 4.5, "%d × Ø4,5 vít M4 trên mép" % len(pts)); g.circ(60, 60, 6.5); g.text(70, 55, "Ø6,5 cọc nối đất nắp (dây bện về PE)", 8)
 rows.append(g.save())
-# ---------------------------------------------------------------- GC-03 vach ngan
-b = blk(10)[0]; L, Hh = b[7], b[8]
-g = Dwg("GC-03-vach-ngan", "Vách ngăn khoang lực | khoang điều khiển", "Thép tấm mạ kẽm 1,5 mm", 1, L + 30, Hh + 30, ["Mép gấp 15 mm: đáy, đỉnh, đầu trước.", "Trục ngang = chiều sâu vỏ (y), trục đứng = z."])
-g.rect(0, 0, L + 15, Hh + 30); g.line(0, 15, L + 15, 15); g.line(0, Hh + 15, L + 15, Hh + 15); g.line(15, 0, 15, Hh + 30)
-g.dimh(15, L + 15, 0, -25); g.dimv(15, Hh + 15, 0, -25)
-for no, nm in ((11, "bo C 220×160"), (29, "bo S 170×104")):
-    c = blk(no)[0]; x0, z0 = 15 + c[4] - b[4], 15 + c[5] - b[5]; g.rect(x0, z0, c[7], c[8], "ref"); g.text(x0 + 4, z0 + c[8] - 14, nm + " — lỗ trụ theo file PCB", 8)
-for i, (y, z) in enumerate(((40, 60), (250, 60), (420, 200))): g.circ(15 + y, 15 + z, 32); 
-g.text(15 + 60, 15 + 52, "3 × Ø32 lỗ luồn cáp, lắp vòng đệm cao su", 8)
-rows.append(g.save())
+# ---------------------------------------------------------------- GC-03 san khoang dieu khien + san sau
+for ma, no, ten, vl, ghi in (("GC-03-san-dieu-khien", 10, "Sàn khoang điều khiển (z = 245), mép gấp 15 mm bốn cạnh", "Thép tấm mạ kẽm 1,5 mm", ["Bắt lên 4 ke góc hàn vào vách trái/phải.", "Lỗ trụ bo C, lỗ bắt nguồn phụ và XT1: theo linh kiện thật.", "Cắt 2 lỗ luồn cáp 60 × 30 ở mép sau (về bo G, bo S), lắp viền cao su."]),
+                             ("GC-11-san-sau", 42, "Sàn sau (z = 175) đỡ bo P2 và bo S", "Thép tấm mạ kẽm 2 mm", ["Bắt lên 4 ke góc; nối đất bằng dây bện.", "Lỗ trụ bo P2 và bo S: theo file PCB.", "Cắt lỗ luồn cáp ở mép trái (về bo R) và mép phải (về contactor)."])):
+    b = blk(no)[0]
+    g = Dwg(ma, ten, vl, 1, b[6], b[7], ghi)
+    g.rect(0, 0, b[6], b[7]); g.dimh(0, b[6], 0, -18); g.dimv(0, b[7], 0, -22)
+    for bn, nm in ((11, "bo C 220×160"), (12, "nguồn phụ"), (13, "XT1"), (17, "bo P2 325×205"), (29, "bo S 206×104")):
+        for c in blk(bn):
+            if b[5] < c[5] < b[5] + 30 and b[4] <= c[4] <= b[4] + b[7]: g.rect(c[3] - b[3], c[4] - b[4], c[6], c[7], "ref"); g.text(c[3] - b[3] + 4, c[4] - b[4] + 6, nm, 8)
+    rows.append(g.save())
 # ---------------------------------------------------------------- GC-04 gia do cau chi luoi
 g = Dwg("GC-04-gia-cau-chi", "Giá đỡ cầu chì lưới F1–F3, trải phẳng", "Thép tấm mạ kẽm 3 mm", 1, 20 + 75 + 128 + 75 + 20, 114, ["Gấp 4 lần 90°: chân – thân – mặt – thân – chân.", "Lỗ bắt đế cầu chì trên mặt: chờ đế cầu chì thật."])
 xs = [0, 20, 95, 223, 298, 318]; g.rect(0, 0, 318, 114)
@@ -130,7 +130,7 @@ g = Dwg("GC-05-tam-cach-dien", "Tấm ngăn cách điện dưới giàn tụ bo 
 g.rect(0, 0, b[6], b[7]); g.dimh(0, b[6], 0, -18); g.dimv(0, b[7], 0, -22); g.holes([(10, 10), (b[6] - 10, 10), (10, b[7] - 10), (b[6] - 10, b[7] - 10), (b[6] / 2, 10), (b[6] / 2, b[7] - 10)], 4.5, "6 × Ø4,5 (trụ nhựa)")
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-06 thanh cai
-TC = [("TC1–TC3", 3, 20, 150, 9.0, 9.0, "J1 → F1–F3, 400 VAC"), ("TC4", 1, 20, 400, 6.6, 9.0, "P1 X2 DC+ → K3"), ("TC5", 1, 20, 450, 6.6, 9.0, "P1 X2 DC− → K4"), ("TC6", 1, 25, 350, 9.0, 9.0, "K3 → J2 DC+"), ("TC7", 1, 25, 300, 9.0, 9.0, "K4 → J2 DC−")]
+TC = [("TC1–TC3", 3, 20, 150, 9.0, 9.0, "J1 → F1–F3, 400 VAC"), ("TC4", 1, 20, 400, 6.6, 9.0, "P1 X2 DC+ → cầu chì F5"), ("TC5", 1, 20, 450, 6.6, 9.0, "P1 X2 DC− → cầu chì F6"), ("TC6", 1, 15, 480, 5.5, 9.0, "K3 (cọc M5) → J2 DC+"), ("TC7", 1, 15, 440, 5.5, 9.0, "K4 (cọc M5) → J2 DC−")]
 g = Dwg("GC-06-thanh-cai", "Thanh cái đồng TC1–TC7 (chiều dài trải, CHƯA có vị trí uốn)", "Đồng thanh E-Cu dày 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu", "7", 480, 60 * len(TC) + 10, ["Chiều dài là ƯỚC LƯỢNG — đo lại khi lắp thử với linh kiện thật rồi mới cắt.", "Lỗ đầu thanh theo bu-lông của contactor/cầu chì thật."])
 for i, (nm, sl, w, L, d1, d2, ghi) in enumerate(TC):
     y = 60 * (len(TC) - 1 - i) + 10; g.rect(0, y, L, w); g.circ(12, y + w / 2, d1); g.circ(L - 12, y + w / 2, d2); g.dimh(0, L, y, -10); g.dimv(y, y + w, L, 16)
@@ -138,18 +138,38 @@ for i, (nm, sl, w, L, d1, d2, ghi) in enumerate(TC):
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-07 tan nhiet
 b = blk(2)[0]
-g = Dwg("GC-07-tan-nhiet", "Tản nhiệt: đế nhôm 440 × 140 × 15, cánh ghép 98 × 1,5 × 90, khe 3,0", "Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6", 1, b[6], b[7] + 140, ["Đặt hàng theo yêu cầu: trở nhiệt ≤ 0,03 K/W ở 0,25 m³/s.", "Lỗ ren bắt mô-đun: theo datasheet mô-đun thật."])
+g = Dwg("GC-07-tan-nhiet", "Tản nhiệt: đế nhôm 380 × 140 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0", "Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6", 1, b[6], b[7] + 140, ["Đặt hàng theo yêu cầu: trở nhiệt ≤ 0,03 K/W ở 0,25 m³/s.", "Lỗ ren bắt mô-đun: theo datasheet mô-đun thật."])
 g.rect(0, 140, b[6], b[7]); g.dimh(0, b[6], 140, -14); g.dimv(140, 140 + b[7], 0, -22); g.text(6, 140 + b[7] - 14, "MẶT ĐẾ (nhìn từ trên)", 9)
-for cx in (100, 240, 380):
-    x0 = cx - 61 - 10; g.rect(x0, 140 + (190 - 31 - 120), 122, 62, "ref"); g.text(x0 + 4, 140 + 55, "mô-đun 122×62", 7)
-for k, x in enumerate((70, 220, 370)): g.circ(x, 140 + 20, 4.2); 
+for cx in d.MODX:
+    cx = cx + d.X0 - 30
+    x0 = cx - 53.6; g.rect(x0, 140 + (190 - 23.5 - 120), 107.2, 47, "ref"); g.text(x0 + 4, 140 + 50, "mô-đun flow2 107,2×47", 7); g.holes([(cx - 46.5, 140 + 70), (cx + 46.5, 140 + 70)], 4.2)
+g.text(120, 140 + 126, "6 × M5 sâu 10 bắt mô-đun (2 lỗ / mô-đun, cách 93) — đối chiếu bản vẽ hãng trước khi khoan", 8)
+for k, x in enumerate((68, 190, 312)): g.circ(x, 140 + 20, 4.2); 
 g.text(80, 140 + 14, "3 × M4 sâu 8: NTC đầu cốt RT1–RT3", 8)
 g.rect(0, 105, b[6], 15); g.text(6, 108, "đế 15", 7)
-n = 98; pitch = (b[6] - 1.5) / (n - 1)
+n = 85; pitch = (b[6] - 1.5) / (n - 1)
 for i in range(n): g.rect(i * pitch, 15, 1.5, 90)
-g.dimv(15, 105, 0, -22); g.text(6, 2, "MẶT CẮT NGANG: 98 cánh dày 1,5, bước %.2f, cao 90 (hướng gió vuông góc mặt giấy)" % pitch, 8)
+g.dimv(15, 105, 0, -22); g.text(6, 2, "MẶT CẮT NGANG: 85 cánh dày 1,5, bước %.2f, cao 90 (hướng gió vuông góc mặt giấy)" % pitch, 8)
+rows.append(g.save())
+# ---------------------------------------------------------------- GC-08 gia do 3 cam bien Hall AC
+b = blk(40)[0]
+g = Dwg("GC-08-gia-hall", "Giá đỡ 3 cảm biến Hall AC (bắt vách trước, trên mép trước bo P1)", "Thép tấm mạ kẽm 3 mm (hoặc nhôm 3 mm)", 1, b[6], b[7] + 40, ["Gấp 2 tai 20 mm ở hai đầu ngắn để bắt lên trụ/vách — chốt khi lắp thử.", "Lỗ cảm biến: 2 × Ø5,5 chéo 50 × 44,5 (LEM LA 205-S).", "Cáp pha 35 mm² luồn qua lỗ cảm biến, KHÔNG xuyên qua tấm."])
+g.rect(0, 20, b[6], b[7]); g.dimh(0, b[6], 20, -14); g.dimv(20, 20 + b[7], 0, -22)
+for h in [x for x in blk(9) if x[5] > 100]:
+    cx, cy = h[3] - b[3] + 33, 20 + h[4] - b[4] + 28.25; g.rect(cx - 33, cy - 28.25, 66, 56.5, "ref"); g.holes([(cx - 25, cy - 22.25), (cx + 25, cy + 22.25)], 5.5)
+rows.append(g.save())
+# ---------------------------------------------------------------- GC-09 tam cach dien bo R
+b = blk(41)[0]
+g = Dwg("GC-09-tam-cach-dien-bo-R", "Tấm cách điện giữa bo rơ-le R và vách trái", "FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175", 1, b[7], b[8], ["Lỗ trụ đỡ bo R: theo file PCB rb-acdc-r (6 lỗ Ø4,3).", "Bo R đứng, cạnh có cọc M6 ở phía trên."])
+g.rect(0, 0, b[7], b[8]); g.dimh(0, b[7], 0, -18); g.dimv(0, b[8], 0, -22)
+rows.append(g.save())
+# ---------------------------------------------------------------- GC-10 tai rack 8U
+g = Dwg("GC-10-tai-rack", "Tai rack 19 inch cao 8U (2 cái, trái/phải đối xứng), trải phẳng", "Thép tấm 3 mm, sơn hoặc mạ", 2, 21.3 + 40, 355.6, ["Gấp 90° theo đường gấp: cánh 21,3 ra mặt trước, cánh 40 bắt vào vách bên.", "Lỗ rack theo EIA-310: trong mỗi U (44,45) lỗ ở 6,35 / 22,225 / 38,1 — GHI THEO TRÍ NHỚ, đối chiếu tiêu chuẩn và tủ thật trước khi gia công.", "Tai chỉ giữ thiết bị; ~100 kg phải nằm trên ray đỡ hoặc khay."])
+g.rect(0, 0, 61.3, 355.6); g.line(21.3, 0, 21.3, 355.6); g.dimh(0, 21.3, 0, -18); g.dimh(21.3, 61.3, 0, -18); g.dimv(0, 355.6, 0, -22)
+g.holes([(8.75, 44.45 * u + o) for u in range(8) for o in (6.35, 38.1)], 7.0, "16 × Ø7 (2 lỗ ngoài của mỗi U)")
+g.holes([(45, y) for y in (30, 130, 225.6, 325.6)], 4.5, "4 × Ø4,5 bắt vách bên")
 rows.append(g.save())
 with open(OUT + "/danh-muc-chi-tiet.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["Ma ban ve", "Ten chi tiet", "Vat lieu", "So luong"]); w.writerows(rows)
-    w.writerow(["(mua san)", "Tru cach dien M5 x 145 do bo P2", "Nhua / su, dinh muc >= 1 kV", 4]); w.writerow(["(mua san)", "Ong co nhiet >= 2 kV cho thanh cai", "", "~2 m"])
+    w.writerow(["(mua san)", "Ray do / khay rack 19 inch chiu >= 150 kg, sau >= 850", "", "1 bo"]); w.writerow(["(mua san)", "Ong co nhiet >= 2 kV cho thanh cai", "", "~2 m"])
 print("da ve %d chi tiet -> %s" % (len(rows), OUT))

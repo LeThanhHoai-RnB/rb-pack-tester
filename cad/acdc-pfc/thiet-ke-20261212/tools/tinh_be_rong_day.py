@@ -7,19 +7,17 @@ def cap(w_mm, cu_um, dT, inner):            # dong cho phep (A) cua 1 lop
     A = (w_mm / MIL) * (cu_um / 25.4); return (0.024 if inner else 0.048) * dT ** 0.44 * A ** 0.725
 def total(w, lay, cu_o, cu_i, dT): return sum(cap(w, cu_i if i else cu_o, dT, i) for i in lay)   # lay: danh sach 0 = ngoai, 1 = trong
 ROWS = [  # ten, be rong mm, cac lop (0 ngoai / 1 trong), dong yeu cau A rms, nguon cua con so dong
- ("P1  vung dong pha SW (mo-dun -> Hall), 4 lop", 52, [0, 1, 1, 0], 85, "dong luoi khi luoi thap 342 V (mo phong)"),
- ("P1  vung dong pha AC (Hall -> coc ra), 4 lop", 44, [0, 1, 1, 0], 85, "nhu tren"),
+ ("P1  thanh pha (mo-dun -> coc AC), 2 lop trong ~55 mm", 55, [1, 1], 85, "dong luoi khi luoi thap 342 V (mo phong); lop ngoai bi day cong khoet nen KHONG tinh"),
+ ("P1  thanh pha, 4 lop (doan khong co day cong, 68 mm)", 68, [0, 1, 1, 0], 85, "nhu tren"),
  ("P1  mat phang DCP (1 lop trong, rong ~200)", 200, [1], 66, "45 A DC + 47 A rms gon tu (mo phong) -> can bac hai"),
  ("P1  mat phang DCN (1 lop trong, rong ~200)", 200, [1], 66, "nhu tren"),
  ("P1  mat phang NP (2 lop ngoai, rong ~200)", 200, [0, 0], 47, "dong gon diem giua (mo phong)"),
- ("P1  nhanh ra DC 10 mm, 4 lop (F4, K3)", 10, [0, 1, 1, 0], 50, "45 A DC dinh muc, 50 A khi bus thap"),
  ("P1  chan tu bus 5 mm, 2 lop ngoai", 5, [0, 0], 7.9, "dong gon moi tu (mo phong)"),
- ("P1  mach nap DC 2 mm, 2 lop ngoai", 2, [0, 0], 3.0, "dong nap ngan han, uoc luong"),
- ("P1  mach xa tu 2 mm, 2 lop ngoai", 2, [0, 0], 1.0, "1100 V / dien tro xa, ngan han, uoc luong"),
+ ("R   bo ro-le AC: mat dong 25 mm, 4 lop", 25, [0, 1, 1, 0], 85, "dong luoi khi luoi thap (mo phong)"),
  ("P2  day luoi 4 mm, 1 lop ngoai (tu loc Cf)", 4, [0], 10, "1,45 A co ban + gon dong cat; 10 A la can tren GIA DINH, chua mo phong rieng"),
 ]
 out = []
-for cu_o, cu_i, ten in ((35, 35, "dong 35 um moi lop"), (70, 70, "dong 70 um moi lop"), (105, 70, "ngoai 105 um, trong 70 um")):
+for cu_o, cu_i, ten in ((70, 70, "dong 70 um moi lop"), (105, 70, "ngoai 105 um, trong 70 um"), (105, 105, "dong 105 um ca 4 lop (P1 va bo R ghi tren ban ve)")):
     out.append("\n== %s; do tang nhiet cho phep 20 K ==" % ten)
     out.append("%-48s %8s %8s %8s  %s" % ("Duong dong", "can A", "chiu A", "du phong", "ket luan"))
     for n, w, lay, need, src in ROWS:

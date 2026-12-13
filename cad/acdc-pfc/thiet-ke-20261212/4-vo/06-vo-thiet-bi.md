@@ -105,3 +105,11 @@ Kết quả: 81 khối, **0 cặp chồng lấn**, vẫn nằm trong vỏ 680 ×
 - Thêm giá đỡ cầu chì lưới F1–F3 (tôn gấp 3 mm: một mặt 128 × 114 và hai chân cao 75 mm, bắc qua cuộn lọc đồng pha) và giắc 230 V phụ ở mặt sau. Cả hai ở mức khối giữ chỗ, chưa có bản vẽ gia công.
 - Kết quả: **89 khối, 0 cặp chồng lấn**, vẫn trong vỏ 680 × 800 × 300 mm, ~102 kg.
 - Biến áp và bộ chống sét nằm ngoài mô-đun, không vẽ.
+
+## 9. Cập nhật 13/12/2026 (lần 3) — bố trí theo 9 bo mới
+
+Các mục 1–8 ở trên mô tả bản cũ (P1 460 × 385, K1 contactor, Hall và cầu chì DC trên P1). Bản hiện hành: xem `16-ho-so-duyet-co-khi.md` (gốc thư mục thiết kế). Tóm tắt: P1 470 × 400 ở z = 137; bo R dựng sát vách trái; 3 Hall AC trên giá mép trước (khối 40); 4 contactor ECK100B, cầu chì DC 2 tầng, Hall DC, cầu chì F4 ở khoang sau bên phải; P2 dời sang x = 210…535. 91 khối, 0 chồng lấn, ước 101 kg.
+
+## 10. Cập nhật 13/12/2026 (lần 4) — đổi sang khung rack 19 inch
+
+Anh Hoài chọn ép về rack 19 inch. Vỏ hiện hành: **440 × 840 × 355 mm (8U)**, 87 khối, 0 chồng lấn, ước 99 kg. Toàn bộ mô tả và so sánh với bản 680: `16-ho-so-duyet-co-khi.md` mục 5. Bảng ở mục 1 (680 × 800 × 300, "không phải khổ rack 19 inch") không còn đúng.

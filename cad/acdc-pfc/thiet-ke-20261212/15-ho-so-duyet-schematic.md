@@ -504,3 +504,42 @@ Tình huống: lệnh xả đã phát nhưng bus vẫn bị nuôi (K3/K4 hoặc 
 Kết quả vọt/sụt áp ở 880 V và ba phương án giữ dự phòng: mục cuối `2-mo-phong/03-ket-qua-mo-phong.md`.
 
 **13/12 — anh Hoài: "Đồng ý"** với phương án 1 giữ dự phòng quá áp (giữ 880 V, bù tải bắt buộc, tự hạ dốc 2,5 MW/s khi mất bù tải, ngưỡng quá áp cứng lấy từ điện áp chuẩn chính xác). Đã ghi yêu cầu 10c; schematic thêm IC chuẩn 2,5 V 0,1 % cho OV_REF (590 linh kiện, 375 mạng, ERC 0, 0 lỗi giao tiếp). Câu hỏi K6 ở bổ sung (7) chưa được trả lời riêng, K6 vẫn là G9KJ-1A.
+
+**13/12 — anh Hoài: "1. phương án 1. 2. đổi sang ECK100B. 3. đẩy lên".** K6 (xả) đã đổi sang TE ECK100BH5AAA: schematic 590 linh kiện, ERC 0, 0 lỗi giao tiếp. Mỗi mô-đun nay dùng 4 cái ECK100B (K3, K4, K5, K6), 16 cái cho 4 mô-đun; rơ-le Omron G9KJ không còn trong thiết kế.
+
+Lỗ hổng nhánh xả ở bổ sung (7) sau khi đổi:
+- **Đã đóng:** việc firmware nhả K6 khi bus không tụt (0,88 A ở 880 V) nay nằm trong định mức cắt của ECK100B, nên điện trở xả được bảo vệ bằng firmware trong 0,5 s.
+- **Còn lại:** (1) lớp bảo vệ này phụ thuộc firmware đang chạy — nếu bộ điều khiển treo đúng lúc đang xả vào bus bị nuôi thì điện trở vẫn quá tải; cầu chì 2 A không che được trường hợp đó. Một lớp độc lập (công tắc nhiệt gắn trên điện trở, cắt cuộn K6) chưa thiết kế. (2) Cầu chì gPV nhánh xả chưa chọn mã. (3) Tiếp điểm phụ của K5 và K6 hiện không nối về bộ điều khiển.
+
+## Bổ sung 13/12 (8): rơ-le AC K1 — có bản kèm tiếp điểm phụ
+
+Datasheet Omron G9KA (K335-E1-13) có mã **G9KA-1A1B-E**: cùng họ, mang 300 A, 1000 VAC, kèm một tiếp điểm phụ thường đóng kiểu "mirror contact" (IEC 60947-4-1). Điểm hở "K1 dính không phát hiện được" (K1 hiện là G9KA-1A, không có tiếp điểm phụ) có thể đóng bằng mã này.
+
+| | A — đổi sang G9KA-1A1B-E | B — giữ G9KA-1A |
+|---|---|---|
+| Phát hiện K1 dính | Trực tiếp, từng pha, trước khi đóng lại | Chỉ gián tiếp qua áp bus |
+| Thay đổi | 3 tín hiệu phụ về bo C (đã có mạng K1_AUX), cuộn 6 W thay 5 W, nhả 20 ms thay 10 ms, thân cao hơn 7 mm và rộng hơn 6 mm | Không |
+| Chưa biết | Giá, thời gian giao | — |
+
+Đề xuất của tôi: A. Chưa áp dụng, chờ anh Hoài chọn. Dù chọn mã nào, cuộn phải có mạch hạ áp giữ (100 % trong 0,1–3 s rồi 45–60 %) và diode + zener theo yêu cầu của hãng; mạch này chưa thiết kế. Bo rơ-le AC chưa vẽ được vì toạ độ lỗ chân chưa đọc được từ datasheet.
+
+**13/12 — anh Hoài: "Đồng ý cả hai"** (dốc dự phòng 10c xuống 1 MW/s; K1 đổi sang G9KA-1A1B-E). Đã áp dụng:
+- Yêu cầu 10c: SlewLimit khi mất bù tải = 1 MW/s, giữ droop.
+- K1 = 3 × Omron G9KA-1A1B-E. Ba tiếp điểm phụ thường đóng mắc nối tiếp từ +24V về K1_AUX: **K1_AUX có điện = cả ba tiếp điểm chính đang mở** (ngược cực tính so với K3_AUX/K4_AUX là tiếp điểm thường mở).
+- Mạch cuộn K1 (hút rồi giữ, theo yêu cầu của Omron): kênh giữ = MOSFET do K1_CMD lái, qua điện trở 100 Ω 5 W nối tiếp từng cuộn (cuộn còn khoảng 49 % điện áp, mỗi điện trở toả khoảng 1,5 W); kênh hút = MOSFET thứ hai mở một lần khoảng 0,3–1 s từ sườn lên của K1_CMD (tụ 10 µF + 100 kΩ), nối thẳng cuộn xuống đất. Không cần thêm chân vi điều khiển. Thời gian xung hút phụ thuộc ngưỡng MOSFET (ước 0,28–1,2 s, trong khoảng 0,1–3 s hãng cho phép); MOSFET hút làm việc ở vùng tuyến tính trong lúc tắt dần — **kỹ sư phải kiểm nhiệt và thử thực tế**. Kẹp quá áp cuộn: TVS hai chiều 36 V trên bo C (hãng yêu cầu diode + zener khoảng 2 lần áp cuộn hoặc varistor).
+- Schematic 594 linh kiện, 377 mạng, ERC 0, 0 lỗi giao tiếp. Giắc cuộn trên bo C thành 9 chân (thêm COIL_K1H).
+- Ràng buộc: sau khi hạ K1_CMD phải chờ ≥ 5 s mới đóng lại (tụ xung hút xả qua 100 kΩ). Cải tiến chưa làm: thêm diode từ GND lên cổng MOSFET hút để xả tức thì.
+
+### Bổ sung 13/12 (9) — giới hạn của tiếp điểm phụ K1 (phiên firmware nêu)
+
+Ba tiếp điểm phụ NC của K1 mắc nối tiếp: chuỗi có điện = cả ba rơ-le mở. Vì vậy phát hiện được rơ-le dính khi dừng (firmware báo K1_FB và không đóng K6), nhưng lúc ĐÓNG chỉ cần một rơ-le đóng là chuỗi đã hở, nên **không phát hiện được trường hợp một hoặc hai trong ba rơ-le không đóng**. Khi đó mô-đun chạy thiếu pha qua điện trở nạp. Cách bù chưa thiết kế: đưa riêng từng tiếp điểm phụ về bo C (thêm 2 dây, 2 chân vi điều khiển), hoặc để firmware nhận biết qua dòng ba pha lệch sau khi đóng K1. Cần kỹ sư chọn.
+
+### Quyết định 13/12 (10) — vật liệu bo P1
+
+Anh Hoài duyệt (qua phiên cha, nguyên văn: "Duyệt"): **bo P1 dùng phíp CTI ≥ 600, khoảng cách 3,2 mm (đến 630 V) và 5,0 mm (đến 1000 V).** Mã mong muốn Shengyi S1600 hoặc tương đương (đề xuất của phiên cha, anh không phản đối). Hai con số khoảng cách chờ kỹ sư đối chiếu bảng gốc IEC 60664-1. Câu hỏi về tồn kho, Tg và độ dày đồng gửi xưởng ở bước báo giá: `9-gia-cong/12-ban-ve-gia-cong.md` mục 2.
+
+Cùng ngày, schematic: bo rơ-le AC thành bo riêng "R" (K1, điện trở giữ R33, X4/X5 = cọc M6, X6 = giắc 5 chân về bo C); ba điểm nối dây cũ của P1 (X4–X6 trước đây) đã bỏ. 594 linh kiện, 377 mạng, ERC 0, 0 lỗi giao tiếp; netlist các bo C, S, P2, G không đổi.
+
+### Bổ sung 13/12 (11) — một mô-đun mất bù tải làm dừng cả trạm (phiên firmware nêu) — CHỜ ANH HOÀI QUYẾT
+
+Số liệu ở cuối `2-mo-phong/03-ket-qua-mo-phong.md`. Hai việc phải bổ sung vào yêu cầu 10c: tầng DC/DC lấy SlewLimit nhỏ nhất trong các mô-đun (đề xuất ghi luôn, không đổi phần cứng); và khoảng hở 300 ms trước khi phát hiện. Phương án cho khoảng hở: A — chấp nhận, ghi là rủi ro còn lại (dừng trạm, không hỏng thiết bị vì ngưỡng cứng vẫn cắt); B — rút ngắn thời gian phát hiện (dễ báo nhầm khi quá độ); C — tầng DC/DC tự kiểm công suất của nó với tổng công suất các mô-đun báo qua CAN và tự hạ dốc. Đề xuất của tôi: A trước mắt, C khi thiết kế tầng DC/DC.

@@ -30,6 +30,27 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 1 | GRID_L3 | W01–3 | J1.3 |
 | 2 | VG_C | W02–3 | FL1.5 |
 
+**Gắn khung — F4**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | Net-(F4-Pad1) | W20–4 | K6.2 |
+| 2 | DCN | W20–5 | F6.1 |
+
+**Gắn khung — F5**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | DCP | W07–1 | P1 X2.1 |
+| 2 | Net-(F5-Pad2) | W08–1 | U4.P+ |
+
+**Gắn khung — F6**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | DCN | W07–2, W20–5 | P1 X2.2, F4.2 |
+| 2 | Net-(F6-Pad2) | W08–3 | K4.1 |
+
 **Gắn khung — FB1**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
@@ -41,7 +62,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | VC_A | W13–1 | K1.1 |
+| 1 | VC_A | W13–1 | R X4.1 |
 | 2 | FVC_A | W14–1 | P2 X12.1 |
 
 **Gắn khung — FB3**
@@ -62,7 +83,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | VC_B | W13–2 | K1.3 |
+| 1 | VC_B | W13–2 | R X4.2 |
 | 2 | FVC_B | W14–2 | P2 X12.2 |
 
 **Gắn khung — FB6**
@@ -83,7 +104,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | VC_C | W13–3 | K1.5 |
+| 1 | VC_C | W13–3 | R X4.3 |
 | 2 | FVC_C | W14–3 | P2 X12.3 |
 
 **Gắn khung — FB9**
@@ -97,21 +118,21 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_A | W16A–1 | K1.2 |
+| 1 | LM_A | W16A–1 | R X5.1 |
 | 2 | PRF_A | W16–1 | R1.2 |
 
 **Gắn khung — FB11**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_B | W16A–2 | K1.4 |
+| 1 | LM_B | W16A–2 | R X5.2 |
 | 2 | PRF_B | W16–2 | R3.2 |
 
 **Gắn khung — FB12**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_C | W16A–3 | K1.6 |
+| 1 | LM_C | W16A–3 | R X5.3 |
 | 2 | PRF_C | W16–3 | R5.2 |
 
 **Gắn khung — FL1**
@@ -119,32 +140,11 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | VG_A | W02–1, W11–1 | F1.2, FB1.1 |
-| 2 | VC_A | W03–1 | K1.1 |
+| 2 | VC_A | W03–1 | R X4.1 |
 | 3 | VG_B | W02–2, W11–2 | F2.2, FB4.1 |
-| 4 | VC_B | W03–2 | K1.3 |
+| 4 | VC_B | W03–2 | R X4.2 |
 | 5 | VG_C | W02–3, W11–3 | F3.2, FB7.1 |
-| 6 | VC_C | W03–3 | K1.5 |
-
-**Gắn khung — FS1**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | FVG_A | W25–1 | P2 X17.1 |
-| 2 | S_VG_A | W26–1 | S X18.1 |
-
-**Gắn khung — FS2**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | FVG_B | W25–2 | P2 X17.2 |
-| 2 | S_VG_B | W26–2 | S X18.2 |
-
-**Gắn khung — FS3**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | FVG_C | W25–3 | P2 X17.3 |
-| 2 | S_VG_C | W26–3 | S X18.3 |
+| 6 | VC_C | W03–3 | R X4.3 |
 
 **Gắn khung — FS4**
 
@@ -194,8 +194,8 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | OUT_P | W08–1, W27–1 | K3.2, FS7.1 |
-| 2 | OUT_N | W08–2, W27–2 | K4.2, FS8.1 |
+| 1 | OUT_P | W08–4, W27–1 | K3.2, FS7.1 |
+| 2 | OUT_N | W08–5, W27–2 | K4.2, FS8.1 |
 | 3 | PE | W09–2 | Cọc PE vỏ |
 
 **Bo C — J5**
@@ -228,27 +228,12 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 2 | FAN_SW | W61–1 | Quạt PWM |
 | 3 | FAN_TACH | W61–2 | Quạt TACH-1 |
 
-**Gắn khung — K1**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | VC_A | W03–1, W13–1 | FL1.2, FB2.1 |
-| 2 | LM_A | W04–1, W16A–1 | L2.1, FB10.1 |
-| 3 | VC_B | W03–2, W13–2 | FL1.4, FB5.1 |
-| 4 | LM_B | W04–2, W16A–2 | L4.1, FB11.1 |
-| 5 | VC_C | W03–3, W13–3 | FL1.6, FB8.1 |
-| 6 | LM_C | W04–3, W16A–3 | L6.1, FB12.1 |
-| 13 | +24V | W48–1 | XT1 24V |
-| 14 | K1_AUX | W48–2 | XT1 A1 |
-| A1 | +24V_SAFE | W42–1 | XT1 24S |
-| A2 | COIL_K1 | W42–2 | XT1 K1 |
-
 **Gắn khung — K3**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | DCF_P | W07–1 | P1 X2.1 |
-| 2 | OUT_P | W08–1, W22–1 | J2.1, P1 X2.3 |
+| 1 | DCF_P | W08–2, W21–1 | U4.P-, K5.1 |
+| 2 | OUT_P | W08–4, W21–3 | J2.1, R32.2 |
 | 13 | +24V | W49–1 | XT1 24V |
 | 14 | K3_AUX | W49–2 | XT1 A3 |
 | A1 | +24V_SAFE | W43–1 | XT1 24S |
@@ -258,33 +243,51 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | DCF_N | W07–2 | P1 X2.2 |
-| 2 | OUT_N | W08–2 | J2.2 |
+| 1 | Net-(F6-Pad2) | W08–3 | F6.2 |
+| 2 | OUT_N | W08–5 | J2.2 |
 | 13 | +24V | W50–1 | XT1 24V |
 | 14 | K4_AUX | W50–2 | XT1 A4 |
 | A1 | +24V_SAFE | W44–1 | XT1 24S |
 | A2 | COIL_K4 | W44–2 | XT1 K4 |
 
+**Gắn khung — K5**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | DCF_P | W21–1 | K3.1 |
+| 2 | PRE_DC | W21–2 | R32.1 |
+| A1 | +24V_SAFE | W46–1 | XT1 24S |
+| A2 | COIL_K5 | W46–2 | XT1 K5 |
+
+**Gắn khung — K6**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | DIS_R | W20–3 | R31.2 |
+| 2 | Net-(F4-Pad1) | W20–4 | F4.1 |
+| A1 | +24V_SAFE | W47–1 | XT1 24S |
+| A2 | COIL_K6 | W47–2 | XT1 K6 |
+
 **Gắn khung — L2**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_A | W04–1, W17–1 | K1.2, FB3.1 |
-| 2 | AC_A | W06–1 | P1 X1.1 |
+| 1 | LM_A | W04–1, W17–1 | R X5.1, FB3.1 |
+| 2 | Net-(L2-Pad2) | W06–1 | U1.P+ |
 
 **Gắn khung — L4**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_B | W04–2, W17–2 | K1.4, FB6.1 |
-| 2 | AC_B | W06–2 | P1 X1.2 |
+| 1 | LM_B | W04–2, W17–2 | R X5.2, FB6.1 |
+| 2 | Net-(L4-Pad2) | W06–2 | U2.P+ |
 
 **Gắn khung — L6**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_C | W04–3, W17–3 | K1.6, FB9.1 |
-| 2 | AC_C | W06–3 | P1 X1.3 |
+| 1 | LM_C | W04–3, W17–3 | R X5.3, FB9.1 |
+| 2 | Net-(L6-Pad2) | W06–3 | U3.P+ |
 
 **Ngoài schematic: Mặt trước**
 
@@ -375,14 +378,14 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | DCP | W20–1 | P1 X3.1 |
-| 2 | DIS_R | W20–2 | P1 X3.2 |
+| 2 | DIS_R | W20–2, W20–3 | P1 X3.2, K6.1 |
 
 **Gắn khung — R32**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | PRE_DC | W21–1 | P1 X4.1 |
-| 2 | OUT_P | W21–2 | P1 X4.2 |
+| 1 | PRE_DC | W21–2 | K5.2 |
+| 2 | OUT_P | W21–3 | K3.2 |
 
 **Gắn khung — RT1**
 
@@ -411,35 +414,43 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 |---|---|---|---|
 | — | — | W64–4 | Cọc PE vỏ |
 
-**Bo P1 — U1**
+**Gắn khung — U1**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | M | IHALL_A | W34–2 | C X32.2 |
+| P+ | Net-(L2-Pad2) | W06–1 | L2.2 |
+| P- | PHA_SW | W06–4 | P1 X1.1 |
 | V+ | +15V_H | W34–1 | C X32.1 |
 | V- | -15V_H | W34–3 | C X32.3 |
 
-**Bo P1 — U2**
+**Gắn khung — U2**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | M | IHALL_B | W35–2 | C X33.2 |
+| P+ | Net-(L4-Pad2) | W06–2 | L4.2 |
+| P- | PHB_SW | W06–5 | P1 X1.2 |
 | V+ | +15V_H | W35–1 | C X33.1 |
 | V- | -15V_H | W35–3 | C X33.3 |
 
-**Bo P1 — U3**
+**Gắn khung — U3**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | M | IHALL_C | W36–2 | C X34.2 |
+| P+ | Net-(L6-Pad2) | W06–3 | L6.2 |
+| P- | PHC_SW | W06–6 | P1 X1.3 |
 | V+ | +15V_H | W36–1 | C X34.1 |
 | V- | -15V_H | W36–3 | C X34.3 |
 
-**Bo P1 — U4**
+**Gắn khung — U4**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | M | IHALL_DC | W37–2 | C X35.2 |
+| P+ | Net-(F5-Pad2) | W08–1 | F5.2 |
+| P- | DCF_P | W08–2 | K3.1 |
 | V+ | +15V_H | W37–1 | C X35.1 |
 | V- | -15V_H | W37–3 | C X35.3 |
 
@@ -453,17 +464,16 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | AC_A | W06–1 | L2.2 |
-| 2 | AC_B | W06–2 | L4.2 |
-| 3 | AC_C | W06–3 | L6.2 |
+| 1 | PHA_SW | W06–4 | U1.P- |
+| 2 | PHB_SW | W06–5 | U2.P- |
+| 3 | PHC_SW | W06–6 | U3.P- |
 
 **Bo P1 — X2**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | DCF_P | W07–1 | K3.1 |
-| 2 | DCF_N | W07–2 | K4.1 |
-| 3 | OUT_P | W22–1 | K3.2 |
+| 1 | DCP | W07–1 | F5.1 |
+| 2 | DCN | W07–2 | F6.1 |
 
 **Bo P1 — X3**
 
@@ -472,26 +482,31 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 1 | DCP | W20–1 | R31.1 |
 | 2 | DIS_R | W20–2 | R31.2 |
 
-**Bo P1 — X4**
+**Bo R — X4**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | PRE_DC | W21–1 | R32.1 |
-| 2 | OUT_P | W21–2 | R32.2 |
+| 1 | VC_A | W03–1, W13–1 | FL1.2, FB2.1 |
+| 2 | VC_B | W03–2, W13–2 | FL1.4, FB5.1 |
+| 3 | VC_C | W03–3, W13–3 | FL1.6, FB8.1 |
 
-**Bo P1 — X5**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | +24V_SAFE | W46–1 | XT1 24S |
-| 2 | COIL_K5 | W46–2 | XT1 K5 |
-
-**Bo P1 — X6**
+**Bo R — X5**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +24V_SAFE | W47–1 | XT1 24S |
-| 2 | COIL_K6 | W47–2 | XT1 K6 |
+| 1 | LM_A | W04–1, W16A–1 | L2.1, FB10.1 |
+| 2 | LM_B | W04–2, W16A–2 | L4.1, FB11.1 |
+| 3 | LM_C | W04–3, W16A–3 | L6.1, FB12.1 |
+
+**Bo R — X6**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | +24V_SAFE | W42–1 | XT1 24S |
+| 2 | COIL_K1 | W42–2 | XT1 K1 |
+| 3 | COIL_K1H | W42–3 | XT1 K1H |
+| 4 | +24V | W42–4 | XT1 24V |
+| 5 | K1_AUX | W42–5 | XT1 A1 |
 
 **Bo P1 — X7**
 
@@ -592,17 +607,17 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | FVG_A | W25–1 | FS1.1 |
-| 2 | FVG_B | W25–2 | FS2.1 |
-| 3 | FVG_C | W25–3 | FS3.1 |
+| 1 | S_VG_A | W25–1 | S X18.1 |
+| 2 | S_VG_B | W25–2 | S X18.2 |
+| 3 | S_VG_C | W25–3 | S X18.3 |
 
 **Bo S — X18**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | S_VG_A | W26–1 | FS1.2 |
-| 2 | S_VG_B | W26–2 | FS2.2 |
-| 3 | S_VG_C | W26–3 | FS3.2 |
+| 1 | S_VG_A | W25–1 | P2 X17.1 |
+| 2 | S_VG_B | W25–2 | P2 X17.2 |
+| 3 | S_VG_C | W25–3 | P2 X17.3 |
 
 **Bo S — X19**
 
@@ -658,7 +673,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W31–1 | C X29.1 |
+| 1 | +24V_DRV | W31–1 | C X29.1 |
 | 2 | GND | W31–2 | C X29.2 |
 | 3 | +3V3 | W31–3 | C X29.3 |
 | 4 | GND | W31–4 | C X29.4 |
@@ -689,7 +704,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W32–1 | C X30.1 |
+| 1 | +24V_DRV | W32–1 | C X30.1 |
 | 2 | GND | W32–2 | C X30.2 |
 | 3 | +3V3 | W32–3 | C X30.3 |
 | 4 | GND | W32–4 | C X30.4 |
@@ -720,7 +735,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W33–1 | C X31.1 |
+| 1 | +24V_DRV | W33–1 | C X31.1 |
 | 2 | GND | W33–2 | C X31.2 |
 | 3 | +3V3 | W33–3 | C X31.3 |
 | 4 | GND | W33–4 | C X31.4 |
@@ -758,7 +773,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W31–1 | G-A X23.1 |
+| 1 | +24V_DRV | W31–1 | G-A X23.1 |
 | 2 | GND | W31–2 | G-A X23.2 |
 | 3 | +3V3 | W31–3 | G-A X23.3 |
 | 4 | GND | W31–4 | G-A X23.4 |
@@ -775,7 +790,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W32–1 | G-B X25.1 |
+| 1 | +24V_DRV | W32–1 | G-B X25.1 |
 | 2 | GND | W32–2 | G-B X25.2 |
 | 3 | +3V3 | W32–3 | G-B X25.3 |
 | 4 | GND | W32–4 | G-B X25.4 |
@@ -792,7 +807,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_DRV | W33–1 | G-C X27.1 |
+| 1 | +24V_DRV | W33–1 | G-C X27.1 |
 | 2 | GND | W33–2 | G-C X27.2 |
 | 3 | +3V3 | W33–3 | G-C X27.3 |
 | 4 | GND | W33–4 | G-C X27.4 |
@@ -809,33 +824,33 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_H | W34–1 | P1 U1.V+ |
-| 2 | IHALL_A | W34–2 | P1 U1.M |
-| 3 | -15V_H | W34–3 | P1 U1.V- |
+| 1 | +15V_H | W34–1 | U1.V+ |
+| 2 | IHALL_A | W34–2 | U1.M |
+| 3 | -15V_H | W34–3 | U1.V- |
 
 **Bo C — X33**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_H | W35–1 | P1 U2.V+ |
-| 2 | IHALL_B | W35–2 | P1 U2.M |
-| 3 | -15V_H | W35–3 | P1 U2.V- |
+| 1 | +15V_H | W35–1 | U2.V+ |
+| 2 | IHALL_B | W35–2 | U2.M |
+| 3 | -15V_H | W35–3 | U2.V- |
 
 **Bo C — X34**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_H | W36–1 | P1 U3.V+ |
-| 2 | IHALL_C | W36–2 | P1 U3.M |
-| 3 | -15V_H | W36–3 | P1 U3.V- |
+| 1 | +15V_H | W36–1 | U3.V+ |
+| 2 | IHALL_C | W36–2 | U3.M |
+| 3 | -15V_H | W36–3 | U3.V- |
 
 **Bo C — X35**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +15V_H | W37–1 | P1 U4.V+ |
-| 2 | IHALL_DC | W37–2 | P1 U4.M |
-| 3 | -15V_H | W37–3 | P1 U4.V- |
+| 1 | +15V_H | W37–1 | U4.V+ |
+| 2 | IHALL_DC | W37–2 | U4.M |
+| 3 | -15V_H | W37–3 | U4.V- |
 
 **Bo C — X36**
 
@@ -860,6 +875,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | COIL_K4 | W40–6 | XT1 K4 |
 | 7 | COIL_K5 | W40–7 | XT1 K5 |
 | 8 | COIL_K6 | W40–8 | XT1 K6 |
+| 9 | COIL_K1H | W40–9 | XT1 K1H |
 
 **Bo C — X38**
 
@@ -874,14 +890,15 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 24S | +24V_SAFE | W40–1, W40–2, W42–1, W43–1, W44–1, W45–1, W46–1, W47–1 | C X37.1, C X37.2, K1.A1, K3.A1, K4.A1, P2 X16.1, P1 X5.1, P1 X6.1 |
-| 24V | +24V | W41–1, W48–1, W49–1, W50–1 | C X38.1, K1.13, K3.13, K4.13 |
-| A1 | K1_AUX | W41–2, W48–2 | C X38.2, K1.14 |
+| 24S | +24V_SAFE | W40–1, W40–2, W42–1, W43–1, W44–1, W45–1, W46–1, W47–1 | C X37.1, C X37.2, R X6.1, K3.A1, K4.A1, P2 X16.1, K5.A1, K6.A1 |
+| 24V | +24V | W41–1, W42–4, W49–1, W50–1 | C X38.1, R X6.4, K3.13, K4.13 |
+| A1 | K1_AUX | W41–2, W42–5 | C X38.2, R X6.5 |
 | A3 | K3_AUX | W41–3, W49–2 | C X38.3, K3.14 |
 | A4 | K4_AUX | W41–4, W50–2 | C X38.4, K4.14 |
-| K1 | COIL_K1 | W40–3, W42–2 | C X37.3, K1.A2 |
+| K1 | COIL_K1 | W40–3, W42–2 | C X37.3, R X6.2 |
+| K1H | COIL_K1H | W40–9, W42–3 | C X37.9, R X6.3 |
 | K2 | COIL_K2 | W40–4, W45–2 | C X37.4, P2 X16.2 |
 | K3 | COIL_K3 | W40–5, W43–2 | C X37.5, K3.A2 |
 | K4 | COIL_K4 | W40–6, W44–2 | C X37.6, K4.A2 |
-| K5 | COIL_K5 | W40–7, W46–2 | C X37.7, P1 X5.2 |
-| K6 | COIL_K6 | W40–8, W47–2 | C X37.8, P1 X6.2 |
+| K5 | COIL_K5 | W40–7, W46–2 | C X37.7, K5.A2 |
+| K6 | COIL_K6 | W40–8, W47–2 | C X37.8, K6.A2 |

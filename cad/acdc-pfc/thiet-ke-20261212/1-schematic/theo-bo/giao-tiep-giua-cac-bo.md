@@ -27,27 +27,6 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 1 | DCP | G-A, G-B, G-C, KHUNG |
 | 2 | DIS_R | KHUNG |
 
-**X4 — Dau day mach nap DC: tu sau cam bien dong (DCF_P) va ra dien tro nap** (Dau day 2 cuc cao ap)
-
-| Chân | Net | Nối tới |
-|---|---|---|
-| 1 | DCF_P | KHUNG |
-| 2 | PRE_DC | KHUNG |
-
-**X5 — Cuon K5 (tu bo C)** (Header 2 chan co khoa)
-
-| Chân | Net | Nối tới |
-|---|---|---|
-| 1 | +24V_SAFE | P2, C, KHUNG |
-| 2 | COIL_K5 | C, KHUNG |
-
-**X6 — Cuon K6 (tu bo C)** (Header 2 chan co khoa)
-
-| Chân | Net | Nối tới |
-|---|---|---|
-| 1 | +24V_SAFE | P2, C, KHUNG |
-| 2 | COIL_K6 | C |
-
 **X7 — Lay mau ap bus sang bo S** (Giac cao ap 3 cuc, buoc >= 12.5 mm)
 
 | Chân | Net | Nối tới |
@@ -142,7 +121,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V_SAFE | P1, C, KHUNG |
+| 1 | +24V_SAFE | R, C, KHUNG |
 | 2 | COIL_K2 | C |
 
 **X17 — Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo)** (Giac cao ap 3 cuc, buoc >= 6.3 mm)
@@ -298,6 +277,34 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 11 | DRV_RST# | G-A, G-B, C |
 | 12 | GND | S, G-A, G-B, C |
 
+## Bo R - ro-le AC K1
+
+**X4 — BO R: coc luoi vao K1 (3 x M6, tu cuon chan CM)** (Coc dong M6 han len PCB, 100 A)
+
+| Chân | Net | Nối tới |
+|---|---|---|
+| 1 | VC_A | KHUNG |
+| 2 | VC_B | KHUNG |
+| 3 | VC_C | KHUNG |
+
+**X5 — BO R: coc ra cuon cam L (3 x M6)** (Coc dong M6 han len PCB, 100 A)
+
+| Chân | Net | Nối tới |
+|---|---|---|
+| 1 | LM_A | KHUNG |
+| 2 | LM_B | KHUNG |
+| 3 | LM_C | KHUNG |
+
+**X6 — BO R: cuon + tiep diem phu K1 (ve bo C)** (Giac 5 chan 5.08 mm co khoa)
+
+| Chân | Net | Nối tới |
+|---|---|---|
+| 1 | +24V_SAFE | P2, C, KHUNG |
+| 2 | COIL_K1 | C |
+| 3 | COIL_K1H | C |
+| 4 | +24V | C, KHUNG |
+| 5 | K1_AUX | C |
+
 ## Bo C - dieu khien
 
 **J3 — SWD 6 chan** (Header 1.27 mm 6 chan)
@@ -332,8 +339,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V | KHUNG |
-| 2 | +24V_SAFE | P1, P2, KHUNG |
+| 1 | +24V | R, KHUNG |
+| 2 | +24V_SAFE | P2, R, KHUNG |
 
 **J7 — 24V vao** (Jack nguon 2 chan 5 A)
 
@@ -346,7 +353,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V | KHUNG |
+| 1 | +24V | R, KHUNG |
 | 2 | FAN_SW | — |
 | 3 | FAN_TACH | — |
 
@@ -472,24 +479,25 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 5 | NTC3 | KHUNG |
 | 6 | AGND | S, KHUNG |
 
-**X37 — Cuon contactor / ro-le K1..K6** (Giac 8 chan co khoa 3 A)
+**X37 — Cuon contactor / ro-le K1..K6** (Giac 9 chan co khoa 3 A)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V_SAFE | P1, P2, KHUNG |
-| 2 | +24V_SAFE | P1, P2, KHUNG |
-| 3 | COIL_K1 | KHUNG |
+| 1 | +24V_SAFE | P2, R, KHUNG |
+| 2 | +24V_SAFE | P2, R, KHUNG |
+| 3 | COIL_K1 | R |
 | 4 | COIL_K2 | P2 |
 | 5 | COIL_K3 | KHUNG |
 | 6 | COIL_K4 | KHUNG |
-| 7 | COIL_K5 | P1, KHUNG |
-| 8 | COIL_K6 | P1 |
+| 7 | COIL_K5 | KHUNG |
+| 8 | COIL_K6 | KHUNG |
+| 9 | COIL_K1H | R |
 
 **X38 — Tiep diem phu K1, K3, K4** (Giac 4 chan co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V | KHUNG |
-| 2 | K1_AUX | KHUNG |
+| 1 | +24V | R, KHUNG |
+| 2 | K1_AUX | R |
 | 3 | K3_AUX | KHUNG |
 | 4 | K4_AUX | KHUNG |

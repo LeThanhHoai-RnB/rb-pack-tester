@@ -1,3 +1,5 @@
 (version 1)
 # Luat khoang cach theo cap lop dien ap - sinh tu dong (gia tri thiet ke, can ky su doi chieu tieu chuan)
 (rule "AC-LV" (condition "(A.NetClass == 'AC' && B.NetClass == 'LV') || (A.NetClass == 'LV' && B.NetClass == 'AC')") (constraint clearance (min 14mm)))
+(rule "ACS-LV" (condition "(A.NetClass == 'ACS' && B.NetClass == 'LV') || (A.NetClass == 'LV' && B.NetClass == 'ACS')") (constraint clearance (min 14mm)))
+(rule "LV-SENSE" (condition "(A.NetClass == 'LV' && B.NetClass == 'SENSE') || (A.NetClass == 'SENSE' && B.NetClass == 'LV')") (constraint clearance (min 14mm)))

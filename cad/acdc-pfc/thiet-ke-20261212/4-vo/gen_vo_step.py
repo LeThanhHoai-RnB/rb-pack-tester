@@ -16,11 +16,11 @@ W, D, H, T = d.W, d.D, d.H, d.T
 # ---- vo: day + 4 vach (cat lo quat, cua thoat gio), nap roi
 day = Part.makeBox(W, D, T)
 truoc = Part.makeBox(W, T, H - T, V(0, 0, T))
-for i in range(4): truoc = truoc.cut(Part.makeCylinder(57, T * 3, V(30 + 120 * i + 60, -T, 75), V(0, 1, 0)))
-truoc = truoc.cut(Part.makeBox(120, T * 3, 100, V(535, -T, 60)))
+for b in [b for b in d.B if b[0] == 1]: truoc = truoc.cut(Part.makeCylinder(57, T * 3, V(b[3] + 60, -T, b[5] + 60), V(0, 1, 0)))
+b = [b for b in d.B if b[0] == 14][0]; truoc = truoc.cut(Part.makeBox(b[6], T * 3, b[8], V(b[3], -T, b[5])))
 sau = Part.makeBox(W, T, H - T, V(0, D - T, T))
 vx, vz, vw, vh = d.VENT; sau = sau.cut(Part.makeBox(vw, T * 3, vh, V(vx, D - 2 * T, vz)))
-sau = sau.cut(Part.makeBox(130, T * 3, 70, V(30, D - 2 * T, 180))).cut(Part.makeBox(110, T * 3, 70, V(540, D - 2 * T, 180)))
+for b in [b for b in d.B if b[0] in (22, 23)]: sau = sau.cut(Part.makeBox(b[6], T * 3, b[8], V(b[3], D - 2 * T, b[5])))
 trai = Part.makeBox(T, D - 2 * T, H - T, V(0, T, T)); phai = Part.makeBox(T, D - 2 * T, H - T, V(W - T, T, T))
 than = day.fuse([truoc, sau, trai, phai])
 obj("Vo_than_thep_1.5", than, (0.6, 0.6, 0.62), 60)
@@ -38,7 +38,7 @@ for no, ten, nhom, x, y, z, dx, dy, dz, kg in d.B:
     else: s = Part.makeBox(dx, dy, dz, V(x, y, z))
     obj(nm, s, d.MAU[nhom], 0)
 for k, (x, y) in enumerate(d.CAPS):
-    obj("25_Tu_bus_D35x50_%d" % (k + 1), Part.makeCylinder(d.CAP_D / 2, d.CAP_H, V(x, y, d.ZB + 2.4)), (0.15, 0.2, 0.5), 0)
+    obj("25_Tu_bus_D35x70_%d" % (k + 1), Part.makeCylinder(d.CAP_D / 2, d.CAP_H, V(x, y, d.ZB + 2.4)), (0.15, 0.2, 0.5), 0)
 doc.recompute()
 objs = doc.Objects
 Import.export(objs, os.path.join(here, "rb-acdc-50kw-vo.step"))

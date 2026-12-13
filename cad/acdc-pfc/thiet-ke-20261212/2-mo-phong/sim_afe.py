@@ -15,7 +15,7 @@ P0 = dict(
     C1=3000e-6, C2=3000e-6, Rb=50e3,            # moi nua bus; Rb = dien tro can bang tuong duong / nua
     fsw=16000.0, tdead=1.5e-6, Vdc_ref=1100.0, Vdc0=566.0,
     Kp_i=1.54, Ki_i=677.0, wv=2 * math.pi * 60.0, k_np=2.0, ff_load=1.0, I_max=135.0, dtc=1.0, Kr6=600.0,
-    ff_a=0.05, vn_tau=0.02, p_slew=0.0,   # ff_a: he so loc bu ap luoi (0.05 = ~260 Hz; ban dau 0.25); vn_tau: hang so thoi gian loc ap dung de doi cong suat -> dong (0 = dung chung ap bu)
+    ff_a=0.05, vn_tau=0.02, p_slew=0.0, droop=0.0,   # ff_a: he so loc bu ap luoi (0.05 = ~260 Hz; ban dau 0.25); vn_tau: hang so thoi gian loc ap dung de doi cong suat -> dong (0 = dung chung ap bu)
     # tham so ton hao GIA DINH (lop IGBT 1200 V / 200 A toc do cao) - ky su thay bang datasheet module chon
     Vce0=0.9, rce=4.5e-3, Vf0=0.9, rf=4.0e-3, Eon=14e-3, Eoff=16e-3, Erec=10e-3, Iref=200.0, Vref=600.0,
     # kich ban tai: (thoi diem, cong suat DC [W]; + = chinh luu, - = tra luoi)
@@ -94,7 +94,8 @@ def run(p, verbose=True):
             id_ = ial * c_ + ibe * s_; iq_ = -ial * s_ + ibe * c_
             # vong ap bus -> cong suat -> id*  (id > 0: bom ra luoi)
             if vref < p["Vdc_ref"]: vref = min(p["Vdc_ref"], vref + p["ramp"] * Tc)
-            ev = vref - vdc
+            pdr = pdr + (Pref - pdr) * Tc / 0.01 if 'pdr' in dir() else 0.0      # droop: V o 50 kW, loc 10 ms; chinh luu ha diem dat, tra luoi nang len
+            ev = vref - p["droop"] * pdr / 50e3 - vdc
             Pref = Kp_v * ev + xv + p["ff_load"] * Pl
             idref = -Pref / (1.5 * max(vdn, 100.0))
             if idref > p["I_max"]: idref = p["I_max"]

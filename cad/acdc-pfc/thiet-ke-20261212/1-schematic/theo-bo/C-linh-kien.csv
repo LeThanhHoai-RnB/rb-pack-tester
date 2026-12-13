@@ -30,17 +30,18 @@ C132,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C133,1uF,Tu gom 1 uF X7R,,4 - Dieu khien
 C134,1uF,Tu gom 1 uF X7R,,4 - Dieu khien
 C135,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C136,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C136,10uF 16V,Tu gom 10 uF 16 V X7R,,4 - Dieu khien
 C137,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C138,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C139,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien
-C140,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
+C139,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C140,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien
 C141,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C142,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C143,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C144,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
-C145,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
+C145,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C146,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
+C147,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
 D31,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
 D32,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
 D33,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
@@ -71,82 +72,82 @@ Q15,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep 
 Q16,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien
 Q17,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien
 Q18,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien
-Q19,NMOS 60V 3A logic,MOSFET N 60 V 3 A muc logic,,4 - Dieu khien
-R81,4k7,R 4.7 k 0805,,2 - Gate driver
+Q19,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien
+Q20,NMOS 60V 3A logic,MOSFET N 60 V 3 A muc logic,,4 - Dieu khien
 R82,4k7,R 4.7 k 0805,,2 - Gate driver
 R83,4k7,R 4.7 k 0805,,2 - Gate driver
 R84,4k7,R 4.7 k 0805,,2 - Gate driver
-R91,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R85,4k7,R 4.7 k 0805,,2 - Gate driver
 R92,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R93,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R93,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R94,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R95,100R,R 100 Ohm,,3 - Do luong va bao ve
-R102,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R95,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R96,100R,R 100 Ohm,,3 - Do luong va bao ve
 R103,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R104,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R104,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R105,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R106,100R,R 100 Ohm,,3 - Do luong va bao ve
-R113,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R106,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R107,100R,R 100 Ohm,,3 - Do luong va bao ve
 R114,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R115,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R115,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R116,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R117,100R,R 100 Ohm,,3 - Do luong va bao ve
-R124,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R117,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R118,100R,R 100 Ohm,,3 - Do luong va bao ve
 R125,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R126,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R126,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R127,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R128,100R,R 100 Ohm,,3 - Do luong va bao ve
-R135,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R128,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R129,100R,R 100 Ohm,,3 - Do luong va bao ve
 R136,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R137,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R137,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R138,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R139,100R,R 100 Ohm,,3 - Do luong va bao ve
-R146,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R139,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R140,100R,R 100 Ohm,,3 - Do luong va bao ve
 R147,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R148,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R148,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R149,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
-R150,100R,R 100 Ohm,,3 - Do luong va bao ve
-R151,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
-R152,1k,R 1 k 0.1%,,3 - Do luong va bao ve
-R153,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R154,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
-R155,100R,R 100 Ohm,,3 - Do luong va bao ve
-R156,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
-R157,1k,R 1 k 0.1%,,3 - Do luong va bao ve
-R158,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R159,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
-R160,100R,R 100 Ohm,,3 - Do luong va bao ve
-R161,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
-R162,1k,R 1 k 0.1%,,3 - Do luong va bao ve
-R163,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R164,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
-R165,100R,R 100 Ohm,,3 - Do luong va bao ve
-R166,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
-R167,1k,R 1 k 0.1%,,3 - Do luong va bao ve
-R168,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R169,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
-R170,100R,R 100 Ohm,,3 - Do luong va bao ve
-R171,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
-R172,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R173,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
-R174,1k10 0.1%,R 1.10 k 0.1%,,3 - Do luong va bao ve
-R175,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R176,2k2,R 2.2 k,,3 - Do luong va bao ve
+R150,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve
+R151,100R,R 100 Ohm,,3 - Do luong va bao ve
+R152,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
+R153,1k,R 1 k 0.1%,,3 - Do luong va bao ve
+R154,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R155,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
+R156,100R,R 100 Ohm,,3 - Do luong va bao ve
+R157,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
+R158,1k,R 1 k 0.1%,,3 - Do luong va bao ve
+R159,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R160,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
+R161,100R,R 100 Ohm,,3 - Do luong va bao ve
+R162,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
+R163,1k,R 1 k 0.1%,,3 - Do luong va bao ve
+R164,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R165,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
+R166,100R,R 100 Ohm,,3 - Do luong va bao ve
+R167,10R 0.1% 0.5W,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,,3 - Do luong va bao ve
+R168,1k,R 1 k 0.1%,,3 - Do luong va bao ve
+R169,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R170,11k 0.1%,R 11 k 0.1%,,3 - Do luong va bao ve
+R171,100R,R 100 Ohm,,3 - Do luong va bao ve
+R172,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
+R173,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R174,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
+R175,1k10 0.1%,R 1.10 k 0.1%,,3 - Do luong va bao ve
+R176,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R177,2k2,R 2.2 k,,3 - Do luong va bao ve
-R178,1k,R 1 k 1%,,3 - Do luong va bao ve
-R179,10k,R 10 k,,3 - Do luong va bao ve
-R180,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R181,1k,R 1 k,,3 - Do luong va bao ve
-R182,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R183,1k,R 1 k,,3 - Do luong va bao ve
-R184,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
-R185,1k,R 1 k,,3 - Do luong va bao ve
-R186,0R (noi AGND-GND 1 diem),R 0 Ohm 0805,,4 - Dieu khien
-R187,10k,R 10 k,,4 - Dieu khien
-R188,120R,R 120 Ohm 0.25 W,,4 - Dieu khien
-R189,220R,R 220 Ohm,,4 - Dieu khien
-R190,100k,R 100 k,,4 - Dieu khien
-R191,220R,R 220 Ohm,,4 - Dieu khien
+R178,2k2,R 2.2 k,,3 - Do luong va bao ve
+R179,1k,R 1 k 1%,,3 - Do luong va bao ve
+R180,10k,R 10 k,,3 - Do luong va bao ve
+R181,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R182,1k,R 1 k,,3 - Do luong va bao ve
+R183,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R184,1k,R 1 k,,3 - Do luong va bao ve
+R185,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
+R186,1k,R 1 k,,3 - Do luong va bao ve
+R187,0R (noi AGND-GND 1 diem),R 0 Ohm 0805,,4 - Dieu khien
+R188,10k,R 10 k,,4 - Dieu khien
+R189,120R,R 120 Ohm 0.25 W,,4 - Dieu khien
+R190,220R,R 220 Ohm,,4 - Dieu khien
+R191,100k,R 100 k,,4 - Dieu khien
 R192,100k,R 100 k,,4 - Dieu khien
 R193,220R,R 220 Ohm,,4 - Dieu khien
 R194,100k,R 100 k,,4 - Dieu khien
@@ -156,22 +157,24 @@ R197,220R,R 220 Ohm,,4 - Dieu khien
 R198,100k,R 100 k,,4 - Dieu khien
 R199,220R,R 220 Ohm,,4 - Dieu khien
 R200,100k,R 100 k,,4 - Dieu khien
-R201,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien
-R202,10k,R 10 k,,4 - Dieu khien
-R203,22k,R 22 k,,4 - Dieu khien
-R204,3k3,R 3.3 k,,4 - Dieu khien
+R201,220R,R 220 Ohm,,4 - Dieu khien
+R202,100k,R 100 k,,4 - Dieu khien
+R203,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien
+R204,10k,R 10 k,,4 - Dieu khien
 R205,22k,R 22 k,,4 - Dieu khien
 R206,3k3,R 3.3 k,,4 - Dieu khien
 R207,22k,R 22 k,,4 - Dieu khien
 R208,3k3,R 3.3 k,,4 - Dieu khien
-R209,220R,R 220 Ohm,,4 - Dieu khien
-R210,10k,R 10 k,,4 - Dieu khien
-R211,1k,R 1 k,,4 - Dieu khien
-R212,1k,R 1 k,,4 - Dieu khien
-R213,100k,R 100 k 1%,,4 - Dieu khien
-R214,10k,R 10 k,,4 - Dieu khien
+R209,22k,R 22 k,,4 - Dieu khien
+R210,3k3,R 3.3 k,,4 - Dieu khien
+R211,220R,R 220 Ohm,,4 - Dieu khien
+R212,10k,R 10 k,,4 - Dieu khien
+R213,1k,R 1 k,,4 - Dieu khien
+R214,1k,R 1 k,,4 - Dieu khien
 R215,100k,R 100 k 1%,,4 - Dieu khien
 R216,10k,R 10 k,,4 - Dieu khien
+R217,100k,R 100 k 1%,,4 - Dieu khien
+R218,10k,R 10 k,,4 - Dieu khien
 SW1,DIP 4 bit dia chi,DIP switch 4 bit,,4 - Dieu khien
 U18,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
 U20,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
@@ -207,6 +210,6 @@ X33,Cam bien Hall B,Giac 3 chan co khoa,,5 - Giac noi giua cac bo
 X34,Cam bien Hall C,Giac 3 chan co khoa,,5 - Giac noi giua cac bo
 X35,Cam bien Hall DC,Giac 3 chan co khoa,,5 - Giac noi giua cac bo
 X36,3 NTC tan nhiet,Giac 6 chan co khoa,,5 - Giac noi giua cac bo
-X37,Cuon contactor / ro-le K1..K6,Giac 8 chan co khoa 3 A,,5 - Giac noi giua cac bo
+X37,Cuon contactor / ro-le K1..K6,Giac 9 chan co khoa 3 A,,5 - Giac noi giua cac bo
 X38,"Tiep diem phu K1, K3, K4",Giac 4 chan co khoa,,5 - Giac noi giua cac bo
 Y1,8MHz,Thach anh 8 MHz 10 ppm,,4 - Dieu khien

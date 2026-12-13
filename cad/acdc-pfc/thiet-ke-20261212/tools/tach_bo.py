@@ -16,10 +16,10 @@ for blk in re.split(r'\(net\s*\(code', t)[1:]:
     nets[nm] = re.findall(r'\(node\s*\(ref "([^"]+)"\)\s*\(pin "([^"]+)"\)', blk)
 miss = sorted({r for v in nets.values() for r, _ in v} - set(BOARD))
 assert not miss, "linh kien khong co truong Bo: %s" % miss
-ORDER = ["P1", "P2", "S", "G-A", "G-B", "G-C", "C", "KHUNG"]
+ORDER = ["P1", "P2", "S", "G-A", "G-B", "G-C", "R", "C", "KHUNG"]
 assert set(BOARD.values()) <= set(ORDER), set(BOARD.values())
 NAME = {"P1": "P1 - cong suat + DC-link", "P2": "P2 - loc luoi + nap mem AC", "S": "S - do ap cach ly", "G-A": "G-A - driver cong pha A", "G-B": "G-B - driver cong pha B",
-        "G-C": "G-C - driver cong pha C", "C": "C - dieu khien", "KHUNG": "KHUNG - linh kien gan khung, dau day truc tiep"}
+        "G-C": "G-C - driver cong pha C", "R": "R - ro-le AC K1", "C": "C - dieu khien", "KHUNG": "KHUNG - linh kien gan khung, dau day truc tiep"}
 is_conn = lambda r: PART.get(r, "").startswith("CONN")
 self_term = lambda r, p: PART.get(r) == "HALL" and p in ("V+", "M", "V-")
 key = lambda r: (re.match(r"[A-Z]+", r).group(0), int(re.search(r"\d+", r).group(0)))

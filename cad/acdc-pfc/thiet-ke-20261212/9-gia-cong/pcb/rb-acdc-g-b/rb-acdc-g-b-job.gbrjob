@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-13T09:37:46+07:00"
+    "CreationDate": "2026-12-13T12:22:08+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -14,7 +14,7 @@
       "Revision": "rev?"
     },
     "Size": {
-      "X": 120.15,
+      "X": 156.15,
       "Y": 82.15
     },
     "LayerNumber": 4,
@@ -41,57 +41,57 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "rb-acdc-g-b-F_Cu.gbr",
+      "Path": "rb-acdc-g-b-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-In1_Cu.gbr",
+      "Path": "rb-acdc-g-b-In1_Cu.g1",
       "FileFunction": "Copper,L2,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-In2_Cu.gbr",
+      "Path": "rb-acdc-g-b-In2_Cu.g2",
       "FileFunction": "Copper,L3,Inr",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-B_Cu.gbr",
+      "Path": "rb-acdc-g-b-B_Cu.gbl",
       "FileFunction": "Copper,L4,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-F_Paste.gbr",
+      "Path": "rb-acdc-g-b-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-B_Paste.gbr",
+      "Path": "rb-acdc-g-b-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-F_Silkscreen.gbr",
+      "Path": "rb-acdc-g-b-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-B_Silkscreen.gbr",
+      "Path": "rb-acdc-g-b-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "rb-acdc-g-b-F_Mask.gbr",
+      "Path": "rb-acdc-g-b-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "rb-acdc-g-b-B_Mask.gbr",
+      "Path": "rb-acdc-g-b-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "rb-acdc-g-b-Edge_Cuts.gbr",
+      "Path": "rb-acdc-g-b-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }

@@ -1,8 +1,8 @@
 Netlist rieng cua bo KHUNG - linh kien gan khung, dau day truc tiep (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
 +15V_H             [ra ngoai] U1.V+ U2.V+ U3.V+ U4.V+
-+24V               [ra ngoai] K1.13 K3.13 K4.13
-+24V_SAFE          [ra ngoai] K1.A1 K3.A1 K4.A1 K5.A1
++24V               [ra ngoai] K3.13 K4.13
++24V_SAFE          [ra ngoai] K3.A1 K4.A1 K5.A1 K6.A1
 -15V_H             [ra ngoai] U1.V- U2.V- U3.V- U4.V-
 AGND               [ra ngoai] RT1.2 RT2.2 RT3.2
 CFF_A              FB3.2 R2.1
@@ -11,14 +11,14 @@ CFF_C              FB9.2 R6.1
 CFT_A              [ra ngoai] R2.2
 CFT_B              [ra ngoai] R4.2
 CFT_C              [ra ngoai] R6.2
-COIL_K1            [ra ngoai] K1.A2
 COIL_K3            [ra ngoai] K3.A2
 COIL_K4            [ra ngoai] K4.A2
 COIL_K5            [ra ngoai] K5.A2
-DCF_P              [ra ngoai] K3.1 K5.1 U4.P-
-DCN                [ra ngoai] F6.1 FS6.1
+COIL_K6            [ra ngoai] K6.A2
+DCF_P              K3.1 K5.1 U4.P-
+DCN                [ra ngoai] F4.2 F6.1 FS6.1
 DCP                [ra ngoai] F5.1 FS4.1 R31.1
-DIS_R              [ra ngoai] R31.2
+DIS_R              [ra ngoai] K6.1 R31.2
 FVC_A              [ra ngoai] FB2.2
 FVC_B              [ra ngoai] FB5.2
 FVC_C              [ra ngoai] FB8.2
@@ -32,16 +32,16 @@ IHALL_A            [ra ngoai] U1.M
 IHALL_B            [ra ngoai] U2.M
 IHALL_C            [ra ngoai] U3.M
 IHALL_DC           [ra ngoai] U4.M
-K1_AUX             [ra ngoai] K1.14
 K3_AUX             [ra ngoai] K3.14
 K4_AUX             [ra ngoai] K4.14
-LM_A               FB10.1 FB3.1 K1.2 L2.1
-LM_B               FB11.1 FB6.1 K1.4 L4.1
-LM_C               FB12.1 FB9.1 K1.6 L6.1
+LM_A               [ra ngoai] FB10.1 FB3.1 L2.1
+LM_B               [ra ngoai] FB11.1 FB6.1 L4.1
+LM_C               [ra ngoai] FB12.1 FB9.1 L6.1
 NP                 [ra ngoai] FS5.1
 NTC1               [ra ngoai] RT1.1
 NTC2               [ra ngoai] RT2.1
 NTC3               [ra ngoai] RT3.1
+Net-(F4-Pad1)      F4.1 K6.2
 Net-(F5-Pad2)      F5.2 U4.P+
 Net-(F6-Pad2)      F6.2 K4.1
 Net-(L2-Pad2)      L2.2 U1.P+
@@ -56,7 +56,7 @@ PHC_SW             [ra ngoai] U3.P-
 PRE_A              [ra ngoai] R1.1
 PRE_B              [ra ngoai] R3.1
 PRE_C              [ra ngoai] R5.1
-PRE_DC             [ra ngoai] K5.2 R32.1
+PRE_DC             K5.2 R32.1
 PRF_A              FB10.2 R1.2
 PRF_B              FB11.2 R3.2
 PRF_C              FB12.2 R5.2
@@ -65,9 +65,9 @@ S_DCP              [ra ngoai] FS4.2
 S_NP               [ra ngoai] FS5.2
 S_OUT_N            [ra ngoai] FS8.2
 S_OUT_P            [ra ngoai] FS7.2
-VC_A               FB2.1 FL1.2 K1.1
-VC_B               FB5.1 FL1.4 K1.3
-VC_C               FB8.1 FL1.6 K1.5
+VC_A               [ra ngoai] FB2.1 FL1.2
+VC_B               [ra ngoai] FB5.1 FL1.4
+VC_C               [ra ngoai] FB8.1 FL1.6
 VG_A               F1.2 FB1.1 FL1.1
 VG_B               F2.2 FB4.1 FL1.3
 VG_C               F3.2 FB7.1 FL1.5

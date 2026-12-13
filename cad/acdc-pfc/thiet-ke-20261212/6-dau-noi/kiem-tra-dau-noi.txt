@@ -1,21 +1,25 @@
-Kiem tra dau noi (gen_dau_noi.py): 55 cap/bo day + 3 cho cam truc tiep, 191 loi day; 127 net da kiem lien thong; 0 LOI
+Kiem tra dau noi (gen_dau_noi.py): 52 cap/bo day + 3 cho cam truc tiep, 199 loi day; 130 net da kiem lien thong; 0 LOI
 
 
 
-Luu y (16):
+Luu y (20):
 J8.1 de trong co chu y: quat lay 24 V thang tu nguon phu qua cau chi rieng, khong qua bo C (xem 7-lam-mat/09)
+X2.3 de trong co chu y: coc OUT_P tren P1 con lai tu ban truoc (nhanh nap DC nay nam tren khung) - bo o lan sua PCB sau
+F6.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.5: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 J2.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 J2.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.4: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.5: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
-K1.6: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+K3.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 K3.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 L2.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 L4.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 L6.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+R31.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X4.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X4.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X4.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X5.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X5.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+X5.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)

@@ -1,20 +1,20 @@
-BOM tong: 248 dong
-  CHUA CHON                    180
+BOM tong: 254 dong
+  CHUA CHON                    182
   CHUA DOI CHIEU               2
-  DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 2
+  DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 3
   DA DUYET 13/12 (phuong an B) - doi chieu mot phan 1
-  DA DUYET 13/12 - da doi chieu datasheet 28
+  DA DUYET 13/12 - da doi chieu datasheet 27
   DA DUYET 13/12 - doi chieu mot phan 24
   DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 2
   DAT RIENG - chua co nha che tao 2
-  GIA CONG                     7
+  GIA CONG                     11
 
 Theo nhom:
-  1 Dien tu (schematic)              CHUA CHON              147
+  1 Dien tu (schematic)              CHUA CHON              149
   1 Dien tu (schematic)              CHUA DOI CHIEU         2
-  1 Dien tu (schematic)              DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 2
+  1 Dien tu (schematic)              DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 3
   1 Dien tu (schematic)              DA DUYET 13/12 (phuong an B) - doi chieu mot phan 1
-  1 Dien tu (schematic)              DA DUYET 13/12 - da doi chieu datasheet 22
+  1 Dien tu (schematic)              DA DUYET 13/12 - da doi chieu datasheet 21
   1 Dien tu (schematic)              DA DUYET 13/12 - doi chieu mot phan 23
   1 Dien tu (schematic)              DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 2
   1 Dien tu (schematic)              DAT RIENG - chua co nha che tao 1
@@ -23,7 +23,7 @@ Theo nhom:
   2 Lam mat va nguon phu             DA DUYET 13/12 - doi chieu mot phan 1
   2 Lam mat va nguon phu             DAT RIENG - chua co nha che tao 1
   3 Co khi                           CHUA CHON              7
-  3 Co khi                           GIA CONG               7
+  3 Co khi                           GIA CONG               11
   4 Day cap                          CHUA CHON              19
   5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) CHUA CHON              3
   5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) DA DUYET 13/12 - da doi chieu datasheet 3
