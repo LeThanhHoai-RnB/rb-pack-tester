@@ -728,3 +728,23 @@ So với mục 18.9–18.11 (không có ước lượng): kẹt giá trị trư�
 | Hall đọc 0 A, tải đảo 10 MW/s | phát hiện sau 4,7 ms; chạy; 817–908 V | 5,1 ms; chạy; 823–909 V |
 
 Nhận xét: tụ đúng giá trị thì lệch lớn nhất chỉ 1,6 kW (mục 18.12). Tụ nhỏ hơn 20 % là chiều xấu: sai số ước lượng tỉ lệ với ΔC × tốc độ đổi áp bus nên tăng vọt trong ~0,5 ms đầu sau bước tải tức thì, có lúc vượt ngưỡng 10 kW. Chưa báo nhầm vì phải kéo dài 3 ms; dự trữ về thời gian còn khoảng 4 lần (0,72 ms so với 3 ms). Ở dốc 10 MW/s dự trữ về biên độ còn hơn 4 lần. Tụ điện phân còn giảm dung theo tuổi và nhiệt độ thấp — nếu lệch hơn −20 % thì nên hiệu chuẩn `c_bus` (chưa có trong bảng tham số lưu flash). Chưa thử dung sai tụ với 4 mô-đun chung bus / lõi chung.
+
+### 18.14 Dung sai tụ bus ±20 % với 4 mô-đun chung bus (13/12/2026, anh Hoài yêu cầu; mã firmware không đổi)
+
+`run_parallel.py`: tuỳ chọn `ckc` = hệ số tụ thật của từng mô-đun (C1 = C2 = 3000 µF × hệ số; điện trở nối bus tính theo tụ từng mô-đun); firmware vẫn tin `c_bus` = 1500 µF. Kịch bản `tu-*`; "lệch" = mô-đun 1, 3 +20 %, mô-đun 2, 4 −20 %. Tầng DC/DC không hạ dốc. Với tụ danh định, mô hình nối bus mới cho đúng kết quả cũ (`droop-2pct` không đổi).
+
+| Kịch bản | Biến áp riêng | Lõi chung 25 % |
+|---|---|---|
+| Hall tốt, tải đảo 10 MW/s, cả 4 tụ −20 % | chạy, 848–899 V, không báo | chạy, 844–899 V, không báo |
+| Hall tốt, tải đảo 10 MW/s, tụ lệch | chạy, 850–899 V, không báo | chạy, 847–899 V, không báo |
+| Hall tốt, tải nhảy tức thì, cả 4 tụ +20 % | chạy, 844–922 V, không báo | chạy, 839–928 V, không báo |
+| Hall tốt, tải nhảy tức thì, tụ lệch | chạy, 838–930 V, không báo | chạy, 832–937 V, không báo |
+| Hall tốt, tải nhảy tức thì, cả 4 tụ −20 % | chạy, 830–942 V (nửa bus 472 V), không báo | **cả 4 BUS_OV, 964 V** — không báo nhầm, cắt do quá áp thật |
+| Hall mô-đun 2 kẹt, đảo 10 MW/s, cả 4 tụ −20 % | phát hiện 5 ms sau khi tải đổi, cả 4 chạy, 848–900 V | cả 4 chạy, 844–898 V |
+| Hall mô-đun 2 kẹt, đảo 10 MW/s, tụ lệch (mô-đun 2 −20 %) | phát hiện sau 6 ms, cả 4 chạy, 850–900 V | cả 4 chạy, 847–898 V |
+| Hall mô-đun 2 đọc 0 A từ 0,15 s, đảo 10 MW/s, cả 4 tụ −20 % | phát hiện sau 4 ms, cả 4 chạy, 846–906 V | cả 4 chạy, 844–903 V |
+
+Kết luận:
+- **Bộ ước lượng:** không báo nhầm ở bất kỳ tổ hợp tụ nào, vẫn phát hiện Hall kẹt / đọc 0 A trong 4–6 ms. Dung sai tụ ±20 % không làm hỏng nguồn đối chiếu thứ hai.
+- **Phát hiện ngoài bộ ước lượng:** nếu cả 4 mô-đun cùng thiếu 20 % tụ thì tải nhảy tức thì 400 kW (+200 → −200 kW, không qua dốc) với lõi chung làm cả 4 cắt quá áp ở 964 V dù mọi cảm biến đều tốt (tụ danh định: 937 V; biến áp riêng: 942 V, nửa bus 472 V, cách ngưỡng 3 V). Ở dốc 10 MW/s của yêu cầu 10c thì tụ −20 % không ảnh hưởng (899 V). Tức biên quá áp với tải nhảy tức thì phụ thuộc dung lượng tụ thật; giới hạn dốc của tầng DC/DC là điều kiện bắt buộc, không phải dự phòng.
+- Chưa thử: tụ lệch quá ±20 %, hai nửa bus lệch nhau (C1 ≠ C2), mất bù tải kết hợp tụ thiếu.
