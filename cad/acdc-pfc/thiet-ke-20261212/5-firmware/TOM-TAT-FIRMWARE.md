@@ -592,3 +592,47 @@ Chưa thử: chỉ một trong bốn mô-đun mất bù tải. Ở 1 MW/s các m
 
 **Kiểm tra với mã cuối:** 87 / 87 test đơn vị (trình tự 29, bảo vệ 28); Arm 17 / 17 file, 0 cảnh báo. Toàn bộ kịch bản dài (20 một mô-đun, 3 tách đảo: 116 / 133 / 16 ms, 6 P/Q, 40 lượt 4 mô-đun) chạy với mã có tiếp điểm phụ K1 và 1 MW/s; sau đó chỉ đổi `k1_reclose_ms` 2 → 5 s và cách báo hai cảnh báo chờ, chạy lại 2 kịch bản (một mô-đun mặc định, 4 mô-đun mất bù tải 1 MW/s) cho kết quả giống hệt — **chưa chạy lại đủ sau hai thay đổi nhỏ này**. Chưa chạy trên chip.
 
+
+### 18.8 Chỉ một trong bốn mô-đun mất bù tải (13/12/2026, mã ở commit 4382baa, chỉ thêm kịch bản)
+
+Mô-đun 2 có `ff_load` = 0, ba mô-đun kia bình thường; droop 17,6 V; tải 0 → 200 → −200 → 50 kW. Kịch bản `mot-mat-bu-tai-*` trong `test/run_parallel.py`.
+
+| Dốc tải (mỗi mô-đun) | Bus thấp–cao nhất (biến áp riêng / lõi chung 25 %) | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| 1 MW/s (tầng DC/DC đã hạ dốc theo `SlewLimit`) | 857–924 V / 857–923 V | 463 V | cả 4 chạy; vượt dải 840–920 V 3–4 V |
+| 10 MW/s (tầng DC/DC chưa hạ dốc) | 843–964 V / 840–966 V | 481 V | **cả 4 cắt quá áp** |
+| Bước tức thì | 833–970 V / 827–970 V | 482 V | **cả 4 cắt quá áp** |
+
+Ý nghĩa: chỉ một mô-đun mất bù tải mà tải vẫn đổi ở 10 MW/s thì cả trạm dừng. Tầng DC/DC phải lấy `SlewLimit` nhỏ nhất trong các mô-đun. Firmware cần ~300 ms để phát hiện Hall DC hỏng; một lần đảo tải lớn rơi vào khoảng đó vẫn cắt cả 4. Kịch bản này đặt `ff_load` = 0 (tương đương Hall DC đọc 0 cho bù tải) chứ chưa mô phỏng Hall DC hỏng thật (khi đó droop và bảo vệ quá dòng DC của mô-đun đó cũng sai). Mức cao nhất 970 V còn cách ngưỡng cứng 976 V 6 V.
+
+### 18.9 Cảm biến Hall DC của một mô-đun hỏng thật (13/12/2026, mã firmware không đổi)
+
+Mô hình (`test/run_parallel.py`, kịch bản `hall-*`): 4 mô-đun chung bus, droop 17,6 V; số ADC của Hall DC mô-đun 2 bị thay theo kiểu hỏng, nên bù tải, droop và bảo vệ quá dòng DC của mô-đun đó đều dùng số sai. Tải 0 → 200 kW (0,05 s) → −200 kW (0,30 s) → 50 kW (0,55 s), đổi ở 10 MW/s mỗi mô-đun; tầng DC/DC được mô phỏng là hạ xuống 1 MW/s sau khi có `FfLost`.
+
+**Với mặc định hiện tại (`ff_chk_ms` = 300, tầng DC/DC phản ứng sau 100 ms):**
+
+| Kiểu hỏng | Phát hiện (`FfLost`) | Bus | Kết quả |
+|---|---|---|---|
+| Đứt tín hiệu, đọc 0 A, từ trước khi có tải | sau 230 ms có tải | 846–968 V | cả 4 cắt quá áp (đảo tải đến trước khi tầng DC/DC kịp hạ dốc) |
+| Đọc 0 A, hỏng lúc đang 200 kW, 150 ms trước khi đảo tải | không kịp | 846–968 V | cả 4 cắt quá áp |
+| Kẹt ở giá trị cuối, hỏng lúc đang 200 kW | không | 850–966 V | cả 4 cắt quá áp |
+| Lệch hệ số, đọc một nửa | không (lệch 25 kW chỉ kéo dài 250 ms) | 847–928 V | chạy |
+| Chập lên nguồn (kịch trần) | — | 598–880 V | mô-đun 2 cắt quá dòng DC sau 100 ms; 3 mô-đun còn lại không gánh nổi 200 kW → cắt thấp áp bus |
+
+Kiểu "chập lên nguồn" không riêng gì Hall: mất một mô-đun khi cả cụm đang ở 200 kW thì ba mô-đun còn lại (giới hạn ~66 kW mỗi mô-đun) không giữ được bus; trạm phải giảm tải theo `PAvail`.
+
+**Thử phát hiện nhanh (`ff_chk_ms` = 50, tầng DC/DC hạ dốc 20 ms sau `FfLost`) — chỉ đổi tham số:**
+
+| Kiểu hỏng | Phát hiện | Bus | Kết quả |
+|---|---|---|---|
+| Đọc 0 A từ trước khi có tải | 30 ms sau khi có tải (trước đó 0,05 s không tải không thấy được) | 860–940 V | cả 4 chạy |
+| Đọc 0 A, hỏng lúc đang 200 kW | 68 ms sau khi hỏng | 845–940 V | cả 4 chạy |
+| Lệch hệ số, đọc một nửa | 69 ms sau khi có tải | 844–902 V | cả 4 chạy |
+| Kẹt ở giá trị cuối | không | 847–966 V | **cả 4 vẫn cắt quá áp** |
+| Không hỏng (đối chứng: bước tức thì và dốc 10 MW/s, biến áp riêng và lõi chung) | không báo nhầm | như mục 18.2 | chạy |
+
+Nhận xét:
+- Ngưỡng 300 ms quá chậm; 50 ms cứu được 3 trong 4 kiểu hỏng và không báo nhầm trong 4 lượt đối chứng. Chưa thử 50 ms với các kịch bản một mô-đun, P/Q, lưới thấp, vào nóng, mất một mô-đun.
+- Kiểu "kẹt ở giá trị cuối" không phát hiện được bằng cách so với công suất lưới cho tới khi tải đổi, mà lúc đó đã muộn. Muốn che cần nguồn thứ hai (ví dụ công suất tầng DC/DC gửi qua CAN, như phiên thiết kế từng đề xuất) hoặc vòng áp chịu được một mô-đun không bù tải.
+- Hall đọc 0 khi chưa có tải thì không cách nào thấy; chỉ lộ ra khi có tải.
+- Mức cao nhất 968 V, cách ngưỡng cứng 976 V 8 V.

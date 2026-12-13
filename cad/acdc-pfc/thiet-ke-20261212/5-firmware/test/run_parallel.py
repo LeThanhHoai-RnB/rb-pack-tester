@@ -23,6 +23,9 @@ C_MOD = 1500e-6
 TR6 = dict(Lg=480e-6, Rg=0.04)
 
 
+import afe_host as _ah
+HALL_OFS = int(_ah.OFS + 0.5)
+
 class Mod(Rig):
     def __init__(self, idx, plant_kw, gv_pct):
         dll = os.path.join(BUILD, "afe_host_p%d_m%d.dll" % (os.getpid(), idx))
@@ -33,6 +36,15 @@ class Mod(Rig):
     def _adc(self):
         x = super()._adc()
         for k in (6, 7, 9): x[k] = int(x[k] * self.gv + 0.5)
+        h = getattr(self, "hall", None)                 # (kieu hong, thoi diem ke tu luc Ready [s]) cua cam bien Hall DC
+        if h and getattr(self, "tr", -1.0) >= h[1]:
+            ofs = getattr(self, "hall_ofs", None)
+            if ofs is None: ofs = self.hall_ofs = self.hall_last if h[0] == "freeze" else 0
+            if h[0] == "zero": x[8] = HALL_OFS           # dut tin hieu: doc 0 A
+            elif h[0] == "freeze": x[8] = ofs            # ket o gia tri cuoi
+            elif h[0] == "gain05": x[8] = int(HALL_OFS + 0.5 * (x[8] - HALL_OFS) + 0.5)   # lech he so: doc mot nua
+            elif h[0] == "rail": x[8] = 4095             # chap len nguon: kich tran
+        else: self.hall_last = x[8]
         return x
 
     def joined(self):
@@ -120,6 +132,23 @@ SCEN = {
     "bu-tai-khong-loc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(set={"par.ff_tau": 0.0})),
     "mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=4e6, set={"par.ff_load": 0.0})),
     "mat-bu-tai-doc-2.5": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=10e6, set={"par.ff_load": 0.0})),
+    # chi mo-dun 2 mat bu tai (Hall DC hong), 3 mo-dun kia binh thuong
+    "mot-mat-bu-tai-buoc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(set_one=(1, {"par.ff_load": 0.0}))),
+    "mot-mat-bu-tai-doc-10": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, set_one=(1, {"par.ff_load": 0.0}))),
+    "mot-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=4e6, set_one=(1, {"par.ff_load": 0.0}))),
+    # cam bien Hall DC cua mo-dun 2 hong that; tai doi 10 MW/s, tang DC/DC ha con 1 MW/s 100 ms sau khi co FfLost
+    "hall-zero-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "zero", -1.0))),
+    "hall-zero-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "zero", 0.15))),
+    "hall-freeze-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "freeze", 0.15))),
+    "hall-gain05-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "gain05", -1.0))),
+    "hall-rail-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "rail", 0.15))),
+    # nhu tren nhung phat hien nhanh: ff_chk_ms = 50, tang DC/DC ha doc sau 20 ms
+    "hall-zero-tu-dau-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "zero", -1.0))),
+    "hall-zero-0.15-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "zero", 0.15))),
+    "hall-freeze-0.15-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "freeze", 0.15))),
+    "hall-gain05-tu-dau-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "gain05", -1.0))),
+    "khong-hong-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(follow=4e6, set={"par.ff_chk_ms": 50}, hall=(2, "none", 9.0))),
+    "khong-hong-nhanh-doc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 50}, hall=(2, "none", 9.0))),
     "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
     "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }
@@ -140,6 +169,7 @@ def cli_tag():
 def run_scen(name, verbose=True):
     droop, gv, load, wins, t_end, opt = SCEN[name]
     opt = dict(opt); opt["set"] = dict(opt.get("set", {}), **cli_set())
+    mods_done = []
     t0w = time.time()
     pk = dict(TR6); pk.update(opt.get("plant", {}))
     lc, rc = 0.0, 0.0
@@ -153,7 +183,12 @@ def run_scen(name, verbose=True):
     for m in mods:                                   # sau boot(): Bench khoi tao lai firmware trong __init__
         m.fw.set("par.droop_v", droop)
         for k, v in opt.get("set", {}).items(): m.fw.set(k, v)
+        if len(mods_done) == opt.get("set_one", (None,))[0]:               # ghi de rieng cho MOT mo-dun (chi so tu 0)
+            for k, v in opt["set_one"][1].items(): m.fw.set(k, v)
+        mods_done.append(1)
     late = opt.get("late"); trip = opt.get("trip"); p_slew = opt.get("p_slew", 0.0)
+    hall = opt.get("hall"); t_ffl = {}; t_follow = None      # hall = (mo-dun, kieu, t); follow = tang DC/DC ha doc khi thay FfLost
+    if hall: mods[hall[0] - 1].hall = (hall[1], hall[2])
     first = [m for m in mods if not (late and m.idx == late[0])]
     for m in first: m.cmd["Run"] = 1
     reff = R_LINK + TC / C_MOD
@@ -186,8 +221,14 @@ def run_scen(name, verbose=True):
         if late:
             lm = mods[late[0] - 1]
             lm.hot_bus = vb if (J and not lm.joined()) else (None if lm.joined() else lm.hot_bus)
+        for m in mods: m.tr = tr
         tick_ms = False
         for m in mods: tick_ms = m.tick(pext.get(m.idx, 0.0), t_glob) or tick_ms
+        if tick_ms and t_run is not None:
+            for m in mods:
+                if m.idx not in t_ffl and int(m.fw.get("prot.ff_lost")): t_ffl[m.idx] = tr
+            if opt.get("follow") and t_ffl and t_follow is None and tr >= min(t_ffl.values()) + opt.get("follow_dly", 0.1):   # tre phan ung cua tang DC/DC
+                t_follow = tr; p_slew = opt["follow"]
         act = [m for m in mods if m.pending is not None and m.pl is not None]
         if act:
             half4([m.pl for m in act], [m.pending for m in act], lc, rc)
@@ -202,7 +243,7 @@ def run_scen(name, verbose=True):
                     " ".join("%6.1f" % (m.fw.get("ctrl.pl_lp") / 1e3) for m in mods)), flush=True)
             if t_run is not None and tr >= t_end: break
             if t_run is None and any(m.fw.state() == "FAULT" for m in first): break
-    res = dict(xf=xf, name=name, droop=droop, gv=gv, wall=time.time() - t0w, mods=[], t_run=t_run, opt=opt, wins=[],
+    res = dict(t_ffl=t_ffl, t_follow=t_follow, xf=xf, name=name, droop=droop, gv=gv, wall=time.time() - t0w, mods=[], t_run=t_run, opt=opt, wins=[],
                vb=(vb_min, vb_max))
     if t_run is None:
         res["err"] = "khong toi Ready: " + ", ".join("%d:%s %s" % (m.idx, m.state(), m.fw.fault_names()) for m in mods); return res
@@ -243,6 +284,11 @@ def fmt(res):
           % (res["droop"], ", ".join("%+.1f" % g for g in res["gv"]), (R_LINK + TC / C_MOD) * 1e3),
           "Bien ap: phan ro CHUNG %.0f uH + %.0f mOhm (so cap + luoi, mang dong ca 4 mo-dun); phan ro RIENG moi thu cap %.0f uH + %.0f mOhm."
           % (res["xf"][0] * 1e6, res["xf"][1] * 1e3, res["xf"][2] * 1e6, res["xf"][3] * 1e3), ""]
+    if res["opt"].get("hall"):
+        h = res["opt"]["hall"]
+        L += ["Cam bien Hall DC cua mo-dun %d hong kieu `%s` tu t = %.2f s ke tu luc Ready. FfLost: %s. Tang DC/DC ha doc: %s." % (
+            h[0], h[1], h[2], ", ".join("mo-dun %d luc %.3f s" % kv for kv in sorted(res["t_ffl"].items())) or "KHONG mo-dun nao bao",
+            ("luc %.3f s" % res["t_follow"]) if res["t_follow"] is not None else "khong"), ""]
     if res["opt"].get("set"): L += ["Tham so ghi de: " + ", ".join("%s = %g" % kv for kv in sorted(res["opt"]["set"].items())), ""]
     L += ["| Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |", "|---|---|---|---|---|---|---|"]
     def f(v, fm): return "-" if v is None else fm % v
