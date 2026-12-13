@@ -10,7 +10,7 @@ B = []   # khoi hop
 def add(no, ten, nhom, x, y, z, dx, dy, dz, kg=0.0): B.append((no, ten, nhom, x, y, z, dx, dy, dz, kg))
 # --- tang duoi: gio
 for i in range(3): add(1, "Quat 120x120x38 (3 cai)", "gio", 40 + 120 * i, T, 15, 120, 38, 120, 0.35)
-add(2, "Tan nhiet nhom 380x140: de 15 + canh 90", "nhiet", 30, 120, 20, 380, 140, 105, 7.5)
+add(2, "Tan nhiet nhom 380x170: de 15 + canh 90", "nhiet", 30, 105, 20, 380, 170, 105, 9.1)   # 13/12: de dai 170 theo chieu gio (anh Hoai duyet), mo-dun nam giua
 MODX = (85, 207, 329)
 for cx in MODX: add(3, "Mo-dun NPC Vincotech flow2 107x47 (3 cai)", "luc", X0 + cx - 53.6, 190 - 23.5, 125, 107.2, 47, 12, 0.2)
 add(4, "Bo P1 cong suat + DC-link 414x400", "luc", X0, Y0, ZB, PW, PH, 2.4, 1.45)
@@ -40,6 +40,8 @@ add(31, "Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)", "lu
 add(37, "Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)", "vo", 142, 633, 80, 128, 114, 3, 0.4)
 for x in (142, 267): add(37, "Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)", "vo", x, 633, 5, 3, 114, 75, 0.2)
 for i in range(2): add(8, "Cau chi DC F5, F6 gBat 80 A NH1XL (xep 2 tang tren su do, cach contactor >= 30 mm)", "luc", 300, 480, 30 + 70 * i, 39.5, 192.5, 52.5, 0.45)
+for z in (24, 94): add(43, "Tam do cau chi DC: GPO-3 6 mm tren tru cach dien (2 tam)", "cachdien", 292, 470, z, 56, 215, 6, 0.15)
+for y in (150, 232): add(44, "Thanh kep 3 cap pha trong khe trai tan nhiet (2 bo)", "cachdien", 6, y, 8, 22, 12, 112, 0.05)
 for i in range(4): add(21, "Contactor DC TE ECK100B (4 cai: K3 K4 K5 K6)", "luc", 372, 490 + 46 * i, 5, 55.1, 39.5, 57.8, 0.18)
 add(39, "Cau chi nhanh xa F4 10x85 (de gan khung)", "luc", 400, 690, 5, 25, 108, 30, 0.08)
 for i in range(3): add(30, "Dien tro dap Rd 0,5 Ohm R2 R4 R6 (xep chong)", "nhiet", 10, 765, T + 36 * i, 100, 50, 30, 0.2)

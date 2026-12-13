@@ -1,5 +1,7 @@
 # 08 — Thanh cái (bản sơ bộ)
 
+> **Bản rack 19 inch (13/12/2026): chỉ còn 2 thanh cái, xem mục 6.** Mục 1–5 là của bản vỏ 680 mm, giữ để đối chiếu cách chọn tiết diện.
+
 Bản nháp 13/12/2026. **Chỉ là chọn tiết diện và chọn chỗ dùng thanh cái; chưa có bản vẽ gia công.** Kích thước contactor, cầu chì, cầu đấu trong mô hình 3D đều là khối giữ chỗ, nên vẽ chi tiết thanh cái lúc này sẽ sai. Bản vẽ gia công chỉ làm được sau khi chốt mã linh kiện thật. Cần kỹ sư điện và kỹ sư cơ khí duyệt.
 
 ## 1. Kết luận
@@ -43,3 +45,15 @@ Tổng khoảng 1,95 m đồng thanh, nặng chừng 1,1 kg.
 ## 5. Cập nhật 13/12/2026 (lần 3)
 
 Tuyến DC đổi theo bố trí mới: TC4/TC5 = P1 X2 → cầu chì F5/F6; TC6/TC7 = K3/K4 (cọc M5, thanh rộng 15 mm vì hai cọc contactor cách nhau 17,8 mm) → J2. Chiều dài vẫn là ước lượng, chưa có vị trí uốn. Danh sách cáp hiện dùng dây mềm cho mọi tuyến; tuyến nào dùng thanh cái cần kỹ sư chốt (xem `16-ho-so-duyet-co-khi.md` mục 3).
+
+## 6. Bản rack 19 inch (13/12/2026)
+
+| Mã | Từ → tới | Tiết diện | Dài trải ước lượng | Ghi chú |
+|---|---|---|---|---|
+| TC4 | P1 X2 (DC+) → cầu chì F5 (tầng dưới) | 20 × 3 | ~340 mm | Lỗ Ø6,6 đầu P1, Ø9 đầu cầu chì |
+| TC5 | P1 X2 (DC−) → cầu chì F6 (tầng trên) | 20 × 3 | ~320 mm | Đi cặp sát TC4, giữa có tấm cách điện 2 mm |
+
+- Bản vẽ: `9-gia-cong/co-khi/GC-06-thanh-cai`. Chiều dài tính từ mô hình khối (đường vuông góc + 30 mm), **chưa có vị trí uốn**; phải đo khi lắp thử.
+- **Các đoạn khác dùng cáp:** J1 → cầu chì lưới (W01) và contactor → J2 (W08) phải xuyên sàn thép sau nên thanh cái cứng khó lắp; cầu chì DC → Hall → contactor phải luồn qua lỗ cảm biến. Cáp 35 mm² phía lưới, 16 mm² phía DC như danh sách cáp.
+- Yêu cầu cách điện và lắp ở mục 4 vẫn áp dụng; điện áp DC nay tối đa 950 V (ngưỡng quá áp), không phải 1100 V.
+- Thanh cái chưa có trong mô hình 3D.

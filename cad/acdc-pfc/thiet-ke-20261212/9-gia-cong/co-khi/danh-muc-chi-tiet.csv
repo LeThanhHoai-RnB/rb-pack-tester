@@ -5,10 +5,12 @@ GC-03-san-dieu-khien,"Sàn khoang điều khiển (z = 245), mép gấp 15 mm b�
 GC-11-san-sau,Sàn sau (z = 175) đỡ bo P2 và bo S,Thép tấm mạ kẽm 2 mm,1
 GC-04-gia-cau-chi,"Giá đỡ cầu chì lưới F1–F3, trải phẳng",Thép tấm mạ kẽm 3 mm,1
 GC-05-tam-cach-dien,Tấm ngăn cách điện dưới giàn tụ bo P1,"FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175, chịu ≥ 105 °C",1
-GC-06-thanh-cai,"Thanh cái đồng TC1–TC7 (chiều dài trải, CHƯA có vị trí uốn)","Đồng thanh E-Cu dày 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu",7
-GC-07-tan-nhiet,"Tản nhiệt: đế nhôm 380 × 140 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0","Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6",1
+GC-06-thanh-cai,"Thanh cái đồng TC4, TC5 (chiều dài trải, CHƯA có vị trí uốn)","Đồng thanh E-Cu 20 × 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu",2
+GC-07-tan-nhiet,"Tản nhiệt: đế nhôm 380 × 170 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0","Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6",1
 GC-08-gia-hall,"Giá đỡ 3 cảm biến Hall AC (bắt vách trước, trên mép trước bo P1)",Thép tấm mạ kẽm 3 mm (hoặc nhôm 3 mm),1
 GC-09-tam-cach-dien-bo-R,Tấm cách điện giữa bo rơ-le R và vách trái,"FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175",1
 GC-10-tai-rack,"Tai rack 19 inch cao 8U (2 cái, trái/phải đối xứng), trải phẳng","Thép tấm 3 mm, sơn hoặc mạ",2
+GC-12-tam-do-cau-chi-DC,"Tấm đỡ cầu chì DC F5 / F6 (2 tấm, xếp 2 tầng)","Tấm cách điện GPO-3 (UPGM 203) dày 6 mm, CTI ≥ 600",2
+GC-13-kep-cap-pha,"Thanh kẹp 3 cáp pha 35 mm² (2 bộ, mỗi bộ 2 nửa)",Nhựa POM hoặc GPO-3 dày 12 mm,4
 (mua san),"Ray do / khay rack 19 inch chiu >= 150 kg, sau >= 850",,1 bo
 (mua san),Ong co nhiet >= 2 kV cho thanh cai,,~2 m

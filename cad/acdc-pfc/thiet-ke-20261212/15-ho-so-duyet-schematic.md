@@ -543,3 +543,31 @@ Cùng ngày, schematic: bo rơ-le AC thành bo riêng "R" (K1, điện trở gi�
 ### Bổ sung 13/12 (11) — một mô-đun mất bù tải làm dừng cả trạm (phiên firmware nêu) — CHỜ ANH HOÀI QUYẾT
 
 Số liệu ở cuối `2-mo-phong/03-ket-qua-mo-phong.md`. Hai việc phải bổ sung vào yêu cầu 10c: tầng DC/DC lấy SlewLimit nhỏ nhất trong các mô-đun (đề xuất ghi luôn, không đổi phần cứng); và khoảng hở 300 ms trước khi phát hiện. Phương án cho khoảng hở: A — chấp nhận, ghi là rủi ro còn lại (dừng trạm, không hỏng thiết bị vì ngưỡng cứng vẫn cắt); B — rút ngắn thời gian phát hiện (dễ báo nhầm khi quá độ); C — tầng DC/DC tự kiểm công suất của nó với tổng công suất các mô-đun báo qua CAN và tự hạ dốc. Đề xuất của tôi: A trước mắt, C khi thiết kế tầng DC/DC.
+
+### Bổ sung 13/12 — Hall DC của một mô-đun hỏng (kết quả của phiên firmware, tôi không chạy lại)
+
+Bốn mô-đun chung bus, tải 0 → 200 → −200 → 50 kW ở 10 MW/s, tầng DC/DC hạ xuống 1 MW/s sau khi nhận FfLost. Chi tiết: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.9.
+
+| Kiểu hỏng | Phát hiện sau 300 ms, DC/DC phản ứng sau 100 ms (mặc định) | Phát hiện sau 50 ms, DC/DC phản ứng sau 20 ms |
+|---|---|---|
+| Đọc 0 | cả 4 mô-đun cắt quá áp, bus tới 968 V | chạy được, 845–940 V |
+| Đọc một nửa | chạy (847–928 V) nhưng không phát hiện | chạy, 844–902 V |
+| Kẹt giá trị cuối | cả 4 cắt quá áp (966 V) | **vẫn cả 4 cắt quá áp** |
+| Kịch trần | mô-đun đó cắt quá dòng DC; 3 mô-đun còn lại không gánh nổi 200 kW, bus xuống 598 V | — |
+
+Không báo nhầm trong 4 lượt đối chứng không hỏng. Hệ quả phiên firmware nêu, **chờ anh Hoài quyết**: (a) đổi thời gian phát hiện 300 → 50 ms; (b) tầng DC/DC phải phản ứng với FfLost trong khoảng 20 ms và lấy giới hạn dốc nhỏ nhất; (c) kiểu kẹt giá trị cần nguồn đối chiếu thứ hai, ví dụ công suất tầng DC/DC báo qua CAN. Phương án A ở mục (11) (chấp nhận khoảng hở 300 ms) theo kết quả này là không đủ.
+
+### Quyết định 13/12 (12) — ngưỡng phát hiện mất bù tải = 50 ms
+
+Anh Hoài trả lời "1. đổi sang 50 ms." (qua phiên chính). Yêu cầu 10c đã sửa 300 → 50 ms; phiên firmware đã đổi trong mã và đang chạy lại kịch bản tìm báo nhầm. Phương án A ở mục (11) (chấp nhận khoảng hở 300 ms) không còn áp dụng.
+
+| Mục | Trạng thái |
+|---|---|
+| Ngưỡng phát hiện 50 ms | **Đã quyết** |
+| Tầng DC/DC phản ứng với FfLost trong khoảng 20 ms | Đề xuất, chờ anh duyệt |
+| Tầng DC/DC lấy SlewLimit nhỏ nhất trong các mô-đun | Đề xuất, chờ anh duyệt |
+| Hall DC kẹt giá trị cuối | Rủi ro còn lại; cần nguồn đối chiếu thứ hai (ví dụ công suất DC/DC qua CAN), chưa thiết kế |
+
+### Quyết định 13/12 (13) — hai ràng buộc cho tầng DC/DC
+
+Anh Hoài trả lời "2. duyệt" (qua phiên chính). Hai dòng "đề xuất, chờ anh duyệt" ở bảng mục (12) nay là **đã duyệt 13/12**: tầng DC/DC phản ứng với FfLost trong khoảng 20 ms, và lấy SlewLimit nhỏ nhất trong các mô-đun chung bus. Hall DC kẹt giá trị cuối vẫn là rủi ro còn lại.

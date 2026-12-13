@@ -66,4 +66,4 @@ Bản vẽ cơ khí đã sinh lại theo bố trí mới (`16-ho-so-duyet-co-khi
 
 ## 7. Cập nhật 13/12/2026 (lần 4) — khung rack 19 inch
 
-Vỏ đổi sang 440 × 840 × 355 (8U). Bản vẽ cơ khí nay gồm 11 chi tiết: GC-01 thân vỏ, GC-02 nắp, GC-03 sàn khoang điều khiển (thay vách ngăn), GC-04 giá cầu chì lưới, GC-05 tấm cách điện dưới tụ, GC-06 thanh cái, GC-07 tản nhiệt 380 × 140 (85 cánh), GC-08 giá Hall, GC-09 tấm cách điện bo R, GC-10 tai rack 8U, GC-11 sàn sau. Lỗ rack trên GC-10 ghi theo trí nhớ về EIA-310 — phải đối chiếu trước khi gia công.
+Vỏ đổi sang 440 × 840 × 355 (8U). Bản vẽ cơ khí nay gồm 13 chi tiết (thêm GC-12 tấm đỡ cầu chì DC, GC-13 thanh kẹp cáp pha; GC-06 chỉ còn 2 thanh cái TC4, TC5): GC-01 thân vỏ, GC-02 nắp, GC-03 sàn khoang điều khiển (thay vách ngăn), GC-04 giá cầu chì lưới, GC-05 tấm cách điện dưới tụ, GC-06 thanh cái, GC-07 tản nhiệt 380 × 170 (85 cánh), GC-08 giá Hall, GC-09 tấm cách điện bo R, GC-10 tai rack 8U, GC-11 sàn sau. Lỗ rack trên GC-10 ghi theo trí nhớ về EIA-310 — phải đối chiếu trước khi gia công.

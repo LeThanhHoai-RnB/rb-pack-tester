@@ -8,8 +8,8 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 # ---- khong khi o ~55 C
 RHO, CP, NU, KA, PR = 1.08, 1007.0, 1.85e-5, 0.0284, 0.70
 KAL = 200.0                                  # W/mK nhom dun
-# ---- tan nhiet (khoi 2 trong vo_data: de 15 + canh 90, 380 x 140 - khung rack 19 inch, 3 quat)
-WB, LB, HF, TB = 0.380, 0.140, 0.090, 0.015  # rong, dai theo chieu gio, cao canh, day de
+# ---- tan nhiet (khoi 2 trong vo_data: de 15 + canh 90, 380 x 170 - khung rack 19 inch, 3 quat)
+WB, LB, HF, TB = 0.380, 0.170, 0.090, 0.015  # rong, dai theo chieu gio, cao canh, day de
 # ---- quat 120x38 loai ap cao: GIA DINH Qmax 0.085 m3/s (180 CFM), Pmax 300 Pa, dac tuyen P = Pmax (1 - (Q/Qmax)^1.5) o 100 % toc do
 NFAN, QMAX, PMAX, FEXP = 3, 0.085, 300.0, 1.5
 FAN_W_MAX = 28.0                             # W dien moi quat o 100 % (gia dinh; 24 V x ~1.2 A)
@@ -55,7 +55,7 @@ def op_point(spd, tf, gap):
 out = []
 def P(s=""): out.append(s); print(s)
 P("TINH NHIET SO BO - mo hinh giai tich, thong so quat va mo-dun la GIA DINH (xem dau file)")
-P("\n1) Quet khe canh (canh day 1.5 mm, cao 90, de 380 x 140), quat 100 %:")
+P("\n1) Quet khe canh (canh day 1.5 mm, cao 90, de 380 x 170), quat 100 %:")
 P("   khe[mm] so canh  Q tong[m3/s] (CFM)   v khe[m/s]  dp[Pa]  Rth de-gio[K/W]")
 best = None
 for g in (2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0):

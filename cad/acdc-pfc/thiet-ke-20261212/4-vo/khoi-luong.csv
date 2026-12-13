@@ -1,6 +1,6 @@
 ﻿So,Ten khoi,So luong,Khoi luong uoc tinh [kg]
 1,"Quat 120x120x38 (3 cai)",3,1.0
-2,"Tan nhiet nhom 380x140: de 15 + canh 90",1,7.5
+2,"Tan nhiet nhom 380x170: de 15 + canh 90",1,9.1
 3,"Mo-dun NPC Vincotech flow2 107x47 (3 cai)",3,0.6
 4,"Bo P1 cong suat + DC-link 414x400",1,1.4
 5,"Bo driver cong G 156x82 (3 cai, cam dung len P1)",3,0.4
@@ -36,7 +36,9 @@
 40,"Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc",1,0.6
 41,"Tam cach dien 2 mm giua bo R va vach trai",1,0.1
 42,"San sau: thep 2 mm o cao do 175, do bo P2 va bo S",1,2.2
+43,"Tam do cau chi DC: GPO-3 6 mm tren tru cach dien (2 tam)",2,0.3
+44,"Thanh kep 3 cap pha trong khe trai tan nhiet (2 bo)",2,0.1
 26,"Vo thep (day 1,5 + vach + nap 1,2)",1,24.0
 27,"Day dan, thanh cai",1,5.0
 28,"Oc vit, gia do, tru cach dien",1,3.0
-,"TONG",,98.8
+,"TONG",,100.8

@@ -116,3 +116,9 @@ Công cụ: KiCad 10.0.8 (kèm ngspice và Python) và FreeCAD 1.1, đều đã 
 5ab. **13/12 — anh Hoài duyệt 4 điểm cơ khí theo đề xuất** (hồ sơ 16 mục 4).
 
 5ac. **13/12 — đổi sang khung rack 19 inch (anh Hoài: "làm C đi").** Vỏ 440 × 840 × 355 (8U), P1 thu còn 414 × 400 (DRC 0/0, đã xuất lại), tản nhiệt 380 mm + 3 quạt (Tj ước 107 °C, trước 102), khoang điều khiển lên tầng trên, 1 cuộn cảm ra khoang sau. 87 khối 0 chồng lấn, 99 kg; đấu nối 0 lỗi; 11 bản vẽ gia công nháp. Chi tiết và 9 điểm yếu cần kỹ sư xem: `16-ho-so-duyet-co-khi.md` mục 5.
+
+5ad. **13/12 — hoàn thiện bản rack.** BOM làm mát sửa về 3 quạt, tản nhiệt 380 mm; thêm ray đỡ rack, trụ cách điện. Thêm tấm đỡ cầu chì DC (GC-12), kẹp cáp pha (GC-13); thanh cái chỉ còn TC4/TC5, còn lại dùng cáp. 3D 91 khối 0 chồng lấn; 13 bản vẽ gia công nháp. Tài liệu `4-vo/06` và `7-lam-mat/09` viết lại theo bản rack. Phát hiện: đế tản nhiệt 79 °C chỉ cách ngưỡng giảm công suất 1 °C; cánh cao hơn không giúp, đề xuất đế dài 170 mm (76 °C) — chưa áp dụng.
+
+5ae. **13/12 — ngưỡng phát hiện mất bù tải = 50 ms (anh Hoài quyết).** Yêu cầu 10c và hồ sơ 15 mục (12) đã sửa. Hai ràng buộc cho tầng DC/DC (phản ứng ~20 ms, lấy SlewLimit nhỏ nhất) ghi là đề xuất chờ duyệt; Hall DC kẹt giá trị là rủi ro còn lại.
+
+5af. **13/12 — anh Hoài duyệt:** (1) đế tản nhiệt dài 170 mm — đã áp dụng: đế 76 °C / mối nối 104 °C ở góc xấu nhất, hỏng 1 quạt 80 / 108 °C; 3D 0 chồng lấn, ~101 kg; GC-07 và BOM đã sửa. (2) hai ràng buộc cho tầng DC/DC ở yêu cầu 10c (phản ứng ~20 ms, SlewLimit nhỏ nhất) — đã duyệt.

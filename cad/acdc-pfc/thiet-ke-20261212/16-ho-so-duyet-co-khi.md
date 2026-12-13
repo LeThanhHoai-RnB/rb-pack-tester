@@ -61,17 +61,18 @@ Mục 1–3 ở trên mô tả vỏ 680 × 800 × 300 (bản trước). **Bản 
 |---|---|---|
 | Kích thước bao | 680 × 800 × 300 | **440 × 840 × 355** (mặt trước 482,6 × 355,6 = 8U, có tai rack) |
 | Bo P1 | 470 × 400 | **414 × 400**, bước mô-đun 140 → 122 mm; DRC 0 vi phạm, 0 chân hở; đã xuất lại file sản xuất |
-| Tản nhiệt / quạt | 440 × 140, 4 quạt 120 | **380 × 140, 3 quạt 120** |
-| Nhiệt (mô hình giải tích, lưới 342 V, 45 °C) | đế 74 °C, Tj IGBT 102 °C | **đế 79 °C, Tj 107 °C**; hỏng 1 quạt: 83 / 111 °C |
+| Tản nhiệt / quạt | 440 × 140, 4 quạt 120 | **380 × 170, 3 quạt 120** (đế dài 170 mm: anh Hoài duyệt 13/12) |
+| Nhiệt (mô hình giải tích, lưới 342 V, 45 °C) | đế 74 °C, Tj IGBT 102 °C | **đế 76 °C, Tj 104 °C**; hỏng 1 quạt: 80 / 108 °C |
 | Khoang điều khiển | bên phải vách ngăn | **tầng trên phía trước, trên sàn thép ở z = 245** (bo C nằm ngang, nguồn phụ, XT1) |
 | Cuộn cảm 300 µH | 3 cuộn ngang hàng dưới P1 | 2 cuộn dưới P1 + **1 cuộn ở khoang sau** (3 cuộn rộng 450 > 437 lọt lòng) |
 | Bo P2, bo S | P2 trên 4 trụ, S trên vách | **cả hai nằm trên sàn thép sau ở z = 175** |
-| Kiểm | 91 khối, 0 chồng lấn, 101 kg | **87 khối, 0 chồng lấn, ước 99 kg**; đấu nối 52 cáp, 0 lỗi |
-| Bản vẽ gia công nháp | 9 | **11** (thêm tai rack GC-10, sàn sau GC-11; GC-03 nay là sàn điều khiển) |
+| Kiểm | 91 khối, 0 chồng lấn, 101 kg | **91 khối, 0 chồng lấn, ước 101 kg**; đấu nối 52 cáp, 0 lỗi |
+| Bản vẽ gia công nháp | 9 | **13** (thêm tai rack GC-10, sàn sau GC-11, tấm đỡ cầu chì DC GC-12, kẹp cáp pha GC-13; GC-03 nay là sàn điều khiển) |
+| Thanh cái | 7 thanh dự kiến | **2 thanh** (P1 → cầu chì DC); còn lại dùng cáp vì phải xuyên sàn thép |
 
 ### Điểm yếu mới của bản rack — cần kỹ sư xem
 
-1. **Biên nhiệt mỏng hơn 5 °C.** Tản nhiệt hẹp hơn 14 % và bớt một quạt. Nếu cần lấy lại: tăng cánh 90 → 110 mm (vỏ còn dư chiều cao), hoặc quạt 120 × 38 loại áp cao hơn.
+1. **Biên nhiệt mỏng hơn 2 °C (sau khi kéo dài đế).** Tản nhiệt hẹp hơn 14 % và bớt một quạt. Đế chỉ còn cách ngưỡng giảm công suất (80 °C) 1 °C. Đã chạy thử ba cách: cánh cao 110 mm gần như không lợi (79 / 107 °C); **đế dài 170 mm thay vì 140 cho 76 / 104 °C** (đề xuất, còn đủ chỗ); quạt áp cao hơn cho 77 / 105 °C. **Anh Hoài duyệt đế 170 mm ("kéo dài lên 170 mm") — đã áp dụng:** mô hình 3D 0 chồng lấn, còn 25 mm tới cuộn cảm; bản vẽ GC-07 và BOM đã sửa.
 2. **Khe hai bên P1 chỉ 11,5 mm tới vách thép**; cáp pha đi trong khe 26 mm bên trái tản nhiệt. Chưa kiểm khe cách điện thật.
 3. **Ba cuộn cảm không còn đối xứng**: pha C (cuộn ở khoang sau) có đường cáp khác hai pha kia.
 4. **Bo driver G-A/G-B/G-C chồng nhau 34 mm theo chiều dài**, hai mặt bo cách nhau 20 mm (trước là 16 mm chồng). Giữa hai pha có thể chênh 880 V: phải kiểm chiều cao linh kiện thật trên bo G, có thể cần tấm chắn cách điện.

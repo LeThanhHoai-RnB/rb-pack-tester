@@ -260,3 +260,16 @@ Một mô-đun, 1 MW/s: 841–919 V. Chưa thử: chỉ một trong bốn mô-đ
 | Bước tức thì | 827–970 V | 482 V | Cả 4 cắt quá áp; 970 V cách ngưỡng cứng 976 V chỉ 6 V (mép thấp ước 971 V: 1 V) |
 
 Hệ quả cho yêu cầu 10c: (1) tầng DC/DC phải lấy SlewLimit NHỎ NHẤT trong các mô-đun; (2) firmware cần ~300 ms để phát hiện mất bù tải, nên một lần đảo tải lớn rơi vào khoảng đó vẫn làm dừng cả trạm. Giới hạn phép thử: đặt ff_load = 0, chưa mô phỏng cảm biến Hall DC hỏng thật. Nguồn: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.8.
+
+### Bổ sung 13/12 — Hall DC của một mô-đun hỏng (kết quả của phiên firmware, tôi không chạy lại)
+
+Bốn mô-đun chung bus, tải 0 → 200 → −200 → 50 kW ở 10 MW/s, tầng DC/DC hạ xuống 1 MW/s sau khi nhận FfLost. Chi tiết: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.9.
+
+| Kiểu hỏng | Phát hiện sau 300 ms, DC/DC phản ứng sau 100 ms (mặc định) | Phát hiện sau 50 ms, DC/DC phản ứng sau 20 ms |
+|---|---|---|
+| Đọc 0 | cả 4 mô-đun cắt quá áp, bus tới 968 V | chạy được, 845–940 V |
+| Đọc một nửa | chạy (847–928 V) nhưng không phát hiện | chạy, 844–902 V |
+| Kẹt giá trị cuối | cả 4 cắt quá áp (966 V) | **vẫn cả 4 cắt quá áp** |
+| Kịch trần | mô-đun đó cắt quá dòng DC; 3 mô-đun còn lại không gánh nổi 200 kW, bus xuống 598 V | — |
+
+Không báo nhầm trong 4 lượt đối chứng không hỏng. Hệ quả phiên firmware nêu, **chờ anh Hoài quyết**: (a) đổi thời gian phát hiện 300 → 50 ms; (b) tầng DC/DC phải phản ứng với FfLost trong khoảng 20 ms và lấy giới hạn dốc nhỏ nhất; (c) kiểu kẹt giá trị cần nguồn đối chiếu thứ hai, ví dụ công suất tầng DC/DC báo qua CAN. Phương án A ở mục (11) (chấp nhận khoảng hở 300 ms) theo kết quả này là không đủ.

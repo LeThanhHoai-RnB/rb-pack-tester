@@ -4,15 +4,18 @@ Bản nháp 13/12/2026. **Tính bằng mô hình giải tích, không phải mô
 
 ## 1. Kết luận
 
+Viết lại 13/12/2026 cho bản rack 19 inch (tản nhiệt 380 mm, 3 quạt). Số của bản 4 quạt để trong ngoặc khi cần so.
+
 | Hạng mục | Kết luận |
 |---|---|
-| Tản nhiệt | Đạt yêu cầu ≤ 0,03 K/W **nếu dùng tản nhiệt cánh dày đặc** (98 cánh 1,5 mm, khe 3 mm, cao 90 mm, đế 440 × 140 × 15 mm): mô hình cho 0,023 K/W. Tản nhiệt đùn thông thường (khe 6 mm) chỉ được ~0,037 K/W, không đủ. Loại cánh dày đặc phải là cánh ghép hoặc cánh xẻ, không đùn được. |
-| Nhiệt độ ở trường hợp xấu nhất (50 kW, lưới 342 V, môi trường 45 °C) | Đế tản nhiệt ~74 °C, mối nối IGBT ~102 °C (giới hạn thiết kế 125 °C). Nếu mô hình lạc quan 40 % thì đế ~86 °C, mối nối ~114 °C, vẫn trong giới hạn. |
-| Quạt cho tản nhiệt | 4 quạt 120 × 38 mm là đủ và có dư: mô hình cho ~0,25 m³/s tại ~115 Pa. Hỏng 1 quạt chỉ làm mối nối nóng thêm ~2 K theo mô hình (chưa kể gió chạy ngược qua quạt chết). |
-| **Tầng trên (giàn tụ bus, bo driver) chưa có gió** | Khoảng 200–250 W tỏa ra phía trên bo P1 mà chỉ có đối lưu tự nhiên trong khoang kín: ước nóng thêm hơn 50 K, không chấp nhận được với tụ điện phân. **Đề xuất thêm 2 quạt 80 × 25 mm ở mặt trước cho tầng trên** (đã đưa vào mô hình 3D, khối 34). |
-| Mạch quạt trên bo C | **Không đủ cho 4–6 quạt**: MOSFET 3 A và cầu chì chung 5 A, trong khi các quạt ăn tổng ~5 A. Cách dùng được ngay mà không sửa bo C: quạt 4 dây lấy điện thẳng từ nguồn phụ, bo C chỉ điều tốc (mục 4). |
-| Nguồn phụ 24 V | 150 W là thiếu: quạt ~125 W + cuộn contactor ~25 W + bo C và driver ~40 W ≈ 190 W. Đề xuất nguồn **240 W**. |
-| Cách điện | Các khoảng cách trên PCB đủ cho điện áp tới đất ≤ 630 V. Nếu một cực bus có thể nằm ở 1100 V so với đất lâu dài thì khe 14 mm giữa cao áp và hạ áp **không đủ** cho cách điện tăng cường. Việc này phụ thuộc quyết định về vị trí cách ly với pack, hiện chưa chốt (mục 6). |
+| Tản nhiệt | Đế **380 × 170** × 15 (dài 170 mm theo chiều gió — anh Hoài duyệt 13/12), 85 cánh 1,5 mm, khe 3 mm, cao 90 mm: mô hình cho **0,025 K/W** (đế 140 mm: 0,027). Phải là cánh ghép hoặc cánh xẻ. |
+| Nhiệt độ ở trường hợp xấu nhất (50 kW, lưới 342 V, môi trường 45 °C) | Đế ~76 °C, mối nối IGBT ~104 °C (giới hạn thiết kế 125 °C); cách ngưỡng giảm công suất 80 °C là 4 °C. Nếu mô hình lạc quan 40 % thì đế ~88 °C, mối nối ~116 °C: máy giảm công suất nhưng chưa tới ngưỡng cắt 90 °C. |
+| Quạt cho tản nhiệt | 3 quạt 120 × 38 cho ~0,19 m³/s tại ~110 Pa. Hỏng 1 quạt: đế 80 °C, mối nối 108 °C — đúng ngưỡng giảm công suất (chưa kể gió chạy ngược qua quạt chết). |
+| Tầng lực (giàn tụ bus, bo driver) | 2 quạt 80 × 25 mm ở mặt trước, như bản trước. |
+| Tầng điều khiển và tầng trên phía sau | **Chưa có gió cưỡng bức.** Nguồn phụ và bo C ~40–50 W trên sàn điều khiển; bo P2 và bo S trên sàn sau. Cần khe thoáng trên nắp hoặc trích gió. |
+| Mạch quạt trên bo C | Quạt 4 dây lấy điện thẳng từ nguồn phụ, bo C chỉ điều tốc (mục 4). |
+| Nguồn phụ 24 V | Đã duyệt 480 W (hồ sơ 15 mục 8). Bớt một quạt 120 mm thì tải giảm khoảng 2 A. |
+| Cách điện | Xem mục 6 và các quyết định khe cách điện ở hồ sơ 15. |
 
 ## 2. File
 
@@ -26,43 +29,43 @@ Bản nháp 13/12/2026. **Tính bằng mô hình giải tích, không phải mô
 
 Nguồn nhiệt (từ tài liệu 05): 3 mô-đun NPC 1057 W ở lưới 400 V, 1266 W ở lưới 342 V; cuộn cảm, tụ và phần còn lại 615–775 W.
 
-**Quét khe cánh** (cánh 1,5 mm, cao 90 mm, 4 quạt 100 %):
+**Quét khe cánh** (đế 380 × 170, cánh 1,5 mm, cao 90 mm, 3 quạt 100 %):
 
 | Khe cánh | Số cánh | Lưu lượng | Vận tốc trong khe | Trở nhiệt đế → gió |
 |---|---|---|---|---|
-| 2,0 mm | 126 | 0,206 m³/s | 7,8 m/s | 0,020 K/W |
-| **3,0 mm** | **98** | **0,246 m³/s** | **8,0 m/s** | **0,023 K/W** |
-| 4,0 mm | 80 | 0,257 m³/s | 7,7 m/s | 0,028 K/W |
-| 6,0 mm | 59 | 0,267 m³/s | 7,2 m/s | 0,037 K/W |
+| 2,0 mm | 109 | 0,162 m³/s | 7,1 m/s | 0,021 K/W |
+| **3,0 mm** | **85** | **0,188 m³/s** | **7,0 m/s** | **0,025 K/W** |
+| 4,0 mm | 69 | 0,203 m³/s | 7,1 m/s | 0,029 K/W |
+| 6,0 mm | 51 | 0,211 m³/s | 6,6 m/s | 0,038 K/W |
 
-Chọn khe 3 mm: gần tối ưu mà còn chỗ cho bụi. Hiệu suất cánh chỉ 0,63 vì cánh cao và mỏng; cánh dày 2 mm sẽ tốt hơn nếu nhà cung cấp làm được.
+Giữ khe 3 mm để còn chỗ cho bụi. Hiệu suất cánh 0,66.
 
-**Độ nhạy** (lưới 342 V, 45 °C, nhiệt độ mối nối IGBT):
+**Độ nhạy** (lưới 342 V, 45 °C):
 
 | Trường hợp | Đế tản nhiệt | Mối nối IGBT |
 |---|---|---|
-| Cơ sở | 74 °C | 102 °C |
-| Quạt yếu hơn giả định 20 % | 76 °C | 104 °C |
-| Không có tấm dẫn gió (40 % gió đi vòng) | 78 °C | 106 °C |
-| Lọc bụi bẩn (tổn thất ngoài tản nhiệt gấp đôi) | 76 °C | 104 °C |
-| Hỏng 1 trong 4 quạt | 76 °C | 104 °C |
+| Cơ sở | 76 °C | 104 °C |
+| Quạt yếu hơn giả định 20 % | 78 °C | 106 °C |
+| Không có tấm dẫn gió (40 % gió đi vòng) | 80 °C | 108 °C |
+| Lọc bụi bẩn (tổn thất ngoài tản nhiệt gấp đôi) | 77 °C | 105 °C |
+| Hỏng 1 trong 3 quạt | 80 °C | 108 °C |
 
-Kết quả ít nhạy với lưu lượng vì ở vận tốc này hệ số truyền nhiệt chỉ tăng theo căn bậc hai của vận tốc. Điều đó cũng có nghĩa: phần lớn thời gian quạt không cần chạy hết tốc độ.
+**Các phương án đã so trước khi chọn** (cùng giả định): đế 140 mm cho 79 / 107 °C; cánh cao 110 mm gần như không lợi; quạt áp cao hơn (0,10 m³/s, 450 Pa) với đế 140 mm cho 77 / 105 °C. Đã chọn đế dài 170 mm. Quạt áp cao hơn vẫn là dự phòng nếu đo thật thấy thiếu.
 
-**Chưa tính được:** phân bố gió không đều giữa ba mô-đun; nhiệt trải trong đế (tôi lấy cố định 0,004 K/W); lớp keo tản nhiệt thực tế; gió chạy ngược qua quạt chết; nhiệt độ cuộn cảm và tụ bus.
+**Chưa tính được:** phân bố gió không đều giữa ba mô-đun; nhiệt trải trong đế (lấy cố định 0,004 K/W); lớp keo tản nhiệt thực tế; gió chạy ngược qua quạt chết; nhiệt độ cuộn cảm (nay 2 cuộn nối tiếp 1 cuộn theo chiều gió) và tụ bus.
 
 ## 4. Quạt và mạch điều khiển quạt
 
 **Phần cứng đề xuất (không phải sửa bo C):**
 
-- Dùng **quạt 4 dây** (nguồn, mát, điều tốc PWM, báo tốc độ): 4 quạt 120 × 38 mm cho tản nhiệt, 2 quạt 80 × 25 mm cho tầng trên.
+- Dùng **quạt 4 dây** (nguồn, mát, điều tốc PWM, báo tốc độ): 3 quạt 120 × 38 mm cho tản nhiệt, 2 quạt 80 × 25 mm cho tầng trên.
 - Quạt lấy 24 V **thẳng từ nguồn phụ qua cầu chì riêng 8 A**, không qua bo C. Chân J8.1 để trống.
-- Chân J8.2 (cực máng của MOSFET Q19) nối vào dây điều tốc của cả 6 quạt. MOSFET dẫn = dây bị kéo xuống = quạt chậm; MOSFET tắt hoặc đứt dây = quạt chạy 100 %. Như vậy **bo C chết thì quạt tự chạy hết tốc**.
-- Chân J8.3 nhận xung báo tốc độ của quạt số 1. Năm quạt còn lại không được giám sát trực tiếp.
+- Chân J8.2 (cực máng của MOSFET Q19) nối vào dây điều tốc của cả 5 quạt. MOSFET dẫn = dây bị kéo xuống = quạt chậm; MOSFET tắt hoặc đứt dây = quạt chạy 100 %. Như vậy **bo C chết thì quạt tự chạy hết tốc**.
+- Chân J8.3 nhận xung báo tốc độ của quạt số 1. Bốn quạt còn lại không được giám sát trực tiếp.
 
 **Hệ quả cho firmware** (do phiên firmware quyết, tôi không sửa `5-firmware`): mức PWM bị đảo so với cách hiểu thông thường — tốc độ quạt = 1 − (độ rộng xung của Q19). Tần số 25 kHz đang dùng là đúng cho quạt 4 dây.
 
-**Cần sửa ở bản bo C sau:** thêm đầu vào báo tốc độ cho từng quạt (ít nhất 4), và bỏ đường +24 V quạt khỏi cầu chì chung F6.
+**Cần sửa ở bản bo C sau:** thêm đầu vào báo tốc độ cho từng quạt (ít nhất 3), và bỏ đường +24 V quạt khỏi cầu chì chung F6.
 
 **Luật điều khiển đề xuất** (T = nhiệt độ cao nhất trong 3 NTC trên đế tản nhiệt):
 
@@ -78,7 +81,7 @@ Kết quả ít nhạy với lưu lượng vì ở vận tốc này hệ số tr
 
 Thêm: trễ 3 K khi giảm tốc; tốc độ đổi không quá 10 %/s để tránh tiếng rú.
 
-Theo mô hình, ở môi trường 30 °C quạt chỉ cần ~50 % để mang đủ tải, lúc đó 4 quạt ăn ~14 W thay vì ~112 W.
+Theo mô hình, ở môi trường 30 °C quạt chỉ cần ~50 % để mang đủ tải, lúc đó 3 quạt ăn ~10 W thay vì ~84 W.
 
 **Bảo vệ nhiệt:**
 
@@ -87,20 +90,20 @@ Theo mô hình, ở môi trường 30 °C quạt chỉ cần ~50 % để mang đ
 | Đế tản nhiệt nóng | 80 °C (giá trị firmware đang dùng) | Giảm dần công suất về 50 % |
 | Đế tản nhiệt quá nóng | 90 °C trong 2 s | Cắt. Ở 90 °C mối nối ~118 °C |
 | Quạt số 1 chậm | Dưới 60 % tốc độ mong đợi trong 5 s, khi lệnh ≥ 40 % | Cảnh báo, ép 100 %, giảm công suất còn 70 % |
-| Lệch nhiệt giữa 3 NTC | Hơn 12 K trong 30 s | Cảnh báo "gió không đều" — cách gián tiếp để bắt quạt 2–4 hỏng |
+| Lệch nhiệt giữa 3 NTC | Hơn 12 K trong 30 s | Cảnh báo "gió không đều" — cách gián tiếp để bắt quạt 2–3 hỏng |
 | NTC hở hoặc chập | — | Quạt 100 %, báo lỗi |
 
-Ngưỡng 80/90 °C đang đặt là an toàn. Mô hình dự báo đế ~74 °C ở trường hợp xấu nhất nên còn cách ngưỡng giảm công suất 6 K; nếu đo thật thấy đế nóng hơn thì máy sẽ tự giảm công suất ở góc xấu nhất chứ không hỏng. Chỉ nên nới ngưỡng sau khi đo.
+Ngưỡng 80/90 °C đang đặt là an toàn. Mô hình dự báo đế ~76 °C ở trường hợp xấu nhất, cách ngưỡng giảm công suất 4 K. Hỏng một quạt hoặc thiếu tấm dẫn gió thì chạm ngưỡng 80 °C: máy tự giảm công suất chứ không hỏng. Chỉ nên nới ngưỡng sau khi đo.
 
 ## 5. Bố trí linh kiện nhìn từ phía làm mát
 
 | Vùng | Nhận xét |
 |---|---|
-| Khoang gió dưới | Hợp lý: quạt → tản nhiệt (bán dẫn nhận gió mát nhất) → ba cuộn 300 µH → cửa thoát. **Bắt buộc có tấm dẫn gió** bịt khe giữa tản nhiệt và vách, nếu không ~40 % gió đi vòng. Cuộn cảm nhận gió ~50 °C: dùng cách điện cấp H. |
-| Tầng trên (bo P1, tụ bus, bo driver) | **Chưa đạt.** ~200–250 W không có gió. Đề xuất 2 quạt 80 mm ở mặt trước thổi dọc mặt trên bo P1 ra cửa thoát phía sau; cần ~0,02 m³/s để giữ gió nóng thêm dưới 10 K. Tụ điện phân mất nửa tuổi thọ mỗi 10 K. |
-| Khoang điều khiển | Bo C + nguồn phụ ~40–50 W, chưa có lỗ thông gió. Cần khe thoáng trên nắp hoặc lấy một phần gió tầng trên. Nếu nguồn phụ có quạt riêng thì phải có lối gió vào/ra cho nó. |
-| Khoang sau | **Đã xử lý 13/12:** ba cuộn 50 µH đã bỏ (điện cảm rò biến áp thay thế), bo P2 không còn nằm trên nguồn nhiệt. Điện trở dập 3 × ~12 W bắt đáy vỏ: ổn. Điện trở xả và nạp chỉ làm việc vài giây. |
-| Bo S | Tỏa ~3 W, đứng trên vách phía khoang lực: ổn. |
+| Tầng gió | Quạt → tản nhiệt → 2 cuộn 300 µH → cuộn thứ ba → cửa thoát. **Bắt buộc có tấm dẫn gió** bịt khe 26 mm hai bên tản nhiệt (bên trái có 3 cáp pha đi qua). Cuộn thứ ba nhận gió đã qua hai cuộn trước, nóng nhất trong ba cuộn: dùng cách điện cấp H và kiểm khi thử. |
+| Tầng lực (bo P1, tụ bus, bo driver) | 2 quạt 80 mm thổi dọc mặt trên bo P1. Sàn điều khiển nằm ngay trên nên gió bị kẹp trong khe cao khoảng 100 mm, có lợi cho vận tốc; lối thoát về phía sau đi dưới sàn sau. Chưa tính. |
+| Tầng điều khiển | Bo C + nguồn phụ ~40–50 W trong khoang kín phía trên. **Chưa có lối gió.** Cần khe thoáng trên nắp hoặc lỗ trích gió ở mặt trước. |
+| Tầng trên phía sau (bo P2, bo S) | P2 tỏa ít; nằm trên sàn thép, phía dưới là cầu chì và cuộn cảm thứ ba. Sàn thép che bớt nhiệt bốc lên. Chưa tính. |
+| Khoang sau tầng dưới | Điện trở dập 3 × ~12 W bắt đáy vỏ: ổn. Điện trở xả và nạp chỉ làm việc vài giây. Khoang này chật, gió đi qua bị cản nhiều hơn bản trước; hệ số tổn thất trong mô hình chưa chỉnh theo. |
 
 ## 6. Cách điện
 
@@ -145,11 +148,5 @@ Ngưỡng 80/90 °C đang đặt là an toàn. Mô hình dự báo đế ~74 °C
 
 1. Chọn nhà cung cấp tản nhiệt cánh ghép/cánh xẻ và lấy đường cong trở nhiệt thật.
 2. Chọn quạt thật, lấy đường cong áp–lưu lượng, chạy lại `tinh_nhiet.py`.
-3. Đổi nguồn phụ lên 240 W (ảnh hưởng mô hình 3D và danh sách cáp).
-4. Bản bo C sau: thêm đầu vào báo tốc độ cho từng quạt.
-5. Quyết hệ nối đất / vị trí cách ly, rồi mới chốt khe cách điện cao áp–hạ áp.
-6. Xét lại chỗ đặt bo P2 để tránh nhiệt cuộn cảm.
-
-## Cập nhật 13/12/2026 — khung rack 19 inch
-
-Tản nhiệt thu còn 380 × 140 (85 cánh, khe 3 mm), 3 quạt 120 × 38 thay vì 4. Chạy lại `tinh_nhiet.py` (cùng giả định quạt và mô-đun): lưu lượng 0,191 m³/s (trước 0,246), Rth 0,0272 K/W (trước 0,0232); lưới 342 V ở 45 °C: đế 79 °C, Tj IGBT 107 °C (trước 74 / 102). Hỏng một quạt: đế 83 °C, Tj 111 °C. Các con số phía trên tài liệu này là của bản 4 quạt. Chưa tính: khoang điều khiển tầng trên (không có gió cưỡng bức), 2 quạt 80 mm tầng giữa.
+4. Thiết kế lối gió cho tầng điều khiển.
+5. Bản bo C sau: thêm đầu vào báo tốc độ cho từng quạt.

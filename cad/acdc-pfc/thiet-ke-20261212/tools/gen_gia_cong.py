@@ -130,20 +130,23 @@ g = Dwg("GC-05-tam-cach-dien", "Tấm ngăn cách điện dưới giàn tụ bo 
 g.rect(0, 0, b[6], b[7]); g.dimh(0, b[6], 0, -18); g.dimv(0, b[7], 0, -22); g.holes([(10, 10), (b[6] - 10, 10), (10, b[7] - 10), (b[6] - 10, b[7] - 10), (b[6] / 2, 10), (b[6] / 2, b[7] - 10)], 4.5, "6 × Ø4,5 (trụ nhựa)")
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-06 thanh cai
-TC = [("TC1–TC3", 3, 20, 150, 9.0, 9.0, "J1 → F1–F3, 400 VAC"), ("TC4", 1, 20, 400, 6.6, 9.0, "P1 X2 DC+ → cầu chì F5"), ("TC5", 1, 20, 450, 6.6, 9.0, "P1 X2 DC− → cầu chì F6"), ("TC6", 1, 15, 480, 5.5, 9.0, "K3 (cọc M5) → J2 DC+"), ("TC7", 1, 15, 440, 5.5, 9.0, "K4 (cọc M5) → J2 DC−")]
-g = Dwg("GC-06-thanh-cai", "Thanh cái đồng TC1–TC7 (chiều dài trải, CHƯA có vị trí uốn)", "Đồng thanh E-Cu dày 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu", "7", 480, 60 * len(TC) + 10, ["Chiều dài là ƯỚC LƯỢNG — đo lại khi lắp thử với linh kiện thật rồi mới cắt.", "Lỗ đầu thanh theo bu-lông của contactor/cầu chì thật."])
+def _tc(stud_by, fuse_z):          # chieu dai trai uoc luong = quang duong vuong goc tu coc X2 cua P1 toi dau truoc cau chi + 30 mm hai dau
+    sx, sy = d.p1(375, stud_by); f = blk(8)[0]
+    return int(round((abs(sx - (f[3] + f[6] / 2)) + abs(f[4] + 10 - sy) + abs(d.ZB + 8 - fuse_z) + 30) / 10.0)) * 10
+TC = [("TC4", 1, 20, _tc(130, 56), 6.6, 9.0, "P1 X2 DC+ → cầu chì F5 (tầng dưới)"), ("TC5", 1, 20, _tc(175, 126), 6.6, 9.0, "P1 X2 DC− → cầu chì F6 (tầng trên)")]
+g = Dwg("GC-06-thanh-cai", "Thanh cái đồng TC4, TC5 (chiều dài trải, CHƯA có vị trí uốn)", "Đồng thanh E-Cu 20 × 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu", "2", 480, 60 * len(TC) + 10, ["Chiều dài là ƯỚC LƯỢNG từ mô hình khối — đo lại khi lắp thử với linh kiện thật rồi mới cắt, uốn.", "Bản rack 19 inch chỉ còn 2 thanh cái; các đoạn TC1–TC3, TC6, TC7 của bản trước nay dùng cáp (phải xuyên sàn thép sau).", "Hai thanh đi cặp sát nhau, cách nhau bằng tấm cách điện 2 mm, đỡ bằng trụ cách điện ≥ 1,5 kV."])
 for i, (nm, sl, w, L, d1, d2, ghi) in enumerate(TC):
     y = 60 * (len(TC) - 1 - i) + 10; g.rect(0, y, L, w); g.circ(12, y + w / 2, d1); g.circ(L - 12, y + w / 2, d2); g.dimh(0, L, y, -10); g.dimv(y, y + w, L, 16)
     g.text(L + 40 if L < 320 else 30, y + w + 12 if L >= 320 else y + 6, "%s  ×%d  %d×3  Ø%g / Ø%g  —  %s" % (nm, sl, w, d1, d2, ghi), 8)
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-07 tan nhiet
 b = blk(2)[0]
-g = Dwg("GC-07-tan-nhiet", "Tản nhiệt: đế nhôm 380 × 140 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0", "Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6", 1, b[6], b[7] + 140, ["Đặt hàng theo yêu cầu: trở nhiệt ≤ 0,03 K/W ở 0,25 m³/s.", "Lỗ ren bắt mô-đun: theo datasheet mô-đun thật."])
+g = Dwg("GC-07-tan-nhiet", "Tản nhiệt: đế nhôm 380 × 170 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0", "Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6", 1, b[6], b[7] + 140, ["Đặt hàng theo yêu cầu: trở nhiệt ≤ 0,03 K/W ở 0,25 m³/s.", "Lỗ ren bắt mô-đun: theo datasheet mô-đun thật."])
 g.rect(0, 140, b[6], b[7]); g.dimh(0, b[6], 140, -14); g.dimv(140, 140 + b[7], 0, -22); g.text(6, 140 + b[7] - 14, "MẶT ĐẾ (nhìn từ trên)", 9)
 for cx in d.MODX:
     cx = cx + d.X0 - 30
-    x0 = cx - 53.6; g.rect(x0, 140 + (190 - 23.5 - 120), 107.2, 47, "ref"); g.text(x0 + 4, 140 + 50, "mô-đun flow2 107,2×47", 7); g.holes([(cx - 46.5, 140 + 70), (cx + 46.5, 140 + 70)], 4.2)
-g.text(120, 140 + 126, "6 × M5 sâu 10 bắt mô-đun (2 lỗ / mô-đun, cách 93) — đối chiếu bản vẽ hãng trước khi khoan", 8)
+    x0 = cx - 53.6; g.rect(x0, 140 + (190 - 23.5 - b[4]), 107.2, 47, "ref"); g.text(x0 + 4, 140 + 190 - b[4] - 20, "mô-đun flow2 107,2×47", 7); g.holes([(cx - 46.5, 140 + 190 - b[4]), (cx + 46.5, 140 + 190 - b[4])], 4.2)
+g.text(120, 140 + b[7] - 14, "6 × M5 sâu 10 bắt mô-đun (2 lỗ / mô-đun, cách 93) — đối chiếu bản vẽ hãng trước khi khoan", 8)
 for k, x in enumerate((68, 190, 312)): g.circ(x, 140 + 20, 4.2); 
 g.text(80, 140 + 14, "3 × M4 sâu 8: NTC đầu cốt RT1–RT3", 8)
 g.rect(0, 105, b[6], 15); g.text(6, 108, "đế 15", 7)
@@ -168,6 +171,20 @@ g = Dwg("GC-10-tai-rack", "Tai rack 19 inch cao 8U (2 cái, trái/phải đối 
 g.rect(0, 0, 61.3, 355.6); g.line(21.3, 0, 21.3, 355.6); g.dimh(0, 21.3, 0, -18); g.dimh(21.3, 61.3, 0, -18); g.dimv(0, 355.6, 0, -22)
 g.holes([(8.75, 44.45 * u + o) for u in range(8) for o in (6.35, 38.1)], 7.0, "16 × Ø7 (2 lỗ ngoài của mỗi U)")
 g.holes([(45, y) for y in (30, 130, 225.6, 325.6)], 4.5, "4 × Ø4,5 bắt vách bên")
+rows.append(g.save())
+# ---------------------------------------------------------------- GC-12 tam do cau chi DC, GC-13 thanh kep cap pha
+b = blk(43)[0]
+g = Dwg("GC-12-tam-do-cau-chi-DC", "Tấm đỡ cầu chì DC F5 / F6 (2 tấm, xếp 2 tầng)", "Tấm cách điện GPO-3 (UPGM 203) dày 6 mm, CTI ≥ 600", 2, b[6], b[7], ["Tấm dưới trên 4 trụ cách điện M5 cao 20; tấm trên trên 4 trụ M5 cao 64 đặt lên tấm dưới.", "Lỗ bắt đế cầu chì: CHƯA khoan — lấy theo đế cầu chì thật sau khi chọn mã (khối trong mô hình là hộp giữ chỗ).", "Vát mép, không để ba-via; không khoan thêm lỗ trong vùng dưới thân cầu chì."])
+g.rect(0, 0, b[6], b[7]); g.dimh(0, b[6], 0, -18); g.dimv(0, b[7], 0, -22)
+g.holes([(8, 8), (b[6] - 8, 8), (8, b[7] - 8), (b[6] - 8, b[7] - 8)], 5.5, "4 × Ø5,5 trụ M5")
+f = blk(8)[0]; g.rect(f[3] - b[3], f[4] - b[4], f[6], f[7], "ref"); g.text(f[3] - b[3] + 3, f[4] - b[4] + 90, "cầu chì (giữ chỗ)", 7)
+rows.append(g.save())
+b = blk(44)[0]
+g = Dwg("GC-13-kep-cap-pha", "Thanh kẹp 3 cáp pha 35 mm² (2 bộ, mỗi bộ 2 nửa)", "Nhựa POM hoặc GPO-3 dày 12 mm", 4, b[8], 22, ["Mỗi bộ gồm 2 nửa úp vào nhau, 3 rãnh bán nguyệt cho cáp.", "Đường kính rãnh Ø13 là ƯỚC LƯỢNG cho cáp mềm 35 mm² — đo cáp thật trước khi gia công.", "Bắt vào vách trái bằng 2 vít M4 xuyên cả hai nửa; đặt trong khe giữa vách và tản nhiệt."])
+g.rect(0, 0, b[8], 11); g.rect(0, 11, b[8], 11); g.dimh(0, b[8], 0, -18); g.dimv(0, 22, 0, -22)
+for x in (24, 56, 88): g.circ(x, 11, 13)
+g.holes([(8, 11), (b[8] - 8, 11)], 4.5, "2 × Ø4,5 (M4)")
+g.dimh(24, 56, 22, 14); g.dimh(56, 88, 22, 14)
 rows.append(g.save())
 with open(OUT + "/danh-muc-chi-tiet.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["Ma ban ve", "Ten chi tiet", "Vat lieu", "So luong"]); w.writerows(rows)
