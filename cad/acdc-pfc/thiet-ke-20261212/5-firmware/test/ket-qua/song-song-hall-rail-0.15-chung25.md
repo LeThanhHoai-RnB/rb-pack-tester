@@ -18,14 +18,14 @@ Bus chung tu luc Ready: 599 .. 880 V.
 | Mo-dun | Trang thai cuoi | Loi | Canh bao | Dong L1 dinh [A] | Nua bus lon nhat [V] |
 |---|---|---|---|---|---|
 | 1 | FAULT | BUS_UV | 0x200 | 124 | 440 |
-| 2 | FAULT | DC_OC | 0x208 | 130 | 440 |
-| 3 | FAULT | BUS_UV | 0x200 | 125 | 440 |
-| 4 | FAULT | BUS_UV | 0x200 | 127 | 441 |
+| 2 | FAULT | DC_OC | 0x208 | 131 | 440 |
+| 3 | FAULT | BUS_UV | 0x200 | 124 | 442 |
+| 4 | FAULT | BUS_UV | 0x200 | 128 | 441 |
 
 - mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 4 mo-dun Ready, bus chung 880 V; t = 6680 ms: khoa xung, bus 603 V
 - mo-dun 2: t = 5801 ms: bat xung, bus 566 V; t = 6651 ms: khoa xung, bus 862 V
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 603 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 603 V
 
-Thoi gian chay: 136 s.
+Thoi gian chay: 134 s.
 

@@ -7,9 +7,9 @@ Cam bien Hall DC cua mo-dun 2 hong kieu `none` tu t = 9.00 s ke tu luc Ready. Ff
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.1 | 44.3 / 56.9 / 48.8 / 50.6 | 6.8 | 64.9 / 83.8 / 71.6 / 74.3 | 0.36 / 0.31 / 0.36 / 0.33 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
-| tra luoi 200 kW | 899.3 | -56.2 / -42.3 / -51.8 / -49.2 | 7.6 | 79.7 / 60.2 / 73.6 / 70.0 | 0.33 / 0.51 / 0.37 / 0.47 | 0.9998 / 0.9997 / 0.9998 / 0.9998 |
-| chinh luu 50 kW | 874.8 | 6.1 / 20.3 / 10.5 / 13.2 | 7.8 | 8.9 / 29.6 / 15.3 / 19.2 | 3.08 / 0.81 / 2.41 / 1.59 | 0.9868 / 0.9987 / 0.9952 / 0.9969 |
+| chinh luu 200 kW | 860.1 | 44.2 / 57.2 / 48.7 / 50.5 | 7.1 | 64.7 / 84.2 / 71.5 / 74.1 | 0.38 / 0.32 / 0.37 / 0.35 | 0.9997 / 0.9998 / 0.9997 / 0.9997 |
+| tra luoi 200 kW | 899.3 | -56.2 / -42.2 / -51.9 / -49.2 | 7.7 | 79.7 / 60.2 / 73.6 / 70.0 | 0.34 / 0.52 / 0.38 / 0.47 | 0.9998 / 0.9997 / 0.9998 / 0.9998 |
+| chinh luu 50 kW | 874.8 | 6.0 / 20.3 / 10.5 / 13.2 | 7.8 | 8.9 / 29.6 / 15.3 / 19.2 | 3.12 / 0.80 / 2.19 / 1.65 | 0.9860 / 0.9987 / 0.9952 / 0.9968 |
 
 Bus chung tu luc Ready: 848 .. 899 V.
 
@@ -18,12 +18,12 @@ Bus chung tu luc Ready: 848 .. 899 V.
 | 1 | RUN | khong | 0x200 | 125 | 451 |
 | 2 | RUN | khong | 0x200 | 129 | 451 |
 | 3 | RUN | khong | 0x200 | 119 | 451 |
-| 4 | RUN | khong | 0x200 | 123 | 451 |
+| 4 | RUN | khong | 0x200 | 122 | 451 |
 
 - mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 4 mo-dun Ready, bus chung 880 V
 - mo-dun 2: t = 5801 ms: bat xung, bus 566 V
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V
 
-Thoi gian chay: 140 s.
+Thoi gian chay: 181 s.
 

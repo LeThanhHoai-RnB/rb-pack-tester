@@ -15,9 +15,9 @@ from plant import Plant
 # ---- thang do ADC (12 bit, 3.3 V), tu schematic bo S + bo C ----
 LSB = 3.3 / 4096
 K_I = LSB / (10.0 / 2000.0 * 0.5)                      # Hall 1:2000, 10 Ohm, tang 0.5 (y dinh thiet ke) -> A / buoc
-K_VG = LSB / (1.5 * 4.02e3 / 2004.02e3)                # V / buoc
-K_VH = LSB / (1.5 * 6.2e3 / 2006.2e3)
-K_VO = LSB / (1.5 * 3.3e3 / 2003.3e3)
+K_VG = LSB / (1.5 * 4.02e3 / 2014.02e3)                # V / buoc; 5 x 402k tu 13/12/2026
+K_VH = LSB / (1.5 * 6.2e3 / 2016.2e3)
+K_VO = LSB / (1.5 * 3.3e3 / 2013.3e3)
 OFS = 2048.0
 
 ST = {v: k for k, v in gen_dbc.STATES.items()}          # ten -> so
@@ -168,7 +168,9 @@ class Bench:
     def _bus_model(self):
         """Nap / xa bus va cong DC theo trang thai contactor, buoc 1 ms."""
         dt = 1e-3; vpk = self.vpk()
-        k1 = self.aux[1]; k2 = bool(self.dout & DO_K2) and not self.fail["k2"]
+        k2c = bool(self.dout & DO_K2) and not self.fail["k2"]
+        self._k2_t = (getattr(self, "_k2_t", 0) + 1) if k2c else 0
+        k1 = self.aux[1]; k2 = k2c and self._k2_t > getattr(self, "k2_close_ms", 0)     # k2_close_ms: thoi gian dong cua contactor K2
         if self.fail["bus_short"]: self.v = min(self.v, 5.0)
         elif self.pwm and k1 and not self.fail["no_boost"]:
             self.v += (self.fw.get("ctrl.vref") - self.v) * (dt / 0.003)       # bo dieu khien giu bus bam gia tri dat
@@ -178,7 +180,7 @@ class Bench:
             tgt = self.pre_ac_factor * vpk
             if self.v < tgt: self.v += (tgt - self.v) * (dt / 0.13)             # ngspice: 547 V sau 0.5 s
         if (self.dout & DO_K6) and not self.fail["k6_stuck"]:                  # K6 thuong mo: hut = xa
-            self.v -= self.v * (dt / 1.5)                                       # 1 kOhm x 1500 uF
+            self.v -= self.v * (dt / 1.125)                                     # 750 Ohm x 1500 uF
         self.v -= self.v * (dt / 150.0)
         if self.v_force is not None: self.v = self.v_force
         k3 = self.aux[3]; k4 = self.aux[4]; k5 = bool(self.dout & DO_K5) and not self.fail["k5"]

@@ -79,6 +79,8 @@ PARAMS = [
     (0x0405, "can_timeout_ms", "u", 200, 5000, "ms", "Mat lenh Cmd qua thoi gian nay -> loi"),
     (0x0406, "dc_precharge_en", "u", 0, 1, "", "1 = nap mem phia DC qua K5"),
     (0x0407, "restart_lock_ms", "u", 5000, 600000, "ms", "Thoi gian cho giua hai lan khoi dong"),
+    (0x0408, "discharge_try_max", "u", 1, 10, "lan", "So lan thu xa lien tiep khi bus khong tut, het thi khoa du co xoa loi"),
+    (0x0409, "discharge_cool_ms", "u", 60000, 3600000, "ms", "Thoi gian nguoi cua dien tro xa: sau lan thu hong cuoi bang nay thi cho thu lai"),
 ] + [(0x1000 + i, "cal[%d]" % i, "f", 0.9, 1.1, "", "Hieu chuan kenh %s (1.0 = danh nghia)" % nm) for i, nm in enumerate(
     ["dong pha A", "dong pha B", "dong pha C", "ap luoi A", "ap luoi B", "ap luoi C", "ap nua bus tren", "ap nua bus duoi", "dong DC", "ap cong DC"])]
 

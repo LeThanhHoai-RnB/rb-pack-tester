@@ -5,8 +5,8 @@ Bien ap: phan ro CHUNG 0 uH + 0 mOhm (so cap + luoi, mang dong ca 4 mo-dun); pha
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| 150 kW, 4 mo-dun | 865.3 | 31.6 / 44.5 / 36.2 / 38.0 | 6.9 | 46.2 / 65.2 / 52.9 / 55.5 | 0.55 / 0.32 / 0.34 / 0.38 | 0.9994 / 0.9997 / 0.9996 / 0.9996 |
-| 150 kW, con 3 mo-dun | 860.6 | 43.7 / 56.5 / - / 50.1 | 6.4 | 64.0 / 83.2 / - / 73.6 | 0.40 / 0.31 / - / 0.39 | 0.9997 / 0.9998 / - / 0.9998 |
+| 150 kW, 4 mo-dun | 865.3 | 31.6 / 44.4 / 36.2 / 38.0 | 6.9 | 46.1 / 65.1 / 52.9 / 55.7 | 0.53 / 0.35 / 0.37 / 0.36 | 0.9994 / 0.9997 / 0.9995 / 0.9996 |
+| 150 kW, con 3 mo-dun | 860.6 | 43.7 / 56.6 / - / 50.1 | 6.5 | 64.0 / 83.3 / - / 73.6 | 0.38 / 0.32 / - / 0.38 | 0.9997 / 0.9998 / - / 0.9998 |
 
 Bus chung tu luc Ready: 850 .. 880 V.
 
@@ -22,5 +22,5 @@ Bus chung tu luc Ready: 850 .. 880 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6671 ms: MO PHONG: EPO mo-dun nay (mat 1 mo-dun khi dang mang tai); t = 6672 ms: khoa xung, bus 867 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V
 
-Thoi gian chay: 133 s.
+Thoi gian chay: 85 s.
 

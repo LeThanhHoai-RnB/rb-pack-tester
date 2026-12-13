@@ -7,7 +7,7 @@ Cam bien Hall DC cua mo-dun 2 hong kieu `rail` tu t = 0.15 s ke tu luc Ready. Ff
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 744.8 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 200 kW | 744.9 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 | tra luoi 200 kW | 599.0 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 | chinh luu 50 kW | 599.0 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
@@ -17,13 +17,13 @@ Bus chung tu luc Ready: 599 .. 880 V.
 |---|---|---|---|---|---|
 | 1 | FAULT | BUS_UV | 0x208 | 141 | 440 |
 | 2 | FAULT | DC_OC | 0x208 | 140 | 440 |
-| 3 | FAULT | BUS_UV | 0x208 | 141 | 440 |
-| 4 | FAULT | BUS_UV | 0x208 | 141 | 441 |
+| 3 | FAULT | BUS_UV | 0x208 | 142 | 442 |
+| 4 | FAULT | BUS_UV | 0x208 | 140 | 441 |
 
 - mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 4 mo-dun Ready, bus chung 880 V; t = 6680 ms: khoa xung, bus 602 V
 - mo-dun 2: t = 5801 ms: bat xung, bus 566 V; t = 6651 ms: khoa xung, bus 862 V
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 602 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 602 V
 
-Thoi gian chay: 127 s.
+Thoi gian chay: 131 s.
 

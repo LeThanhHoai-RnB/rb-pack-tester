@@ -103,6 +103,8 @@ typedef struct {
     uint32_t dis_ms;            /* ms trong cua so kiem xa hien tai */
     float    dis_v0;            /* ap bus dau cua so */
     uint32_t dis_hold;          /* 1 = da ngat dien tro xa vi bus dang bi nuoi (giu toi khi xoa loi) */
+    uint32_t dis_fail_n;        /* so lan thu xa lien tiep ma bus khong tut; >= discharge_try_max: xoa loi khong mo lai dis_hold */
+    uint32_t dis_cool_ms;       /* ms ke tu lan thu hong cuoi cung */
 } afe_seq_t;
 
 /* ---- CAN ---- */

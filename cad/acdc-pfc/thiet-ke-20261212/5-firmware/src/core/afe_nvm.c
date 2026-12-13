@@ -64,6 +64,8 @@ static const afe_par_desc_t tab[] = {
     PU(0x0405u, can_timeout_ms, 200.0f, 5000.0f),
     PU(0x0406u, dc_precharge_en, 0.0f, 1.0f),
     PU(0x0407u, restart_lock_ms, 5000.0f, 600000.0f),
+    PU(0x0408u, discharge_try_max, 1.0f, 10.0f),            /* khong cho 0 (= khong gioi han) qua CAN */
+    PU(0x0409u, discharge_cool_ms, 60000.0f, 3600000.0f),
     /* ---- hieu chuan: he so nhan tung kenh ADC nhanh (1.0 = danh nghia) ---- */
     PCAL(AFE_ADC_IA), PCAL(AFE_ADC_IB), PCAL(AFE_ADC_IC), PCAL(AFE_ADC_VGA), PCAL(AFE_ADC_VGB), PCAL(AFE_ADC_VGC),
     PCAL(AFE_ADC_VDCP), PCAL(AFE_ADC_VDCN), PCAL(AFE_ADC_IDC), PCAL(AFE_ADC_VOUT),

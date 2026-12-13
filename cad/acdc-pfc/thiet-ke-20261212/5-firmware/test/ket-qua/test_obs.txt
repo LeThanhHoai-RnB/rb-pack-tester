@@ -1,5 +1,5 @@
-  DAT        uoc luong: do chinh xac xac lap                xac lap: +50.0 kW -> lech +195 W; -50.0 kW -> lech +155 W; +12.5 kW -> lech +1 W (gioi han 2500 W)
-  DAT        khong bao nham khi tai nhay tuc thi            nhay 0 -> +50 -> -50 kW tuc thi: khong bao; lech lon nhat Hall - uoc luong 1626 W (nguong 10000 W, phai keo dai 3 ms)
+  DAT        uoc luong: do chinh xac xac lap                xac lap: +50.0 kW -> lech +194 W; -50.0 kW -> lech +157 W; +12.5 kW -> lech +2 W (gioi han 2500 W)
+  DAT        khong bao nham khi tai nhay tuc thi            nhay 0 -> +50 -> -50 kW tuc thi: khong bao; lech lon nhat Hall - uoc luong 1500 W (nguong 10000 W, phai keo dai 3 ms)
   DAT        khong bao nham: luoi thap, meo, nhieu ADC      luoi 360 V qua bien ap 6 %, meo bac 5 / 7, nhieu ADC 2 LSB, nhay +50 -> -50 kW: khong bao
   DAT        Hall doc 0 A                                   Hall doc 0 A tu dau: phat hien 3.3 ms sau khi co tai 50 kW, FF_LOST len, dao tai sau do bus 807 .. 945 V, van RUN
   DAT        Hall ket gia tri cuoi                          Hall ket o +50 kW tu 0.10 s, tai dao 10 MW/s tu 0.15 s: phat hien sau 4.8 ms, bus 855 .. 923 V, van RUN
@@ -8,4 +8,4 @@
   DAT        Hall doc cao: bao ve qua dong DC van dung Hall Hall doc 180 % (bao 102 A): hall_bad len sau 5.2 ms, dieu khien dung uoc luong, bao ve VAN cat DC_OC theo Hall tho; bus toi 885 V
   DAT        chot toi khi tat xung                          Hall tot lai khi dang chay: hall_bad va FF_LOST van giu (chi xoa khi tat xung)
   DAT        ngoai yeu cau: Hall ket + tai dao TUC THI 100 kW GHI NHAN, khong xet dat: obs_chk_n 96 (3 ms): FAULT BUS_OV, bus toi 951 V; obs_chk_n 32 (1 ms): FAULT BUS_OV, bus toi 950 V
-== test_obs: 10 / 10 dat (101.3 s)
+== test_obs: 10 / 10 dat (105.6 s)

@@ -1,9 +1,9 @@
-  DAT        QSet o ung dung giu bus                        ung dung giu bus: PSet bi bo qua, QSet +30 kvar -> iq dat -61.2 A (ly thuyet -61.2 A)
+  DAT        QSet o ung dung giu bus                        ung dung giu bus: PSet bi bo qua, QSet +30 kvar -> iq dat -61.3 A (ly thuyet -61.2 A)
   DAT        PSet o ung dung P/Q                            PSet +50 kW -> id dat -102.1 A (ly thuyet -102.1 A), 90 % sau 123 ms; -50 kW -> +102.1 A
-  DAT        gioi han cua tram van co hieu luc              PLimRegen 20 kW kep lenh xa 50 kW ve 47.0 A; Mode = chi chinh luu -> 0 A
+  DAT        gioi han cua tram van co hieu luc              PLimRegen 20 kW kep lenh xa 50 kW ve 46.9 A; Mode = chi chinh luu -> 0 A
   DAT        mat ban tin PQCmd                              mat PQCmd > 500 ms: P, Q ve 0 theo doc + canh bao PQ_CMD_LOST, van RUN; co lenh lai thi chay tiep
   DAT        kep lenh ngoai dai                             PSet 80 kW, QSet 45 kvar -> kep 50 kW / 30 kvar + canh bao CMD_RANGE
   DAT        cua so ap bus                                  lenh sac 50 kW: bus 920 V -> bop con 25 kW, 936 V -> dao thanh -25 kW; lenh xa: bus 824 V -> dao thanh +25 kW
   DAT        chia gioi han dong giua P va Q                 luoi 342 V, 50 kW + 30 kvar can 139 A > 135 A: uu tien P -> id -119 / iq -63 A; uu tien Q -> id -114 / iq -72 A
-  DAT        dung may khi dang mang tai                     lenh dung khi dang sac 50 kW: lenh P ve 0, khoa xung, ve STANDBY sau 4088 ms, khong loi
-== test_pq: 8 / 8 dat (1.8 s)
+  DAT        dung may khi dang mang tai                     lenh dung khi dang sac 50 kW: lenh P ve 0, khoa xung, ve STANDBY sau 3099 ms, khong loi
+== test_pq: 8 / 8 dat (1.7 s)

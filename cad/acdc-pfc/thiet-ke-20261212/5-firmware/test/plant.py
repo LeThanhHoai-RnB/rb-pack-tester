@@ -5,14 +5,14 @@ Khong sua file goc; test_plant_copy.py kiem ban sao nay cho ket qua trung voi si
 Them so voi ban goc (chi kich hoat khi duoc yeu cau):
   - che do tach dao: tai RLC song song tai diem dau noi + may cat luoi (kiem chong tach dao)
   - nhanh nap mem DC: tu ngoai C_ext noi qua 220 Ohm (K5) hoac truc tiep (K3)
-  - bo so sanh bao ve cung (qua dong +-190 A, qua ap 488 V/nua bus) de mo phong chot cung
+  - bo so sanh bao ve cung (qua dong +-190 A, qua ap 488.3 V/nua bus) de mo phong chot cung
 Buoc tinh: 1/128 chu ky song mang (0.49 us); half() tien 64 buoc = 1 chu ky dieu khien 32 kHz."""
 import math
 import numpy as np
 
 P0 = dict(Vll=400.0, f=50.0, Lg=50e-6, Rg=5e-3, L1=300e-6, R1=8e-3, L2=50e-6, R2=3e-3, Cf=20e-6, Rd=0.5,
           C1=3000e-6, C2=3000e-6, Rb=50e3, fsw=16000.0, tdead=1.5e-6, h5=0.0, h7=0.0, unb=0.0,
-          hw_oc=190.0, hw_ov=488.0,
+          hw_oc=190.0, hw_ov=488.3,
           isl_R=0.0, isl_L=0.0, isl_C=0.0,          # tai RLC (moi pha, dau sao) cho che do tach dao; isl_R = 0 -> tat
           C_ext=0.0, R_pre=220.0)                    # tu ngoai phia cong DC
 

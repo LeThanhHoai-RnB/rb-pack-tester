@@ -7,9 +7,9 @@ Tham so ghi de: par.ff_load = 0
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.4 | 44.3 / 56.7 / 48.8 / 50.7 | 6.6 | 65.6 / 84.4 / 72.5 / 75.3 | 0.31 / 0.34 / 0.31 / 0.32 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
-| tra luoi 200 kW | 962.4 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
-| chinh luu 50 kW | 962.4 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 200 kW | 860.4 | 44.2 / 56.8 / 48.8 / 50.6 | 6.6 | 65.6 / 84.5 / 72.5 / 75.3 | 0.31 / 0.36 / 0.33 / 0.32 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
+| tra luoi 200 kW | 962.1 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 50 kW | 962.1 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
 Bus chung tu luc Ready: 812 .. 962 V.
 
@@ -20,10 +20,10 @@ Bus chung tu luc Ready: 812 .. 962 V.
 | 3 | FAULT | BUS_OV | 0x10208 | 114 | 475 |
 | 4 | FAULT | BUS_OV | 0x10208 | 119 | 476 |
 
-- mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 4 mo-dun Ready, bus chung 879 V; t = 6737 ms: khoa xung, bus 945 V
+- mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 4 mo-dun Ready, bus chung 880 V; t = 6737 ms: khoa xung, bus 945 V
 - mo-dun 2: t = 5801 ms: bat xung, bus 566 V; t = 6737 ms: khoa xung, bus 957 V
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6737 ms: khoa xung, bus 947 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6737 ms: khoa xung, bus 950 V
 
-Thoi gian chay: 133 s.
+Thoi gian chay: 130 s.
 

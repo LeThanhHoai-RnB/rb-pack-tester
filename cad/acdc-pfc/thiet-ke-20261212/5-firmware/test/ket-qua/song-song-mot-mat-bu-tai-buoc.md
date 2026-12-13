@@ -5,11 +5,11 @@ Bien ap: phan ro CHUNG 0 uH + 0 mOhm (so cap + luoi, mang dong ca 4 mo-dun); pha
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.3 | 44.4 / 56.4 / 48.9 / 50.7 | 6.3 | 65.1 / 83.0 / 71.9 / 74.5 | 0.39 / 0.35 / 0.35 / 0.35 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
-| tra luoi 200 kW | 969.6 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
-| chinh luu 50 kW | 969.6 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 200 kW | 860.3 | 44.3 / 56.4 / 48.9 / 50.8 | 6.3 | 65.0 / 83.1 / 71.8 / 74.6 | 0.40 / 0.35 / 0.35 / 0.35 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
+| tra luoi 200 kW | 969.8 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 50 kW | 969.8 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
-Bus chung tu luc Ready: 833 .. 970 V.
+Bus chung tu luc Ready: 832 .. 970 V.
 
 | Mo-dun | Trang thai cuoi | Loi | Canh bao | Dong L1 dinh [A] | Nua bus lon nhat [V] |
 |---|---|---|---|---|---|
@@ -23,5 +23,5 @@ Bus chung tu luc Ready: 833 .. 970 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6704 ms: khoa xung, bus 943 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6704 ms: khoa xung, bus 945 V
 
-Thoi gian chay: 118 s.
+Thoi gian chay: 117 s.
 

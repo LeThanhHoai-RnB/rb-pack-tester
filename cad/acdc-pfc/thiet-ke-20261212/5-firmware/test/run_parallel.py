@@ -182,6 +182,12 @@ SCEN = {
     "tu-lech-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(1.2, 0.8, 1.2, 0.8), p_slew=4e6, set={"par.ff_load": 0.0})),
     "tu-m20-mot-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=4e6, set_one=(1, {"par.ff_load": 0.0}))),
     "tu-m20-mot-mat-bu-tai-doc-10": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=40e6, set_one=(1, {"par.ff_load": 0.0}))),
+    # hai nua bus lech nhau: 'nua' = ca 4 mo-dun C1 -20 %, C2 +20 %; 'nua-xen' = mo-dun 1, 3 nua tren nho, mo-dun 2, 4 nua duoi nho
+    "tu-nua-buoc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), ckc2=(1.2, 1.2, 1.2, 1.2), hall=(2, "none", 9.0))),
+    "tu-nua-doc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), ckc2=(1.2, 1.2, 1.2, 1.2), p_slew=40e6, hall=(2, "none", 9.0))),
+    "tu-nua-xen-buoc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 1.2, 0.8, 1.2), ckc2=(1.2, 0.8, 1.2, 0.8), hall=(2, "none", 9.0))),
+    "tu-nua-freeze": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), ckc2=(1.2, 1.2, 1.2, 1.2), p_slew=40e6, hall=(2, "freeze", 0.15))),
+    "tu-nua-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), ckc2=(1.2, 1.2, 1.2, 1.2), p_slew=4e6, set={"par.ff_load": 0.0})),
     "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
     "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }
@@ -211,8 +217,9 @@ def run_scen(name, verbose=True):
         lc, rc = x[0] * 1e-6, x[1] * 1e-3; pk["Lg"] = x[2] * 1e-6; pk["Rg"] = x[3] * 1e-3
     xf = (lc, rc, pk["Lg"], pk["Rg"])
     ckc = opt.get("ckc", (1.0,) * N)                 # he so tu bus THAT cua tung mo-dun so voi danh dinh (firmware van tin c_bus = 1500 uF)
-    mods = [Mod(i + 1, dict(pk, C1=3000e-6 * ckc[i], C2=3000e-6 * ckc[i]), gv[i]) for i in range(N)]
-    for i, m in enumerate(mods): m.g_link = 1.0 / (R_LINK + TC / (C_MOD * ckc[i]))
+    ckc2 = opt.get("ckc2", ckc)                      # he so rieng cho nua duoi (C2); mac dinh = nua tren -> hai nua bang nhau
+    mods = [Mod(i + 1, dict(pk, C1=3000e-6 * ckc[i], C2=3000e-6 * ckc2[i]), gv[i]) for i in range(N)]
+    for i, m in enumerate(mods): m.g_link = 1.0 / (R_LINK + TC / (C_MOD * 2.0 * ckc[i] * ckc2[i] / (ckc[i] + ckc2[i])))
     for m in mods:
         if m.boot() is None: return dict(name=name, err="mo-dun %d khong ra khoi INIT: %s" % (m.idx, m.fw.fault_names()))
     for m in mods:                                   # sau boot(): Bench khoi tao lai firmware trong __init__

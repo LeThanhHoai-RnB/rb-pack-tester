@@ -5,15 +5,15 @@ Bien ap: phan ro CHUNG 130 uH + 10 mOhm (so cap + luoi, mang dong ca 4 mo-dun); 
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.3 | 44.4 / 56.3 / 49.0 / 50.8 | 6.2 | 65.9 / 83.8 / 72.7 / 75.4 | 0.30 / 0.38 / 0.31 / 0.33 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
-| tra luoi 200 kW | 966.2 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
-| chinh luu 50 kW | 966.2 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 200 kW | 860.3 | 44.4 / 56.3 / 48.9 / 50.8 | 6.2 | 65.8 / 83.9 / 72.7 / 75.5 | 0.34 / 0.37 / 0.32 / 0.33 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
+| tra luoi 200 kW | 966.0 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 50 kW | 966.0 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
 Bus chung tu luc Ready: 840 .. 966 V.
 
 | Mo-dun | Trang thai cuoi | Loi | Canh bao | Dong L1 dinh [A] | Nua bus lon nhat [V] |
 |---|---|---|---|---|---|
-| 1 | FAULT | BUS_OV | 0x208 | 133 | 474 |
+| 1 | FAULT | BUS_OV | 0x208 | 134 | 474 |
 | 2 | FAULT | BUS_OV | 0x10208 | 121 | 481 |
 | 3 | FAULT | BUS_OV | 0x208 | 132 | 475 |
 | 4 | FAULT | BUS_OV | 0x208 | 133 | 476 |
@@ -23,5 +23,5 @@ Bus chung tu luc Ready: 840 .. 966 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6716 ms: khoa xung, bus 947 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6716 ms: khoa xung, bus 947 V
 
-Thoi gian chay: 131 s.
+Thoi gian chay: 128 s.
 

@@ -68,6 +68,16 @@ def main():
         expect_fault(S, b, "SS_AC")
         return "K2 khong dong: loi sau %d ms tu lenh chay" % (b.trace[-1][0] - t_of(b, "PRECHG_AC"))
 
+    def k2_slow():
+        out = []
+        for ms in (30, 100, 150):
+            b = Bench(); b.boot(); b.k2_close_ms = ms; b.start()
+            S.check(b.state() == "RUN", "K2 dong %d ms: %s %s" % (ms, b.state(), b.fw.fault_names()))
+            out.append("%d ms -> RUN" % ms)
+        b = Bench(); b.boot(); b.k2_close_ms = 100; b.fw.set("par.ss_ac_dead_ms", 100); b.start()
+        S.check("SS_AC" in b.fw.fault_names(), "doi chung nguong 100 ms ma khong bao SS_AC")
+        return "K2 (3RT2018) dong cham: " + ", ".join(out) + " voi nguong %d ms; doi chung nguong 100 ms + K2 100 ms -> SS_AC" % 300
+
     def ss_ac_timeout():
         b = Bench(); b.boot(); b.pre_ac_factor = 0.85; b.start()
         expect_fault(S, b, "SS_AC")
@@ -161,6 +171,29 @@ def main():
         k2 = dump_ms(b, 4000); b.cmd["FaultReset"] = 0
         S.check(b.state() == "FAULT" and k2 <= 600, "sau khi xoa loi: %s, xa %d ms" % (b.state(), k2))
         return "bus bi nuoi ma tiep diem phu bao mo: ngat dien tro xa sau %d ms + loi DISCHARGE; xoa loi thi thu lai %d ms roi ngat" % (k, k2)
+
+    def discharge_try_limit():
+        b = Bench(); b.boot(); b.start(); b.step_ms(300)
+        nmax = int(b.fw.get("par.discharge_try_max"))
+        b.v_force = 880.0; b.epo_ok = False
+        ks = [dump_ms(b, 3000)]
+        b.epo_ok = True; b.cmd["Run"] = 0
+        def reset(n=3000):
+            b.cmd["FaultReset"] = 0; b.step_ms(250); b.cmd["FaultReset"] = 1; k = dump_ms(b, n); b.cmd["FaultReset"] = 0; return k
+        for _ in range(nmax + 2): ks.append(reset())
+        tried = [k for k in ks if k > 0]
+        S.check(len(tried) == nmax and all(k <= 600 for k in tried), "so lan thu %s (cho phep %d lan, moi lan <= 600 ms)" % (ks, nmax))
+        S.check(int(b.fw.get("seq.dis_fail_n")) == nmax and "DISCHARGE" in b.fw.fault_names() and b.state() == "FAULT", "het luot ma khong giu khoa: %s" % b.fw.fault_names())
+        # het thoi gian nguoi -> duoc thu lai dung 1 lan nua
+        b.fw.set("par.discharge_cool_ms", 2000); b.step_ms(2100)
+        S.check(int(b.fw.get("seq.dis_fail_n")) == 0, "het thoi gian nguoi ma bo dem khong ve 0")
+        k = reset()
+        S.check(0 < k <= 600, "sau thoi gian nguoi: xa %d ms" % k)
+        # bus het bi nuoi: xoa loi, xa binh thuong, bo dem ve 0
+        b.fw.set("par.discharge_cool_ms", 600000); b.v_force = None
+        reset(6000)
+        S.check(b.v < 60.0 and int(b.fw.get("seq.dis_fail_n")) == 0, "bus het bi nuoi ma khong xa duoc: %.0f V, dem %d" % (b.v, int(b.fw.get("seq.dis_fail_n"))))
+        return "bus bi nuoi: thu %d lan (%s ms) roi khoa du co xoa loi; het thoi gian nguoi thi thu lai 1 lan; bus het bi nuoi -> xa binh thuong, dem ve 0" % (nmax, "/".join(str(k) for k in tried))
 
     def fault_k1_weld_guess():
         # K1 dinh (khong co tiep diem phu): bus bi luoi giu o muc chinh luu ~565 V -> DISCHARGE + K1_FB
@@ -291,9 +324,9 @@ def main():
         return "chot ket: loi HW_TRIP sau %d ms; chot xoa duoc bang FLT_RST#: vao STANDBY sau %d ms" % (b.trace[-1][0], t)
 
     for title, fn in (("khoi dong binh thuong INIT -> RUN", normal), ("dung co xa", stop_discharge), ("khoa khoi dong lai", restart_lock),
-                      ("nap AC: K2 khong dong", ss_ac_dead), ("nap AC: qua thoi gian", ss_ac_timeout), ("K1 khong co tiep diem phu", k1_fb),
+                      ("nap AC: K2 khong dong", ss_ac_dead), ("nap AC: K2 dong cham (contactor)", k2_slow), ("nap AC: qua thoi gian", ss_ac_timeout), ("K1 khong co tiep diem phu", k1_fb),
                       ("nang bus that bai", bus_ramp), ("nap DC: K5 khong dong", ss_dc), ("K4 khong co tiep diem phu", k4_fb),
-                      ("K3 khong co tiep diem phu", k3_fb), ("K3 dinh tiep diem khi dung", k3_weld), ("xa bus that bai", discharge_fail),
+                      ("K3 khong co tiep diem phu", k3_fb), ("K3 dinh tiep diem khi dung", k3_weld), ("xa bus that bai", discharge_fail), ("gioi han so lan thu xa", discharge_try_limit),
                       ("K1 chi mo khi dong ve 0 (loi)", k1_zero_current), ("K1: het thoi gian cho dong ve 0", k1_open_timeout), ("thu tu dung: xung -> K3/K4 -> K1 -> K6", k1_stop_order), ("khong khoi dong khi dang xa", no_start_while_discharging),
                       ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: bus giu muc chinh luu -> nghi K1 dinh", fault_k1_weld_guess), ("K1 dinh: tiep diem phu", k1_weld_aux), ("K1: cho 5 s truoc khi dong lai", k1_reclose), ("FAULT: xa binh thuong", fault_normal_discharge),
                       ("huy khoi dong giua chung", abort_precharge), ("quy tac xoa loi", reset_rules), ("EPO khi dang chay", epo_run),

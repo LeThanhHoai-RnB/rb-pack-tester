@@ -1,4 +1,4 @@
-* RB AC/DC - dien tro xa 1 kOhm (K6) trong 3 tinh huong. Netlist dung chung cho LTspice va ngspice (khong co .control).
+* RB AC/DC - dien tro xa 750 Ohm (K6; truoc 13/12/2026 la 1 kOhm) trong 3 tinh huong. Netlist dung chung cho LTspice va ngspice (khong co .control).
 * A: xa binh thuong (K3/K4 da mo): tu bus 1500 uF tu 880 V.
 * B: firmware CU khi vao FAULT ma K3/K4 dinh: bus DC chung 880 V (mo-dun khac giu) nuoi dien tro lien tuc.
 * C: firmware MOI, tiep diem phu bao mo nhung tiep diem chinh dinh: xa thu 0.5 s, thay ap khong tut thi ngat K6.
@@ -6,25 +6,25 @@
 * ---- A ----
 Ca a 0 1500u ic=880
 S6a a a2 k6a 0 SWM
-Rda a2 0 1000
+Rda a2 0 750
 Vk6a k6a 0 PWL(0 0 10m 0 10.1m 1)
-Bpa pa 0 V=V(a2)*V(a2)/1000
+Bpa pa 0 V=V(a2)*V(a2)/750
 * ---- B ----
 Vsb sb 0 880
 Rsb sb b 0.05
 Cb b 0 1500u ic=880
 S6b b b2 k6b 0 SWM
-Rdb b2 0 1000
+Rdb b2 0 750
 Vk6b k6b 0 PWL(0 0 10m 0 10.1m 1)
-Bpb pb 0 V=V(b2)*V(b2)/1000
+Bpb pb 0 V=V(b2)*V(b2)/750
 * ---- C ----
 Vsc sc 0 880
 Rsc sc c 0.05
 Cc c 0 1500u ic=880
 S6c c c2 k6c 0 SWM
-Rdc c2 0 1000
+Rdc c2 0 750
 Vk6c k6c 0 PWL(0 0 10m 0 10.1m 1 510m 1 510.1m 0)
-Bpc pc 0 V=V(c2)*V(c2)/1000
+Bpc pc 0 V=V(c2)*V(c2)/750
 .tran 1m 10 0 1m uic
 .meas tran va_sau_0p5s find v(a) at=0.51
 .meas tran ta_xuong_60V when v(a)=60 fall=1

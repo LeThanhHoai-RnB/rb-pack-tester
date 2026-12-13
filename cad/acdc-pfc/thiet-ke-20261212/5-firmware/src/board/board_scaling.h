@@ -15,9 +15,10 @@
 
 #define BRD_ISO_GAIN        1.0f                       /* GIA DINH */
 #define BRD_DIFF_GAIN       1.5f                       /* 15k / 10k */
-#define BRD_DIV_VG          (4.02e3f / 2004.02e3f)     /* 5 x 400k + 4k02 */
-#define BRD_DIV_VHALF       (6.2e3f / 2006.2e3f)       /* 5 x 400k + 6k2 */
-#define BRD_DIV_VOUT        (3.3e3f / 2003.3e3f)       /* 5 x 400k + 3k3 */
+/* 13/12/2026 (TOM-TAT.md muc 5as, ho so 24 muc A4): 5 dien tro cao ap doi 400k -> 402k (tong 2.01 MOhm) */
+#define BRD_DIV_VG          (4.02e3f / 2014.02e3f)     /* 5 x 402k + 4k02 */
+#define BRD_DIV_VHALF       (6.2e3f / 2016.2e3f)       /* 5 x 402k + 6k2 */
+#define BRD_DIV_VOUT        (3.3e3f / 2013.3e3f)       /* 5 x 402k + 3k3 */
 
 #define BRD_HALL_RATIO      2000.0f
 #define BRD_HALL_BURDEN     10.0f
@@ -26,9 +27,9 @@
 
 /* don vi SI tren moi buoc ADC */
 #define BRD_K_I             (BRD_ADC_LSB_V / BRD_I_V_PER_A)                               /* ~0.3223 A */
-#define BRD_K_VG            (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VG))    /* ~0.2678 V */
-#define BRD_K_VHALF         (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VHALF)) /* ~0.1738 V */
-#define BRD_K_VOUT          (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VOUT))  /* ~0.3261 V */
+#define BRD_K_VG            (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VG))    /* ~0.2691 V */
+#define BRD_K_VHALF         (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VHALF)) /* ~0.1747 V */
+#define BRD_K_VOUT          (BRD_ADC_LSB_V / (BRD_ISO_GAIN * BRD_DIFF_GAIN * BRD_DIV_VOUT))  /* ~0.3277 V */
 
 #define BRD_OFS_BIPOLAR     2048.0f                    /* 1.65 V */
 #define BRD_OFS_UNIPOLAR    0.0f

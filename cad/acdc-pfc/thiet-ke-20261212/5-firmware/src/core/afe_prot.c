@@ -1,4 +1,4 @@
-/* afe_prot.c - bao ve PHAN MEM (bo sung, khong thay bao ve cung: bo so sanh +-190 A, 488 V/nua bus, DESAT, vong EPO).
+/* afe_prot.c - bao ve PHAN MEM (bo sung, khong thay bao ve cung: bo so sanh +-190 A, 488.3 V/nua bus, DESAT, vong EPO).
  * Phan nhanh chay trong ngat 32 kHz, phan cham chay moi 1 ms.
  *
  * Chong tach dao (khi tra luoi) - phuong phap chon:
@@ -66,7 +66,7 @@ void afe_prot_fast(afe_app_t *a)
         f |= AFE_FBIT(AFE_F_HW_TRIP);
         if (!(a->fault_fast & AFE_FBIT(AFE_F_HW_TRIP))) {
             if (afe_maxf(imax, prev_imax) > 160.0f) s->hw_guess |= AFE_W_HW_TRIP_GUESS_OC;
-            if (m->v1 > 465.0f || m->v2 > 465.0f)    /* 95 % nguong cung 488 V/nua */ s->hw_guess |= AFE_W_HW_TRIP_GUESS_OV;
+            if (m->v1 > 465.0f || m->v2 > 465.0f)    /* 95 % nguong cung 488.3 V/nua */ s->hw_guess |= AFE_W_HW_TRIP_GUESS_OV;
         }
     }
     /* qua dong tuc thoi phan mem */

@@ -71,7 +71,7 @@ void afe_params_default(afe_params_t *p)
     /* bao ve nhanh */
     p->oc_sw = 185.0f;              /* [DX] ngay duoi nguong cung +-190 A [02]; tren dinh qua do xau nhat 182 A [03] -> khong cat nham, chi du phong khi bo so sanh hong */
     p->oc_sw_n = 2u;                /* [DX] 2 mau lien tiep (62 us) de bo qua 1 mau nhieu */
-    p->vhalf_ov = 475.0f;           /* phien thiet ke 13/12: duoi nguong cung 488 V/nua, tren 442 V xac lap + qua do */
+    p->vhalf_ov = 475.0f;           /* phien thiet ke 13/12: duoi nguong cung 488.3 V/nua (976.5 V; chuoi 5 x 402k, dien tro nguong 1k15), tren 442 V xac lap + qua do */
     p->vbus_ov = 950.0f;            /* phien thiet ke 13/12: giua can tren qua do 920 V va nguong cung 977 V */
     p->ov_n = 3u;
     p->vg_ov_fast = 1.35f;          /* [DX] bien do tuc thoi > 135 % : tren muc dat lon nhat 30 % cua [00] #4 */
@@ -127,7 +127,7 @@ void afe_params_default(afe_params_t *p)
     p->ss_ac_ratio = 0.90f;         /* [03]: bus > 90 % dinh luoi truoc khi dong K1 */
     p->ss_ac_min_ms = 500u;         /* [02]: 547 V sau 0.5 s */
     p->ss_ac_timeout_ms = 3000u;    /* [DX] 3 x thoi gian danh nghia 1 s [03] */
-    p->ss_ac_dead_ms = 200u;        /* [DX] sau 200 ms bus phai > 50 V, neu khong: K2 khong dong hoac bus chap */
+    p->ss_ac_dead_ms = 300u;        /* [DX] sau 300 ms bus phai > 50 V, neu khong: K2 khong dong hoac bus chap. K2 = contactor 3RT2018 dong 30..100 ms (13/12/2026; truoc la 200 ms cho ro-le) */
     p->ss_ac_dead_v = 50.0f;
     p->k1_k2_overlap_ms = 200u;     /* [03]/ngspice: K2 mo 0.2 s sau khi K1 dong */
     p->ramp_tol_v = 10.0f;
@@ -148,9 +148,11 @@ void afe_params_default(afe_params_t *p)
     p->k1_open_i = 5.0f;            /* [DX] tren nhieu + lech offset cua cam bien (~1 A), rat nho so voi dong dinh muc 102 A dinh */
     p->k1_open_ok_ms = 5u;          /* [DX] */
     p->k1_open_wait_ms = 200u;      /* [DX] sau khoa xung dong qua cuon cam tat trong < 1 ms neu bus > dinh ap luoi */
-    p->discharge_chk_ms = 500u;     /* [DX] 1 kOhm x 1500 uF = 1.5 s: sau 0.5 s ap phai con 72 %; 1 kOhm tren bus 880 V = 0.77 kW -> toi da ~0.4 kJ moi lan thu */
-    p->discharge_chk_ratio = 0.85f; /* [DX] giua 0.72 (xa binh thuong) va 1.0 (bus bi nuoi) */
-    p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 4.4 s; cho them 3 s roi bao loi */
-    p->restart_lock_ms = 10000u;    /* [DX] cho dien tro nap 22 Ohm (112 J/lan) va dien tro xa 1 kOhm (907 J/lan) nguoi; phai tinh lai theo dien tro chon */
+    p->discharge_chk_ms = 500u;     /* [DX] R31 = 750 Ohm (13/12/2026, TOM-TAT.md 5ax) x 1500 uF = 1.125 s: sau 0.5 s ap phai con 64 %; 750 Ohm tren bus 880 V = 1.03 kW -> toi da ~0.52 kJ moi lan thu */
+    p->discharge_chk_ratio = 0.85f; /* [DX] giua 0.64 (xa binh thuong, 750 Ohm) va 1.0 (bus bi nuoi) */
+    p->discharge_try_max = 3u;      /* [DX] anh Hoai 13/12/2026: gioi han so lan thu xa. 3 x 516 J = 1.5 kJ roi khoa */
+    p->discharge_cool_ms = 600000u; /* [DX] 10 phut: dien tro xa HS300 nguoi, roi moi cho thu lai */
+    p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 3.0 s danh dinh, 4.0 s xau nhat (750 Ohm); cho them roi bao loi */
+    p->restart_lock_ms = 10000u;    /* [DX] cho dien tro nap 22 Ohm (112 J/lan) va dien tro xa 750 Ohm (581 J/lan o bus 880 V) nguoi; phai tinh lai theo dien tro chon */
     p->flt_rst_ms = 10u;
 }

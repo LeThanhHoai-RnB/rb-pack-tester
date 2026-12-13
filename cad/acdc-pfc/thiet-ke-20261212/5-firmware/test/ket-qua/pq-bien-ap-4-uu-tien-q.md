@@ -8,11 +8,11 @@ Luoi 342 V co meo 3 % bac 5 + 2 % bac 7, dien khang phia luoi 370 uH; nguon DC 8
 
 | Lenh P [kW] | Lenh Q [kvar] | P do phia luoi [kW] | Q do [kvar] | P phia DC [kW] | I luoi rms [A] | THD [%] | I L1 dinh [A] | Vdc tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| +50 | +0 | +50.00 | +0.78 | +49.67 | 85.9 | 0.55 | 123 | 907.4 |
-| -50 | +0 | -49.98 | +0.68 | -50.31 | 83.1 | 0.47 | 119 | 850.2 |
-| -40 | +30 | -40.01 | +30.72 | -40.30 | 81.8 | 0.44 | 119 | 856.5 |
-| +0 | -30 | +0.04 | -29.24 | -0.10 | 50.9 | 1.01 | 82 | 879.9 |
-| +50 | +30 | +48.70 | +30.86 | +48.32 | 96.1 | 0.40 | 139 | 906.6 |
+| +50 | +0 | +49.99 | +0.78 | +49.66 | 85.9 | 0.56 | 123 | 907.4 |
+| -50 | +0 | -49.97 | +0.67 | -50.30 | 83.1 | 0.48 | 119 | 850.2 |
+| -40 | +30 | -40.02 | +30.71 | -40.30 | 81.8 | 0.44 | 119 | 856.5 |
+| +0 | -30 | +0.04 | -29.24 | -0.11 | 50.9 | 0.97 | 82 | 879.9 |
+| +50 | +30 | +48.70 | +30.87 | +48.33 | 96.1 | 0.41 | 139 | 906.6 |
 
-Tu luc Ready: bus 849 .. 908 V, dong L1 dinh 140 A, nua bus lon nhat 459 V. (P duong = luoi -> bus; Q duong = phat ra luoi; do tai diem do ap luoi cua mo hinh.)
+Tu luc Ready: bus 849 .. 909 V, dong L1 dinh 140 A, nua bus lon nhat 459 V. (P duong = luoi -> bus; Q duong = phat ra luoi; do tai diem do ap luoi cua mo hinh.)
 

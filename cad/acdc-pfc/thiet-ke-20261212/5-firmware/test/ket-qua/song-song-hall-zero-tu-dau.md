@@ -3,15 +3,15 @@
 droop_v = 17.6 V o 50 kW (bus dat 880 V); sai so do ap bus tung mo-dun: +0.3, -0.3, +0.1, +0.0 %; dien tro noi hieu dung 31 mOhm.
 Bien ap: phan ro CHUNG 0 uH + 0 mOhm (so cap + luoi, mang dong ca 4 mo-dun); phan ro RIENG moi thu cap 480 uH + 40 mOhm.
 
-Cam bien Hall DC cua mo-dun 2 hong kieu `zero` tu t = -1.00 s ke tu luc Ready. FfLost: mo-dun 2 luc 0.280 s. Tang DC/DC ha doc: luc 0.381 s.
+Cam bien Hall DC cua mo-dun 2 hong kieu `zero` tu t = -1.00 s ke tu luc Ready. FfLost: mo-dun 2 luc 0.279 s. Tang DC/DC ha doc: luc 0.379 s.
 
 Tham so ghi de: par.ff_chk_ms = 300, par.obs_en = 0
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| chinh luu 200 kW | 860.4 | 44.1 / 57.2 / 48.7 / 50.5 | 7.1 | 64.6 / 84.2 / 71.5 / 74.2 | 0.39 / 0.34 / 0.36 / 0.35 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
-| tra luoi 200 kW | 968.3 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
-| chinh luu 50 kW | 968.3 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 200 kW | 860.4 | 44.1 / 57.2 / 48.7 / 50.5 | 7.1 | 64.6 / 84.2 / 71.5 / 74.2 | 0.39 / 0.32 / 0.35 / 0.38 | 0.9997 / 0.9998 / 0.9997 / 0.9998 |
+| tra luoi 200 kW | 968.1 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
+| chinh luu 50 kW | 968.1 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
 Bus chung tu luc Ready: 846 .. 968 V.
 
@@ -27,5 +27,5 @@ Bus chung tu luc Ready: 846 .. 968 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6716 ms: khoa xung, bus 948 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6716 ms: khoa xung, bus 950 V
 
-Thoi gian chay: 122 s.
+Thoi gian chay: 119 s.
 

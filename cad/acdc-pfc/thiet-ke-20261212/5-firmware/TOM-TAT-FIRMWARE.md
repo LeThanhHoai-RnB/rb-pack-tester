@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **102 / 102 đạt**: PWM 4, CAN 6, trình tự 29, bảo vệ 28, lưu tham số 11, lệnh P/Q 8, ước lượng Hall DC 10 + 5 (dung sai tụ). Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **108 / 108 đạt**: PWM 4, CAN 6, trình tự 31, bảo vệ 28, lưu tham số 11, lệnh P/Q 8, ước lượng Hall DC 10 + 9 (dung sai tụ). Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -762,3 +762,93 @@ Kịch bản `tu-*-mat-bu-tai-*` trong `run_parallel.py`: 4 mô-đun chung bus, 
 
 Kết luận: ở dốc 1 MW/s (mức `SlewLimit` firmware báo khi `FfLost`) thiếu 20 % tụ gần như không đổi kết quả — chênh nhiều nhất 2 V. Lý do: ở dốc chậm, độ lệch bus do sai số bám dốc của vòng áp (và droop) quyết định, không do năng lượng tụ. Tụ chỉ quyết định ở bước tải nhanh (mục 18.14). Mức 1 MW/s vẫn đủ khi tụ thiếu 20 %; dốc 10 MW/s khi mất bù tải vẫn cắt như trước, tụ không làm xấu thêm đáng kể.
 Chưa thử: tụ thiếu hơn 20 %, hai nửa bus lệch nhau, mất bù tải + tụ thiếu + lưới thấp.
+
+### 18.16 Hai nửa bus lệch nhau: C1 ≠ C2 (13/12/2026, anh Hoài yêu cầu; mã firmware không đổi)
+
+Tụ nửa trên và nửa dưới lệch ngược chiều 20 % (2400 µF / 3600 µF; điện dung nối tiếp còn 96 % danh định). Firmware vẫn tin `c_bus` = 1500 µF và coi hai nửa bằng nhau.
+
+**Một mô-đun — `test/test_obs_c.py` (nay 9 / 9 đạt), thử cả hai chiều (C1 nhỏ / C2 nhỏ):**
+
+| Trường hợp | Kết quả |
+|---|---|
+| Hall tốt, tải đảo 10 MW/s | không báo; lệch ước lượng ≤ 1,8 kW; bus 854–900 V; nửa bus ≤ 453 V; hai nửa lệch nhau ≤ 6 V |
+| Hall tốt, tải nhảy tức thì 0 → +50 → −50 kW | không báo; lệch ước lượng ≤ 3,2 kW; bus 848–921 V; nửa bus ≤ 467 V; hai nửa lệch ≤ 14 V |
+| Hall kẹt, tải đảo 10 MW/s | phát hiện sau 4,8–4,9 ms; chạy; bus ≤ 924 V; nửa bus ≤ 466 V |
+| Mất bù tải (`ff_load` = 0), dốc 1 MW/s | chạy; bus 841–919 V; nửa bus ≤ 461 V; hai nửa lệch ≤ 7 V |
+
+**4 mô-đun chung bus — kịch bản `tu-nua-*` (tuỳ chọn `ckc2` trong `run_parallel.py`); "xen" = mô-đun 1, 3 nửa trên nhỏ, mô-đun 2, 4 nửa dưới nhỏ:**
+
+| Kịch bản | Biến áp riêng | Lõi chung 25 % |
+|---|---|---|
+| Hall tốt, tải đảo 10 MW/s | chạy, 849–900 V, nửa bus 451 V | chạy, 846–900 V, nửa bus 451 V |
+| Hall tốt, tải nhảy tức thì | chạy, 837–932 V, **nửa bus 473 V** | **cả 4 BUS_OV: nửa bus nhỏ chạm 475 V khi bus tổng mới 950 V** |
+| Hall tốt, tải nhảy tức thì, lệch xen kẽ | chạy, 837–932 V, nửa bus 470–473 V | cả 4 BUS_OV, bus tổng 951 V |
+| Hall mô-đun 2 kẹt, đảo 10 MW/s | phát hiện sau 5 ms, cả 4 chạy, 849–900 V | cả 4 chạy, 846–898 V |
+| Cả 4 mất bù tải, dốc 1 MW/s | chạy, 839–920 V, nửa bus 461 V | chạy, 839–920 V |
+
+Kết luận:
+- **Bộ ước lượng và cân bằng điểm giữa không bị ảnh hưởng:** không báo nhầm, vẫn bắt Hall kẹt; hai nửa lệch nhau nhiều nhất 14 V (ngưỡng lỗi `np_imbal` 40 V).
+- **Biên quá áp nửa bus mỏng đi khi tải nhảy tức thì:** nửa có tụ nhỏ vọt cao hơn. Với lõi chung, 4 mô-đun cắt ở ngưỡng mềm nửa bus 475 V dù tụ tổng chỉ thiếu 4 % và mọi cảm biến tốt (tụ danh định: chạy, 937 V). Với biến áp riêng còn cách ngưỡng 2 V.
+- Ở dốc 10 MW/s và 1 MW/s thì lệch hai nửa không ảnh hưởng (nửa bus ≤ 461 V).
+- Gộp với 18.14: mọi trường hợp cắt do dung sai tụ đều là **tải nhảy tức thì +200 → −200 kW không qua dốc**, ngoài yêu cầu 10c. Chưa thử: lệch hơn 20 %, kết hợp lưới thấp, mô-đun có tụ lệch trộn với mô-đun tụ danh định.
+
+### 18.17 Hệ số đo áp theo chuỗi chia áp 5 × 402 kΩ (13/12/2026, anh Hoài: "Cập nhật hệ số")
+
+Phiên thiết kế đổi 5 điện trở cao áp từ 400 kΩ sang 402 kΩ (TOM-TAT.md mục 5as, hồ sơ 24 mục A4). Firmware đổi theo trong `src/board/board_scaling.h`:
+
+| Kênh | Chia áp cũ → mới | V mỗi bước ADC cũ → mới |
+|---|---|---|
+| Áp lưới (3 kênh) | 4k02 / 2004,02k → 4k02 / 2014,02k | 0,2678 → 0,2691 |
+| Nửa bus (2 kênh) | 6k2 / 2006,2k → 6k2 / 2016,2k | 0,1738 → 0,1747 (đầy thang 715 V) |
+| Cổng DC | 3k3 / 2003,3k → 3k3 / 2013,3k | 0,3261 → 0,3277 |
+
+Mô hình test (`test/afe_host.py`) đổi cùng hệ số. Ngưỡng quá áp cứng trong `test/plant.py` = **488,3 V mỗi nửa (976,5 V)** — phiên thiết kế đã chỉnh điện trở ngưỡng 1,10 → 1,15 kΩ để giữ giá trị đã duyệt (TOM-TAT.md mục 5av); sai số xấu nhất 961–992 V. Ngưỡng bảo vệ phần mềm không đổi (nửa bus 475 V, bus 950 V).
+
+Kiểm: chạy lại toàn bộ — 106 / 106 test đơn vị, Arm 17 / 17 file 0 cảnh báo, 20 kịch bản một mô-đun, 3 tách đảo (116 / 133 / 16 ms), 6 P/Q, 59 kịch bản 4 mô-đun × 2 kiểu biến áp. **Không kịch bản nào đổi kết cục**; biên bus xê dịch 0 V ở 95 kịch bản, 1 V ở 10, 3 V ở 2, 5 V ở 1 (do lượng tử hoá ADC đổi). Nửa bus cao nhất trong mọi kịch bản là 483 V (< 488,3 V) nên chốt cứng không tham gia ở kịch bản nào. (Lượt chạy dùng 490,5 V cho ngưỡng cứng của mô hình trước khi phiên thiết kế chốt lại 488,3 V; vì không kịch bản nào tới 488 V nên kết quả không phụ thuộc giá trị này.)
+
+**Điểm cần kỹ sư xem:** ngưỡng cứng thấp nhất theo sai số là 961 V, chỉ cách ngưỡng mềm 950 V 11 V; đường đo ADC sai số khoảng ±1,1 % (≈ ±10 V ở 950 V). Tức trong trường hợp xấu, chốt cứng có thể cắt trước bảo vệ phần mềm. Chưa đổi ngưỡng nào.
+
+### 18.18 Điện trở xả bus R31 = 750 Ω (13/12/2026, anh Hoài: "Cập nhật theo 750 Ω")
+
+Phiên thiết kế đổi R31 từ 1 kΩ sang 750 Ω (TOM-TAT.md mục 5ax). Phía firmware: **không đổi logic, không đổi giá trị tham số**; đổi chú thích, mô hình bus của bàn thử (`test/afe_host.py`: hằng số thời gian 1,5 → 1,125 s) và netlist `test/spice/xa_bus.cir`. Các con số 1 kΩ ở mục 17 và 18.5 đọc theo bảng dưới.
+
+| Đại lượng | 1 kΩ (cũ) | 750 Ω (ngspice + test) |
+|---|---|---|
+| Bus 880 V về 60 V | 4,04 s | **3,03 s** (ngspice 3,03 s; `test_seq` 3,00 s; yêu cầu ≤ 5 s) |
+| Áp còn lại sau 0,5 s xả bình thường | 72 % | 64 % (564 V) — ngưỡng kiểm `discharge_chk_ratio` 0,85 giữ nguyên, biên rộng hơn |
+| Năng lượng một lần xả tụ của mô-đun | 581 J | 581 J |
+| Bus bị nuôi liên tục (K3/K4 dính, bus chung 880 V) | 774 W | **1032 W** |
+| Năng lượng một lần thử 0,5 s rồi firmware nhả K6 | 387 J | **516 J** |
+| Đỉnh dòng xả | 0,88 A | 1,17 A ở 880 V (1,33 A ở ngưỡng cứng) |
+
+`discharge_timeout_ms` giữ 8000 ms (xả xấu nhất 4,0 s theo phiên thiết kế). `test_seq` 29 / 29 đạt với mô hình mới: dừng có xả 3,0 s; FAULT bình thường xả < 60 V sau 3,03 s; bus bị nuôi → nhả K6 sau 499 ms + lỗi DISCHARGE. Các kịch bản dài không có pha xả nên không chạy lại.
+
+**Điểm cần phần cứng xác nhận:** mỗi lần xoá lỗi khi bus còn bị nuôi, điện trở nhận thêm một lần 516 J (trước 387 J) — tăng 33 %. Firmware chưa giới hạn số lần thử liên tiếp ngoài `restart_lock_ms` = 10 s; cần đối chiếu với khả năng chịu xung lặp của R31.
+
+**K2 nay là contactor Siemens 3RT2018 (đóng chậm hơn rơ-le):** chưa đổi gì. `k1_k2_overlap_ms` = 200 ms và các khoảng chờ nạp mềm AC cần rà lại khi có thời gian đóng / nhả từ datasheet.
+
+### 18.19 Ngưỡng chờ K2 300 ms và giới hạn số lần thử xả (13/12/2026, anh Hoài: "Làm cả hai")
+
+**1. Ngưỡng chờ K2.** K2 nay là contactor Siemens 3RT2018-1BB41: đóng 30–100 ms, nhả 7–13 ms, hồ quang 10–15 ms (số của phiên thiết kế). `ss_ac_dead_ms` 200 → **300 ms** (sau lệnh đóng K2 bằng này mà bus chưa > 50 V thì báo `SS_AC`). `k1_k2_overlap_ms` giữ 200 ms (nhả + hồ quang ≤ 28 ms). K2 không có tiếp điểm phụ về bo C — firmware vẫn chỉ suy ra qua áp bus.
+Test `nap AC: K2 dong cham (contactor)`: K2 đóng sau 30 / 100 / 150 ms → vào RUN; đối chứng ngưỡng 100 ms + K2 100 ms → `SS_AC`. K2 không đóng hẳn → lỗi sau 352 ms (trước 252 ms).
+
+**2. Giới hạn số lần thử xả khi bus bị nuôi.** Trước đây mỗi lần xoá lỗi là một lần thử xả 0,5 s nữa (516 J vào R31), không giới hạn. Nay:
+- `discharge_try_max` = **3** [DX]: sau 3 lần thử liên tiếp mà bus không tụt, xoá lỗi không mở lại điện trở xả; `DISCHARGE` được báo lại ngay, mô-đun ở FAULT. Tổng tối đa 3 × 516 J ≈ 1,5 kJ.
+- Bộ đếm về 0 khi: một lần xả xong bình thường (bus < 40 V); hoặc sau `discharge_cool_ms` = **600 000 ms (10 phút)** [DX] kể từ lần thử hỏng cuối; hoặc mất nguồn điều khiển. `discharge_try_max` = 0 → không giới hạn (như cũ).
+- Trung bình dài hạn xấu nhất: 3 lần mỗi 10 phút ≈ 2,6 W.
+
+Test `gioi han so lan thu xa`: bus bị nuôi 880 V → thử 3 lần (499 ms mỗi lần) rồi khoá dù xoá lỗi thêm 2 lần; hết thời gian nguội → thử lại đúng 1 lần; bus hết bị nuôi → xoá lỗi, xả bình thường xuống < 60 V, bộ đếm về 0.
+
+Kiểm: 108 / 108 test đơn vị (trình tự 31), Arm 17 / 17 file 0 cảnh báo. Các kịch bản dài không chạy lại (không đi qua hai đường này).
+
+**Hệ quả cần biết:** trong lúc khoá (tới 10 phút), nếu nguồn nuôi bus đã mất thì bus chỉ còn xả chậm qua điện trở cân bằng (~7 phút theo phiên thiết kế) — firmware không tự xả nữa cho tới khi hết thời gian nguội. Đây là đánh đổi giữa bảo vệ điện trở và thời gian bus còn áp; 3 lần / 10 phút là đề xuất, chưa có kỹ sư duyệt và chưa đối chiếu datasheet gốc của R31. Hai tham số mới chưa đưa vào bảng tham số lưu flash / CAN.
+
+### 18.20 Hai tham số xả đưa vào bảng tham số lưu flash (13/12/2026, anh Hoài yêu cầu)
+
+| Mã | Tham số | Kiểu | Giới hạn nhập | Mặc định | Ý nghĩa |
+|---|---|---|---|---|---|
+| 0x0408 | `discharge_try_max` | uint | 1 … 10 lần | 3 | số lần thử xả liên tiếp khi bus không tụt, hết thì khoá dù xoá lỗi |
+| 0x0409 | `discharge_cool_ms` | uint | 60 000 … 3 600 000 ms | 600 000 | thời gian nguội: sau lần thử hỏng cuối bằng này thì cho thử lại |
+
+Đọc / ghi / lưu qua kênh tham số CAN như 58 tham số cũ (nay 60): chỉ ghi được khi đã mở khoá, mô-đun ở STANDBY hoặc FAULT, không có lệnh Run. Giá trị 0 (= không giới hạn) **không** nhập được qua CAN. `can/gen_dbc.py`, `can/bang-ban-tin.md` và `rb_acdc.dbc` đã sinh lại. Bản lưu cũ (không có hai mã này) vẫn nạp được, hai tham số lấy mặc định; bản lưu nay 496 byte.
+Test (`test_nvm.py`, 11 / 11): bảng 60 tham số khớp từng dòng với mã C; ghi 0x0408 = 0 bị từ chối; lưu 0x0408 = 2, 0x0409 = 120 000 → khởi động lại → khôi phục đúng. Tổng 108 / 108, Arm 17 / 17 file 0 cảnh báo.

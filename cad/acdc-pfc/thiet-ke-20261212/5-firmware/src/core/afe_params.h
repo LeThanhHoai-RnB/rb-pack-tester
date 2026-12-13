@@ -128,6 +128,8 @@ typedef struct {
     uint32_t k1_open_ok_ms;     /* ... lien tuc chung nay ms sau khi khoa xung */
     uint32_t k1_open_wait_ms;   /* cho toi da; het thoi gian thi van mo va bao AFE_F_K1_FB */
     uint32_t discharge_chk_ms;  /* cua so kiem "bus co dang tut khong" khi dang xa */
+    uint32_t discharge_try_max; /* so lan lien tiep duoc thu xa ma bus khong tut; du so nay thi xoa loi KHONG cho thu nua (0 = khong gioi han) */
+    uint32_t discharge_cool_ms; /* sau lan thu hong cuoi cung bang nay ms thi bo dem ve 0 (cho dien tro xa nguoi) */
     float discharge_chk_ratio;  /* het cua so ma ap con > ty le nay x ap dau cua so -> bus dang bi nuoi, ngat dien tro xa */
     uint32_t restart_lock_ms;
     uint32_t flt_rst_ms;

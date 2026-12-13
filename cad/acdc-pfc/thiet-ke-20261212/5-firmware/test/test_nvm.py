@@ -100,6 +100,7 @@ def main():
         r = req(b, 2, 0x0205, 0x7FC00000); S.check(r["Result"] == 2, "NaN phai bi tu choi: %s" % r)
         r = req(b, 2, 0x0208, F(200.0)); S.check(r["Result"] == 2 and abs(b.fw.get("par.i_max") - 135.0) < 1e-6, "i_max 200 A phai bi tu choi: %s" % r)
         r = req(b, 2, 0x0405, 100); S.check(r["Result"] == 2, "uint ngoai gioi han: %s" % r)
+        r = req(b, 2, 0x0408, 0); S.check(r["Result"] == 2 and int(b.fw.get("par.discharge_try_max")) == 3, "so lan thu xa = 0 (khong gioi han) phai bi tu choi: %s" % r)
         r = req(b, 2, 0x7777, 1); S.check(r["Result"] == 1, "ma la: %s" % r)
         b.step_ms(60100)
         r = req(b, 2, 0x0205, F(15.0)); S.check(r["Result"] == 4, "khoa phai tu dong lai sau 60 s: %s" % r)
@@ -116,7 +117,7 @@ def main():
 
     def save_reload():
         b = Bench(); b.boot()
-        blob = unlock_write_save(b, [(0x0205, F(11.0)), (0x0405, 800), (0x1006, F(1.0030)), (0x1007, F(0.9975)), (0x0110, 1)])
+        blob = unlock_write_save(b, [(0x0205, F(11.0)), (0x0405, 800), (0x1006, F(1.0030)), (0x1007, F(0.9975)), (0x0110, 1), (0x0408, 2), (0x0409, 120000)])
         L.h_nvm_save_end(1); b.step_ms(3)
         r = b.rx.get("ParRsp"); S.check(r and r["Op"] == 3 and r["Result"] == 0 and r["Value"] == 1, "tra loi SAVE: %s" % r)
         S.check(int(b.fw.get("nvm.valid")) == 1 and int(b.fw.get("nvm.dirty")) == 0, "co sau khi luu")
@@ -126,10 +127,11 @@ def main():
         n = load(b2, blob); b2.boot()
         S.check(n == len(gen_dbc.PARAMS), "so muc nap %d" % n)
         S.check(abs(b2.fw.get("par.droop_v") - 11.0) < 1e-6 and int(b2.fw.get("par.can_timeout_ms")) == 800 and int(b2.fw.get("par.app_mode")) == 1, "tham so khong duoc khoi phuc")
+        S.check(int(b2.fw.get("par.discharge_try_max")) == 2 and int(b2.fw.get("par.discharge_cool_ms")) == 120000, "tham so xa khong duoc khoi phuc: %d, %d" % (int(b2.fw.get("par.discharge_try_max")), int(b2.fw.get("par.discharge_cool_ms"))))
         S.check(abs(b2.fw.get("scale.cal[6]") - 1.0030) < 1e-6 and abs(b2.fw.get("scale.cal[7]") - 0.9975) < 1e-6, "hieu chuan khong duoc khoi phuc")
         w = int(b2.fw.get("prot.warn")); st = b2.rx["Status"]
         S.check(not (w & (1 << 9)) and st["NvmValid"] == 1 and int(b2.fw.get("nvm.seq")) == 1, "sau khi nap: warn 0x%X, NvmValid %s" % (w, st["NvmValid"]))
-        return "ban luu %d byte; sau khoi dong lai: droop 11 V, timeout 800 ms, app_mode 1, cal 1.0030 / 0.9975 duoc khoi phuc" % len(blob)
+        return "ban luu %d byte; sau khoi dong lai: droop 11 V, timeout 800 ms, app_mode 1, so lan thu xa 2, thoi gian nguoi 120 s, cal 1.0030 / 0.9975 duoc khoi phuc" % len(blob)
 
     def corrupt():
         b = Bench(); b.boot()

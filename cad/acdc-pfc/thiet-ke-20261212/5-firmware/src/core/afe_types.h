@@ -45,7 +45,7 @@ typedef enum {
     AFE_ST_CLOSE_DC  = 6,   /* dong K3, mo K5 */
     AFE_ST_RUN       = 7,   /* chay: chinh luu / tra luoi */
     AFE_ST_STOPPING  = 8,   /* cho tai ve 0, khoa xung, mo K3/K4, mo K1 */
-    AFE_ST_DISCHARGE = 9,   /* nha K6: xa bus qua 1 kOhm */
+    AFE_ST_DISCHARGE = 9,   /* dong K6: xa bus qua 750 Ohm */
     AFE_ST_FAULT     = 10   /* loi chot, cho lenh xoa */
 } afe_state_t;
 
@@ -53,7 +53,7 @@ typedef enum {
 typedef enum {
     AFE_F_NONE = 0,
     AFE_F_EPO = 1,            /* mat EPO_OK (vong dung khan cap ho) */
-    AFE_F_HW_TRIP = 2,        /* chot cung da cat (qua dong +-190 A / qua ap 488 V nua bus / DESAT / driver chua san sang) */
+    AFE_F_HW_TRIP = 2,        /* chot cung da cat (qua dong +-190 A / qua ap 488.3 V nua bus / DESAT / driver chua san sang) */
     AFE_F_SW_OC = 3,          /* qua dong tuc thoi phan mem (du phong cho bo so sanh cung) */
     AFE_F_AC_OVERLOAD = 4,    /* dong hieu dung qua tai keo dai */
     AFE_F_GRID_OV = 5,
