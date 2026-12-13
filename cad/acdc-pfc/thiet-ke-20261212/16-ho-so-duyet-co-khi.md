@@ -81,3 +81,11 @@ Mục 1–3 ở trên mô tả vỏ 680 × 800 × 300 (bản trước). **Bản 
 7. **Khối lượng ~99 kg**: tai rack không chịu được, bắt buộc ray đỡ hoặc khay ≥ 150 kg. Bốn mô-đun = 32U, vừa tủ 42U.
 8. Số liệu rack (lọt lòng 450, lỗ 6,35 / 22,225 / 38,1 trong mỗi U) **ghi theo trí nhớ về EIA-310, chưa đối chiếu tiêu chuẩn**.
 9. Sàn thép khoang sau nằm trên cầu chì DC (khe 22 mm tới đầu cực F6) và trên cầu chì lưới (30 mm): cần tấm cách điện dưới sàn.
+
+## 6. Cập nhật 13/12/2026 — PA-1 và G-1 đã chọn và dựng lại
+
+Anh Hoài chọn PA-1 (kênh gió kín, cuộn cảm trong kênh) và G-1 (tấm chắn giữa các bo driver). Kết quả dựng lại và 8 điểm yếu còn lại: `18-ho-so-phuong-an-duong-gio-tach-lop.md` mục 7. Các điểm yếu ở mục 5 liên quan tới "gió lớn thổi qua khí cụ phía sau", "ba pha không đối xứng" và "cầu chì DC xếp 2 tầng" đã hết; các điểm về biên nhiệt, khe tới vách, khối lượng, kích thước rack theo trí nhớ vẫn còn.
+
+## 7. Cập nhật 13/12/2026 — D-1 thay G-1
+
+Bo driver úp ngang trên mô-đun (116 × 99, cách P1 11 mm). Điểm 4 ở mục 5 (ba bo driver chồng nhau 34 mm) và tấm chắn G-1 **không còn**. Thay vào đó có tấm cách điện 0,5 mm giữa bo driver và P1 (GC-14). Hồ sơ: `22-ho-so-phuong-an-driver-nam-ngang-va-gian-tu.md` mục 7.

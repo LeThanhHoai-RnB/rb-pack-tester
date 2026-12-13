@@ -3,10 +3,10 @@ Netlist rieng cua bo G-B - driver cong pha B (chi cac chan nam tren bo nay). [ra
 +24V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1
 +3V3               [ra ngoai] C62.1 C66.1 C70.1 C74.1 U10.VCC1 U11.VCC1 U12.VCC1 U9.VCC1 X25.3
 DCN                [ra ngoai] C71.2 C72.2 C73.1 D22.2 PS8.COM R65.2 U12.GND2 X24.8
-DCP                [ra ngoai] D15.2 X24.9
 DRV_FLT_B#         [ra ngoai] U10.FLT# U11.FLT# U12.FLT# U9.FLT# X25.9
 DRV_RDY            [ra ngoai] U10.RDY U11.RDY U12.RDY U9.RDY X25.10
 DRV_RST#           [ra ngoai] U10.RST# U11.RST# U12.RST# U9.RST# X25.11
+DS1B               [ra ngoai] R50.2 X24.9
 E1B                [ra ngoai] C59.2 C60.2 C61.1 D16.2 D17.2 PS5.COM R53.2 U9.GND2 X24.2
 E3B                [ra ngoai] C67.2 C68.2 C69.1 D20.2 D21.2 PS7.COM R61.2 U11.GND2 X24.6
 G1B                [ra ngoai] D16.1 R51.2 R52.2 R53.1 U9.CLAMP X24.1
@@ -18,7 +18,6 @@ Net-(C59-Pad1)     C59.1 R50.1 U9.DESAT
 Net-(C63-Pad1)     C63.1 R54.1 U10.DESAT
 Net-(C67-Pad1)     C67.1 R58.1 U11.DESAT
 Net-(C71-Pad1)     C71.1 R62.1 U12.DESAT
-Net-(D15-Pad1)     D15.1 R50.2
 Net-(D17-Pad1)     D17.1 R54.2
 Net-(D19-Pad1)     D19.1 R58.2
 Net-(D21-Pad1)     D21.1 R62.2

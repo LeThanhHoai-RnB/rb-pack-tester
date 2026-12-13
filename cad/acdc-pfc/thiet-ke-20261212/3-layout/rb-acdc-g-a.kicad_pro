@@ -137,29 +137,48 @@
     "pcb_color": "rgba(0, 0, 0, 0.000)",
     "schematic_color": "rgba(0, 0, 0, 0.000)",
     "wire_width": 6
-   },
-   {
-    "name": "R0",
-    "clearance": 0.2,
-    "track_width": 0.3,
-    "via_diameter": 0.7,
-    "via_drill": 0.3,
-    "bus_width": 12,
-    "diff_pair_gap": 0.25,
-    "diff_pair_via_gap": 0.25,
-    "diff_pair_width": 0.2,
-    "line_style": 0,
-    "microvia_diameter": 0.3,
-    "microvia_drill": 0.1,
-    "pcb_color": "rgba(0, 0, 0, 0.000)",
-    "schematic_color": "rgba(0, 0, 0, 0.000)",
-    "wire_width": 6
    }
   ],
   "netclass_patterns": [
    {
     "netclass": "LV",
     "pattern": "GND"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "VEE_1A"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "VDD_1A"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "E1A"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "+24V_DRV"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "G1A"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_C43_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "DS1A"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_R35_1"
+   },
+   {
+    "netclass": "I1",
+    "pattern": "N_R36_1"
    },
    {
     "netclass": "LV",
@@ -182,60 +201,8 @@
     "pattern": "+3V3"
    },
    {
-    "netclass": "I1",
-    "pattern": "VEE_1A"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "G1A"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_R36_1"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "VDD_1A"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_R35_1"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "E1A"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_C43_1"
-   },
-   {
-    "netclass": "LV",
-    "pattern": "+24V_DRV"
-   },
-   {
-    "netclass": "I1",
-    "pattern": "N_D7_1"
-   },
-   {
-    "netclass": "R0",
-    "pattern": "DCP"
-   },
-   {
-    "netclass": "LV",
-    "pattern": "PWM_2A"
-   },
-   {
     "netclass": "I2",
     "pattern": "VEE_2A"
-   },
-   {
-    "netclass": "I2",
-    "pattern": "G2A"
-   },
-   {
-    "netclass": "I2",
-    "pattern": "N_R40_1"
    },
    {
     "netclass": "I2",
@@ -243,11 +210,15 @@
    },
    {
     "netclass": "I2",
-    "pattern": "N_R39_1"
+    "pattern": "PHA_SW"
    },
    {
     "netclass": "I2",
-    "pattern": "PHA_SW"
+    "pattern": "N_D9_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "G2A"
    },
    {
     "netclass": "I2",
@@ -255,11 +226,15 @@
    },
    {
     "netclass": "I2",
-    "pattern": "N_D9_1"
+    "pattern": "N_R39_1"
+   },
+   {
+    "netclass": "I2",
+    "pattern": "N_R40_1"
    },
    {
     "netclass": "LV",
-    "pattern": "PWM_3A"
+    "pattern": "PWM_2A"
    },
    {
     "netclass": "I3",
@@ -267,19 +242,7 @@
    },
    {
     "netclass": "I3",
-    "pattern": "G3A"
-   },
-   {
-    "netclass": "I3",
-    "pattern": "N_R44_1"
-   },
-   {
-    "netclass": "I3",
     "pattern": "VDD_3A"
-   },
-   {
-    "netclass": "I3",
-    "pattern": "N_R43_1"
    },
    {
     "netclass": "I3",
@@ -287,15 +250,27 @@
    },
    {
     "netclass": "I3",
+    "pattern": "N_D11_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "G3A"
+   },
+   {
+    "netclass": "I3",
     "pattern": "N_C51_1"
    },
    {
     "netclass": "I3",
-    "pattern": "N_D11_1"
+    "pattern": "N_R43_1"
+   },
+   {
+    "netclass": "I3",
+    "pattern": "N_R44_1"
    },
    {
     "netclass": "LV",
-    "pattern": "PWM_4A"
+    "pattern": "PWM_3A"
    },
    {
     "netclass": "I4",
@@ -303,19 +278,7 @@
    },
    {
     "netclass": "I4",
-    "pattern": "G4A"
-   },
-   {
-    "netclass": "I4",
-    "pattern": "N_R48_1"
-   },
-   {
-    "netclass": "I4",
     "pattern": "VDD_4A"
-   },
-   {
-    "netclass": "I4",
-    "pattern": "N_R47_1"
    },
    {
     "netclass": "I4",
@@ -323,11 +286,27 @@
    },
    {
     "netclass": "I4",
+    "pattern": "N_D13_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "G4A"
+   },
+   {
+    "netclass": "I4",
     "pattern": "N_C55_1"
    },
    {
     "netclass": "I4",
-    "pattern": "N_D13_1"
+    "pattern": "N_R47_1"
+   },
+   {
+    "netclass": "I4",
+    "pattern": "N_R48_1"
+   },
+   {
+    "netclass": "LV",
+    "pattern": "PWM_4A"
    }
   ]
  },

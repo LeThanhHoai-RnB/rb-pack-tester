@@ -67,3 +67,18 @@ Bản vẽ cơ khí đã sinh lại theo bố trí mới (`16-ho-so-duyet-co-khi
 ## 7. Cập nhật 13/12/2026 (lần 4) — khung rack 19 inch
 
 Vỏ đổi sang 440 × 840 × 355 (8U). Bản vẽ cơ khí nay gồm 13 chi tiết (thêm GC-12 tấm đỡ cầu chì DC, GC-13 thanh kẹp cáp pha; GC-06 chỉ còn 2 thanh cái TC4, TC5): GC-01 thân vỏ, GC-02 nắp, GC-03 sàn khoang điều khiển (thay vách ngăn), GC-04 giá cầu chì lưới, GC-05 tấm cách điện dưới tụ, GC-06 thanh cái, GC-07 tản nhiệt 380 × 170 (85 cánh), GC-08 giá Hall, GC-09 tấm cách điện bo R, GC-10 tai rack 8U, GC-11 sàn sau. Lỗ rack trên GC-10 ghi theo trí nhớ về EIA-310 — phải đối chiếu trước khi gia công.
+
+## 8. Cập nhật 13/12/2026 — bản PA-1 (14 bản vẽ)
+
+- **GC-04** nay là nóc kênh gió (tấm sau, đỡ tầng khí cụ); bản giá cầu chì lưới đã bỏ (cầu chì lưới bắt thẳng lên nóc kênh).
+- **GC-12** còn 1 tấm đỡ cho 2 cầu chì DC cạnh nhau. **GC-06** hai thanh cái TC4, TC5 tính lại theo vị trí cầu chì mới (cùng dài 310 mm).
+- **GC-14** mới: tấm chắn cách điện giữa các bo driver.
+- **GC-01** thêm lỗ quạt 60, cửa thoát khoang điện tử ở mặt sau; đáy vỏ là đáy kênh gió nên không khoan lỗ thừa.
+- Chưa vẽ: vách dẫn gió hai bên tản nhiệt, ba tấm nóc nhỏ, khung tấm lọc, sàn sau kiểu bản lề.
+
+- **GC-15** (13/12): tấm hướng gió giàn tụ bus — vách chắn có cửa sổ và hầm chữ U trải phẳng, polycarbonate V-0 2 mm. Tổng 15 bản vẽ.
+
+- **GC-16** (13/12): tấm lót cách điện dưới bo P2 và bo S. Tổng 16 bản vẽ. Yêu cầu lắp ráp: `21-yeu-cau-lap-rap.md`.
+
+- **13/12 — D-1:** bo G-A/B/C nay **116 × 99 mm** (dòng 156 × 82 ở bảng trên là bản cũ), 4 lớp, 1,6 mm, hai hàng rãnh phay cách ly. **GC-14** đổi thành tấm cách điện polycarbonate 0,5 mm giữa bo driver và P1 (3 tấm). Bo P1 thêm 12 lỗ trụ nhựa M3 cho bo driver, 5 lỗ đỡ giàn tụ và hầm gió. File sản xuất của bo G và P1 phải xuất lại từ bản mới.
+- File sản xuất của bo P1 và ba bo G đã xuất lại từ bản D-1 (13/12).

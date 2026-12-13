@@ -528,7 +528,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3A | W70–6 | G-A X22.6 |
 | 7 | G4A | W70–7 | G-A X22.7 |
 | 8 | DCN | W70–8 | G-A X22.8 |
-| 9 | DCP | W70–9 | G-A X22.9 |
+| 9 | DS1A | W70–9 | G-A X22.9 |
 
 **Bo P1 — X9**
 
@@ -542,7 +542,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3B | W71–6 | G-B X24.6 |
 | 7 | G4B | W71–7 | G-B X24.7 |
 | 8 | DCN | W71–8 | G-B X24.8 |
-| 9 | DCP | W71–9 | G-B X24.9 |
+| 9 | DS1B | W71–9 | G-B X24.9 |
 
 **Bo P1 — X10**
 
@@ -556,7 +556,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3C | W72–6 | G-C X26.6 |
 | 7 | G4C | W72–7 | G-C X26.7 |
 | 8 | DCN | W72–8 | G-C X26.8 |
-| 9 | DCP | W72–9 | G-C X26.9 |
+| 9 | DS1C | W72–9 | G-C X26.9 |
 
 **Bo P2 — X11**
 
@@ -667,7 +667,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3A | W70–6 | P1 X8.6 |
 | 7 | G4A | W70–7 | P1 X8.7 |
 | 8 | DCN | W70–8 | P1 X8.8 |
-| 9 | DCP | W70–9 | P1 X8.9 |
+| 9 | DS1A | W70–9 | P1 X8.9 |
 
 **Bo G-A — X23**
 
@@ -698,7 +698,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3B | W71–6 | P1 X9.6 |
 | 7 | G4B | W71–7 | P1 X9.7 |
 | 8 | DCN | W71–8 | P1 X9.8 |
-| 9 | DCP | W71–9 | P1 X9.9 |
+| 9 | DS1B | W71–9 | P1 X9.9 |
 
 **Bo G-B — X25**
 
@@ -729,7 +729,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | 6 | E3C | W72–6 | P1 X10.6 |
 | 7 | G4C | W72–7 | P1 X10.7 |
 | 8 | DCN | W72–8 | P1 X10.8 |
-| 9 | DCP | W72–9 | P1 X10.9 |
+| 9 | DS1C | W72–9 | P1 X10.9 |
 
 **Bo G-C — X27**
 

@@ -2,6 +2,8 @@
 
 > Viết lại 13/12/2026 sau khi anh Hoài chọn ép về rack 19 inch. Bản nháp khái niệm, dựng bằng khối hộp bao. **Cần kỹ sư cơ khí duyệt** và làm bản vẽ chế tạo trước khi gia công. Thiết kế mới của Red-Blue. Các bản trước (680 × 800 × 300) xem lịch sử git; so sánh hai bản ở `16-ho-so-duyet-co-khi.md` mục 5.
 
+> **Cập nhật 13/12/2026 — bản PA-1 (anh Hoài chọn):** tầng dưới nay là **kênh gió kín** chứa cánh tản nhiệt và 3 cuộn cảm thẳng hàng; toàn bộ khí cụ phía sau (bo R, cầu chì, cuộn lọc đồng pha, contactor, điện trở) dời lên trên nóc kênh (cao độ 131); sàn điều khiển và sàn sau cùng cao độ 245; cầu chì DC đặt cạnh nhau một tầng; thêm 2 quạt 80 × 38 và 1 quạt 60 có tấm lọc cho khoang điện tử; thêm tấm chắn giữa các bo driver (G-1). Vỏ vẫn 440 × 840 × 355, 108 khối, 0 chồng lấn, khoảng 105 kg. **Mô tả tầng và các khe ở các mục bên dưới là của bản trước khi có kênh kín; số liệu hiện hành xem `18-ho-so-phuong-an-duong-gio-tach-lop.md` mục 7 và `vo_data.py`.**
+
 ## 1. Tóm tắt
 
 | Hạng mục | Giá trị |
@@ -66,3 +68,5 @@ Số liệu ở `7-lam-mat/09-lam-mat-quat-cach-dien.md`. Tóm tắt: 3 quạt c
 6. Ba pha không đối xứng: cáp của cuộn thứ ba (khoang sau) dài hơn và đi đường khác.
 7. Khoảng 20 mm tới vỏ là giá trị thiết kế, chưa đối chiếu tiêu chuẩn.
 8. Biến áp cách ly 50 Hz nằm ngoài vỏ này.
+
+> **Cập nhật 13/12/2026 — D-1:** ba bo driver nay là 116 × 99 mm, **úp ngang** ngay trên từng mô-đun, cách mặt bo P1 11 mm, trên 4 trụ nhựa; không còn cắm đứng, không còn chồng nhau, không còn tấm chắn G-1. Giữa bo driver và P1 có tấm polycarbonate 0,5 mm (GC-14). Mô hình 118 khối, 0 chồng lấn. Các đoạn phía trên còn ghi "cắm đứng" hoặc "chồng nhau 34 mm" là bản cũ.

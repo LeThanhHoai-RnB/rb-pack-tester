@@ -135,7 +135,7 @@ J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat,KHUNG,DC,11
 R33,3 x 100R 5W (giu K1),"Dien tro giu cuon K1 100 Ohm 5 W day quan, 3 cai (1 cai noi tiep moi cuon ro-le, dat tren bo ro-le AC)",,1 - Cong suat,R,COIL,1
 U5,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver,G-A,CH1,1
 R34,1k,R 1 k 1% 0805,,2 - Gate driver,G-A,CH1,2
-D7,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver,G-A,CH1,3
+D7,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver,P1,CH1,3
 C43,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver,G-A,CH1,4
 R35,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-A,CH1,5
 R36,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-A,CH1,6
@@ -183,7 +183,7 @@ C57,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver,G-A,CH4,11
 C58,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver,G-A,CH4,12
 U9,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver,G-B,CH1,13
 R50,1k,R 1 k 1% 0805,,2 - Gate driver,G-B,CH1,14
-D15,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver,G-B,CH1,15
+D15,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver,P1,CH1,15
 C59,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver,G-B,CH1,16
 R51,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-B,CH1,17
 R52,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-B,CH1,18
@@ -231,7 +231,7 @@ C73,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Gate driver,G-B,CH4,23
 C74,100nF,Tu gom 100 nF 50 V X7R,,2 - Gate driver,G-B,CH4,24
 U13,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver,G-C,CH1,25
 R66,1k,R 1 k 1% 0805,,2 - Gate driver,G-C,CH1,26
-D23,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Gate driver,G-C,CH1,27
+D23,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver,P1,CH1,27
 C75,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Gate driver,G-C,CH1,28
 R67,Rg_on 3R3 2W,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-C,CH1,29
 R68,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),,2 - Gate driver,G-C,CH1,30
@@ -562,9 +562,9 @@ X4,"BO R: coc luoi vao K1 (3 x M6, tu cuon chan CM)","Coc dong M6 han len PCB, 1
 X5,BO R: coc ra cuon cam L (3 x M6),"Coc dong M6 han len PCB, 100 A",,5 - Giac noi giua cac bo,R,X,5
 X6,BO R: cuon + tiep diem phu K1 (ve bo C),Giac 5 chan 5.08 mm co khoa,,5 - Giac noi giua cac bo,R,X,6
 X7,Lay mau ap bus sang bo S,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,P1,X,7
-X8,Giac bo driver G-A,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo,P1,X,8
-X9,Giac bo driver G-B,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo,P1,X,9
-X10,Giac bo driver G-C,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo,P1,X,10
+X8,Giac bo driver G-A,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo,P1,X,8
+X9,Giac bo driver G-B,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo,P1,X,9
+X10,Giac bo driver G-C,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo,P1,X,10
 X11,Luoi sau cau chi nhanh (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,11
 X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,12
 X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,13
@@ -576,11 +576,11 @@ X18,Ap luoi tu bo P2,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac 
 X19,Ap bus tu bo P1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,19
 X20,Ap cong DC (sau K3/K4),"Giac cao ap 2 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,20
 X21,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),,5 - Giac noi giua cac bo,S,X,21
-X22,Cam len bo P1 (chan phu mo-dun),O cam cao ap 9 cuc,,5 - Giac noi giua cac bo,G-A,X,22
+X22,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-A,X,22
 X23,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-A,X,23
-X24,Cam len bo P1 (chan phu mo-dun),O cam cao ap 9 cuc,,5 - Giac noi giua cac bo,G-B,X,24
+X24,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-B,X,24
 X25,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-B,X,25
-X26,Cam len bo P1 (chan phu mo-dun),O cam cao ap 9 cuc,,5 - Giac noi giua cac bo,G-C,X,26
+X26,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-C,X,26
 X27,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-C,X,27
 X28,Tin hieu do ap tu bo S,Giac 2x8 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,28
 X29,Ra bo driver G-A,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,29

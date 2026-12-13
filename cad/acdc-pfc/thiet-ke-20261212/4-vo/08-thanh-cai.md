@@ -57,3 +57,7 @@ Tuyến DC đổi theo bố trí mới: TC4/TC5 = P1 X2 → cầu chì F5/F6; TC
 - **Các đoạn khác dùng cáp:** J1 → cầu chì lưới (W01) và contactor → J2 (W08) phải xuyên sàn thép sau nên thanh cái cứng khó lắp; cầu chì DC → Hall → contactor phải luồn qua lỗ cảm biến. Cáp 35 mm² phía lưới, 16 mm² phía DC như danh sách cáp.
 - Yêu cầu cách điện và lắp ở mục 4 vẫn áp dụng; điện áp DC nay tối đa 950 V (ngưỡng quá áp), không phải 1100 V.
 - Thanh cái chưa có trong mô hình 3D.
+
+## 7. Bản PA-1 (13/12/2026)
+
+Cầu chì DC F5, F6 nay đặt cạnh nhau trên nóc kênh gió (cao độ 137). Hai thanh cái TC4, TC5 tính lại: cùng 20 × 3, dài 310 mm (bản vẽ GC-06). Phần còn lại vẫn là cáp.

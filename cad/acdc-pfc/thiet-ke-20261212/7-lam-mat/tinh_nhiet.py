@@ -17,7 +17,7 @@ FAN_W_MAX = 28.0                             # W dien moi quat o 100 % (gia dinh
 P_MOD = {"400 V": 1057.0, "342 V": 1266.0}; P_KHAC = {"400 V": 615.0, "342 V": 775.0}   # cuon cam + tu + khac (toa vao gio / vo)
 P_IGBT = {"400 V": 93.0, "342 V": 112.0}; P_DIODE = {"400 V": 45.0, "342 V": 54.0}
 RTH_IGBT, RTH_DIODE = 0.05 + 0.20, 0.08 + 0.35  # vo-tan + moi noi-vo (gia dinh)
-K_SAU = 6.0                                  # ton that ngoai tan nhiet, tinh tren van toc ong gio: luoi + tam loc bui dau vao ~3, cuon cam ~1.5, cua thoat duc lo ~1.5 - GIA DINH
+K_SAU = 9.0                                  # PA-1 (13/12): luoi loc tho dau vao ~3; 3 cuon cam thang hang trong kenh (moi cuon chan 150/437 be rong, v cuc bo ~1,46 v kenh) ~4,3; cua thoat duc lo ~1,5 - GIA DINH
 A_DUCT = 0.437 * 0.120                       # tiet dien khoang gio duoi
 BYPASS = 0.15                                # phan gio khong qua khe canh du da co tam dan gio - GIA DINH
 

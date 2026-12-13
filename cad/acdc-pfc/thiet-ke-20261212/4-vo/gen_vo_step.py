@@ -20,6 +20,7 @@ for b in [b for b in d.B if b[0] == 1]: truoc = truoc.cut(Part.makeCylinder(57, 
 b = [b for b in d.B if b[0] == 14][0]; truoc = truoc.cut(Part.makeBox(b[6], T * 3, b[8], V(b[3], -T, b[5])))
 sau = Part.makeBox(W, T, H - T, V(0, D - T, T))
 vx, vz, vw, vh = d.VENT; sau = sau.cut(Part.makeBox(vw, T * 3, vh, V(vx, D - 2 * T, vz)))
+for (vx, vz, vw, vh) in getattr(d, "VENT2", []): sau = sau.cut(Part.makeBox(vw, T * 3, vh, V(vx, D - 2 * T, vz)))
 for b in [b for b in d.B if b[0] in (22, 23)]: sau = sau.cut(Part.makeBox(b[6], T * 3, b[8], V(b[3], D - 2 * T, b[5])))
 trai = Part.makeBox(T, D - 2 * T, H - T, V(0, T, T)); phai = Part.makeBox(T, D - 2 * T, H - T, V(W - T, T, T))
 than = day.fuse([truoc, sau, trai, phai])

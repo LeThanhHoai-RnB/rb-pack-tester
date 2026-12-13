@@ -1,0 +1,22 @@
+TU BUS B43544E9108M0 - bus 880 V, 50 kW, co tam huong gio. ESR 100 Hz: 20 C 65 / 40 C 46 / 60 C 32 mOhm; ESR 16 kHz: 44 / 23 / 12 mOhm
+
+1) Dong gon moi tu (A rms) tu mo phong 880 V:
+   luoi 400 V, nap pack 50 kW : tong 7.79 | tan so thap (< 2 kHz, chu yeu 150 Hz) 0.52 | dong cat (16/32 kHz va cao hon) 7.77
+   luoi 400 V, tra luoi 50 kW : tong 7.50 | tan so thap (< 2 kHz, chu yeu 150 Hz) 0.53 | dong cat (16/32 kHz va cao hon) 7.48
+   luoi 342 V, nap pack 50 kW : tong 9.37 | tan so thap (< 2 kHz, chu yeu 150 Hz) 0.67 | dong cat (16/32 kHz va cao hon) 9.34
+   luoi 342 V, tra luoi 50 kW : tong 8.98 | tan so thap (< 2 kHz, chu yeu 150 Hz) 0.57 | dong cat (16/32 kHz va cao hon) 8.96
+
+2) Truong hop xau nhat ve dong (luoi 342 V, nap pack 50 kW): nhiet do va tuoi tho
+truong hop                                     P (W)   gio (C)  vo (C)  loi (C) I quy 100Hz / cho phep tuoi tho (h) nam   
+luoi 400 V danh dinh, TB nam 40 C              1.08    43       46      49      4.8 / 10.6 A      149000       17.0  
+TB nam 40 C, quat binh thuong                  1.45    43       47      51      5.8 / 10.6 A      127000       14.5  
+TB nam 40 C, 1 quat 80 hong                    1.28    46       51      55      5.8 / 10.6 A      98000        11.2  
+TB nam 40 C, dong +15 %, ESR +30 %             2.17    44       50      55      6.7 / 10.6 A      94000        10.8  
+TB nam 40 C, +15 %/+30 %, 1 quat hong          1.88    47       55      60      6.7 / 10.6 A      70000        8.0   
+cuc dai 45 C, quat binh thuong                 1.28    48       52      55      5.8 / 10.6 A      97000        11.1  
+cuc dai 45 C, 1 quat 80 hong                   1.14    51       56      58      5.8 / 10.6 A      75000        8.6   
+cuc dai 45 C, +15 %/+30 %, 1 quat hong         1.86    52       60      64      6.7 / 10.6 A      50000        5.7   
+
+Ton hao ca gian 24 tu (binh thuong): 35 W.
+Tieu chi: tuoi tho >= 10 nam (87 600 h, chay 24/7 day tai) o moi truong trung binh nam 40 C; dong quy doi <= dong cho phep.
+KET QUA: DAT o dieu kien chuan; KHONG DAT o truong hop xau chong (dong +15 %, ESR +30 %, 1 quat hong keo dai ca doi).

@@ -365,10 +365,10 @@ class Board:
         os.makedirs(out, exist_ok=True); nm = s.name
         s.rect(0, 0, s.W, s.H, "Edge.Cuts", 0.15)
         s.text("%s - BAN NHAP 12/12/2026 - FOOTPRINT GIU CHO - CHUA DUOC KY SU DUYET, KHONG DUA DI SAN XUAT" % s.title, 2, s.H - 1.2, 0.9)
-        for (net, layer, x1, y1, x2, y2) in s.zones:
-            s.items.append('(zone (net %d) (net_name "%s") (layer "%s") (hatch edge 0.5) (connect_pads yes (clearance 0.25)) (min_thickness 0.25) (filled_areas_thickness no) '
+        for zi, (net, layer, x1, y1, x2, y2) in enumerate(s.zones):
+            s.items.append('(zone (net %d) (net_name "%s") (layer "%s") (hatch edge 0.5) (priority %d) (connect_pads yes (clearance 0.25)) (min_thickness 0.25) (filled_areas_thickness no) '
                            '(fill yes (thermal_gap 0.3) (thermal_bridge_width 0.5) (island_removal_mode 0)) (polygon (pts (xy %s %s) (xy %s %s) (xy %s %s) (xy %s %s))))' % (
-                               s.nid(net), net, layer, f(x1), f(y1), f(x2), f(y1), f(x2), f(y2), f(x1), f(y2)))
+                               s.nid(net), net, layer, zi, f(x1), f(y1), f(x2), f(y1), f(x2), f(y2), f(x1), f(y2)))
         LAY = '(layers (0 "F.Cu" signal) %s(31 "B.Cu" signal) (36 "B.SilkS" user) (37 "F.SilkS" user) (38 "B.Mask" user) (39 "F.Mask" user) (34 "B.Paste" user) (35 "F.Paste" user) ' \
               '(40 "Dwgs.User" user) (41 "Cmts.User" user) (44 "Edge.Cuts" user) (46 "B.CrtYd" user) (47 "F.CrtYd" user) (48 "B.Fab" user) (49 "F.Fab" user))' % ('(1 "In1.Cu" power) (2 "In2.Cu" power) ' if s.layers == 4 else "")
         with open("%s/%s.kicad_pcb" % (out, nm), "w", encoding="utf-8") as fo:

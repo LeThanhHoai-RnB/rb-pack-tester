@@ -1,4 +1,4 @@
-Kiem tra giao tiep giua cac bo: 109 net di qua >= 2 bo, 0 loi
+Kiem tra giao tiep giua cac bo: 112 net di qua >= 2 bo, 0 loi
 
 
-So linh kien tung bo: P1=79, P2=30, S=68, G-A=50, G-B=50, G-C=50, R=5, C=214, KHUNG=48
+So linh kien tung bo: P1=82, P2=30, S=68, G-A=49, G-B=49, G-C=49, R=5, C=214, KHUNG=48

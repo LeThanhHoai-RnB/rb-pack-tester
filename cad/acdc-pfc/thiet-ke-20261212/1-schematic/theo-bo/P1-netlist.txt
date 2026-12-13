@@ -1,8 +1,11 @@
 Netlist rieng cua bo P1 - cong suat + DC-link (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
 DCN                [ra ngoai] C14.2 C16.2 C18.2 C22.2 C26.2 C30.2 C34.2 C38.2 C42.2 Q12.E Q4.E Q8.E R10.2 R14.2 R18.2 R22.2 R26.2 R30.2 X10.8 X2.2 X7.3 X8.8 X9.8
-DCP                [ra ngoai] C13.1 C15.1 C17.1 C19.1 C23.1 C27.1 C31.1 C35.1 C39.1 Q1.C Q5.C Q9.C R11.1 R15.1 R19.1 R23.1 R27.1 R7.1 X10.9 X2.1 X3.1 X7.1 X8.9 X9.9
+DCP                [ra ngoai] C13.1 C15.1 C17.1 C19.1 C23.1 C27.1 C31.1 C35.1 C39.1 D15.2 D23.2 D7.2 Q1.C Q5.C Q9.C R11.1 R15.1 R19.1 R23.1 R27.1 R7.1 X2.1 X3.1 X7.1
 DIS_R              [ra ngoai] X3.2
+DS1A               [ra ngoai] D7.1 X8.9
+DS1B               [ra ngoai] D15.1 X9.9
+DS1C               [ra ngoai] D23.1 X10.9
 E1A                [ra ngoai] D1.2 Q1.E Q2.C X8.2
 E1B                [ra ngoai] D3.2 Q5.E Q6.C X9.2
 E1C                [ra ngoai] D5.2 Q10.C Q9.E X10.2

@@ -3,10 +3,10 @@
 2,"Tan nhiet nhom 380x170: de 15 + canh 90",1,9.1
 3,"Mo-dun NPC Vincotech flow2 107x47 (3 cai)",3,0.6
 4,"Bo P1 cong suat + DC-link 414x400",1,1.4
-5,"Bo driver cong G 156x82 (3 cai, cam dung len P1)",3,0.4
-6,"Tam ngan cach dien 2 mm (duoi gian tu, lam tran khoang gio)",1,0.3
-7,"Cuon 300 uH phia bo bien doi L2 L4 L6 (2 duoi P1 + 1 o khoang sau)",3,30.0
-8,"Cau chi DC F5, F6 gBat 80 A NH1XL (xep 2 tang tren su do, cach contactor >= 30 mm)",2,0.9
+5,"Bo driver cong G 116x99 (3 cai, up ngang tren mo-dun, cam bo-bo len P1)",3,0.4
+6,"Tam cach dien 2 mm tren noc kenh, duoi bo P1",2,0.4
+7,"Cuon 300 uH L2 L4 L6: 3 cuon thang hang trong kenh gio (tam chan khong, cap H)",3,30.0
+8,"Cau chi DC F5, F6 gBat 80 A NH1XL (canh nhau, cach contactor >= 30 mm)",2,0.9
 9,"Cam bien Hall LEM LA 205-S (3 AC + 1 DC)",4,0.4
 10,"San khoang dieu khien: thep 1,5 mm o cao do 245",1,2.2
 11,"Bo dieu khien C 220x160 (nam ngang tren tru 12 mm)",1,0.5
@@ -16,29 +16,37 @@
 15,"Bo R ro-le AC K1 250x122 (dung sat vach trai, 3 ro-le G9KA)",1,1.1
 16,"Cuon loc dong pha FL1",1,3.0
 17,"Bo P2 325x205 loc luoi + nap mem AC (nam ngang tren san sau, tru 12 mm)",1,2.1
-19,"Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong)",3,0.6
-20,"Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31",2,0.9
+19,"Dien tro nap AC 22 Ohm R1 R3 R5 (tang tren, tren gia)",3,0.6
+20,"Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31 (xep 2)",2,0.9
 21,"Contactor DC TE ECK100B (4 cai: K3 K4 K5 K6)",4,0.7
 22,"Cau dau luoi L1 L2 L3 (M8) - mat sau",1,0.6
 23,"Cau dau DC+ DC- (M8) - mat sau",1,0.5
 24,"Coc noi dat PE M8 (mat sau)",1,0.1
 25,"Tu bus D35 x 70",24,2.6
 29,"Bo S do ap cach ly 206x104 (nam ngang tren san sau, tru 12 mm)",1,0.3
-30,"Dien tro dap Rd 0,5 Ohm R2 R4 R6 (xep chong)",3,0.6
-31,"Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)",1,1.2
+30,"Dien tro dap Rd 0,5 Ohm R2 R4 R6 (bat truc tiep len noc kenh thep, co keo tan nhiet)",3,0.6
+31,"Cau chi luoi F1-F3 aR 125 A (de bat san, canh cuon loc dong pha)",1,1.2
 32,"De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)",1,0.6
 33,"Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)",5,0.2
-34,"Quat 80x80x25 cho tang giua (2 cai)",2,0.2
+34,"Quat 80x80x38 cho tang luc va tang khi cu (2 cai, co tam loc)",2,0.3
 35,"De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat bo R)",1,0.2
-37,"Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)",3,0.8
 38,"Giac 230 V phu (mat sau)",1,0.1
-39,"Cau chi nhanh xa F4 10x85 (de gan khung)",1,0.1
+39,"Cau chi nhanh xa F4 10x85 (de gan san)",1,0.1
 40,"Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc",1,0.6
 41,"Tam cach dien 2 mm giua bo R va vach trai",1,0.1
-42,"San sau: thep 2 mm o cao do 175, do bo P2 va bo S",1,2.2
-43,"Tam do cau chi DC: GPO-3 6 mm tren tru cach dien (2 tam)",2,0.3
+42,"San sau: thep 2 mm o cao do 245, do bo P2 va bo S",1,1.8
+43,"Tam do cau chi DC: GPO-3 6 mm (1 tam, 2 cau chi canh nhau)",1,0.2
 44,"Thanh kep 3 cap pha trong khe trai tan nhiet (2 bo)",2,0.1
+45,"Luoi loc tho + khung quat 120 (3 cai, thao tu mat truoc)",3,0.3
+46,"Noc kenh gio: thep 2 mm, dan gioang (truoc tan nhiet / 2 ben / sau tan nhiet toi mat sau)",4,4.4
+47,"Tam dan gio bit khe ben tan nhiet (ben trai co khe choi cho 3 cap pha)",2,0.1
+48,"Oc siet cap kin M25 qua noc kenh (6 cai: 3 truoc ve Hall, 3 sau ve bo R)",6,0.2
+49,"Tam cach dien giua bo driver va bo P1: polycarbonate 0,5 mm (3 tam)",3,0.0
+50,"Tam loc G3 + khung cho quat nho (2 x 80, 1 x 60)",3,0.1
+51,"Quat 60x60x25 cho tang dieu khien va tang bo P2/S (1 cai, co tam loc)",1,0.1
+52,"Tam huong gio gian tu bus: polycarbonate V-0 2 mm (vach chan co cua so + ham chu U, treo duoi san dieu khien)",6,0.2
+53,"Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate 1 mm, gap mep",2,0.1
 26,"Vo thep (day 1,5 + vach + nap 1,2)",1,24.0
 27,"Day dan, thanh cai",1,5.0
 28,"Oc vit, gia do, tru cach dien",1,3.0
-,"TONG",,100.8
+,"TONG",,105.1

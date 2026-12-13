@@ -1,4 +1,4 @@
-Kiem tra dau noi (gen_dau_noi.py): 52 cap/bo day + 3 cho cam truc tiep, 199 loi day; 130 net da kiem lien thong; 0 LOI
+Kiem tra dau noi (gen_dau_noi.py): 52 cap/bo day + 3 cho cam truc tiep, 199 loi day; 133 net da kiem lien thong; 0 LOI
 
 
 

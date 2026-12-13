@@ -63,7 +63,7 @@ box("MCU", "U", left=MCU_L, right=MCU_R, w=45.72)
 prj = Project("rb-acdc")
 
 # linh kien nao thuoc bo nao: theo tien to cua "cap linh kien"; khong khop -> bo mac dinh cua trang (sh.board)
-BOARD_RULES = [("Ro-le han bo AC 1 cuc", "R"), ("Dien tro giu cuon K1", "R"), ("Contactor DC K3/K4", "KHUNG"), ("Cau chi nhanh xa gPV", "KHUNG"), ("Cau chi 2 A cham 5x20", "C"), ("LDO 3.3 V 150 mA", "S"), ("Tu gom 1 uF X7R 25 V", "S"), ("Cam bien dong Hall", "KHUNG"), ("Cau chi DC gBat 80 A", "KHUNG"), ("Cau chi day do 1 A 10x38 (690 VAC)", "P2"), ("Terminal M8", "KHUNG"), ("Cau chi ban dan aR 125 A", "KHUNG"), ("Cau chi nhanh", "KHUNG"), ("Cau chi day do", "KHUNG"), ("Cuon chan common-mode", "KHUNG"), ("Varistor 510", "P2"), ("Tu X2", "P2"), ("Tu Y2", "P2"), ("Dien tro dap tu Y", "P2"),
+BOARD_RULES = [("2 diode nhanh 1 kV noi tiep (DESAT kenh 1", "P1"), ("Ro-le han bo AC 1 cuc", "R"), ("Dien tro giu cuon K1", "R"), ("Contactor DC K3/K4", "KHUNG"), ("Cau chi nhanh xa gPV", "KHUNG"), ("Cau chi 2 A cham 5x20", "C"), ("LDO 3.3 V 150 mA", "S"), ("Tu gom 1 uF X7R 25 V", "S"), ("Cam bien dong Hall", "KHUNG"), ("Cau chi DC gBat 80 A", "KHUNG"), ("Cau chi day do 1 A 10x38 (690 VAC)", "P2"), ("Terminal M8", "KHUNG"), ("Cau chi ban dan aR 125 A", "KHUNG"), ("Cau chi nhanh", "KHUNG"), ("Cau chi day do", "KHUNG"), ("Cuon chan common-mode", "KHUNG"), ("Varistor 510", "P2"), ("Tu X2", "P2"), ("Tu Y2", "P2"), ("Dien tro dap tu Y", "P2"),
                ("Contactor 3P", "KHUNG"), ("Ro-le 3 cuc 16 A", "P2"), ("Dien tro nap day quan", "KHUNG"), ("Cuon cam phia", "KHUNG"), ("Dien tro dap LCL", "KHUNG"), ("Tu loc AC MKP", "P2"),
                ("Ong phong khi", "P2"), ("Dien tro xa 1 k", "KHUNG"), ("Contactor DC 1500", "KHUNG"), ("Dien tro nap DC 220", "KHUNG"),
                ("Dien tro cao ap 400 k", "S"), ("Khuech dai cach ly", "S"), ("Tu 1 nF C0G", "S"), ("DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong", "S"), ("NTC 10 k dau cot", "KHUNG")]
@@ -220,8 +220,10 @@ def gate():
             G(d["FLT#"], "DRV_FLT_%s#" % ph, "L"); G(d["RST#"], "DRV_RST#", "L"); G(d["GND1"], "GND", "L")
             # DESAT
             rds = S("R_H", "R", "1k", X + 13.5, Y - 9, cls="R 1 k 1% 0805")
-            dds = S("D_H", "D", "2x diode nhanh 1kV nt", X + 19, Y - 9, cls="2 diode nhanh 1 kV noi tiep (DESAT), Cj thap")
+            # kenh 1: diode DESAT nam tren bo P1 sat chan DC+ cua mo-dun (bo driver up ngang khong con mang DCP); net DS1x di qua cum chan cam bo-bo
+            dds = S("D_H", "D", "2x diode nhanh 1kV nt", X + 19, Y - 9, cls="2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap" if n == 1 else "2 diode nhanh 1 kV noi tiep (DESAT), Cj thap")
             sh.w(d["DESAT"], rds["1"]); sh.w(rds["2"], dds["1"]); G(dds["2"], col, "R")
+            if n == 1: G(dds["1"], "DS1" + ph, "U")
             cb = S("C_H", "C", "100pF C0G", X + 13, Y - 13, cls="Tu 100 pF C0G 50 V (thoi gian mu DESAT)")
             sh.w(P(X + 8, Y - 9), P(X + 8, Y - 13), cb["1"]); G(cb["2"], em, "R")
             G(d["VCC2"], vdd, "R")
@@ -508,7 +510,7 @@ def links():
     sh = Sheet(prj, "acdc-5-giac-noi-bo.kicad_sch", "5 - Giac noi giua cac bo", "User 1120 520")
     S, G = mk(sh)
     sh.text(u(10), u(6), "GIAC NOI GIUA CAC BO: P1 cong suat + DC-link | P2 loc luoi + nap mem AC | S do ap cach ly | G-A/G-B/G-C driver cong | R ro-le AC K1 | C dieu khien | KHUNG = linh kien bat len khung, dau day truc tiep", 3.0, True)
-    HV9 = lambda ph: ["G1" + ph, "E1" + ph, "G2" + ph, "PH%s_SW" % ph, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DCP"]
+    HV9 = lambda ph: ["G1" + ph, "E1" + ph, "G2" + ph, "PH%s_SW" % ph, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DS1" + ph]
     LV12 = lambda ph: ["+24V_DRV", "GND", "+3V3", "GND"] + ["PWM_%d%s" % (n, ph) for n in (1, 2, 3, 4)] + ["DRV_FLT_%s#" % ph, "DRV_RDY", "DRV_RST#", "GND"]
     VS = [n for a in ("VGA", "VGB", "VGC", "VDCP", "VDCN", "VOUT") for n in ("VS_%s_P" % a, "VS_%s_N" % a)] + ["+3V3A", "AGND", "+5V", "GND"]
     cols = [
@@ -520,7 +522,7 @@ def links():
              ("BO R: coc ra cuon cam L (3 x M6)", "Coc dong M6 han len PCB, 100 A", ["LM_A", "LM_B", "LM_C"], "R"),
              ("BO R: cuon + tiep diem phu K1 (ve bo C)", "Giac 5 chan 5.08 mm co khoa", ["+24V_SAFE", "COIL_K1", "COIL_K1H", "+24V", "K1_AUX"], "R"),
              ("Lay mau ap bus sang bo S", "Giac cao ap 3 cuc, buoc >= 12.5 mm", ["DCP", "NP", "DCN"])] +
-            [("Giac bo driver G-%s" % ph, "Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP)", HV9(ph)) for ph in "ABC"]),
+            [("Giac bo driver G-%s" % ph, "Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)", HV9(ph)) for ph in "ABC"]),
      ("P2", [("Luoi sau cau chi nhanh (3 day)", "Dau day 3 cuc 400 VAC 16 A", ["FVG_A", "FVG_B", "FVG_C"]),
              ("Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)", "Dau day 3 cuc 400 VAC 16 A", ["FVC_A", "FVC_B", "FVC_C"]),
              ("Ra 3 dien tro nap AC (gan khung)", "Dau day 3 cuc 400 VAC 16 A", ["PRE_A", "PRE_B", "PRE_C"]),
@@ -532,7 +534,7 @@ def links():
             ("Ap bus tu bo P1", "Giac cao ap 3 cuc, buoc >= 12.5 mm", ["S_DCP", "S_NP", "S_DCN"]),
             ("Ap cong DC (sau K3/K4)", "Giac cao ap 2 cuc, buoc >= 12.5 mm", ["S_OUT_P", "S_OUT_N"]),
             ("Tin hieu do ap ve bo C", "Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi)", VS)]),
-    ] + [("G-" + ph, [("Cam len bo P1 (chan phu mo-dun)", "O cam cao ap 9 cuc", HV9(ph)),
+    ] + [("G-" + ph, [("Cam len bo P1 (chan phu mo-dun)", "O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)", HV9(ph)),
                       ("Tin hieu + nguon tu bo C", "Giac 2x6 chan 2.54 mm co khoa", LV12(ph))]) for ph in "ABC"] + [
      ("C", [("Tin hieu do ap tu bo S", "Giac 2x8 chan 2.54 mm co khoa", VS)] +
            [("Ra bo driver G-%s" % ph, "Giac 2x6 chan 2.54 mm co khoa", LV12(ph)) for ph in "ABC"] +

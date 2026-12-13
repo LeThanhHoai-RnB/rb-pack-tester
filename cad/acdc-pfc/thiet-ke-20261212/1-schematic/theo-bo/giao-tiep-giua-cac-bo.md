@@ -16,7 +16,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | G-A, G-B, G-C, KHUNG |
+| 1 | DCP | KHUNG |
 | 2 | DCN | G-A, G-B, G-C, KHUNG |
 | 3 | OUT_P | KHUNG |
 
@@ -24,18 +24,18 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | G-A, G-B, G-C, KHUNG |
+| 1 | DCP | KHUNG |
 | 2 | DIS_R | KHUNG |
 
 **X7 — Lay mau ap bus sang bo S** (Giac cao ap 3 cuc, buoc >= 12.5 mm)
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | DCP | G-A, G-B, G-C, KHUNG |
+| 1 | DCP | KHUNG |
 | 2 | NP | KHUNG |
 | 3 | DCN | G-A, G-B, G-C, KHUNG |
 
-**X8 — Giac bo driver G-A** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
+**X8 — Giac bo driver G-A** (Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -47,9 +47,9 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3A | G-A |
 | 7 | G4A | G-A |
 | 8 | DCN | G-A, G-B, G-C, KHUNG |
-| 9 | DCP | G-A, G-B, G-C, KHUNG |
+| 9 | DS1A | G-A |
 
-**X9 — Giac bo driver G-B** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
+**X9 — Giac bo driver G-B** (Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -61,9 +61,9 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3B | G-B |
 | 7 | G4B | G-B |
 | 8 | DCN | G-A, G-B, G-C, KHUNG |
-| 9 | DCP | G-A, G-B, G-C, KHUNG |
+| 9 | DS1B | G-B |
 
-**X10 — Giac bo driver G-C** (Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP))
+**X10 — Giac bo driver G-C** (Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -75,7 +75,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3C | G-C |
 | 7 | G4C | G-C |
 | 8 | DCN | G-A, G-B, G-C, KHUNG |
-| 9 | DCP | G-A, G-B, G-C, KHUNG |
+| 9 | DS1C | G-C |
 
 ## Bo P2 - loc luoi + nap mem AC
 
@@ -180,7 +180,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 ## Bo G-A - driver cong pha A
 
-**X22 — Cam len bo P1 (chan phu mo-dun)** (O cam cao ap 9 cuc)
+**X22 — Cam len bo P1 (chan phu mo-dun)** (O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -192,7 +192,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3A | P1 |
 | 7 | G4A | P1 |
 | 8 | DCN | P1, G-B, G-C, KHUNG |
-| 9 | DCP | P1, G-B, G-C, KHUNG |
+| 9 | DS1A | P1 |
 
 **X23 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 
@@ -213,7 +213,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 ## Bo G-B - driver cong pha B
 
-**X24 — Cam len bo P1 (chan phu mo-dun)** (O cam cao ap 9 cuc)
+**X24 — Cam len bo P1 (chan phu mo-dun)** (O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -225,7 +225,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3B | P1 |
 | 7 | G4B | P1 |
 | 8 | DCN | P1, G-A, G-C, KHUNG |
-| 9 | DCP | P1, G-A, G-C, KHUNG |
+| 9 | DS1B | P1 |
 
 **X25 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 
@@ -246,7 +246,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 ## Bo G-C - driver cong pha C
 
-**X26 — Cam len bo P1 (chan phu mo-dun)** (O cam cao ap 9 cuc)
+**X26 — Cam len bo P1 (chan phu mo-dun)** (O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun))
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -258,7 +258,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 6 | E3C | P1 |
 | 7 | G4C | P1 |
 | 8 | DCN | P1, G-A, G-B, KHUNG |
-| 9 | DCP | P1, G-A, G-B, KHUNG |
+| 9 | DS1C | P1 |
 
 **X27 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
 

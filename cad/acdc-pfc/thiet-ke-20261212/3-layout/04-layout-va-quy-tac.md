@@ -1,15 +1,15 @@
 # 04 — Layout: chia bo, đặt linh kiện, quy tắc đi dây
 
-> Bản nháp trên máy cho mạch tới 1100 V. **Phải được kỹ sư điện tử công suất duyệt và đối chiếu tiêu chuẩn trước khi đặt làm mạch.**
+> Bản nháp trên máy cho mạch bus 880 V (ngưỡng quá áp 950 V; bản đầu tính cho 1100 V). **Phải được kỹ sư điện tử công suất duyệt và đối chiếu tiêu chuẩn trước khi đặt làm mạch.**
 
 ## 1. Chia bo
 
 | Bo | Kích thước | Nội dung | Mức hoàn thành |
 |---|---|---|---|
-| **P1 — công suất + DC-link** | 460 × 385 mm, 4 lớp, đồng 105 µm (3 oz), dày 2,4 mm | 3 mô-đun NPC (bắt vít từ mặt dưới, nằm trên tản nhiệt), 6 tụ film sát chân mô-đun, 24 tụ bus + 24 điện trở cân bằng, cầu chì DC, Hall DC, rơ-le nạp DC K5, rơ-le xả K6, 3 Hall AC, cọc ra cuộn cảm và ra contactor | **Có file KiCad PCB, đã đặt linh kiện, đi mạch lực, DRC 0 lỗi** |
-| **P2 — lọc lưới + nạp mềm AC** | 325 × 170 mm, 2 lớp 70 µm | MOV/GDT, tụ X2/Y2, 3 tụ lọc Cf 20 µF, rơ-le nạp mềm K2, đầu dây ra 3 điện trở nạp và 3 điện trở dập, lấy mẫu áp lưới sang bo S. Bo mắc rẽ nhánh, dòng 100 A không đi qua | **Có PCB, DRC 0 vi phạm** (mục 2b) |
-| **G-A, G-B, G-C — driver cổng (3 bo cùng layout)** | 120 × 82 mm, 4 lớp | 4 kênh driver cách ly + 4 nguồn cách ly, đứng thẳng trên P1, cắm vào hàng 9 chân X8/X9/X10 cạnh mỗi mô-đun | **Có PCB, DRC 0 vi phạm** (mục 2b) |
-| **S — đo áp cách ly** | 170 × 104 mm, 4 lớp | 6 kênh chia áp 2 MΩ (5 điện trở 2512 nối tiếp) + khuếch đại cách ly, 4 nguồn cách ly 5 V; nhận dây cao áp từ P1 (X7), P2 (X17) và cổng DC, trả tín hiệu vi sai về bo C | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **P1 — công suất + DC-link** | **414 × 400 mm** (bản rack 13/12; trước 460 × 385 rồi 470 × 400), 4 lớp, đồng 105 µm (3 oz), dày 2,4 mm, FR-4 CTI ≥ 600 | 3 mô-đun NPC (bắt vít từ mặt dưới, nằm trên tản nhiệt), 6 tụ film sát chân mô-đun, 24 tụ bus + 24 điện trở cân bằng, cầu chì DC, Hall DC, rơ-le nạp DC K5, rơ-le xả K6, 3 Hall AC, cọc ra cuộn cảm và ra contactor | **Có file KiCad PCB, đã đặt linh kiện, đi mạch lực, DRC 0 lỗi** |
+| **P2 — lọc lưới + nạp mềm AC** | **325 × 205 mm**, 2 lớp 70 µm | MOV/GDT, tụ X2/Y2, 3 tụ lọc Cf 20 µF, rơ-le nạp mềm K2, đầu dây ra 3 điện trở nạp và 3 điện trở dập, lấy mẫu áp lưới sang bo S. Bo mắc rẽ nhánh, dòng 100 A không đi qua | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **G-A, G-B, G-C — driver cổng (3 bo cùng layout)** | **156 × 82 mm**, 4 lớp | 4 kênh driver cách ly + 4 nguồn cách ly, đứng thẳng trên P1, cắm vào hàng 9 chân X8/X9/X10 cạnh mỗi mô-đun | **Có PCB, DRC 0 vi phạm** (mục 2b) |
+| **S — đo áp cách ly** | **206 × 104 mm**, 4 lớp | 6 kênh chia áp 2 MΩ (5 điện trở 2512 nối tiếp) + khuếch đại cách ly, 4 nguồn cách ly 5 V; nhận dây cao áp từ P1 (X7), P2 (X17) và cổng DC, trả tín hiệu vi sai về bo C | **Có PCB, DRC 0 vi phạm** (mục 2b) |
 | **C — điều khiển** | 220 × 160 mm, 4 lớp | MCU, 10 kênh đo, bảo vệ cứng, logic khoá xung, CAN cách ly, lái 6 cuộn rơ-le/contactor, nguồn phụ; 13 giắc ra các bo khác | **Có PCB, DRC 0 vi phạm** (mục 2b) |
 | Gắn khung (không trên bo) | — | K1, K3, K4, cuộn L1/L2, cuộn lọc đồng pha, 5 điện trở nạp/xả vỏ nhôm, quạt, nguồn 24 V | Trong bản bố trí tổng thể |
 
@@ -17,7 +17,9 @@
 
 Thay đổi so với bảng trên: cầu chì lưới 125 A, cuộn lọc đồng pha, điện trở dập Rd nằm trên khung (dòng 100 A không chạy qua bo P2; P2 chỉ mắc rẽ nhánh); phần đo áp chuyển từ "vùng đo áp bus" trên P1 sang bo S riêng. Bo P1 hiện **còn thiếu trên PCB** giắc lấy mẫu áp bus (X7) và ba giắc cho bo driver (X8–X10); các cọc và đầu dây khác đã đổi tên theo schematic (X1–X6), DRC vẫn 0 lỗi.
 
-Bản bố trí tổng thể: `bo-tri-tong-the.png` (khung 800 × 520 mm, gió thổi một chiều).
+Bản bố trí tổng thể hiện hành: `4-vo/ban-ve-3-hinh-chieu.png` (khung rack 440 × 840 × 355). File `bo-tri-tong-the.png` (khung 800 × 520 mm) là bản đầu, không còn đúng.
+
+> **Lưu ý 13/12:** cột "Nội dung" của bảng trên là của bản đầu. Nay cầu chì DC, cảm biến Hall, contactor K3–K6 gắn trên khung; có thêm bo R (rơ-le AC, 250 × 122). Nội dung từng bo hiện hành: các mục cập nhật cuối tài liệu này, hồ sơ 15 và 16. Việc cần sửa về driver và chống nhiễu: `19-driver-va-chong-nhieu-viec-can-sua.md`.
 
 ## 2. Bo P1 — file và cách kiểm
 
@@ -178,3 +180,37 @@ Bo R nay là bo riêng trong schematic (K1, R33, X4, X5, X6); trên PCB tách th
 ### Bo P1 bản hẹp 414 × 400 (13/12, để vừa rack 19 inch)
 
 Bước mô-đun 140 → 122 mm (MODX 85 / 207 / 329), mặt phẳng DC thu về x = 44…400, cọc DC X2 dời về x = 375, cọc AC X1 ở x = 93 / 215 / 337. Một dây DCP lớp trong của pha B phải né hàng chân driver pha A (đi vòng bên phải chân 8 của X8). Kết quả: 72 footprint, 44 mạng, đối chiếu 188 chân lệch 0, **DRC 0 vi phạm, 0 chân hở**; file sản xuất đã xuất lại. Schematic không đổi. Hệ quả cơ khí: ba bo driver chồng nhau 34 mm theo chiều dài (xem hồ sơ 16 mục 5).
+
+## Bản D-1 (13/12/2026) — bo driver úp ngang, sửa bo P1
+
+Anh Hoài chọn D-1 và T-1 (hồ sơ 22). Phần này thay cho mọi đoạn phía trên còn ghi bo driver 156 × 82 cắm đứng, hàng 9 chân, bo pha B lùi 20 mm.
+
+### Bo driver G-A, G-B, G-C
+
+| Mục | Giá trị |
+|---|---|
+| Kích thước | 116 × 99 mm, 4 lớp, 1,6 mm; bước mô-đun 122 mm nên hai bo kề nhau hở 6 mm |
+| Vị trí | Úp ngang ngay trên mô-đun, song song P1, mặt dưới cách mặt P1 11 mm, 4 trụ nhựa M3 |
+| Bố cục | Dải hạ áp trên (cấp 24 V cho 4 nguồn cách ly) – khe 8 mm – 4 đảo cao áp 20,5 mm xếp hàng, khe giữa đảo 6,5 mm – khe 8 mm – dải hạ áp dưới (IC driver, giắc X23/25/27). Hai dải hạ áp nối bằng dải dọc mép trái |
+| Nối xuống P1 | Cụm chân cắm 9 cực, mỗi cực 2 chân (cực 9 một chân), đặt theo `tools/driver_d1.py` dùng chung cho cả hai bo |
+| Điện áp DCP | Không còn trên bo driver (diode DESAT kênh 1 nằm trên P1) |
+| Luật cách điện | Không đổi: hạ áp–đảo 8 mm, đảo kề 6,3 mm, đảo không kề 12,5 mm; rãnh phay dưới nguồn cách ly và IC driver |
+| Kiểm | Cả ba bo: 49 footprint, 42 mạng, **DRC 0 vi phạm, 0 chân hở** |
+
+### Bo P1
+
+- Bỏ hàng 9 chân dài 156 mm và 8 đường cổng dài 45–110 mm, rộng 0,5 mm của mỗi pha.
+- Thêm cụm chân cắm sát chân cổng. Đường cổng trên lớp mặt, đường phát ngay dưới trên lớp trong thứ nhất. Kênh 1–3: dài 5–9 mm, rộng 0,8–1,2 mm. Kênh 4: dài 42 mm, rộng 2 mm, hai lớp chồng khít.
+- Đôi diode DESAT kênh 1 (D7, D15, D23): catot vào mặt phẳng DCP sát chân DC+, anot ra cực 9.
+- Giắc XT1–XT3 cho NTC trong mô-đun: dự phòng, coi như cao áp, không nối về bo C.
+- 24 điện trở cân bằng dời ra dải mép sau bo (y 3–17 mm), ngoài hầm gió giàn tụ. Đường điểm giữa của nửa trên đi lớp dưới, nửa dưới đi lớp trên. Mặt phẳng DC kéo dài tới dải này.
+- Thêm 12 lỗ trụ nhựa cho bo driver; 3 lỗ giữa giàn tụ và 2 lỗ cạnh hầm gió; lỗ bắt (230, 8) cũ thay bằng hai lỗ (66, 10) và (372, 10).
+- Kiểm: 96 footprint, 53 mạng, đối chiếu 194 chân với schematic lệch 0; **DRC 0 vi phạm, 0 chân hở**.
+
+### Chưa làm hoặc chưa kiểm
+
+- Đường cổng **trên bo driver** vẫn rộng 0,3 mm do bộ đi dây tự động dùng một bề rộng; dòng hồi đi qua mặt phẳng phát ngay lớp dưới. Nên nới lên 0,8–1 mm bằng tay trước khi sản xuất.
+- Trên P1, vết rạch do đường điểm giữa tụ để lại trên mặt phẳng NP lớp ngoài chưa được đánh giá bằng mô phỏng điện cảm.
+- Chân TM11–TM15 của mô-đun không ghi chức năng trong bảng chân; đang để hở, chưa kiểm thế của chúng so với các đường mới.
+- Chiều cao thật của tháp vít mô-đun, của ổ cắm bo–bo và của linh kiện mặt dưới chưa đối chiếu datasheet; 11 mm là giá trị thiết kế.
+- Kế hoạch thử xung kép (tài liệu 19 mục 5) chưa viết lại theo vòng cổng mới.

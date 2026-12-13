@@ -35,6 +35,9 @@ D3,D5B kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D4,D6B kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D5,D5C kep 1200V,Diode kep trong module NPC,,1 - Cong suat
 D6,D6C kep 1200V,Diode kep trong module NPC,,1 - Cong suat
+D7,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver
+D15,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver
+D23,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",,2 - Gate driver
 Q1,S1A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
 Q2,S2A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
 Q3,S3A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat
@@ -75,6 +78,6 @@ X1,Coc AC ra cuon L1 (3 x M6),"Coc dong M6 han len PCB, 100 A",,5 - Giac noi giu
 X2,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",Coc dong M6/M5 han len PCB,,5 - Giac noi giua cac bo
 X3,Dau day dien tro xa (gan khung),"Dau day 2 cuc cao ap, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
 X7,Lay mau ap bus sang bo S,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo
-X8,Giac bo driver G-A,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo
-X9,Giac bo driver G-B,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo
-X10,Giac bo driver G-C,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),,5 - Giac noi giua cac bo
+X8,Giac bo driver G-A,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo
+X9,Giac bo driver G-B,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo
+X10,Giac bo driver G-C,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo

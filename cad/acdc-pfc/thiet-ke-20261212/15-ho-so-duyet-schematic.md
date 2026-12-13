@@ -571,3 +571,5 @@ Anh Hoài trả lời "1. đổi sang 50 ms." (qua phiên chính). Yêu cầu 10
 ### Quyết định 13/12 (13) — hai ràng buộc cho tầng DC/DC
 
 Anh Hoài trả lời "2. duyệt" (qua phiên chính). Hai dòng "đề xuất, chờ anh duyệt" ở bảng mục (12) nay là **đã duyệt 13/12**: tầng DC/DC phản ứng với FfLost trong khoảng 20 ms, và lấy SlewLimit nhỏ nhất trong các mô-đun chung bus. Hall DC kẹt giá trị cuối vẫn là rủi ro còn lại.
+
+**Bổ sung 13/12 (phiên firmware, mô phỏng 4 mô-đun, Hall DC mô-đun 2 hỏng, ngưỡng phát hiện 50 ms):** tầng DC/DC hạ dốc trễ 20 hoặc 50 ms sau FfLost thì mọi trường hợp đều chạy (bus tối đa 940 V); trễ 100 ms có trường hợp cả 4 mô-đun cắt quá áp (968 V). Yêu cầu "khoảng 20 ms" trong 10c là hợp lý; không có ngưỡng trễ cố định an toàn tuyệt đối. Chi tiết: `5-firmware/TOM-TAT-FIRMWARE.md` mục 18.11.

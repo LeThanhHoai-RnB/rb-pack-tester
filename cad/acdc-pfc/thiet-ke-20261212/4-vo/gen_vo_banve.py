@@ -78,8 +78,8 @@ for s in ("Vỏ: thép mạ kẽm, đáy + 4 vách dày 1,5 mm, nắp 1,2 mm; k�
           "Cấp bảo vệ mục tiêu: IP20 (lỗ thông gió ≤ 5 mm). Cổng lực ở mặt sau, điều khiển ở mặt trước.",
           "Màu: cam = mạch lực, nâu = cuộn cảm, xám = tản nhiệt/điện trở, xanh lá = điều khiển, xanh dương = quạt, vàng = tấm cách điện.",
           "Khối là hộp bao giữ chỗ; kích thước linh kiện thật phải lấy theo datasheet khi chọn mã.",
-          "Không tô trên hình chiếu bằng: sàn điều khiển 10 (z = 245) và sàn sau 42 (z = 175) — chỉ vẽ viền. Dưới P1: tản nhiệt 2, tấm cách điện 6, 2 cuộn cảm 7.",
-          "Bo P2 (17) và bo S (29) nằm trên sàn sau, che cuộn cảm thứ ba, cầu chì và điện trở bên dưới trên hình chiếu bằng."):
+          "Không tô trên hình chiếu bằng: sàn điều khiển 10 (z = 245) và sàn sau 42 (z = 245) — chỉ vẽ viền. Dưới P1: tản nhiệt 2, tấm cách điện 6, 3 cuộn cảm 7 (trong kênh gió kín).",
+          "Bo P2 (17) và bo S (29) nằm trên sàn sau, che cuộn lọc đồng pha, cầu chì và điện trở bên dưới trên hình chiếu bằng."):
     text(lx, ly, s, 11); ly += 18
 im.save(os.path.join(here, "ban-ve-3-hinh-chieu.png"))
 open(os.path.join(here, "ban-ve-3-hinh-chieu.svg"), "w", encoding="utf-8").write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d"><rect width="100%%" height="100%%" fill="white"/>%s</svg>' % (CW, CH, CW, CH, "\n".join(svg)))

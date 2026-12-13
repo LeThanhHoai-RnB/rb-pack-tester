@@ -4,6 +4,8 @@ Sinh: 3-layout/rb-acdc-p1.kicad_pcb, .kicad_pro (lop net), .kicad_dru (luat khoa
       3-layout/p1-vi-tri.csv (toa do linh kien), 3-layout/p1-doi-chieu-net.txt (doi chieu chan <-> netlist).
 Footprint deu TU VE theo kich thuoc giu cho (placeholder); phai thay bang kich thuoc datasheet cua linh kien chon mua."""
 import re, json, os, sys, math, subprocess
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import driver_d1 as D          # hinh hoc chung voi bo driver up ngang (phuong an D-1)
 OUT = "3-layout"; NAME = "rb-acdc-p1"
 W, H = 414.0, 400.0          # 13/12: thu hep tu 470 de vua khung rack 19 inch (anh Hoai chon phuong an C)
 
@@ -23,12 +25,16 @@ def net(ref, pin): return pn(SCH[ref][pin])
 RANGE = dict(DCP=(440, 440), NP=(0, 0), DCN=(-440, -440), MU=(220, 220), ML=(-220, -220),
              DCPF=(440, 440), DCNF=(-440, -440), OUTP=(0, 440), DIS=(-440, 440), LV=None)                # bus 880 V (+-440 V)
 for ph in "ABC":
-    RANGE["SW" + ph] = (-440, 440); RANGE["AC" + ph] = (-440, 440); RANGE["E1" + ph] = (0, 440); RANGE["E3" + ph] = (-440, 0)
+    RANGE["TM" + ph] = (-440, 440); RANGE["SW" + ph] = (-440, 440); RANGE["AC" + ph] = (-440, 440); RANGE["E1" + ph] = (0, 440); RANGE["E3" + ph] = (-440, 0)
 def cls(n):
     if n in ("DCP", "NP", "DCN"): return n
     m = re.match(r'PH([ABC])_SW$', n)
     if m: return "SW" + m.group(1)
     if n.startswith("+24V_SAFE") or n.startswith("COIL_"): return "LV"
+    m = re.match(r'DS1([ABC])$', n)
+    if m: return "E1" + m.group(1)                # anode diode DESAT kenh 1: thuoc dao E1 cua bo driver
+    m = re.match(r'TM([ABC])[12]$', n)
+    if m: return "TM" + m.group(1)                # NTC trong mo-dun: chua ro cap cach dien -> coi nhu cao ap
     m = re.match(r'(KE|[GE])([1-4])([ABC])$', n)
     if m:
         k, ph = m.group(2), m.group(3)
@@ -89,7 +95,11 @@ ALL = ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")
 
 # ------------------------------------------------------------------ 1) gian tu dien phan + dien tro can bang
 COLX = [80 + 46 * i for i in range(6)]; ROWY = [45, 85, 125, 165]
+# 13/12 (D-1/T-1): 24 dien tro can bang DOI RA dai mep sau bo (y 3..17), ngoai ham gio cua gian tu (ham phu y 20..193) -> khong toa nhiet vao tu.
+# Moi cot 4 dien tro quanh khe xg = x + 23: hang A (y 6) va hang B (y 14); cot le dat doi guong de chan ngoai cua hai cot ke nhau cung net.
+RYA, RYB = 6.0, 14.0
 for i, x in enumerate(COLX):
+    xg = x + 23; sg = 1 if i % 2 == 0 else -1
     for j, y in enumerate(ROWY):
         c = "C%d" % (19 + 4 * i + j); r = "R%d" % (7 + 4 * i + j)
         n1, n2 = net(c, "1"), net(c, "2")
@@ -97,12 +107,16 @@ for i, x in enumerate(COLX):
         par(c, "1", n1); par(c, "2", n2)
         rn = {net(r, "1"): "1", net(r, "2"): "2"}
         assert set(rn) == {n1, n2}, (c, r)
-        fp(r, VALS[r], x + 23, y, [(rn[n1], 0, -10, 2.6, 1.1, n1), (rn[n2], 0, 10, 2.6, 1.1, n2)], body(-2.5, -7.5, 2.5, 7.5), "R_AXIAL_3W_P20")
+        mid, rail = (n2, n1) if j % 2 == 0 else (n1, n2)
+        assert rail == ("DCP", "NP", "NP", "DCN")[j], (c, rail)
+        side = sg * (-1 if j < 2 else 1); xm, xo = xg + side * 3.0, xg + side * 20.5; ry = RYA if j in (0, 3) else RYB; xc = (xm + xo) / 2
+        fp(r, VALS[r], xc, ry, [(rn[mid], xm - xc, 0, 2.6, 1.1, mid), (rn[rail], xo - xc, 0, 2.6, 1.1, rail)], body(-7.5, -2.5, 7.5, 2.5), "R_AXIAL_3W_P17.5")
         par(r, rn[n1], n1); par(r, rn[n2], n2)
     for j in (0, 2):                                   # net diem giua cua moi chuoi 2 tu noi tiep
         m = net("C%d" % (19 + 4 * i + j), "2"); y = ROWY[j]
         track([(x, y + 5), (x, y + 35)], 5.0, m, ("F.Cu", "B.Cu"))
-        track([(x, y + 5), (x + 23, y + 10)], 1.0, m); track([(x, y + 35), (x + 23, y + 30)], 1.0, m)
+        xm = xg + sg * (-1 if j == 0 else 1) * 3.0; ys = y + (20 if j == 0 else 10)
+        track([(xm, RYA), (xm, ys), (x, ys)], 1.0, m, ("B.Cu",) if j == 0 else ("F.Cu",))      # diem giua nua tren di lop duoi, nua duoi di lop tren -> khong cat nhau
 
 # ------------------------------------------------------------------ 2) mo-dun NPC Vincotech flow2 (chan that) + tu film + coc AC
 # Bang chan datasheet 30-FT12NIA200H7-LG00F18 trang 33 (X, Y [mm], nhin tu phia chan = phia PCB). Dat quay 180 do: hang DC (Y=0) huong ve gian tu, hang Ph (Y=36,9) huong ve coc AC.
@@ -111,7 +125,7 @@ PINS = [(1,70.9,3,"DC+1"),(2,70.9,0,"DC+1"),(3,68.4,0,"DC+1"),(4,65.9,0,"DC+1"),
         (25,0,16.35,"TM14"),(26,4.6,36.9,"Ph2"),(27,7.1,36.9,"Ph2"),(28,9.6,36.9,"Ph2"),(29,12.1,36.9,"Ph2"),(30,29.9,36.9,"G12"),(31,33,36.8,"S12"),(32,43,36.9,"Ph1"),(33,45.5,36.9,"Ph1"),(34,48,36.9,"Ph1"),(35,50.5,36.9,"Ph1"),
         (36,64.1,36.9,"Therm1"),(37,70.9,36.9,"Therm2"),(38,61.65,25.05,"G11"),(39,60.65,22.05,"S11"),(40,54.35,14.6,"TM11"),(41,46.2,30.9,"S13"),(42,47.2,33.9,"G13"),(43,44.15,17.7,"TM15"),(44,29.2,13.3,"TM12"),(45,18.95,13.7,"S14"),(46,15.95,13.7,"G14")]
 assert len(PINS) == 46
-MODX = [85, 207, 329]; MODY = 275; HROW = [45, 65, 45]            # hang chan bo driver: pha B lui xuong 20 mm vi bo driver dai 156 mm > buoc mo-dun 140 mm
+MODX = [85, 207, 329]; MODY = 275                                  # buoc mo-dun 122 mm; bo driver 116 mm up ngang ngay tren tung mo-dun (D-1)
 STUDY = 380; PLY = MODY - 12.5                                      # canh duoi cua mat phang DC
 def keepout(cx, cy, r):
     pts = " ".join("(xy %s %s)" % (f(cx + r * math.cos(a * math.pi / 8)), f(cy + r * math.sin(a * math.pi / 8))) for a in range(16))
@@ -119,9 +133,9 @@ def keepout(cx, cy, r):
                  '(keepout (tracks not_allowed) (vias not_allowed) (pads allowed) (copperpour not_allowed) (footprints allowed)) (fill (thermal_gap 0.5) (thermal_bridge_width 0.5)) (polygon (pts %s)))' % pts)
 GW = 0.5
 for k, cx in enumerate(MODX):
-    ph = "ABC"[k]; q = 1 + 4 * k; sw = "PH%s_SW" % ph; HY = MODY + HROW[k]
+    ph = "ABC"[k]; q = 1 + 4 * k; sw = "PH%s_SW" % ph
     fn = {"DC+1": "DCP", "DC+2": "DCP", "GND1": "NP", "GND2": "NP", "DC-1": "DCN", "DC-2": "DCN", "Ph1": sw, "Ph2": sw,
-          "G11": "G1" + ph, "S11": "E1" + ph, "G13": "G2" + ph, "S13": "KE2" + ph, "G14": "G3" + ph, "S14": "E3" + ph, "G12": "G4" + ph, "S12": "KE4" + ph}
+          "G11": "G1" + ph, "S11": "E1" + ph, "G13": "G2" + ph, "S13": "KE2" + ph, "G14": "G3" + ph, "S14": "E3" + ph, "G12": "G4" + ph, "S12": "KE4" + ph, "Therm1": "TM%s1" % ph, "Therm2": "TM%s2" % ph}
     pads = []
     for num, X, Y, fnm in PINS:
         big = fnm[:2] in ("DC", "GN", "Ph")
@@ -140,34 +154,35 @@ for k, cx in enumerate(MODX):
         order = ["DCP", "NP", "DCN"]; pp = sorted(SCH[c].items(), key=lambda kv: order.index(kv[1]))
         fp(c, VALS[c], x0, 228, [(pp[0][0], -13.75, 0, 3.2, 1.3, pp[0][1]), (pp[1][0], 13.75, 0, 3.2, 1.3, pp[1][1])], body(-16, -7.5, 16, 7.5), "CAP_FILM_P27.5")
         par(c, pp[0][0], pp[0][1]); par(c, pp[1][0], pp[1][1])
-    # --- hang 9 chan bo driver (bo driver 156 mm dung thang, song song canh duoi mo-dun). Vi tri chan = gen_pcb_g.py: hx = OX[k//2] + 8/12, DCP o 6.
-    ref = "X%d" % (8 + k); x0 = cx - 71.25
-    auxn = ["G1" + ph, "E1" + ph, "G2" + ph, "KE2" + ph, "G3" + ph, "E3" + ph, "G4" + ph, "KE4" + ph]
+    # --- D-1: cum chan cam bo-bo cua bo driver UP NGANG, dat sat tung cap chan cong (2 chan / cuc). Vi tri chan = tools/driver_d1.py (dung chung voi gen_pcb_g.py)
+    ref = "X%d" % (8 + k)
+    auxn = ["G1" + ph, "E1" + ph, "G2" + ph, "KE2" + ph, "G3" + ph, "E3" + ph, "G4" + ph, "KE4" + ph, "DS1" + ph]
     sch = [SCH[ref][str(i + 1)] for i in range(9)]
-    assert sch == ["G1" + ph, "E1" + ph, "G2" + ph, sw, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DCP"], (ref, sch)
-    hx = [24, 28, 59.5, 63.5, 95, 99, 130.5, 134.5]
-    fp(ref, VALS[ref], x0, HY, [(str(i + 1), hx[i], 0, 1.9, 1.0, auxn[i]) for i in range(8)] + [("9", 6, 0, 2.5, 1.3, "DCP")],
-       [rect(0, -0.8, 156, 0.8, "F.SilkS", 0.2), rect(-0.5, -1.3, 156.5, 1.3, "F.CrtYd", 0.05), rect(0, -8, 156, 8, "Cmts.User", 0.15)], "HANG_CHAN_BO_DRIVER_9P_156")
-    for i in range(8):
+    assert sch == ["G1" + ph, "E1" + ph, "G2" + ph, sw, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DS1" + ph], (ref, sch)
+    fp(ref, VALS[ref], cx, MODY, [(str(n), u, v, D.PAD, D.DRILL, auxn[n - 1]) for n in sorted(D.PINS) for (u, v) in D.PINS[n]],
+       [rect(D.U0, D.V0, D.U0 + D.W, D.V0 + D.H, "Cmts.User", 0.15)], "CUM_CHAN_CAM_BO_BO_9_CUC_D1")
+    for i in range(9):
         if i not in (3, 7): par(ref, str(i + 1), auxn[i])
-    par(ref, "9", "DCP")
-    A = lambda dx, dy: (cx + dx, MODY + dy); B_ = lambda dx, y: (cx + dx, y)
-    # kenh 1 (T11: G11/S11, lop E1): di xuong qua khe giua Therm1 va Ph1
-    track([A(-26.2, 6.6), A(-26.2, 8.5), A(-23.1, 11.6), B_(-23.1, HY - 4), B_(-47.25, HY - 4), B_(-47.25, HY)], GW, "G1" + ph)
-    track([A(-25.2, 3.6), A(-22.0, 6.8), B_(-22.0, HY - 2.9), B_(-43.25, HY - 2.9), B_(-43.25, HY)], GW, "E1" + ph)
-    # kenh 2 (T13: G13/S13, cung the voi pha): om sat mep trai nhom chan Ph1
-    track([A(-11.75, 15.45), A(-17.1, 15.45), B_(-17.1, HY - 4), B_(-11.75, HY - 4), B_(-11.75, HY)], GW, "G2" + ph)
-    track([A(-10.75, 12.45), A(-18.1, 12.45), B_(-18.1, HY + 3), B_(-7.75, HY + 3), B_(-7.75, HY)], GW, "KE2" + ph)
-    # kenh 3 (T14: G14/S14, lop E3): di xuong giua G12 va Ph2, tren F.Cu
-    track([A(19.5, -4.75), A(19.5, 2), A(17.6, 3.9), B_(17.6, HY - 4), B_(23.75, HY - 4), B_(23.75, HY)], GW, "G3" + ph)
-    track([A(16.5, -4.75), A(16.5, 2), A(14.5, 4), B_(14.5, HY + 3), B_(27.75, HY + 3), B_(27.75, HY)], GW, "E3" + ph)
-    # kenh 4 (T12: G12/S12, the DCN): di tren B.Cu de cat cheo kenh 3 o lop khac
-    track([A(5.55, 18.45), B_(5.55, HY - 5.5), B_(59.25, HY - 5.5), B_(59.25, HY)], GW, "G4" + ph, ("B.Cu",))
-    track([A(2.45, 18.35), B_(2.45, HY + 5), B_(63.25, HY + 5), B_(63.25, HY)], GW, "KE4" + ph, ("B.Cu",))
-    # chan 9 (DCP cho mach DESAT cua van tren cung): 1 day 1 mm tren lop In1 tu mat phang DCP
-    dxp = x0 + 6
-    jx = cx - 54.8          # pha B: hang chan pha A (y = MODY+45) nam ngay tren duong di thang -> ne sang phai chan 8 cua X8 roi moi re ve chan 9
-    track([(58, 250), (dxp, 250), (dxp, HY)] if dxp < 54 else [(jx, 255), (jx, HY - 10), (dxp, HY - 10), (dxp, HY)] if HROW[k] > HROW[k - 1] else [(dxp, 255), (dxp, HY)], 1.0, "DCP", ("In1.Cu",))
+    A = lambda dx, dy: (cx + dx, MODY + dy); IN = ("In1.Cu",)
+    # Moi kenh: day CONG tren F.Cu, day PHAT (Kelvin) tren In1 ngay duoi / sat ben -> vong cong nho. Dai <= 9 mm, rieng kenh 4 dai 42 mm (chong khit 2 lop, rong 2 mm)
+    track([A(-26.2, 6.6), A(-30.5, 6.37), A(-33.04, 6.37)], 1.2, "G1" + ph)
+    track([A(-25.2, 3.6), A(-30.5, 3.83), A(-33.04, 3.83)], 1.2, "E1" + ph, IN)
+    track([A(-11.75, 15.45), A(-14.27, 13.0), A(-14.27, 7.27), A(-11.73, 7.27)], 1.2, "G2" + ph)
+    track([A(-10.75, 12.45), A(-9.6, 11.3), A(-9.6, 5.6), A(-10.47, 4.73), A(-14.27, 4.73)], 0.8, "KE2" + ph, IN)
+    track([A(19.5, -4.75), A(19.5, 1.5), A(19.74, 2.0), A(19.74, 4.54)], 1.2, "G3" + ph)
+    track([A(16.5, -4.75), A(16.5, 1.3), A(17.2, 2.0), A(17.2, 4.54)], 1.2, "E3" + ph, IN)
+    track([A(5.55, 18.45), A(5.55, 10.2)], 1.2, "G4" + ph); track([A(5.55, 10.2), A(36, 10.2)], 2.0, "G4" + ph); track([A(36, 10.2), A(38.0, 10.2), A(39.73, 8.93), A(42.27, 8.93)], 1.0, "G4" + ph)
+    track([A(2.45, 18.35), A(2.45, 10.2)], 1.2, "KE4" + ph, IN); track([A(2.45, 10.2), A(36, 10.2)], 2.0, "KE4" + ph, IN); track([A(36, 10.2), A(38.0, 10.2), A(39.73, 11.47), A(42.27, 11.47)], 1.0, "KE4" + ph, IN)
+    # diode DESAT kenh 1 (2 diode 1 kV noi tiep) nam tren P1: catot vao mat phang DCP sat chan DC+1, anot ra cuc 9 cua cum chan cam
+    dr = [r_ for r_ in SCH if r_[0] == "D" and SCH[r_].get("1") == "DS1" + ph]; assert len(dr) == 1 and SCH[dr[0]]["2"] == "DCP", dr
+    fp(dr[0], VALS[dr[0]], cx - 38, MODY - 9.5, [("2", 0, -5, 1.6, 0.8, "DCP"), ("1", 0, 5, 1.6, 0.8, "DS1" + ph)], body(-1.6, -4, 1.6, 4), "D_2x_NOI_TIEP_P10_GIUCHO")
+    par(dr[0], "1", "DS1" + ph); par(dr[0], "2", "DCP"); track([A(-38, -4.5), A(-38, 4.0)], 0.8, "DS1" + ph)
+    # NTC trong mo-dun: dua ra giac rieng XT (chi co tren PCB). Datasheet KHONG ghi cap cach dien cua NTC -> coi nhu cao ap, KHONG noi thang ve bo C
+    fp("XT%d" % (k + 1), "NTC trong mo-dun pha %s - DU PHONG, coi nhu CAO AP" % ph, cx - 32.06, MODY + 72, [("1", 2.54, 0, 1.9, 1.0, "TM%s1" % ph), ("2", -2.54, 0, 1.9, 1.0, "TM%s2" % ph)], body(-6, -3, 6, 3), "DAU_DAY_2P_P5.08")
+    track([A(-28.65, 18.45), A(-28.65, 60), A(-29.52, 61), A(-29.52, 72)], 0.5, "TM%s1" % ph); track([A(-35.45, 18.45), A(-35.45, 60), A(-34.6, 61), A(-34.6, 72)], 0.5, "TM%s2" % ph)
+    # 4 tru nhua M3 cao 11 mm do bo driver
+    for hi, (u, v, rk) in enumerate(D.HOLES):
+        fp("HG%s%d" % (ph, hi + 1), "Lo tru nhua M3 x 11 do bo driver", cx + u, MODY + v, [("", 0, 0, 3.2, 3.2, None, "np")], [circ(3.2, "Cmts.User", 0.15)], "LO_M3"); keepout(cx + u, MODY + v, rk)
     # thanh pha: noi Ph1 + Ph2 va di xuong coc AC, 4 lop (KiCad tu khoet quanh day cong va chan khac the)
     for L in ALL: zone(sw, L, [(cx - 16.4, MODY + 16.9), (cx + 32.4, MODY + 16.9), (cx + 32.4, MODY + 26), (cx + 52, MODY + 30), (cx + 52, STUDY + 10), (cx - 16.4, STUDY + 10)])
     par("X1", str(k + 1), sw); assert SCH["X1"][str(k + 1)] == sw
@@ -175,7 +190,7 @@ fp("X1", VALS["X1"], MODX[1] + 8, STUDY, [(str(k + 1), MODX[k] - MODX[1], 0, 14,
    [g for k in range(3) for g in (circ(8, "F.SilkS", 0.2, MODX[k] - MODX[1]), circ(8.5, "F.CrtYd", 0.05, MODX[k] - MODX[1]))], "COC_M6_X3")
 
 # ------------------------------------------------------------------ 3) mat phang DC xep chong (NP ngoai, DCP/DCN trong)
-PL = [(44, 20), (345, 20), (345, 100), (400, 100), (400, PLY), (44, PLY)]
+PL = [(44, 20), (74, 20), (74, 3.5), (358, 3.5), (358, 22), (345, 22), (345, 100), (400, 100), (400, PLY), (44, PLY)]     # dai y 3,5..20: cho chan dien tro can bang vao thang mat phang
 zone("NP", "F.Cu", PL); zone("DCP", "In1.Cu", PL); zone("DCN", "In2.Cu", PL); zone("NP", "B.Cu", PL)
 
 # ------------------------------------------------------------------ 4) coc DC ra khung (cau chi F4/F5, cam bien Hall, contactor deu nam tren khung)
@@ -196,14 +211,17 @@ for n_, L_ in (("DCP", "In1.Cu"), ("NP", "F.Cu"), ("DCN", "In2.Cu")): track([(30
 BO = []         # con trong netlist cua bo P1 nhung KHONG dat: chi la diem noi day cua K5/K6/mach nap nay da chuyen ra khung -> can bo khoi schematic o lan sua sau
 
 # ------------------------------------------------------------------ 6) lo bat, vien bo, ghi chu
-for i, (x, y) in enumerate([(6, 6), (W - 6, 6), (6, H - 6), (W - 6, H - 6), (230, 8), (30, 200), (160, H - 6), (285, H - 6)]):
+HS = [(103, 150), (195, 150), (287, 150), (38, 70), (352, 60)]       # lo do them: 3 lo giua gian tu (chong rung / tru do noc ham gio) + 2 lo cho vach ham
+for (x, y) in HS[:3]: keepout(x, y, 3.5)
+for i, (x, y) in enumerate([(6, 6), (W - 6, 6), (6, H - 6), (W - 6, H - 6), (66, 10), (372, 10), (30, 200), (160, H - 6), (285, H - 6)] + HS):
     fp("H%d" % (i + 1), "Lo bat M4 (tru cach dien)", x, y, [("", 0, 0, 4.5, 4.5, None, "np")], [circ(4.5, "Cmts.User", 0.15)], "LO_M4")
 grect(0, 0, W, H, "Edge.Cuts", 0.2)
 grect(8, 95, 50, 165, "Cmts.User"); gtext("X7: AP BUS SANG BO S", 10, 99, sz=1.8)
 grect(24, 245, W - 24, 305, "Cmts.User"); gtext("TAN NHIET + 3 MO-DUN O MAT DUOI (bo han len chan mo-dun, day bo cach mat tan nhiet 12 mm)", 60, 242, sz=1.8)
 gtext("GIAN TU DC-LINK: F.Cu = NP | In1 = DCP | In2 = DCN | B.Cu = NP (xep chong, dien cam vong nho)", 60, 15, sz=2.4)
 gtext("RA DC (ra cau chi tren khung)", 350, 95, sz=1.8); gtext("XA TU", 12, 22, sz=2.4); gtext("RA BO RO-LE AC / CUON CAM", 180, H - 12, sz=2.2)
-gtext("Bo driver G-A/B/C (156 mm) dung thang tren hang 9 chan X8/X9/X10; pha B lui 20 mm", 120, 300, sz=1.6)
+gtext("Bo driver G-A/B/C 116x99 UP NGANG tren tung mo-dun (khung net dut), cam bo-bo X8/X9/X10, cach P1 11 mm", 100, 345, sz=1.6)
+gtext("24 DIEN TRO CAN BANG: ngoai ham gio gian tu", 150, 19, "F.SilkS", 1.2)
 gtext("PHIP CTI >= 600 (nhom vat lieu I), DONG 105 um x 4 LOP, DAY 2,4 mm", 30, H - 4.5, "F.SilkS", 1.5)
 gtext("RB AC/DC P1 - BO CONG SUAT + DC-LINK - BAN NHAP 13/12/2026 - CHUA DUOC KY SU DTCS DUYET, KHONG DUA DI SAN XUAT", 30, H - 1.8, "F.SilkS", 1.2)
 

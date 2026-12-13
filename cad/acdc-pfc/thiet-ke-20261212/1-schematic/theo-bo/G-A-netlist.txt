@@ -3,10 +3,10 @@ Netlist rieng cua bo G-A - driver cong pha A (chi cac chan nam tren bo nay). [ra
 +24V_DRV           [ra ngoai] PS1.VIN PS2.VIN PS3.VIN PS4.VIN X23.1
 +3V3               [ra ngoai] C46.1 C50.1 C54.1 C58.1 U5.VCC1 U6.VCC1 U7.VCC1 U8.VCC1 X23.3
 DCN                [ra ngoai] C55.2 C56.2 C57.1 D14.2 PS4.COM R49.2 U8.GND2 X22.8
-DCP                [ra ngoai] D7.2 X22.9
 DRV_FLT_A#         [ra ngoai] U5.FLT# U6.FLT# U7.FLT# U8.FLT# X23.9
 DRV_RDY            [ra ngoai] U5.RDY U6.RDY U7.RDY U8.RDY X23.10
 DRV_RST#           [ra ngoai] U5.RST# U6.RST# U7.RST# U8.RST# X23.11
+DS1A               [ra ngoai] R34.2 X22.9
 E1A                [ra ngoai] C43.2 C44.2 C45.1 D8.2 D9.2 PS1.COM R37.2 U5.GND2 X22.2
 E3A                [ra ngoai] C51.2 C52.2 C53.1 D12.2 D13.2 PS3.COM R45.2 U7.GND2 X22.6
 G1A                [ra ngoai] D8.1 R35.2 R36.2 R37.1 U5.CLAMP X22.1
@@ -20,7 +20,6 @@ Net-(C51-Pad1)     C51.1 R42.1 U7.DESAT
 Net-(C55-Pad1)     C55.1 R46.1 U8.DESAT
 Net-(D11-Pad1)     D11.1 R42.2
 Net-(D13-Pad1)     D13.1 R46.2
-Net-(D7-Pad1)      D7.1 R34.2
 Net-(D9-Pad1)      D9.1 R38.2
 Net-(R35-Pad1)     R35.1 U5.OUTH
 Net-(R36-Pad1)     R36.1 U5.OUTL

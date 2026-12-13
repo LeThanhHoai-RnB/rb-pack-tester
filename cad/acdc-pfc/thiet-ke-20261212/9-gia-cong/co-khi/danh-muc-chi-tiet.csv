@@ -3,14 +3,17 @@ GC-01-than-vo,"Thân vỏ: đáy + 4 thành, trải phẳng","Thép tấm mạ k
 GC-02-nap,"Nắp trên, có mép gấp 20 mm bốn cạnh","Thép tấm mạ kẽm 1,2 mm",1
 GC-03-san-dieu-khien,"Sàn khoang điều khiển (z = 245), mép gấp 15 mm bốn cạnh","Thép tấm mạ kẽm 1,5 mm",1
 GC-11-san-sau,Sàn sau (z = 175) đỡ bo P2 và bo S,Thép tấm mạ kẽm 2 mm,1
-GC-04-gia-cau-chi,"Giá đỡ cầu chì lưới F1–F3, trải phẳng",Thép tấm mạ kẽm 3 mm,1
-GC-05-tam-cach-dien,Tấm ngăn cách điện dưới giàn tụ bo P1,"FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175, chịu ≥ 105 °C",1
+GC-04-noc-kenh-gio,"Nóc kênh gió, tấm sau (đỡ tầng khí cụ) — PA-1","Thép tấm mạ kẽm 2 mm; mép gấp xuống 15 mm hai bên, dán gioăng xốp kín khí",1
+GC-05-tam-cach-dien,"Tấm cách điện trên nóc kênh, dưới bo P1 (tấm sau; tấm trước 414 × 43 cùng vật liệu)","FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175, chịu ≥ 105 °C",1
 GC-06-thanh-cai,"Thanh cái đồng TC4, TC5 (chiều dài trải, CHƯA có vị trí uốn)","Đồng thanh E-Cu 20 × 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu",2
 GC-07-tan-nhiet,"Tản nhiệt: đế nhôm 380 × 170 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0","Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6",1
 GC-08-gia-hall,"Giá đỡ 3 cảm biến Hall AC (bắt vách trước, trên mép trước bo P1)",Thép tấm mạ kẽm 3 mm (hoặc nhôm 3 mm),1
 GC-09-tam-cach-dien-bo-R,Tấm cách điện giữa bo rơ-le R và vách trái,"FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175",1
 GC-10-tai-rack,"Tai rack 19 inch cao 8U (2 cái, trái/phải đối xứng), trải phẳng","Thép tấm 3 mm, sơn hoặc mạ",2
-GC-12-tam-do-cau-chi-DC,"Tấm đỡ cầu chì DC F5 / F6 (2 tấm, xếp 2 tầng)","Tấm cách điện GPO-3 (UPGM 203) dày 6 mm, CTI ≥ 600",2
+GC-12-tam-do-cau-chi-DC,"Tấm đỡ cầu chì DC F5 / F6 (1 tấm, 2 cầu chì cạnh nhau)","Tấm cách điện GPO-3 (UPGM 203) dày 6 mm, CTI ≥ 600",1
 GC-13-kep-cap-pha,"Thanh kẹp 3 cáp pha 35 mm² (2 bộ, mỗi bộ 2 nửa)",Nhựa POM hoặc GPO-3 dày 12 mm,4
+GC-14-tam-cach-dien-duoi-bo-driver,Tấm cách điện giữa bo driver (úp ngang) và bo P1,"Polycarbonate UL 94 V-0 dày 0,5 mm (hoặc Formex GK-17)",3
+GC-15-tam-huong-gio-tu,Tấm hướng gió giàn tụ bus: vách chắn có cửa sổ (trái) + hầm chữ U trải phẳng (phải),Polycarbonate UL 94 V-0 dày 2 mm (hoặc FR-4 2 mm); uốn nóng 2 đường cho hầm chữ U,1
+GC-16-tam-lot-cach-dien-P2-S,Tấm lót cách điện dưới bo P2 (trái) và bo S (phải),"FR-4 hoặc polycarbonate UL 94 V-0 dày 1 mm, CTI ≥ 175",1
 (mua san),"Ray do / khay rack 19 inch chiu >= 150 kg, sau >= 850",,1 bo
 (mua san),Ong co nhiet >= 2 kV cho thanh cai,,~2 m

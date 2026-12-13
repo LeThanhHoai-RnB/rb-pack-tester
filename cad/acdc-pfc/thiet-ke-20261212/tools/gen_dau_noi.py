@@ -40,7 +40,7 @@ LOAI = collections.OrderedDict([
     ("C0.75", ("Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn", 0.75)),
     ("C1.5", ("Dây 1,5 mm², 300 V", 1.5)),
     ("CAN",  ("Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu", 0.22)),
-    ("CAM",  ("Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây", 0.0)),
+    ("CAM",  ("Cắm trực tiếp bo–bo (cụm chân cắm 9 cực, bo driver úp ngang trên mô-đun), không có dây", 0.0)),
 ])
 CAB = []
 def W(wid, nhom, loai, ten, loi, ghi=""):
@@ -110,27 +110,27 @@ W("W63", "ngoai", "CAN", "C J5 → 2 giắc CAN mặt trước (vào/ra)", [("J5
 W("W64", "ngoai", "PE4", "Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE", [("@PSU:PE", "@PE", "vàng-xanh"), ("@NAP", "@PE", "vàng-xanh"), ("@VACH", "@PE", "vàng-xanh"), ("@TANNHIET", "@PE", "vàng-xanh")], "Mỗi phần kim loại một dây riêng về cọc PE")
 # ---- cam truc tiep bo driver len P1
 for wid, g, xp, xg in (("W70", "A", 8, 22), ("W71", "B", 9, 24), ("W72", "C", 10, 26)):
-    W(wid, "cam", "CAM", "Bo driver G-%s X%d cắm lên P1 X%d" % (g, xg, xp), [("X%d.%d" % (xp, i), "X%d.%d" % (xg, i), "") for i in range(1, 10)], "Không dây; cần chốt cơ khí giữ bo đứng")
+    W(wid, "cam", "CAM", "Bo driver G-%s X%d cắm lên P1 X%d" % (g, xg, xp), [("X%d.%d" % (xp, i), "X%d.%d" % (xg, i), "") for i in range(1, 10)], "Không dây; bo úp ngang trên mô-đun, giữ bằng 4 trụ nhựa M3 × 11")
 
 # ------------------------------------------------------------------ vi tri (mm, toa do vo) de uoc chieu dai
 P1POS = {}
 for r in csv.DictReader(open("3-layout/p1-vi-tri.csv", encoding="utf-8-sig")):
     x, y = V.p1(float(r["X [mm]"]), float(r["Y [mm]"])); P1POS[r["Ky hieu"]] = (x, y, V.ZB + 10)
 POS = dict(P1POS)
-POS.update({"J1": (85, 824, 285), "J2": (345, 824, 285), "@PE": (215, 830, 265), "FL1": (201, 695, 40), "R": (40, 620, 115), "K3": (400, 510, 63), "K4": (400, 556, 63), "K5": (400, 602, 63), "K6": (400, 648, 63),
-            "F5": (320, 576, 56), "F6": (320, 576, 126), "F4": (412, 744, 20), "U4": (333, 718, 33), "U1": (49, 74, 193), "U2": (220, 74, 193), "U3": (383, 74, 193),
-            "R31": (312, 790, 16), "R32": (312, 790, 56), "P2": (222, 602, 215), "C": (125, 140, 275), "S": (113, 764, 200), "@XT1": (330, 290, 280), "@PSU": (352, 117, 280), "@AC230": (420, 832, 275),
-            "@QUAT": (220, 20, 75), "@MT": (360, 5, 300), "@NAP": (220, 400, 353), "@VACH": (220, 250, 245), "@TANNHIET": (220, 190, 60)})
+POS.update({"J1": (85, 824, 285), "J2": (345, 824, 285), "@PE": (215, 830, 265), "FL1": (200, 555, 166), "R": (40, 620, 197), "K3": (408, 500, 189), "K4": (408, 546, 189), "K5": (408, 592, 189), "K6": (408, 638, 189),
+            "F5": (282, 576, 163), "F6": (326, 576, 163), "F4": (316, 772, 146), "U4": (323, 712, 159), "U1": (49, 74, 193), "U2": (220, 74, 193), "U3": (383, 74, 193),
+            "R31": (406, 750, 146), "R32": (406, 750, 186), "P2": (257, 597, 283), "C": (125, 140, 275), "S": (263, 756, 266), "@XT1": (330, 290, 280), "@PSU": (352, 117, 280), "@AC230": (420, 832, 275),
+            "@QUAT": (220, 20, 65), "@MT": (365, 5, 300), "@NAP": (220, 400, 353), "@VACH": (220, 250, 245), "@TANNHIET": (220, 190, 60)})
 for i in (1, 2, 3):
-    POS["F%d" % i] = (126 + 40 * i, 690, 115)                      # cau chi luoi (khoi 31)
-    POS["L%d" % (2 * i)] = ((135, 375, 125), (305, 375, 125), (215, 550, 125))[i - 1]        # cuon 300 uH (khoi 7): 2 duoi P1, 1 o khoang sau
-    POS["R%d" % (2 * i - 1)] = (170, 790, 20 + 36 * (i - 1))     # dien tro nap AC (khoi 19)
-    POS["R%d" % (2 * i)] = (60, 790, 20 + 36 * (i - 1))          # dien tro dap Rd (khoi 30)
+    POS["F%d" % i] = (130 + 35 * i, 675, 161)                      # cau chi luoi (khoi 31), tren noc kenh
+    POS["L%d" % (2 * i)] = (220, 365 + 165 * (i - 1), 125)        # cuon 300 uH (khoi 7): 3 cuon thang hang TRONG kenh gio, day ra qua oc siet cap
+    POS["R%d" % (2 * i - 1)] = ((110, 778, 182), (175, 785, 182), (230, 785, 182))[i - 1]     # dien tro nap AC (khoi 19): tang tren
+    POS["R%d" % (2 * i)] = ((110, 778, 146), (175, 785, 146), (230, 785, 146))[i - 1]          # dien tro dap Rd (khoi 30): bat len noc kenh
     POS["RT%d" % i] = (98 + 122 * (i - 1), 190, 122)
-for n in range(10, 13): POS["FB%d" % n] = (107, 527, 90)     # de 3 cuc sat bo R (khoi 35)
-for n in range(1, 10): POS["FB%d" % n] = (107, 695 - 54 * ((n - 1) % 3), 90)   # 3 de 3 cuc: [FB1,4,7] [FB2,5,8] [FB3,6,9] (khoi 32)
-for n in range(4, 9): POS["FS%d" % n] = (27, 320, 190) if n <= 6 else (416, 740, 260)   # khoi 33
-for g, cx, hy in (("G-A", 85, 145), ("G-B", 207, 125), ("G-C", 329, 145)): POS[g] = (V.X0 + cx, hy, V.ZB + 75)
+for n in range(10, 13): POS["FB%d" % n] = (109, 527, 171)     # de 3 cuc sat bo R (khoi 35)
+for n in range(1, 10): POS["FB%d" % n] = (109, 695 - 54 * ((n - 1) % 3), 171)   # 3 de 3 cuc (khoi 32)
+for n in range(4, 9): POS["FS%d" % n] = (27, 320, 190) if n <= 6 else (416, 756, 274)   # khoi 33
+for g, cx, hy in (("G-A", 85, 137), ("G-B", 207, 137), ("G-C", 329, 137)): POS[g] = (V.X0 + cx, hy, V.ZB + 16)      # D-1: bo driver up ngang, giac X23/25/27 o canh truoc bo
 def pos(end):
     if end.startswith("@"): return POS[end.split(":")[0]]
     r = end.split(".")[0]

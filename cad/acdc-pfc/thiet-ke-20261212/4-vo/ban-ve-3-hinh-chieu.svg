@@ -5,73 +5,100 @@
 <rect x="90.0" y="90.0" width="440.0" height="840.0" fill="#fbfbfb" stroke="#222" stroke-width="2.0"/>
 <rect x="90.0" y="1070.0" width="440.0" height="355.0" fill="#fbfbfb" stroke="#222" stroke-width="2.0"/>
 <rect x="870.0" y="1070.0" width="840.0" height="355.0" fill="#fbfbfb" stroke="#222" stroke-width="2.0"/>
-<rect x="100.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="110.0" width="165.0" height="60.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="150.0" y="480.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="480.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="230.0" y="305.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="183.5" width="66.0" height="56.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="92.0" y="180.0" width="2.0" height="260.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="168.0" y="376.0" width="58.0" height="54.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="168.0" y="208.0" width="58.0" height="162.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="236.0" y="180.0" width="110.0" height="110.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="232.0" y="183.0" width="3.0" height="114.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="357.0" y="183.0" width="3.0" height="114.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="400.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="354.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="308.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="262.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="490.0" y="132.0" width="25.0" height="108.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="96.0" y="768.0" width="22.0" height="12.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="96.0" y="686.0" width="22.0" height="12.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="96.0" y="185.0" width="68.0" height="250.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="130.0" y="890.5" width="120.0" height="38.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
 <rect x="250.0" y="890.5" width="120.0" height="38.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
 <rect x="370.0" y="890.5" width="120.0" height="38.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="930.0" width="120.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="250.0" y="930.0" width="120.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="370.0" y="930.0" width="120.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="490.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="325.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="160.0" width="150.0" height="150.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="827.0" width="26.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="500.0" y="827.0" width="26.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="96.0" y="768.0" width="22.0" height="12.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="96.0" y="686.0" width="22.0" height="12.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="120.0" y="655.0" width="380.0" height="170.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="382.0" y="245.0" width="56.0" height="215.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="257.5" width="39.5" height="192.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="110.0" width="165.0" height="60.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="115.0" width="100.0" height="50.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="232.0" y="183.0" width="128.0" height="114.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="236.0" y="185.0" width="120.0" height="110.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="382.0" y="245.0" width="56.0" height="215.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="257.5" width="39.5" height="192.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="134.4" y="716.5" width="107.2" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="256.4" y="716.5" width="107.2" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="378.4" y="716.5" width="107.2" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="103.0" y="462.0" width="414.0" height="200.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="825.0" width="432.0" height="65.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="655.0" width="26.0" height="170.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="500.0" y="655.0" width="26.0" height="170.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="92.0" width="432.0" height="563.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="124.0" y="868.0" width="30.0" height="20.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="868.0" width="30.0" height="20.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="458.0" y="868.0" width="30.0" height="20.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="103.0" y="825.0" width="414.0" height="43.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="103.0" y="462.0" width="414.0" height="193.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="172.0" y="436.0" width="30.0" height="24.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="206.0" y="436.0" width="30.0" height="24.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="436.0" width="30.0" height="24.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="92.0" y="180.0" width="2.0" height="260.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="376.0" width="58.0" height="54.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="208.0" width="58.0" height="162.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="320.0" width="110.0" height="110.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="200.0" width="110.0" height="110.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="348.0" y="250.0" width="92.0" height="206.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="410.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="364.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="318.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="272.5" width="55.1" height="39.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="380.0" y="189.5" width="66.0" height="56.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="145.0" width="108.0" height="25.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="466.0" y="97.0" width="60.0" height="165.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="175.0" y="102.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="95.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="95.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="96.0" y="185.0" width="68.0" height="250.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="103.0" y="465.0" width="414.0" height="400.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="116.8" y="778.0" width="156.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="238.8" y="798.0" width="156.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="360.8" y="778.0" width="156.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="190.0" y="903.5" width="80.0" height="25.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="352.0" y="903.5" width="80.0" height="25.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="257.5" width="39.5" height="192.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="396.0" y="257.5" width="39.5" height="192.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="658.0" width="56.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="446.0" y="658.0" width="80.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="150.0" y="485.0" width="2.0" height="173.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="444.0" y="485.0" width="2.0" height="173.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="703.0" width="116.0" height="99.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="252.0" y="703.0" width="116.0" height="99.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="374.0" y="703.0" width="116.0" height="99.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="190.0" y="890.5" width="80.0" height="38.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="890.5" width="80.0" height="38.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="190.0" y="930.0" width="80.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="930.0" width="80.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="703.0" width="116.0" height="99.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="252.0" y="703.0" width="116.0" height="99.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="374.0" y="703.0" width="116.0" height="99.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="570.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="102.0" y="824.0" width="408.0" height="62.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="827.5" width="66.0" height="56.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="277.0" y="827.5" width="66.0" height="56.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="440.0" y="827.5" width="66.0" height="56.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="94.0" y="110.0" width="432.0" height="330.0" fill="none" stroke="#222" stroke-width="0.8"/>
+<rect x="175.0" y="102.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="95.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="95.0" width="50.0" height="100.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="466.0" y="97.0" width="60.0" height="165.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="570.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="150.0" y="225.0" width="325.0" height="205.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="114.0" width="206.0" height="104.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="570.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="658.0" width="432.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="150.0" y="485.0" width="296.0" height="173.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="94.0" y="470.0" width="432.0" height="430.0" fill="none" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="110.0" width="356.0" height="330.0" fill="none" stroke="#222" stroke-width="0.8"/>
 <rect x="380.0" y="756.0" width="125.0" height="114.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="330.0" y="600.0" width="180.0" height="80.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="181.0" y="228.0" width="333.0" height="211.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="246.0" y="119.0" width="214.0" height="108.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="110.0" y="92.0" width="130.0" height="28.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="380.0" y="92.0" width="110.0" height="28.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="290.0" y="92.0" width="30.0" height="12.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="495.0" y="150.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="930.0" width="120.0" height="0.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="400.0" y="930.0" width="110.0" height="0.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="500.0" y="92.0" width="20.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="105.0" y="710.0" width="220.0" height="160.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="495.0" y="150.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="185.0" y="230.0" width="325.0" height="205.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="250.0" y="122.0" width="206.0" height="104.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="495.0" y="134.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="332.0" y="903.5" width="60.0" height="25.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="332.0" y="930.0" width="60.0" height="0.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="495.0" y="134.0" width="22.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <circle cx="183.0" cy="510.0" r="17.5" fill="#9aa6d8" stroke="#222"/>
 <circle cx="183.0" cy="550.0" r="17.5" fill="#9aa6d8" stroke="#222"/>
 <circle cx="183.0" cy="590.0" r="17.5" fill="#9aa6d8" stroke="#222"/>
@@ -100,150 +127,206 @@
 <rect x="500.0" y="1130.0" width="20.0" height="40.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="110.0" y="1105.0" width="130.0" height="70.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="380.0" y="1105.0" width="110.0" height="70.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="1393.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="1357.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="1321.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="1393.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="1357.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="210.0" y="1321.5" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="1393.5" width="165.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="1353.5" width="165.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="100.0" y="1221.0" width="206.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="495.0" y="1153.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="495.0" y="1129.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="1363.7" width="66.0" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="490.0" y="1390.0" width="25.0" height="30.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="236.0" y="1350.0" width="110.0" height="70.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="236.0" y="1280.0" width="120.0" height="60.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="232.0" y="1342.0" width="128.0" height="3.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="232.0" y="1345.0" width="3.0" height="75.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="357.0" y="1345.0" width="3.0" height="75.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="1362.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="1362.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="168.0" y="1340.0" width="58.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="1362.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="168.0" y="1340.0" width="58.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="150.0" y="1188.0" width="325.0" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="96.0" y="1293.0" width="68.0" height="122.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="92.0" y="1288.0" width="2.0" height="132.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="462.0" y="1362.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="94.0" y="1248.0" width="432.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="1342.5" width="39.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="1272.5" width="39.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="230.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="382.0" y="1395.0" width="56.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="382.0" y="1325.0" width="56.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="150.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="320.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="1264.0" width="108.0" height="30.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="1264.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="1228.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="1264.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="1228.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="175.0" y="1264.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="175.0" y="1228.0" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="495.0" y="1141.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="495.0" y="1117.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="250.0" y="1152.0" width="206.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="246.0" y="1177.0" width="214.0" height="1.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="380.0" y="1237.7" width="66.0" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="466.0" y="1264.0" width="60.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="466.0" y="1224.0" width="60.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="1234.0" width="110.0" height="60.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="1236.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="1236.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="1214.0" width="58.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="1236.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="1214.0" width="58.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="1224.0" width="110.0" height="70.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="96.0" y="1167.0" width="68.0" height="122.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="185.0" y="1119.0" width="325.0" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="181.0" y="1177.0" width="333.0" height="1.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="92.0" y="1162.0" width="2.0" height="132.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="170.0" y="1178.0" width="356.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="1235.5" width="39.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="396.0" y="1235.5" width="39.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="470.0" y="1236.2" width="55.1" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="348.0" y="1288.0" width="92.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="172.0" y="1266.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="206.0" y="1266.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="240.0" y="1266.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="235.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="1243.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="1219.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="1195.0" width="22.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1296.0" width="432.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="103.0" y="1294.0" width="414.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="150.0" y="1210.0" width="296.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="150.0" y="1212.0" width="2.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="444.0" y="1212.0" width="2.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1181.0" width="432.0" height="31.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1212.0" width="56.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="446.0" y="1212.0" width="80.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="330.0" y="1118.0" width="180.0" height="60.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="96.0" y="1305.0" width="22.0" height="112.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="134.4" y="1288.0" width="107.2" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="256.4" y="1288.0" width="107.2" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="378.4" y="1288.0" width="107.2" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="96.0" y="1305.0" width="22.0" height="112.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="116.8" y="1198.6" width="156.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="360.8" y="1198.6" width="156.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="238.8" y="1198.6" width="156.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="1262.6" width="116.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="1278.1" width="116.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="252.0" y="1262.6" width="116.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="252.0" y="1278.1" width="116.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="374.0" y="1262.6" width="116.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="374.0" y="1278.1" width="116.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="120.0" y="1300.0" width="380.0" height="105.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1296.0" width="26.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="500.0" y="1296.0" width="26.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1300.0" width="26.0" height="120.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="500.0" y="1300.0" width="26.0" height="120.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="103.0" y="1285.6" width="414.0" height="2.4" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="103.0" y="1294.0" width="414.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="105.0" y="1136.0" width="220.0" height="30.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="380.0" y="1115.0" width="125.0" height="63.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="106.0" y="1203.7" width="66.0" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="277.0" y="1203.7" width="66.0" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="440.0" y="1203.7" width="66.0" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="102.0" y="1261.0" width="408.0" height="3.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="124.0" y="1268.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="295.0" y="1268.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="458.0" y="1268.0" width="30.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="94.0" y="1296.0" width="432.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="94.0" y="1178.5" width="432.0" height="1.5" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="130.0" y="1290.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="250.0" y="1290.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="370.0" y="1290.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="250.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="370.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
 <rect x="190.0" y="1195.0" width="80.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
 <rect x="352.0" y="1195.0" width="80.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="390.0" y="1080.0" width="120.0" height="90.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="332.0" y="1100.0" width="60.0" height="60.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="130.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="250.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="370.0" y="1300.0" width="120.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="190.0" y="1195.0" width="80.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="352.0" y="1195.0" width="80.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="332.0" y="1100.0" width="60.0" height="60.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="400.0" y="1080.0" width="110.0" height="90.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="165.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="211.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="257.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="303.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="349.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="395.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
-<rect x="1360.0" y="1288.0" width="260.0" height="132.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="1360.0" y="1248.0" width="330.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="1365.0" y="1293.0" width="250.0" height="122.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1360.0" y="1162.0" width="260.0" height="132.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="910.0" y="1296.0" width="65.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="975.0" y="1296.0" width="170.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1145.0" y="1296.0" width="563.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="971.0" y="1300.0" width="2.0" height="120.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1140.0" y="1181.0" width="2.0" height="31.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1140.0" y="1212.0" width="2.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="1020.0" y="1305.0" width="12.0" height="112.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="1102.0" y="1305.0" width="12.0" height="112.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1393.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1357.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1321.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1582.0" y="1221.0" width="104.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="1365.0" y="1167.0" width="250.0" height="122.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="914.0" y="1261.0" width="62.0" height="3.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="935.0" y="1285.6" width="400.0" height="2.4" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1138.0" y="1294.0" width="200.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="932.0" y="1294.0" width="43.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1145.0" y="1294.0" width="193.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="930.0" y="1136.0" width="160.0" height="30.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="916.0" y="1203.7" width="56.5" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1150.0" y="1243.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1150.0" y="1219.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1150.0" y="1195.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1680.0" y="1105.0" width="28.0" height="70.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1008.0" y="1198.6" width="14.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="975.0" y="1300.0" width="170.0" height="105.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="871.5" y="1290.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="912.0" y="1268.0" width="20.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1300.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1300.0" width="0.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1262.6" width="99.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1278.1" width="99.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="1036.5" y="1288.0" width="47.0" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1170.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="1370.0" y="1188.0" width="205.0" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1370.0" y="1340.0" width="54.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1430.0" y="1340.0" width="162.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="871.5" y="1195.0" width="25.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1393.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1357.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1635.0" y="1321.5" width="50.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1345.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="1503.0" y="1342.0" width="114.0" height="3.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="1503.0" y="1345.0" width="114.0" height="75.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="1510.0" y="1350.0" width="110.0" height="70.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="1505.0" y="1280.0" width="110.0" height="60.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="988.0" y="1198.6" width="14.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="871.5" y="1290.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="1142.0" y="1210.0" width="173.0" height="2.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1142.0" y="1212.0" width="173.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1370.0" y="1214.0" width="54.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1430.0" y="1214.0" width="162.0" height="80.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1360.0" y="1178.0" width="330.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1340.0" y="1266.0" width="24.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1598.0" y="1264.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1598.0" y="1228.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1361.0" y="1177.0" width="211.0" height="1.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1365.0" y="1119.0" width="205.0" height="47.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1195.0" width="38.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1195.0" width="0.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="1340.0" y="1266.0" width="24.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1160.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="1325.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="1490.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="1370.0" y="1224.0" width="110.0" height="70.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
+<rect x="1490.0" y="1234.0" width="110.0" height="60.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1340.0" y="1266.0" width="24.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1605.0" y="1264.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1605.0" y="1228.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1573.0" y="1177.0" width="108.0" height="1.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1300.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1300.0" width="0.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="1574.0" y="1152.0" width="104.0" height="14.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1262.6" width="99.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1278.1" width="99.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="1036.5" y="1288.0" width="47.0" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="916.0" y="1203.7" width="56.5" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1696.0" y="1145.0" width="12.0" height="30.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="1170.0" y="1300.0" width="150.0" height="120.0" fill="#dcbfa3" stroke="#222" stroke-width="0.8"/>
-<rect x="1630.0" y="1393.5" width="60.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
-<rect x="1630.0" y="1353.5" width="60.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="912.0" y="1268.0" width="20.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1605.0" y="1264.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1605.0" y="1228.0" width="100.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
 <rect x="1120.0" y="1118.0" width="80.0" height="60.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="871.5" y="1195.0" width="25.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
-<rect x="1503.0" y="1345.0" width="114.0" height="75.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
-<rect x="1008.0" y="1198.6" width="14.0" height="82.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="871.5" y="1290.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1100.0" width="25.0" height="60.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1100.0" width="0.0" height="60.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="1344.0" y="1288.0" width="206.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1195.0" width="38.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1195.0" width="0.0" height="80.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="1350.0" y="1235.5" width="192.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1630.0" y="1264.0" width="25.0" height="30.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="871.5" y="1300.0" width="38.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="870.0" y="1300.0" width="0.0" height="120.0" fill="#b4d1f3" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1262.6" width="99.0" height="12.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="998.0" y="1278.1" width="99.0" height="0.5" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
 <rect x="1036.5" y="1288.0" width="47.0" height="12.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="930.0" y="1115.0" width="114.0" height="63.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
+<rect x="1554.0" y="1237.7" width="56.5" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="1680.0" y="1105.0" width="28.0" height="70.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1340.0" y="1395.0" width="215.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="1340.0" y="1325.0" width="215.0" height="6.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
-<rect x="1560.0" y="1363.7" width="56.5" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1350.0" y="1235.5" width="192.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="870.0" y="1080.0" width="0.0" height="90.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
-<rect x="1350.0" y="1342.5" width="192.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1350.0" y="1272.5" width="192.5" height="52.5" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
 <rect x="916.0" y="1203.7" width="56.5" height="56.3" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1360.0" y="1362.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1406.0" y="1362.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1452.0" y="1362.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1498.0" y="1362.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1560.0" y="1390.0" width="108.0" height="30.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1570.0" y="1153.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
-<rect x="1570.0" y="1129.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1142.0" y="1212.0" width="173.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="1140.0" y="1212.0" width="2.0" height="69.0" fill="#f9f9d1" stroke="#222" stroke-width="0.8"/>
+<rect x="912.0" y="1268.0" width="20.0" height="28.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="1538.0" y="1264.0" width="165.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1538.0" y="1224.0" width="165.0" height="30.0" fill="#e2e2e5" stroke="#222" stroke-width="0.8"/>
+<rect x="1350.0" y="1236.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1396.0" y="1236.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1442.0" y="1236.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1488.0" y="1236.2" width="39.5" height="57.8" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1586.0" y="1141.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="1586.0" y="1117.0" width="80.0" height="22.0" fill="#f9d6ae" stroke="#222" stroke-width="0.8"/>
+<rect x="975.0" y="1296.0" width="170.0" height="2.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
+<rect x="971.0" y="1300.0" width="2.0" height="120.0" fill="#d1d1d3" stroke="#222" stroke-width="0.8"/>
 <rect x="1696.0" y="1130.0" width="12.0" height="40.0" fill="#aecbb4" stroke="#222" stroke-width="0.8"/>
 <rect x="1272.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="1232.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="1192.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <rect x="1152.5" y="1215.6" width="35.0" height="70.0" fill="#9aa6d8" stroke="#222" stroke-width="0.8"/>
 <text x="187.0" y="913.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">1</text>
-<text x="187.2" y="1353.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">1</text>
-<text x="887.8" y="1353.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">1</text>
+<text x="187.2" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">1</text>
+<text x="887.8" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">1</text>
 <text x="307.0" y="913.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">1</text>
 <text x="427.0" y="913.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">1</text>
+<text x="184.5" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">45</text>
+<text x="868.5" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">45</text>
 <text x="307.2" y="1355.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">2</text>
 <text x="1057.2" y="1355.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">2</text>
 <text x="185.0" y="744.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">3</text>
@@ -251,34 +334,68 @@
 <text x="1057.2" y="1297.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">3</text>
 <text x="307.0" y="744.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">3</text>
 <text x="429.0" y="744.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">3</text>
+<text x="307.0" y="569.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
+<text x="307.2" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">7</text>
+<text x="1232.2" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">7</text>
+<text x="307.0" y="404.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
+<text x="307.0" y="239.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
+<text x="304.0" y="861.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">46</text>
+<text x="304.5" y="1300.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">46</text>
+<text x="937.0" y="1300.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">46</text>
+<text x="101.0" y="744.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">46</text>
+<text x="507.0" y="744.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">46</text>
+<text x="304.0" y="377.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">46</text>
+<text x="101.5" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">47</text>
+<text x="966.5" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">47</text>
+<text x="101.0" y="778.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">44</text>
+<text x="101.5" y="1364.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">44</text>
+<text x="1020.5" y="1364.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">44</text>
+<text x="101.0" y="696.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">44</text>
+<text x="133.0" y="882.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
+<text x="133.5" y="1285.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">48</text>
+<text x="916.5" y="1285.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">48</text>
+<text x="304.0" y="882.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
+<text x="467.0" y="882.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
+<text x="181.0" y="452.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
+<text x="215.0" y="452.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
+<text x="249.0" y="452.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">48</text>
 <text x="307.0" y="669.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">4</text>
 <text x="307.2" y="1289.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">4</text>
 <text x="1132.2" y="1289.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">4</text>
-<text x="191.8" y="789.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
-<text x="192.0" y="1242.6" font-family="Arial" font-size="10" fill="#000" font-weight="bold">5</text>
-<text x="1012.2" y="1242.6" font-family="Arial" font-size="10" fill="#000" font-weight="bold">5</text>
-<text x="313.8" y="809.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
-<text x="435.8" y="789.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
+<text x="185.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
+<text x="185.2" y="1271.6" font-family="Arial" font-size="10" fill="#000" font-weight="bold">5</text>
+<text x="1044.8" y="1271.6" font-family="Arial" font-size="10" fill="#000" font-weight="bold">5</text>
+<text x="182.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">49</text>
+<text x="182.5" y="1281.3" font-family="Arial" font-size="10" fill="#000" font-weight="bold">49</text>
+<text x="1042.0" y="1281.3" font-family="Arial" font-size="10" fill="#000" font-weight="bold">49</text>
+<text x="307.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
+<text x="304.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">49</text>
+<text x="429.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">5</text>
+<text x="426.0" y="756.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">49</text>
 <text x="307.2" y="1298.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">6</text>
-<text x="1235.2" y="1298.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">6</text>
-<text x="222.0" y="559.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
-<text x="222.2" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">7</text>
-<text x="1242.2" y="1363.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">7</text>
-<text x="392.0" y="559.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
-<text x="302.0" y="384.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">7</text>
+<text x="950.8" y="1298.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">6</text>
 <text x="136.0" y="859.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">9</text>
 <text x="136.2" y="1234.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">9</text>
 <text x="941.5" y="1234.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">9</text>
 <text x="307.0" y="859.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">9</text>
 <text x="470.0" y="859.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">9</text>
-<text x="420.0" y="215.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">9</text>
 <text x="300.0" y="859.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">40</text>
 <text x="300.5" y="1265.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">40</text>
 <text x="939.5" y="1265.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">40</text>
-<text x="224.0" y="920.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">34</text>
+<text x="224.0" y="913.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">34</text>
 <text x="224.5" y="1238.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">34</text>
-<text x="878.5" y="1238.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">34</text>
-<text x="386.0" y="920.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">34</text>
+<text x="885.0" y="1238.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">34</text>
+<text x="386.0" y="913.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">34</text>
+<text x="224.5" y="1238.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">50</text>
+<text x="869.5" y="1238.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">50</text>
+<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="111.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">33</text>
+<text x="1184.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">33</text>
+<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="304.5" y="1199.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">52</text>
+<text x="1135.5" y="1199.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">52</text>
+<text x="292.0" y="575.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">52</text>
 <text x="304.5" y="1182.2" font-family="Arial" font-size="10" fill="#000" font-weight="bold">10</text>
 <text x="209.0" y="794.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">11</text>
 <text x="209.5" y="1154.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">11</text>
@@ -289,77 +406,72 @@
 <text x="414.0" y="644.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">13</text>
 <text x="414.5" y="1151.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">13</text>
 <text x="1154.5" y="1151.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">13</text>
-<text x="444.0" y="940.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">14</text>
-<text x="444.5" y="1128.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">14</text>
+<text x="449.0" y="940.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">14</text>
+<text x="449.5" y="1128.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">14</text>
 <text x="870.5" y="1128.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">14</text>
-<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
-<text x="111.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">33</text>
-<text x="1184.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">33</text>
-<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
-<text x="111.0" y="614.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="356.0" y="920.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">51</text>
+<text x="356.5" y="1133.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">51</text>
+<text x="878.5" y="1133.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">51</text>
 <text x="124.0" y="314.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">15</text>
-<text x="124.5" y="1357.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">15</text>
-<text x="1484.5" y="1357.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">15</text>
-<text x="87.5" y="1357.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">41</text>
-<text x="1484.5" y="1357.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">41</text>
-<text x="191.0" y="407.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">35</text>
-<text x="191.5" y="1383.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">35</text>
-<text x="1391.5" y="1383.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">35</text>
-<text x="191.0" y="293.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">32</text>
-<text x="191.5" y="1383.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">32</text>
-<text x="1505.5" y="1383.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">32</text>
-<text x="285.0" y="239.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">16</text>
-<text x="285.5" y="1388.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">16</text>
-<text x="1559.5" y="1388.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">16</text>
-<text x="290.0" y="244.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">31</text>
-<text x="290.5" y="1313.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">31</text>
-<text x="1554.5" y="1313.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">31</text>
-<text x="290.0" y="244.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">37</text>
-<text x="290.5" y="1346.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">37</text>
-<text x="1554.5" y="1346.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">37</text>
-<text x="406.8" y="357.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">8</text>
-<text x="407.0" y="1371.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">8</text>
-<text x="1443.5" y="1371.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">8</text>
-<text x="406.8" y="357.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">8</text>
-<text x="404.0" y="356.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">43</text>
-<text x="404.5" y="1401.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">43</text>
-<text x="1442.0" y="1401.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">43</text>
-<text x="404.0" y="356.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">43</text>
-<text x="101.0" y="778.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">44</text>
-<text x="101.5" y="1364.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">44</text>
-<text x="1020.5" y="1364.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">44</text>
-<text x="101.0" y="696.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">44</text>
-<text x="483.6" y="424.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
-<text x="484.1" y="1394.1" font-family="Arial" font-size="10" fill="#000" font-weight="bold">21</text>
-<text x="1374.2" y="1394.1" font-family="Arial" font-size="10" fill="#000" font-weight="bold">21</text>
-<text x="483.6" y="378.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
-<text x="483.6" y="332.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
-<text x="483.6" y="286.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
-<text x="496.5" y="190.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">39</text>
-<text x="497.0" y="1408.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">39</text>
-<text x="1608.5" y="1408.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">39</text>
-<text x="144.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
-<text x="144.5" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">30</text>
-<text x="1654.5" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">30</text>
-<text x="144.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
-<text x="144.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
-<text x="254.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
-<text x="254.5" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">19</text>
-<text x="1654.5" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">19</text>
-<text x="254.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
-<text x="254.0" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
-<text x="396.5" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">20</text>
-<text x="397.0" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">20</text>
-<text x="1654.5" y="1411.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">20</text>
-<text x="396.5" y="144.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">20</text>
-<text x="304.5" y="1252.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">42</text>
-<text x="1519.5" y="1252.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">42</text>
-<text x="306.5" y="331.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">17</text>
-<text x="307.0" y="1214.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">17</text>
-<text x="1467.0" y="1214.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">17</text>
-<text x="197.0" y="170.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">29</text>
-<text x="197.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">29</text>
-<text x="1628.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">29</text>
+<text x="124.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">15</text>
+<text x="1484.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">15</text>
+<text x="87.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">41</text>
+<text x="1484.5" y="1231.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">41</text>
+<text x="193.0" y="407.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">35</text>
+<text x="193.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">35</text>
+<text x="1391.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">35</text>
+<text x="193.0" y="293.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">32</text>
+<text x="193.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">32</text>
+<text x="1505.5" y="1257.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">32</text>
+<text x="284.0" y="379.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">16</text>
+<text x="284.5" y="1262.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">16</text>
+<text x="1419.5" y="1262.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">16</text>
+<text x="284.0" y="259.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">31</text>
+<text x="284.5" y="1267.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">31</text>
+<text x="1539.5" y="1267.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">31</text>
+<text x="388.0" y="357.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">43</text>
+<text x="388.5" y="1294.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">43</text>
+<text x="1441.5" y="1294.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">43</text>
+<text x="368.8" y="357.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">8</text>
+<text x="369.0" y="1264.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">8</text>
+<text x="1443.5" y="1264.8" font-family="Arial" font-size="10" fill="#000" font-weight="bold">8</text>
+<text x="412.8" y="357.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">8</text>
+<text x="491.6" y="434.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
+<text x="492.1" y="1268.1" font-family="Arial" font-size="10" fill="#000" font-weight="bold">21</text>
+<text x="1364.2" y="1268.1" font-family="Arial" font-size="10" fill="#000" font-weight="bold">21</text>
+<text x="491.6" y="388.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
+<text x="491.6" y="342.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
+<text x="491.6" y="296.2" font-family="Arial" font-size="11" fill="#000" font-weight="bold">21</text>
+<text x="410.0" y="221.8" font-family="Arial" font-size="11" fill="#000" font-weight="bold">9</text>
+<text x="400.0" y="161.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">39</text>
+<text x="400.5" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">39</text>
+<text x="1637.0" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">39</text>
+<text x="490.0" y="183.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">20</text>
+<text x="490.5" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">20</text>
+<text x="1615.0" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">20</text>
+<text x="490.0" y="183.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">20</text>
+<text x="194.0" y="156.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
+<text x="194.5" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">30</text>
+<text x="1642.5" y="1282.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">30</text>
+<text x="194.0" y="156.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
+<text x="194.5" y="1246.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">19</text>
+<text x="1642.5" y="1246.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">19</text>
+<text x="259.0" y="149.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
+<text x="259.0" y="149.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
+<text x="314.0" y="149.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">30</text>
+<text x="314.0" y="149.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">19</text>
+<text x="342.5" y="1182.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">42</text>
+<text x="1519.5" y="1182.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">42</text>
+<text x="341.5" y="336.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">17</text>
+<text x="342.0" y="1145.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">17</text>
+<text x="1462.0" y="1145.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">17</text>
+<text x="347.0" y="178.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">29</text>
+<text x="347.5" y="1162.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">29</text>
+<text x="1620.5" y="1162.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">29</text>
+<text x="341.5" y="337.5" font-family="Arial" font-size="11" fill="#000" font-weight="bold">53</text>
+<text x="342.0" y="1180.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">53</text>
+<text x="1461.0" y="1180.5" font-family="Arial" font-size="10" fill="#000" font-weight="bold">53</text>
+<text x="347.0" y="177.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">53</text>
 <text x="169.0" y="110.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">22</text>
 <text x="169.5" y="1143.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">22</text>
 <text x="1688.5" y="1143.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">22</text>
@@ -372,15 +484,15 @@
 <text x="504.0" y="102.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">38</text>
 <text x="504.5" y="1153.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">38</text>
 <text x="1696.5" y="1153.0" font-family="Arial" font-size="10" fill="#000" font-weight="bold">38</text>
-<text x="500.0" y="194.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
-<text x="500.0" y="194.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="500.0" y="178.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
+<text x="500.0" y="178.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">33</text>
 <text x="269.0" y="594.0" font-family="Arial" font-size="11" fill="#000" font-weight="bold">25</text>
-<rect x="150.0" y="84.0" width="320.0" height="6.0" fill="#888" stroke="#222" stroke-width="1.0"/>
+<rect x="130.0" y="84.0" width="360.0" height="6.0" fill="#888" stroke="#222" stroke-width="1.0"/>
 <text x="254.0" y="78.0" font-family="Arial" font-size="10" fill="#444">cửa thoát gió (tôn đục lỗ)</text>
-<rect x="1706.0" y="1265.0" width="4.0" height="130.0" fill="#888" stroke="#222" stroke-width="1.0"/>
-<circle cx="190.0" cy="1350.0" r="57.0" fill="none" stroke="#1565c0"/>
-<circle cx="310.0" cy="1350.0" r="57.0" fill="none" stroke="#1565c0"/>
-<circle cx="430.0" cy="1350.0" r="57.0" fill="none" stroke="#1565c0"/>
+<rect x="1706.0" y="1302.0" width="4.0" height="115.0" fill="#888" stroke="#222" stroke-width="1.0"/>
+<circle cx="190.0" cy="1360.0" r="57.0" fill="none" stroke="#1565c0"/>
+<circle cx="310.0" cy="1360.0" r="57.0" fill="none" stroke="#1565c0"/>
+<circle cx="430.0" cy="1360.0" r="57.0" fill="none" stroke="#1565c0"/>
 <line x1="190.0" y1="960.0" x2="190.0" y2="938.0" stroke="#1565c0" stroke-width="2.0"/>
 <line x1="185.0" y1="946.0" x2="190.0" y2="938.0" stroke="#1565c0" stroke-width="2.0"/>
 <line x1="195.0" y1="946.0" x2="190.0" y2="938.0" stroke="#1565c0" stroke-width="2.0"/>
@@ -443,19 +555,19 @@
 <text x="1390.0" y="152.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="152.0" font-family="Arial" font-size="11" fill="#111">1.4</text>
 <text x="870.0" y="169.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">5</text>
-<text x="902.0" y="169.0" font-family="Arial" font-size="11" fill="#111">Bo driver cong G 156x82 (3 cai, cam dung len P1)</text>
+<text x="902.0" y="169.0" font-family="Arial" font-size="11" fill="#111">Bo driver cong G 116x99 (3 cai, up ngang tren mo-dun, cam bo-bo len P1)</text>
 <text x="1390.0" y="169.0" font-family="Arial" font-size="11" fill="#111">3</text>
 <text x="1455.0" y="169.0" font-family="Arial" font-size="11" fill="#111">0.4</text>
 <text x="870.0" y="186.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">6</text>
-<text x="902.0" y="186.0" font-family="Arial" font-size="11" fill="#111">Tam ngan cach dien 2 mm (duoi gian tu, lam tran khoang gio)</text>
-<text x="1390.0" y="186.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="186.0" font-family="Arial" font-size="11" fill="#111">0.3</text>
+<text x="902.0" y="186.0" font-family="Arial" font-size="11" fill="#111">Tam cach dien 2 mm tren noc kenh, duoi bo P1</text>
+<text x="1390.0" y="186.0" font-family="Arial" font-size="11" fill="#111">2</text>
+<text x="1455.0" y="186.0" font-family="Arial" font-size="11" fill="#111">0.4</text>
 <text x="870.0" y="203.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">7</text>
-<text x="902.0" y="203.0" font-family="Arial" font-size="11" fill="#111">Cuon 300 uH phia bo bien doi L2 L4 L6 (2 duoi P1 + 1 o khoang sau)</text>
+<text x="902.0" y="203.0" font-family="Arial" font-size="11" fill="#111">Cuon 300 uH L2 L4 L6: 3 cuon thang hang trong kenh gio (tam chan khong, cap H)</text>
 <text x="1390.0" y="203.0" font-family="Arial" font-size="11" fill="#111">3</text>
 <text x="1449.0" y="203.0" font-family="Arial" font-size="11" fill="#111">30.0</text>
 <text x="870.0" y="220.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">8</text>
-<text x="902.0" y="220.0" font-family="Arial" font-size="11" fill="#111">Cau chi DC F5, F6 gBat 80 A NH1XL (xep 2 tang tren su do, cach contactor >= 30 mm)</text>
+<text x="902.0" y="220.0" font-family="Arial" font-size="11" fill="#111">Cau chi DC F5, F6 gBat 80 A NH1XL (canh nhau, cach contactor >= 30 mm)</text>
 <text x="1390.0" y="220.0" font-family="Arial" font-size="11" fill="#111">2</text>
 <text x="1455.0" y="220.0" font-family="Arial" font-size="11" fill="#111">0.9</text>
 <text x="870.0" y="237.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">9</text>
@@ -495,11 +607,11 @@
 <text x="1390.0" y="373.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="373.0" font-family="Arial" font-size="11" fill="#111">2.1</text>
 <text x="870.0" y="390.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">19</text>
-<text x="902.0" y="390.0" font-family="Arial" font-size="11" fill="#111">Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong)</text>
+<text x="902.0" y="390.0" font-family="Arial" font-size="11" fill="#111">Dien tro nap AC 22 Ohm R1 R3 R5 (tang tren, tren gia)</text>
 <text x="1390.0" y="390.0" font-family="Arial" font-size="11" fill="#111">3</text>
 <text x="1455.0" y="390.0" font-family="Arial" font-size="11" fill="#111">0.6</text>
 <text x="870.0" y="407.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">20</text>
-<text x="902.0" y="407.0" font-family="Arial" font-size="11" fill="#111">Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31</text>
+<text x="902.0" y="407.0" font-family="Arial" font-size="11" fill="#111">Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31 (xep 2)</text>
 <text x="1390.0" y="407.0" font-family="Arial" font-size="11" fill="#111">2</text>
 <text x="1455.0" y="407.0" font-family="Arial" font-size="11" fill="#111">0.9</text>
 <text x="870.0" y="424.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">21</text>
@@ -527,11 +639,11 @@
 <text x="1390.0" y="509.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="509.0" font-family="Arial" font-size="11" fill="#111">0.3</text>
 <text x="870.0" y="526.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">30</text>
-<text x="902.0" y="526.0" font-family="Arial" font-size="11" fill="#111">Dien tro dap Rd 0,5 Ohm R2 R4 R6 (xep chong)</text>
+<text x="902.0" y="526.0" font-family="Arial" font-size="11" fill="#111">Dien tro dap Rd 0,5 Ohm R2 R4 R6 (bat truc tiep len noc kenh thep, co keo tan nhiet)</text>
 <text x="1390.0" y="526.0" font-family="Arial" font-size="11" fill="#111">3</text>
 <text x="1455.0" y="526.0" font-family="Arial" font-size="11" fill="#111">0.6</text>
 <text x="870.0" y="543.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">31</text>
-<text x="902.0" y="543.0" font-family="Arial" font-size="11" fill="#111">Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)</text>
+<text x="902.0" y="543.0" font-family="Arial" font-size="11" fill="#111">Cau chi luoi F1-F3 aR 125 A (de bat san, canh cuon loc dong pha)</text>
 <text x="1390.0" y="543.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="543.0" font-family="Arial" font-size="11" fill="#111">1.2</text>
 <text x="870.0" y="560.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">32</text>
@@ -543,64 +655,96 @@
 <text x="1390.0" y="577.0" font-family="Arial" font-size="11" fill="#111">5</text>
 <text x="1455.0" y="577.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
 <text x="870.0" y="594.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">34</text>
-<text x="902.0" y="594.0" font-family="Arial" font-size="11" fill="#111">Quat 80x80x25 cho tang giua (2 cai)</text>
+<text x="902.0" y="594.0" font-family="Arial" font-size="11" fill="#111">Quat 80x80x38 cho tang luc va tang khi cu (2 cai, co tam loc)</text>
 <text x="1390.0" y="594.0" font-family="Arial" font-size="11" fill="#111">2</text>
-<text x="1455.0" y="594.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
+<text x="1455.0" y="594.0" font-family="Arial" font-size="11" fill="#111">0.3</text>
 <text x="870.0" y="611.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">35</text>
 <text x="902.0" y="611.0" font-family="Arial" font-size="11" fill="#111">De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat bo R)</text>
 <text x="1390.0" y="611.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="611.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
-<text x="870.0" y="628.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">37</text>
-<text x="902.0" y="628.0" font-family="Arial" font-size="11" fill="#111">Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)</text>
-<text x="1390.0" y="628.0" font-family="Arial" font-size="11" fill="#111">3</text>
-<text x="1455.0" y="628.0" font-family="Arial" font-size="11" fill="#111">0.8</text>
-<text x="870.0" y="645.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">38</text>
-<text x="902.0" y="645.0" font-family="Arial" font-size="11" fill="#111">Giac 230 V phu (mat sau)</text>
+<text x="870.0" y="628.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">38</text>
+<text x="902.0" y="628.0" font-family="Arial" font-size="11" fill="#111">Giac 230 V phu (mat sau)</text>
+<text x="1390.0" y="628.0" font-family="Arial" font-size="11" fill="#111">1</text>
+<text x="1455.0" y="628.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="645.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">39</text>
+<text x="902.0" y="645.0" font-family="Arial" font-size="11" fill="#111">Cau chi nhanh xa F4 10x85 (de gan san)</text>
 <text x="1390.0" y="645.0" font-family="Arial" font-size="11" fill="#111">1</text>
 <text x="1455.0" y="645.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
-<text x="870.0" y="662.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">39</text>
-<text x="902.0" y="662.0" font-family="Arial" font-size="11" fill="#111">Cau chi nhanh xa F4 10x85 (de gan khung)</text>
+<text x="870.0" y="662.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">40</text>
+<text x="902.0" y="662.0" font-family="Arial" font-size="11" fill="#111">Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc</text>
 <text x="1390.0" y="662.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="662.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
-<text x="870.0" y="679.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">40</text>
-<text x="902.0" y="679.0" font-family="Arial" font-size="11" fill="#111">Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc</text>
+<text x="1455.0" y="662.0" font-family="Arial" font-size="11" fill="#111">0.6</text>
+<text x="870.0" y="679.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">41</text>
+<text x="902.0" y="679.0" font-family="Arial" font-size="11" fill="#111">Tam cach dien 2 mm giua bo R va vach trai</text>
 <text x="1390.0" y="679.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="679.0" font-family="Arial" font-size="11" fill="#111">0.6</text>
-<text x="870.0" y="696.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">41</text>
-<text x="902.0" y="696.0" font-family="Arial" font-size="11" fill="#111">Tam cach dien 2 mm giua bo R va vach trai</text>
+<text x="1455.0" y="679.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="696.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">42</text>
+<text x="902.0" y="696.0" font-family="Arial" font-size="11" fill="#111">San sau: thep 2 mm o cao do 245, do bo P2 va bo S</text>
 <text x="1390.0" y="696.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="696.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
-<text x="870.0" y="713.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">42</text>
-<text x="902.0" y="713.0" font-family="Arial" font-size="11" fill="#111">San sau: thep 2 mm o cao do 175, do bo P2 va bo S</text>
+<text x="1455.0" y="696.0" font-family="Arial" font-size="11" fill="#111">1.8</text>
+<text x="870.0" y="713.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">43</text>
+<text x="902.0" y="713.0" font-family="Arial" font-size="11" fill="#111">Tam do cau chi DC: GPO-3 6 mm (1 tam, 2 cau chi canh nhau)</text>
 <text x="1390.0" y="713.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="713.0" font-family="Arial" font-size="11" fill="#111">2.2</text>
-<text x="870.0" y="730.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">43</text>
-<text x="902.0" y="730.0" font-family="Arial" font-size="11" fill="#111">Tam do cau chi DC: GPO-3 6 mm tren tru cach dien (2 tam)</text>
+<text x="1455.0" y="713.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
+<text x="870.0" y="730.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">44</text>
+<text x="902.0" y="730.0" font-family="Arial" font-size="11" fill="#111">Thanh kep 3 cap pha trong khe trai tan nhiet (2 bo)</text>
 <text x="1390.0" y="730.0" font-family="Arial" font-size="11" fill="#111">2</text>
-<text x="1455.0" y="730.0" font-family="Arial" font-size="11" fill="#111">0.3</text>
-<text x="870.0" y="747.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">44</text>
-<text x="902.0" y="747.0" font-family="Arial" font-size="11" fill="#111">Thanh kep 3 cap pha trong khe trai tan nhiet (2 bo)</text>
-<text x="1390.0" y="747.0" font-family="Arial" font-size="11" fill="#111">2</text>
-<text x="1455.0" y="747.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
-<text x="870.0" y="764.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">26</text>
-<text x="902.0" y="764.0" font-family="Arial" font-size="11" fill="#111">Vo thep (day 1,5 + vach + nap 1,2)</text>
-<text x="1390.0" y="764.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1449.0" y="764.0" font-family="Arial" font-size="11" fill="#111">24.0</text>
-<text x="870.0" y="781.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">27</text>
-<text x="902.0" y="781.0" font-family="Arial" font-size="11" fill="#111">Day dan, thanh cai</text>
-<text x="1390.0" y="781.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="781.0" font-family="Arial" font-size="11" fill="#111">5.0</text>
-<text x="870.0" y="798.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">28</text>
-<text x="902.0" y="798.0" font-family="Arial" font-size="11" fill="#111">Oc vit, gia do, tru cach dien</text>
-<text x="1390.0" y="798.0" font-family="Arial" font-size="11" fill="#111">1</text>
-<text x="1455.0" y="798.0" font-family="Arial" font-size="11" fill="#111">3.0</text>
-<line x1="870.0" y1="806.0" x2="1480.0" y2="806.0" stroke="#222" stroke-width="1.0"/>
-<text x="902.0" y="821.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">TỔNG ƯỚC TÍNH (±15 %)</text>
-<text x="1436.5" y="821.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">101 kg</text>
-<text x="870.0" y="855.0" font-family="Arial" font-size="11" fill="#111">Vỏ: thép mạ kẽm, đáy + 4 vách dày 1,5 mm, nắp 1,2 mm; kích thước bao 440 × 840 × 355 mm (rộng × sâu × cao); mặt trước 482,6 × 355,6 (8U) có tai rack.</text>
-<text x="870.0" y="873.0" font-family="Arial" font-size="11" fill="#111">Lắp tủ rack 19 inch sâu ≥ 1000 mm; ~100 kg nên PHẢI có ray đỡ/khay chịu ≥ 150 kg, tai rack chỉ để giữ, không chịu tải.</text>
-<text x="870.0" y="891.0" font-family="Arial" font-size="11" fill="#111">Cấp bảo vệ mục tiêu: IP20 (lỗ thông gió ≤ 5 mm). Cổng lực ở mặt sau, điều khiển ở mặt trước.</text>
-<text x="870.0" y="909.0" font-family="Arial" font-size="11" fill="#111">Màu: cam = mạch lực, nâu = cuộn cảm, xám = tản nhiệt/điện trở, xanh lá = điều khiển, xanh dương = quạt, vàng = tấm cách điện.</text>
-<text x="870.0" y="927.0" font-family="Arial" font-size="11" fill="#111">Khối là hộp bao giữ chỗ; kích thước linh kiện thật phải lấy theo datasheet khi chọn mã.</text>
-<text x="870.0" y="945.0" font-family="Arial" font-size="11" fill="#111">Không tô trên hình chiếu bằng: sàn điều khiển 10 (z = 245) và sàn sau 42 (z = 175) — chỉ vẽ viền. Dưới P1: tản nhiệt 2, tấm cách điện 6, 2 cuộn cảm 7.</text>
-<text x="870.0" y="963.0" font-family="Arial" font-size="11" fill="#111">Bo P2 (17) và bo S (29) nằm trên sàn sau, che cuộn cảm thứ ba, cầu chì và điện trở bên dưới trên hình chiếu bằng.</text></svg>
+<text x="1455.0" y="730.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="747.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">45</text>
+<text x="902.0" y="747.0" font-family="Arial" font-size="11" fill="#111">Luoi loc tho + khung quat 120 (3 cai, thao tu mat truoc)</text>
+<text x="1390.0" y="747.0" font-family="Arial" font-size="11" fill="#111">3</text>
+<text x="1455.0" y="747.0" font-family="Arial" font-size="11" fill="#111">0.3</text>
+<text x="870.0" y="764.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">46</text>
+<text x="902.0" y="764.0" font-family="Arial" font-size="11" fill="#111">Noc kenh gio: thep 2 mm, dan gioang (truoc tan nhiet / 2 ben / sau tan nhiet toi mat sau)</text>
+<text x="1390.0" y="764.0" font-family="Arial" font-size="11" fill="#111">4</text>
+<text x="1455.0" y="764.0" font-family="Arial" font-size="11" fill="#111">4.4</text>
+<text x="870.0" y="781.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">47</text>
+<text x="902.0" y="781.0" font-family="Arial" font-size="11" fill="#111">Tam dan gio bit khe ben tan nhiet (ben trai co khe choi cho 3 cap pha)</text>
+<text x="1390.0" y="781.0" font-family="Arial" font-size="11" fill="#111">2</text>
+<text x="1455.0" y="781.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="798.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">48</text>
+<text x="902.0" y="798.0" font-family="Arial" font-size="11" fill="#111">Oc siet cap kin M25 qua noc kenh (6 cai: 3 truoc ve Hall, 3 sau ve bo R)</text>
+<text x="1390.0" y="798.0" font-family="Arial" font-size="11" fill="#111">6</text>
+<text x="1455.0" y="798.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
+<text x="870.0" y="815.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">49</text>
+<text x="902.0" y="815.0" font-family="Arial" font-size="11" fill="#111">Tam cach dien giua bo driver va bo P1: polycarbonate 0,5 mm (3 tam)</text>
+<text x="1390.0" y="815.0" font-family="Arial" font-size="11" fill="#111">3</text>
+<text x="1455.0" y="815.0" font-family="Arial" font-size="11" fill="#111">0.0</text>
+<text x="870.0" y="832.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">50</text>
+<text x="902.0" y="832.0" font-family="Arial" font-size="11" fill="#111">Tam loc G3 + khung cho quat nho (2 x 80, 1 x 60)</text>
+<text x="1390.0" y="832.0" font-family="Arial" font-size="11" fill="#111">3</text>
+<text x="1455.0" y="832.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="849.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">51</text>
+<text x="902.0" y="849.0" font-family="Arial" font-size="11" fill="#111">Quat 60x60x25 cho tang dieu khien va tang bo P2/S (1 cai, co tam loc)</text>
+<text x="1390.0" y="849.0" font-family="Arial" font-size="11" fill="#111">1</text>
+<text x="1455.0" y="849.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="866.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">52</text>
+<text x="902.0" y="866.0" font-family="Arial" font-size="11" fill="#111">Tam huong gio gian tu bus: polycarbonate V-0 2 mm (vach chan co cua so + ham chu U, treo duoi san dieu khien)</text>
+<text x="1390.0" y="866.0" font-family="Arial" font-size="11" fill="#111">6</text>
+<text x="1455.0" y="866.0" font-family="Arial" font-size="11" fill="#111">0.2</text>
+<text x="870.0" y="883.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">53</text>
+<text x="902.0" y="883.0" font-family="Arial" font-size="11" fill="#111">Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate 1 mm, gap mep</text>
+<text x="1390.0" y="883.0" font-family="Arial" font-size="11" fill="#111">2</text>
+<text x="1455.0" y="883.0" font-family="Arial" font-size="11" fill="#111">0.1</text>
+<text x="870.0" y="900.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">26</text>
+<text x="902.0" y="900.0" font-family="Arial" font-size="11" fill="#111">Vo thep (day 1,5 + vach + nap 1,2)</text>
+<text x="1390.0" y="900.0" font-family="Arial" font-size="11" fill="#111">1</text>
+<text x="1449.0" y="900.0" font-family="Arial" font-size="11" fill="#111">24.0</text>
+<text x="870.0" y="917.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">27</text>
+<text x="902.0" y="917.0" font-family="Arial" font-size="11" fill="#111">Day dan, thanh cai</text>
+<text x="1390.0" y="917.0" font-family="Arial" font-size="11" fill="#111">1</text>
+<text x="1455.0" y="917.0" font-family="Arial" font-size="11" fill="#111">5.0</text>
+<text x="870.0" y="934.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">28</text>
+<text x="902.0" y="934.0" font-family="Arial" font-size="11" fill="#111">Oc vit, gia do, tru cach dien</text>
+<text x="1390.0" y="934.0" font-family="Arial" font-size="11" fill="#111">1</text>
+<text x="1455.0" y="934.0" font-family="Arial" font-size="11" fill="#111">3.0</text>
+<line x1="870.0" y1="942.0" x2="1480.0" y2="942.0" stroke="#222" stroke-width="1.0"/>
+<text x="902.0" y="957.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">TỔNG ƯỚC TÍNH (±15 %)</text>
+<text x="1436.5" y="957.0" font-family="Arial" font-size="11" fill="#111" font-weight="bold">105 kg</text>
+<text x="870.0" y="991.0" font-family="Arial" font-size="11" fill="#111">Vỏ: thép mạ kẽm, đáy + 4 vách dày 1,5 mm, nắp 1,2 mm; kích thước bao 440 × 840 × 355 mm (rộng × sâu × cao); mặt trước 482,6 × 355,6 (8U) có tai rack.</text>
+<text x="870.0" y="1009.0" font-family="Arial" font-size="11" fill="#111">Lắp tủ rack 19 inch sâu ≥ 1000 mm; ~100 kg nên PHẢI có ray đỡ/khay chịu ≥ 150 kg, tai rack chỉ để giữ, không chịu tải.</text>
+<text x="870.0" y="1027.0" font-family="Arial" font-size="11" fill="#111">Cấp bảo vệ mục tiêu: IP20 (lỗ thông gió ≤ 5 mm). Cổng lực ở mặt sau, điều khiển ở mặt trước.</text>
+<text x="870.0" y="1045.0" font-family="Arial" font-size="11" fill="#111">Màu: cam = mạch lực, nâu = cuộn cảm, xám = tản nhiệt/điện trở, xanh lá = điều khiển, xanh dương = quạt, vàng = tấm cách điện.</text>
+<text x="870.0" y="1063.0" font-family="Arial" font-size="11" fill="#111">Khối là hộp bao giữ chỗ; kích thước linh kiện thật phải lấy theo datasheet khi chọn mã.</text>
+<text x="870.0" y="1081.0" font-family="Arial" font-size="11" fill="#111">Không tô trên hình chiếu bằng: sàn điều khiển 10 (z = 245) và sàn sau 42 (z = 245) — chỉ vẽ viền. Dưới P1: tản nhiệt 2, tấm cách điện 6, 3 cuộn cảm 7 (trong kênh gió kín).</text>
+<text x="870.0" y="1099.0" font-family="Arial" font-size="11" fill="#111">Bo P2 (17) và bo S (29) nằm trên sàn sau, che cuộn lọc đồng pha, cầu chì và điện trở bên dưới trên hình chiếu bằng.</text></svg>

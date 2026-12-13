@@ -3,10 +3,10 @@ Netlist rieng cua bo G-C - driver cong pha C (chi cac chan nam tren bo nay). [ra
 +24V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1
 +3V3               [ra ngoai] C78.1 C82.1 C86.1 C90.1 U13.VCC1 U14.VCC1 U15.VCC1 U16.VCC1 X27.3
 DCN                [ra ngoai] C87.2 C88.2 C89.1 D30.2 PS12.COM R81.2 U16.GND2 X26.8
-DCP                [ra ngoai] D23.2 X26.9
 DRV_FLT_C#         [ra ngoai] U13.FLT# U14.FLT# U15.FLT# U16.FLT# X27.9
 DRV_RDY            [ra ngoai] U13.RDY U14.RDY U15.RDY U16.RDY X27.10
 DRV_RST#           [ra ngoai] U13.RST# U14.RST# U15.RST# U16.RST# X27.11
+DS1C               [ra ngoai] R66.2 X26.9
 E1C                [ra ngoai] C75.2 C76.2 C77.1 D24.2 D25.2 PS9.COM R69.2 U13.GND2 X26.2
 E3C                [ra ngoai] C83.2 C84.2 C85.1 D28.2 D29.2 PS11.COM R77.2 U15.GND2 X26.6
 G1C                [ra ngoai] D24.1 R67.2 R68.2 R69.1 U13.CLAMP X26.1
@@ -18,7 +18,6 @@ Net-(C75-Pad1)     C75.1 R66.1 U13.DESAT
 Net-(C79-Pad1)     C79.1 R70.1 U14.DESAT
 Net-(C83-Pad1)     C83.1 R74.1 U15.DESAT
 Net-(C87-Pad1)     C87.1 R78.1 U16.DESAT
-Net-(D23-Pad1)     D23.1 R66.2
 Net-(D25-Pad1)     D25.1 R70.2
 Net-(D27-Pad1)     D27.1 R74.2
 Net-(D29-Pad1)     D29.1 R78.2

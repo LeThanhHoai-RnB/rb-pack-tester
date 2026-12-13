@@ -20,13 +20,14 @@ P1,1 - Cong suat,Diode kep trong module NPC,D5C kep 1200V,1,D5
 P1,1 - Cong suat,Diode kep trong module NPC,D6C kep 1200V,1,D6
 P1,1 - Cong suat,"Tu hoa snap-in 1000 uF 400 V 105 C, dong gon cao",1000uF 400V 105C,24,C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42
 P1,1 - Cong suat,Dien tro can bang 150 k 3 W 500 V,150k 3W,24,R7 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17 R18 R19 R20 R21 R22 R23 R24 R25 R26 R27 R28 R29 R30
+P1,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT kenh 1: dat tren bo P1 sat chan DC+ mo-dun), Cj thap",2x diode nhanh 1kV nt,3,D7 D15 D23
 P1,5 - Giac noi giua cac bo,"Coc dong M6 han len PCB, 100 A",Coc AC ra cuon L1 (3 x M6),1,X1
 P1,5 - Giac noi giua cac bo,Coc dong M6/M5 han len PCB,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",1,X2
 P1,5 - Giac noi giua cac bo,"Dau day 2 cuc cao ap, buoc >= 12.5 mm",Dau day dien tro xa (gan khung),1,X3
 P1,5 - Giac noi giua cac bo,"Giac cao ap 3 cuc, buoc >= 12.5 mm",Lay mau ap bus sang bo S,1,X7
-P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-A,1,X8
-P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-B,1,X9
-P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-C,1,X10
+P1,5 - Giac noi giua cac bo,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",Giac bo driver G-A,1,X8
+P1,5 - Giac noi giua cac bo,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",Giac bo driver G-B,1,X9
+P1,5 - Giac noi giua cac bo,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",Giac bo driver G-C,1,X10
 P2,1 - Cong suat,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",S20K510 6.5kA,3,RV1 RV2 RV3
 P2,1 - Cong suat,Tu X2 2.2 uF 310 VAC,X2 2.2uF 310VAC,6,C1 C2 C5 C6 C9 C10
 P2,1 - Cong suat,Tu Y2 4.7 nF 300 VAC,Y2 4.7nF,3,C3 C7 C11
@@ -57,7 +58,6 @@ S,5 - Giac noi giua cac bo,"Giac cao ap 2 cuc, buoc >= 12.5 mm",Ap cong DC (sau 
 S,5 - Giac noi giua cac bo,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),Tin hieu do ap ve bo C,1,X21
 G-A,2 - Gate driver,"IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A","UCC21750 (DESAT, clamp, tat mem)",4,U5 U6 U7 U8
 G-A,2 - Gate driver,R 1 k 1% 0805,1k,4,R34 R38 R42 R46
-G-A,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,4,D7 D9 D11 D13
 G-A,2 - Gate driver,Tu 100 pF C0G 50 V (thoi gian mu DESAT),100pF C0G,4,C43 C47 C51 C55
 G-A,2 - Gate driver,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),Rg_on 3R3 2W,4,R35 R39 R43 R47
 G-A,2 - Gate driver,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),Rg_off 2R2 2W,4,R36 R40 R44 R48
@@ -66,11 +66,11 @@ G-A,2 - Gate driver,TVS hai chieu 18 V 600 W (bao ve cuc cong),TVS 2 chieu +-18V
 G-A,2 - Gate driver,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",MGJ1D241505TMC +15/-5V 1W,4,PS1 PS2 PS3 PS4
 G-A,2 - Gate driver,Tu gom 10 uF 25 V X7R,10uF 25V,8,C44 C45 C48 C49 C52 C53 C56 C57
 G-A,2 - Gate driver,Tu gom 100 nF 50 V X7R,100nF,4,C46 C50 C54 C58
-G-A,5 - Giac noi giua cac bo,O cam cao ap 9 cuc,Cam len bo P1 (chan phu mo-dun),1,X22
+G-A,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,3,D9 D11 D13
+G-A,5 - Giac noi giua cac bo,"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",Cam len bo P1 (chan phu mo-dun),1,X22
 G-A,5 - Giac noi giua cac bo,Giac 2x6 chan 2.54 mm co khoa,Tin hieu + nguon tu bo C,1,X23
 G-B,2 - Gate driver,"IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A","UCC21750 (DESAT, clamp, tat mem)",4,U9 U10 U11 U12
 G-B,2 - Gate driver,R 1 k 1% 0805,1k,4,R50 R54 R58 R62
-G-B,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,4,D15 D17 D19 D21
 G-B,2 - Gate driver,Tu 100 pF C0G 50 V (thoi gian mu DESAT),100pF C0G,4,C59 C63 C67 C71
 G-B,2 - Gate driver,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),Rg_on 3R3 2W,4,R51 R55 R59 R63
 G-B,2 - Gate driver,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),Rg_off 2R2 2W,4,R52 R56 R60 R64
@@ -79,11 +79,11 @@ G-B,2 - Gate driver,TVS hai chieu 18 V 600 W (bao ve cuc cong),TVS 2 chieu +-18V
 G-B,2 - Gate driver,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",MGJ1D241505TMC +15/-5V 1W,4,PS5 PS6 PS7 PS8
 G-B,2 - Gate driver,Tu gom 10 uF 25 V X7R,10uF 25V,8,C60 C61 C64 C65 C68 C69 C72 C73
 G-B,2 - Gate driver,Tu gom 100 nF 50 V X7R,100nF,4,C62 C66 C70 C74
-G-B,5 - Giac noi giua cac bo,O cam cao ap 9 cuc,Cam len bo P1 (chan phu mo-dun),1,X24
+G-B,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,3,D17 D19 D21
+G-B,5 - Giac noi giua cac bo,"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",Cam len bo P1 (chan phu mo-dun),1,X24
 G-B,5 - Giac noi giua cac bo,Giac 2x6 chan 2.54 mm co khoa,Tin hieu + nguon tu bo C,1,X25
 G-C,2 - Gate driver,"IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A","UCC21750 (DESAT, clamp, tat mem)",4,U13 U14 U15 U16
 G-C,2 - Gate driver,R 1 k 1% 0805,1k,4,R66 R70 R74 R78
-G-C,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,4,D23 D25 D27 D29
 G-C,2 - Gate driver,Tu 100 pF C0G 50 V (thoi gian mu DESAT),100pF C0G,4,C75 C79 C83 C87
 G-C,2 - Gate driver,Dien tro cong mo 3.3 Ohm 2 W chiu xung (chinh theo module),Rg_on 3R3 2W,4,R67 R71 R75 R79
 G-C,2 - Gate driver,Dien tro cong tat 2.2 Ohm 2 W chiu xung (chinh theo module),Rg_off 2R2 2W,4,R68 R72 R76 R80
@@ -92,7 +92,8 @@ G-C,2 - Gate driver,TVS hai chieu 18 V 600 W (bao ve cuc cong),TVS 2 chieu +-18V
 G-C,2 - Gate driver,"DC/DC cach ly 1 W vao 24 V ra +15/-5 V, duong ro 14 mm (Murata MGJ1T)",MGJ1D241505TMC +15/-5V 1W,4,PS9 PS10 PS11 PS12
 G-C,2 - Gate driver,Tu gom 10 uF 25 V X7R,10uF 25V,8,C76 C77 C80 C81 C84 C85 C88 C89
 G-C,2 - Gate driver,Tu gom 100 nF 50 V X7R,100nF,4,C78 C82 C86 C90
-G-C,5 - Giac noi giua cac bo,O cam cao ap 9 cuc,Cam len bo P1 (chan phu mo-dun),1,X26
+G-C,2 - Gate driver,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",2x diode nhanh 1kV nt,3,D25 D27 D29
+G-C,5 - Giac noi giua cac bo,"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",Cam len bo P1 (chan phu mo-dun),1,X26
 G-C,5 - Giac noi giua cac bo,Giac 2x6 chan 2.54 mm co khoa,Tin hieu + nguon tu bo C,1,X27
 R,1 - Cong suat,"Ro-le han bo AC 1 cuc 1000 VAC / 300 A co tiep diem phu NC kieu mirror (Omron G9KA-1A1B-E), 3 cai = 1 cai moi pha, chi dong/mo khi dong = 0, cuon 24 V 6 W phai ha ap giu 41-55 %",3 x Omron G9KA-1A1B-E (ro-le han bo),1,K1
 R,1 - Cong suat,"Dien tro giu cuon K1 100 Ohm 5 W day quan, 3 cai (1 cai noi tiep moi cuon ro-le, dat tren bo ro-le AC)",3 x 100R 5W (giu K1),1,R33

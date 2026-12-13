@@ -6,13 +6,13 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W01 | Cầu đấu lưới J1 → cầu chì F1–F3 | A35 | 3 | 700 | Đầu cốt M8 |
-| W02 | Cầu chì F1–F3 → cuộn chặn đồng pha FL1 | A35 | 3 | 350 |  |
-| W03 | FL1 → cọc lưới X4 trên bo rơ-le R | A35 | 3 | 550 | Đầu cốt M6 |
+| W01 | Cầu đấu lưới J1 → cầu chì F1–F3 | A35 | 3 | 650 | Đầu cốt M8 |
+| W02 | Cầu chì F1–F3 → cuộn chặn đồng pha FL1 | A35 | 3 | 400 |  |
+| W03 | FL1 → cọc lưới X4 trên bo rơ-le R | A35 | 3 | 500 | Đầu cốt M6 |
 | W04 | Cọc X5 trên bo rơ-le R → cuộn cảm 300 µH | A35 | 3 | 750 | Đầu cốt M6; cuộn L6 nằm ở khoang sau nên pha C ngắn hơn |
-| W06 | Cuộn 300 µH → luồn qua cảm biến Hall U1–U3 → cọc AC X1 trên bo P1 | A35 | 6 | 950 | MỘT sợi cáp liền cho mỗi pha, luồn qua lỗ cảm biến (bảng tách làm 2 đoạn để kiểm net; chiều dài là tổng 2 đoạn). Mang điện áp xung PWM — đi trong khe 26 mm bên trái tản nhiệt rồi lên mép trước bo, xa dây tín hiệu; đầu cốt M6 |
+| W06 | Cuộn 300 µH → luồn qua cảm biến Hall U1–U3 → cọc AC X1 trên bo P1 | A35 | 6 | 1100 | MỘT sợi cáp liền cho mỗi pha, luồn qua lỗ cảm biến (bảng tách làm 2 đoạn để kiểm net; chiều dài là tổng 2 đoạn). Mang điện áp xung PWM — đi trong khe 26 mm bên trái tản nhiệt rồi lên mép trước bo, xa dây tín hiệu; đầu cốt M6 |
 | W07 | Cọc DC X2 trên P1 → cầu chì DC F5, F6 | D16 | 2 | 600 | Đầu cốt M6; đi sát nhau thành cặp; đoạn CHƯA có bảo vệ — giữ ngắn, cách điện kép |
-| W08 | F5 → luồn qua Hall U4 → K3, K5; F6 → K4; K3, K4 → cầu đấu cổng DC J2 | D16 | 5 | 800 | F5 → K3 là một sợi liền luồn qua lỗ U4. Cọc contactor M5, cọc J2 M8 |
+| W08 | F5 → luồn qua Hall U4 → K3, K5; F6 → K4; K3, K4 → cầu đấu cổng DC J2 | D16 | 5 | 700 | F5 → K3 là một sợi liền luồn qua lỗ U4. Cọc contactor M5, cọc J2 M8 |
 | W09 | Nối đất: J1, J2 → cọc PE vỏ | PE16 | 2 | 400 |  |
 | W10 | Nối đất bo P2 (X15) → cọc PE vỏ | PE4 | 1 | 500 | Đường xả của bộ chống sét — càng ngắn càng tốt |
 
@@ -20,41 +20,41 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W11 | Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ) | A2.5K | 3 | 350 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
-| W12 | FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X) | A2.5 | 3 | 550 | Sau cầu chì 20 A |
+| W11 | Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ) | A2.5K | 3 | 450 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
+| W12 | FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X) | A2.5 | 3 | 600 | Sau cầu chì 20 A |
 | W13 | Cọc lưới X4 của bo R → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ) | A2.5K | 3 | 350 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
-| W14 | FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y) | A2.5 | 3 | 500 | Sau cầu chì 20 A |
+| W14 | FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y) | A2.5 | 3 | 550 | Sau cầu chì 20 A |
 | W15 | P2 X13 → 3 điện trở nạp AC R1, R3, R5 | A2.5 | 3 | 650 | Sau cầu chì 20 A |
 | W16 | Điện trở nạp AC → cầu chì FB10–12 | A2.5 | 3 | 600 | Sau cầu chì 20 A |
 | W16A | Cọc X5 của bo R (phía tải K1) → cầu chì FB10–12 (đoạn chưa có bảo vệ) | A2.5K | 3 | 400 | Đế cầu chì bắt sát bo R; giữ ngắn nhất có thể; cách điện kép |
-| W17 | Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ) | A2.5K | 3 | 650 | Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt |
+| W17 | Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ) | A2.5K | 3 | 600 | Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt |
 | W18 | FB3/6/9 → 3 điện trở dập Rd (R2, R4, R6) | A2.5 | 3 | 550 | Sau cầu chì 25 A; ngắn, xoắn 3 sợi |
-| W19 | Điện trở dập Rd → P2 X14 (tụ lọc Cf) | A2.5 | 3 | 750 | Ngắn, xoắn 3 sợi |
-| W20 | P1 X3 → điện trở xả R31 → K6 → cầu chì F4 → DC− | D2.5 | 5 | 950 | 1000 V DC; F4 2 A gPV bảo vệ ngắn mạch nhánh xả; đoạn X3.1–R31 và F6–F4 CHƯA có bảo vệ: ngắn, cách điện kép |
-| W21 | Nhánh nạp DC: K3 (phía bus) → K5 → điện trở nạp R32 → K3 (phía cổng) | D2.5 | 3 | 600 | 1000 V DC, 5 A đỉnh; sau cầu chì F5 |
+| W19 | Điện trở dập Rd → P2 X14 (tụ lọc Cf) | A2.5 | 3 | 700 | Ngắn, xoắn 3 sợi |
+| W20 | P1 X3 → điện trở xả R31 → K6 → cầu chì F4 → DC− | D2.5 | 5 | 900 | 1000 V DC; F4 2 A gPV bảo vệ ngắn mạch nhánh xả; đoạn X3.1–R31 và F6–F4 CHƯA có bảo vệ: ngắn, cách điện kép |
+| W21 | Nhánh nạp DC: K3 (phía bus) → K5 → điện trở nạp R32 → K3 (phía cổng) | D2.5 | 3 | 500 | 1000 V DC, 5 A đỉnh; sau cầu chì F5 |
 
 ## Dây lấy mẫu cao áp sang bo S
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
 | W23 | P1 X7 → cầu chì dây đo FS4–FS6 (đoạn chưa có bảo vệ) | HV0.5 | 3 | 300 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
-| W24 | FS4–FS6 → S X19 (áp bus) | HV0.5 | 3 | 750 | Sau cầu chì 1 A 1500 V DC |
-| W25 | P2 X17 → S X18 (áp lưới; cầu chì dây đo FS1–FS3 nằm trên bo P2) | HV0.5 | 3 | 500 | Sau cầu chì nhánh 20 A và cầu chì 1 A trên P2 |
-| W27 | Cầu đấu cổng DC J2 → cầu chì dây đo FS7, FS8 (đoạn chưa có bảo vệ) | HV0.5 | 2 | 400 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
-| W28 | FS7, FS8 → S X20 (áp cổng DC) | HV0.5 | 2 | 600 | Sau cầu chì 1 A 1500 V DC |
+| W24 | FS4–FS6 → S X19 (áp bus) | HV0.5 | 3 | 950 | Sau cầu chì 1 A 1500 V DC |
+| W25 | P2 X17 → S X18 (áp lưới; cầu chì dây đo FS1–FS3 nằm trên bo P2) | HV0.5 | 3 | 400 | Sau cầu chì nhánh 20 A và cầu chì 1 A trên P2 |
+| W27 | Cầu đấu cổng DC J2 → cầu chì dây đo FS7, FS8 (đoạn chưa có bảo vệ) | HV0.5 | 2 | 350 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
+| W28 | FS7, FS8 → S X20 (áp cổng DC) | HV0.5 | 2 | 400 | Sau cầu chì 1 A 1500 V DC |
 
 ## Tín hiệu
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W30 | Tín hiệu đo áp: S X21 ↔ C X28 (nối 1–1) | TP8 | 16 | 950 | Mỗi cặp vi sai VS_*_P/N nằm trên một đôi xoắn |
-| W31 | PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1) | TP6 | 12 | 300 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
-| W32 | PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1) | TP6 | 12 | 400 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
-| W33 | PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1) | TP6 | 12 | 500 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W30 | Tín hiệu đo áp: S X21 ↔ C X28 (nối 1–1) | TP8 | 16 | 1000 | Mỗi cặp vi sai VS_*_P/N nằm trên một đôi xoắn |
+| W31 | PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1) | TP6 | 12 | 400 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W32 | PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1) | TP6 | 12 | 450 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W33 | PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1) | TP6 | 12 | 550 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
 | W34 | Cảm biến Hall U1 (gắn khung) ↔ C X32 | S3 | 3 | 450 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W35 | Cảm biến Hall U2 (gắn khung) ↔ C X33 | S3 | 3 | 450 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W36 | Cảm biến Hall U3 (gắn khung) ↔ C X34 | S3 | 3 | 650 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
-| W37 | Cảm biến Hall U4 (gắn khung) ↔ C X35 | S3 | 3 | 1250 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
+| W37 | Cảm biến Hall U4 (gắn khung) ↔ C X35 | S3 | 3 | 1100 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W38 | 3 NTC tản nhiệt ↔ C X36 (3 đôi) | TP1 | 6 | 650 | NTC loại đầu cốt cách điện, bắt lên đế tản nhiệt cạnh từng mô-đun |
 
 ## Điều khiển 24 V (qua cầu đấu XT1)
@@ -63,14 +63,14 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 |---|---|---|---|---|---|
 | W40 | C X37 → cầu đấu XT1 (cực 1–9) | C0.75 | 9 | 600 | Cực 1–2 của XT1 bắc cầu thành thanh +24V_SAFE 8 ngả |
 | W41 | C X38 → cầu đấu XT1 (cực 9–12) | C0.75 | 4 | 600 | Cực 9 bắc cầu thành thanh +24V 3 ngả |
-| W42 | XT1 → bo rơ-le R giắc X6 (cuộn hút + giữ K1, tiếp điểm phụ) | C0.75 | 5 | 1000 | Cáp 5 lõi; K1_AUX = 3 tiếp điểm thường đóng nối tiếp |
-| W43 | XT1 → cuộn K3 | C0.75 | 2 | 750 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W44 | XT1 → cuộn K4 | C0.75 | 2 | 800 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W45 | XT1 → cuộn K2 (giắc X16 trên bo P2) | C0.75 | 2 | 700 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W46 | XT1 → cuộn K5 | C0.75 | 2 | 800 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W47 | XT1 → cuộn K6 | C0.75 | 2 | 850 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W49 | XT1 → tiếp điểm phụ K3 | C0.75 | 2 | 750 | Một đôi xoắn |
-| W50 | XT1 → tiếp điểm phụ K4 | C0.75 | 2 | 800 | Một đôi xoắn |
+| W42 | XT1 → bo rơ-le R giắc X6 (cuộn hút + giữ K1, tiếp điểm phụ) | C0.75 | 5 | 950 | Cáp 5 lõi; K1_AUX = 3 tiếp điểm thường đóng nối tiếp |
+| W43 | XT1 → cuộn K3 | C0.75 | 2 | 600 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W44 | XT1 → cuộn K4 | C0.75 | 2 | 650 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W45 | XT1 → cuộn K2 (giắc X16 trên bo P2) | C0.75 | 2 | 600 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W46 | XT1 → cuộn K5 | C0.75 | 2 | 700 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W47 | XT1 → cuộn K6 | C0.75 | 2 | 750 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W49 | XT1 → tiếp điểm phụ K3 | C0.75 | 2 | 600 | Một đôi xoắn |
+| W50 | XT1 → tiếp điểm phụ K4 | C0.75 | 2 | 650 | Một đôi xoắn |
 
 ## Thiết bị chưa có trong schematic
 
@@ -88,30 +88,30 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W70 | Bo driver G-A X22 cắm lên P1 X8 | CAM | 9 | — | Không dây; cần chốt cơ khí giữ bo đứng |
-| W71 | Bo driver G-B X24 cắm lên P1 X9 | CAM | 9 | — | Không dây; cần chốt cơ khí giữ bo đứng |
-| W72 | Bo driver G-C X26 cắm lên P1 X10 | CAM | 9 | — | Không dây; cần chốt cơ khí giữ bo đứng |
+| W70 | Bo driver G-A X22 cắm lên P1 X8 | CAM | 9 | — | Không dây; bo úp ngang trên mô-đun, giữ bằng 4 trụ nhựa M3 × 11 |
+| W71 | Bo driver G-B X24 cắm lên P1 X9 | CAM | 9 | — | Không dây; bo úp ngang trên mô-đun, giữ bằng 4 trụ nhựa M3 × 11 |
+| W72 | Bo driver G-C X26 cắm lên P1 X10 | CAM | 9 | — | Không dây; bo úp ngang trên mô-đun, giữ bằng 4 trụ nhựa M3 × 11 |
 
 ## Loại dây
 
 | Mã loại | Mô tả | Tổng dài ước lượng |
 |---|---|---|
-| A35 | Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái) | 9.9 m |
-| D16 | Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C | 4.0 m |
+| A35 | Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái) | 10.2 m |
+| D16 | Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C | 3.8 m |
 | PE16 | Dây nối đất vàng-xanh 16 mm² | 0.8 m |
 | PE4 | Dây nối đất vàng-xanh 4 mm² | 4.2 m |
-| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 10.5 m |
-| A2.5K | Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác) | 4.8 m |
-| D2.5 | Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép | 4.8 m |
-| HV0.5 | Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi | 6.7 m |
-| TP8 | Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm | 0.9 m |
-| TP6 | Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm | 1.2 m |
-| S3 | Cáp 3 lõi 0,25 mm² có bọc chống nhiễu | 2.8 m |
+| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 10.3 m |
+| A2.5K | Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác) | 5.2 m |
+| D2.5 | Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép | 4.3 m |
+| HV0.5 | Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi | 6.5 m |
+| TP8 | Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm | 1.0 m |
+| TP6 | Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm | 1.4 m |
+| S3 | Cáp 3 lõi 0,25 mm² có bọc chống nhiễu | 2.6 m |
 | TP1 | Đôi dây xoắn 0,25 mm² | 1.6 m |
-| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 26.2 m |
+| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 24.1 m |
 | C1.5 | Dây 1,5 mm², 300 V | 4.3 m |
 | CAN | Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu | 0.6 m |
-| CAM | Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây | — |
+| CAM | Cắm trực tiếp bo–bo (cụm chân cắm 9 cực, bo driver úp ngang trên mô-đun), không có dây | — |
 
 ## Từng lõi
 
