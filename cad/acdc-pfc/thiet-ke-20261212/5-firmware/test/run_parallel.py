@@ -111,15 +111,15 @@ GV_CAL = (0.3, -0.3, 0.1, 0.0)       # % sai so do ap bus sau khi hieu chuan
 GV_RAW = (1.0, -1.0, 0.5, 0.0)       # % chua hieu chuan
 SCEN = {
     # ten: (droop_v, sai so do ap, tai, cua so, t_end, tuy chon)
-    "droop-22":      (22.0, GV_CAL, load_std, WIN_STD, 0.75, {}),
-    "droop-22-doc":  (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6)),
-    "droop-22-luoi-thap": (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(plant=dict(Vll=342.0, h5=0.03, h7=0.02))),
-    "droop-22-sai-so-1pct": (22.0, GV_RAW, load_std, WIN_STD, 0.75, {}),
-    "droop-11":      (11.0, GV_CAL, load_std, WIN_STD, 0.75, {}),
+    "droop-2pct":      (17.6, GV_CAL, load_std, WIN_STD, 0.75, {}),
+    "droop-2pct-doc":  (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6)),
+    "droop-2pct-luoi-thap": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(plant=dict(Vll=342.0, h5=0.03, h7=0.02))),
+    "droop-2pct-sai-so-1pct": (17.6, GV_RAW, load_std, WIN_STD, 0.75, {}),
+    "droop-1pct":      (8.8, GV_CAL, load_std, WIN_STD, 0.75, {}),
     "khong-droop":   (0.0,  GV_CAL, load_std, WIN_STD, 0.75, {}),
-    "bu-tai-khong-loc": (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(set={"par.ff_tau": 0.0})),
-    "droop-22-mat-1": (22.0, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
-    "droop-22-vao-nong": (22.0, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
+    "bu-tai-khong-loc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(set={"par.ff_tau": 0.0})),
+    "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
+    "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }
 
 
@@ -237,7 +237,7 @@ def run_scen(name, verbose=True):
 def fmt(res):
     L = ["### 4 mo-dun chung bus DC - kich ban `%s`" % res["name"], ""]
     if "err" in res: return "\n".join(L + ["**KHONG CHAY DUOC:** %s" % res["err"], ""])
-    L += ["droop_v = %.0f V o 50 kW; sai so do ap bus tung mo-dun: %s %%; dien tro noi hieu dung %.0f mOhm."
+    L += ["droop_v = %.1f V o 50 kW (bus dat 880 V); sai so do ap bus tung mo-dun: %s %%; dien tro noi hieu dung %.0f mOhm."
           % (res["droop"], ", ".join("%+.1f" % g for g in res["gv"]), (R_LINK + TC / C_MOD) * 1e3),
           "Bien ap: phan ro CHUNG %.0f uH + %.0f mOhm (so cap + luoi, mang dong ca 4 mo-dun); phan ro RIENG moi thu cap %.0f uH + %.0f mOhm."
           % (res["xf"][0] * 1e6, res["xf"][1] * 1e3, res["xf"][2] * 1e6, res["xf"][3] * 1e3), ""]

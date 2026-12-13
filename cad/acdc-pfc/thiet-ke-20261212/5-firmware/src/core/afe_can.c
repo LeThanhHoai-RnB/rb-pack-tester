@@ -29,6 +29,7 @@
 #define ID_PAR_REQ  0x580u
 #define ID_PAR_RSP  0x600u
 #define ID_PQ_CMD   0x680u
+#define ID_DIAG     0x700u
 
 void afe_can_init(afe_app_t *a)
 {
@@ -36,7 +37,7 @@ void afe_can_init(afe_app_t *a)
     c->run_cmd = 0u; c->clear_req = 0u; c->reset_bit_prev = 0u; c->mode = AFE_MODE_BIDIR;
     c->vset = a->par.vdc_ref_nom; c->p_lim_rect = a->par.p_rated; c->p_lim_regen = a->par.p_rated;
     c->alive_prev = 0xFFu; c->rx_seen = 0u; c->rx_age_ms = 0xFFFFFFFFu;
-    c->alive_tx = 0u; c->t_tx = 0u; c->fault_sent = 0u;
+    c->alive_tx = 0u; c->t_tx = 0u; c->fault_sent = 0u; c->diag_sent = 0u;
     c->p_set = 0.0f; c->q_set = 0.0f; c->pq_age_ms = 0xFFFFFFFFu; c->par_rsp_pending = 0u;
 }
 
@@ -55,7 +56,7 @@ static uint32_t u8sat(float x) { return x <= 0.0f ? 0u : (x >= 255.0f ? 255u : (
 /* ---- nhan lenh ----
  * byte0: bit0 Run, bit1 FaultReset (suon len), bit2..3 Mode (0 hai chieu, 1 chi chinh luu, 2 chi tra luoi)
  * byte1: bit0..3 AliveCounter (phai doi sau moi ban tin; lap lai = ban tin "dong bang", khong duoc tinh)
- * byte2..3: VbusSet  0.1 V   (0 = dung mac dinh 1100 V)
+ * byte2..3: VbusSet  0.1 V   (0 = dung mac dinh 880 V)
  * byte4..5: PLimRect 0.1 kW  (0xFFFF = khong gioi han them)
  * byte6..7: PLimRegen 0.1 kW (0xFFFF = khong gioi han them) */
 void afe_can_rx(afe_app_t *a, const afe_can_frame_t *f)
@@ -186,6 +187,15 @@ uint32_t afe_can_tx(afe_app_t *a, afe_can_frame_t *out, uint32_t max)
         d[6] = (uint8_t)(a->fault_count & 0xFFu);
         d[7] = (uint8_t)s->state_at_fault;
         c->fault_sent = faults;
+        k++;
+    }
+    if ((((t % 100u) == 29u) || (warn & 0xFFFF0000u) != c->diag_sent) && k < max) {   /* Diag */
+        frame(&out[k], ID_DIAG + n); d = out[k].data;
+        d[0] = (uint8_t)(warn & 0xFFu); d[1] = (uint8_t)((warn >> 8) & 0xFFu);
+        d[2] = (uint8_t)((warn >> 16) & 0xFFu); d[3] = (uint8_t)((warn >> 24) & 0xFFu);
+        put16(&d[4], u16sat(((warn & AFE_W_FF_LOST) ? a->par.p_slew_ff_lost : a->par.p_slew_nom) * 1.0e-5f));
+        d[6] = (uint8_t)((warn & AFE_W_FF_LOST) ? 1u : 0u); d[7] = 0u;
+        c->diag_sent = warn & 0xFFFF0000u;
         k++;
     }
     if ((t % 200u) == 17u && k < max) {                  /* Vph */

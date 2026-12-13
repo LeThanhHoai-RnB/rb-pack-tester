@@ -37,7 +37,7 @@ def main():
                   DO_K1 | DO_K4 | DO_K5 | DO_K3, DO_K1 | DO_K4 | DO_K3]
         S.check(seq == want_d, "thu tu contactor %s" % [hex(x) for x in seq])
         S.check(all(p == 0 for _, d, p in edges if d & DO_K2), "co xung khi K2 con dong")
-        S.check(abs(b.v - 1100.0) < 5 and int(b.fw.get("seq.ready")) == 1, "bus %.0f V" % b.v)
+        S.check(abs(b.v - 880.0) < 5 and int(b.fw.get("seq.ready")) == 1, "bus %.0f V" % b.v)
         tt = {s: t_of(b, s) - t_of(b, "PRECHG_AC") for s in want[2:]}
         return "INIT %d ms; tu lenh chay: K1 %d, bat xung %d, nap DC %d, K3 %d, RUN %d ms; bus %.0f V" % (
             t_boot, tt["CLOSE_K1"], tt["BUS_RAMP"], tt["PRECHG_DC"], tt["CLOSE_DC"], tt["RUN"], b.v)
@@ -109,18 +109,18 @@ def main():
         expect_fault(S, b, "KDC_FB")
         return "K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x%X)" % (b.dout & 0x3F)
 
-    def dump_ms(b, n):
-        """Chay n ms, dem so ms dien tro xa noi vao bus (K6 nha) khi bus > 900 V."""
+    def dump_ms(b, n, vmin=700.0):
+        """Chay n ms, dem so ms dien tro xa noi vao bus (K6 hut) khi bus > vmin."""
         k = 0
         for _ in range(n):
             b.step_ms(1)
-            if (b.dout & 0x20) and b.v > 900.0: k += 1
+            if (b.dout & 0x20) and b.v > vmin: k += 1
         return k
 
     def fault_weld_shared_bus():
-        # mo-dun vao FAULT khi K3 dinh va bus DC chung van duoc mo-dun khac giu 1100 V
+        # mo-dun vao FAULT khi K3 dinh va bus DC chung van duoc mo-dun khac giu 880 V
         b = Bench(); b.boot(); b.start(); b.step_ms(300)
-        b.fail["k3_weld"] = True; b.v_force = 1100.0; b.epo_ok = False
+        b.fail["k3_weld"] = True; b.v_force = 880.0; b.epo_ok = False
         k = dump_ms(b, 3000)
         expect_fault(S, b, "EPO")
         S.check(k == 0, "dien tro xa nam tren bus chung %d ms (K3 con bao dong)" % k)
@@ -128,12 +128,12 @@ def main():
         b.fail["k3_weld"] = False; b.v_force = None; b.epo_ok = True; b.step_ms(300)     # K3 nha that: duoc xa
         r = b.run_until(lambda: b.v < 60.0, 12000)
         S.check(r is not None, "K3 da mo ma khong xa bus (con %.0f V)" % b.v)
-        return "FAULT khi K3 dinh + bus chung 1100 V: dien tro xa noi vao bus 0 ms, bao KDC_FB; K3 mo thi xa binh thuong"
+        return "FAULT khi K3 dinh + bus chung 880 V: dien tro xa noi vao bus 0 ms, bao KDC_FB; K3 mo thi xa binh thuong"
 
     def fault_fed_bus_no_aux():
         # tiep diem chinh dinh nhung tiep diem phu van bao mo (khong phai loai guong): bus khong tut khi xa
         b = Bench(); b.boot(); b.start(); b.step_ms(300)
-        b.v_force = 1100.0; b.epo_ok = False
+        b.v_force = 880.0; b.epo_ok = False
         k = dump_ms(b, 5000)
         S.check(int(b.fw.get("seq.dis_hold")) == 1 and "DISCHARGE" in b.fw.fault_names(), "khong phat hien bus bi nuoi: %s" % b.fw.fault_names())
         S.check(k <= 600, "dien tro xa nam tren bus dang bi nuoi %d ms (cho phep <= 600)" % k)
@@ -142,6 +142,19 @@ def main():
         k2 = dump_ms(b, 4000); b.cmd["FaultReset"] = 0
         S.check(b.state() == "FAULT" and k2 <= 600, "sau khi xoa loi: %s, xa %d ms" % (b.state(), k2))
         return "bus bi nuoi ma tiep diem phu bao mo: ngat dien tro xa sau %d ms + loi DISCHARGE; xoa loi thi thu lai %d ms roi ngat" % (k, k2)
+
+    def fault_k1_weld_guess():
+        # K1 dinh (khong co tiep diem phu): bus bi luoi giu o muc chinh luu ~565 V -> DISCHARGE + K1_FB
+        b = Bench(); b.boot(); b.start(); b.step_ms(300)
+        b.v_force = 560.0; b.epo_ok = False
+        k = dump_ms(b, 5000, vmin=400.0)
+        S.check("DISCHARGE" in b.fw.fault_names() and "K1_FB" in b.fw.fault_names(), "bus giu 560 V: %s" % b.fw.fault_names())
+        S.check(k <= 600, "dien tro xa tren bus bi luoi nuoi %d ms" % k)
+        # bus bi giu o 880 V (bus DC chung): khong do cho K1
+        b2 = Bench(); b2.boot(); b2.start(); b2.step_ms(300)
+        b2.v_force = 880.0; b2.epo_ok = False; dump_ms(b2, 5000)
+        S.check("DISCHARGE" in b2.fw.fault_names() and "K1_FB" not in b2.fw.fault_names(), "bus giu 880 V: %s" % b2.fw.fault_names())
+        return "bus bi giu 560 V (muc chinh luu): DISCHARGE + K1_FB, dien tro xa noi %d ms; bus giu 880 V: chi DISCHARGE" % k
 
     def fault_normal_discharge():
         b = Bench(); b.boot(); b.start(); b.step_ms(300); b.epo_ok = False
@@ -245,9 +258,9 @@ def main():
         return "DIP = 0: loi ADDR, khong phat ban tin nao"
 
     def live_bus():
-        b = Bench(); b.ext_bus_v = 1095.0; b.boot(); b.start()
+        b = Bench(); b.ext_bus_v = 876.0; b.boot(); b.start()
         S.check(b.state() == "RUN", "bus chung co dien san: %s %s" % (b.state(), b.fw.fault_names()))
-        return "bus DC chung da co 1095 V: nap DC %d ms roi dong K3" % (t_of(b, "CLOSE_DC") - t_of(b, "PRECHG_DC"))
+        return "bus DC chung da co 876 V: nap DC %d ms roi dong K3" % (t_of(b, "CLOSE_DC") - t_of(b, "PRECHG_DC"))
 
     def hw_latch_boot():
         b = Bench(); b.hw_latch = True; b.fail["latch_stuck"] = True
@@ -262,7 +275,7 @@ def main():
                       ("nang bus that bai", bus_ramp), ("nap DC: K5 khong dong", ss_dc), ("K4 khong co tiep diem phu", k4_fb),
                       ("K3 khong co tiep diem phu", k3_fb), ("K3 dinh tiep diem khi dung", k3_weld), ("xa bus that bai", discharge_fail),
                       ("K1 chi mo khi dong ve 0 (loi)", k1_zero_current), ("K1: het thoi gian cho dong ve 0", k1_open_timeout), ("thu tu dung: xung -> K3/K4 -> K1 -> K6", k1_stop_order), ("khong khoi dong khi dang xa", no_start_while_discharging),
-                      ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: xa binh thuong", fault_normal_discharge),
+                      ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: bus giu muc chinh luu -> nghi K1 dinh", fault_k1_weld_guess), ("FAULT: xa binh thuong", fault_normal_discharge),
                       ("huy khoi dong giua chung", abort_precharge), ("quy tac xoa loi", reset_rules), ("EPO khi dang chay", epo_run),
                       ("luoi xau: cam khoi dong", grid_inhibit), ("dia chi DIP = 0", addr0), ("bus DC chung co dien san", live_bus),
                       ("chot cung luc khoi dong", hw_latch_boot)):

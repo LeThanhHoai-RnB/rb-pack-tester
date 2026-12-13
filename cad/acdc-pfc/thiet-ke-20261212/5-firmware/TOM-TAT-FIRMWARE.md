@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **82 / 82 đạt**: PWM 4, CAN 6, trình tự 26, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **85 / 85 đạt**: PWM 4, CAN 6, trình tự 27, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -488,3 +488,70 @@ Giao thức CAN lên phiên bản 2 (`ProtoVer`): bit `K6Cmd` đảo nghĩa (1 =
 **Test mới** (`test/test_seq.py`, 4 test): lỗi khi dòng còn 60 A → K1 giữ suốt 80 ms, mở 5 ms sau khi dòng về 0, K6 chỉ đóng 50 ms sau lệnh mở K1; dòng không về 0 → K1 mở sau 202 ms và báo `K1_FB`; thứ tự dừng bình thường khoá xung → K3/K4 mở → K1 → K6 → K6 nhả ở 40 V; lệnh chạy khi đang xả phải chờ K6 nhả. Mô hình test được sửa cho khớp: K1 không có tín hiệu phản hồi, K6 cấp điện mới xả, dòng về 0 khi khoá xung.
 
 **Chạy lại sau khi sửa:** 82 / 82 test đơn vị; Arm 17 / 17 file, 0 cảnh báo; 4 kịch bản vòng kín (một mô-đun, tách đảo 116 ms, 4 mô-đun mất một, P/Q mất nguồn DC) không lỗi mới, khởi động chậm thêm 20 ms. **Chưa chạy lại toàn bộ 40 kịch bản dài.**
+
+## 18. Bus DC 880 V (anh Hoài chốt 13/12/2026) và giám sát bù tải (yêu cầu 10c)
+
+> **Các mục 1–17 còn ghi số theo bus 1 100 V** (điện áp bus, ngưỡng, kết quả mô phỏng). Số có hiệu lực là ở mục này. Kết quả 1 100 V cũ không còn trong `test/ket-qua/`.
+
+Lý do đổi: contactor DC K3/K4/K5/K6 nay là TE ECK100B 1 000 V; pack cao nhất dưới 800 V.
+
+### 18.1 Tham số đã đổi
+
+| Tham số | Bus 1 100 V | Bus 880 V | Nguồn |
+|---|---|---|---|
+| Điểm đặt bus `vdc_ref_nom` | 1 100 V | 880 V | anh Hoài |
+| Quá áp phần mềm tổng / mỗi nửa | 1 200 / 600 V | 950 / 475 V | phiên thiết kế (ngưỡng cứng 488 V mỗi nửa, 976 V) |
+| Dải lệnh đặt bus qua CAN | 1 050–1 120 V | 840–895 V | đề xuất của phiên firmware |
+| Droop chia tải `droop_v` | 22 V | 17,6 V (vẫn 2 %) | đề xuất |
+| Thấp áp bus khi chạy | 900 V | 700 V | đề xuất |
+| Lệch điểm giữa | 50 V | 40 V | đề xuất |
+| Quá dòng DC | 65 A | 77 A (cầu chì 80 A: dự phòng 4 %) | đề xuất |
+| Cửa sổ áp bus của P/Q | 1 040–1 160 V | 832–928 V | đề xuất |
+
+Các dòng "đề xuất" chưa được kỹ sư xem xét.
+
+### 18.2 Điện áp bus đỉnh (mô hình, mã cuối, 13/12/2026)
+
+So với ngưỡng cắt phần mềm 950 V / 475 V mỗi nửa, ngưỡng cứng 976 V / 488 V mỗi nửa, định mức contactor 1 000 V. "Bước" = tải nhảy 0 ↔ 50 ↔ −50 kW mỗi mô-đun tức thì; "dốc" = có giới hạn 10 MW/s (yêu cầu 10b).
+
+| Kịch bản | Bus thấp–cao nhất | Nửa bus cao nhất | Kết quả |
+|---|---|---|---|
+| 1 mô-đun, mặc định, bước (xấu nhất: biến áp 6 %, lưới 342 V méo) | 837–930 V | 466 V | chạy |
+| 1 mô-đun, mặc định, dốc 10 MW/s | 849–899 V | 451 V | chạy |
+| 4 mô-đun, biến áp riêng, bước (đảo 400 kW) | 838–930 V | 466 V | chạy |
+| 4 mô-đun, lõi chung 25 %, bước | 832–937 V | 469 V | chạy |
+| 4 mô-đun, lõi chung, lưới 342 V, bước | 828–938 V | 470 V | chạy |
+| 4 mô-đun, lõi chung, dốc 10 MW/s | 847–899 V | 451 V | chạy |
+| 4 mô-đun, droop 1 %, lõi chung, bước | 833–942 V | 472 V | chạy (cách ngưỡng nửa bus 3 V) |
+| 4 mô-đun, mất một mô-đun lúc đang tải | 846–880 V | 443 V | 3 mô-đun còn lại chạy |
+| 4 mô-đun, mô-đun thứ 4 vào nóng | 835–880 V | 443 V | chạy |
+| 4 mô-đun, **tắt droop**, lõi chung, bước | 829–964 V | 480 V | **cả 4 cắt quá áp** (không phải mặc định) |
+| P/Q, nguồn DC mất / yếu | 831–934 V | 470 V | chạy |
+| **Mất bù tải**, bước | 787–952 V | 477 V | **cắt quá áp** |
+| **Mất bù tải**, dốc 10 MW/s | 790–951 V | 476 V | **cắt quá áp** |
+| **Mất bù tải**, dốc 2,5 MW/s | 814–949 V | 475 V | **cắt quá áp** (chạm ngưỡng nửa bus) |
+
+Nhận xét:
+- Không kịch bản nào chạm ngưỡng cứng 976 V hay 1 000 V; mức cao nhất là 964 V (biến thể tắt droop).
+- Cấu hình mặc định với bước tải tức thì vượt dải 840–920 V và chỉ cách ngưỡng cắt 12 V. Giới hạn dốc 10 MW/s ở tầng DC/DC là điều kiện bắt buộc.
+- **Mất bù tải: hạ dốc xuống 2,5 MW/s CHƯA đủ trong mô hình này** (phiên thiết kế mô phỏng được 826–927 V). Khác biệt đã biết: mô hình ở đây có droop (lúc trả lưới điểm đặt lên 897,6 V) và ngưỡng nửa bus 475 V. Chưa tìm nguyên nhân đầy đủ, chưa thử dốc thấp hơn hay ngưỡng 480 V.
+- Tách đảo ở 880 V: 115 / 131 / 16 ms (50 kW Qf 1, Qf 2,5, 12,5 kW).
+
+### 18.3 Giám sát bù tải (yêu cầu 10c)
+
+Bù tải lấy từ cảm biến Hall DC của chính mô-đun (Idc × Vbus), không phải tín hiệu CAN. Tác vụ 1 ms so công suất Hall DC với công suất lưới (đều lọc 50 ms); lệch quá `ff_chk_w` = 10 kW trong `ff_chk_ms` = 300 ms, hoặc `ff_load` < 0,5 → cảnh báo `FF_LOST` (bit 16), chốt tới khi tắt xung. Firmware **chỉ báo**, không tự tắt bù tải và không giới hạn được dốc tải. Ngưỡng cảnh báo "tải đổi nhanh" hạ xuống 3 MW/s khi mất bù tải.
+
+Bản tin CAN mới **Diag** (0x700 + địa chỉ, 100 ms, gửi ngay khi đổi): `WarnBits32`, `SlewLimit` (10 hoặc 2,5 MW/s), `FfLost`. Tầng DC/DC phải đọc `SlewLimit`.
+
+Giới hạn: Hall DC chết ở 0 lúc không tải chỉ lộ ra ~300 ms sau bước tải đầu tiên; ngưỡng 10 kW / 300 ms chưa thử với mô hình vòng kín có lỗi cảm biến.
+
+### 18.4 K6 và K1
+
+- K6 nay là contactor TE ECK100B (anh Hoài: "đổi sang ECK100B"): cắt được dòng DC, nên việc nhả K6 khi bus bị nuôi (mục 17) nằm trong định mức. Mã không đổi. Tiếp điểm phụ K5/K6 không nối về vi điều khiển.
+- K1 dính: khi lớp "xả mà bus không tụt" tác động và bus đang ở 80–110 % mức chỉnh lưu của lưới thì báo thêm `K1_FB`; cao hơn thì chỉ `DISCHARGE` (nghi K3/K4).
+- Mạch xả ở 880 V (ngspice): xuống 60 V sau 4,04 s, 581 J; bus bị nuôi mà không ngắt: 774 W liên tục; firmware ngắt sau 0,5 s: 387 J mỗi lần thử.
+
+### 18.5 Kiểm tra
+
+85 / 85 test đơn vị (trình tự 27, bảo vệ 28); Arm 17 / 17 file, 0 cảnh báo; 43 kịch bản một mô-đun + 3 tách đảo + 6 P/Q + 36 lượt 4 mô-đun chạy lại với mã cuối. Chưa chạy trên chip.
+

@@ -1,4 +1,4 @@
-/* afe_prot.c - bao ve PHAN MEM (bo sung, khong thay bao ve cung: bo so sanh +-190 A, 620 V/nua bus, DESAT, vong EPO).
+/* afe_prot.c - bao ve PHAN MEM (bo sung, khong thay bao ve cung: bo so sanh +-190 A, 488 V/nua bus, DESAT, vong EPO).
  * Phan nhanh chay trong ngat 32 kHz, phan cham chay moi 1 ms.
  *
  * Chong tach dao (khi tra luoi) - phuong phap chon:
@@ -23,7 +23,7 @@ void afe_prot_init(afe_app_t *a)
     for (i = 0; i < AFE_FHIST_N; i++) s->f_hist[i] = a->par.f_nom;
     s->f_idx = 0u;
     for (i = 0; i < 4u; i++) s->pl_hist[i] = 0.0f;
-    s->t_slew_warn = 0u;
+    s->t_slew_warn = 0u; s->pdc_f = 0.0f; s->pac_f = 0.0f; s->t_ff = 0u; s->ff_lost = 0u;
     s->grid_viol = 0u; s->grid_ok = 0u; s->pll_lock = 0u;
     s->vrms_avg = s->vrms_max = s->vrms_min = s->irms_max = 0.0f;
     s->unbal_pct = 0.0f; s->rocof = 0.0f;
@@ -66,7 +66,7 @@ void afe_prot_fast(afe_app_t *a)
         f |= AFE_FBIT(AFE_F_HW_TRIP);
         if (!(a->fault_fast & AFE_FBIT(AFE_F_HW_TRIP))) {
             if (afe_maxf(imax, prev_imax) > 160.0f) s->hw_guess |= AFE_W_HW_TRIP_GUESS_OC;
-            if (m->v1 > 590.0f || m->v2 > 590.0f) s->hw_guess |= AFE_W_HW_TRIP_GUESS_OV;
+            if (m->v1 > 465.0f || m->v2 > 465.0f)    /* 95 % nguong cung 488 V/nua */ s->hw_guess |= AFE_W_HW_TRIP_GUESS_OV;
         }
     }
     /* qua dong tuc thoi phan mem */
@@ -176,7 +176,18 @@ void afe_prot_slow(afe_app_t *a, const afe_slow_in_t *in)
     /* ---- doc cong suat tai (yeu cau 10b): do tren cua so 3 ms, chi canh bao ---- */
     slew = afe_absf(pl - s->pl_hist[2]) * (1000.0f / 3.0f);
     s->pl_hist[2] = s->pl_hist[1]; s->pl_hist[1] = s->pl_hist[0]; s->pl_hist[0] = pl;
-    if (a->pwm_on && slew > p->p_load_slew_warn) s->t_slew_warn = 1000u;
+    /* ---- giam sat bu tai (yeu cau 10c). Bu tai cua mo-dun lay tu Hall DC cua chinh no, khong phai tin hieu CAN:
+     * "mat bu tai" = Hall DC khong khop cong suat luoi (hong / dut / lech he so), hoac bu tai bi tat bang tham so.
+     * Chi BAO (WarnBits bit 16 + SlewLimit trong ban tin Diag); khong tu tat bu tai (tat dot ngot = mot buoc tai).
+     * Tang DC/DC la noi gioi han doc that su. Chot toi khi tat xung. */
+    {
+        float pac = -1.5f * a->pll.vdn * a->ctrl.id;
+        s->pdc_f += (pl - s->pdc_f) * 0.02f; s->pac_f += (pac - s->pac_f) * 0.02f;
+        if (!a->pwm_on) { s->t_ff = 0u; s->ff_lost = 0u; }
+        else if (p->ff_chk_w > 0.0f && !a->ctrl.pq_on && tmr(&s->t_ff, afe_absf(s->pdc_f - s->pac_f) > p->ff_chk_w, p->ff_chk_ms)) s->ff_lost = 1u;
+        if ((s->ff_lost || p->ff_load < 0.5f) && !a->ctrl.pq_on) s->warn |= AFE_W_FF_LOST; else s->warn &= ~AFE_W_FF_LOST;
+    }
+    if (a->pwm_on && slew > ((s->warn & AFE_W_FF_LOST) ? 1.2f * p->p_slew_ff_lost : p->p_load_slew_warn)) s->t_slew_warn = 1000u;
     if (s->t_slew_warn) { s->t_slew_warn--; s->warn |= AFE_W_LOAD_SLEW; } else { s->warn &= ~AFE_W_LOAD_SLEW; }
 
     /* ---- nhiet do, quat ---- */

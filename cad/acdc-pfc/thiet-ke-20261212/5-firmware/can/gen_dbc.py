@@ -12,7 +12,7 @@ FAULTS = {0: "NONE", 1: "EPO", 2: "HW_TRIP", 3: "SW_OC", 4: "AC_OVERLOAD", 5: "G
           15: "BUS_UV", 16: "NP_IMBAL", 17: "OVERTEMP", 18: "NTC", 19: "FAN", 20: "K1_FB", 21: "KDC_FB", 22: "SS_AC",
           23: "BUS_RAMP", 24: "SS_DC", 25: "DISCHARGE", 26: "CAN_TIMEOUT", 27: "SELFTEST", 28: "ADDR",
           29: "TASK_OVERRUN", 30: "DC_OC", 31: "GRID_OV_FAST"}
-FAULT_VI = {1: "Mat EPO_OK", 2: "Chot cung cat (qua dong +-190 A / qua ap 620 V nua bus / DESAT / driver)",
+FAULT_VI = {1: "Mat EPO_OK", 2: "Chot cung cat (qua dong +-190 A / qua ap 488 V nua bus / DESAT / driver)",
             3: "Qua dong tuc thoi phan mem", 4: "Qua tai dong hieu dung", 5: "Qua ap luoi", 6: "Thap ap luoi",
             7: "Qua tan", 8: "Thap tan", 9: "Mat can bang pha", 10: "Mat pha", 11: "Nguoc thu tu pha", 12: "Mat khoa pha",
             13: "Tach dao (ROCOF / nhay goc pha)", 14: "Qua ap bus", 15: "Thap ap bus", 16: "Lech diem giua",
@@ -22,7 +22,7 @@ FAULT_VI = {1: "Mat EPO_OK", 2: "Chot cung cat (qua dong +-190 A / qua ap 620 V 
             31: "Qua ap luoi tuc thoi"}
 WARNS = {0: "TEMP_DERATE", 1: "GRID_NOT_OK", 2: "START_INHIBIT", 3: "LOAD_SLEW", 4: "CMD_RANGE", 5: "RESTART_WAIT",
          6: "I_LIMIT", 7: "HW_TRIP_GUESS_OC", 8: "HW_TRIP_GUESS_OV", 9: "NVM_DEFAULT", 10: "NVM_FAIL", 11: "PQ_BUS_LIMIT",
-         12: "PQ_CMD_LOST", 13: "HW_TRIP_DRV_A", 14: "HW_TRIP_DRV_B", 15: "HW_TRIP_DRV_C"}
+         12: "PQ_CMD_LOST", 13: "HW_TRIP_DRV_A", 14: "HW_TRIP_DRV_B", 15: "HW_TRIP_DRV_C", 16: "FF_LOST"}
 PAR_OPS = {1: "READ", 2: "WRITE", 3: "SAVE", 4: "DEFAULTS", 5: "UNLOCK", 6: "READ_IDX", 7: "INFO"}
 PAR_RES = {0: "OK", 1: "E_ID", 2: "E_RANGE", 3: "E_BUSY", 4: "E_LOCKED", 5: "E_FAIL", 6: "E_OP"}
 PAR_UNLOCK_KEY = 0x52424346
@@ -35,15 +35,15 @@ PARAMS = [
     (0x0101, "vll_nom_lo", "f", 342, 480, "V", "Ap day dinh muc thap (dung cho nguong thap ap)"),
     (0x0102, "f_nom", "f", 50, 60, "Hz", "Tan so dinh muc"),
     (0x0103, "p_rated", "f", 5000, 50000, "W", "Cong suat dinh muc cua mo-dun"),
-    (0x0104, "vdc_ref_nom", "f", 1050, 1120, "V", "Ap bus dat mac dinh"),
-    (0x0105, "vdc_set_min", "f", 1000, 1100, "V", "Can duoi cua lenh dat ap bus"),
-    (0x0106, "vdc_set_max", "f", 1100, 1150, "V", "Can tren cua lenh dat ap bus"),
+    (0x0104, "vdc_ref_nom", "f", 840, 900, "V", "Ap bus dat mac dinh"),
+    (0x0105, "vdc_set_min", "f", 800, 880, "V", "Can duoi cua lenh dat ap bus"),
+    (0x0106, "vdc_set_max", "f", 880, 920, "V", "Can tren cua lenh dat ap bus"),
     (0x0110, "app_mode", "u", 0, 1, "", "Ung dung: 0 = giu ap bus (bo sac / test pack), 1 = P/Q (PCS)"),
     (0x0111, "q_max", "f", 0, 50000, "var", "Gioi han lenh cong suat phan khang"),
     (0x0112, "pq_ramp", "f", 10000, 5e6, "W/s", "Doc cua lenh P, Q"),
     (0x0113, "q_prio", "u", 0, 1, "", "1 = uu tien Q khi cham gioi han dong"),
-    (0x0114, "pq_vbus_lo", "f", 950, 1090, "V", "P/Q: can duoi cua so ap bus"),
-    (0x0115, "pq_vbus_hi", "f", 1110, 1180, "V", "P/Q: can tren cua so ap bus"),
+    (0x0114, "pq_vbus_lo", "f", 760, 870, "V", "P/Q: can duoi cua so ap bus"),
+    (0x0115, "pq_vbus_hi", "f", 890, 940, "V", "P/Q: can tren cua so ap bus"),
     (0x0116, "pq_vbus_band", "f", 5, 60, "V", "P/Q: be rong vung bop lenh P"),
     (0x0117, "pq_timeout_ms", "u", 100, 10000, "ms", "Mat PQCmd qua thoi gian nay -> P, Q ve 0"),
     (0x0200, "kp_i", "f", 0.3, 4, "V/A", "Vong dong: he so ti le"),
@@ -51,7 +51,7 @@ PARAMS = [
     (0x0202, "kr6", "f", 0, 2000, "", "Bo cong huong bac 6"),
     (0x0203, "wv", "f", 100, 800, "rad/s", "Bang thong vong ap bus"),
     (0x0204, "ff_load", "f", 0, 1, "", "He so bu tai"),
-    (0x0205, "droop_v", "f", 0, 44, "V", "Do sut ap bus o cong suat dinh muc (chia tai); 0 = tat"),
+    (0x0205, "droop_v", "f", 0, 35, "V", "Do sut ap bus o cong suat dinh muc (chia tai); 0 = tat"),
     (0x0206, "droop_tau", "f", 0.0002, 0.02, "s", "Loc cong suat dung cho droop"),
     (0x0207, "ff_tau", "f", 0, 0.02, "s", "Loc khau bu tai"),
     (0x0208, "i_max", "f", 20, 135, "A", "Gioi han dong dinh"),
@@ -93,7 +93,7 @@ MESSAGES = [
         S("FaultReset", 1, 1, note="suon len 0->1 xoa loi; chi co tac dung khi Run = 0"),
         S("Mode", 2, 2, note="chieu cong suat cho phep", vt=MODES),
         S("AliveCounter", 8, 4, note="phai doi sau moi ban tin"),
-        S("VbusSet", 16, 16, factor=0.1, unit="V", note="0 = mac dinh 1100 V; kep trong 1050..1120 V"),
+        S("VbusSet", 16, 16, factor=0.1, unit="V", note="0 = mac dinh 880 V; kep trong 840..895 V"),
         S("PLimRect", 32, 16, factor=0.1, unit="kW", note="gioi han chinh luu; 0xFFFF = dinh muc"),
         S("PLimRegen", 48, 16, factor=0.1, unit="kW", note="gioi han tra luoi; 0xFFFF = dinh muc"),
     ]),
@@ -159,6 +159,11 @@ MESSAGES = [
         S("Type", 12, 4, note="chi voi READ_IDX: 0 = float, 1 = uint32"),
         S("ParId", 16, 16, note="voi INFO: so tham so trong bang"),
         S("Value", 32, 32, note="gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu"),
+    ]),
+    ("Diag", 0x700, "RB_ACDC", 100, "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.", [
+        S("WarnBits32", 0, 32, note="bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST"),
+        S("SlewLimit", 32, 16, factor=0.1, unit="MW/s", note="doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)"),
+        S("FfLost", 48, 1, note="1 = bu tai (Hall DC) khong hop le hoac bi tat"),
     ]),
     ("PQCmd", 0x680, "RB_STATION", 100, "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.", [
         S("PSet", 0, 16, signed=True, factor=0.01, unit="kW", note="duong = luoi -> bus (sac), am = bus -> luoi (xa)"),

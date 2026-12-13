@@ -66,16 +66,16 @@ def main():
 
     def bus_window():
         b = run_bench(1); b.pq = (50.0, 0.0); b.step_ms(500)
-        b.v_force = 1150.0; b.step_ms(100); p1 = g(b, "ctrl.idref") * -1.5 * VD
-        S.check(abs(p1 - 25000.0) < 1500.0 and (int(g(b, "prot.warn")) & (1 << 11)), "bus 1150 V: P thuc %.0f W (mong doi 25 kW), warn 0x%X" % (p1, int(g(b, "prot.warn"))))
-        b.v_force = 1170.0; b.step_ms(100); p2 = g(b, "ctrl.idref") * -1.5 * VD
-        S.check(abs(p2 + 25000.0) < 1500.0 and b.state() == "RUN", "bus 1170 V: P thuc %.0f W (mong doi -25 kW)" % p2)
-        b.v_force = 1100.0; b.pq = (-50.0, 0.0); b.step_ms(600)
-        b.v_force = 1030.0; b.step_ms(100); p3 = g(b, "ctrl.idref") * -1.5 * VD
-        S.check(abs(p3 - 25000.0) < 1500.0 and b.state() == "RUN", "bus 1030 V khi dang xa: P thuc %.0f W (mong doi +25 kW)" % p3)
-        b.v_force = 1100.0; b.step_ms(100)
+        b.v_force = 920.0; b.step_ms(100); p1 = g(b, "ctrl.idref") * -1.5 * VD
+        S.check(abs(p1 - 25000.0) < 1500.0 and (int(g(b, "prot.warn")) & (1 << 11)), "bus 920 V: P thuc %.0f W (mong doi 25 kW), warn 0x%X" % (p1, int(g(b, "prot.warn"))))
+        b.v_force = 936.0; b.step_ms(100); p2 = g(b, "ctrl.idref") * -1.5 * VD
+        S.check(abs(p2 + 25000.0) < 1500.0 and b.state() == "RUN", "bus 936 V: P thuc %.0f W (mong doi -25 kW)" % p2)
+        b.v_force = 880.0; b.pq = (-50.0, 0.0); b.step_ms(600)
+        b.v_force = 824.0; b.step_ms(100); p3 = g(b, "ctrl.idref") * -1.5 * VD
+        S.check(abs(p3 - 25000.0) < 1500.0 and b.state() == "RUN", "bus 824 V khi dang xa: P thuc %.0f W (mong doi +25 kW)" % p3)
+        b.v_force = 880.0; b.step_ms(100)
         S.check(not (int(g(b, "prot.warn")) & (1 << 11)), "canh bao PQ_BUS_LIMIT khong tu xoa")
-        return "lenh sac 50 kW: bus 1150 V -> bop con %.0f kW, 1170 V -> dao thanh %.0f kW; lenh xa: bus 1030 V -> dao thanh %+.0f kW" % (p1 / 1e3, p2 / 1e3, p3 / 1e3)
+        return "lenh sac 50 kW: bus 920 V -> bop con %.0f kW, 936 V -> dao thanh %.0f kW; lenh xa: bus 824 V -> dao thanh %+.0f kW" % (p1 / 1e3, p2 / 1e3, p3 / 1e3)
 
     def current_share():
         vd = 342.0 * math.sqrt(2.0 / 3.0); idx = 50000.0 / (1.5 * vd); iqx = 30000.0 / (1.5 * vd)

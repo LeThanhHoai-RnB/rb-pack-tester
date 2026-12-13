@@ -47,6 +47,10 @@ typedef struct {
     float ang_adv;          /* so chu ky dieu khien bu tre goc, tinh tu thoi diem lay mau */
     float p_ff_slew;        /* W/s: gioi han doc cua thanh phan bu tai; 0 = khong gioi han (mac dinh, xem TOM-TAT) */
     float p_load_slew_warn; /* W/s: nguong canh bao tai doi nhanh (yeu cau 10b) */
+    float p_slew_nom;       /* W/s: doc cong suat tai cho phep khi bu tai hop le (bao ra CAN) */
+    float p_slew_ff_lost;   /* W/s: doc cho phep khi mat bu tai (yeu cau 10c) */
+    float ff_chk_w;         /* W: lech |P Hall DC - P luoi| coi la bu tai khong hop le; 0 = tat giam sat */
+    uint32_t ff_chk_ms;
 
     /* ---- bao ve nhanh (trong ngat) ---- */
     float oc_sw;            /* A dinh */

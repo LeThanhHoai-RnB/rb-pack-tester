@@ -53,7 +53,7 @@ typedef enum {
 typedef enum {
     AFE_F_NONE = 0,
     AFE_F_EPO = 1,            /* mat EPO_OK (vong dung khan cap ho) */
-    AFE_F_HW_TRIP = 2,        /* chot cung da cat (qua dong +-190 A / qua ap 620 V nua bus / DESAT / driver chua san sang) */
+    AFE_F_HW_TRIP = 2,        /* chot cung da cat (qua dong +-190 A / qua ap 488 V nua bus / DESAT / driver chua san sang) */
     AFE_F_SW_OC = 3,          /* qua dong tuc thoi phan mem (du phong cho bo so sanh cung) */
     AFE_F_AC_OVERLOAD = 4,    /* dong hieu dung qua tai keo dai */
     AFE_F_GRID_OV = 5,
@@ -104,6 +104,7 @@ typedef enum {
 #define AFE_W_HW_TRIP_DRV_A   (1u << 13)  /* chot cung cat, luc do DRV_FLT_A# dang bao loi (driver pha A: DESAT / UVLO) */
 #define AFE_W_HW_TRIP_DRV_B   (1u << 14)
 #define AFE_W_HW_TRIP_DRV_C   (1u << 15)
+#define AFE_W_FF_LOST         (1u << 16)  /* bu tai (Hall DC) khong hop le / bi tat: tang DC/DC phai ha doc cong suat (yeu cau 10c). Chi co trong ban tin Diag */
 /* bit 7 / 8 (HW_TRIP_GUESS_OC / OV): dat khi chan OC_FLT# / OV_FLT# bao loi luc chot cat, HOAC khi ngat suy doan tu so do */
 
 /* ---- ngo vao so (tac vu cham) ---- */

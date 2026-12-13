@@ -74,7 +74,7 @@ static int k1_open_ok(afe_app_t *a, uint32_t t)
  *  1) chi xa khi: xung da khoa, K1 da mo (k1_busy = 0 va K1 khong con dong), tiep diem phu K3 va K4 bao mo;
  *  2) dang xa ma ap bus khong tut (het cua so discharge_chk_ms ap con > discharge_chk_ratio x ap dau cua so) -> ngat xa,
  *     bao AFE_F_DISCHARGE, giu toi khi xoa loi. Lop nay khong dua vao tiep diem phu.
- *     !!! Lop 2 buoc K6 nha khi bus con ap (toi 1.1 A DC o 1100 V), trai yeu cau "chi nha khi bus < 40 V" cua ro-le:
+ *     !!! Lop 2 buoc K6 nha khi bus con ap (toi 0.9 A DC o 880 V), trai yeu cau "chi nha khi bus < 40 V" cua ro-le:
  *     chap nhan hong ro-le xa de khoi dot dien tro 1.2 kW lien tuc - CHO PHIEN THIET KE XAC NHAN. Tat lop 2: discharge_chk_ms = 0.
  *  3) binh thuong: bat dau xa khi bus >= discharge_v, chi nha khi bus < discharge_rel_v.
  * Mat nguon dieu khien: K6 mo, bus chi xa cham qua dien tro can bang (~7 phut theo phien thiet ke) - phan mem khong lam gi duoc. */
@@ -93,7 +93,11 @@ static uint32_t idle_k6(afe_app_t *a, const afe_slow_in_t *in, float vdc, uint32
         if (++s->dis_ms >= p->discharge_chk_ms) {
             s->dis_ms = 0u;
             if (vdc > p->discharge_chk_ratio * s->dis_v0) {
+                float vrect = 1.414213562f * AFE_SQRT3 * a->prot.vrms_avg;      /* dinh ap day = muc chinh luu tu nhien */
                 s->dis_hold = 1u; s->dis_on = 0u; a->fault_slow |= AFE_FBIT(AFE_F_DISCHARGE);
+                /* K1 khong co tiep diem phu: bus bi giu quanh muc chinh luu cua luoi (80..110 %) khi K1/K2 deu duoc lenh mo
+                 * -> nghi K1 (hoac K2) dinh. Bus bi giu cao hon han (bus DC chung) -> K3/K4, chi bao DISCHARGE. */
+                if (a->prot.vrms_avg > 100.0f && vdc > 0.80f * vrect && vdc < 1.10f * vrect) a->fault_slow |= AFE_FBIT(AFE_F_K1_FB);
                 return 0u;
             }
         }

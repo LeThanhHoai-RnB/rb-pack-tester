@@ -12,18 +12,18 @@ void afe_params_default(afe_params_t *p)
     p->vll_nom_lo = 380.0f;         /* [00] #3-#4: luoi 380/400 V, dai lam viec 342..440 V = 380 - 10 % .. 400 + 10 % */
     p->f_nom = 50.0f;               /* [02] */
     p->p_rated = 50000.0f;          /* [00] #1 */
-    p->vdc_ref_nom = 1100.0f;       /* [00] #2 */
-    p->vdc_set_min = 1050.0f;       /* [DX] can duoi cua dai qua do cho phep [00] #10 */
-    p->vdc_set_max = 1120.0f;       /* [DX] 1120 + vot 22 V luc dao chieu ([03] muc 2b: 1122 V khi dat 1100) = 1142 < 1150 cua [00] #10 */
+    p->vdc_ref_nom = 880.0f;        /* anh Hoai chot "Bus 880 V" 13/12/2026 (contactor DC 1000 V, pack < 800 V); truoc do 1100 V */
+    p->vdc_set_min = 840.0f;        /* [DX] can duoi cua dai qua do cho phep 840..920 V */
+    p->vdc_set_max = 895.0f;        /* [DX] 895 + vot ~20 V luc dao chieu < 920 V */
 
     /* ung dung */
     p->app_mode = AFE_APP_BUS;      /* mac dinh: bo sac / tram test pack */
     p->q_max = 30000.0f;            /* [DX] 0.6 x dinh muc (he so cong suat 0.8 khi P = 40 kW); dong dinh van bi kep boi i_max */
     p->pq_ramp = 500000.0f;         /* [DX] 0 -> dinh muc trong 0.1 s */
     p->q_prio = 0u;
-    p->pq_vbus_lo = 1040.0f;        /* [DX] duoi can duoi 1050 V cua dai qua do [00] #10 */
-    p->pq_vbus_hi = 1160.0f;        /* [DX] tren can tren 1150 V, duoi nguong cat 1200 V */
-    p->pq_vbus_band = 20.0f;
+    p->pq_vbus_lo = 832.0f;         /* [DX] duoi can duoi 840 V cua dai qua do */
+    p->pq_vbus_hi = 928.0f;         /* [DX] tren can tren 920 V, duoi nguong cat phan mem 950 V */
+    p->pq_vbus_band = 16.0f;
     p->pq_timeout_ms = 500u;
 
     /* dieu khien - toan bo tu [SIM] */
@@ -39,7 +39,7 @@ void afe_params_default(afe_params_t *p)
     /* Chia tai khi 4 mo-dun chung bus DC (anh Hoai chot cau hinh 13/12/2026; thu bang test/run_parallel.py):
      * droop 22 V = 2 % o 50 kW -> bus 1078 V khi chinh luu du tai, 1122 V khi tra luoi du tai.
      * Sai so do ap bus 0.3 % (3.3 V) giua cac mo-dun -> lech chia tai ~7.5 kW. Mot mo-dun chay rieng: dat droop_v = 0, ff_tau = 0. */
-    p->droop_v = 22.0f;             /* [DX] */
+    p->droop_v = 17.6f;             /* [DX] 2 % cua 880 V (truoc: 22 V tren 1100 V) -> bus xac lap 862..898 V, trong dai 840..920 V */
     p->droop_tau = 0.001f;          /* [DX] 5 ms: thu 4 mo-dun khong on dinh */
     p->ff_tau = 0.001f;             /* [DX] 0 (khong loc): 4 mo-dun dao dong ~330 Hz; 1 ms: on dinh, bus 1067..1132 V khi dao 400 kW tuc thi */
     p->i_max = 135.0f;
@@ -60,12 +60,16 @@ void afe_params_default(afe_params_t *p)
     p->p_ff_slew = 0.0f;            /* [DX] KHONG gioi han doc bu tai: neu tai that su nhay buoc ma bu tai bi ham 10 MW/s thi tu bus
                                        phai ganh 500 J (dao 100 kW) -> bus vot ~1370 V, vuot nguong cat. Yeu cau 10b la rang buoc cua tang DC/DC. */
     p->p_load_slew_warn = 12.0e6f;  /* [00] #10b: 10 MW/s, +20 % du sai so do */
+    p->p_slew_nom = 10.0e6f;        /* [00] #10b */
+    p->p_slew_ff_lost = 2.5e6f;     /* [00] #10c: anh Hoai dong y 13/12/2026 */
+    p->ff_chk_w = 10000.0f;         /* [DX] 20 % dinh muc; ton hao ~2 % */
+    p->ff_chk_ms = 300u;            /* [DX] */
 
     /* bao ve nhanh */
     p->oc_sw = 185.0f;              /* [DX] ngay duoi nguong cung +-190 A [02]; tren dinh qua do xau nhat 182 A [03] -> khong cat nham, chi du phong khi bo so sanh hong */
     p->oc_sw_n = 2u;                /* [DX] 2 mau lien tiep (62 us) de bo qua 1 mau nhieu */
-    p->vhalf_ov = 600.0f;           /* [DX] duoi nguong cung 620 V/nua [02], tren 552 V xac lap + qua do */
-    p->vbus_ov = 1200.0f;           /* [DX] giua can tren qua do 1150 V [00] #10 va nguong cung 1240 V */
+    p->vhalf_ov = 475.0f;           /* phien thiet ke 13/12: duoi nguong cung 488 V/nua, tren 442 V xac lap + qua do */
+    p->vbus_ov = 950.0f;            /* phien thiet ke 13/12: giua can tren qua do 920 V va nguong cung 977 V */
     p->ov_n = 3u;
     p->vg_ov_fast = 1.35f;          /* [DX] bien do tuc thoi > 135 % : tren muc dat lon nhat 30 % cua [00] #4 */
     p->vg_ov_fast_n = 64u;          /* 2 ms */
@@ -92,14 +96,14 @@ void afe_params_default(afe_params_t *p)
                                        1.5 * 326.6 V * k > 5000 -> k > 10.2 A/Hz; lay 14. (Muc cu 6 A/Hz chi du cho Qf = 1:
                                        mo hinh khong cat duoc tai Qf = 2.5 - anh Hoai chot 14 A/Hz ngay 13/12/2026.) */
     p->ai_i_max = 30.0f;            /* [DX] 30 A -> 14.7 kvar -> day tan lech 2.9 Hz (tai Qf = 2.5) > muc cat 2 Hz. Neu dat grid_f_hz lon hon phai tang theo. */
-    p->vbus_uv_run = 900.0f;        /* [DX] duoi day qua do xau nhat 980 V (khong bu tai, [03]) va con tren ap chinh luu tu nhien 622 V */
+    p->vbus_uv_run = 700.0f;        /* [DX] tren ap chinh luu tu nhien 622 V (luoi 440 V), duoi day qua do; truoc 900 V o bus 1100 V */
     p->vbus_uv_ms = 10u;
-    p->np_imbal = 50.0f;            /* [DX] lech 50 V -> nua cao = 575 V + gon, con duoi 600 V */
+    p->np_imbal = 40.0f;            /* [DX] lech 40 V -> nua cao = 460 V + gon, con duoi 475 V */
     p->np_imbal_ms = 100u;
     p->i_rms_cont = 85.0f;          /* [02] dong luoi luc luoi thap 342 V */
     p->overload_pct = 110.0f;       /* [DX] 93.5 A; bo dieu khien tu gioi han 135 A dinh = 95.5 A hieu dung */
     p->overload_ms = 10000u;
-    p->idc_oc = 65.0f;              /* [DX] 1.3 x 50 kW / 1050 V = 62 A; duoi cau chi DC 80 A [02] */
+    p->idc_oc = 77.0f;              /* [DX] 1.3 x 50 kW / 840 V = 77 A; duoi cau chi DC 80 A (du phong mong: 4 %) */
     p->idc_oc_ms = 100u;
     p->t_warn = 80.0f;              /* [DX] bat dau giam cong suat; tan nhiet thiet ke 85 do C o 45 do C moi truong [02] */
     p->t_trip = 90.0f;              /* [DX] 5 K tren diem thiet ke */
@@ -125,7 +129,7 @@ void afe_params_default(afe_params_t *p)
     p->k1_k2_overlap_ms = 200u;     /* [03]/ngspice: K2 mo 0.2 s sau khi K1 dong */
     p->ramp_tol_v = 10.0f;
     p->ramp_ok_ms = 50u;
-    p->ramp_timeout_ms = 2000u;     /* doc 2670 V/s: 566 -> 1100 V mat 0.2 s; x10 */
+    p->ramp_timeout_ms = 2000u;     /* doc 2670 V/s: 566 -> 880 V mat 0.12 s */
     p->dc_precharge_en = 1u;
     p->ss_dc_tol_v = 20.0f;         /* [DX] chenh ap khi dong K3 */
     p->ss_dc_min_ms = 250u;         /* K3 dong sau K4 >= 270 ms: cuon ECP150B hut 50 W trong ~0.2 s, khong de 2 xung hut chong nhau (anh Hoai chot 13/12/2026) */
@@ -140,7 +144,7 @@ void afe_params_default(afe_params_t *p)
     p->k1_open_i = 5.0f;            /* [DX] tren nhieu + lech offset cua cam bien (~1 A), rat nho so voi dong dinh muc 102 A dinh */
     p->k1_open_ok_ms = 5u;          /* [DX] */
     p->k1_open_wait_ms = 200u;      /* [DX] sau khoa xung dong qua cuon cam tat trong < 1 ms neu bus > dinh ap luoi */
-    p->discharge_chk_ms = 500u;     /* [DX] 1 kOhm x 1500 uF = 1.5 s: sau 0.5 s ap phai con 72 %; 1 kOhm tren bus 1100 V = 1.2 kW -> toi da ~0.6 kJ moi lan thu */
+    p->discharge_chk_ms = 500u;     /* [DX] 1 kOhm x 1500 uF = 1.5 s: sau 0.5 s ap phai con 72 %; 1 kOhm tren bus 880 V = 0.77 kW -> toi da ~0.4 kJ moi lan thu */
     p->discharge_chk_ratio = 0.85f; /* [DX] giua 0.72 (xa binh thuong) va 1.0 (bus bi nuoi) */
     p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 4.4 s; cho them 3 s roi bao loi */
     p->restart_lock_ms = 10000u;    /* [DX] cho dien tro nap 22 Ohm (112 J/lan) va dien tro xa 1 kOhm (907 J/lan) nguoi; phai tinh lai theo dien tro chon */

@@ -1,7 +1,7 @@
-  DAT        chu ky phat cac ban tin                        Status 40, MeasAC 20, MeasDC 40, MeasAux 4, Fault 10, Vph 10, Iph 10, Info 2
+  DAT        chu ky phat cac ban tin                        Status 40, MeasAC 20, MeasDC 40, MeasAux 4, Fault 10, Vph 10, Iph 10, Info 2, Diag 20
   DAT        Status / MeasAC / Vph / Info o STANDBY         Vll 400.0 V, f 49.99 Hz, Va 230.9 V, PAvail 50.0 kW
-  DAT        Status / MeasDC khi RUN                        Vbus 1100.1 V, Vout 1100.1 V, Vnp 0.0 V
-  DAT        kep lenh ngoai dai, bo lenh sai                1300 V -> kep 1120 V + canh bao; Mode 3 -> bo ca ban tin
+  DAT        Status / MeasDC khi RUN                        Vbus 880.1 V, Vout 880.0 V, Vnp 0.0 V
+  DAT        kep lenh ngoai dai, bo lenh sai                1300 V -> kep 895 V + canh bao; Mode 3 -> bo ca ban tin
   DAT        loc theo dia chi mo-dun                        dia chi 2: bo ID 0x103, nhan ID 0x102
-  DAT        file DBC khop bang dinh nghia                  rb_acdc.dbc: 48 ban tin, 312 tin hieu (4 mo-dun)
+  DAT        file DBC khop bang dinh nghia                  rb_acdc.dbc: 52 ban tin, 324 tin hieu (4 mo-dun)
 == test_can: 6 / 6 dat (0.2 s)

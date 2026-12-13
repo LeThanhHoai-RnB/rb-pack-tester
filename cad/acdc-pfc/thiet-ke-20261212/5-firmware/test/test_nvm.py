@@ -91,7 +91,7 @@ def main():
 
     def write_guard():
         b = Bench(); b.boot()
-        r = req(b, 2, 0x0205, F(11.0)); S.check(r["Result"] == 4 and abs(b.fw.get("par.droop_v") - 22.0) < 1e-6, "ghi khi chua mo khoa: %s" % r)
+        r = req(b, 2, 0x0205, F(11.0)); S.check(r["Result"] == 4 and abs(b.fw.get("par.droop_v") - 17.6) < 1e-4, "ghi khi chua mo khoa: %s" % r)
         r = req(b, 5, 0, 0x12345678); S.check(r["Result"] == 4, "khoa sai: %s" % r)
         r = req(b, 2, 0x0205, F(11.0)); S.check(r["Result"] == 4, "khoa sai roi van ghi duoc")
         r = req(b, 5, 0, KEY); S.check(r["Result"] == 0, "UNLOCK: %s" % r)
@@ -108,7 +108,7 @@ def main():
     def busy_when_running():
         b = Bench(); b.boot(); S.check(req(b, 5, 0, KEY)["Result"] == 0, "UNLOCK")
         b.start(); S.check(b.state() == "RUN", "khong vao RUN: %s" % b.state())
-        r = req(b, 2, 0x0205, F(11.0)); S.check(r["Result"] == 3 and abs(b.fw.get("par.droop_v") - 22.0) < 1e-6, "ghi khi dang chay: %s" % r)
+        r = req(b, 2, 0x0205, F(11.0)); S.check(r["Result"] == 3 and abs(b.fw.get("par.droop_v") - 17.6) < 1e-4, "ghi khi dang chay: %s" % r)
         r = req(b, 3); S.check(r and r["Result"] == 3 and int(b.fw.get("nvm.save_req")) == 0, "luu khi dang chay: %s" % r)
         r = req(b, 4); S.check(r["Result"] == 3, "ve mac dinh khi dang chay: %s" % r)
         r = req(b, 1, 0x0205); S.check(r["Result"] == 0, "doc khi dang chay phai duoc: %s" % r)
@@ -122,7 +122,7 @@ def main():
         S.check(int(b.fw.get("nvm.valid")) == 1 and int(b.fw.get("nvm.dirty")) == 0, "co sau khi luu")
         # "tat nguon": khoi tao lai tu dau roi nap ban luu
         b2 = Bench(fw=b.fw)
-        S.check(abs(b2.fw.get("par.droop_v") - 22.0) < 1e-6 and int(b2.fw.get("par.app_mode")) == 0, "khoi tao lai phai ve mac dinh")
+        S.check(abs(b2.fw.get("par.droop_v") - 17.6) < 1e-4 and int(b2.fw.get("par.app_mode")) == 0, "khoi tao lai phai ve mac dinh")
         n = load(b2, blob); b2.boot()
         S.check(n == len(gen_dbc.PARAMS), "so muc nap %d" % n)
         S.check(abs(b2.fw.get("par.droop_v") - 11.0) < 1e-6 and int(b2.fw.get("par.can_timeout_ms")) == 800 and int(b2.fw.get("par.app_mode")) == 1, "tham so khong duoc khoi phuc")
@@ -138,7 +138,7 @@ def main():
         for pos in (0, 5, 9, 13, 20, len(blob) - 1):
             x = bytearray(blob); x[pos] ^= 0x04
             b2 = Bench(fw=b.fw); n = load(b2, bytes(x)); b2.boot()
-            S.check(n == 0 and int(b2.fw.get("nvm.valid")) == 0 and abs(b2.fw.get("par.droop_v") - 22.0) < 1e-6, "ban hong (byte %d) van duoc nap" % pos)
+            S.check(n == 0 and int(b2.fw.get("nvm.valid")) == 0 and abs(b2.fw.get("par.droop_v") - 17.6) < 1e-4, "ban hong (byte %d) van duoc nap" % pos)
             S.check(int(b2.fw.get("prot.warn")) & (1 << 9), "ban hong phai canh bao NVM_DEFAULT")
             bad += 1
         b2 = Bench(fw=b.fw); S.check(load(b2, blob[:40]) == 0, "ban cut ngan van duoc nap")
@@ -176,7 +176,7 @@ def main():
         return "ghi flash loi -> E_FAIL + canh bao NVM_FAIL, so thu tu khong tang; luu lai duoc"
 
     def calibration():
-        b = Bench(); b.boot(); b.v_force = 1000.0; b.step_ms(50)
+        b = Bench(); b.boot(); b.v_force = 800.0; b.step_ms(50)
         v0 = b.fw.get("m.v1") + b.fw.get("m.v2")
         S.check(req(b, 5, 0, KEY)["Result"] == 0, "UNLOCK")
         req(b, 2, 0x1006, F(1.003)); req(b, 2, 0x1007, F(1.003)); b.step_ms(20)

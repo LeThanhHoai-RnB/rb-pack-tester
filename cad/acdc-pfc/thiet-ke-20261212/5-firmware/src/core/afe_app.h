@@ -68,6 +68,8 @@ typedef struct {
     uint32_t f_idx;
     float pl_hist[4];
     uint32_t t_slew_warn;
+    float pdc_f, pac_f;         /* cong suat Hall DC / cong suat luoi, loc 50 ms (giam sat bu tai) */
+    uint32_t t_ff; uint8_t ff_lost;
     /* ket qua */
     uint32_t grid_viol;         /* bitmap ma loi luoi dang vi pham (da qua thoi gian tre) */
     uint32_t grid_ok;           /* 1 = du dieu kien khoi dong */
@@ -120,6 +122,7 @@ typedef struct {
     uint32_t alive_tx;
     uint32_t t_tx;
     uint32_t fault_sent;
+    uint32_t diag_sent;
 } afe_can_t;
 
 typedef struct {

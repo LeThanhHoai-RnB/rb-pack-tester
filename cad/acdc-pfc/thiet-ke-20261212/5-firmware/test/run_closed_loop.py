@@ -19,9 +19,9 @@ def load_std(t, ready):
 
 TR6 = dict(Lg=480e-6, Rg=0.04)
 # Bang tham chieu la MOT mo-dun, khong droop, bu tai khong loc -> cac kich ban so voi bang dat lai nhu vay.
-# Kich ban "-chia-tai" chay voi mac dinh cua firmware (droop 22 V, loc bu tai 1 ms): bus xac lap lech theo tai la DUNG y do.
+# Kich ban "-chia-tai" chay voi mac dinh cua firmware (droop 17.6 V, loc bu tai 1 ms): bus xac lap lech theo tai la DUNG y do.
 BASE = {"par.droop_v": 0.0, "par.ff_tau": 0.0, "par.ff_a": 0.05}       # ff_a 0.05 = gia tri cua sim_afe.py
-SHARE = {"par.droop_v": 22.0, "par.ff_tau": 0.001, "par.ff_a": 0.01}   # = mac dinh cua firmware
+SHARE = {"par.droop_v": 17.6, "par.ff_tau": 0.001, "par.ff_a": 0.01}   # = mac dinh cua firmware
 SCEN = {
     # ten: (tham so mach luc, tuy chon, tham chieu bang-ket-qua.md: [(Irms, THD, PF) x 3], (Vmin, Vmax, Ipk))
     "chinh": (dict(), dict(), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
@@ -37,6 +37,10 @@ SCEN = {
     "bien-ap-6-chia-tai": (TR6, dict(set=SHARE), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
     "bien-ap-6-thap-meo-chia-tai": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(set=SHARE), [(86.6, 1.41, 0.9988), (82.6, 0.70, 0.9992), (21.4, 3.01, 0.9968)], (1084, 1122, 182)),
     "bien-ap-6-thap-meo-doc-chia-tai": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(p_slew=10e6, set=SHARE), [(86.6, 1.40, 0.9988), (82.6, 0.66, 0.9992), (21.4, 2.91, 0.9969)], (1094, 1105, 127)),
+    # mat bu tai (yeu cau 10c): ff_load = 0, con lai la mac dinh firmware
+    "mat-bu-tai": (TR6, dict(set=dict(SHARE, **{"par.ff_load": 0.0})), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
+    "mat-bu-tai-doc-10": (TR6, dict(p_slew=10e6, set=dict(SHARE, **{"par.ff_load": 0.0})), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
+    "mat-bu-tai-doc-2.5": (TR6, dict(p_slew=2.5e6, set=dict(SHARE, **{"par.ff_load": 0.0})), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
     "bien-ap-6-goc-2.5": (TR6, dict(set={"par.ang_adv": 2.5}), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
 }
 
@@ -91,8 +95,8 @@ def fmt(res):
         L.append("| %s | %.1f / %.1f | %.2f / %.2f | %.4f / %.4f | %.0f | %.1f | %.1f | %.1f | %.1f |" % (
             lab, m["Irms"], r[0], m["THD50"], r[1], m["PF"], r[2], m["I1pk"], m["vdc_avg"], m["vdc_pp"], m["np_pp"], m["np_avg"]))
     a = res["tr"]; b = res["ref_tr"]; c = res["ramp"]
-    L += ["", "Qua do tu luc co tai: Vdc %.0f .. %.0f V (tham chieu %d .. %d), dong L1 dinh %.0f A (tham chieu %d); nua bus lon nhat %.0f V; lech diem giua lon nhat %.0f V." % (
-        a[0], a[1], b[0], b[1], a[2], b[2], a[4], a[5]),
+    L += ["", "Qua do tu luc co tai: Vdc %.0f .. %.0f V (bang tham chieu bus 1100 V doi xuong 880 V: %d .. %d), dong L1 dinh %.0f A (tham chieu %d); nua bus lon nhat %.0f V; lech diem giua lon nhat %.0f V." % (
+        a[0], a[1], b[0] - 220, b[1] - 220, a[2], b[2], a[4], a[5]),
           "Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat %.1f Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat %.1f do (nguong 20 do giu 2 ms), f do duoc %.2f .. %.2f Hz, |iq| chong dao lon nhat %.1f A." % res["isl"],
           "Nang bus: %.0f ms tu luc bat xung toi Ready, dong dinh %.0f A, bus cao nhat %.0f V." % (c[0] * 1e3, c[1], c[2]), ""]
     return "\n".join(L)

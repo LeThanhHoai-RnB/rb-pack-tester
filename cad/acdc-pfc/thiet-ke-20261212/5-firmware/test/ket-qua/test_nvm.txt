@@ -7,6 +7,6 @@
   DAT        hai o A/B                                      o A/B: chon so thu tu lon hon, loai o hong, chiu duoc tran so thu tu; dinh dang khop ban tu dung doc lap
   DAT        ban luu cua phien ban khac                     ban luu co ma la, gia tri ngoai gioi han (i_max 500 A), sai kieu: bo 3 muc, nhan 2 muc con lai
   DAT        ghi flash that bai                             ghi flash loi -> E_FAIL + canh bao NVM_FAIL, so thu tu khong tang; luu lai duoc
-  DAT        hieu chuan kenh do ap bus                      he so 1.003 tren 2 kenh ap bus: so do 1000.0 -> 1003.0 V (+0.30 %); DEFAULTS tra ve 1000.0 V
+  DAT        hieu chuan kenh do ap bus                      he so 1.003 tren 2 kenh ap bus: so do 800.2 -> 802.6 V (+0.30 %); DEFAULTS tra ve 800.2 V
   DAT        doi dinh muc luoi 480 V / 60 Hz                doi dinh muc sang 480 V / 60 Hz qua CAN: PLL khoa lai 60.00 Hz, trinh tu khoi dong toi RUN (mo hinh hanh vi, KHONG co mach luc)
-== test_nvm: 11 / 11 dat (1.4 s)
+== test_nvm: 11 / 11 dat (1.5 s)

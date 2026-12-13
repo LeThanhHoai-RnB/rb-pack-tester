@@ -15,7 +15,7 @@ def main():
     # (1)
     kw = [dict(Lg=480e-6, Rg=0.04), dict(Lg=240e-6, Rg=0.02, h5=0.0), dict(Lg=480e-6, Rg=0.04), dict(Lg=100e-6, Rg=0.01)]
     A = [Plant(**k) for k in kw]; Bp = [PlantC(**k) for k in kw]
-    for p in A + Bp: p.start(0.0, 1100.0, th0=0.2)
+    for p in A + Bp: p.start(0.0, 880.0, th0=0.2)
     for k in range(400):
         args = [drive(k, m) + (20e3 * (m - 1), True, False) for m in range(4)]
         for m in range(4): A[m].half(*args[m][:3], args[m][3], k3=True, k5=False)
@@ -24,7 +24,7 @@ def main():
     print("(1) Lc = 0: lech lon nhat giua half4 va Plant.half tren %d mau x 4 mo-dun = %.3g" % (len(A[0].get_rec()), d)); ok &= d < 1e-3
     # (2)
     a = Plant(Lg=480e-6, Rg=0.04); b = PlantC(Lg=300e-6, Rg=0.03)
-    for p in (a, b): p.start(0.0, 1100.0, th0=0.2)
+    for p in (a, b): p.start(0.0, 880.0, th0=0.2)
     for k in range(400):
         ar = drive(k, 0) + (30e3, True, False)
         a.half(*ar[:3], ar[3], k3=True, k5=False); half4([b], [ar], 180e-6, 0.01)

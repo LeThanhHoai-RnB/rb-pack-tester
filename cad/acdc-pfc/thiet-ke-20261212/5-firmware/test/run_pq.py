@@ -7,7 +7,7 @@ import numpy as np
 from afe_host import Rig, metrics
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "ket-qua")
-V_SRC, R_SRC = 1100.0, 0.5
+V_SRC, R_SRC = 880.0, 0.5
 # (thoi diem [s] ke tu Ready, P [kW] duong = sac, Q [kvar] duong = phat ra luoi)
 STEPS = [(0.0, 0.0, 0.0), (0.1, 50.0, 0.0), (0.4, -50.0, 0.0), (0.8, -40.0, 30.0), (1.1, 0.0, -30.0), (1.4, 50.0, 30.0)]
 WIN = [(0.32, 0.40), (0.72, 0.80), (1.02, 1.10), (1.32, 1.40), (1.62, 1.70)]

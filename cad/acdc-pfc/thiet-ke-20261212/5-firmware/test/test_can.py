@@ -18,7 +18,7 @@ def main():
         S.check(st["State"] == ST["STANDBY"] and st["Addr"] == 1 and st["EpoOk"] == 1 and st["GridOk"] == 1 and st["PllLock"] == 1, "Status sai: %s" % st)
         S.check(abs(ac["Vll"] - 400.0) < 2.0 and abs(ac["Freq"] - 50.0) < 0.05, "MeasAC sai: %s" % ac)
         S.check(abs(vph["Va"] - 230.9) < 1.5, "Vph sai: %s" % vph)
-        S.check(info["PRated"] == 50.0 and info["VbusNom"] == 1100.0 and info["AddrEcho"] == 1, "Info sai: %s" % info)
+        S.check(info["PRated"] == 50.0 and info["VbusNom"] == 880.0 and info["AddrEcho"] == 1, "Info sai: %s" % info)
         S.check(abs(st["PAvail"] - 50.0) < 0.05, "PAvail %s" % st["PAvail"])
         return "Vll %.1f V, f %.2f Hz, Va %.1f V, PAvail %.1f kW" % (ac["Vll"], ac["Freq"], vph["Va"], st["PAvail"])
     def run_meas_dc():
@@ -27,18 +27,18 @@ def main():
         S.check(st["State"] == ST["RUN"] and st["Ready"] == 1 and st["PwmOn"] == 1, "Status khi chay: %s" % st)
         S.check(st["K1Cmd"] == 1 and st["K3Cmd"] == 1 and st["K4Cmd"] == 1 and st["K6Cmd"] == 0 and st["K2Cmd"] == 0 and st["K5Cmd"] == 0, "contactor: %s" % st)
         S.check(st["K1Aux"] == 1 and st["K3Aux"] == 1 and st["K4Aux"] == 1, "tiep diem phu: %s" % st)
-        S.check(abs(dc["Vbus"] - 1100.0) < 3.0 and abs(dc["Vout"] - 1100.0) < 3.0, "MeasDC: %s" % dc)
+        S.check(abs(dc["Vbus"] - 880.0) < 3.0 and abs(dc["Vout"] - 880.0) < 3.0, "MeasDC: %s" % dc)
         return "Vbus %.1f V, Vout %.1f V, Vnp %.1f V" % (dc["Vbus"], dc["Vout"], dc["Vnp"])
     def cmd_range():
         b = Bench(); b.boot(); b.cmd["VbusSet"] = 1300.0; b.step_ms(300)
         v = b.fw.get("can.vset"); w = int(b.fw.get("prot.warn"))
-        S.check(abs(v - 1120.0) < 0.01 and (w & 16), "VbusSet 1300 -> %.1f, warn 0x%X" % (v, w))
-        b.cmd["VbusSet"] = 1080.0; b.cmd["PLimRect"] = 30.0; b.cmd["Mode"] = 1; b.step_ms(300)
-        S.check(abs(b.fw.get("can.vset") - 1080.0) < 0.01 and abs(b.fw.get("can.p_lim_rect") - 30000.0) < 1 and int(b.fw.get("can.mode")) == 1, "lenh hop le khong duoc nhan")
+        S.check(abs(v - 895.0) < 0.01 and (w & 16), "VbusSet 1300 -> %.1f, warn 0x%X" % (v, w))
+        b.cmd["VbusSet"] = 870.0; b.cmd["PLimRect"] = 30.0; b.cmd["Mode"] = 1; b.step_ms(300)
+        S.check(abs(b.fw.get("can.vset") - 870.0) < 0.01 and abs(b.fw.get("can.p_lim_rect") - 30000.0) < 1 and int(b.fw.get("can.mode")) == 1, "lenh hop le khong duoc nhan")
         S.check(not (int(b.fw.get("prot.warn")) & 16), "canh bao CMD_RANGE khong tu xoa")
-        b.cmd["Mode"] = 3; b.cmd["VbusSet"] = 1100.0; b.step_ms(300)
-        S.check(abs(b.fw.get("can.vset") - 1080.0) < 0.01, "ban tin Mode = 3 (khong hop le) phai bi bo ca ban tin")
-        return "1300 V -> kep 1120 V + canh bao; Mode 3 -> bo ca ban tin"
+        b.cmd["Mode"] = 3; b.cmd["VbusSet"] = 880.0; b.step_ms(300)
+        S.check(abs(b.fw.get("can.vset") - 870.0) < 0.01, "ban tin Mode = 3 (khong hop le) phai bi bo ca ban tin")
+        return "1300 V -> kep 895 V + canh bao; Mode 3 -> bo ca ban tin"
     def wrong_id():
         b = Bench(addr=2); b.boot(); b.can_on = False
         c = dict(b.cmd); c["Run"] = 1; c["AliveCounter"] = 5

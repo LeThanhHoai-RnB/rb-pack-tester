@@ -104,6 +104,11 @@ BO_ 1537 RB_ACDC_ParRsp_M01: 8 RB_ACDC_M01
  SG_ ParId : 16|16@1+ (1,0) [0|65535] "" RB_STATION
  SG_ Value : 32|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
 
+BO_ 1793 RB_ACDC_Diag_M01: 8 RB_ACDC_M01
+ SG_ WarnBits32 : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ SlewLimit : 32|16@1+ (0.1,0) [0|6553.5] "MW/s" RB_STATION
+ SG_ FfLost : 48|1@1+ (1,0) [0|1] "" RB_STATION
+
 BO_ 1665 RB_ACDC_PQCmd_M01: 8 RB_STATION
  SG_ PSet : 0|16@1- (0.01,0) [-327.68|327.67] "kW" RB_ACDC_M01
  SG_ QSet : 16|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_ACDC_M01
@@ -205,6 +210,11 @@ BO_ 1538 RB_ACDC_ParRsp_M02: 8 RB_ACDC_M02
  SG_ Type : 12|4@1+ (1,0) [0|15] "" RB_STATION
  SG_ ParId : 16|16@1+ (1,0) [0|65535] "" RB_STATION
  SG_ Value : 32|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+
+BO_ 1794 RB_ACDC_Diag_M02: 8 RB_ACDC_M02
+ SG_ WarnBits32 : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ SlewLimit : 32|16@1+ (0.1,0) [0|6553.5] "MW/s" RB_STATION
+ SG_ FfLost : 48|1@1+ (1,0) [0|1] "" RB_STATION
 
 BO_ 1666 RB_ACDC_PQCmd_M02: 8 RB_STATION
  SG_ PSet : 0|16@1- (0.01,0) [-327.68|327.67] "kW" RB_ACDC_M02
@@ -308,6 +318,11 @@ BO_ 1539 RB_ACDC_ParRsp_M03: 8 RB_ACDC_M03
  SG_ ParId : 16|16@1+ (1,0) [0|65535] "" RB_STATION
  SG_ Value : 32|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
 
+BO_ 1795 RB_ACDC_Diag_M03: 8 RB_ACDC_M03
+ SG_ WarnBits32 : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ SlewLimit : 32|16@1+ (0.1,0) [0|6553.5] "MW/s" RB_STATION
+ SG_ FfLost : 48|1@1+ (1,0) [0|1] "" RB_STATION
+
 BO_ 1667 RB_ACDC_PQCmd_M03: 8 RB_STATION
  SG_ PSet : 0|16@1- (0.01,0) [-327.68|327.67] "kW" RB_ACDC_M03
  SG_ QSet : 16|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_ACDC_M03
@@ -410,6 +425,11 @@ BO_ 1540 RB_ACDC_ParRsp_M04: 8 RB_ACDC_M04
  SG_ ParId : 16|16@1+ (1,0) [0|65535] "" RB_STATION
  SG_ Value : 32|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
 
+BO_ 1796 RB_ACDC_Diag_M04: 8 RB_ACDC_M04
+ SG_ WarnBits32 : 0|32@1+ (1,0) [0|4.29497e+09] "" RB_STATION
+ SG_ SlewLimit : 32|16@1+ (0.1,0) [0|6553.5] "MW/s" RB_STATION
+ SG_ FfLost : 48|1@1+ (1,0) [0|1] "" RB_STATION
+
 BO_ 1668 RB_ACDC_PQCmd_M04: 8 RB_STATION
  SG_ PSet : 0|16@1- (0.01,0) [-327.68|327.67] "kW" RB_ACDC_M04
  SG_ QSet : 16|16@1- (0.01,0) [-327.68|327.67] "kvar" RB_ACDC_M04
@@ -418,7 +438,7 @@ CM_ SG_ 257 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
 CM_ SG_ 257 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
 CM_ SG_ 257 Mode "chieu cong suat cho phep";
 CM_ SG_ 257 AliveCounter "phai doi sau moi ban tin";
-CM_ SG_ 257 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 257 VbusSet "0 = mac dinh 880 V; kep trong 840..895 V";
 CM_ SG_ 257 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
 CM_ SG_ 257 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
 CM_ BO_ 257 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
@@ -456,6 +476,10 @@ CM_ SG_ 1537 Type "chi voi READ_IDX: 0 = float, 1 = uint32";
 CM_ SG_ 1537 ParId "voi INFO: so tham so trong bang";
 CM_ SG_ 1537 Value "gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu";
 CM_ BO_ 1537 "Tra loi kenh tham so. SAVE tra loi sau khi ghi flash xong.";
+CM_ SG_ 1793 WarnBits32 "bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST";
+CM_ SG_ 1793 SlewLimit "doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)";
+CM_ SG_ 1793 FfLost "1 = bu tai (Hall DC) khong hop le hoac bi tat";
+CM_ BO_ 1793 "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.";
 CM_ SG_ 1665 PSet "duong = luoi -> bus (sac), am = bus -> luoi (xa)";
 CM_ SG_ 1665 QSet "duong = phat ra luoi";
 CM_ BO_ 1665 "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.";
@@ -463,7 +487,7 @@ CM_ SG_ 258 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
 CM_ SG_ 258 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
 CM_ SG_ 258 Mode "chieu cong suat cho phep";
 CM_ SG_ 258 AliveCounter "phai doi sau moi ban tin";
-CM_ SG_ 258 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 258 VbusSet "0 = mac dinh 880 V; kep trong 840..895 V";
 CM_ SG_ 258 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
 CM_ SG_ 258 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
 CM_ BO_ 258 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
@@ -501,6 +525,10 @@ CM_ SG_ 1538 Type "chi voi READ_IDX: 0 = float, 1 = uint32";
 CM_ SG_ 1538 ParId "voi INFO: so tham so trong bang";
 CM_ SG_ 1538 Value "gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu";
 CM_ BO_ 1538 "Tra loi kenh tham so. SAVE tra loi sau khi ghi flash xong.";
+CM_ SG_ 1794 WarnBits32 "bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST";
+CM_ SG_ 1794 SlewLimit "doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)";
+CM_ SG_ 1794 FfLost "1 = bu tai (Hall DC) khong hop le hoac bi tat";
+CM_ BO_ 1794 "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.";
 CM_ SG_ 1666 PSet "duong = luoi -> bus (sac), am = bus -> luoi (xa)";
 CM_ SG_ 1666 QSet "duong = phat ra luoi";
 CM_ BO_ 1666 "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.";
@@ -508,7 +536,7 @@ CM_ SG_ 259 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
 CM_ SG_ 259 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
 CM_ SG_ 259 Mode "chieu cong suat cho phep";
 CM_ SG_ 259 AliveCounter "phai doi sau moi ban tin";
-CM_ SG_ 259 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 259 VbusSet "0 = mac dinh 880 V; kep trong 840..895 V";
 CM_ SG_ 259 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
 CM_ SG_ 259 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
 CM_ BO_ 259 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
@@ -546,6 +574,10 @@ CM_ SG_ 1539 Type "chi voi READ_IDX: 0 = float, 1 = uint32";
 CM_ SG_ 1539 ParId "voi INFO: so tham so trong bang";
 CM_ SG_ 1539 Value "gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu";
 CM_ BO_ 1539 "Tra loi kenh tham so. SAVE tra loi sau khi ghi flash xong.";
+CM_ SG_ 1795 WarnBits32 "bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST";
+CM_ SG_ 1795 SlewLimit "doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)";
+CM_ SG_ 1795 FfLost "1 = bu tai (Hall DC) khong hop le hoac bi tat";
+CM_ BO_ 1795 "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.";
 CM_ SG_ 1667 PSet "duong = luoi -> bus (sac), am = bus -> luoi (xa)";
 CM_ SG_ 1667 QSet "duong = phat ra luoi";
 CM_ BO_ 1667 "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.";
@@ -553,7 +585,7 @@ CM_ SG_ 260 Run "1 = chay (khoi dong / giu chay), 0 = dung co xa";
 CM_ SG_ 260 FaultReset "suon len 0->1 xoa loi; chi co tac dung khi Run = 0";
 CM_ SG_ 260 Mode "chieu cong suat cho phep";
 CM_ SG_ 260 AliveCounter "phai doi sau moi ban tin";
-CM_ SG_ 260 VbusSet "0 = mac dinh 1100 V; kep trong 1050..1120 V";
+CM_ SG_ 260 VbusSet "0 = mac dinh 880 V; kep trong 840..895 V";
 CM_ SG_ 260 PLimRect "gioi han chinh luu; 0xFFFF = dinh muc";
 CM_ SG_ 260 PLimRegen "gioi han tra luoi; 0xFFFF = dinh muc";
 CM_ BO_ 260 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.";
@@ -591,6 +623,10 @@ CM_ SG_ 1540 Type "chi voi READ_IDX: 0 = float, 1 = uint32";
 CM_ SG_ 1540 ParId "voi INFO: so tham so trong bang";
 CM_ SG_ 1540 Value "gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu";
 CM_ BO_ 1540 "Tra loi kenh tham so. SAVE tra loi sau khi ghi flash xong.";
+CM_ SG_ 1796 WarnBits32 "bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST";
+CM_ SG_ 1796 SlewLimit "doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c)";
+CM_ SG_ 1796 FfLost "1 = bu tai (Hall DC) khong hop le hoac bi tat";
+CM_ BO_ 1796 "Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.";
 CM_ SG_ 1668 PSet "duong = luoi -> bus (sac), am = bus -> luoi (xa)";
 CM_ SG_ 1668 QSet "duong = phat ra luoi";
 CM_ BO_ 1668 "Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.";
@@ -608,6 +644,7 @@ BA_ "GenMsgCycleTime" BO_ 1153 200;
 BA_ "GenMsgCycleTime" BO_ 1281 1000;
 BA_ "GenMsgCycleTime" BO_ 1409 0;
 BA_ "GenMsgCycleTime" BO_ 1537 0;
+BA_ "GenMsgCycleTime" BO_ 1793 100;
 BA_ "GenMsgCycleTime" BO_ 1665 100;
 BA_ "GenMsgCycleTime" BO_ 258 100;
 BA_ "GenMsgCycleTime" BO_ 386 50;
@@ -620,6 +657,7 @@ BA_ "GenMsgCycleTime" BO_ 1154 200;
 BA_ "GenMsgCycleTime" BO_ 1282 1000;
 BA_ "GenMsgCycleTime" BO_ 1410 0;
 BA_ "GenMsgCycleTime" BO_ 1538 0;
+BA_ "GenMsgCycleTime" BO_ 1794 100;
 BA_ "GenMsgCycleTime" BO_ 1666 100;
 BA_ "GenMsgCycleTime" BO_ 259 100;
 BA_ "GenMsgCycleTime" BO_ 387 50;
@@ -632,6 +670,7 @@ BA_ "GenMsgCycleTime" BO_ 1155 200;
 BA_ "GenMsgCycleTime" BO_ 1283 1000;
 BA_ "GenMsgCycleTime" BO_ 1411 0;
 BA_ "GenMsgCycleTime" BO_ 1539 0;
+BA_ "GenMsgCycleTime" BO_ 1795 100;
 BA_ "GenMsgCycleTime" BO_ 1667 100;
 BA_ "GenMsgCycleTime" BO_ 260 100;
 BA_ "GenMsgCycleTime" BO_ 388 50;
@@ -644,6 +683,7 @@ BA_ "GenMsgCycleTime" BO_ 1156 200;
 BA_ "GenMsgCycleTime" BO_ 1284 1000;
 BA_ "GenMsgCycleTime" BO_ 1412 0;
 BA_ "GenMsgCycleTime" BO_ 1540 0;
+BA_ "GenMsgCycleTime" BO_ 1796 100;
 BA_ "GenMsgCycleTime" BO_ 1668 100;
 
 VAL_ 257 Mode 2 "REGEN_ONLY" 1 "RECT_ONLY" 0 "BIDIR" ;

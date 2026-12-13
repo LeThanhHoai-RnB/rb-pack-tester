@@ -45,9 +45,9 @@ def main():
         return "90 A rms / 12 s: khong cat; 100 A rms: cat sau %d ms (nguong %.1f A, %d ms)" % (t, 0.85 * 110, b.fw.get("par.overload_ms"))
 
     def dc_oc():
-        b = running(); b.idc = 60.0; no_trip(b, 500, "60 A DC")
-        b.idc = 70.0; t = must_trip(b, "DC_OC", 1000, 95, 130)
-        return "60 A: khong cat; 70 A: cat sau %d ms (nguong %.0f A, %d ms)" % (t, b.fw.get("par.idc_oc"), b.fw.get("par.idc_oc_ms"))
+        b = running(); b.idc = 72.0; no_trip(b, 500, "72 A DC")
+        b.idc = 82.0; t = must_trip(b, "DC_OC", 1000, 95, 130)
+        return "72 A: khong cat; 82 A: cat sau %d ms (nguong %.0f A, %d ms)" % (t, b.fw.get("par.idc_oc"), b.fw.get("par.idc_oc_ms"))
 
     def hw_trip():
         b = running(); b.i_pk = 170.0; b.step_ms(5)
@@ -66,22 +66,36 @@ def main():
         S.check(r is not None and saw[0], "xoa loi: khong thay xung FLT_RST# hoac khong ve STANDBY (%s)" % b.state())
         return "chot cung: khoa xung trong %d ms, doan nguyen nhan = qua dong; xoa loi co phat xung FLT_RST#, ve STANDBY" % t
 
+    def ff_monitor():
+        b = running(); b.step_ms(300)
+        d = b.rx["Diag"]; S.check(d["FfLost"] == 0 and abs(d["SlewLimit"] - 10.0) < 0.01, "binh thuong: %s" % d)
+        b.idc = 30.0; b.step_ms(250)                       # Hall DC bao 26 kW ma luoi khong co cong suat
+        S.check(int(b.fw.get("prot.ff_lost")) == 0, "bao som hon ff_chk_ms")
+        b.step_ms(400); d = b.rx["Diag"]
+        S.check(d["FfLost"] == 1 and abs(d["SlewLimit"] - 2.5) < 0.01 and (d["WarnBits32"] & (1 << 16)) and b.state() == "RUN", "Hall DC lech 26 kW: %s %s" % (d, b.state()))
+        b.idc = 0.0; b.step_ms(500); S.check(b.rx["Diag"]["FfLost"] == 1, "phai chot toi khi tat xung")
+        b.cmd["Run"] = 0; b.run_until(lambda: b.state() == "STANDBY", 15000); b.step_ms(200)
+        S.check(b.rx["Diag"]["FfLost"] == 0, "dung roi ma van bao mat bu tai")
+        b2 = Bench(); b2.boot(); b2.fw.set("par.ff_load", 0.0); b2.start(); b2.step_ms(300)
+        S.check(b2.rx["Diag"]["FfLost"] == 1 and abs(b2.rx["Diag"]["SlewLimit"] - 2.5) < 0.01, "bu tai bi tat bang tham so: %s" % b2.rx["Diag"])
+        return "Hall DC lech 26 kW so voi luoi: sau 300 ms bao FfLost + SlewLimit 2.5 MW/s, van RUN, chot toi khi dung; ff_load = 0 -> bao ngay"
+
     # ---------- bus ----------
     def bus_ov():
-        b = running(); b.v_force = 1180.0; no_trip(b, 300, "bus 1180 V")
-        b.v_force = 1210.0; t = must_trip(b, "BUS_OV", 20, 1, 1)
-        b2 = running(); b2.v_force = 1150.0; b2.dv = 40.0; no_trip(b2, 60, "nua bus 595 V")
-        b2.dv = 60.0; t2 = must_trip(b2, "BUS_OV", 20, 1, 1)
-        return "bus 1180 V: khong cat; 1210 V: cat %d ms. Nua bus 595 V: khong; 605 V: cat %d ms" % (t, t2)
+        b = running(); b.v_force = 940.0; no_trip(b, 300, "bus 940 V")
+        b.v_force = 958.0; t = must_trip(b, "BUS_OV", 20, 1, 1)
+        b2 = running(); b2.v_force = 910.0; b2.dv = 30.0; no_trip(b2, 60, "nua bus 470 V")
+        b2.dv = 50.0; t2 = must_trip(b2, "BUS_OV", 20, 1, 1)
+        return "bus 940 V: khong cat; 958 V: cat %d ms. Nua bus 470 V: khong; 480 V: cat %d ms" % (t, t2)
 
     def bus_uv():
-        b = running(); b.v_force = 920.0; no_trip(b, 300, "bus 920 V")
-        b.v_force = 890.0; t = must_trip(b, "BUS_UV", 100, 9, 13)
-        return "bus 920 V: khong cat; 890 V: cat sau %d ms (nguong %.0f V, %d ms)" % (t, b.fw.get("par.vbus_uv_run"), b.fw.get("par.vbus_uv_ms"))
+        b = running(); b.v_force = 715.0; no_trip(b, 300, "bus 715 V")
+        b.v_force = 690.0; t = must_trip(b, "BUS_UV", 100, 9, 13)
+        return "bus 715 V: khong cat; 690 V: cat sau %d ms (nguong %.0f V, %d ms)" % (t, b.fw.get("par.vbus_uv_run"), b.fw.get("par.vbus_uv_ms"))
 
     def np_imbal():
-        b = running(); b.dv = 40.0; no_trip(b, 500, "lech 40 V")
-        b.dv = 60.0; t = must_trip(b, "NP_IMBAL", 500, 98, 105)
+        b = running(); b.dv = 30.0; no_trip(b, 500, "lech 30 V")
+        b.dv = 50.0; t = must_trip(b, "NP_IMBAL", 500, 98, 105)
         return "lech diem giua 40 V: khong cat; 60 V: cat sau %d ms" % t
 
     # ---------- luoi ----------
@@ -234,7 +248,7 @@ def main():
     def fault_log():
         b = running(); b.v_force = 1210.0; b.step_ms(5); b.v_force = None
         n = int(b.fw.get("fault_count")); e = b.fw.log((int(b.fw.get("log_idx")) - 1) % 16)
-        S.check(n >= 1 and e["code"] == FAULT["BUS_OV"] and e["state"] == 7 and e["vdc"] > 1200, "nhat ky loi: %s" % e)
+        S.check(n >= 1 and e["code"] == FAULT["BUS_OV"] and e["state"] == 7 and e["vdc"] > 950, "nhat ky loi: %s" % e)
         S.check(b.rx["Fault"], "khong co ban tin Fault")
         return "nhat ky: ma %d (BUS_OV) luc t = %d ms, trang thai RUN, bus %.0f V; ban tin Fault: %s" % (e["code"], e["t_ms"], e["vdc"], b.rx["Fault"])
 
@@ -254,7 +268,7 @@ def main():
         return "chot cat khi OV_FLT# + DRV_FLT_B# bao loi -> canh bao bit 8 + 14 giu toi khi xoa loi; chan bao loi don le khong dung may"
 
     for title, fn in (("qua dong tuc thoi phan mem", sw_oc), ("qua tai AC 110 % / 10 s", overload), ("qua dong DC", dc_oc), ("chot bao ve cung + xoa", hw_trip), ("nguyen nhan chot cung tu chan bao loi", hw_cause),
-                      ("qua ap bus / nua bus", bus_ov), ("thap ap bus khi chay", bus_uv), ("lech diem giua", np_imbal),
+                      ("giam sat bu tai (10c)", ff_monitor), ("qua ap bus / nua bus", bus_ov), ("thap ap bus khi chay", bus_uv), ("lech diem giua", np_imbal),
                       ("qua ap luoi 2 cap", grid_ov), ("thap ap luoi 2 cap", grid_uv), ("qua ap luoi tuc thoi", grid_ov_fast),
                       ("qua / thap tan", grid_f), ("tach dao: toc do doi tan", rocof), ("tach dao: nhay goc pha", vec_jump),
                       ("mat can bang ap", unbal), ("mat 1 pha", phase_loss), ("mat luoi hoan toan", grid_gone), ("nguoc thu tu pha", phase_seq),

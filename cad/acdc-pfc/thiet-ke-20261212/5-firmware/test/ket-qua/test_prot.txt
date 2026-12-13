@@ -1,28 +1,29 @@
   DAT        qua dong tuc thoi phan mem                     180 A dinh / 500 ms: khong cat; 187 A: cat trong 1 ms (nguong 185 A, 2 mau)
-  DAT        qua tai AC 110 % / 10 s                        90 A rms / 12 s: khong cat; 100 A rms: cat sau 10009 ms (nguong 93.5 A, 10000 ms)
-  DAT        qua dong DC                                    60 A: khong cat; 70 A: cat sau 100 ms (nguong 65 A, 100 ms)
+  DAT        qua tai AC 110 % / 10 s                        90 A rms / 12 s: khong cat; 100 A rms: cat sau 10012 ms (nguong 93.5 A, 10000 ms)
+  DAT        qua dong DC                                    72 A: khong cat; 82 A: cat sau 100 ms (nguong 77 A, 100 ms)
   DAT        chot bao ve cung + xoa                         chot cung: khoa xung trong 1 ms, doan nguyen nhan = qua dong; xoa loi co phat xung FLT_RST#, ve STANDBY
   DAT        nguyen nhan chot cung tu chan bao loi          chot cat khi OV_FLT# + DRV_FLT_B# bao loi -> canh bao bit 8 + 14 giu toi khi xoa loi; chan bao loi don le khong dung may
-  DAT        qua ap bus / nua bus                           bus 1180 V: khong cat; 1210 V: cat 1 ms. Nua bus 595 V: khong; 605 V: cat 1 ms
-  DAT        thap ap bus khi chay                           bus 920 V: khong cat; 890 V: cat sau 10 ms (nguong 900 V, 10 ms)
+  DAT        giam sat bu tai (10c)                          Hall DC lech 26 kW so voi luoi: sau 300 ms bao FfLost + SlewLimit 2.5 MW/s, van RUN, chot toi khi dung; ff_load = 0 -> bao ngay
+  DAT        qua ap bus / nua bus                           bus 940 V: khong cat; 958 V: cat 1 ms. Nua bus 470 V: khong; 480 V: cat 1 ms
+  DAT        thap ap bus khi chay                           bus 715 V: khong cat; 690 V: cat sau 10 ms (nguong 700 V, 10 ms)
   DAT        lech diem giua                                 lech diem giua 40 V: khong cat; 60 V: cat sau 100 ms
-  DAT        qua ap luoi 2 cap                              440 V / 2.5 s: khong cat; 458 V: cat 1009 ms (cap 1); 530 V: cat 129 ms (cap 2)
-  DAT        thap ap luoi 2 cap                             342 V / 2.5 s: khong cat; 325 V: cat 1009 ms (cap 1); 255 V: cat 129 ms (cap 2)
+  DAT        qua ap luoi 2 cap                              440 V / 2.5 s: khong cat; 458 V: cat 1012 ms (cap 1); 530 V: cat 132 ms (cap 2)
+  DAT        thap ap luoi 2 cap                             342 V / 2.5 s: khong cat; 325 V: cat 1012 ms (cap 1); 255 V: cat 132 ms (cap 2)
   DAT        qua ap luoi tuc thoi                           bien do 140 %: cat sau 2 ms (nguong 135 %, 2 ms)
-  DAT        qua / thap tan                                 51.7 / 48.3 Hz: khong cat; 52.4 Hz: cat 10 ms sau khi dung doc; 47.6 Hz: 10 ms (nguong +-2 Hz, 200 ms; doc 2 Hz/s khong kich ROCOF)
+  DAT        qua / thap tan                                 51.7 / 48.3 Hz: khong cat; 52.4 Hz: cat 10 ms sau khi dung doc; 47.6 Hz: 9 ms (nguong +-2 Hz, 200 ms; doc 2 Hz/s khong kich ROCOF)
   DAT        tach dao: toc do doi tan                       tan so doi 10 Hz/s: bao ISLAND sau 162 ms tu luc bat dau doi, f luc cat 51.59 Hz (nguong 5 Hz/s, 100 ms)
   DAT        tach dao: nhay goc pha                         nhay goc 10 do: khong cat; 40 do: cat sau 2 ms (nguong 20 do, 2 ms)
-  DAT        mat can bang ap                                (muc dat ap 30 %) lech 4.7 %: khong cat; 1 pha 160 V (do duoc 11.4 %): cat sau 1022 ms
-  DAT        mat 1 pha                                      mat pha C khi dang chay: cat sau 3 ms, ma bao = ISLAND (bao ve nhay goc tac dong truoc bo dem mat pha 60 ms); o STANDBY: nhan dung PHASE_LOSS, cam khoi dong
-  DAT        mat luoi hoan toan                             mat ca 3 pha: vao FAULT sau 89 ms; loi dau tien = PHASE_LOSS; tat ca: ['PHASE_LOSS']
+  DAT        mat can bang ap                                (muc dat ap 30 %) lech 4.7 %: khong cat; 1 pha 160 V (do duoc 11.4 %): cat sau 1025 ms
+  DAT        mat 1 pha                                      mat pha C khi dang chay: cat sau 6 ms, ma bao = ISLAND (bao ve nhay goc tac dong truoc bo dem mat pha 60 ms); o STANDBY: nhan dung PHASE_LOSS, cam khoi dong
+  DAT        mat luoi hoan toan                             mat ca 3 pha: vao FAULT sau 92 ms; loi dau tien = PHASE_LOSS; tat ca: ['PHASE_LOSS']
   DAT        nguoc thu tu pha                               nguoc thu tu pha: phat hien (grid_viol = 0x1B00), khong cho khoi dong, khong dong contactor nao
   DAT        qua nhiet + giam cong suat                     85 do C: giam con 75 % (gioi han id 88 A), khong cat; 95 do C: cat sau 2068 ms (gom bo loc 100 ms + 2000 ms)
   DAT        hong cam bien nhiet                            NTC ho mach: cat 1000 ms; ngan mach: 1000 ms; ADC 2048 -> 25.0 do C
   DAT        quat dung                                      quat dung khi dang chay: cat sau 5000 ms
-  DAT        mat lenh CAN / bo dem song                     mat lenh: cat sau 411 ms; van co ban tin nhung AliveCounter dung yen: cat sau 511 ms
+  DAT        mat lenh CAN / bo dem song                     mat lenh: cat sau 494 ms; van co ban tin nhung AliveCounter dung yen: cat sau 594 ms
   DAT        watchdog phan mem 2 chieu                      tac vu 1 ms treo: ngat tu khoa xung sau 321 mau (10.0 ms); ngat 32 kHz dung: tac vu cham bao sau 5 ms
   DAT        canh bao doc tai 10 MW/s                       tai len 50 kW voi doc 10 MW/s: khong canh bao; buoc 50 kW tuc thi: co canh bao LOAD_SLEW, khong cat
   DAT        tu kiem offset cam bien dong                   offset cam bien dong 40 A (124 buoc ADC): loi SELFTEST; 10 A: chap nhan, offset hoc duoc 2079.0 buoc (mong doi 2079.0)
-  DAT        che do + gioi han cong suat + kep lenh         mac dinh 117 / 117 A; PLim 25 / 10 kW -> 59 / 23 A; chi chinh luu -> tra luoi 0.0 A; chi tra luoi -> chinh luu 0.0 A; VbusSet 1300 V kep ve 1120 V + canh bao
-  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2791 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
-== test_prot: 27 / 27 dat (3.5 s)
+  DAT        che do + gioi han cong suat + kep lenh         mac dinh 117 / 117 A; PLim 25 / 10 kW -> 59 / 23 A; chi chinh luu -> tra luoi 0.0 A; chi tra luoi -> chinh luu 0.0 A; VbusSet 1300 V kep ve 895 V + canh bao
+  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2708 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
+== test_prot: 28 / 28 dat (4.0 s)

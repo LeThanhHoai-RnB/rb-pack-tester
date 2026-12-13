@@ -13,7 +13,7 @@ Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_TIMEOUT.
 | FaultReset | 1 | 1 | không | 1 | 0 |  | suon len 0->1 xoa loi; chi co tac dung khi Run = 0 |
 | Mode | 2 | 2 | không | 1 | 0 |  | chieu cong suat cho phep; 0=BIDIR, 1=RECT_ONLY, 2=REGEN_ONLY |
 | AliveCounter | 8 | 4 | không | 1 | 0 |  | phai doi sau moi ban tin |
-| VbusSet | 16 | 16 | không | 0.1 | 0 | V | 0 = mac dinh 1100 V; kep trong 1050..1120 V |
+| VbusSet | 16 | 16 | không | 0.1 | 0 | V | 0 = mac dinh 880 V; kep trong 840..895 V |
 | PLimRect | 32 | 16 | không | 0.1 | 0 | kW | gioi han chinh luu; 0xFFFF = dinh muc |
 | PLimRegen | 48 | 16 | không | 0.1 | 0 | kW | gioi han tra luoi; 0xFFFF = dinh muc |
 
@@ -156,6 +156,16 @@ Tra loi kenh tham so. SAVE tra loi sau khi ghi flash xong.
 | ParId | 16 | 16 | không | 1 | 0 |  | voi INFO: so tham so trong bang |
 | Value | 32 | 32 | không | 1 | 0 |  | gia tri hien hanh; voi INFO: bit0 ban luu hop le, bit1 RAM khac ban luu, bit2 dang mo khoa, bit3 ghi loi, bit8..15 so muc bi bo, bit16..31 so thu tu ban luu |
 
+## RB_ACDC_Diag — ID 0x700 + n — mô-đun → trạm, chu kỳ 100 ms
+
+Canh bao day du 32 bit + doc cong suat tai cho phep. Gui ngay khi bit 16..31 doi.
+
+| Tín hiệu | Bit đầu | Độ dài | Dấu | Hệ số | Offset | Đơn vị | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| WarnBits32 | 0 | 32 | không | 1 | 0 |  | bit 0..15 trung WarnBits cua ban tin Fault; bit 16 = FF_LOST |
+| SlewLimit | 32 | 16 | không | 0.1 | 0 | MW/s | doc cong suat tai tang DC/DC duoc phep: 10 binh thuong, 2.5 khi mat bu tai (yeu cau 10c) |
+| FfLost | 48 | 1 | không | 1 | 0 |  | 1 = bu tai (Hall DC) khong hop le hoac bi tat |
+
 ## RB_ACDC_PQCmd — ID 0x680 + n — trạm → mô-đun, chu kỳ 100 ms
 
 Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. Mat ban tin > pq_timeout_ms: P, Q ve 0.
@@ -170,7 +180,7 @@ Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. 
 | Mã | Tên | Ý nghĩa |
 |---|---|---|
 | 1 | EPO | Mat EPO_OK |
-| 2 | HW_TRIP | Chot cung cat (qua dong +-190 A / qua ap 620 V nua bus / DESAT / driver) |
+| 2 | HW_TRIP | Chot cung cat (qua dong +-190 A / qua ap 488 V nua bus / DESAT / driver) |
 | 3 | SW_OC | Qua dong tuc thoi phan mem |
 | 4 | AC_OVERLOAD | Qua tai dong hieu dung |
 | 5 | GRID_OV | Qua ap luoi |
@@ -221,6 +231,7 @@ Lenh cong suat. QSet co tac dung o ca hai ung dung; PSet chi khi app_mode = PQ. 
 | 13 | HW_TRIP_DRV_A |
 | 14 | HW_TRIP_DRV_B |
 | 15 | HW_TRIP_DRV_C |
+| 16 | FF_LOST |
 
 ## Bảng tham số chỉnh được qua RB_ACDC_ParReq
 
@@ -233,15 +244,15 @@ Quy trình ghi: UNLOCK → WRITE từng tham số → SAVE (ghi vào flash) → 
 | 0x0101 | vll_nom_lo | f | 342 | 480 | V | Ap day dinh muc thap (dung cho nguong thap ap) |
 | 0x0102 | f_nom | f | 50 | 60 | Hz | Tan so dinh muc |
 | 0x0103 | p_rated | f | 5000 | 50000 | W | Cong suat dinh muc cua mo-dun |
-| 0x0104 | vdc_ref_nom | f | 1050 | 1120 | V | Ap bus dat mac dinh |
-| 0x0105 | vdc_set_min | f | 1000 | 1100 | V | Can duoi cua lenh dat ap bus |
-| 0x0106 | vdc_set_max | f | 1100 | 1150 | V | Can tren cua lenh dat ap bus |
+| 0x0104 | vdc_ref_nom | f | 840 | 900 | V | Ap bus dat mac dinh |
+| 0x0105 | vdc_set_min | f | 800 | 880 | V | Can duoi cua lenh dat ap bus |
+| 0x0106 | vdc_set_max | f | 880 | 920 | V | Can tren cua lenh dat ap bus |
 | 0x0110 | app_mode | u | 0 | 1 |  | Ung dung: 0 = giu ap bus (bo sac / test pack), 1 = P/Q (PCS) |
 | 0x0111 | q_max | f | 0 | 50000 | var | Gioi han lenh cong suat phan khang |
 | 0x0112 | pq_ramp | f | 10000 | 5e+06 | W/s | Doc cua lenh P, Q |
 | 0x0113 | q_prio | u | 0 | 1 |  | 1 = uu tien Q khi cham gioi han dong |
-| 0x0114 | pq_vbus_lo | f | 950 | 1090 | V | P/Q: can duoi cua so ap bus |
-| 0x0115 | pq_vbus_hi | f | 1110 | 1180 | V | P/Q: can tren cua so ap bus |
+| 0x0114 | pq_vbus_lo | f | 760 | 870 | V | P/Q: can duoi cua so ap bus |
+| 0x0115 | pq_vbus_hi | f | 890 | 940 | V | P/Q: can tren cua so ap bus |
 | 0x0116 | pq_vbus_band | f | 5 | 60 | V | P/Q: be rong vung bop lenh P |
 | 0x0117 | pq_timeout_ms | u | 100 | 10000 | ms | Mat PQCmd qua thoi gian nay -> P, Q ve 0 |
 | 0x0200 | kp_i | f | 0.3 | 4 | V/A | Vong dong: he so ti le |
@@ -249,7 +260,7 @@ Quy trình ghi: UNLOCK → WRITE từng tham số → SAVE (ghi vào flash) → 
 | 0x0202 | kr6 | f | 0 | 2000 |  | Bo cong huong bac 6 |
 | 0x0203 | wv | f | 100 | 800 | rad/s | Bang thong vong ap bus |
 | 0x0204 | ff_load | f | 0 | 1 |  | He so bu tai |
-| 0x0205 | droop_v | f | 0 | 44 | V | Do sut ap bus o cong suat dinh muc (chia tai); 0 = tat |
+| 0x0205 | droop_v | f | 0 | 35 | V | Do sut ap bus o cong suat dinh muc (chia tai); 0 = tat |
 | 0x0206 | droop_tau | f | 0.0002 | 0.02 | s | Loc cong suat dung cho droop |
 | 0x0207 | ff_tau | f | 0 | 0.02 | s | Loc khau bu tai |
 | 0x0208 | i_max | f | 20 | 135 | A | Gioi han dong dinh |
