@@ -1,3 +1,4 @@
+import math
 """test_prot.py - test don vi tung bao ve phan mem (ma C that + tin hieu tong hop). Moi test in thoi gian cat do duoc."""
 import sys
 from afe_host import Bench, FAULT, DO_FLT_RST
@@ -49,7 +50,11 @@ def main():
         return "60 A: khong cat; 70 A: cat sau %d ms (nguong %.0f A, %d ms)" % (t, b.fw.get("par.idc_oc"), b.fw.get("par.idc_oc_ms"))
 
     def hw_trip():
-        b = running(); b.i_pk = 170.0; b.step_ms(5); b.hw_latch = True; b.fail["latch_stuck"] = True
+        b = running(); b.i_pk = 170.0; b.step_ms(5)
+        # dong 3 pha bien do 170 A: max |i| dao dong 147..170 A theo goc pha. Cho toi luc mot pha gan dinh roi moi cho chot cat
+        # (ngoai thuc te chot cat dung luc dong vuot 190 A); neu khong, ket qua test phu thuoc thoi diem bat dau.
+        b.run_until(lambda: abs(((math.degrees(b.ang) + 30.0) % 60.0) - 30.0) < 9.5, 10)
+        b.hw_latch = True; b.fail["latch_stuck"] = True
         t = must_trip(b, "HW_TRIP", 20, 1, 1)
         g = int(b.fw.get("prot.hw_guess"))
         S.check(g & W_G_OC, "khong suy doan duoc nguyen nhan qua dong (hw_guess=0x%X)" % g)

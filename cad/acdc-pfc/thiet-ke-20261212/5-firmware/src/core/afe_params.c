@@ -128,7 +128,7 @@ void afe_params_default(afe_params_t *p)
     p->ramp_timeout_ms = 2000u;     /* doc 2670 V/s: 566 -> 1100 V mat 0.2 s; x10 */
     p->dc_precharge_en = 1u;
     p->ss_dc_tol_v = 20.0f;         /* [DX] chenh ap khi dong K3 */
-    p->ss_dc_min_ms = 100u;
+    p->ss_dc_min_ms = 250u;         /* K3 dong sau K4 >= 270 ms: cuon ECP150B hut 50 W trong ~0.2 s, khong de 2 xung hut chong nhau (anh Hoai chot 13/12/2026) */
     p->ss_dc_timeout_ms = 5000u;    /* [02]: 95 % sau 1 s voi tu cua chinh no; tu bus chung chua biet -> x5 */
     p->k3_k5_overlap_ms = 100u;
     p->stop_p_w = 1000.0f;

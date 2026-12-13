@@ -1,5 +1,5 @@
-  DAT        khoi dong binh thuong INIT -> RUN              INIT 286 ms; tu lenh chay: K1 550, bat xung 781, nap DC 1051, K3 1179, RUN 1310 ms; bus 1100 V
-  DAT        dung co xa                                     dung mat 4454 ms, rieng xa bus 4320 ms (yeu cau <= 5000), bus cuoi 60 V
+  DAT        khoi dong binh thuong INIT -> RUN              INIT 286 ms; tu lenh chay: K1 550, bat xung 781, nap DC 1051, K3 1320, RUN 1451 ms; bus 1100 V
+  DAT        dung co xa                                     dung mat 4413 ms, rieng xa bus 4320 ms (yeu cau <= 5000), bus cuoi 60 V
   DAT        khoa khoi dong lai                             khoi dong lai bi giu toi khi du 10000 ms tu luc ngat luoi
   DAT        nap AC: K2 khong dong                          K2 khong dong: loi sau 252 ms tu lenh chay
   DAT        nap AC: qua thoi gian                          bus chi len 480 V (< 90 % dinh): loi sau 3052 ms
@@ -15,6 +15,6 @@
   DAT        EPO khi dang chay                              mat EPO khi RUN: tac vu 1 ms nha moi cuon day + bo yeu cau xung; xung tat trong 2 ngat ke tiep (62 us)
   DAT        luoi xau: cam khoi dong                        luoi 300 V: khong khoi dong, khong loi; luoi ve 400 V: tu khoi dong (lenh chay van giu)
   DAT        dia chi DIP = 0                                DIP = 0: loi ADDR, khong phat ban tin nao
-  DAT        bus DC chung co dien san                       bus DC chung da co 1095 V: nap DC 119 ms roi dong K3
+  DAT        bus DC chung co dien san                       bus DC chung da co 1095 V: nap DC 269 ms roi dong K3
   DAT        chot cung luc khoi dong                        chot ket: loi HW_TRIP sau 3001 ms; chot xoa duoc bang FLT_RST#: vao STANDBY sau 286 ms
-== test_seq: 19 / 19 dat (1.8 s)
+== test_seq: 19 / 19 dat (1.9 s)

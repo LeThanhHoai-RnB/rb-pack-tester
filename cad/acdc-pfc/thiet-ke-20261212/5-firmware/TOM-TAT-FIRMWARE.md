@@ -419,7 +419,7 @@ Số liệu do phiên thiết kế đọc từ datasheet TE; phiên firmware ch�
 
 | Yêu cầu của contactor | Firmware hiện tại | Kết luận |
 |---|---|---|
-| Không đóng K3 và K4 cùng lúc (mỗi cuộn hút 50 W trong ~0,2 s) | K4 đóng trước; K3 chỉ đóng sau ít nhất 120 ms và khi áp hai phía lệch < 20 V | Cách nhau 120 ms, ngắn hơn 0,2 s: **hai xung hút có thể chồng nhau ~80 ms**. Muốn tách hẳn thì nâng `ss_dc_min_ms` từ 100 lên 250 ms (đề xuất, chưa đổi) |
+| Không đóng K3 và K4 cùng lúc (mỗi cuộn hút 50 W trong ~0,2 s) | K4 đóng trước; K3 chỉ đóng sau ít nhất 270 ms và khi áp hai phía lệch < 20 V | Đạt. `ss_dc_min_ms` nâng từ 100 lên 250 ms (anh Hoài chốt 13/12/2026); khởi động chậm thêm 0,15 s |
 | Cấp điện cuộn dạng bậc, không PWM, giữ ≥ 0,2 s | Ngõ ra rơ-le là mức logic, không PWM | Đạt. Lệnh dừng đến trong 0,2 s đầu sẽ nhả cuộn sớm: chưa chặn |
 | Đóng ≤ 50 ms, nhả ≤ 20 ms | Lỗi lệch tiếp điểm phụ sau `aux_fb_ms`; khi dừng chờ thêm 20 ms sau khi tiếp điểm phụ nhả | Đạt: `aux_fb_ms` = 200 ms, gấp 4 lần thời gian đóng tối đa |
 | Cắt được 150 A ở 1 500 V (2 500 lần) | Dừng bình thường: hạ tải, khoá xung rồi mới mở (cắt gần 0 A). Lỗi: mở ngay dưới tải | Đạt; mỗi lần dừng do lỗi khi đang mang tải tiêu một lần trong 2 500 lần cắt |
