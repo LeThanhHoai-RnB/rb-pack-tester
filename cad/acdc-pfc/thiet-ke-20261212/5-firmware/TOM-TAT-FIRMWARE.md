@@ -748,3 +748,17 @@ Kết luận:
 - **Bộ ước lượng:** không báo nhầm ở bất kỳ tổ hợp tụ nào, vẫn phát hiện Hall kẹt / đọc 0 A trong 4–6 ms. Dung sai tụ ±20 % không làm hỏng nguồn đối chiếu thứ hai.
 - **Phát hiện ngoài bộ ước lượng:** nếu cả 4 mô-đun cùng thiếu 20 % tụ thì tải nhảy tức thì 400 kW (+200 → −200 kW, không qua dốc) với lõi chung làm cả 4 cắt quá áp ở 964 V dù mọi cảm biến đều tốt (tụ danh định: 937 V; biến áp riêng: 942 V, nửa bus 472 V, cách ngưỡng 3 V). Ở dốc 10 MW/s của yêu cầu 10c thì tụ −20 % không ảnh hưởng (899 V). Tức biên quá áp với tải nhảy tức thì phụ thuộc dung lượng tụ thật; giới hạn dốc của tầng DC/DC là điều kiện bắt buộc, không phải dự phòng.
 - Chưa thử: tụ lệch quá ±20 %, hai nửa bus lệch nhau (C1 ≠ C2), mất bù tải kết hợp tụ thiếu.
+
+### 18.15 Mất bù tải kết hợp tụ bus thiếu 20 % (13/12/2026, anh Hoài yêu cầu; mã firmware không đổi)
+
+Kịch bản `tu-*-mat-bu-tai-*` trong `run_parallel.py`: 4 mô-đun chung bus, `ff_load` = 0 (bù tải tắt hẳn bằng tham số — bộ ước lượng không thay thế trong trường hợp này), tụ thật theo `ckc`. Tải +200 → −200 → +50 kW theo dốc ghi trong bảng (tính cho mỗi mô-đun). Biến áp riêng / lõi chung 25 %.
+
+| Kịch bản | Tụ danh định | Tụ −20 % (cả 4) | Tụ lệch (±20 % xen kẽ) |
+|---|---|---|---|
+| Cả 4 mất bù tải, dốc 1 MW/s | chạy, 839–920 V | chạy, 839–920 / 838–920 V, nửa bus 461 V | chạy, 839–920 V |
+| Cả 4 mất bù tải, dốc 0,5 MW/s | — | chạy, 849–910 V, nửa bus 456 V | — |
+| Chỉ mô-đun 2 mất bù tải, dốc 1 MW/s | chạy, 857–924 V | chạy, 857–926 / 856–925 V, nửa bus 464 V | — |
+| Chỉ mô-đun 2 mất bù tải, dốc 10 MW/s | cả 4 BUS_OV, 964–966 V | cả 4 BUS_OV, 967 / 965 V | — |
+
+Kết luận: ở dốc 1 MW/s (mức `SlewLimit` firmware báo khi `FfLost`) thiếu 20 % tụ gần như không đổi kết quả — chênh nhiều nhất 2 V. Lý do: ở dốc chậm, độ lệch bus do sai số bám dốc của vòng áp (và droop) quyết định, không do năng lượng tụ. Tụ chỉ quyết định ở bước tải nhanh (mục 18.14). Mức 1 MW/s vẫn đủ khi tụ thiếu 20 %; dốc 10 MW/s khi mất bù tải vẫn cắt như trước, tụ không làm xấu thêm đáng kể.
+Chưa thử: tụ thiếu hơn 20 %, hai nửa bus lệch nhau, mất bù tải + tụ thiếu + lưới thấp.

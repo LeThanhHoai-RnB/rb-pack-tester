@@ -176,6 +176,12 @@ SCEN = {
     "tu-lech-doc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(1.2, 0.8, 1.2, 0.8), p_slew=40e6, hall=(2, "none", 9.0))),
     "tu-lech-freeze": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(1.2, 0.8, 1.2, 0.8), p_slew=40e6, hall=(2, "freeze", 0.15))),
     "tu-m20-zero": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=40e6, hall=(2, "zero", 0.15))),
+    # mat bu tai (ff_load = 0, khong co uoc luong thay the) ket hop tu bus thieu
+    "tu-m20-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=4e6, set={"par.ff_load": 0.0})),
+    "tu-m20-mat-bu-tai-doc-0.5": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=2e6, set={"par.ff_load": 0.0})),
+    "tu-lech-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(1.2, 0.8, 1.2, 0.8), p_slew=4e6, set={"par.ff_load": 0.0})),
+    "tu-m20-mot-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=4e6, set_one=(1, {"par.ff_load": 0.0}))),
+    "tu-m20-mot-mat-bu-tai-doc-10": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(ckc=(0.8, 0.8, 0.8, 0.8), p_slew=40e6, set_one=(1, {"par.ff_load": 0.0}))),
     "droop-2pct-mat-1": (17.6, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
     "droop-2pct-vao-nong": (17.6, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
 }
