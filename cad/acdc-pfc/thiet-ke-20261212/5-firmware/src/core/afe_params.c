@@ -134,6 +134,8 @@ void afe_params_default(afe_params_t *p)
     p->stop_p_w = 1000.0f;
     p->stop_wait_ms = 200u;         /* tang DC/DC ha 50 kW voi 10 MW/s mat 5 ms */
     p->discharge_v = 60.0f;         /* [00] #15 */
+    p->discharge_chk_ms = 500u;     /* [DX] 1 kOhm x 1500 uF = 1.5 s: sau 0.5 s ap phai con 72 %; 1 kOhm tren bus 1100 V = 1.2 kW -> toi da ~0.6 kJ moi lan thu */
+    p->discharge_chk_ratio = 0.85f; /* [DX] giua 0.72 (xa binh thuong) va 1.0 (bus bi nuoi) */
     p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 4.4 s; cho them 3 s roi bao loi */
     p->restart_lock_ms = 10000u;    /* [DX] cho dien tro nap 22 Ohm (112 J/lan) va dien tro xa 1 kOhm (907 J/lan) nguoi; phai tinh lai theo dien tro chon */
     p->flt_rst_ms = 10u;

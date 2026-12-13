@@ -12,7 +12,7 @@ def expect_fault(S, b, code, where=None):
     S.check(b.state() == "FAULT", "khong vao FAULT (dang %s)" % b.state())
     S.check(code in f, "mong doi %s, co %s" % (code, f))
     S.check(int(b.fw.get("first_fault")) == FAULT[code], "FirstFault = %d, mong doi %s" % (int(b.fw.get("first_fault")), code))
-    S.check(b.dout & 0x3F == 0 and not b.pwm, "o FAULT phai nha het cuon day va khoa xung (dout=0x%X)" % b.dout)
+    S.check((b.dout & 0x1F) == 0 and (not (b.dout & 0x20) or b.aux[3] or b.aux[4] or int(b.fw.get("seq.dis_hold"))) and not b.pwm, "o FAULT phai nha K1..K5 va khoa xung; K6 chi duoc giu khi K3/K4 chua mo (dout=0x%X)" % b.dout)
     if where: S.check(int(b.fw.get("seq.state_at_fault")) == where, "StateAtFault sai")
 
 def main():
@@ -104,6 +104,46 @@ def main():
         expect_fault(S, b, "KDC_FB")
         return "K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x%X)" % (b.dout & 0x3F)
 
+    def dump_ms(b, n):
+        """Chay n ms, dem so ms dien tro xa noi vao bus (K6 nha) khi bus > 900 V."""
+        k = 0
+        for _ in range(n):
+            b.step_ms(1)
+            if not (b.dout & 0x20) and b.v > 900.0: k += 1
+        return k
+
+    def fault_weld_shared_bus():
+        # mo-dun vao FAULT khi K3 dinh va bus DC chung van duoc mo-dun khac giu 1100 V
+        b = Bench(); b.boot(); b.start(); b.step_ms(300)
+        b.fail["k3_weld"] = True; b.v_force = 1100.0; b.epo_ok = False
+        k = dump_ms(b, 3000)
+        expect_fault(S, b, "EPO")
+        S.check(k == 0, "dien tro xa nam tren bus chung %d ms (K3 con bao dong)" % k)
+        S.check("KDC_FB" in b.fw.fault_names(), "khong bao dinh tiep diem: %s" % b.fw.fault_names())
+        b.fail["k3_weld"] = False; b.v_force = None; b.epo_ok = True; b.step_ms(300)     # K3 nha that: duoc xa
+        r = b.run_until(lambda: b.v < 60.0, 12000)
+        S.check(r is not None, "K3 da mo ma khong xa bus (con %.0f V)" % b.v)
+        return "FAULT khi K3 dinh + bus chung 1100 V: dien tro xa noi vao bus 0 ms, bao KDC_FB; K3 mo thi xa binh thuong"
+
+    def fault_fed_bus_no_aux():
+        # tiep diem chinh dinh nhung tiep diem phu van bao mo (khong phai loai guong): bus khong tut khi xa
+        b = Bench(); b.boot(); b.start(); b.step_ms(300)
+        b.v_force = 1100.0; b.epo_ok = False
+        k = dump_ms(b, 5000)
+        S.check(int(b.fw.get("seq.dis_hold")) == 1 and "DISCHARGE" in b.fw.fault_names(), "khong phat hien bus bi nuoi: %s" % b.fw.fault_names())
+        S.check(k <= 600, "dien tro xa nam tren bus dang bi nuoi %d ms (cho phep <= 600)" % k)
+        # xoa loi khi bus van bi nuoi: thu xa lai dung 1 cua so roi ngat tiep
+        b.epo_ok = True; b.cmd["Run"] = 0; b.step_ms(250); b.cmd["FaultReset"] = 1
+        k2 = dump_ms(b, 4000); b.cmd["FaultReset"] = 0
+        S.check(b.state() == "FAULT" and k2 <= 600, "sau khi xoa loi: %s, xa %d ms" % (b.state(), k2))
+        return "bus bi nuoi ma tiep diem phu bao mo: ngat dien tro xa sau %d ms + loi DISCHARGE; xoa loi thi thu lai %d ms roi ngat" % (k, k2)
+
+    def fault_normal_discharge():
+        b = Bench(); b.boot(); b.start(); b.step_ms(300); b.epo_ok = False
+        r = b.run_until(lambda: b.v < 60.0, 12000)
+        S.check(r is not None and int(b.fw.get("seq.dis_hold")) == 0 and "DISCHARGE" not in b.fw.fault_names(), "xa binh thuong bi chan: %.0f V, %s" % (b.v, b.fw.fault_names()))
+        return "FAULT binh thuong (K3/K4 mo duoc): bus xa xuong < 60 V sau %d ms, khong bao nham" % r
+
     def discharge_fail():
         b = Bench(); b.boot(); b.start(); b.fail["k6_stuck"] = True; b.cmd["Run"] = 0
         b.run_until(lambda: b.state() in ("FAULT", "STANDBY"), 20000)
@@ -131,7 +171,7 @@ def main():
 
     def epo_run():
         b = Bench(); b.boot(); b.start(); b.step_ms(100); b.epo_ok = False; b.step_ms(1)
-        S.check(b.dout & 0x3F == 0 and int(b.fw.get("pwm_req")) == 0, "sau 1 ms mat EPO: dout=0x%X pwm_req=%d" % (b.dout, int(b.fw.get("pwm_req"))))
+        S.check((b.dout & 0x1F) == 0 and (not (b.dout & 0x20) or b.aux[3] or b.aux[4] or int(b.fw.get("seq.dis_hold"))) and int(b.fw.get("pwm_req")) == 0, "sau 1 ms mat EPO: dout=0x%X pwm_req=%d" % (b.dout, int(b.fw.get("pwm_req"))))
         k, pwm, _ = b.fw.fast_synth(b.syn, 2, 0)
         S.check(not pwm, "ngat ke tiep chua khoa xung")
         expect_fault(S, b, "EPO", 7)
@@ -168,6 +208,7 @@ def main():
                       ("nap AC: K2 khong dong", ss_ac_dead), ("nap AC: qua thoi gian", ss_ac_timeout), ("K1 khong co tiep diem phu", k1_fb),
                       ("nang bus that bai", bus_ramp), ("nap DC: K5 khong dong", ss_dc), ("K4 khong co tiep diem phu", k4_fb),
                       ("K3 khong co tiep diem phu", k3_fb), ("K3 dinh tiep diem khi dung", k3_weld), ("xa bus that bai", discharge_fail),
+                      ("FAULT: K3 dinh tren bus chung -> khong xa", fault_weld_shared_bus), ("FAULT: bus bi nuoi, tiep diem phu bao mo", fault_fed_bus_no_aux), ("FAULT: xa binh thuong", fault_normal_discharge),
                       ("huy khoi dong giua chung", abort_precharge), ("quy tac xoa loi", reset_rules), ("EPO khi dang chay", epo_run),
                       ("luoi xau: cam khoi dong", grid_inhibit), ("dia chi DIP = 0", addr0), ("bus DC chung co dien san", live_bus),
                       ("chot cung luc khoi dong", hw_latch_boot)):

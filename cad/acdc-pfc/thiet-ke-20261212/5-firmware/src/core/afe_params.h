@@ -113,6 +113,8 @@ typedef struct {
     uint32_t stop_wait_ms;
     float discharge_v;
     uint32_t discharge_timeout_ms;
+    uint32_t discharge_chk_ms;  /* cua so kiem "bus co dang tut khong" khi dang xa */
+    float discharge_chk_ratio;  /* het cua so ma ap con > ty le nay x ap dau cua so -> bus dang bi nuoi, ngat dien tro xa */
     uint32_t restart_lock_ms;
     uint32_t flt_rst_ms;
 } afe_params_t;

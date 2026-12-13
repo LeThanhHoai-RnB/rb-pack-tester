@@ -10,6 +10,7 @@
  *   K3 contactor DC+             K4 contactor DC-
  *   K5 ro-le nap mem DC (220 Ohm song song K3)
  *   K6 ro-le xa THUONG DONG (1 kOhm): cuon KHONG co dien = dang xa. Mat nguon dieu khien hay EPO -> tu xa.
+ *      Khi khong chay, lenh K6 do idle_k6() quyet dinh (khong xa len mot bus dang bi nuoi).
  *  Moi cuon day lay +24V_SAFE qua vong EPO: EPO ho thi phan cung tu nha het, khong phu thuoc phan mem. */
 #include "afe_app.h"
 
@@ -28,6 +29,7 @@ void afe_seq_init(afe_app_t *a)
     s->t_restart = a->par.restart_lock_ms;       /* lan dau khong phai cho */
     s->join_live = 0u;
     s->state_at_fault = AFE_ST_INIT;
+    s->dis_ms = 0u; s->dis_v0 = 0.0f; s->dis_hold = 0u;
     a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; a->hw_trip_en = 0u;
 }
 
@@ -44,6 +46,32 @@ static float join_vref(const afe_app_t *a)
     (void)win; (void)d;
     if (a->seq.join_live) return afe_clampf(a->m.vout, a->can.vset - win, a->can.vset + win);
     return a->can.vset;
+}
+
+/* Lenh ro-le xa K6 khi KHONG chay (INIT, STANDBY, DISCHARGE, FAULT). Tra AFE_DO_K6 = hut = KHONG xa; 0 = nha = xa.
+ * Dien tro xa 1 kOhm chi chiu xung (xa tu cua chinh mo-dun, ~0.9 kJ). No KHONG duoc nam tren mot bus dang co nguon nuoi:
+ * bus DC chung do mo-dun khac giu (K3/K4 dinh) hay luoi qua diode (K1 dinh) -> 1.2 kW lien tuc. Hai lop chan:
+ *  1) tiep diem phu K3 hoac K4 con bao dong -> khong xa (02-thong-so-va-tinh-toan.md: chi xa khi K3 va K4 bao mo);
+ *  2) dang xa ma ap bus khong tut (het cua so discharge_chk_ms ap con > discharge_chk_ratio x ap dau cua so) -> ngat xa,
+ *     bao AFE_F_DISCHARGE, giu toi khi xoa loi. Lop nay khong dua vao tiep diem phu (tiep diem phu co the khong phai loai guong).
+ * Gioi han: mat nguon dieu khien / EPO thi K6 thuong dong tu nha, phan mem khong chan duoc - viec cua phan cung.
+ * Neu K6 doi thanh loai thuong mo thi chi can dao muc o ham nay va o lop HAL. */
+static uint32_t idle_k6(afe_app_t *a, const afe_slow_in_t *in, float vdc)
+{
+    const afe_params_t *p = &a->par;
+    afe_seq_t *s = &a->seq;
+    if (in->din & (AFE_DI_K3_AUX | AFE_DI_K4_AUX)) { s->dis_ms = 0u; return AFE_DO_K6; }
+    if (s->dis_hold) return AFE_DO_K6;
+    if (vdc < p->discharge_v) { s->dis_ms = 0u; return 0u; }
+    if (s->dis_ms == 0u) s->dis_v0 = vdc;
+    if (++s->dis_ms >= p->discharge_chk_ms) {
+        s->dis_ms = 0u;
+        if (vdc > p->discharge_chk_ratio * s->dis_v0) {
+            s->dis_hold = 1u; a->fault_slow |= AFE_FBIT(AFE_F_DISCHARGE);
+            return AFE_DO_K6;
+        }
+    }
+    return 0u;
 }
 
 void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
@@ -70,9 +98,9 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
     case AFE_ST_INIT:
         /* buoc 0: xung xoa chot cung + driver; buoc 1: chuan offset dong; buoc 2: kiem dieu kien */
         a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; a->hw_trip_en = 0u; s->ready = 0u;
-        s->dout = 0u;
+        s->dout = idle_k6(a, in, vdc);
         if (s->phase == 0u) {
-            s->dout = AFE_DO_FLT_RST | AFE_DO_DRV_RST;
+            s->dout |= AFE_DO_FLT_RST | AFE_DO_DRV_RST;
             if (s->t_phase >= p->flt_rst_ms) { s->phase = 1u; s->t_phase = 0u; afe_meas_cal_start(&a->scale, 8192u); }
         } else if (s->phase == 1u) {
             if (a->scale.cal_done) {
@@ -92,7 +120,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
 
     case AFE_ST_STANDBY:
         a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; s->ready = 0u;
-        s->dout = 0u;                                   /* K6 nha -> dien tro xa noi vao bus */
+        s->dout = idle_k6(a, in, vdc);                  /* binh thuong K6 nha -> dien tro xa noi vao bus */
         a->prot.warn &= ~(AFE_W_START_INHIBIT | AFE_W_RESTART_WAIT);
         if (run) {
             if (s->t_restart < p->restart_lock_ms) a->prot.warn |= AFE_W_RESTART_WAIT;
@@ -194,7 +222,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
 
     case AFE_ST_DISCHARGE:
         a->pwm_req = 0u; a->grid_prot_on = 0u;
-        s->dout = 0u;                                   /* nha K6 -> xa qua 1 kOhm */
+        s->dout = idle_k6(a, in, vdc);                  /* nha K6 -> xa qua 1 kOhm */
         if (vdc < p->discharge_v) go(a, AFE_ST_STANDBY);
         else if (s->t_state > p->discharge_timeout_ms) set_fault(a, AFE_F_DISCHARGE);
         break;
@@ -202,14 +230,14 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
     case AFE_ST_FAULT:
     default:
         a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; s->ready = 0u;
-        s->dout = 0u;                                   /* nha het: K1..K5 mo, K6 nha -> xa bus */
+        s->dout = idle_k6(a, in, vdc);                  /* K1..K5 mo; K6 nha -> xa bus, TRU KHI K3/K4 chua mo hoac bus dang bi nuoi */
         led = AFE_DO_LED_FLT;
         /* chi xoa loi khi da bo lenh chay (khong tu khoi dong lai) va co suon len cua bit FaultReset */
         if (a->can.clear_req && !run && s->t_state >= 100u) {
             a->fault_slow = 0u;
             a->clear_fast_req = 1u;              /* ngat se xoa fault_fast, hw_guess, dinh dong */
             a->hw_trip_en = 0u;                  /* chot cung con giu toi khi INIT phat xung FLT_RST#: tam bo qua, neu khong ngat se bao lai ngay */
-            a->first_fault = 0u; a->faults_logged = 0u; a->prot.hw_cause = 0u;
+            a->first_fault = 0u; a->faults_logged = 0u; a->prot.hw_cause = 0u; s->dis_hold = 0u; s->dis_ms = 0u;
             go(a, AFE_ST_INIT);
         }
         break;

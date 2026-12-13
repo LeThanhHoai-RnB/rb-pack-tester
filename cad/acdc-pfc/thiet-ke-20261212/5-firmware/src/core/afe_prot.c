@@ -59,7 +59,8 @@ void afe_prot_fast(afe_app_t *a)
     s->i_abs_max = imax;
     if (imax > s->i_pk_hold) s->i_pk_hold = imax;
 
-    /* chot cung: luon uu tien; kem suy doan nguyen nhan vi cac duong OC_FLT#/OV_FLT#/DRV_FLT# khong ve MCU */
+    /* chot cung: luon uu tien; kem suy doan nguyen nhan tu so do. Cac duong OC_FLT#/OV_FLT#/DRV_FLT# da ve MCU (PD2..PD7)
+     * va duoc doc o tac vu 1 ms (hw_cause); suy doan nay la du phong khi xung bao loi ngan hon 1 ms. */
     if (a->hw_trip_en && a->hw_trip_now) {
         f |= AFE_FBIT(AFE_F_HW_TRIP);
         if (!(a->fault_fast & AFE_FBIT(AFE_F_HW_TRIP))) {

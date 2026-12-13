@@ -26,7 +26,7 @@ def main():
         if first: S.check(int(b.fw.get("first_fault")) == FAULT[code], "loi dau tien = %s, mong doi %s" % (gen_dbc.FAULTS.get(int(b.fw.get("first_fault"))), code))
         if lo is not None: S.check(lo <= t <= hi, "%s cat sau %d ms, ngoai khoang %d..%d" % (code, t, lo, hi))
         b.step_ms(2)
-        S.check(b.state() == "FAULT" and not b.pwm and b.dout & 0x3F == 0, "sau loi: %s pwm=%d dout=0x%X" % (b.state(), b.pwm, b.dout))
+        S.check(b.state() == "FAULT" and not b.pwm and (b.dout & 0x1F) == 0 and (not (b.dout & 0x20) or b.aux[3] or b.aux[4] or int(b.fw.get("seq.dis_hold"))), "sau loi: %s pwm=%d dout=0x%X" % (b.state(), b.pwm, b.dout))
         return t
 
     def no_trip(b, ms, what):

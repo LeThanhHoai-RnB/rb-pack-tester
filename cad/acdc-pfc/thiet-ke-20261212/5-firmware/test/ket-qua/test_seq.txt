@@ -8,8 +8,11 @@
   DAT        nap DC: K5 khong dong                          K5 khong dong: loi sau 5002 ms
   DAT        K4 khong co tiep diem phu                      K4 khong bao dong: loi sau 201 ms
   DAT        K3 khong co tiep diem phu                      K3 khong bao dong: loi sau 201 ms
-  DAT        K3 dinh tiep diem khi dung                     K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x0)
-  DAT        xa bus that bai                                ro-le xa khong nha: bus con 1042 V sau 8000 ms -> loi
+  DAT        K3 dinh tiep diem khi dung                     K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x20)
+  DAT        xa bus that bai                                ro-le xa khong nha: bus con 1096 V sau 8000 ms -> loi
+  DAT        FAULT: K3 dinh tren bus chung -> khong xa      FAULT khi K3 dinh + bus chung 1100 V: dien tro xa noi vao bus 0 ms, bao KDC_FB; K3 mo thi xa binh thuong
+  DAT        FAULT: bus bi nuoi, tiep diem phu bao mo       bus bi nuoi ma tiep diem phu bao mo: ngat dien tro xa sau 499 ms + loi DISCHARGE; xoa loi thi thu lai 499 ms roi ngat
+  DAT        FAULT: xa binh thuong                          FAULT binh thuong (K3/K4 mo duoc): bus xa xuong < 60 V sau 4350 ms, khong bao nham
   DAT        huy khoi dong giua chung                       bo lenh chay giua luc nap AC: ve STANDBY sau 3162 ms, khong loi
   DAT        quy tac xoa loi                                Run = 1: khong xoa; Run = 0 + suon len FaultReset: ve STANDBY, khong tu chay lai
   DAT        EPO khi dang chay                              mat EPO khi RUN: tac vu 1 ms nha moi cuon day + bo yeu cau xung; xung tat trong 2 ngat ke tiep (62 us)
@@ -17,4 +20,4 @@
   DAT        dia chi DIP = 0                                DIP = 0: loi ADDR, khong phat ban tin nao
   DAT        bus DC chung co dien san                       bus DC chung da co 1095 V: nap DC 269 ms roi dong K3
   DAT        chot cung luc khoi dong                        chot ket: loi HW_TRIP sau 3001 ms; chot xoa duoc bang FLT_RST#: vao STANDBY sau 286 ms
-== test_seq: 19 / 19 dat (1.9 s)
+== test_seq: 22 / 22 dat (2.3 s)

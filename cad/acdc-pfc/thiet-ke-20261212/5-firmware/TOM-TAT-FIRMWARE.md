@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **75 / 75 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **78 / 78 đạt**: PWM 4, CAN 6, trình tự 22, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -55,7 +55,7 @@ Mỗi kịch bản chạy trọn: INIT → nạp mềm AC → đóng K1 → nân
 
 | Kịch bản | Chế độ | Dòng lưới [A] | THD [%] | PF | Dòng L1 đỉnh [A] |
 |---|---|---|---|---|---|
-| chính (400 V, Lg 50 µH) | chỉnh lưu 50 kW | 72,7 / 72,6 | 0,67 / 0,64 | 0,9997 / 0,9998 | 105 / 105 |
+| chính (400 V, Lg 50 µH = điện cảm phía lưới, không phải cuộn L2 của bộ lọc) | chỉnh lưu 50 kW | 72,7 / 72,6 | 0,67 / 0,64 | 0,9997 / 0,9998 | 105 / 105 |
 | | trả lưới 50 kW | 71,7 / 71,7 | 0,68 / 0,71 | 0,9998 / 0,9998 | 104 / 104 |
 | | chỉnh lưu 12,5 kW | 18,2 / 18,2 | 3,31 / 3,43 | 0,9959 / 0,9961 | 28 / 28 |
 | biến áp uk 6 % | chỉnh lưu 50 kW | 73,5 / 73,5 | 0,48 / 0,46 | 0,9997 / 0,9997 | 106 / 107 |
@@ -231,7 +231,7 @@ Dùng `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe`, đứng trong `5-firm
 python build_host.py            biên dịch core → build/afe_host.dll
 python test_pwm_map.py          4 test ánh xạ PWM
 python test_can.py              6 test CAN + DBC
-python test_seq.py              19 test trình tự
+python test_seq.py              22 test trình tự
 python test_prot.py             27 test bảo vệ
 python test_nvm.py              11 test lưu tham số + hiệu chuẩn
 python test_pq.py               8 test lệnh P/Q (không có mạch lực)
@@ -427,3 +427,39 @@ Số liệu do phiên thiết kế đọc từ datasheet TE; phiên firmware ch�
 
 Nếu K5 (nạp) cũng đổi sang ECP150B thì hiện K4 và K5 được đóng **cùng một mili-giây** ở bước nạp mềm DC, phải tách ra. Nếu K6 (xả) thành loại thường mở thì logic xả phải đảo và mất tính "mất điện là tự xả". Hai mục này chờ anh Hoài quyết, chưa sửa.
 
+## 15. Rơ-le xả K6 không được nối điện trở xả vào bus đang có nguồn nuôi (sửa 13/12/2026)
+
+**Lỗi (bản review độc lập R32a phát hiện, phiên firmware đã kiểm lại và thấy đúng):** ở trạng thái FAULT firmware nhả K6 ngay, tức nối điện trở xả 1 kΩ vào bus mà không chờ K3/K4 báo mở. Nếu K3/K4 dính trong khi các mô-đun khác còn giữ bus DC chung 1 100 V, điện trở chịu khoảng 1,2 kW liên tục, trong khi nó chỉ được chọn để chịu xung xả tụ (~0,9 kJ). INIT, STANDBY và DISCHARGE cũng có cùng lỗi.
+
+**Sửa (`afe_seq.c`, hàm `idle_k6`, dùng chung cho INIT, STANDBY, DISCHARGE, FAULT):**
+
+1. Tiếp điểm phụ K3 hoặc K4 còn báo đóng → giữ K6 hút (không xả). Lỗi dính tiếp điểm `KDC_FB` vẫn do phần bảo vệ báo như cũ.
+2. Đang xả mà áp bus không tụt (hết cửa sổ 0,5 s áp còn trên 85 % áp đầu cửa sổ) → ngắt xả, báo lỗi `DISCHARGE`, giữ tới khi xoá lỗi. Lớp này không dựa vào tiếp điểm phụ, nên vẫn có tác dụng khi tiếp điểm phụ không phải loại gương, hoặc khi K1 dính và lưới nuôi bus qua diode.
+
+K1…K5 vẫn nhả ngay khi có lỗi như trước; chỉ lệnh K6 thay đổi. Lệnh K6 nay nằm ở một hàm, nên nếu K6 đổi thành loại thường mở thì chỉ phải đảo mức ở hàm này và ở lớp HAL.
+
+**Mô phỏng mạch xả** (`test/spice/xa_bus.cir`, chạy bằng ngspice đi kèm KiCad; netlist không dùng lệnh riêng của ngspice nên mở được bằng LTspice, nhưng **chưa chạy bằng LTspice** vì máy chưa cài):
+
+| Tình huống | Kết quả |
+|---|---|
+| Xả bình thường, tụ 1 500 µF từ 1 100 V | Sau 0,5 s còn 788 V (72 %); xuống 60 V sau 4,37 s; điện trở nhận 907 J |
+| Firmware cũ, K3/K4 dính trên bus chung | 1 210 W liên tục; 12,1 kJ trong 10 s |
+| Firmware mới, tiếp điểm chính dính nhưng tiếp điểm phụ báo mở | Xả thử 0,5 s rồi ngắt; điện trở nhận 605 J |
+
+Ngưỡng 85 % nằm giữa 72 % (xả bình thường) và 100 % (bus bị nuôi).
+
+**Test mới** (`test/test_seq.py`): FAULT khi K3 dính trên bus chung → điện trở xả nối vào bus 0 ms; bus bị nuôi mà tiếp điểm phụ báo mở → ngắt sau 499 ms, lỗi `DISCHARGE`, xoá lỗi thì thử lại đúng một cửa sổ; FAULT bình thường → xả xuống dưới 60 V sau 4,35 s, không báo nhầm. Các test cũ kiểm "nhả hết cuộn dây khi lỗi" được sửa thành: K1…K5 nhả ngay, K6 chỉ được giữ khi K3/K4 chưa mở.
+
+**Giới hạn còn lại:**
+
+- Mất nguồn điều khiển hoặc hở vòng EPO thì K6 thường đóng tự nối điện trở xả dù K3/K4 dính; phần mềm không chặn được, phiên thiết kế đã được báo.
+- Mỗi lần xoá lỗi khi bus còn bị nuôi tốn thêm một lần xả thử ~0,6 kJ. Cần phiên thiết kế xác nhận điện trở xả chịu được, và chịu được mấy lần liên tiếp.
+- Khi đã ngắt xả vì bus bị nuôi, tụ bus của mô-đun vẫn mang điện: trạng thái này phải được báo rõ cho người vận hành (hiện chỉ có mã lỗi `DISCHARGE` / `KDC_FB`).
+- Ngưỡng 0,5 s / 85 % tính theo 1 kΩ × 1 500 µF; đổi điện trở xả hay tụ bus thì phải tính lại (`discharge_chk_ms`, `discharge_chk_ratio`).
+
+## 16. Thay đổi phần cứng đã được báo, firmware CHƯA làm
+
+- Giám sát nguồn: MON_24V = PA2, MON_15V = PA3 (phiên thiết kế báo 13/12/2026). Chưa đọc; số kênh ADC của PA3 phải tự kiểm trong datasheet trước khi viết.
+- Hướng đóng cắt mới (rơ-le hàn bo, chỉ đóng / mở khi dòng đã về 0, sự cố do cầu chì cắt): trình tự dừng do lỗi hiện mở K1/K3/K4 ngay dưới tải; phải đổi thành khoá xung → chờ dòng dưới ngưỡng (có thời gian chờ tối đa) → mở. Chờ mã rơ-le và kiểu cuộn dây. Khi đó mục 14 (đối chiếu ECP150B) và trễ `ss_dc_min_ms` 250 ms phải xem lại.
+- Quạt Sanyo Denki 9GV1224P1J01 (PWM 25 kHz, 2 xung/vòng) khớp giá trị firmware đang dùng; phần đo tốc độ quạt (PB5) vẫn chưa viết.
+- Sau khi nâng `ss_dc_min_ms` lên 250 ms đã chạy lại toàn bộ 40 kịch bản dài: không kịch bản nào có lỗi mới; số liệu chỉ lệch ở chữ số cuối (THD lệch tới ~0,15 điểm %, dòng đỉnh lệch 1 A) do thời điểm bắt đầu dời 150 ms; tách đảo 116 / 133 / 16 ms.

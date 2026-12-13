@@ -92,6 +92,9 @@ typedef struct {
     uint32_t t_restart;         /* ms tu lan nap/xa gan nhat */
     uint32_t join_live;         /* 1 = luc het BUS_RAMP bus DC chung da co dien (vao bus dang chay) */
     uint32_t state_at_fault;
+    uint32_t dis_ms;            /* ms trong cua so kiem xa hien tai */
+    float    dis_v0;            /* ap bus dau cua so */
+    uint32_t dis_hold;          /* 1 = da ngat dien tro xa vi bus dang bi nuoi (giu toi khi xoa loi) */
 } afe_seq_t;
 
 /* ---- CAN ---- */
