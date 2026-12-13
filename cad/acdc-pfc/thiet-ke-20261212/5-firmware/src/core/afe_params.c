@@ -63,7 +63,7 @@ void afe_params_default(afe_params_t *p)
     p->p_slew_nom = 10.0e6f;        /* [00] #10b */
     p->p_slew_ff_lost = 1.0e6f;     /* [00] #10c: anh Hoai duyet 1 MW/s 13/12/2026 (2.5 MW/s van cat qua ap khi co droop) */
     p->ff_chk_w = 10000.0f;         /* [DX] 20 % dinh muc; ton hao ~2 % */
-    p->ff_chk_ms = 300u;            /* [DX] */
+    p->ff_chk_ms = 50u;             /* anh Hoai quyet 13/12/2026 (truoc: 300 ms, qua cham: Hall DC doc 0 lam ca 4 mo-dun cat qua ap) */
 
     /* bao ve nhanh */
     p->oc_sw = 185.0f;              /* [DX] ngay duoi nguong cung +-190 A [02]; tren dinh qua do xau nhat 182 A [03] -> khong cat nham, chi du phong khi bo so sanh hong */

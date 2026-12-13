@@ -1,17 +1,17 @@
 === chinh ===
 ### Kich ban `chinh`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 34 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 20 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 72.6 / 72.6 | 0.46 / 0.64 | 0.9997 / 0.9998 | 104 | 880.0 | 0.4 | 6.6 | 0.0 |
-| tra luoi 50 kW | 71.8 / 71.7 | 0.60 / 0.71 | 0.9998 / 0.9998 | 103 | 880.0 | 0.5 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 3.03 / 3.43 | 0.9962 / 0.9961 | 28 | 880.0 | 0.3 | 1.7 | -0.0 |
+| chinh luu 50 kW | 72.6 / 72.6 | 0.49 / 0.64 | 0.9997 / 0.9998 | 104 | 880.0 | 0.4 | 6.6 | -0.0 |
+| tra luoi 50 kW | 71.8 / 71.7 | 0.55 / 0.71 | 0.9998 / 0.9998 | 103 | 880.0 | 0.5 | 7.4 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 2.98 / 3.43 | 0.9963 / 0.9961 | 28 | 880.0 | 0.3 | 1.7 | -0.0 |
 
 Qua do tu luc co tai: Vdc 869 .. 902 V (bang tham chieu bus 1100 V doi xuong 880 V: 871 .. 892), dong L1 dinh 127 A (tham chieu 137); nua bus lon nhat 452 V; lech diem giua lon nhat 7 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.0 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 0.9 do (nguong 20 do giu 2 ms), f do duoc 49.94 .. 50.10 Hz, |iq| chong dao lon nhat 1.4 A.
@@ -20,93 +20,93 @@ Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 === bien-ap-6 ===
 ### Kich ban `bien-ap-6`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 30 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 18 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.5 / 73.5 | 0.36 / 0.46 | 0.9998 / 0.9997 | 106 | 880.0 | 0.5 | 6.7 | 0.0 |
-| tra luoi 50 kW | 71.0 / 71.0 | 0.36 / 0.44 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | -0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 2.10 / 2.54 | 0.9965 / 0.9966 | 28 | 880.0 | 0.3 | 2.0 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.37 / 0.46 | 0.9997 / 0.9997 | 105 | 880.0 | 0.5 | 6.7 | 0.0 |
+| tra luoi 50 kW | 71.0 / 71.0 | 0.37 / 0.44 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 2.27 / 2.54 | 0.9965 / 0.9966 | 28 | 880.0 | 0.3 | 1.9 | -0.1 |
 
 Qua do tu luc co tai: Vdc 860 .. 918 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 145 A (tham chieu 164); nua bus lon nhat 460 V; lech diem giua lon nhat 5 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.5 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 8.2 do (nguong 20 do giu 2 ms), f do duoc 49.40 .. 51.05 Hz, |iq| chong dao lon nhat 14.6 A.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.5 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 8.2 do (nguong 20 do giu 2 ms), f do duoc 49.40 .. 51.05 Hz, |iq| chong dao lon nhat 14.7 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === bien-ap-6-thap-meo ===
 ### Kich ban `bien-ap-6-thap-meo`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2998 -> CLOSE_DC@3267 -> RUN@3398
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5998 -> CLOSE_DC@6267 -> RUN@6398
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 28 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 26 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 86.5 / 86.6 | 1.43 / 1.41 | 0.9988 / 0.9988 | 123 | 880.0 | 2.9 | 6.7 | -0.0 |
-| tra luoi 50 kW | 82.7 / 82.6 | 0.68 / 0.70 | 0.9992 / 0.9992 | 118 | 880.0 | 1.9 | 7.4 | 0.0 |
-| chinh luu 12.5 kW | 21.3 / 21.4 | 2.57 / 3.01 | 0.9970 / 0.9968 | 32 | 880.0 | 0.7 | 1.9 | 0.0 |
+| chinh luu 50 kW | 86.5 / 86.6 | 1.44 / 1.41 | 0.9988 / 0.9988 | 123 | 880.0 | 2.8 | 6.7 | 0.0 |
+| tra luoi 50 kW | 82.7 / 82.6 | 0.67 / 0.70 | 0.9992 / 0.9992 | 118 | 880.0 | 2.0 | 7.4 | 0.0 |
+| chinh luu 12.5 kW | 21.3 / 21.4 | 2.55 / 3.01 | 0.9971 / 0.9968 | 32 | 880.0 | 0.8 | 1.9 | -0.0 |
 
 Qua do tu luc co tai: Vdc 855 .. 916 V (bang tham chieu bus 1100 V doi xuong 880 V: 864 .. 902), dong L1 dinh 165 A (tham chieu 182); nua bus lon nhat 459 V; lech diem giua lon nhat 6 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 14.4 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 12.9 do (nguong 20 do giu 2 ms), f do duoc 49.17 .. 51.44 Hz, |iq| chong dao lon nhat 20.1 A.
-Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 885 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 14.4 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 13.0 do (nguong 20 do giu 2 ms), f do duoc 49.17 .. 51.44 Hz, |iq| chong dao lon nhat 20.1 A.
+Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 886 V.
 
 === bien-ap-6-thap-meo-doc ===
 ### Kich ban `bien-ap-6-thap-meo-doc`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2998 -> CLOSE_DC@3267 -> RUN@3398
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5998 -> CLOSE_DC@6267 -> RUN@6398
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x200, thoi gian chay 35 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x200, thoi gian chay 25 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 86.5 / 86.6 | 1.43 / 1.40 | 0.9988 / 0.9988 | 123 | 880.0 | 2.9 | 6.7 | -0.0 |
-| tra luoi 50 kW | 82.7 / 82.6 | 0.66 / 0.66 | 0.9992 / 0.9992 | 118 | 880.0 | 1.9 | 7.4 | 0.0 |
-| chinh luu 12.5 kW | 21.3 / 21.4 | 2.62 / 2.91 | 0.9970 / 0.9969 | 32 | 880.0 | 0.8 | 1.9 | 0.0 |
+| chinh luu 50 kW | 86.5 / 86.6 | 1.43 / 1.40 | 0.9988 / 0.9988 | 123 | 880.0 | 3.0 | 6.7 | 0.0 |
+| tra luoi 50 kW | 82.7 / 82.6 | 0.66 / 0.66 | 0.9993 / 0.9992 | 118 | 880.0 | 2.0 | 7.4 | 0.0 |
+| chinh luu 12.5 kW | 21.3 / 21.4 | 2.53 / 2.91 | 0.9970 / 0.9969 | 32 | 880.0 | 0.7 | 1.9 | 0.0 |
 
-Qua do tu luc co tai: Vdc 873 .. 886 V (bang tham chieu bus 1100 V doi xuong 880 V: 874 .. 885), dong L1 dinh 139 A (tham chieu 127); nua bus lon nhat 443 V; lech diem giua lon nhat 5 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 12.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 4.1 do (nguong 20 do giu 2 ms), f do duoc 49.21 .. 51.21 Hz, |iq| chong dao lon nhat 17.0 A.
-Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 885 V.
+Qua do tu luc co tai: Vdc 873 .. 886 V (bang tham chieu bus 1100 V doi xuong 880 V: 874 .. 885), dong L1 dinh 140 A (tham chieu 127); nua bus lon nhat 443 V; lech diem giua lon nhat 5 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 12.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 4.0 do (nguong 20 do giu 2 ms), f do duoc 49.22 .. 51.22 Hz, |iq| chong dao lon nhat 17.0 A.
+Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 886 V.
 
 === luoi-yeu ===
 ### Kich ban `luoi-yeu`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 25 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 19 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 72.6 / 72.6 | 0.39 / 0.57 | 0.9997 / 0.9997 | 105 | 880.0 | 0.4 | 6.6 | -0.0 |
-| tra luoi 50 kW | 71.7 / 71.8 | 0.39 / 0.54 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / nan | 2.91 / nan | 0.9964 / nan | 28 | 880.0 | 0.3 | 1.8 | 0.0 |
+| chinh luu 50 kW | 72.6 / 72.6 | 0.40 / 0.57 | 0.9997 / 0.9997 | 105 | 880.0 | 0.4 | 6.7 | -0.0 |
+| tra luoi 50 kW | 71.8 / 71.8 | 0.39 / 0.54 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | 0.0 |
+| chinh luu 12.5 kW | 18.2 / nan | 2.90 / nan | 0.9962 / nan | 28 | 880.0 | 0.3 | 1.8 | -0.0 |
 
-Qua do tu luc co tai: Vdc 864 .. 911 V (bang tham chieu bus 1100 V doi xuong 880 V: 869 .. 897), dong L1 dinh 137 A (tham chieu 158); nua bus lon nhat 457 V; lech diem giua lon nhat 6 V.
+Qua do tu luc co tai: Vdc 864 .. 911 V (bang tham chieu bus 1100 V doi xuong 880 V: 869 .. 897), dong L1 dinh 138 A (tham chieu 158); nua bus lon nhat 457 V; lech diem giua lon nhat 6 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 6.1 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 4.9 do (nguong 20 do giu 2 ms), f do duoc 49.64 .. 50.61 Hz, |iq| chong dao lon nhat 8.6 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === chinh-nhieu-2lsb ===
 ### Kich ban `chinh-nhieu-2lsb`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 22 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 20 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 72.6 / 72.6 | 0.47 / 0.64 | 0.9997 / 0.9998 | 105 | 880.0 | 0.9 | 6.8 | 0.0 |
-| tra luoi 50 kW | 71.8 / 71.7 | 0.48 / 0.71 | 0.9998 / 0.9998 | 104 | 880.0 | 0.8 | 7.4 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 3.08 / 3.43 | 0.9960 / 0.9961 | 28 | 880.0 | 0.8 | 1.9 | -0.0 |
+| chinh luu 50 kW | 72.6 / 72.6 | 0.46 / 0.64 | 0.9997 / 0.9998 | 105 | 880.0 | 0.9 | 6.8 | 0.0 |
+| tra luoi 50 kW | 71.8 / 71.7 | 0.48 / 0.71 | 0.9998 / 0.9998 | 104 | 880.0 | 0.7 | 7.5 | 0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 3.07 / 3.43 | 0.9961 / 0.9961 | 28 | 880.0 | 0.8 | 1.9 | -0.0 |
 
 Qua do tu luc co tai: Vdc 869 .. 902 V (bang tham chieu bus 1100 V doi xuong 880 V: 871 .. 892), dong L1 dinh 127 A (tham chieu 137); nua bus lon nhat 452 V; lech diem giua lon nhat 6 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.0 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 0.9 do (nguong 20 do giu 2 ms), f do duoc 49.94 .. 50.10 Hz, |iq| chong dao lon nhat 1.4 A.
@@ -115,93 +115,93 @@ Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 === chinh-goc-2.5 ===
 ### Kich ban `chinh-goc-2.5`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 25 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 29 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 72.6 / 72.6 | 0.47 / 0.64 | 0.9997 / 0.9998 | 105 | 880.0 | 0.5 | 6.6 | -0.0 |
-| tra luoi 50 kW | 71.8 / 71.7 | 0.59 / 0.71 | 0.9998 / 0.9998 | 103 | 880.0 | 0.4 | 7.3 | -0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 3.02 / 3.43 | 0.9962 / 0.9961 | 28 | 880.0 | 0.2 | 1.8 | -0.0 |
+| chinh luu 50 kW | 72.6 / 72.6 | 0.49 / 0.64 | 0.9997 / 0.9998 | 105 | 880.0 | 0.4 | 6.6 | -0.0 |
+| tra luoi 50 kW | 71.8 / 71.7 | 0.62 / 0.71 | 0.9998 / 0.9998 | 103 | 880.0 | 0.4 | 7.3 | 0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 2.90 / 3.43 | 0.9962 / 0.9961 | 28 | 880.0 | 0.3 | 1.7 | -0.0 |
 
 Qua do tu luc co tai: Vdc 869 .. 902 V (bang tham chieu bus 1100 V doi xuong 880 V: 871 .. 892), dong L1 dinh 127 A (tham chieu 137); nua bus lon nhat 452 V; lech diem giua lon nhat 7 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.0 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 0.9 do (nguong 20 do giu 2 ms), f do duoc 49.94 .. 50.10 Hz, |iq| chong dao lon nhat 1.4 A.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.0 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 0.8 do (nguong 20 do giu 2 ms), f do duoc 49.94 .. 50.10 Hz, |iq| chong dao lon nhat 1.4 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === bien-ap-6-thap-meo-ai-14 ===
 ### Kich ban `bien-ap-6-thap-meo-ai-14`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2998 -> CLOSE_DC@3267 -> RUN@3398
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5998 -> CLOSE_DC@6267 -> RUN@6398
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 27 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 23 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 86.5 / 86.6 | 1.43 / 1.41 | 0.9988 / 0.9988 | 123 | 880.0 | 2.9 | 6.7 | -0.0 |
-| tra luoi 50 kW | 82.7 / 82.6 | 0.68 / 0.70 | 0.9992 / 0.9992 | 118 | 880.0 | 1.9 | 7.4 | 0.0 |
-| chinh luu 12.5 kW | 21.3 / 21.4 | 2.57 / 3.01 | 0.9970 / 0.9968 | 32 | 880.0 | 0.7 | 1.9 | 0.0 |
+| chinh luu 50 kW | 86.5 / 86.6 | 1.44 / 1.41 | 0.9988 / 0.9988 | 123 | 880.0 | 2.8 | 6.7 | 0.0 |
+| tra luoi 50 kW | 82.7 / 82.6 | 0.67 / 0.70 | 0.9992 / 0.9992 | 118 | 880.0 | 2.0 | 7.4 | 0.0 |
+| chinh luu 12.5 kW | 21.3 / 21.4 | 2.55 / 3.01 | 0.9971 / 0.9968 | 32 | 880.0 | 0.8 | 1.9 | -0.0 |
 
 Qua do tu luc co tai: Vdc 855 .. 916 V (bang tham chieu bus 1100 V doi xuong 880 V: 864 .. 902), dong L1 dinh 165 A (tham chieu 182); nua bus lon nhat 459 V; lech diem giua lon nhat 6 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 14.4 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 12.9 do (nguong 20 do giu 2 ms), f do duoc 49.17 .. 51.44 Hz, |iq| chong dao lon nhat 20.1 A.
-Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 885 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 14.4 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 13.0 do (nguong 20 do giu 2 ms), f do duoc 49.17 .. 51.44 Hz, |iq| chong dao lon nhat 20.1 A.
+Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 886 V.
 
 === chinh-chia-tai ===
 ### Kich ban `chinh-chia-tai`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 22 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 19 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 72.6 / 72.6 | 0.54 / 0.64 | 0.9997 / 0.9998 | 105 | 862.4 | 0.5 | 6.7 | -0.0 |
-| tra luoi 50 kW | 71.7 / 71.7 | 0.44 / 0.71 | 0.9998 / 0.9998 | 103 | 897.6 | 0.4 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 3.07 / 3.43 | 0.9962 / 0.9961 | 28 | 875.6 | 0.2 | 1.8 | 0.0 |
+| chinh luu 50 kW | 72.6 / 72.6 | 0.52 / 0.64 | 0.9997 / 0.9998 | 105 | 862.4 | 0.5 | 6.7 | -0.0 |
+| tra luoi 50 kW | 71.8 / 71.7 | 0.44 / 0.71 | 0.9998 / 0.9998 | 103 | 897.6 | 0.4 | 7.2 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 2.96 / 3.43 | 0.9962 / 0.9961 | 28 | 875.6 | 0.3 | 1.7 | 0.0 |
 
-Qua do tu luc co tai: Vdc 848 .. 919 V (bang tham chieu bus 1100 V doi xuong 880 V: 871 .. 892), dong L1 dinh 126 A (tham chieu 137); nua bus lon nhat 462 V; lech diem giua lon nhat 7 V.
+Qua do tu luc co tai: Vdc 848 .. 919 V (bang tham chieu bus 1100 V doi xuong 880 V: 871 .. 892), dong L1 dinh 125 A (tham chieu 137); nua bus lon nhat 462 V; lech diem giua lon nhat 7 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.0 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 0.7 do (nguong 20 do giu 2 ms), f do duoc 49.94 .. 50.10 Hz, |iq| chong dao lon nhat 1.4 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === bien-ap-6-chia-tai ===
 ### Kich ban `bien-ap-6-chia-tai`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 21 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 19 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.38 / 0.46 | 0.9997 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
-| tra luoi 50 kW | 71.0 / 71.0 | 0.44 / 0.44 | 0.9998 / 0.9997 | 103 | 897.6 | 0.4 | 7.2 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 1.83 / 2.54 | 0.9966 / 0.9966 | 28 | 875.6 | 0.3 | 1.8 | -0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.36 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.5 | 6.7 | 0.0 |
+| tra luoi 50 kW | 71.0 / 71.0 | 0.43 / 0.44 | 0.9998 / 0.9997 | 103 | 897.6 | 0.4 | 7.2 | 0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 1.73 / 2.54 | 0.9966 / 0.9966 | 28 | 875.6 | 0.3 | 1.8 | -0.0 |
 
 Qua do tu luc co tai: Vdc 840 .. 929 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 137 A (tham chieu 164); nua bus lon nhat 466 V; lech diem giua lon nhat 8 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 6.1 do (nguong 20 do giu 2 ms), f do duoc 49.39 .. 51.02 Hz, |iq| chong dao lon nhat 14.2 A.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 6.0 do (nguong 20 do giu 2 ms), f do duoc 49.39 .. 51.01 Hz, |iq| chong dao lon nhat 14.2 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === bien-ap-6-thap-meo-chia-tai ===
 ### Kich ban `bien-ap-6-thap-meo-chia-tai`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2998 -> CLOSE_DC@3267 -> RUN@3398
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5998 -> CLOSE_DC@6267 -> RUN@6398
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 30 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 25 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 86.5 / 86.6 | 1.32 / 1.41 | 0.9988 / 0.9988 | 123 | 862.4 | 2.8 | 6.3 | 0.0 |
-| tra luoi 50 kW | 82.7 / 82.6 | 0.61 / 0.70 | 0.9992 / 0.9992 | 118 | 897.6 | 2.0 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 21.3 / 21.4 | 2.58 / 3.01 | 0.9971 / 0.9968 | 32 | 875.6 | 0.7 | 1.9 | 0.0 |
+| chinh luu 50 kW | 86.5 / 86.6 | 1.32 / 1.41 | 0.9988 / 0.9988 | 124 | 862.4 | 2.8 | 6.3 | -0.0 |
+| tra luoi 50 kW | 82.7 / 82.6 | 0.60 / 0.70 | 0.9992 / 0.9992 | 119 | 897.6 | 1.9 | 7.3 | 0.0 |
+| chinh luu 12.5 kW | 21.3 / 21.4 | 2.55 / 3.01 | 0.9972 / 0.9968 | 32 | 875.6 | 0.7 | 2.0 | -0.1 |
 
 Qua do tu luc co tai: Vdc 836 .. 930 V (bang tham chieu bus 1100 V doi xuong 880 V: 864 .. 902), dong L1 dinh 159 A (tham chieu 182); nua bus lon nhat 466 V; lech diem giua lon nhat 8 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 14.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 8.2 do (nguong 20 do giu 2 ms), f do duoc 49.16 .. 51.43 Hz, |iq| chong dao lon nhat 20.0 A.
@@ -210,115 +210,115 @@ Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 885 V.
 === bien-ap-6-thap-meo-doc-chia-tai ===
 ### Kich ban `bien-ap-6-thap-meo-doc-chia-tai`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2998 -> CLOSE_DC@3267 -> RUN@3398
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5998 -> CLOSE_DC@6267 -> RUN@6398
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
-- t = 3401 ms: RUN + Ready
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
+- t = 6401 ms: RUN + Ready
 - ket thuc: trang thai RUN, loi khong, canh bao 0x200, thoi gian chay 36 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 86.5 / 86.6 | 1.32 / 1.40 | 0.9988 / 0.9988 | 123 | 862.4 | 2.8 | 6.2 | 0.0 |
-| tra luoi 50 kW | 82.7 / 82.6 | 0.61 / 0.66 | 0.9992 / 0.9992 | 119 | 897.6 | 2.0 | 7.4 | -0.0 |
-| chinh luu 12.5 kW | 21.3 / 21.4 | 2.52 / 2.91 | 0.9971 / 0.9969 | 32 | 875.6 | 0.8 | 2.0 | -0.0 |
+| chinh luu 50 kW | 86.5 / 86.6 | 1.33 / 1.40 | 0.9988 / 0.9988 | 124 | 862.4 | 2.9 | 6.3 | 0.0 |
+| tra luoi 50 kW | 82.7 / 82.6 | 0.62 / 0.66 | 0.9992 / 0.9992 | 118 | 897.6 | 2.0 | 7.2 | -0.0 |
+| chinh luu 12.5 kW | 21.3 / 21.4 | 2.35 / 2.91 | 0.9972 / 0.9969 | 32 | 875.6 | 0.7 | 2.0 | -0.0 |
 
 Qua do tu luc co tai: Vdc 850 .. 899 V (bang tham chieu bus 1100 V doi xuong 880 V: 874 .. 885), dong L1 dinh 140 A (tham chieu 127); nua bus lon nhat 451 V; lech diem giua lon nhat 5 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 12.7 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 4.2 do (nguong 20 do giu 2 ms), f do duoc 49.17 .. 51.26 Hz, |iq| chong dao lon nhat 17.7 A.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 12.7 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 4.2 do (nguong 20 do giu 2 ms), f do duoc 49.18 .. 51.26 Hz, |iq| chong dao lon nhat 17.7 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 26 A, bus cao nhat 885 V.
 
 === mat-bu-tai ===
 ### Kich ban `mat-bu-tai`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367 -> FAULT@3652
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367 -> FAULT@6652
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- t = 3652 ms: khoa xung, quay ve mo hinh hanh vi, bus 952 V
-- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 15 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- t = 6652 ms: khoa xung, quay ve mo hinh hanh vi, bus 952 V
+- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 30 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.39 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.37 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
 | tra luoi 50 kW | (khong toi duoc cua so do) | | | | | | | |
 | chinh luu 12.5 kW | (khong toi duoc cua so do) | | | | | | | |
 
-Qua do tu luc co tai: Vdc 787 .. 952 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 117 A (tham chieu 164); nua bus lon nhat 477 V; lech diem giua lon nhat 8 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 5.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 3.7 do (nguong 20 do giu 2 ms), f do duoc 49.48 .. 50.05 Hz, |iq| chong dao lon nhat 7.3 A.
+Qua do tu luc co tai: Vdc 787 .. 952 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 117 A (tham chieu 164); nua bus lon nhat 477 V; lech diem giua lon nhat 7 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 5.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 3.7 do (nguong 20 do giu 2 ms), f do duoc 49.48 .. 50.05 Hz, |iq| chong dao lon nhat 7.2 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === mat-bu-tai-doc-10 ===
 ### Kich ban `mat-bu-tai-doc-10`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367 -> FAULT@3657
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367 -> FAULT@6657
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- t = 3657 ms: khoa xung, quay ve mo hinh hanh vi, bus 951 V
-- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 31 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- t = 6657 ms: khoa xung, quay ve mo hinh hanh vi, bus 951 V
+- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 30 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.5 / 73.5 | 0.37 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.38 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
 | tra luoi 50 kW | (khong toi duoc cua so do) | | | | | | | |
 | chinh luu 12.5 kW | (khong toi duoc cua so do) | | | | | | | |
 
-Qua do tu luc co tai: Vdc 790 .. 951 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 118 A (tham chieu 164); nua bus lon nhat 476 V; lech diem giua lon nhat 8 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 5.1 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 2.8 do (nguong 20 do giu 2 ms), f do duoc 49.49 .. 50.16 Hz, |iq| chong dao lon nhat 7.2 A.
+Qua do tu luc co tai: Vdc 790 .. 951 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 118 A (tham chieu 164); nua bus lon nhat 476 V; lech diem giua lon nhat 7 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 5.1 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 2.8 do (nguong 20 do giu 2 ms), f do duoc 49.49 .. 50.16 Hz, |iq| chong dao lon nhat 7.1 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === mat-bu-tai-doc-2.5 ===
 ### Kich ban `mat-bu-tai-doc-2.5`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367 -> FAULT@3690
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367 -> FAULT@6690
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- t = 3690 ms: khoa xung, quay ve mo hinh hanh vi, bus 948 V
-- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 18 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- t = 6690 ms: khoa xung, quay ve mo hinh hanh vi, bus 949 V
+- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 28 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.36 / 0.46 | 0.9997 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.36 / 0.46 | 0.9997 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | -0.0 |
 | tra luoi 50 kW | (khong toi duoc cua so do) | | | | | | | |
 | chinh luu 12.5 kW | (khong toi duoc cua so do) | | | | | | | |
 
-Qua do tu luc co tai: Vdc 814 .. 948 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 114 A (tham chieu 164); nua bus lon nhat 475 V; lech diem giua lon nhat 8 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 4.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 2.0 do (nguong 20 do giu 2 ms), f do duoc 49.61 .. 50.42 Hz, |iq| chong dao lon nhat 5.9 A.
+Qua do tu luc co tai: Vdc 814 .. 949 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 114 A (tham chieu 164); nua bus lon nhat 475 V; lech diem giua lon nhat 7 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 4.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 1.9 do (nguong 20 do giu 2 ms), f do duoc 49.61 .. 50.42 Hz, |iq| chong dao lon nhat 5.9 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === mat-bu-tai-doc-1 ===
 ### Kich ban `mat-bu-tai-doc-1`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x10200, thoi gian chay 36 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x10200, thoi gian chay 33 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.38 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | -0.0 |
-| tra luoi 50 kW | 71.1 / 71.0 | 0.42 / 0.44 | 0.9998 / 0.9997 | 103 | 897.8 | 2.9 | 7.2 | 0.0 |
-| chinh luu 12.5 kW | 18.3 / 18.2 | 1.76 / 2.54 | 0.9969 / 0.9966 | 29 | 875.2 | 3.9 | 1.9 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.37 / 0.46 | 0.9998 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | -0.0 |
+| tra luoi 50 kW | 71.1 / 71.0 | 0.43 / 0.44 | 0.9998 / 0.9997 | 103 | 897.8 | 3.0 | 7.2 | 0.0 |
+| chinh luu 12.5 kW | 18.3 / 18.2 | 1.92 / 2.54 | 0.9968 / 0.9966 | 29 | 875.2 | 3.9 | 2.0 | -0.1 |
 
-Qua do tu luc co tai: Vdc 841 .. 919 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 110 A (tham chieu 164); nua bus lon nhat 461 V; lech diem giua lon nhat 8 V.
+Qua do tu luc co tai: Vdc 841 .. 919 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 110 A (tham chieu 164); nua bus lon nhat 461 V; lech diem giua lon nhat 7 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.9 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 1.7 do (nguong 20 do giu 2 ms), f do duoc 49.83 .. 50.17 Hz, |iq| chong dao lon nhat 2.4 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === mat-bu-tai-doc-2.5-khong-droop ===
 ### Kich ban `mat-bu-tai-doc-2.5-khong-droop`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x10208, thoi gian chay 24 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x10208, thoi gian chay 26 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.5 / 73.5 | 0.35 / 0.46 | 0.9997 / 0.9997 | 105 | 880.0 | 0.5 | 6.7 | -0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.35 / 0.46 | 0.9997 / 0.9997 | 105 | 880.0 | 0.5 | 6.7 | -0.0 |
 | tra luoi 50 kW | 71.0 / 71.0 | 0.36 / 0.44 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 1.92 / 2.54 | 0.9966 / 0.9966 | 28 | 880.0 | 0.2 | 1.9 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 1.92 / 2.54 | 0.9965 / 0.9966 | 28 | 880.0 | 0.2 | 1.8 | -0.0 |
 
 Qua do tu luc co tai: Vdc 829 .. 932 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 114 A (tham chieu 164); nua bus lon nhat 468 V; lech diem giua lon nhat 8 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 4.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 2.1 do (nguong 20 do giu 2 ms), f do duoc 49.59 .. 50.42 Hz, |iq| chong dao lon nhat 5.9 A.
@@ -327,57 +327,57 @@ Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 === mat-bu-tai-doc-1-khong-droop ===
 ### Kich ban `mat-bu-tai-doc-1-khong-droop`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x10200, thoi gian chay 36 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x10200, thoi gian chay 31 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.34 / 0.46 | 0.9998 / 0.9997 | 106 | 880.0 | 0.5 | 6.7 | -0.0 |
-| tra luoi 50 kW | 71.1 / 71.0 | 0.33 / 0.44 | 0.9998 / 0.9997 | 103 | 880.2 | 2.7 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.3 / 18.2 | 1.98 / 2.54 | 0.9968 / 0.9966 | 29 | 879.6 | 3.6 | 1.9 | -0.0 |
+| chinh luu 50 kW | 73.5 / 73.5 | 0.35 / 0.46 | 0.9997 / 0.9997 | 106 | 880.0 | 0.5 | 6.7 | -0.0 |
+| tra luoi 50 kW | 71.1 / 71.0 | 0.34 / 0.44 | 0.9998 / 0.9997 | 103 | 880.2 | 2.7 | 7.3 | 0.0 |
+| chinh luu 12.5 kW | 18.3 / 18.2 | 2.01 / 2.54 | 0.9968 / 0.9966 | 28 | 879.6 | 3.6 | 1.9 | -0.1 |
 
-Qua do tu luc co tai: Vdc 857 .. 902 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 109 A (tham chieu 164); nua bus lon nhat 452 V; lech diem giua lon nhat 8 V.
+Qua do tu luc co tai: Vdc 857 .. 902 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 110 A (tham chieu 164); nua bus lon nhat 452 V; lech diem giua lon nhat 8 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 1.9 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 1.7 do (nguong 20 do giu 2 ms), f do duoc 49.83 .. 50.17 Hz, |iq| chong dao lon nhat 2.4 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === mat-bu-tai-doc-2.5-nua-480 ===
 ### Kich ban `mat-bu-tai-doc-2.5-nua-480`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x10208, thoi gian chay 35 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x10208, thoi gian chay 32 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.4 / 73.5 | 0.36 / 0.46 | 0.9997 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | 0.0 |
+| chinh luu 50 kW | 73.4 / 73.5 | 0.36 / 0.46 | 0.9997 / 0.9997 | 106 | 862.4 | 0.4 | 6.7 | -0.0 |
 | tra luoi 50 kW | 71.0 / 71.0 | 0.43 / 0.44 | 0.9998 / 0.9997 | 102 | 897.6 | 0.4 | 7.2 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 1.75 / 2.54 | 0.9965 / 0.9966 | 28 | 875.6 | 0.3 | 1.8 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 1.72 / 2.54 | 0.9967 / 0.9966 | 28 | 875.6 | 0.3 | 1.9 | -0.0 |
 
-Qua do tu luc co tai: Vdc 814 .. 949 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 114 A (tham chieu 164); nua bus lon nhat 476 V; lech diem giua lon nhat 8 V.
+Qua do tu luc co tai: Vdc 814 .. 949 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 114 A (tham chieu 164); nua bus lon nhat 476 V; lech diem giua lon nhat 7 V.
 Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 4.2 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 2.0 do (nguong 20 do giu 2 ms), f do duoc 49.59 .. 50.42 Hz, |iq| chong dao lon nhat 5.9 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 
 === bien-ap-6-goc-2.5 ===
 ### Kich ban `bien-ap-6-goc-2.5`
 
-Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@1999 -> CLOSE_K1@2549 -> BUS_RAMP@2780 -> PRECHG_DC@2967 -> CLOSE_DC@3236 -> RUN@3367
+Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_RAMP@5780 -> PRECHG_DC@5967 -> CLOSE_DC@6236 -> RUN@6367
 
-- t = 2801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
-- t = 3401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 36 s
+- t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+- t = 6401 ms: RUN + Ready
+- ket thuc: trang thai RUN, loi khong, canh bao 0x208, thoi gian chay 31 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|
-| chinh luu 50 kW | 73.5 / 73.5 | 0.39 / 0.46 | 0.9998 / 0.9997 | 106 | 880.0 | 0.5 | 6.7 | 0.0 |
-| tra luoi 50 kW | 71.0 / 71.0 | 0.35 / 0.44 | 0.9998 / 0.9997 | 103 | 880.0 | 0.4 | 7.3 | 0.0 |
-| chinh luu 12.5 kW | 18.2 / 18.2 | 2.10 / 2.54 | 0.9964 / 0.9966 | 28 | 880.0 | 0.3 | 1.9 | -0.1 |
+| chinh luu 50 kW | 73.5 / 73.5 | 0.37 / 0.46 | 0.9997 / 0.9997 | 106 | 880.0 | 0.5 | 6.7 | -0.0 |
+| tra luoi 50 kW | 71.0 / 71.0 | 0.38 / 0.44 | 0.9998 / 0.9997 | 102 | 880.0 | 0.4 | 7.3 | -0.0 |
+| chinh luu 12.5 kW | 18.2 / 18.2 | 2.16 / 2.54 | 0.9964 / 0.9966 | 28 | 880.0 | 0.3 | 1.9 | 0.0 |
 
-Qua do tu luc co tai: Vdc 860 .. 918 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 143 A (tham chieu 164); nua bus lon nhat 461 V; lech diem giua lon nhat 7 V.
-Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.5 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 8.2 do (nguong 20 do giu 2 ms), f do duoc 49.40 .. 51.04 Hz, |iq| chong dao lon nhat 14.6 A.
+Qua do tu luc co tai: Vdc 860 .. 918 V (bang tham chieu bus 1100 V doi xuong 880 V: 866 .. 900), dong L1 dinh 144 A (tham chieu 164); nua bus lon nhat 461 V; lech diem giua lon nhat 5 V.
+Do du cua bao ve tach dao trong qua do tai: |ROCOF| lon nhat 10.4 Hz/s (nguong 5 Hz/s giu 100 ms), nhay goc lon nhat 8.1 do (nguong 20 do giu 2 ms), f do duoc 49.40 .. 51.04 Hz, |iq| chong dao lon nhat 14.6 A.
 Nang bus: 600 ms tu luc bat xung toi Ready, dong dinh 31 A, bus cao nhat 886 V.
 

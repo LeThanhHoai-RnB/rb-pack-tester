@@ -69,16 +69,16 @@ def main():
     def ff_monitor():
         b = running(); b.step_ms(300)
         d = b.rx["Diag"]; S.check(d["FfLost"] == 0 and abs(d["SlewLimit"] - 10.0) < 0.01, "binh thuong: %s" % d)
-        b.idc = 30.0; b.step_ms(250)                       # Hall DC bao 26 kW ma luoi khong co cong suat
+        b.idc = 30.0; b.step_ms(30)                       # Hall DC bao 26 kW ma luoi khong co cong suat
         S.check(int(b.fw.get("prot.ff_lost")) == 0, "bao som hon ff_chk_ms")
-        b.step_ms(400); d = b.rx["Diag"]
+        b.step_ms(170); d = b.rx["Diag"]
         S.check(d["FfLost"] == 1 and abs(d["SlewLimit"] - 1.0) < 0.01 and (d["WarnBits32"] & (1 << 16)) and b.state() == "RUN", "Hall DC lech 26 kW: %s %s" % (d, b.state()))
         b.idc = 0.0; b.step_ms(500); S.check(b.rx["Diag"]["FfLost"] == 1, "phai chot toi khi tat xung")
         b.cmd["Run"] = 0; b.run_until(lambda: b.state() == "STANDBY", 15000); b.step_ms(200)
         S.check(b.rx["Diag"]["FfLost"] == 0, "dung roi ma van bao mat bu tai")
         b2 = Bench(); b2.boot(); b2.fw.set("par.ff_load", 0.0); b2.start(); b2.step_ms(300)
         S.check(b2.rx["Diag"]["FfLost"] == 1 and abs(b2.rx["Diag"]["SlewLimit"] - 1.0) < 0.01, "bu tai bi tat bang tham so: %s" % b2.rx["Diag"])
-        return "Hall DC lech 26 kW so voi luoi: sau 300 ms bao FfLost + SlewLimit 1 MW/s, van RUN, chot toi khi dung; ff_load = 0 -> bao ngay"
+        return "Hall DC lech 26 kW so voi luoi: trong 200 ms bao FfLost + SlewLimit 1 MW/s, van RUN, chot toi khi dung; ff_load = 0 -> bao ngay"
 
     # ---------- bus ----------
     def bus_ov():
@@ -210,6 +210,7 @@ def main():
 
     def slew_warn():
         b = running()
+        b.fw.set("par.ff_chk_w", 0.0)     # ban thu nay chi dat dong DC, khong co cong suat luoi tuong ung: tat giam sat bu tai
         for k in range(50): b.idc = 9.09 * 0.9 * (k + 1) / 10.0 if k < 50 else b.idc; b.step_ms(1)       # ~0.9 MW/s .. kiem khong canh bao
         w9 = int(b.fw.get("prot.warn")) & W_SLEW
         S.check(not w9, "doc 0.9 MW/s ma da canh bao")

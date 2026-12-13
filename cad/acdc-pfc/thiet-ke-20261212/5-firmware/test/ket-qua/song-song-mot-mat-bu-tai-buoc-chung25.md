@@ -23,5 +23,5 @@ Bus chung tu luc Ready: 827 .. 970 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6703 ms: khoa xung, bus 945 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6703 ms: khoa xung, bus 946 V
 
-Thoi gian chay: 64 s.
+Thoi gian chay: 128 s.
 

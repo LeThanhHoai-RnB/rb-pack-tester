@@ -5,22 +5,22 @@ Bien ap: phan ro CHUNG 130 uH + 10 mOhm (so cap + luoi, mang dong ca 4 mo-dun); 
 
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
-| 150 kW, 3 mo-dun | 860.4 | 44.3 / 57.2 / 48.9 / - | 7.1 | 65.5 / 84.7 / 72.3 / - | 0.31 / 0.34 / 0.30 / - | 0.9997 / 0.9998 / 0.9997 / - |
-| 150 kW, 4 mo-dun | 865.3 | 31.6 / 44.5 / 36.2 / 37.9 | 6.9 | 46.6 / 65.7 / 53.3 / 55.9 | 0.39 / 0.32 / 0.37 / 0.35 | 0.9995 / 0.9997 / 0.9996 / 0.9996 |
+| 150 kW, 3 mo-dun | 860.4 | 44.3 / 57.2 / 48.9 / - | 7.1 | 65.5 / 84.7 / 72.3 / - | 0.28 / 0.32 / 0.29 / - | 0.9997 / 0.9998 / 0.9997 / - |
+| 150 kW, 4 mo-dun | nan | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
 
 Bus chung tu luc Ready: 835 .. 880 V.
 
 | Mo-dun | Trang thai cuoi | Loi | Canh bao | Dong L1 dinh [A] | Nua bus lon nhat [V] |
 |---|---|---|---|---|---|
 | 1 | RUN | khong | 0x200 | 136 | 440 |
-| 2 | RUN | khong | 0x200 | 136 | 440 |
-| 3 | RUN | khong | 0x200 | 136 | 442 |
+| 2 | RUN | khong | 0x200 | 135 | 440 |
+| 3 | RUN | khong | 0x200 | 137 | 443 |
 | 4 | RUN | khong | 0x200 | 98 | 443 |
 
-- mo-dun 1: t = 2801 ms: bat xung, bus 566 V; t = 3401 ms: ca 3 mo-dun Ready, bus chung 880 V
-- mo-dun 2: t = 2801 ms: bat xung, bus 566 V
-- mo-dun 3: t = 2801 ms: bat xung, bus 566 V
-- mo-dun 4: t = 3701 ms: lenh chay (vao bus chung dang mang tai); t = 4602 ms: bat xung, bus 566 V
+- mo-dun 1: t = 5801 ms: bat xung, bus 566 V; t = 6401 ms: ca 3 mo-dun Ready, bus chung 880 V
+- mo-dun 2: t = 5801 ms: bat xung, bus 566 V
+- mo-dun 3: t = 5801 ms: bat xung, bus 566 V
+- mo-dun 4: t = 6701 ms: lenh chay (vao bus chung dang mang tai); t = 7602 ms: bat xung, bus 566 V
 
-Thoi gian chay: 215 s.
+Thoi gian chay: 182 s.
 

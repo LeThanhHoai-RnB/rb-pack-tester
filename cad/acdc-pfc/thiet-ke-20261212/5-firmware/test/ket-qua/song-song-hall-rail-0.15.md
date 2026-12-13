@@ -5,6 +5,8 @@ Bien ap: phan ro CHUNG 0 uH + 0 mOhm (so cap + luoi, mang dong ca 4 mo-dun); pha
 
 Cam bien Hall DC cua mo-dun 2 hong kieu `rail` tu t = 0.15 s ke tu luc Ready. FfLost: KHONG mo-dun nao bao. Tang DC/DC ha doc: khong.
 
+Tham so ghi de: par.ff_chk_ms = 300
+
 | Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |
 |---|---|---|---|---|---|---|
 | chinh luu 200 kW | 744.6 | - / - / - / - | nan | - / - / - / - | - / - / - / - | - / - / - / - |
@@ -25,5 +27,5 @@ Bus chung tu luc Ready: 598 .. 880 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 602 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V; t = 6680 ms: khoa xung, bus 602 V
 
-Thoi gian chay: 57 s.
+Thoi gian chay: 99 s.
 

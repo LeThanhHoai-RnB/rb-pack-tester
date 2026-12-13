@@ -136,12 +136,12 @@ SCEN = {
     "mot-mat-bu-tai-buoc": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(set_one=(1, {"par.ff_load": 0.0}))),
     "mot-mat-bu-tai-doc-10": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, set_one=(1, {"par.ff_load": 0.0}))),
     "mot-mat-bu-tai-doc-1": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=4e6, set_one=(1, {"par.ff_load": 0.0}))),
-    # cam bien Hall DC cua mo-dun 2 hong that; tai doi 10 MW/s, tang DC/DC ha con 1 MW/s 100 ms sau khi co FfLost
-    "hall-zero-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "zero", -1.0))),
-    "hall-zero-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "zero", 0.15))),
-    "hall-freeze-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "freeze", 0.15))),
-    "hall-gain05-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "gain05", -1.0))),
-    "hall-rail-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, hall=(2, "rail", 0.15))),
+    # (nguong CU ff_chk_ms = 300, giu de so sanh) cam bien Hall DC cua mo-dun 2 hong that; tai doi 10 MW/s, tang DC/DC ha con 1 MW/s 100 ms sau khi co FfLost
+    "hall-zero-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 300}, hall=(2, "zero", -1.0))),
+    "hall-zero-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 300}, hall=(2, "zero", 0.15))),
+    "hall-freeze-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 300}, hall=(2, "freeze", 0.15))),
+    "hall-gain05-tu-dau": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 300}, hall=(2, "gain05", -1.0))),
+    "hall-rail-0.15": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, set={"par.ff_chk_ms": 300}, hall=(2, "rail", 0.15))),
     # nhu tren nhung phat hien nhanh: ff_chk_ms = 50, tang DC/DC ha doc sau 20 ms
     "hall-zero-tu-dau-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "zero", -1.0))),
     "hall-zero-0.15-nhanh": (17.6, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6, follow=4e6, follow_dly=0.02, set={"par.ff_chk_ms": 50}, hall=(2, "zero", 0.15))),

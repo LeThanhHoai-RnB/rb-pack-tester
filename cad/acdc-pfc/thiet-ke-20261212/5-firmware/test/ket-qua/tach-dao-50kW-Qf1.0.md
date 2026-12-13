@@ -2,7 +2,7 @@
 
 | Bien the | Dong luoi con lai truoc khi cat [A dinh] | Thoi gian cat [ms] | Loi dau tien | f luc cat [Hz] | f PLL min..max sau cat (gom ca sau khi khoa xung) [Hz] | |iq| chong dao lon nhat [A] |
 |---|---|---|---|---|---|---|
-| chu dong, mac dinh (ai_k = 14.0) | 1.7 | 116 | ISLAND | 42.87 | 26.07 .. 50.19 | 30.0 |
-| chu dong TAT (ai_k = 0) (ai_k = 0.0) | 2.1 | KHONG CAT trong 2.1 s | - | - | 49.54 .. 50.00 | 0.0 |
+| chu dong, mac dinh (ai_k = 14.0) | 1.6 | 116 | ISLAND | 42.87 | 26.04 .. 50.19 | 30.0 |
+| chu dong TAT (ai_k = 0) (ai_k = 0.0) | 1.4 | KHONG CAT trong 2.1 s | - | - | 49.54 .. 50.00 | 0.0 |
 | chu dong DAO DAU (ai_k = -14.0) | 1.3 | KHONG CAT trong 2.1 s | - | - | 49.88 .. 50.00 | 1.7 |
-| chu dong, tai lech +5 % P (ai_k = 14.0) | 5.8 | 117 | ISLAND | 43.03 | 24.90 .. 50.14 | 30.0 |
+| chu dong, tai lech +5 % P (ai_k = 14.0) | 5.6 | 117 | ISLAND | 43.04 | 24.82 .. 50.14 | 30.0 |

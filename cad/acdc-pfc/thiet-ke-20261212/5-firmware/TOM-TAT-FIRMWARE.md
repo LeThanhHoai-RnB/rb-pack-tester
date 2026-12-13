@@ -636,3 +636,20 @@ Nhận xét:
 - Kiểu "kẹt ở giá trị cuối" không phát hiện được bằng cách so với công suất lưới cho tới khi tải đổi, mà lúc đó đã muộn. Muốn che cần nguồn thứ hai (ví dụ công suất tầng DC/DC gửi qua CAN, như phiên thiết kế từng đề xuất) hoặc vòng áp chịu được một mô-đun không bù tải.
 - Hall đọc 0 khi chưa có tải thì không cách nào thấy; chỉ lộ ra khi có tải.
 - Mức cao nhất 968 V, cách ngưỡng cứng 976 V 8 V.
+
+### 18.10 Ngưỡng phát hiện mất bù tải = 50 ms (anh Hoài quyết 13/12/2026: "đổi sang 50 ms"; "Đổi 50 ms")
+
+`ff_chk_ms` mặc định 300 → 50 (`afe_params.c`). Các chỗ ghi 300 ms ở mục 18.3 đọc là 50 ms. Yêu cầu 10c (phiên thiết kế đã sửa): tầng DC/DC phản ứng với `FfLost` trong ~20 ms và lấy `SlewLimit` nhỏ nhất trong các mô-đun chung bus.
+
+**Kiểm báo nhầm** — chạy lại toàn bộ với mặc định mới: 12 kịch bản một mô-đun có bù tải (bước tức thì, dốc 10 MW/s, lưới thấp + méo, lưới yếu, nhiễu ADC), 3 tách đảo (116 / 133 / 16 ms), 6 P/Q, và các kịch bản 4 mô-đun có bù tải (bước, dốc, lưới thấp, sai số đo 1 %, droop 1 %, tắt droop, bù tải không lọc, mất một mô-đun, vào nóng; biến áp riêng và lõi chung 25 %): **không kịch bản nào bật `FF_LOST`**. Bit này chỉ xuất hiện ở các kịch bản cố ý tắt bù tải hoặc làm hỏng Hall DC. Kết quả bus của các kịch bản bình thường không đổi so với mục 18.2.
+
+**Hall DC hỏng với mặc định mới** (kịch bản `hall-*-nhanh`; các kịch bản `hall-*` không có đuôi `-nhanh` nay ghim `ff_chk_ms` = 300 để giữ số so sánh): số liệu như bảng "thử phát hiện nhanh" ở mục 18.9.
+
+**Rủi ro còn lại:**
+- Hall DC kẹt ở giá trị cuối: không phát hiện được, đảo tải 10 MW/s làm cả 4 mô-đun cắt quá áp (966 V). Cần nguồn đối chiếu thứ hai, chưa thiết kế.
+- Hall DC đọc 0 khi chưa có tải: chỉ lộ ra ~30 ms sau khi có tải.
+- Kết quả "cả 4 chạy" phụ thuộc tầng DC/DC hạ dốc trong ~20 ms; với 100 ms chưa thử ở ngưỡng 50 ms.
+- Mất một mô-đun khi cụm đang 200 kW (ví dụ Hall kịch trần → quá dòng DC): 3 mô-đun còn lại cắt thấp áp; trạm phải giảm tải theo `PAvail`.
+- Bàn thử tổng hợp (không có công suất lưới) coi mọi dòng DC là lệch; test cảnh báo dốc tải vì vậy tắt giám sát bù tải (`ff_chk_w` = 0) — chỉ là giới hạn của bàn thử.
+
+**Kiểm tra:** 87 / 87 test đơn vị; Arm 17 / 17 file, 0 cảnh báo. Chưa chạy trên chip.
