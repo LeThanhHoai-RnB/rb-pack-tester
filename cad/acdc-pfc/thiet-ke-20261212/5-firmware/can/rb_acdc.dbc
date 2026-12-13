@@ -425,7 +425,8 @@ CM_ BO_ 257 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_T
 CM_ SG_ 385 Ready "1 = tang DC/DC duoc phep mang tai";
 CM_ SG_ 385 HwTrip "chot bao ve cung dang cat";
 CM_ SG_ 385 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
-CM_ SG_ 385 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 385 K6Cmd "1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai)";
+CM_ SG_ 385 K1Aux "K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do";
 CM_ SG_ 385 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
 CM_ SG_ 385 PqActive "1 = dang chay ung dung P/Q";
 CM_ SG_ 385 NvmValid "1 = da nap ban tham so + hieu chuan hop le tu flash";
@@ -469,7 +470,8 @@ CM_ BO_ 258 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_T
 CM_ SG_ 386 Ready "1 = tang DC/DC duoc phep mang tai";
 CM_ SG_ 386 HwTrip "chot bao ve cung dang cat";
 CM_ SG_ 386 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
-CM_ SG_ 386 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 386 K6Cmd "1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai)";
+CM_ SG_ 386 K1Aux "K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do";
 CM_ SG_ 386 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
 CM_ SG_ 386 PqActive "1 = dang chay ung dung P/Q";
 CM_ SG_ 386 NvmValid "1 = da nap ban tham so + hieu chuan hop le tu flash";
@@ -513,7 +515,8 @@ CM_ BO_ 259 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_T
 CM_ SG_ 387 Ready "1 = tang DC/DC duoc phep mang tai";
 CM_ SG_ 387 HwTrip "chot bao ve cung dang cat";
 CM_ SG_ 387 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
-CM_ SG_ 387 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 387 K6Cmd "1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai)";
+CM_ SG_ 387 K1Aux "K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do";
 CM_ SG_ 387 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
 CM_ SG_ 387 PqActive "1 = dang chay ung dung P/Q";
 CM_ SG_ 387 NvmValid "1 = da nap ban tham so + hieu chuan hop le tu flash";
@@ -557,7 +560,8 @@ CM_ BO_ 260 "Lenh tu bo dieu khien tram. Mat > 500 ms khi dang chay -> loi CAN_T
 CM_ SG_ 388 Ready "1 = tang DC/DC duoc phep mang tai";
 CM_ SG_ 388 HwTrip "chot bao ve cung dang cat";
 CM_ SG_ 388 StartInhibit "co lenh Run nhung chua du dieu kien / dang cho nguoi dien tro";
-CM_ SG_ 388 K6Cmd "1 = ro-le xa hut = KHONG xa";
+CM_ SG_ 388 K6Cmd "1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai)";
+CM_ SG_ 388 K1Aux "K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do";
 CM_ SG_ 388 LoadSlewWarn "tai DC doi nhanh hon 10 MW/s";
 CM_ SG_ 388 PqActive "1 = dang chay ung dung P/Q";
 CM_ SG_ 388 NvmValid "1 = da nap ban tham so + hieu chuan hop le tu flash";

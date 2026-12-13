@@ -134,6 +134,12 @@ void afe_params_default(afe_params_t *p)
     p->stop_p_w = 1000.0f;
     p->stop_wait_ms = 200u;         /* tang DC/DC ha 50 kW voi 10 MW/s mat 5 ms */
     p->discharge_v = 60.0f;         /* [00] #15 */
+    p->discharge_rel_v = 40.0f;     /* phien thiet ke 13/12/2026: K6 (G9KJ-1A) chi duoc nha khi bus < 40 V */
+    p->k1_aux_en = 0u;              /* K1 = 3 x Omron G9KA-1A han bo, KHONG co tiep diem phu */
+    p->k1_time_ms = 50u;            /* [DX] chua doi chieu datasheet G9KA: thoi gian dong / nha + du phong */
+    p->k1_open_i = 5.0f;            /* [DX] tren nhieu + lech offset cua cam bien (~1 A), rat nho so voi dong dinh muc 102 A dinh */
+    p->k1_open_ok_ms = 5u;          /* [DX] */
+    p->k1_open_wait_ms = 200u;      /* [DX] sau khoa xung dong qua cuon cam tat trong < 1 ms neu bus > dinh ap luoi */
     p->discharge_chk_ms = 500u;     /* [DX] 1 kOhm x 1500 uF = 1.5 s: sau 0.5 s ap phai con 72 %; 1 kOhm tren bus 1100 V = 1.2 kW -> toi da ~0.6 kJ moi lan thu */
     p->discharge_chk_ratio = 0.85f; /* [DX] giua 0.72 (xa binh thuong) va 1.0 (bus bi nuoi) */
     p->discharge_timeout_ms = 8000u;/* [00] #15: <= 5 s; thiet ke 4.4 s; cho them 3 s roi bao loi */

@@ -17,7 +17,7 @@
 
 #define AFE_FW_VER_MAJOR   0u
 #define AFE_FW_VER_MINOR   1u
-#define AFE_CAN_PROTO_VER  1u
+#define AFE_CAN_PROTO_VER  2u   /* 2: K6Cmd dao nghia (1 = dang xa), K1Aux la uoc luong (phuong an dong cat B, 13/12/2026) */
 #define AFE_LOG_N          16u
 #define AFE_FHIST_N        128u
 
@@ -57,6 +57,7 @@ typedef struct {
     uint32_t c_oc, c_ov, c_vgov, c_jump;
     uint32_t fast_since_slow;
     float i_abs_max;            /* max |i pha| cua mau hien tai */
+    float i_win_max;            /* ngat ghi max; tac vu 1 ms doc roi xoa */
     float i_pk_hold;            /* dinh dong lon nhat ke tu lan xoa (de bao cao) */
     /* dem ms trong tac vu cham */
     uint32_t t_gov, t_guv, t_govf, t_guvf, t_gof, t_guf, t_unb, t_ploss, t_seq, t_unlock;
@@ -92,6 +93,10 @@ typedef struct {
     uint32_t t_restart;         /* ms tu lan nap/xa gan nhat */
     uint32_t join_live;         /* 1 = luc het BUS_RAMP bus DC chung da co dien (vao bus dang chay) */
     uint32_t state_at_fault;
+    uint32_t dis_on;            /* 1 = dang xa (K6 dang hut) */
+    uint32_t k1_est;            /* uoc luong trang thai K1 khi khong co tiep diem phu: 1 = dong */
+    uint32_t k1_tmr;
+    float    i_win;             /* dinh |dong pha| trong 1 ms vua qua (lay tu ngat) */
     uint32_t dis_ms;            /* ms trong cua so kiem xa hien tai */
     float    dis_v0;            /* ap bus dau cua so */
     uint32_t dis_hold;          /* 1 = da ngat dien tro xa vi bus dang bi nuoi (giu toi khi xoa loi) */

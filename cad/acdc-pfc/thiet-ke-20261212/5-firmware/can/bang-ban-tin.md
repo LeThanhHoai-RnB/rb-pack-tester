@@ -37,8 +37,8 @@ Trang thai mo-dun.
 | K3Cmd | 18 | 1 | không | 1 | 0 |  |  |
 | K4Cmd | 19 | 1 | không | 1 | 0 |  |  |
 | K5Cmd | 20 | 1 | không | 1 | 0 |  |  |
-| K6Cmd | 21 | 1 | không | 1 | 0 |  | 1 = ro-le xa hut = KHONG xa |
-| K1Aux | 22 | 1 | không | 1 | 0 |  |  |
+| K6Cmd | 21 | 1 | không | 1 | 0 |  | 1 = ro-le xa hut = DANG XA bus (ro-le thuong mo, tu ProtoVer 2; ProtoVer 1 thi nguoc lai) |
+| K1Aux | 22 | 1 | không | 1 | 0 |  | K1 khong co tiep diem phu: day la UOC LUONG theo lenh + thoi gian, khong phai do |
 | K3Aux | 23 | 1 | không | 1 | 0 |  |  |
 | K4Aux | 24 | 1 | không | 1 | 0 |  |  |
 | ModeAct | 25 | 2 | không | 1 | 0 |  | 0=BIDIR, 1=RECT_ONLY, 2=REGEN_ONLY |

@@ -141,7 +141,7 @@ uint32_t afe_can_tx(afe_app_t *a, afe_can_frame_t *out, uint32_t max)
         d[1] = (uint8_t)((s->ready ? 1u : 0u) | (a->pwm_on ? 2u : 0u) | (pr->grid_ok ? 4u : 0u) | (pr->pll_lock ? 8u : 0u)
              | ((a->din & AFE_DI_EPO_OK) ? 16u : 0u) | (a->hw_trip_now ? 32u : 0u)
              | ((warn & AFE_W_TEMP_DERATE) ? 64u : 0u) | ((warn & (AFE_W_START_INHIBIT | AFE_W_RESTART_WAIT)) ? 128u : 0u));
-        d[2] = (uint8_t)((s->dout & 0x3Fu) | ((a->din & AFE_DI_K1_AUX) ? 64u : 0u) | ((a->din & AFE_DI_K3_AUX) ? 128u : 0u));
+        d[2] = (uint8_t)((s->dout & 0x3Fu) | ((a->par.k1_aux_en ? (a->din & AFE_DI_K1_AUX) : s->k1_est) ? 64u : 0u) | ((a->din & AFE_DI_K3_AUX) ? 128u : 0u));
         d[3] = (uint8_t)(((a->din & AFE_DI_K4_AUX) ? 1u : 0u) | ((c->mode & 3u) << 1) | ((warn & AFE_W_I_LIMIT) ? 8u : 0u)
              | (warn ? 16u : 0u) | ((warn & AFE_W_LOAD_SLEW) ? 32u : 0u)
              | (a->ctrl.pq_on ? 64u : 0u) | (a->nvm.valid ? 128u : 0u));

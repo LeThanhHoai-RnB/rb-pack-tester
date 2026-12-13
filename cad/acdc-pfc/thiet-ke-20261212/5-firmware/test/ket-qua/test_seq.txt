@@ -1,23 +1,27 @@
-  DAT        khoi dong binh thuong INIT -> RUN              INIT 286 ms; tu lenh chay: K1 550, bat xung 781, nap DC 1051, K3 1320, RUN 1451 ms; bus 1100 V
-  DAT        dung co xa                                     dung mat 4413 ms, rieng xa bus 4320 ms (yeu cau <= 5000), bus cuoi 60 V
+  DAT        khoi dong binh thuong INIT -> RUN              INIT 286 ms; tu lenh chay: K1 550, bat xung 801, nap DC 1071, K3 1340, RUN 1471 ms; bus 1100 V
+  DAT        dung co xa                                     dung mat 4417 ms, rieng xa bus 4320 ms (yeu cau <= 5000), bus cuoi 60 V
   DAT        khoa khoi dong lai                             khoi dong lai bi giu toi khi du 10000 ms tu luc ngat luoi
   DAT        nap AC: K2 khong dong                          K2 khong dong: loi sau 252 ms tu lenh chay
   DAT        nap AC: qua thoi gian                          bus chi len 480 V (< 90 % dinh): loi sau 3052 ms
-  DAT        K1 khong co tiep diem phu                      K1 khong bao dong: loi sau 201 ms tu lenh dong K1
-  DAT        nang bus that bai                              bus dung o 565 V: loi sau 2002 ms
+  DAT        K1 khong co tiep diem phu                      K1 khong dong (khong tiep diem phu): loi ['BUS_RAMP'] sau 2253 ms tu lenh dong K1; voi k1_aux_en = 1: K1_FB
+  DAT        nang bus that bai                              bus dung o 566 V: loi sau 2002 ms
   DAT        nap DC: K5 khong dong                          K5 khong dong: loi sau 5002 ms
   DAT        K4 khong co tiep diem phu                      K4 khong bao dong: loi sau 201 ms
   DAT        K3 khong co tiep diem phu                      K3 khong bao dong: loi sau 201 ms
-  DAT        K3 dinh tiep diem khi dung                     K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x20)
-  DAT        xa bus that bai                                ro-le xa khong nha: bus con 1096 V sau 8000 ms -> loi
+  DAT        K3 dinh tiep diem khi dung                     K3 dinh khi dung: bao loi KDC_FB, K1 da duoc nha (dout=0x1)
+  DAT        xa bus that bai                                ro-le xa khong dong: bus con 1096 V sau 8000 ms -> loi
+  DAT        K1 chi mo khi dong ve 0 (loi)                  loi khi dang chay: K1 giu 80 ms khi dong con 60 A, mo 5 ms sau khi dong ve 0; K6 chi dong 50 ms sau lenh mo K1
+  DAT        K1: het thoi gian cho dong ve 0                dong khong ve 0: K1 van mo sau 202 ms va bao K1_FB (mo duoi dong)
+  DAT        thu tu dung: xung -> K3/K4 -> K1 -> K6         dung binh thuong: khoa xung -> K3/K4 mo -> K1 mo (+5 ms) -> K6 dong (+51 ms) -> K6 nha khi bus 40 V
+  DAT        khong khoi dong khi dang xa                    lenh chay khi dang xa not (60 -> 40 V): cho K6 nha (bus 40 V) roi moi nap
   DAT        FAULT: K3 dinh tren bus chung -> khong xa      FAULT khi K3 dinh + bus chung 1100 V: dien tro xa noi vao bus 0 ms, bao KDC_FB; K3 mo thi xa binh thuong
   DAT        FAULT: bus bi nuoi, tiep diem phu bao mo       bus bi nuoi ma tiep diem phu bao mo: ngat dien tro xa sau 499 ms + loi DISCHARGE; xoa loi thi thu lai 499 ms roi ngat
-  DAT        FAULT: xa binh thuong                          FAULT binh thuong (K3/K4 mo duoc): bus xa xuong < 60 V sau 4350 ms, khong bao nham
-  DAT        huy khoi dong giua chung                       bo lenh chay giua luc nap AC: ve STANDBY sau 3162 ms, khong loi
+  DAT        FAULT: xa binh thuong                          FAULT binh thuong (K3/K4 mo duoc): bus xa xuong < 60 V sau 4374 ms, khong bao nham
+  DAT        huy khoi dong giua chung                       bo lenh chay giua luc nap AC: ve STANDBY sau 3166 ms, khong loi
   DAT        quy tac xoa loi                                Run = 1: khong xoa; Run = 0 + suon len FaultReset: ve STANDBY, khong tu chay lai
   DAT        EPO khi dang chay                              mat EPO khi RUN: tac vu 1 ms nha moi cuon day + bo yeu cau xung; xung tat trong 2 ngat ke tiep (62 us)
   DAT        luoi xau: cam khoi dong                        luoi 300 V: khong khoi dong, khong loi; luoi ve 400 V: tu khoi dong (lenh chay van giu)
   DAT        dia chi DIP = 0                                DIP = 0: loi ADDR, khong phat ban tin nao
   DAT        bus DC chung co dien san                       bus DC chung da co 1095 V: nap DC 269 ms roi dong K3
   DAT        chot cung luc khoi dong                        chot ket: loi HW_TRIP sau 3001 ms; chot xoa duoc bang FLT_RST#: vao STANDBY sau 286 ms
-== test_seq: 22 / 22 dat (2.3 s)
+== test_seq: 26 / 26 dat (2.8 s)

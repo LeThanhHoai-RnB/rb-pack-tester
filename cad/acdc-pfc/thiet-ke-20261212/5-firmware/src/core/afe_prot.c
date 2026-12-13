@@ -28,7 +28,7 @@ void afe_prot_init(afe_app_t *a)
     s->vrms_avg = s->vrms_max = s->vrms_min = s->irms_max = 0.0f;
     s->unbal_pct = 0.0f; s->rocof = 0.0f;
     s->temp[0] = s->temp[1] = s->temp[2] = 25.0f; s->temp_max = 25.0f;
-    s->derate = 1.0f; s->warn = 0u; s->hw_guess = 0u; s->hw_cause = 0u;
+    s->derate = 1.0f; s->warn = 0u; s->hw_guess = 0u; s->hw_cause = 0u; s->i_win_max = 0.0f;
 }
 
 /* dem so mau lien tiep; tra 1 khi du n */
@@ -57,6 +57,7 @@ void afe_prot_fast(afe_app_t *a)
     uint32_t f = 0u;
 
     s->i_abs_max = imax;
+    if (imax > s->i_win_max) s->i_win_max = imax;
     if (imax > s->i_pk_hold) s->i_pk_hold = imax;
 
     /* chot cung: luon uu tien; kem suy doan nguyen nhan tu so do. Cac duong OC_FLT#/OV_FLT#/DRV_FLT# da ve MCU (PD2..PD7)
@@ -222,7 +223,7 @@ void afe_prot_slow(afe_app_t *a, const afe_slow_in_t *in)
     if (!(in->din & AFE_DI_EPO_OK)) flt |= AFE_FBIT(AFE_F_EPO);
     {
         uint32_t d = a->seq.dout;
-        int k1_mis = (((d & AFE_DO_K1) != 0u) != ((in->din & AFE_DI_K1_AUX) != 0u));
+        int k1_mis = p->k1_aux_en && (((d & AFE_DO_K1) != 0u) != ((in->din & AFE_DI_K1_AUX) != 0u));
         int kdc_mis = (((d & AFE_DO_K3) != 0u) != ((in->din & AFE_DI_K3_AUX) != 0u))
                    || (((d & AFE_DO_K4) != 0u) != ((in->din & AFE_DI_K4_AUX) != 0u));
         if (tmr(&s->t_k1, k1_mis, p->aux_fb_ms)) flt |= AFE_FBIT(AFE_F_K1_FB);

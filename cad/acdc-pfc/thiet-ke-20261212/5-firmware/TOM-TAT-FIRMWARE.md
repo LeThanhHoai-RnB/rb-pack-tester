@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **78 / 78 đạt**: PWM 4, CAN 6, trình tự 22, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **82 / 82 đạt**: PWM 4, CAN 6, trình tự 26, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -231,7 +231,7 @@ Dùng `%LOCALAPPDATA%\Programs\KiCad\10.0\bin\python.exe`, đứng trong `5-firm
 python build_host.py            biên dịch core → build/afe_host.dll
 python test_pwm_map.py          4 test ánh xạ PWM
 python test_can.py              6 test CAN + DBC
-python test_seq.py              22 test trình tự
+python test_seq.py              26 test trình tự
 python test_prot.py             27 test bảo vệ
 python test_nvm.py              11 test lưu tham số + hiệu chuẩn
 python test_pq.py               8 test lệnh P/Q (không có mạch lực)
@@ -415,6 +415,8 @@ Bus 1 076–1 122 V ở ba dòng đầu là do điện trở 0,5 Ω của nguồ
 
 ## 14. Đối chiếu trình tự với contactor DC mới (K3, K4 = TE ECP150BHBADA, anh Hoài chọn 13/12/2026)
 
+> **Đã lỗi thời từ mục 17:** anh Hoài chọn phương án đóng cắt B; K3/K4 chưa chốt mã. Bảng dưới chỉ còn giá trị tham khảo cho ECP150B.
+
 Số liệu do phiên thiết kế đọc từ datasheet TE; phiên firmware chưa tự đọc datasheet. Không đổi mã.
 
 | Yêu cầu của contactor | Firmware hiện tại | Kết luận |
@@ -428,6 +430,8 @@ Số liệu do phiên thiết kế đọc từ datasheet TE; phiên firmware ch�
 Nếu K5 (nạp) cũng đổi sang ECP150B thì hiện K4 và K5 được đóng **cùng một mili-giây** ở bước nạp mềm DC, phải tách ra. Nếu K6 (xả) thành loại thường mở thì logic xả phải đảo và mất tính "mất điện là tự xả". Hai mục này chờ anh Hoài quyết, chưa sửa.
 
 ## 15. Rơ-le xả K6 không được nối điện trở xả vào bus đang có nguồn nuôi (sửa 13/12/2026)
+
+> **Cập nhật ở mục 17:** K6 nay là rơ-le thường MỞ, nên logic dưới đây đã đảo mức (cấp điện = xả). Nguyên tắc hai lớp chặn giữ nguyên.
 
 **Lỗi (bản review độc lập R32a phát hiện, phiên firmware đã kiểm lại và thấy đúng):** ở trạng thái FAULT firmware nhả K6 ngay, tức nối điện trở xả 1 kΩ vào bus mà không chờ K3/K4 báo mở. Nếu K3/K4 dính trong khi các mô-đun khác còn giữ bus DC chung 1 100 V, điện trở chịu khoảng 1,2 kW liên tục, trong khi nó chỉ được chọn để chịu xung xả tụ (~0,9 kJ). INIT, STANDBY và DISCHARGE cũng có cùng lỗi.
 
@@ -463,3 +467,24 @@ Ngưỡng 85 % nằm giữa 72 % (xả bình thường) và 100 % (bus bị nuô
 - Hướng đóng cắt mới (rơ-le hàn bo, chỉ đóng / mở khi dòng đã về 0, sự cố do cầu chì cắt): trình tự dừng do lỗi hiện mở K1/K3/K4 ngay dưới tải; phải đổi thành khoá xung → chờ dòng dưới ngưỡng (có thời gian chờ tối đa) → mở. Chờ mã rơ-le và kiểu cuộn dây. Khi đó mục 14 (đối chiếu ECP150B) và trễ `ss_dc_min_ms` 250 ms phải xem lại.
 - Quạt Sanyo Denki 9GV1224P1J01 (PWM 25 kHz, 2 xung/vòng) khớp giá trị firmware đang dùng; phần đo tốc độ quạt (PB5) vẫn chưa viết.
 - Sau khi nâng `ss_dc_min_ms` lên 250 ms đã chạy lại toàn bộ 40 kịch bản dài: không kịch bản nào có lỗi mới; số liệu chỉ lệch ở chữ số cuối (THD lệch tới ~0,15 điểm %, dòng đỉnh lệch 1 A) do thời điểm bắt đầu dời 150 ms; tách đảo 116 / 133 / 16 ms.
+
+## 17. Phương án đóng cắt B (anh Hoài chọn 13/12/2026): K1 rơ-le hàn bo, K6 thường mở
+
+Theo thông báo của phiên thiết kế (schematic đã đổi). Số liệu rơ-le do phiên thiết kế cung cấp; phiên firmware chưa tự đọc datasheet.
+
+| Thay đổi phần cứng | Firmware đã làm | Còn mở |
+|---|---|---|
+| K1 = 3 rơ-le Omron G9KA-1A, **không cắt được dưới tải** | Mọi lệnh mở K1 (dừng bình thường lẫn lỗi) chỉ phát sau khi đã khoá xung và đỉnh dòng pha < 5 A liên tục 5 ms; chờ tối đa 200 ms, hết thời gian thì vẫn mở và báo lỗi `K1_FB` | Hở vòng dừng khẩn thì phần cứng cắt nguồn cuộn, K1 nhả ngay dưới tải: phần mềm không trì hoãn được. Dòng qua tụ lọc 20 µF (~1,5 A) vẫn chạy qua K1 lúc mở, cảm biến không thấy |
+| K1 **không có tiếp điểm phụ** | Tham số `k1_aux_en` = 0: trạng thái K1 được ước lượng theo lệnh + 50 ms. Bit `K1Aux` trên CAN nay là ước lượng. K1 không đóng → bus không nâng được sau khi K2 mở → lỗi `BUS_RAMP` (sau ~2,3 s) | **K1 dính không được phát hiện trực tiếp**; chỉ lộ ra gián tiếp khi xả bus mà áp không tụt (lỗi `DISCHARGE`). 50 ms chưa đối chiếu datasheet |
+| Cuộn K1 cần hạ áp giữ 45 % | Chưa làm | Mạch chưa thiết kế |
+| K6 = rơ-le **thường mở** G9KJ-1A, cấp điện = xả | Đảo mức lệnh K6: chỉ đóng khi xung đã khoá, K1 đã mở (ước lượng), tiếp điểm phụ K3/K4 báo mở; bắt đầu xả khi bus ≥ 60 V, chỉ nhả khi bus < 40 V; không cho khởi động khi còn đang xả | Mất nguồn điều khiển: bus chỉ xả chậm qua điện trở cân bằng (~7 phút) |
+| K6 chỉ được nhả khi bus < 40 V | Đúng trong vận hành bình thường | **Mâu thuẫn chưa giải quyết:** lớp chặn "bus bị nuôi" (mục 15) nhả K6 sau 0,5 s khi bus vẫn 1 100 V, tức bắt rơ-le cắt ~1,1 A DC. Hiện giữ lớp này (chấp nhận hỏng rơ-le xả thay vì đốt điện trở 1,2 kW liên tục); tắt được bằng `discharge_chk_ms` = 0. Chờ phiên thiết kế quyết |
+| Nguồn cổng +15 / −5 V | Không có ngưỡng nào phụ thuộc | – |
+| PA2 = MON_24V, PA3 = MON_DRV (đều 24 V → 2,18 V) | Chưa đọc | Hết bit lỗi (32/32) và bit cảnh báo (16/16) trên CAN: cần thêm bản tin mới để báo |
+| K3/K4 có thể là loại 1 000 V → trần bus ~880 V khi chạy thử | Chưa làm | Không chỉ là đổi tham số: ngưỡng thấp áp bus 900 V, cửa sổ P/Q 1 040–1 160 V, giới hạn lệnh áp 1 000–1 100 V và các ngưỡng quá áp cứng đều gắn với 1 100 V |
+
+Giao thức CAN lên phiên bản 2 (`ProtoVer`): bit `K6Cmd` đảo nghĩa (1 = đang xả), `K1Aux` là ước lượng.
+
+**Test mới** (`test/test_seq.py`, 4 test): lỗi khi dòng còn 60 A → K1 giữ suốt 80 ms, mở 5 ms sau khi dòng về 0, K6 chỉ đóng 50 ms sau lệnh mở K1; dòng không về 0 → K1 mở sau 202 ms và báo `K1_FB`; thứ tự dừng bình thường khoá xung → K3/K4 mở → K1 → K6 → K6 nhả ở 40 V; lệnh chạy khi đang xả phải chờ K6 nhả. Mô hình test được sửa cho khớp: K1 không có tín hiệu phản hồi, K6 cấp điện mới xả, dòng về 0 khi khoá xung.
+
+**Chạy lại sau khi sửa:** 82 / 82 test đơn vị; Arm 17 / 17 file, 0 cảnh báo; 4 kịch bản vòng kín (một mô-đun, tách đảo 116 ms, 4 mô-đun mất một, P/Q mất nguồn DC) không lỗi mới, khởi động chậm thêm 20 ms. **Chưa chạy lại toàn bộ 40 kịch bản dài.**

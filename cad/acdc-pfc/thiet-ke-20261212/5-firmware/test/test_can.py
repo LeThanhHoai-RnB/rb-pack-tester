@@ -25,7 +25,7 @@ def main():
         b = Bench(); b.boot(); b.start(); b.step_ms(300)
         dc = b.rx["MeasDC"]; st = b.rx["Status"]
         S.check(st["State"] == ST["RUN"] and st["Ready"] == 1 and st["PwmOn"] == 1, "Status khi chay: %s" % st)
-        S.check(st["K1Cmd"] == 1 and st["K3Cmd"] == 1 and st["K4Cmd"] == 1 and st["K6Cmd"] == 1 and st["K2Cmd"] == 0 and st["K5Cmd"] == 0, "contactor: %s" % st)
+        S.check(st["K1Cmd"] == 1 and st["K3Cmd"] == 1 and st["K4Cmd"] == 1 and st["K6Cmd"] == 0 and st["K2Cmd"] == 0 and st["K5Cmd"] == 0, "contactor: %s" % st)
         S.check(st["K1Aux"] == 1 and st["K3Aux"] == 1 and st["K4Aux"] == 1, "tiep diem phu: %s" % st)
         S.check(abs(dc["Vbus"] - 1100.0) < 3.0 and abs(dc["Vout"] - 1100.0) < 3.0, "MeasDC: %s" % dc)
         return "Vbus %.1f V, Vout %.1f V, Vnp %.1f V" % (dc["Vbus"], dc["Vout"], dc["Vnp"])

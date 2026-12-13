@@ -19,10 +19,10 @@
   DAT        qua nhiet + giam cong suat                     85 do C: giam con 75 % (gioi han id 88 A), khong cat; 95 do C: cat sau 2068 ms (gom bo loc 100 ms + 2000 ms)
   DAT        hong cam bien nhiet                            NTC ho mach: cat 1000 ms; ngan mach: 1000 ms; ADC 2048 -> 25.0 do C
   DAT        quat dung                                      quat dung khi dang chay: cat sau 5000 ms
-  DAT        mat lenh CAN / bo dem song                     mat lenh: cat sau 431 ms; van co ban tin nhung AliveCounter dung yen: cat sau 531 ms
+  DAT        mat lenh CAN / bo dem song                     mat lenh: cat sau 411 ms; van co ban tin nhung AliveCounter dung yen: cat sau 511 ms
   DAT        watchdog phan mem 2 chieu                      tac vu 1 ms treo: ngat tu khoa xung sau 321 mau (10.0 ms); ngat 32 kHz dung: tac vu cham bao sau 5 ms
   DAT        canh bao doc tai 10 MW/s                       tai len 50 kW voi doc 10 MW/s: khong canh bao; buoc 50 kW tuc thi: co canh bao LOAD_SLEW, khong cat
   DAT        tu kiem offset cam bien dong                   offset cam bien dong 40 A (124 buoc ADC): loi SELFTEST; 10 A: chap nhan, offset hoc duoc 2079.0 buoc (mong doi 2079.0)
   DAT        che do + gioi han cong suat + kep lenh         mac dinh 117 / 117 A; PLim 25 / 10 kW -> 59 / 23 A; chi chinh luu -> tra luoi 0.0 A; chi tra luoi -> chinh luu 0.0 A; VbusSet 1300 V kep ve 1120 V + canh bao
-  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2771 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
-== test_prot: 27 / 27 dat (3.7 s)
+  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2791 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
+== test_prot: 27 / 27 dat (3.5 s)

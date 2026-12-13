@@ -9,4 +9,4 @@
   DAT        ghi flash that bai                             ghi flash loi -> E_FAIL + canh bao NVM_FAIL, so thu tu khong tang; luu lai duoc
   DAT        hieu chuan kenh do ap bus                      he so 1.003 tren 2 kenh ap bus: so do 1000.0 -> 1003.0 V (+0.30 %); DEFAULTS tra ve 1000.0 V
   DAT        doi dinh muc luoi 480 V / 60 Hz                doi dinh muc sang 480 V / 60 Hz qua CAN: PLL khoa lai 60.00 Hz, trinh tu khoi dong toi RUN (mo hinh hanh vi, KHONG co mach luc)
-== test_nvm: 11 / 11 dat (1.5 s)
+== test_nvm: 11 / 11 dat (1.4 s)

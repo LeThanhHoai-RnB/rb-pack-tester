@@ -151,7 +151,7 @@ class Bench:
         if pq is not None: self.fw.can_rx(gen_dbc.msg_id("PQCmd", self.addr), gen_dbc.encode("PQCmd", PSet=pq[0], QSet=pq[1]))
 
     def _din(self):
-        return (DI_EPO if self.epo_ok else 0) | (DI_K1 if self.aux[1] else 0) | (DI_K3 if self.aux[3] else 0) | (DI_K4 if self.aux[4] else 0) | getattr(self, "di_flt", 0)
+        return (DI_EPO if self.epo_ok else 0) | (DI_K1 if (self.aux[1] and getattr(self, "k1_has_aux", False)) else 0) | (DI_K3 if self.aux[3] else 0) | (DI_K4 if self.aux[4] else 0) | getattr(self, "di_flt", 0)
 
     def _contactors(self):
         for k, bit, fa, weld in ((1, DO_K1, "k1_aux", "k1_weld"), (3, DO_K3, "k3_aux", "k3_weld"), (4, DO_K4, "k4_aux", None)):
@@ -176,7 +176,7 @@ class Bench:
         elif k2:
             tgt = self.pre_ac_factor * vpk
             if self.v < tgt: self.v += (tgt - self.v) * (dt / 0.13)             # ngspice: 547 V sau 0.5 s
-        if not (self.dout & DO_K6) and not self.fail["k6_stuck"]:
+        if (self.dout & DO_K6) and not self.fail["k6_stuck"]:                  # K6 thuong mo: hut = xa
             self.v -= self.v * (dt / 1.5)                                       # 1 kOhm x 1500 uF
         self.v -= self.v * (dt / 150.0)
         if self.v_force is not None: self.v = self.v_force
@@ -185,7 +185,8 @@ class Bench:
         elif k3 and k4: self.vout = self.v
         elif k4 and k5: self.vout += (self.v - self.vout) * (dt / self.c_ext_tau)
         self.syn.v1 = self.v / 2 + self.dv / 2; self.syn.v2 = self.v / 2 - self.dv / 2
-        self.syn.vout = self.vout; self.syn.i_pk = self.i_pk; self.syn.idc = self.idc
+        self.syn.vout = self.vout; self.syn.i_pk = self.i_pk if (self.pwm or getattr(self, "i_free", False)) else 0.0;   # khoa xung thi dong ve 0, tru khi test ep (i_free)
+        self.syn.idc = self.idc
         self.syn.hw_trip = 1 if self.hw_latch else 0
 
     def _slow(self):

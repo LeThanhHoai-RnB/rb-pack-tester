@@ -125,7 +125,7 @@ typedef enum {
 #define AFE_DO_K3       (1u << 2)   /* contactor DC + */
 #define AFE_DO_K4       (1u << 3)   /* contactor DC - */
 #define AFE_DO_K5       (1u << 4)   /* ro-le nap mem DC (220 Ohm song song K3) */
-#define AFE_DO_K6       (1u << 5)   /* ro-le xa THUONG DONG: 1 = hut = NGAT dien tro xa */
+#define AFE_DO_K6       (1u << 5)   /* ro-le xa THUONG MO (phuong an B, 13/12/2026): 1 = hut = NOI dien tro xa vao bus */
 #define AFE_DO_FLT_RST  (1u << 6)   /* 1 = dang keo FLT_RST# (xoa chot cung) */
 #define AFE_DO_DRV_RST  (1u << 7)   /* 1 = dang keo DRV_RST# (xoa loi driver) */
 #define AFE_DO_LED_RUN  (1u << 8)
