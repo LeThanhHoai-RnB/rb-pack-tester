@@ -88,6 +88,7 @@ typedef struct {
     uint32_t ready;             /* 1 = tang DC/DC duoc phep mang tai */
     uint32_t t_ok;
     uint32_t t_restart;         /* ms tu lan nap/xa gan nhat */
+    uint32_t join_live;         /* 1 = luc het BUS_RAMP bus DC chung da co dien (vao bus dang chay) */
     uint32_t state_at_fault;
 } afe_seq_t;
 

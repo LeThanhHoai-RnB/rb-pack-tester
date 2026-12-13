@@ -13,9 +13,12 @@ C11,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat
 C12,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat
 GDT1,GDT 600V 20kA,Ong phong khi 600 V,,1 - Cong suat
 K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat
-RV1,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
-RV2,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
-RV3,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat
+RV1,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
+RV2,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
+RV3,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
+RY1,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat
+RY2,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat
+RY3,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat
 X11,Luoi sau cau chi nhanh (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo

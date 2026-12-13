@@ -63,7 +63,7 @@ box("MCU", "U", left=MCU_L, right=MCU_R, w=45.72)
 prj = Project("rb-acdc")
 
 # linh kien nao thuoc bo nao: theo tien to cua "cap linh kien"; khong khop -> bo mac dinh cua trang (sh.board)
-BOARD_RULES = [("Terminal M8", "KHUNG"), ("Cau chi ban dan aR 125 A", "KHUNG"), ("Cau chi nhanh", "KHUNG"), ("Cau chi day do", "KHUNG"), ("Cuon chan common-mode", "KHUNG"), ("Varistor 510", "P2"), ("Tu X2", "P2"), ("Tu Y2", "P2"),
+BOARD_RULES = [("Terminal M8", "KHUNG"), ("Cau chi ban dan aR 125 A", "KHUNG"), ("Cau chi nhanh", "KHUNG"), ("Cau chi day do", "KHUNG"), ("Cuon chan common-mode", "KHUNG"), ("Varistor 510", "P2"), ("Tu X2", "P2"), ("Tu Y2", "P2"), ("Dien tro dap tu Y", "P2"),
                ("Contactor 3P", "KHUNG"), ("Ro-le 3 cuc 16 A", "P2"), ("Dien tro nap day quan", "KHUNG"), ("Cuon cam phia", "KHUNG"), ("Dien tro dap LCL", "KHUNG"), ("Tu loc AC MKP", "P2"),
                ("Ong phong khi", "P2"), ("Dien tro xa 1 k", "KHUNG"), ("Contactor DC 1500", "KHUNG"), ("Dien tro nap DC 220", "KHUNG"),
                ("Dien tro cao ap 400 k", "S"), ("Khuech dai cach ly", "S"), ("Tu 1 nF C0G", "S"), ("DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong", "S"), ("NTC 10 k dau cot", "KHUNG")]
@@ -96,33 +96,36 @@ def power():
         cm = S("CMC3", "FL1", "CMC 3P 100A ~0.5mH", 50, y, unit=k, cls="Cuon chan common-mode 3 pha 100 A, loi nanocrystalline")
         sh.w(F["2"], cm[str(2 * k - 1)])
         G(P(36, y), "VG_%s" % ph, "U")
-        mv = S("MOV_V", "RV", "MOV 510VAC 40kA", 36, y + 4, cls="Varistor 510 VAC, 40 kA 8/20"); G(mv["1"], "FVG_%s" % ph, "R", stub=0); G(mv["2"], "MOV_N", "D")
+        mv = S("MOV_V", "RV", "MOV 510VAC d20 10kA", 36, y + 4, cls="Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)"); G(mv["1"], "FVG_%s" % ph, "R", stub=0); G(mv["2"], "MOV_N", "D")
         cx = S("C_V", "C", "X2 2.2uF 310VAC", 42, y + 4, cls="Tu X2 2.2 uF 310 VAC"); G(cx["1"], "FVG_%s" % ph, "R", stub=0); G(cx["2"], "XN_GRID", "D")
         k1 = S("CONT3A", "K1", "Contactor 3P 115A AC-1, cuon 24VDC", 74, y, unit=k, cls="Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO")
         sh.w(cm[str(2 * k)], k1[str(2 * k - 1)]); G(P(66, y), "VC_%s" % ph, "U")
         cx2 = S("C_V", "C", "X2 2.2uF 310VAC", 58, y + 4, cls="Tu X2 2.2 uF 310 VAC"); G(cx2["1"], "FVC_%s" % ph, "L", stub=0); G(cx2["2"], "XN_CONV", "D")
-        cy = S("C_V", "C", "Y2 4.7nF", 62, y + 4, cls="Tu Y2 4.7 nF 300 VAC"); G(cy["1"], "FVC_%s" % ph, "R", stub=0); G(cy["2"], "PE", "D")
+        cy = S("C_V", "C", "Y2 4.7nF", 62, y + 4, cls="Tu Y2 4.7 nF 300 VAC"); G(cy["1"], "FVG_%s" % ph, "R", stub=0)   # 13/12/2026: tu Y chuyen sang PHIA LUOI cua cuon chan (EMC, tai lieu 11)
+        ry = S("R_V", "RY%d" % k, "68R 2W dap Y", 62, y + 7, cls="Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo"); sh.w(cy["2"], ry["1"]); G(ry["2"], "PE", "D")
         # soft start AC: K2 + R bac cau qua K1
         k2 = S("REL3", "K2", "Ro-le soft start AC 3P 16A 440VAC", 70.5, y - 5, unit=k, cls="Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC")
         rp = S("R_H", "R", VAL["RPRE_AC"], 76, y - 5, cls="Dien tro nap day quan vo nhom, chiu xung")
-        G(k2[str(2 * k - 1)], "FVC_%s" % ph, "L"); sh.w(k2[str(2 * k)], rp["1"]); G(k2[str(2 * k)], "PRE_%s" % ph, "U"); sh.w(rp["2"], P(80, y - 5), P(80, y))
-        l2 = S("L_H", "L", VAL["L2"], 88, y, cls="Cuon cam phia luoi 50 uH, 100 Arms")
-        sh.w(k1[str(2 * k)], l2["1"])
+        G(k2[str(2 * k - 1)], "FVC_%s" % ph, "L"); sh.w(k2[str(2 * k)], rp["1"]); G(k2[str(2 * k)], "PRE_%s" % ph, "U"); G(rp["2"], "PRF_%s" % ph, "R")
+        sh.prj.ref("L")   # L1/L3/L5 (cuon 50 uH phia luoi) DA BO 13/12/2026: dien cam ro bien ap cach ly thay the; giu so de L2/L4/L6 va cac L khac khong doi ten
         l1 = S("L_H", "L", VAL["L1"], 106, y, cls="Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous")
-        sh.w(l2["2"], l1["1"])
+        sh.w(k1[str(2 * k)], l1["1"])
         rd = S("R_V", "R", VAL["RD"], 96, y + 4, cls="Dien tro dap LCL 0.5 Ohm 50 W khong cam"); G(P(96, y), "LM_%s" % ph, "U"); G(rd["1"], "CFF_%s" % ph, "L", stub=0)
         cf = S("C_V", "C", VAL["CF"], 96, y + 7, cls="Tu loc AC MKP 20 uF >= 480 VAC"); sh.w(rd["2"], cf["1"]); G(rd["2"], "CFT_%s" % ph, "R"); G(cf["2"], "CF_N", "D")
         h = S("HALL", "U", "Hall vong kin +-300Apk 1:2000", 118, y, cls="Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong")
         sh.w(l1["2"], h["P+"]); G(l1["2"], "AC_%s" % ph, "U"); sh.w(h["P-"], P(130, y)); G(P(130, y), "PH%s_SW" % ph, "R", stub=0)
         G(h["V+"], "+15V_H", "D"); G(h["M"], "IHALL_%s" % ph, "D", stub=5.08); G(h["V-"], "-15V_H", "D", stub=7.62)
     # cau chi nhanh re (gan khung, sat diem re): day 2.5 mm2 re tu mach 125 A phai co bao ve rieng
-    sh.frame(u(30), u(98.5), u(140), u(114.5), "A2. Cau chi nhanh re 10x38 (gan khung, dat sat diem re): vao bo P2 phia luoi / phia sau cuon chan / nhanh tu loc Cf")
+    sh.frame(u(30), u(98.5), u(140), u(114.5), "A2. Cau chi nhanh re 10x38 (gan khung, sat diem re): vao P2 phia luoi / sau cuon chan / nhanh tu loc Cf / day ve dien tro nap")
     for k, ph in enumerate("ABC"):
         sh.group = "FB"
         for x, src, dst, val, cl in ((46, "VG_%s", "FVG_%s", "gG 20A 690VAC 10x38", "Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)"),
                                      (82, "VC_%s", "FVC_%s", "gG 20A 690VAC 10x38", "Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)"),
-                                     (118, "LM_%s", "CFF_%s", "gG 25A 690VAC 10x38", "Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)")):
+                                     (110, "LM_%s", "CFF_%s", "gG 25A 690VAC 10x38", "Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)")):
             fb = S("FUSE_H", "FB", val, x, 103.5 + 4 * k, cls=cl); G(fb["1"], src % ph, "L"); G(fb["2"], dst % ph, "R")
+    for k, ph in enumerate("ABC"):   # FB10-12: bao ve doan day tu dien tro nap AC ve phia tai cua K1 (cau chi bat sat coc K1)
+        sh.group = "FB"
+        fb = S("FUSE_H", "FB", "gG 20A 690VAC 10x38", 132, 103.5 + 4 * k, cls="Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)"); G(fb["1"], "LM_%s" % ph, "L"); G(fb["2"], "PRF_%s" % ph, "R")
     sh.group = "GDT"
     gdt = S("MOV_V", "GDT", "GDT 600V 20kA", 30, 88, cls="Ong phong khi 600 V"); G(gdt["1"], "MOV_N", "U"); G(gdt["2"], "PE", "D")
     sh.text(u(44), u(88), "XN_GRID, XN_CONV, CF_N: diem sao tha noi (khong noi N / NP).\nMOV noi sao -> GDT -> PE. K2+R (soft start AC) bac cau qua K1.\nVG_A/B/C: lay ap luoi TRUOC K1 de PLL dong bo truoc khi dong.", 1.8)

@@ -10,7 +10,7 @@ void afe_ctrl_init(afe_ctrl_t *c, const afe_params_t *p)
     c->id_lim_rect = p->i_max; c->id_lim_regen = p->i_max; c->iq_ext = 0.0f;
     c->vref = 0.0f; c->xv = 0.0f; c->xid = 0.0f; c->xiq = 0.0f;
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
-    c->pl_ff = 0.0f; c->pl_lp = 0.0f;
+    c->pl_ff = 0.0f; c->pl_lp = 0.0f; c->pl_droop = 0.0f; c->pl_ffl = 0.0f; c->vref_eff = 0.0f;
     c->id = c->iq = c->idref = c->iqref = 0.0f; c->ud = c->uq = 0.0f;
     c->p_ac = 0.0f; c->q_ac = 0.0f; c->sat_i = 0u; c->sat_v = 0u;
 }
@@ -22,7 +22,7 @@ void afe_ctrl_start(afe_ctrl_t *c, const afe_params_t *p, const afe_meas_t *m)
     c->vref = vdc;                       /* bat dau doc tu ap dang co -> khong giat dong */
     c->xv = 0.0f; c->xid = 0.0f; c->xiq = 0.0f;
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
-    c->pl_ff = m->idc * vdc; c->pl_lp = c->pl_ff;
+    c->pl_ff = m->idc * vdc; c->pl_lp = c->pl_ff; c->pl_droop = c->pl_ff; c->pl_ffl = c->pl_ff; c->vref_eff = vdc;
     c->idref = 0.0f; c->iqref = 0.0f; c->sat_i = 0u; c->sat_v = 0u;
 }
 
@@ -58,11 +58,20 @@ void afe_ctrl_step(afe_ctrl_t *c, const afe_params_t *p, const afe_pll_t *pll, c
         c->pl_ff = pl;
     }
 
+    /* Loc bu tai (chi khi chung bus DC): dong DC cua mo-dun gom ca dong trao doi giua cac mo-dun; bu tai khong loc
+     * tao hoi tiep duong (thu 4 mo-dun: dao dong ~330 Hz, +-25 kW giua cac mo-dun). */
+    if (p->ff_tau > 0.0f) c->pl_ffl += (c->pl_ff - c->pl_ffl) * (Tc / afe_maxf(p->ff_tau, Tc));
+    else c->pl_ffl = c->pl_ff;
+
     /* vong ap bus -> cong suat -> id* */
     if (c->vref < c->vref_target) c->vref = afe_minf(c->vref_target, c->vref + p->vref_ramp * Tc);
     else if (c->vref > c->vref_target) c->vref = afe_maxf(c->vref_target, c->vref - p->vref_ramp * Tc);
-    ev = c->vref - vdc;
-    pref = kp_v * ev + c->xv + p->ff_load * c->pl_ff;
+    /* droop: tai chinh luu (pl > 0) ha gia tri dat, tai tra luoi nang len -> cac mo-dun chung bus DC tu chia tai.
+     * Sai so do ap bus dv giua hai mo-dun gay lech cong suat = dv / droop_v * p_rated. */
+    c->pl_droop += (pl - c->pl_droop) * (Tc / afe_maxf(p->droop_tau, Tc));
+    c->vref_eff = c->vref - p->droop_v * afe_clampf(c->pl_droop / p->p_rated, -1.5f, 1.5f);
+    ev = c->vref_eff - vdc;
+    pref = kp_v * ev + c->xv + p->ff_load * c->pl_ffl;
     idref = -pref / (1.5f * afe_maxf(pll->vdn, 100.0f));
     if (idref > c->id_lim_regen) { idref = c->id_lim_regen; c->sat_i = 1u; }
     else if (idref < -c->id_lim_rect) { idref = -c->id_lim_rect; c->sat_i = 1u; }

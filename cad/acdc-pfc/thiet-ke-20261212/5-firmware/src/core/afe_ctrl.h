@@ -20,6 +20,9 @@ typedef struct {
     float rd1, rd2, rq1, rq2;   /* bo cong huong bac 6 */
     float pl_ff;            /* cong suat bu tai sau gioi han doc [W] */
     float pl_lp;            /* cong suat tai loc 0.5 ms [W] (tac vu cham do doc tu day) */
+    float pl_ffl;           /* cong suat bu tai sau loc ff_tau [W] */
+    float pl_droop;         /* cong suat tai loc droop_tau [W], dung cho droop */
+    float vref_eff;         /* V: gia tri dat sau droop */
     /* ngo ra / quan sat */
     float id, iq, idref, iqref;
     float ud, uq;

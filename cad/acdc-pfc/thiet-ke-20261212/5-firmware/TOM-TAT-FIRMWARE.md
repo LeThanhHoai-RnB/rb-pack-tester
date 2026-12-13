@@ -10,6 +10,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Test đơn vị | **55 / 55 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 26. Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 15 / 15 file, 0 cảnh báo; mã 17,8 kB, RAM 2,1 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
 | CAN | `can/rb_acdc.dbc` (36 bản tin = 9 × 4 mô-đun, 264 tín hiệu), `can/bang-ban-tin.md`. Test xác nhận firmware phát/nhận đúng theo chính bảng sinh ra DBC. |
+| 4 mô-đun chung bus DC | Đã thêm chia tải (droop 22 V, lọc bù tải 1 ms) và thử 9 kịch bản 4 mô-đun trên mô hình: ổn định, lệch chia tải ~7 kW với sai số đo áp bus 0,3 % (mục 11.1). Các kịch bản một mô-đun ở mục 3 chạy với droop tắt để so với bảng mô phỏng. |
 | Chống tách đảo | Thử trên mô hình với mức mặc định 14 A/Hz, ±30 A (anh Hoài chốt 13/12/2026): cắt sau 114 ms với tải RLC hệ số phẩm chất 1 và 132 ms với hệ số 2,5 (mục 6). Chưa thử nhiều mô-đun song song, chưa thử theo IEC 62116. |
 
 Mọi kết quả là trên **mô hình**, chưa có gì chạy trên phần cứng.
@@ -228,6 +229,7 @@ python test_can.py              6 test CAN + DBC
 python test_seq.py              19 test trình tự
 python test_prot.py             26 test bảo vệ
 python run_closed_loop.py       9 kịch bản vòng kín (~10 s mỗi cái) → test/ket-qua/vong-kin-*.md
+python run_parallel.py           4 mô-đun chung bus DC (9 kịch bản, mỗi cái ~1 phút) → test/ket-qua/song-song-*.md
 python run_island.py 50 1       thử tách đảo (P kW, hệ số phẩm chất) → test/ket-qua/tach-dao-*.md
 python build_arm.py             biên dịch thử cho Cortex-M4F (không liên kết, không nạp)
 ```
@@ -245,3 +247,72 @@ Lưu ý: trình biên dịch Arm không mở được đường dẫn có dấu 
 7. Chạy điện áp thấp (biến áp tự ngẫu + bus 100–200 V, tải trở): PLL, vòng dòng, cân bằng điểm giữa.
 8. Tăng dần tới định mức; đo THD, PF, quá độ; so với `bang-ket-qua.md`.
 9. Thử bảo vệ có chủ đích từng cái; thử tách đảo với tải RLC thật theo IEC 62116 nếu sẽ trả lưới.
+
+## 11. Ảnh hưởng của quyết định cách ly bằng biến áp 50 Hz ở đầu vào lưới
+
+Anh Hoài chốt ngày 13/12/2026 (phiên chính): cách ly với pack bằng biến áp cách ly 50 Hz phía lưới, không dùng DC/DC cách ly. Thông số biến áp chưa chốt. **Chưa đổi tham số mặc định nào trong firmware vì quyết định này**; mục này chỉ ghi những gì đã phủ và chưa phủ.
+
+**Đã phủ bằng test hiện có:**
+
+- Điện kháng rò cộng vào phía lưới: các kịch bản `bien-ap-6*` mô hình biến áp bằng 480 µH + 0,04 Ω nối tiếp (theo tôi tính, ứng với uk 6 % ở cỡ 63 kVA / 400 V). Vòng dòng và PLL ổn định, THD 0,48 % ở 50 kW, không lỗi.
+- Trường hợp xấu nhất có biến áp (lưới 342 V, méo 5th 3 % / 7th 2 %, đảo chiều 100 kW tức thì): dòng đỉnh 173 A (ngưỡng phần mềm 185 A, cứng 190 A – dư 12 A), bus 1 080–1 124 V, góc nhảy 14° (ngưỡng 20°), tốc độ đổi tần 14 Hz/s (không giữ đủ 100 ms nên không cắt).
+
+**Chưa phủ – phải làm khi có thông số biến áp:**
+
+1. Chạy lại `run_closed_loop.py` với điện kháng rò và điện trở thật (sửa `TR6`). Nếu uk lớn hơn 6 % hoặc biến áp nhỏ hơn 63 kVA thì độ dư dòng đỉnh 12 A và độ dư góc nhảy 6° sẽ giảm; có thể phải dùng dốc tải 10 MW/s (khi đó đỉnh 143 A, góc nhảy 4°).
+2. Thử tách đảo có biến áp: `run_island.py` hiện chạy không có biến áp. Điện kháng rò nằm giữa mô-đun và tải, nhánh từ hoá nằm song song với tải, nên điểm cân bằng và thời gian cắt sẽ khác. Mức 14 A/Hz, ±30 A chưa được kiểm trong cấu hình này.
+3. Thành phần một chiều trong dòng AC: mô hình chỉ có điện kháng rò tuyến tính, không có nhánh từ hoá và bão hoà. Vòng dòng hiện không có khâu khử thành phần một chiều; sai lệch điểm không của cảm biến dòng sẽ thành dòng một chiều chạy qua cuộn dây biến áp và có thể làm bão hoà lõi. Cần quyết: thêm khâu khử trong firmware hay đặt yêu cầu cho biến áp và mạch đo.
+4. Dòng xung kích từ hoá khi đóng điện biến áp: nếu biến áp nằm sau contactor của mô-đun thì trình tự nạp mềm và các thời gian chờ phải xét lại; nếu biến áp luôn có điện phía trước thì không ảnh hưởng. Phụ thuộc sơ đồ phiên thiết kế chốt.
+5. Tỉ số biến áp và tổ đấu dây: firmware giả định điện áp tại điểm đo là 400 V dây, 50 Hz. Nếu thứ cấp khác 400 V phải đổi điện áp danh định và các ngưỡng lưới.
+6. Nhiều mô-đun chung một biến áp: điện kháng rò chung làm các vòng dòng và các khâu chống tách đảo tương tác với nhau; chưa mô phỏng.
+
+### 11.1 Bốn mô-đun chung bus DC (anh Hoài chốt 13/12/2026)
+
+Cấu hình: 4 mô-đun AC→DC, mỗi mô-đun một thứ cấp biến áp riêng, **đầu ra DC nối chung thành một bus**; 4 pack nối điện với nhau (anh Hoài chấp nhận). Firmware đã thêm chia tải và đã thử bằng `test/run_parallel.py`: 4 bản firmware điều khiển 4 mạch lực chuyển mạch, nối DC qua điện trở (hiệu dụng 31 mΩ), mỗi mô-đun một biến áp 480 µH + 40 mΩ, sai số đo áp bus mỗi mô-đun khác nhau. Mô hình **không** có tụ ngõ vào của tầng DC/DC, điện cảm dây nối DC, và chưa nối chung điểm giữa bus.
+
+**Đã thêm vào firmware (mặc định bật):**
+
+| Tham số | Giá trị | Tác dụng |
+|---|---|---|
+| `droop_v` | 22 V ở 50 kW (2 %) | Tải chỉnh lưu hạ giá trị đặt áp bus, tải trả lưới nâng lên → các mô-đun tự chia tải, không cần truyền thông. Bus chung: 1 078 V khi chỉnh lưu đủ tải, 1 122 V khi trả lưới đủ tải |
+| `droop_tau` | 1 ms | Lọc công suất dùng cho droop (5 ms: 4 mô-đun không ổn định) |
+| `ff_tau` | 1 ms | Lọc khâu bù tải. Không lọc thì 4 mô-đun **dao động ~330 Hz, đẩy ±25 kW cho nhau** rồi cắt quá áp / quá dòng: dòng DC của mỗi mô-đun gồm cả dòng trao đổi giữa các mô-đun nên bù tải trực tiếp thành hồi tiếp dương |
+| Trình tự vào bus | – | Mô-đun vào sau khi bus chung đang mang tải tự đưa bus của mình về đúng áp bus chung trước khi đóng K3 (nếu không, chênh áp do droop có thể vượt ngưỡng 20 V và báo lỗi nạp mềm DC) |
+
+Một mô-đun chạy riêng: đặt `droop_v = 0`, `ff_tau = 0` (các kịch bản so với bảng mô phỏng ở mục 3 chạy như vậy).
+
+**Kết quả 4 mô-đun** (tải 0 → +200 kW → −200 kW tức thì → +50 kW; sai số đo áp bus +0,3 / −0,3 / +0,1 / 0 %; `test/ket-qua/song-song-*.md`):
+
+| Kịch bản | Kết quả | Bus chung [V] | Công suất từng mô-đun ở 200 kW [kW] | Lệch lớn nhất so với trung bình |
+|---|---|---|---|---|
+| droop 22 V (mặc định), tải nhảy bước | 4 mô-đun RUN, không lỗi, THD 0,4–0,7 % | 1 067 – 1 132 | 43,9 / 57,2 / 48,4 / 50,7 | 7,1 kW (trả lưới 7,8 kW) |
+| như trên, tải dốc 40 MW/s | không lỗi | 1 073 – 1 123 | như trên | 7,1 kW |
+| như trên, lưới 342 V có méo | không lỗi, dòng đỉnh 160 A | 1 065 – 1 132 | 44,7 / 54,9 / 49,2 / 51,5 | 5,4 kW |
+| droop 22 V, sai số đo ±1 % (chưa hiệu chuẩn) | không lỗi nhưng chia tải kém; ở 50 kW một mô-đun trả lưới 7,6 kW trong khi mô-đun khác chỉnh lưu 38,9 kW | 1 066 – 1 129 | 36,9 / 57,2 / 48,9 / 57,2 | 13,1 kW (trả lưới 19,7; tải nhẹ 26,4) |
+| droop 11 V | không lỗi, chia tải kém hơn | 1 069 – 1 139 | 40,6 / 57,2 / 49,1 / 53,3 | 9,5 kW (trả lưới 13,3) |
+| không droop | không lỗi nhưng các mô-đun chạm giới hạn; ở 50 kW tổng: −57,8 / +57,2 / −6,3 / +57,2 kW (công suất chạy vòng) | 1 067 – 1 146 | 28,6 / 57,2 / 57,2 / 57,2 | 21,4 kW (tải nhẹ 70,4) |
+| droop 22 V, bù tải không lọc | **cả 4 mô-đun cắt** sau khi đảo chiều (BUS_OV, SW_OC, một mô-đun chốt cứng 192 A) | tới 1 206 | – | – |
+| mất 1 mô-đun (EPO) khi đang mang 150 kW | 3 mô-đun còn lại nhận tải (43,2 / 56,9 / 50,1 kW), không lỗi | 1 074 – 1 101 | – | 6,8 kW |
+| mô-đun thứ 4 vào khi 3 mô-đun đang mang 150 kW | vào được, không lỗi; sau đó 31,3 / 44,9 / 35,8 / 38,1 kW | 1 067 – 1 100 | – | 7,4 kW |
+
+Mô-đun có số đo áp bus thấp nhất nhận nhiều tải nhất và chạm giới hạn công suất (57 kW) trước; giới hạn này giữ nó không quá tải.
+
+**Một mô-đun chạy với mặc định mới** (droop + lọc bù tải, biến áp 6 %, lưới 342 V có méo, đảo chiều 100 kW tức thì): không lỗi, bus 1 067–1 131 V (không droop: 1 080–1 124 V), dòng đỉnh 145 A (không droop: 173 A), THD 1,38 % ở 50 kW. Tách đảo với mặc định mới: 114 ms (hệ số phẩm chất 1), 131 ms (hệ số 2,5).
+
+**Hệ quả và giới hạn:**
+
+- **Hiệu chuẩn đo áp bus là bắt buộc.** Lệch chia tải ≈ (sai số đo áp giữa hai mô-đun) / 22 V × 50 kW: 0,3 % → ~7 kW; 1 % → tới 26 kW và có công suất chạy vòng ở tải nhẹ. Cần hiệu chuẩn từng mô-đun về ≤ 0,3 % khi xuất xưởng, hoặc thêm khâu cân bằng chậm qua CAN (chưa làm).
+- **Áp bus đổi theo tải** trong dải 1 078–1 122 V xác lập, 1 065–1 132 V quá độ. Tầng DC/DC phải chạy được trong dải này. Dải cho phép theo yêu cầu là 1 050–1 150 V nên còn dư ít.
+- **Công suất khả dụng của cụm nhỏ hơn 4 × 50 kW** một lượng bằng độ lệch chia tải (với hiệu chuẩn 0,3 %: mô-đun nặng nhất chạm 57 kW khi tổng ~200 kW).
+- **Bốn pack chung một mạng nổi:** một điểm chạm đất ở bất kỳ pack hay mô-đun nào là sự cố của cả cụm; chỉ dùng **một** bộ giám sát cách điện cho cả mạng, và BMS của 4 pack cùng đo cách điện sẽ ảnh hưởng nhau. Firmware AC→DC không đo cách điện; việc cắt khi cách điện thấp phải do bộ giám sát và bộ điều khiển trạm ra lệnh (dừng cả 4 mô-đun).
+- **Khi một mô-đun dừng hoặc lỗi:** nó khoá xung, mở K3/K4 rồi mới xả bus riêng của nó; bus chung không bị xả. Trong ~30 ms trước khi K3 mở, tụ của nó vẫn nối vào bus chung (mô hình bỏ qua đoạn này). Mô-đun lỗi do chốt cứng không phân biệt được nguyên nhân (mục 8). Bộ điều khiển trạm phải giảm tải tổng xuống theo số mô-đun còn chạy (`PAvail` của từng mô-đun).
+- **Chống tách đảo với 4 mô-đun** cùng bơm dòng phản kháng: chưa mô phỏng.
+- **Điểm giữa bus** của 4 mô-đun nối chung hay để riêng: phiên thiết kế chưa chốt; mô phỏng để riêng.
+- Cảm biến áp cổng DC phải đo được áp bus chung khi K3/K4 còn mở (firmware dùng số đo này để nhận biết bus đang sống).
+
+### 11.2 Biến áp: một máy 250 kVA, 4 cuộn thứ cấp 63 kVA (anh Hoài chốt 13/12/2026)
+
+- Mô phỏng 4 mô-đun ở mục 11.1 coi 4 phía AC **độc lập** (mỗi mô-đun 480 µH riêng). Với một lõi chung, phần điện kháng rò nằm ở sơ cấp là **chung** cho cả 4 mô-đun, nên các vòng dòng, PLL và khâu chống tách đảo của 4 mô-đun sẽ tương tác qua phía AC. Chưa mô phỏng.
+- Cần từ nhà cung cấp: điện áp ngắn mạch từng cặp sơ cấp–thứ cấp và giữa các thứ cấp với nhau (để tách phần rò chung và phần rò riêng), điện trở cuộn dây, dòng xung kích. Có số thì sửa `run_parallel.py` thêm phần điện kháng chung rồi chạy lại.
+- Yêu cầu nên ghi khi đặt hàng: phần lớn điện kháng rò nằm ở phía thứ cấp (các thứ cấp ghép lỏng với nhau), để mô-đun này ít ảnh hưởng mô-đun kia.
+- Hỏng biến áp thì dừng cả 4 kênh; firmware không đổi gì vì việc này.

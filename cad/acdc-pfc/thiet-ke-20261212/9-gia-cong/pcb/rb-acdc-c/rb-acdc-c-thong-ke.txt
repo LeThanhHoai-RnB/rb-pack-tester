@@ -1,0 +1,58 @@
+PCB statistics report
+=====================
+- Date: 12/13/2026 8:59:31 AM
+- Project: rb-acdc-c
+- Board name: rb-acdc-c
+
+Board
+-----
+- Width: 220.0000 mm
+- Height: 160.0000 mm
+- Area: 35200.00 mm²
+- Front copper area: 2496.936 mm²
+- Back copper area: 1721.332 mm²
+- Min track clearance: 0.2016 mm
+- Min track width: 0.2500 mm
+- Min drill diameter: 0.3000 mm
+- Board stackup thickness: 1.6000 mm
+
+- Front footprint area: 5426.933 mm²
+- Back footprint area: 447.013 mm²
+- Front component density: 15.42 %
+- Back component density: 1.27 %
+Pads
+----
+- Through hole: 134
+- SMD: 573
+- Connector: 0
+- NPTH: 4
+- Castellated: 0
+- Press-fit: 0
+
+Vias
+----
+- Through vias: 342
+- Blind vias: 0
+- Buried vias: 0
+- Micro vias: 0
+
+Components
+----------
+
+|              | Front Side | Back Side | Total |
+|--------------|------------|-----------|-------|
+|THT:          |         26 |         0 |    26 |
+|SMD:          |        177 |         0 |   177 |
+|Unspecified:  |          4 |         0 |     4 |
+|Total:        |        207 |         0 |   207 |
+
+Drill holes
+-----------
+
+| Count | Shape |    X Size |    Y Size | Plated | Via/Pad | Start Layer | Stop Layer |
+|-------|-------|-----------|-----------|--------|---------|-------------|------------|
+|   342 | Round | 0.3000 mm | 0.3000 mm |    PTH |     Via |        F.Cu |       B.Cu |
+|   124 | Round | 0.9000 mm | 0.9000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
+|     8 | Round | 0.8000 mm | 0.8000 mm |    PTH |     Pad |        F.Cu |       B.Cu |
+|     4 | Round | 3.2000 mm | 3.2000 mm |   NPTH |     Pad |        F.Cu |       B.Cu |
+|     2 | Round | 1.3000 mm | 1.3000 mm |    PTH |     Pad |        F.Cu |       B.Cu |

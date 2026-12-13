@@ -7,7 +7,7 @@
 | Hạng mục | Giá trị |
 |---|---|
 | Kích thước bao | **680 × 800 × 300 mm** (rộng × sâu × cao) |
-| Khối lượng ước tính | **~109 kg** (±15 %); nặng nhất: 3 cuộn 300 µH 30 kg, vỏ thép 26 kg, 3 cuộn 50 µH 9 kg, tản nhiệt 8,7 kg |
+| Khối lượng ước tính | **~102 kg** (±15 %); nặng nhất: 3 cuộn 300 µH 30 kg, vỏ thép 26 kg, tản nhiệt 8,7 kg |
 | Vật liệu | Thép mạ kẽm; đáy và 4 vách 1,5 mm, vách ngăn 1,5 mm, nắp 1,2 mm |
 | Cấp bảo vệ mục tiêu | IP20 cho mô-đun (lỗ thông gió ≤ 5 mm); tủ ngoài lo chống bụi |
 | Lắp tủ | Đặt trên ray hoặc khay chịu ≥ 150 kg trong tủ rộng 800 mm, sâu ≥ 1000 mm. **Không phải khổ rack 19 inch** (bo P1 rộng 460 mm). Chồng được 4 mô-đun trong tủ cao 2000 mm, chừa 50 mm giữa các tầng |
@@ -20,7 +20,7 @@
 | `ban-ve-3-hinh-chieu.png` / `.svg` | Hình chiếu bằng, đứng, cạnh, có kích thước bao và bảng khối |
 | `rb-acdc-50kw-vo.step` | Mô hình 3D (các khối + vỏ), mở được bằng mọi phần mềm CAD |
 | `rb-acdc-50kw-vo.FCStd` | File FreeCAD |
-| `kiem-tra-va-cham.txt` | Kiểm tra chồng lấn giữa 81 khối: **0 cặp va chạm**; mọi khối nằm trong vỏ |
+| `kiem-tra-va-cham.txt` | Kiểm tra chồng lấn giữa 89 khối: **0 cặp va chạm**; mọi khối nằm trong vỏ |
 | `khoi-luong.csv` | Bảng khối lượng từng khối |
 | `vo_data.py`, `gen_vo_step.py`, `gen_vo_banve.py` | Dữ liệu bố trí và hai bộ sinh |
 
@@ -31,7 +31,7 @@ Dựng bằng FreeCAD 1.1 có sẵn trên máy (chạy không giao diện); khô
 1. **Khoang gió dưới (z 0–135 mm, phía trước):** 4 quạt 120 × 38 mm ở mặt trước → tản nhiệt nhôm 440 × 140 mm (3 mô-đun NPC bắt trên đế) → 3 cuộn L1 → thoát ra mặt sau.
 2. **Tầng trên (z 145 mm trở lên):** bo P1 nằm ngang, bắt lên chân mô-đun. Giàn tụ bus nằm phía sau tản nhiệt, ngăn với luồng gió nóng bên dưới bằng tấm cách điện 2 mm.
 3. **Khoang điều khiển (bên phải, sau vách thép):** bo điều khiển, nguồn 24 V, cầu đấu, rơ-le an toàn. Giắc CAN, 24 V, E-STOP ở mặt trước.
-4. **Khoang sau:** bên trái là phía lưới (contactor K1, cuộn lọc đồng pha, bo P2, cuộn L2, cầu đấu lưới); bên phải là phía DC (contactor K3/K4, cầu đấu DC); giữa là điện trở nạp/xả bắt xuống đáy vỏ để tản nhiệt và cửa thoát gió.
+4. **Khoang sau:** bên trái là phía lưới (contactor K1, cuộn lọc đồng pha, bo P2, cuộn L2, cầu đấu lưới); bên phải là phía DC (contactor K3/K4, cầu đấu DC); giữa là điện trở nạp/xả bắt xuống đáy vỏ để tản nhiệt và cửa thoát gió. *(13/12/2026: ba cuộn 50 µH đã bỏ, xem mục 8.)*
 
 Bo P1 được xoay để cạnh AC (cọc ra cuộn L1) hướng về mặt trước, cạnh giàn tụ hướng về sau.
 
@@ -58,7 +58,7 @@ Chưa mô phỏng luồng khí và chưa có đường cong quạt/tản nhiệt
 
 ## 6. Chưa làm / chưa xác minh
 
-1. Kích thước các khối là ước lượng giữ chỗ (đặc biệt cuộn L1, L2, tản nhiệt, contactor); chưa có linh kiện thật.
+1. Kích thước các khối là ước lượng giữ chỗ (đặc biệt cuộn L1, L2, tản nhiệt, contactor); chưa có linh kiện thật. *(13/12/2026: ba cuộn 50 µH đã bỏ, xem mục 8.)*
 2. Chưa có bản vẽ khai triển tôn, vị trí lỗ, đai ốc tán, bản lề, tay nắm, ray trượt.
 3. Chưa tính bền kết cấu: đáy 1,5 mm đỡ 30 kg cuộn cảm có thể cần gân tăng cứng hoặc khung.
 4. Chưa mô phỏng luồng khí; chưa kiểm tiếng ồn 4 quạt.
@@ -69,11 +69,11 @@ Chưa mô phỏng luồng khí và chưa có đường cong quạt/tản nhiệt
 
 ## 7. Cập nhật 13/12/2026 — sau khi có PCB thật của 7 bo và thêm cầu chì
 
-Tên cuộn cảm: trong các mục trên, "cuộn L1" là ba cuộn 300 µH phía bộ biến đổi và "cuộn L2" là ba cuộn 50 µH phía lưới. Schematic đánh số ngược lại (L1/L3/L5 = 50 µH, L2/L4/L6 = 300 µH); bản vẽ và mô hình 3D nay ghi theo giá trị để khỏi nhầm.
+Tên cuộn cảm: trong các mục trên, "cuộn L1" là ba cuộn 300 µH phía bộ biến đổi và "cuộn L2" là ba cuộn 50 µH phía lưới. Schematic đánh số ngược lại (L1/L3/L5 = 50 µH, L2/L4/L6 = 300 µH); bản vẽ và mô hình 3D nay ghi theo giá trị để khỏi nhầm. *(13/12/2026: ba cuộn 50 µH đã bỏ, xem mục 8.)*
 
 | Thay đổi | Trước | Nay |
 |---|---|---|
-| Bo P2 | 240 × 150, đứng | **325 × 170, nằm ngang trên giá đỡ ở z = 205 mm**, phía trên ba cuộn 50 µH và điện trở dập (bo dài hơn chiều sâu khoang sau nên không đứng được) |
+| Bo P2 | 240 × 150, đứng | **325 × 170, nằm ngang trên giá đỡ ở z = 205 mm**, phía trên ba cuộn 50 µH và điện trở dập (bo dài hơn chiều sâu khoang sau nên không đứng được) *(13/12/2026: ba cuộn 50 µH đã bỏ, xem mục 8.)* |
 | Bo C | 160 × 120 | 220 × 160, vẫn đứng trên vách ngăn phía khoang điều khiển |
 | Bo driver G (3 bo) | 80 × 70 | 120 × 82, cắm đứng trên P1; đỉnh bo cách nắp ~65 mm |
 | Bo S (mới) | chưa có | 170 × 104, đứng trên vách ngăn **phía khoang lực** để dây cao áp không phải xuyên vách; chỉ cáp tín hiệu W30 xuyên vách |
@@ -87,9 +87,21 @@ Kết quả: 81 khối, **0 cặp chồng lấn**, vẫn nằm trong vỏ 680 ×
 
 Điểm mới cần kỹ sư cơ khí xem:
 
-1. Bo P2 nằm ngay trên ba cuộn 50 µH: nhận nhiệt bốc lên từ cuộn cảm và che lối thao tác xuống dây bên dưới. Giá đỡ P2 chưa thiết kế.
+1. Bo P2 nằm ngay trên ba cuộn 50 µH: nhận nhiệt bốc lên từ cuộn cảm và che lối thao tác xuống dây bên dưới. Giá đỡ P2 chưa thiết kế. *(13/12/2026: ba cuộn 50 µH đã bỏ, xem mục 8.)*
 2. Giá đỡ cầu chì F1–F3 phía trên cuộn lọc đồng pha chưa thiết kế.
 3. Điện trở nạp AC xếp chồng 3 tầng thì hai cái trên không tản nhiệt được qua đáy vỏ; chấp nhận được vì chỉ làm việc 0,5 s mỗi lần nạp, nhưng phải giới hạn số lần nạp liên tiếp.
 4. Khoang sau đã gần kín chỗ; chưa chừa máng dây.
 5. Thanh cái (tài liệu `08-thanh-cai.md`) chưa có trong mô hình 3D.
+6. Thêm 2 quạt 80 × 25 mm ở mặt trước cho tầng trên (khối 34, đề xuất của tài liệu `7-lam-mat/09`); mô hình nay có 83 khối, 0 chồng lấn. Lỗ gió mặt trước cho hai quạt này và khe thoáng khoang điều khiển chưa vẽ.
 
+
+## 8. Cập nhật 13/12/2026 (lần 2)
+
+- **Bỏ ba cuộn 50 µH phía lưới** (điện cảm rò của biến áp cách ly thay thế). Điểm 1 ở mục 7 không còn: dưới bo P2 không còn nguồn nhiệt đáng kể.
+- **Bo P2** hạ xuống z = 150 mm, đỡ bằng 4 trụ cách điện M5 dài 145 mm bắt thẳng xuống đáy, không cần giá đỡ riêng. Còn 65 mm phía trên đế cầu chì để thay cầu chì.
+- Đế cầu chì FB1–FB9 chuyển sang chỗ cuộn 50 µH cũ; thêm đế FB10–FB12 sát contactor K1.
+- Nguồn phụ ghi lại là 240 W; kích thước khối giữ nguyên, phải kiểm khi chọn mã.
+- Nguồn phụ đổi sang khối kiểu ray DIN 63 × 125 × 114 mm (ứng viên ở tài liệu `10`), ray bắt đáy khoang điều khiển.
+- Thêm giá đỡ cầu chì lưới F1–F3 (tôn gấp 3 mm: một mặt 128 × 114 và hai chân cao 75 mm, bắc qua cuộn lọc đồng pha) và giắc 230 V phụ ở mặt sau. Cả hai ở mức khối giữ chỗ, chưa có bản vẽ gia công.
+- Kết quả: **89 khối, 0 cặp chồng lấn**, vẫn trong vỏ 680 × 800 × 300 mm, ~102 kg.
+- Biến áp và bộ chống sét nằm ngoài mô-đun, không vẽ.

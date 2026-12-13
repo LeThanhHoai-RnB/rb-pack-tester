@@ -8,12 +8,9 @@ W02,3,F3.2,FL1.5,VG_C,xám L3,A35
 W03,1,FL1.2,K1.1,VC_A,nâu L1,A35
 W03,2,FL1.4,K1.3,VC_B,đen L2,A35
 W03,3,FL1.6,K1.5,VC_C,xám L3,A35
-W04,1,K1.2,L1.1,Net-(K1-Pad2),nâu L1,A35
-W04,2,K1.4,L3.1,Net-(K1-Pad4),đen L2,A35
-W04,3,K1.6,L5.1,Net-(K1-Pad6),xám L3,A35
-W05,1,L1.2,L2.1,LM_A,nâu L1,A35
-W05,2,L3.2,L4.1,LM_B,đen L2,A35
-W05,3,L5.2,L6.1,LM_C,xám L3,A35
+W04,1,K1.2,L2.1,LM_A,nâu L1,A35
+W04,2,K1.4,L4.1,LM_B,đen L2,A35
+W04,3,K1.6,L6.1,LM_C,xám L3,A35
 W06,1,L2.2,P1 X1.1,AC_A,nâu L1,A35
 W06,2,L4.2,P1 X1.2,AC_B,đen L2,A35
 W06,3,L6.2,P1 X1.3,AC_C,xám L3,A35
@@ -39,12 +36,15 @@ W14,3,FB8.2,P2 X12.3,FVC_C,xám L3,A2.5
 W15,1,P2 X13.1,R1.1,PRE_A,nâu L1,A2.5
 W15,2,P2 X13.2,R3.1,PRE_B,đen L2,A2.5
 W15,3,P2 X13.3,R5.1,PRE_C,xám L3,A2.5
-W16,1,R1.2,K1.2,Net-(K1-Pad2),nâu L1,A2.5K
-W16,2,R3.2,K1.4,Net-(K1-Pad4),đen L2,A2.5K
-W16,3,R5.2,K1.6,Net-(K1-Pad6),xám L3,A2.5K
-W17,1,L1.2,FB3.1,LM_A,nâu L1,A2.5K
-W17,2,L3.2,FB6.1,LM_B,đen L2,A2.5K
-W17,3,L5.2,FB9.1,LM_C,xám L3,A2.5K
+W16,1,R1.2,FB10.2,PRF_A,nâu L1,A2.5
+W16,2,R3.2,FB11.2,PRF_B,đen L2,A2.5
+W16,3,R5.2,FB12.2,PRF_C,xám L3,A2.5
+W16A,1,K1.2,FB10.1,LM_A,nâu L1,A2.5K
+W16A,2,K1.4,FB11.1,LM_B,đen L2,A2.5K
+W16A,3,K1.6,FB12.1,LM_C,xám L3,A2.5K
+W17,1,L2.1,FB3.1,LM_A,nâu L1,A2.5K
+W17,2,L4.1,FB6.1,LM_B,đen L2,A2.5K
+W17,3,L6.1,FB9.1,LM_C,xám L3,A2.5K
 W18,1,FB3.2,R2.1,CFF_A,nâu L1,A2.5
 W18,2,FB6.2,R4.1,CFF_B,đen L2,A2.5
 W18,3,FB9.2,R6.1,CFF_C,xám L3,A2.5
@@ -174,9 +174,12 @@ W50,1,XT1 24V,K4.13,+24V,đỏ,C0.75
 W50,2,XT1 A4,K4.14,K4_AUX,trắng,C0.75
 W60,1,Nguồn phụ +24V,C J7.1,+24V_IN,đỏ,C1.5
 W60,2,Nguồn phụ 0V,C J7.2,GND,xanh dương,C1.5
-W61,1,C J8.1,Quạt +24V,+24V,đỏ,C0.75
-W61,2,C J8.2,Quạt PWM−,FAN_SW,đen,C0.75
-W61,3,C J8.3,Quạt TACH,FAN_TACH,vàng,C0.75
+W66,1,Giắc 230 V phụ L,Nguồn phụ L,(ngoai schematic),nâu,C1.5
+W66,2,Giắc 230 V phụ N,Nguồn phụ N,(ngoai schematic),xanh dương,C1.5
+W61,1,C J8.2,Quạt PWM,FAN_SW,xanh dương,C0.75
+W61,2,C J8.3,Quạt TACH-1,FAN_TACH,vàng,C0.75
+W65,1,Nguồn phụ +24V,Quạt +24V,(ngoai schematic),đỏ,C1.5
+W65,2,Nguồn phụ 0V,Quạt 0V,(ngoai schematic),xanh dương,C1.5
 W62,1,C J6.1,Mặt trước EPO-1,+24V,đỏ,C0.75
 W62,2,C J6.2,Mặt trước EPO-2,+24V_SAFE,đỏ,C0.75
 W63,1,C J5.1,Mặt trước CAN_H,CAN_H,đôi 1,CAN

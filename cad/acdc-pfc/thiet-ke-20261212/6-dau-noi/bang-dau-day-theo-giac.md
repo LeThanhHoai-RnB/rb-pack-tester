@@ -2,6 +2,13 @@
 
 Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào, tới đâu.
 
+**Ngoài schematic: Giắc 230 V phụ**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| L | — | W66–1 | Nguồn phụ L |
+| N | — | W66–2 | Nguồn phụ N |
+
 **Gắn khung — F1**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
@@ -41,7 +48,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_A | W17–1 | L1.2 |
+| 1 | LM_A | W17–1 | L2.1 |
 | 2 | CFF_A | W18–1 | R2.1 |
 
 **Gắn khung — FB4**
@@ -62,7 +69,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_B | W17–2 | L3.2 |
+| 1 | LM_B | W17–2 | L4.1 |
 | 2 | CFF_B | W18–2 | R4.1 |
 
 **Gắn khung — FB7**
@@ -83,8 +90,29 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_C | W17–3 | L5.2 |
+| 1 | LM_C | W17–3 | L6.1 |
 | 2 | CFF_C | W18–3 | R6.1 |
+
+**Gắn khung — FB10**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | LM_A | W16A–1 | K1.2 |
+| 2 | PRF_A | W16–1 | R1.2 |
+
+**Gắn khung — FB11**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | LM_B | W16A–2 | K1.4 |
+| 2 | PRF_B | W16–2 | R3.2 |
+
+**Gắn khung — FB12**
+
+| Chân / cực | Net | Cáp – lõi | Đi tới |
+|---|---|---|---|
+| 1 | LM_C | W16A–3 | K1.6 |
+| 2 | PRF_C | W16–3 | R5.2 |
 
 **Gắn khung — FL1**
 
@@ -197,20 +225,19 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | +24V | W61–1 | Quạt +24V |
-| 2 | FAN_SW | W61–2 | Quạt PWM− |
-| 3 | FAN_TACH | W61–3 | Quạt TACH |
+| 2 | FAN_SW | W61–1 | Quạt PWM |
+| 3 | FAN_TACH | W61–2 | Quạt TACH-1 |
 
 **Gắn khung — K1**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | VC_A | W03–1, W13–1 | FL1.2, FB2.1 |
-| 2 | Net-(K1-Pad2) | W04–1, W16–1 | L1.1, R1.2 |
+| 2 | LM_A | W04–1, W16A–1 | L2.1, FB10.1 |
 | 3 | VC_B | W03–2, W13–2 | FL1.4, FB5.1 |
-| 4 | Net-(K1-Pad4) | W04–2, W16–2 | L3.1, R3.2 |
+| 4 | LM_B | W04–2, W16A–2 | L4.1, FB11.1 |
 | 5 | VC_C | W03–3, W13–3 | FL1.6, FB8.1 |
-| 6 | Net-(K1-Pad6) | W04–3, W16–3 | L5.1, R5.2 |
+| 6 | LM_C | W04–3, W16A–3 | L6.1, FB12.1 |
 | 13 | +24V | W48–1 | XT1 24V |
 | 14 | K1_AUX | W48–2 | XT1 A1 |
 | A1 | +24V_SAFE | W42–1 | XT1 24S |
@@ -238,46 +265,25 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | A1 | +24V_SAFE | W44–1 | XT1 24S |
 | A2 | COIL_K4 | W44–2 | XT1 K4 |
 
-**Gắn khung — L1**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | Net-(K1-Pad2) | W04–1 | K1.2 |
-| 2 | LM_A | W05–1, W17–1 | L2.1, FB3.1 |
-
 **Gắn khung — L2**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_A | W05–1 | L1.2 |
+| 1 | LM_A | W04–1, W17–1 | K1.2, FB3.1 |
 | 2 | AC_A | W06–1 | P1 X1.1 |
-
-**Gắn khung — L3**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | Net-(K1-Pad4) | W04–2 | K1.4 |
-| 2 | LM_B | W05–2, W17–2 | L4.1, FB6.1 |
 
 **Gắn khung — L4**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_B | W05–2 | L3.2 |
+| 1 | LM_B | W04–2, W17–2 | K1.4, FB6.1 |
 | 2 | AC_B | W06–2 | P1 X1.2 |
-
-**Gắn khung — L5**
-
-| Chân / cực | Net | Cáp – lõi | Đi tới |
-|---|---|---|---|
-| 1 | Net-(K1-Pad6) | W04–3 | K1.6 |
-| 2 | LM_C | W05–3, W17–3 | L6.1, FB9.1 |
 
 **Gắn khung — L6**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| 1 | LM_C | W05–3 | L5.2 |
+| 1 | LM_C | W04–3, W17–3 | K1.6, FB9.1 |
 | 2 | AC_C | W06–3 | P1 X1.3 |
 
 **Ngoài schematic: Mặt trước**
@@ -307,24 +313,27 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| +24V | +24V_IN | W60–1 | C J7.1 |
-| 0V | GND | W60–2 | C J7.2 |
+| +24V | +24V_IN | W60–1, W65–1 | C J7.1, Quạt +24V |
+| 0V | GND | W60–2, W65–2 | C J7.2, Quạt 0V |
+| L | — | W66–1 | Giắc 230 V phụ L |
+| N | — | W66–2 | Giắc 230 V phụ N |
 | PE | — | W64–1 | Cọc PE vỏ |
 
 **Ngoài schematic: Quạt**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
-| +24V | +24V | W61–1 | C J8.1 |
-| PWM− | FAN_SW | W61–2 | C J8.2 |
-| TACH | FAN_TACH | W61–3 | C J8.3 |
+| +24V | — | W65–1 | Nguồn phụ +24V |
+| 0V | — | W65–2 | Nguồn phụ 0V |
+| PWM | FAN_SW | W61–1 | C J8.2 |
+| TACH-1 | FAN_TACH | W61–2 | C J8.3 |
 
 **Gắn khung — R1**
 
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | PRE_A | W15–1 | P2 X13.1 |
-| 2 | Net-(K1-Pad2) | W16–1 | K1.2 |
+| 2 | PRF_A | W16–1 | FB10.2 |
 
 **Gắn khung — R2**
 
@@ -338,7 +347,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | PRE_B | W15–2 | P2 X13.2 |
-| 2 | Net-(K1-Pad4) | W16–2 | K1.4 |
+| 2 | PRF_B | W16–2 | FB11.2 |
 
 **Gắn khung — R4**
 
@@ -352,7 +361,7 @@ Dùng khi lắp: đứng ở một giắc, mỗi chân đi cáp nào, lõi nào,
 | Chân / cực | Net | Cáp – lõi | Đi tới |
 |---|---|---|---|
 | 1 | PRE_C | W15–3 | P2 X13.3 |
-| 2 | Net-(K1-Pad6) | W16–3 | K1.6 |
+| 2 | PRF_C | W16–3 | FB12.2 |
 
 **Gắn khung — R6**
 

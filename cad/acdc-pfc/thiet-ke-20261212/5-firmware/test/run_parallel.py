@@ -1,0 +1,268 @@
+"""run_parallel.py - 4 MO-DUN AC->DC CHUNG BUS DC: 4 ban firmware (4 ban sao afe_host.dll, moi ban mot trang thai rieng)
+dieu khien 4 mach luc chuyen mach (plant.py), moi mo-dun mot thu cap bien ap rieng (phia AC doc lap), dau ra DC noi chung.
+
+Mo hinh noi DC: moi mo-dun noi vao nut bus chung qua dien tro R_LINK (cap + cau chi). Tai (tang DC/DC) la nguon cong suat
+tai nut chung. Buoc ghep = 1 chu ky dieu khien (31.25 us), giai an (backward Euler) nen dien tro hieu dung la
+R_LINK + T/C = R_LINK + 0.021 Ohm. Khong mo hinh tu ngo vao cua tang DC/DC va dien cam day noi.
+
+Sai so do ap bus cua tung mo-dun (GV, %) dua vao de xem chia tai lech bao nhieu.
+
+Cach dung:  python run_parallel.py [ten kich ban ...]     Ket qua: test/ket-qua/song-song-<ten>.md"""
+import math, os, shutil, sys, time
+import numpy as np
+from afe_host import Rig, Fw, metrics, DO_K5
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "ket-qua")
+BUILD = os.path.join(HERE, "..", "build")
+TC = 1.0 / 32000.0
+N = 4
+R_LINK = 0.010
+C_MOD = 1500e-6
+TR6 = dict(Lg=480e-6, Rg=0.04)
+
+
+class Mod(Rig):
+    def __init__(self, idx, plant_kw, gv_pct):
+        dll = os.path.join(BUILD, "afe_host_p%d_m%d.dll" % (os.getpid(), idx))
+        shutil.copyfile(os.path.join(BUILD, "afe_host.dll"), dll)
+        super().__init__(fw=Fw(dll), plant_kw=dict(plant_kw, C_ext=100e-6), addr=idx)
+        self.idx = idx; self.gv = 1.0 + gv_pct / 100.0; self.t_off = 0.0; self.hot_bus = None; self.recs = []
+
+    def _adc(self):
+        x = super()._adc()
+        for k in (6, 7, 9): x[k] = int(x[k] * self.gv + 0.5)
+        return x
+
+    def joined(self):
+        return self.pl is not None and self.aux[3]
+
+    def vdc(self):
+        return self.pl.v1 + self.pl.v2
+
+    def tick(self, p_ext, t_glob):
+        """1 mau 32 kHz. p_ext = cong suat mo-dun nay dua ra nut bus chung [W] (chi dung khi K3 dong)."""
+        if self.pl is None:
+            if self.k_in_ms == 0:
+                self._contactors()
+                if self.hot_bus is not None: self.ext_bus_v = self.hot_bus
+                self._bus_model()
+            k, self.pwm, self.ang = self.fw.fast_synth(self.syn, 1, 1)
+            self.k_in_ms += k
+            if self.pwm:
+                from plant import Plant
+                self.pl = Plant(**self.pk); self.pl.start(0.0, self.v, th0=self.ang)
+                self.pl.vout = self.vout; self.duty = (0.0, 0.0, 0.0); self.t_off = t_glob
+                self.events.append((self.t_ms, "bat xung, bus %.0f V" % self.v))
+        else:
+            if self.hot_bus is not None and not self.aux[3]:
+                self.pl.p["C_ext"] = 1.0e3; self.pl.vout = self.hot_bus      # bus chung da co dien: nguon cung phia sau K5
+            adc = self._adc()
+            da, db, dc_, pwm = self.fw.fast(adc, 1 if (self.pl.hw_trip or self.hw_latch) else 0)
+            if self.pl.hw_trip and not self.hw_latch:
+                self.hw_latch = True; self.events.append((self.t_ms, "CHOT CUNG cat (|i| dinh %.0f A)" % self.pl.ipk))
+            if not pwm:
+                self.v = self.vdc(); self.vout = self.pl.vout; self.pwm = 0
+                self.events.append((self.t_ms, "khoa xung, bus %.0f V" % self.v))
+                self.fw.L.h_synth_angle((self.pl.w * self.pl.n * self.pl.dt + self.pl.th0) % (2 * math.pi))
+                self.recs.append((self.t_off, self.pl.get_rec())); self.pl = None; self.Pl = 0.0
+            else:
+                self.Pl = p_ext if self.aux[3] else 0.0
+                self.pl.half(self.duty[0], self.duty[1], self.duty[2], self.Pl, k3=self.aux[3], k5=bool(self.dout & DO_K5) and self.aux[4])
+                self.duty = (da, db, dc_); self.pwm = 1
+                self.v = self.vdc(); self.vout = self.pl.vout
+            self.k_in_ms += 1
+            if self.k_in_ms == 32 and self.pl is not None: self._contactors()
+        if self.k_in_ms >= 32:
+            self.k_in_ms = 0
+            if self.can_on and self.t_ms % 100 == 0: self.send_cmd()
+            self._slow(); self.t_ms += 1
+            return True
+        return False
+
+    def ready(self):
+        return bool(self.rx.get("Status", {}).get("Ready", 0)) and self.joined()
+
+    def rec_all(self):
+        r = list(self.recs)
+        if self.pl is not None: r.append((self.t_off, self.pl.get_rec()))
+        out = []
+        for off, a in r:
+            a = a.astype(np.float64).copy(); a[:, 0] += off; out.append(a)
+        return np.concatenate(out) if out else np.zeros((0, 12))
+
+
+# ---- kich ban ----
+# moc thoi gian tinh tu luc CA 4 (hoac so mo-dun khoi dong dau) bao Ready
+def load_std(t):
+    if t < 0.05: return 0.0
+    return 200e3 if t < 0.30 else (-200e3 if t < 0.55 else 50e3)
+WIN_STD = [(0.22, 0.30, "chinh luu 200 kW"), (0.47, 0.55, "tra luoi 200 kW"), (0.67, 0.75, "chinh luu 50 kW")]
+
+def load_n1(t):
+    return 0.0 if t < 0.05 else 150e3
+WIN_N1 = [(0.17, 0.25, "150 kW, 4 mo-dun"), (0.42, 0.50, "150 kW, con 3 mo-dun")]
+
+def load_hot(t):
+    return 0.0 if t < 0.05 else 150e3
+WIN_HOT = [(0.17, 0.25, "150 kW, 3 mo-dun"), (2.20, 2.28, "150 kW, 4 mo-dun")]
+
+GV_CAL = (0.3, -0.3, 0.1, 0.0)       # % sai so do ap bus sau khi hieu chuan
+GV_RAW = (1.0, -1.0, 0.5, 0.0)       # % chua hieu chuan
+SCEN = {
+    # ten: (droop_v, sai so do ap, tai, cua so, t_end, tuy chon)
+    "droop-22":      (22.0, GV_CAL, load_std, WIN_STD, 0.75, {}),
+    "droop-22-doc":  (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(p_slew=40e6)),
+    "droop-22-luoi-thap": (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(plant=dict(Vll=342.0, h5=0.03, h7=0.02))),
+    "droop-22-sai-so-1pct": (22.0, GV_RAW, load_std, WIN_STD, 0.75, {}),
+    "droop-11":      (11.0, GV_CAL, load_std, WIN_STD, 0.75, {}),
+    "khong-droop":   (0.0,  GV_CAL, load_std, WIN_STD, 0.75, {}),
+    "bu-tai-khong-loc": (22.0, GV_CAL, load_std, WIN_STD, 0.75, dict(set={"par.ff_tau": 0.0})),
+    "droop-22-mat-1": (22.0, GV_CAL, load_n1, WIN_N1, 0.50, dict(trip=(3, 0.27))),
+    "droop-22-vao-nong": (22.0, GV_CAL, load_hot, WIN_HOT, 2.28, dict(late=(4, 0.30))),
+}
+
+
+def cli_set():
+    """--set par.x=1.0,par.y=2 : ghi de tham so (de do tim); --tag ten : hau to ten file ket qua"""
+    d = {}
+    for i, a in enumerate(sys.argv):
+        if a == "--set":
+            for kv in sys.argv[i + 1].split(","):
+                k, v = kv.split("="); d[k] = float(v)
+    return d
+
+def cli_tag():
+    return ("-" + sys.argv[sys.argv.index("--tag") + 1]) if "--tag" in sys.argv else ""
+
+def run_scen(name, verbose=True):
+    droop, gv, load, wins, t_end, opt = SCEN[name]
+    opt = dict(opt); opt["set"] = dict(opt.get("set", {}), **cli_set())
+    t0w = time.time()
+    pk = dict(TR6); pk.update(opt.get("plant", {}))
+    mods = [Mod(i + 1, pk, gv[i]) for i in range(N)]
+    for m in mods:
+        if m.boot() is None: return dict(name=name, err="mo-dun %d khong ra khoi INIT: %s" % (m.idx, m.fw.fault_names()))
+    for m in mods:                                   # sau boot(): Bench khoi tao lai firmware trong __init__
+        m.fw.set("par.droop_v", droop)
+        for k, v in opt.get("set", {}).items(): m.fw.set(k, v)
+    late = opt.get("late"); trip = opt.get("trip"); p_slew = opt.get("p_slew", 0.0)
+    first = [m for m in mods if not (late and m.idx == late[0])]
+    for m in first: m.cmd["Run"] = 1
+    reff = R_LINK + TC / C_MOD
+    vb = 0.0; pload = 0.0; t_glob = 0.0; t_run = None; n = 0; ms = []; done_trip = False; done_late = False
+    vb_min = 1e9; vb_max = 0.0
+    n_max = int(8.0 / TC)
+    while n < n_max:
+        J = [m for m in mods if m.joined()]
+        if t_run is None and all(m.ready() for m in first):
+            t_run = t_glob
+            for m in mods: m.events.append((m.t_ms, "ca %d mo-dun Ready, bus chung %.0f V" % (len(first), vb)))
+        tr = t_glob - t_run if t_run is not None else -1.0
+        pt = load(tr) if t_run is not None else 0.0
+        if p_slew > 0: pload += max(-p_slew * TC, min(p_slew * TC, pt - pload))
+        else: pload = pt
+        pext = {}
+        if J:
+            il = pload / vb if vb > 100.0 else 0.0
+            vs = [m.vdc() for m in J]
+            vb = (sum(vs) - reff * il) / len(J)
+            for m, v in zip(J, vs): pext[m.idx] = (v - vb) / reff * v
+            if t_run is not None:
+                vb_min = min(vb_min, vb); vb_max = max(vb_max, vb)
+        if trip and not done_trip and tr >= trip[1]:
+            mods[trip[0] - 1].epo_ok = False; done_trip = True
+            mods[trip[0] - 1].events.append((mods[trip[0] - 1].t_ms, "MO PHONG: EPO mo-dun nay (mat 1 mo-dun khi dang mang tai)"))
+        if late and not done_late and tr >= late[1]:
+            mods[late[0] - 1].cmd["Run"] = 1; done_late = True
+            mods[late[0] - 1].events.append((mods[late[0] - 1].t_ms, "lenh chay (vao bus chung dang mang tai)"))
+        if late:
+            lm = mods[late[0] - 1]
+            lm.hot_bus = vb if (J and not lm.joined()) else (None if lm.joined() else lm.hot_bus)
+        tick_ms = False
+        for m in mods: tick_ms = m.tick(pext.get(m.idx, 0.0), t_glob) or tick_ms
+        n += 1; t_glob = n * TC
+        if tick_ms:
+            ms.append([tr, vb, pload] + [m.fw.get("ctrl.pl_lp") for m in mods] + [m.fw.get("ctrl.vref_eff") for m in mods]
+                      + [m.fw.get("seq.state") for m in mods])
+            if verbose and mods[0].t_ms % 200 == 0:
+                print("   t=%5d ms  %s  bus=%7.1f V  tai=%6.1f kW  P=%s kW" % (
+                    mods[0].t_ms, "/".join(m.fw.state()[:4] for m in mods), vb, pload / 1e3,
+                    " ".join("%6.1f" % (m.fw.get("ctrl.pl_lp") / 1e3) for m in mods)), flush=True)
+            if t_run is not None and tr >= t_end: break
+            if t_run is None and any(m.fw.state() == "FAULT" for m in first): break
+    res = dict(name=name, droop=droop, gv=gv, wall=time.time() - t0w, mods=[], t_run=t_run, opt=opt, wins=[],
+               vb=(vb_min, vb_max))
+    if t_run is None:
+        res["err"] = "khong toi Ready: " + ", ".join("%d:%s %s" % (m.idx, m.state(), m.fw.fault_names()) for m in mods); return res
+    msa = np.array(ms, dtype=float)
+    recs = [m.rec_all() for m in mods]
+    for m, rec in zip(mods, recs):
+        mm = rec[:, 0] >= t_run
+        res["mods"].append(dict(idx=m.idx, state=m.state(), faults=m.fw.fault_names(), warn=int(m.fw.get("prot.warn")),
+                                events=list(m.events), trace=list(m.trace),
+                                ipk=float(np.abs(rec[mm, 1:4]).max()) if mm.any() else 0.0,
+                                vh=float(max(rec[mm, 8].max(), rec[mm, 9].max())) if mm.any() else 0.0))
+    for a, b, lab in wins:
+        row = dict(lab=lab, p=[], irms=[], thd=[], pf=[])
+        sel = (msa[:, 0] >= a) & (msa[:, 0] < b)
+        row["vb"] = float(msa[sel, 1].mean()) if sel.any() else float("nan")
+        for m, rec in zip(mods, recs):
+            t = rec[:, 0]; w = (t >= t_run + a) & (t < t_run + b)
+            if w.sum() < 100 or t[w][-1] - t[w][0] < (b - a) * 0.95:
+                row["p"].append(None); row["irms"].append(None); row["thd"].append(None); row["pf"].append(None); continue
+            row["p"].append(float(np.mean(rec[w, 11] * (rec[w, 8] + rec[w, 9]))))
+            try:
+                mt = metrics(rec.astype(np.float32) if False else rec, t_run + a, t_run + b)
+                row["irms"].append(mt["Irms"]); row["thd"].append(mt["THD50"]); row["pf"].append(mt["PF"])
+            except Exception:
+                row["irms"].append(None); row["thd"].append(None); row["pf"].append(None)
+        res["wins"].append(row)
+    res["ms"] = msa
+    if "--dump" in sys.argv:
+        for m, rec in zip(mods, recs):
+            np.save(os.path.join(BUILD, "song-song-%s-m%d.npy" % (name, m.idx)), np.column_stack([rec[::16, 0] - t_run, rec[::16, 8] + rec[::16, 9], rec[::16, 11], rec[::16, 1], rec[::16, 4]]).astype(np.float32))
+    return res
+
+
+def fmt(res):
+    L = ["### 4 mo-dun chung bus DC - kich ban `%s`" % res["name"], ""]
+    if "err" in res: return "\n".join(L + ["**KHONG CHAY DUOC:** %s" % res["err"], ""])
+    L += ["droop_v = %.0f V o 50 kW; sai so do ap bus tung mo-dun: %s %%; dien tro noi hieu dung %.0f mOhm; moi mo-dun mot bien ap 480 uH + 40 mOhm."
+          % (res["droop"], ", ".join("%+.1f" % g for g in res["gv"]), (R_LINK + TC / C_MOD) * 1e3), ""]
+    if res["opt"].get("set"): L += ["Tham so ghi de: " + ", ".join("%s = %g" % kv for kv in sorted(res["opt"]["set"].items())), ""]
+    L += ["| Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |", "|---|---|---|---|---|---|---|"]
+    def f(v, fm): return "-" if v is None else fm % v
+    for r in res["wins"]:
+        ps = [p for p in r["p"] if p is not None]
+        act = [p for p in ps if abs(p) > 500.0] or ps
+        avg = sum(act) / len(act) if act else float("nan")
+        dev = max(abs(p - avg) for p in act) if act else float("nan")
+        L.append("| %s | %.1f | %s | %.1f | %s | %s | %s |" % (
+            r["lab"], r["vb"], " / ".join(f(p / 1e3 if p is not None else None, "%.1f") for p in r["p"]), dev / 1e3,
+            " / ".join(f(v, "%.1f") for v in r["irms"]), " / ".join(f(v, "%.2f") for v in r["thd"]), " / ".join(f(v, "%.4f") for v in r["pf"])))
+    L += ["", "Bus chung tu luc Ready: %.0f .. %.0f V." % res["vb"], ""]
+    L += ["| Mo-dun | Trang thai cuoi | Loi | Canh bao | Dong L1 dinh [A] | Nua bus lon nhat [V] |", "|---|---|---|---|---|---|"]
+    for m in res["mods"]:
+        L.append("| %d | %s | %s | 0x%X | %.0f | %.0f |" % (m["idx"], m["state"], ", ".join(m["faults"]) or "khong", m["warn"], m["ipk"], m["vh"]))
+    L.append("")
+    for m in res["mods"]:
+        ev = [e for e in m["events"] if "Ready" not in e[1] or m["idx"] == 1]
+        L += ["- mo-dun %d: " % m["idx"] + "; ".join("t = %d ms: %s" % e for e in ev)]
+    L += ["", "Thoi gian chay: %.0f s." % res["wall"], ""]
+    return "\n".join(L)
+
+
+def main():
+    names = [a for a in sys.argv[1:] if a in SCEN] or list(SCEN)
+    os.makedirs(OUT, exist_ok=True)
+    for n in names:
+        print("=== %s ===" % n, flush=True)
+        res = run_scen(n, verbose="-q" not in sys.argv)
+        s = fmt(res); print(s, flush=True)
+        with open(os.path.join(OUT, "song-song-%s%s.md" % (n, cli_tag())), "w", encoding="utf-8") as f: f.write(s + "\n")
+        if "ms" in res: np.save(os.path.join(BUILD, "song-song-%s.npy" % n), res["ms"])
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

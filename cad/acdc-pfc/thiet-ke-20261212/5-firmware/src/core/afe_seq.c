@@ -26,11 +26,25 @@ void afe_seq_init(afe_app_t *a)
     s->state = AFE_ST_INIT; s->t_state = 0u; s->phase = 0u; s->t_phase = 0u;
     s->dout = 0u; s->ready = 0u; s->t_ok = 0u;
     s->t_restart = a->par.restart_lock_ms;       /* lan dau khong phai cho */
+    s->join_live = 0u;
     s->state_at_fault = AFE_ST_INIT;
     a->pwm_req = 0u; a->ai_enable = 0u; a->grid_prot_on = 0u; a->hw_trip_en = 0u;
 }
 
 static float absf_(float x) { return x < 0.0f ? -x : x; }
+
+/* Gia tri dat ap bus truoc khi dong K3. Bus DC chung dang mang tai nam lech khoi gia tri dat mot luong droop
+ * (toi +-droop_v); mo-dun vao sau phai dua bus cua minh ve dung ap bus chung, neu khong chenh ap qua K3 khong bao gio
+ * nho hon ss_dc_tol_v. Chi bam theo khi bus chung DANG SONG: seq.join_live duoc chot luc ket thuc BUS_RAMP (K4/K5 con mo)
+ * neu ap cong DC da nam trong cua so droop quanh gia tri dat; tu ngo ra chua co dien thi giu gia tri dat. */
+static float join_vref(const afe_app_t *a)
+{
+    float win = 1.5f * a->par.droop_v + 5.0f;
+    float d = a->m.vout - a->can.vset;
+    (void)win; (void)d;
+    if (a->seq.join_live) return afe_clampf(a->m.vout, a->can.vset - win, a->can.vset + win);
+    return a->can.vset;
+}
 
 void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
 {
@@ -120,7 +134,11 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
             a->pwm_req = 1u;
             if (a->pwm_on && absf_(vdc - a->can.vset) < p->ramp_tol_v && a->ctrl.vref == a->ctrl.vref_target) s->t_ok++;
             else s->t_ok = 0u;
-            if (s->t_ok >= p->ramp_ok_ms) go(a, AFE_ST_PRECHG_DC);
+            if (s->t_ok >= p->ramp_ok_ms) {
+                float win = 1.5f * p->droop_v + 5.0f, d = a->m.vout - a->can.vset;
+                s->join_live = (p->droop_v > 0.0f && d > -win && d < win) ? 1u : 0u;
+                go(a, AFE_ST_PRECHG_DC);
+            }
             else if (s->t_state > p->ramp_timeout_ms) set_fault(a, AFE_F_BUS_RAMP);
         }
         if (!run && s->state == AFE_ST_BUS_RAMP) go(a, AFE_ST_STOPPING);
@@ -128,7 +146,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
 
     case AFE_ST_PRECHG_DC:
         /* dong K4 (cuc am) + K5 (220 Ohm) de can bang voi bus DC chung / tu ngo vao tang DC/DC */
-        a->ctrl.vref_target = a->can.vset;
+        a->ctrl.vref_target = join_vref(a);
         if (p->dc_precharge_en) s->dout = AFE_DO_K6 | AFE_DO_K1 | AFE_DO_K4 | AFE_DO_K5;
         else s->dout = AFE_DO_K6 | AFE_DO_K1 | AFE_DO_K4;
         if ((in->din & AFE_DI_K4_AUX) && s->t_state >= p->ss_dc_min_ms && absf_(vdc - a->m.vout) < p->ss_dc_tol_v) s->t_ok++;
@@ -139,7 +157,7 @@ void afe_seq_step(afe_app_t *a, const afe_slow_in_t *in)
         break;
 
     case AFE_ST_CLOSE_DC:
-        a->ctrl.vref_target = a->can.vset;
+        a->ctrl.vref_target = join_vref(a);
         s->dout = AFE_DO_K6 | AFE_DO_K1 | AFE_DO_K4 | AFE_DO_K3 | (p->dc_precharge_en ? AFE_DO_K5 : 0u);
         if (s->phase == 0u) {
             if (in->din & AFE_DI_K3_AUX) { s->phase = 1u; s->t_phase = 0u; }

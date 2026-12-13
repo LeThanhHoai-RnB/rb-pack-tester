@@ -35,9 +35,10 @@ P1,5 - Giac noi giua cac bo,"Giac cao ap 3 cuc, buoc >= 12.5 mm",Lay mau ap bus 
 P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-A,1,X8
 P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-B,1,X9
 P1,5 - Giac noi giua cac bo,Hang chan cao ap 9 cuc (theo chan phu mo-dun + DCP),Giac bo driver G-C,1,X10
-P2,1 - Cong suat,"Varistor 510 VAC, 40 kA 8/20",MOV 510VAC 40kA,3,RV1 RV2 RV3
+P2,1 - Cong suat,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",MOV 510VAC d20 10kA,3,RV1 RV2 RV3
 P2,1 - Cong suat,Tu X2 2.2 uF 310 VAC,X2 2.2uF 310VAC,6,C1 C2 C5 C6 C9 C10
 P2,1 - Cong suat,Tu Y2 4.7 nF 300 VAC,Y2 4.7nF,3,C3 C7 C11
+P2,1 - Cong suat,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",68R 2W dap Y,3,RY1 RY2 RY3
 P2,1 - Cong suat,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",Ro-le soft start AC 3P 16A 440VAC,1,K2
 P2,1 - Cong suat,Tu loc AC MKP 20 uF >= 480 VAC,20uF 480VAC MKP,3,C4 C8 C12
 P2,1 - Cong suat,Ong phong khi 600 V,GDT 600V 20kA,1,GDT1
@@ -178,12 +179,12 @@ KHUNG,1 - Cong suat,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",aR 125A 
 KHUNG,1 - Cong suat,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",CMC 3P 100A ~0.5mH,1,FL1
 KHUNG,1 - Cong suat,"Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO","Contactor 3P 115A AC-1, cuon 24VDC",1,K1
 KHUNG,1 - Cong suat,"Dien tro nap day quan vo nhom, chiu xung",22R 50W xung>=200J,3,R1 R3 R5
-KHUNG,1 - Cong suat,"Cuon cam phia luoi 50 uH, 100 Arms",50uH 100Arms,3,L1 L3 L5
 KHUNG,1 - Cong suat,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",300uH 100Arms Isat>=200A,3,L2 L4 L6
 KHUNG,1 - Cong suat,Dien tro dap LCL 0.5 Ohm 50 W khong cam,0R5 50W,3,R2 R4 R6
 KHUNG,1 - Cong suat,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",gG 20A 690VAC 10x38,3,FB1 FB4 FB7
 KHUNG,1 - Cong suat,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",gG 20A 690VAC 10x38,3,FB2 FB5 FB8
 KHUNG,1 - Cong suat,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",gG 25A 690VAC 10x38,3,FB3 FB6 FB9
+KHUNG,1 - Cong suat,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",gG 20A 690VAC 10x38,3,FB10 FB11 FB12
 KHUNG,1 - Cong suat,"Dien tro xa 1 k, chiu xung >= 1 kJ, co cau chi nhiet",1k xung>=1kJ,1,R31
 KHUNG,1 - Cong suat,"Contactor DC 1500 VDC / 150 A (kieu EV), cuon 24 VDC, tiep diem phu",Contactor DC 1500V 150A,2,K3 K4
 KHUNG,1 - Cong suat,"Dien tro nap DC 220 Ohm, chiu xung >= 1 kJ",220R xung>=1kJ,1,R32

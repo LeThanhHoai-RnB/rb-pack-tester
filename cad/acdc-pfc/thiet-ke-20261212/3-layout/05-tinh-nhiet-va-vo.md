@@ -8,14 +8,14 @@
 |---|---|
 | Tản nhiệt đã hợp lý chưa? | **Chưa khẳng định được.** Tính sơ bộ cho thấy làm được bằng gió cưỡng bức, nhưng biên hẹp: tản nhiệt phải đạt ≤ 0,03 K/W và nhiệt độ mối nối ước ~111 °C ở trường hợp xấu nhất. Chưa chọn tản nhiệt và quạt cụ thể. |
 | Layout đã hợp lý chưa? | Bo P1 hợp lý về điện ở mức nháp (đường lực một chiều, mặt phẳng DC xếp chồng, tụ film sát mô-đun, DRC 0 lỗi theo luật cách điện). Từ 12/12/2026 cả 7 bo đã đi mạch và qua DRC (xem `04-layout-va-quy-tac.md` mục 2b). Chưa hoàn chỉnh: footprint là hình giữ chỗ, bề rộng dây chưa tính theo dòng, bo C đặt linh kiện tự động, chưa có lỗ đỡ giàn tụ. |
-| Vỏ thiết bị đã thiết kế đúng chưa? | Đã có bản khái niệm ở `../4-vo/06-vo-thiet-bi.md` (680 × 800 × 300 mm, ~106 kg, 3D STEP). Chưa phải bản vẽ chế tạo; cần kỹ sư cơ khí duyệt. Bản bố trí phẳng 800 × 520 mm trong tài liệu 04 được thay bằng bố trí hai tầng này. |
+| Vỏ thiết bị đã thiết kế đúng chưa? | Đã có bản khái niệm ở `../4-vo/06-vo-thiet-bi.md` (680 × 800 × 300 mm, ~102 kg, 3D STEP). Chưa phải bản vẽ chế tạo; cần kỹ sư cơ khí duyệt. Bản bố trí phẳng 800 × 520 mm trong tài liệu 04 được thay bằng bố trí hai tầng này. |
 
 ## 2. Tổn hao cần tản
 
 | Nguồn nhiệt | 50 kW, lưới 400 V | 50 kW, lưới thấp 342 V |
 |---|---|---|
 | 3 mô-đun NPC (lên tản nhiệt) | 1057 W | 1266 W |
-| Cuộn L1 + L2 (đồng + lõi, ước) | ~340 W | ~450 W |
+| Cuộn cảm 300 µH (đồng + lõi, ước; gồm cả ~30–45 W của ba cuộn 50 µH đã bỏ 13/12/2026) | ~340 W | ~450 W |
 | Tụ bus (ESR, ước) | ~150 W | ~200 W |
 | Khác (Rd, cân bằng, nguồn phụ) | ~125 W | ~125 W |
 | **Tổng trong vỏ** | **~1,7 kW** | **~2,0 kW** |

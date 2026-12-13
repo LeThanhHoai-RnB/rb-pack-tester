@@ -4,7 +4,7 @@ Bản nháp 13/12/2026. **Chưa được kỹ sư điện tử công suất duy�
 
 ## 1. Kết quả
 
-- **53 cáp / bó dây, 188 lõi**, cộng 3 chỗ cắm trực tiếp bo–bo (ba bo driver cắm lên P1, không dây). Con số này đã gồm 17 cầu chì thêm ngày 13/12/2026 (mục 5).
+- **54 cáp / bó dây, 189 lõi**, cộng 3 chỗ cắm trực tiếp bo–bo (ba bo driver cắm lên P1, không dây). Con số này đã gồm 17 cầu chì thêm ngày 13/12/2026 (mục 5).
 - Mọi lõi đã được kiểm chéo với netlist schematic: **127 net đi ra khỏi một bo hoặc có linh kiện gắn khung đều liên thông, 0 lỗi**. Mọi chân của 38 giắc nối giữa các bo đều có lõi cáp.
 - Phép kiểm có tác dụng thật: tôi cố ý làm sai 4 kiểu (bỏ một cáp, đảo hai chân Hall, lệch thứ tự chân một giắc 16 cực, đấu thiếu một dây cuộn rơ-le) và cả 4 lần nó đều báo lỗi đúng chỗ.
 - 15 đầu cực phải bắt 2 dây (trên FL1, K1, K3, J2 và ba cuộn cảm phía lưới) — liệt kê trong `kiem-tra-dau-noi.txt`. Không đầu cực nào quá 2 dây.
@@ -49,7 +49,7 @@ Tất cả sinh bằng `tools/gen_dau_noi.py` (chạy bằng Python của KiCad,
 2. **Các đoạn dây trước cầu chì (W11, W13, W17, W23, W27) vẫn không có bảo vệ**, dài ước 300–550 mm theo mô hình khối. Phải giữ ngắn nhất có thể, cách điện kép, đi tách khỏi vỏ. Cách triệt để hơn là đưa cầu chì dây đo lên thẳng bo P1 và P2 ở lần sửa PCB sau.
 3. **Cỡ cầu chì nhánh là chọn sơ bộ** (20 A cho hai nhánh vào P2, 25 A cho nhánh tụ lọc Cf). Chưa phối hợp với dòng xung của MOV 40 kA trên P2 (cầu chì 20 A có thể đứt khi sét đánh), và chưa tính dòng gợn thật qua Cf.
 4. **Chưa biết nguồn phụ 24 V lấy điện từ đâu.** Nguồn phụ chưa được thiết kế chi tiết. Nó phải có điện trước khi K1 đóng, nên không thể lấy sau K1. Cáp cấp AC cho nguồn phụ vì thế chưa có trong danh sách.
-5. **Giắc quạt J8 chỉ có một đường điều tốc và một đường báo tốc độ cho 4 quạt.** Bốn quạt 120 × 38 loại áp cao có thể ăn tổng cộng vài ampe ở 24 V; phải kiểm lại MOSFET quạt và cầu chì 5 A trên bo C, và chỉ giám sát được một quạt. Việc này thuộc bước thiết kế làm mát.
+5. **Quạt (đã xử lý ở tài liệu `7-lam-mat/09`):** dùng quạt 4 dây lấy 24 V thẳng từ nguồn phụ qua cầu chì 8 A (cáp W65); bo C chỉ điều tốc qua J8.2 và nhận báo tốc độ quạt số 1 qua J8.3 (cáp W61); J8.1 để trống. Năm quạt còn lại chưa được giám sát trực tiếp.
 6. **Cáp PWM tới bo G-A dài khoảng 750 mm** (bo C nằm bên kia vách ngăn). Chạy được với cáp xoắn đôi có bọc, nhưng nên xét dời bo C hoặc đổi thứ tự pha để rút ngắn.
 7. **Tiết diện dây là chọn sơ bộ.** Tôi lấy 35 mm² cho 85 A với giả định trong vỏ 60 °C và dây 90 °C, theo trí nhớ về bảng dòng cho phép, chưa tra IEC 60364-5-52 / IEC 61439-1.
 8. **Chiều dài là ước lượng ±30 %** từ mô hình khối 3D (đã cập nhật 13/12/2026, có đủ cầu chì, điện trở dập và bo S).
@@ -70,3 +70,15 @@ Lần lập danh sách cáp đầu tiên cho thấy hai chỗ hở: dây 2,5 mm�
 | FS7, FS8 | 2 | Cầu đấu J2 → bo S (OUT_P, OUT_N) | gPV 1 A, 1500 V DC, 10 × 38 |
 
 Cả 17 cầu chì gắn trên khung, không nằm trên bo nào, nên **hình dạng PCB của P1, P2, S không đổi**. Chỉ tên net trên P2 và S đổi (thêm tiền tố F hoặc S_ cho phần sau cầu chì); P2 và S đã được sinh lại và qua DRC 0 vi phạm. Bo C và ba bo driver không đổi gì.
+
+## 6. Cập nhật 13/12/2026 (lần 2) — theo năm đề xuất anh Hoài duyệt
+
+Số liệu hiện tại: **55 cáp, 191 lõi**, 0 lỗi so với netlist (thay cho các con số ở mục 1). Schematic: 566 linh kiện, ERC 0 lỗi; netlist và linh kiện của cả 7 bo mạch không đổi, nên không phải làm lại PCB.
+
+| Việc | Đã làm |
+|---|---|
+| 1. Dây về của điện trở nạp AC | Thêm 3 cầu chì FB10–FB12 (20 A, đế 3 cực bắt sát K1). Cáp W16 nay đi từ điện trở tới cầu chì; đoạn W16A từ K1 tới cầu chì ước 400 mm, cách điện kép. Điểm lưu ý 1 ở mục 4 đã được xử lý |
+| 2. Đoạn dây trước cầu chì | Giữ nguyên cho mẫu đầu (ngắn, cách điện kép, đi riêng). **Việc cho lần sửa PCB sau:** đưa cầu chì dây đo lên bo P1 và P2, cùng lúc nới khe cách điện cao áp–hạ áp |
+| 3. Chống sét | Bộ chống sét chính loại lắp ray đặt ở **sơ cấp biến áp**, cầu chì dự phòng theo hãng — nằm ngoài mô-đun, chưa chọn mã. Varistor trên bo P2 giữ làm bảo vệ tinh; cỡ cầu chì FB1/4/7 phải lấy theo datasheet varistor khi chọn mã |
+| 4. Cuộn 50 µH phía lưới | **Đã bỏ** (L1, L3, L5 và cáp W05). K1 nối thẳng sang cuộn 300 µH. Nhánh tụ lọc trích ở đầu vào cuộn 300 µH. Điều kiện: biến áp có điện áp ngắn mạch ≥ 4 % |
+| 5. Nguồn phụ | 240 W, lấy 230 V từ phía sơ cấp biến áp qua giắc riêng ở mặt sau (cáp W66), áp-tô-mát 6 A ở tủ đầu vào |

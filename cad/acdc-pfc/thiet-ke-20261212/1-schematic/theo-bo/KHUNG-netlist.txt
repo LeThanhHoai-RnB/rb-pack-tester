@@ -32,16 +32,13 @@ GRID_L3            F3.1 J1.3
 K1_AUX             [ra ngoai] K1.14
 K3_AUX             [ra ngoai] K3.14
 K4_AUX             [ra ngoai] K4.14
-LM_A               FB3.1 L1.2 L2.1
-LM_B               FB6.1 L3.2 L4.1
-LM_C               FB9.1 L5.2 L6.1
+LM_A               FB10.1 FB3.1 K1.2 L2.1
+LM_B               FB11.1 FB6.1 K1.4 L4.1
+LM_C               FB12.1 FB9.1 K1.6 L6.1
 NP                 [ra ngoai] FS5.1
 NTC1               [ra ngoai] RT1.1
 NTC2               [ra ngoai] RT2.1
 NTC3               [ra ngoai] RT3.1
-Net-(K1-Pad2)      K1.2 L1.1 R1.2
-Net-(K1-Pad4)      K1.4 L3.1 R3.2
-Net-(K1-Pad6)      K1.6 L5.1 R5.2
 OUT_N              FS8.1 J2.2 K4.2
 OUT_P              [ra ngoai] FS7.1 J2.1 K3.2 R32.2
 PE                 [ra ngoai] J1.4 J2.3
@@ -49,6 +46,9 @@ PRE_A              [ra ngoai] R1.1
 PRE_B              [ra ngoai] R3.1
 PRE_C              [ra ngoai] R5.1
 PRE_DC             [ra ngoai] R32.1
+PRF_A              FB10.2 R1.2
+PRF_B              FB11.2 R3.2
+PRF_C              FB12.2 R5.2
 S_DCN              [ra ngoai] FS6.2
 S_DCP              [ra ngoai] FS4.2
 S_NP               [ra ngoai] FS5.2

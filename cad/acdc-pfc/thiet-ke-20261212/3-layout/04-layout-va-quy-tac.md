@@ -49,7 +49,7 @@ Chưa có trên P1: giắc NTC của mô-đun, lỗ đỡ giữa giàn tụ, l�
 |---|---|---|---|---|---|
 | G-A, G-B, G-C | `rb-acdc-g-a/b/c.kicad_pcb` | 50 / 43 mỗi bo | 395–411 đoạn / 96–100 via | 15 cặp lớp: 14 mm cao áp–hạ áp; 6,3 mm giữa hai đảo kề; 12,5 mm giữa đảo không kề | **0 vi phạm, 0 chỗ chưa nối** |
 | S | `rb-acdc-s.kicad_pcb` | 56 / 59 | 220 / 33 | 88 cặp lớp: 14 mm tới hạ áp; 12,5 mm giữa 4 miền G/P/N/O; 6,3 mm pha–pha và nửa bus; 4 mm giữa hai nút kề của chuỗi chia áp | **0 / 0** |
-| P2 | `rb-acdc-p2.kicad_pcb` | 24 / 19 | 89 / 0 | Mọi net lưới cách nhau ≥ 6,3 mm, dây 3 mm; cuộn rơ-le 24 V cách mạch lưới ≥ 14 mm | **0 / 0** |
+| P2 | `rb-acdc-p2.kicad_pcb` | 27 / 22 | 98 / 1 | Mọi net lưới cách nhau ≥ 6,3 mm, dây 3 mm; cuộn rơ-le 24 V cách mạch lưới ≥ 14 mm | **0 / 0** |
 | C | `rb-acdc-c.kicad_pcb` | 203 / 168 | 2035 / 342 | Toàn hạ áp (≤ 24 V): khe hở 0,2 mm, dây 0,25 mm | **0 / 0** |
 
 Mỗi bo có kèm `.kicad_pro` (lớp net), `.kicad_dru` (luật khoảng cách), `-drc.rpt` (báo cáo DRC), `-vi-tri.csv` (toạ độ linh kiện), `-render.png` (hình nhìn từ trên).

@@ -2,36 +2,36 @@
 J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat,KHUNG,,1
 F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_A,1
 FL1,CMC 3P 100A ~0.5mH,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",,1 - Cong suat,KHUNG,AC_A,2
-RV1,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat,P2,AC_A,3
+RV1,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_A,3
 C1,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_A,4
 K1,"Contactor 3P 115A AC-1, cuon 24VDC","Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO",,1 - Cong suat,KHUNG,AC_A,5
 C2,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_A,6
 C3,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat,P2,AC_A,7
-K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat,P2,AC_A,8
-R1,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_A,9
-L1,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat,KHUNG,AC_A,10
+RY1,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat,P2,AC_A,8
+K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat,P2,AC_A,9
+R1,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_A,10
 L2,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat,KHUNG,AC_A,11
 R2,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat,KHUNG,AC_A,12
 C4,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat,P2,AC_A,13
 U1,Hall vong kin +-300Apk 1:2000,"Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat,P1,AC_A,14
 F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_B,1
-RV2,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat,P2,AC_B,2
+RV2,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_B,2
 C5,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_B,3
 C6,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_B,4
 C7,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat,P2,AC_B,5
-R3,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_B,6
-L3,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat,KHUNG,AC_B,7
+RY2,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat,P2,AC_B,6
+R3,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_B,7
 L4,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat,KHUNG,AC_B,8
 R4,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat,KHUNG,AC_B,9
 C8,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat,P2,AC_B,10
 U2,Hall vong kin +-300Apk 1:2000,"Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat,P1,AC_B,11
 F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_C,1
-RV3,MOV 510VAC 40kA,"Varistor 510 VAC, 40 kA 8/20",,1 - Cong suat,P2,AC_C,2
+RV3,MOV 510VAC d20 10kA,"Varistor 510 VAC, dia 20 mm, Imax 10 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_C,2
 C9,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_C,3
 C10,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_C,4
 C11,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat,P2,AC_C,5
-R5,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_C,6
-L5,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat,KHUNG,AC_C,7
+RY3,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat,P2,AC_C,6
+R5,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_C,7
 L6,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat,KHUNG,AC_C,8
 R6,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat,KHUNG,AC_C,9
 C12,20uF 480VAC MKP,Tu loc AC MKP 20 uF >= 480 VAC,,1 - Cong suat,P2,AC_C,10
@@ -45,6 +45,9 @@ FB6,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc
 FB7,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat,KHUNG,FB,7
 FB8,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",,1 - Cong suat,KHUNG,FB,8
 FB9,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",,1 - Cong suat,KHUNG,FB,9
+FB10,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat,KHUNG,FB,10
+FB11,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat,KHUNG,FB,11
+FB12,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat,KHUNG,FB,12
 GDT1,GDT 600V 20kA,Ong phong khi 600 V,,1 - Cong suat,P2,GDT,1
 Q1,S1A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat,P1,NPC_A,1
 Q2,S2A 1200V 150-200A,"1/4 module NPC 3 muc 1200 V / 150-200 A (1 module / pha, co NTC)",,1 - Cong suat,P1,NPC_A,2

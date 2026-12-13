@@ -24,28 +24,35 @@ for bx, by, dx, dy in ((80, 310, 64, 40), (220, 310, 64, 40), (360, 310, 64, 40)
 # --- khoang dieu khien (ben phai vach ngan)
 add(10, "Vach ngan thep (luc | dieu khien)", "vo", 515, T, T, 1.5, 478.5, H - 2 * T, 2.6)
 add(11, "Bo dieu khien C 220x160 (dung, tren vach)", "dk", 522, 60, 100, 12, 220, 160, 0.45)
-add(12, "Nguon phu 24 V 150 W", "dk", 630, 60, 20, 40, 160, 100, 0.9)
+add(12, "Nguon phu 24 V 240 W kieu ray DIN 63x125x114 (ray bat day vo)", "dk", 610, 60, 10, 63, 125, 114, 1.0)
 add(13, "Cau dau dieu khien + ro-le an toan", "dk", 540, 260, 20, 80, 180, 60, 0.6)
 add(14, "Giac mat truoc: CAN x2, 24 V, E-STOP, den", "dk", 535, -12, 60, 120, 12, 100, 0.3)
 # --- khoang sau: AC ben trai, DC ben phai
 add(15, "Contactor K1 3P 115 A", "luc", 30, 500, 5, 120, 140, 150, 2.5)
 add(16, "Cuon loc dong pha", "tu", 30, 660, 5, 110, 110, 70, 3.0)
-add(17, "Bo P2 325x170 loc luoi + nap mem AC (nam ngang tren gia do)", "luc", 165, 505, 205, 325, 170, 47, 1.9)
-for i in range(3): add(18, "Cuon 50 uH phia luoi L1 L3 L5", "tu", 225, 500 + 97 * i, 5, 90, 90, 100, 3.0)
-for i in range(3): add(19, "Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong, canh K1)", "nhiet", 168, 672, T + 36 * i, 50, 100, 30, 0.2)
+add(17, "Bo P2 325x170 loc luoi + nap mem AC (nam ngang tren 4 tru M5 xuong day)", "luc", 165, 505, 150, 325, 170, 47, 1.9)
+for x in (169, 474):
+    for y in (509, 659): add(36, "Tru do bo P2 M5 x 145 (4 cai, cach dien)", "vo", x, y, 5, 12, 12, 145, 0.03)
+# khoi 18 (3 cuon 50 uH phia luoi) DA BO 13/12/2026: dien cam ro bien ap cach ly thay the. Neu uk bien ap < 4 %: them cuon khang noi tiep canh bien ap, ngoai vo.
+for i in range(3): add(19, "Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong, canh K1)", "nhiet", 178, 672, T + 36 * i, 50, 100, 30, 0.2)
 for i in range(2): add(20, "Dien tro nap DC 220 Ohm / xa 1 kOhm", "nhiet", 330, 690, T + 40 * i, 165, 60, 30, 0.45)
 for i in range(2): add(21, "Contactor DC K3, K4", "luc", 530, 500 + 110 * i, 5, 80, 100, 95, 1.2)
 add(22, "Cau dau luoi L1 L2 L3 (M8) - mat sau", "luc", 30, 770, 180, 130, 28, 70, 0.6)
 add(23, "Cau dau DC+ DC- (M8) - mat sau", "luc", 540, 770, 180, 110, 28, 70, 0.5)
-add(24, "Coc noi dat PE M8", "vo", 320, 786, 15, 30, 12, 30, 0.1)
+add(24, "Coc noi dat PE M8 (giua J1 va cua thoat gio)", "vo", 165, 786, 15, 30, 12, 30, 0.1)
 # --- bo sung 13/12/2026: bo S, dien tro dap, cau chi luoi, cau chi nhanh, cau chi day do
 add(29, "Bo S do ap cach ly 170x104 (dung, mat luc cua vach)", "dk", 501, 292, 150, 12, 170, 104, 0.25)
 for i in range(3): add(30, "Dien tro dap Rd 0,5 Ohm R2 R4 R6 (bat day vo)", "nhiet", 330, 500 + 60 * i, T, 100, 50, 30, 0.2)
 add(31, "Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)", "luc", 30, 655, 85, 120, 110, 60, 1.2)
-add(32, "De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)", "luc", 165, 500, 5, 58, 162, 80, 0.6)
+add(37, "Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)", "vo", 26, 653, 80, 128, 114, 3, 0.4)
+for x in (26, 151): add(37, "Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)", "vo", x, 653, 5, 3, 114, 75, 0.2)
+add(38, "Giac 230 V phu (mat sau, khoang phai)", "dk", 655, 786, 110, 20, 12, 40, 0.05)
+add(32, "De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)", "luc", 228, 500, 5, 58, 162, 80, 0.6)
+add(35, "De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat K1)", "luc", 155, 525, 5, 58, 54, 80, 0.2)
 for i in range(3): add(33, "Cau chi day do FS (8 cai, kieu gan tren day)", "luc", 4, 295, 150 + 24 * i, 22, 80, 22, 0.05)      # FS4-6 canh X7 cua P1
 for i in range(3): add(33, "Cau chi day do FS (8 cai, kieu gan tren day)", "luc", 492, 505, 205 + 24 * i, 22, 80, 22, 0.05)    # FS1-3 canh X17 cua P2
 for i in range(2): add(33, "Cau chi day do FS (8 cai, kieu gan tren day)", "luc", 655, 690, 180 + 24 * i, 22, 80, 22, 0.05)    # FS7-8 canh J2
+for x in (150, 300): add(34, "Quat 80x80x25 cho tang tren (2 cai, de xuat 13/12)", "gio", x, T, 185, 80, 25, 80, 0.1)
 CAPS = [p1(80 + 46 * i, y) for i in range(6) for y in (45, 85, 125, 165)]   # 24 tu bus D35 x 50
 CAP_D, CAP_H, CAP_KG = 35.0, 50.0, 0.085
 VENT = (200.0, 30.0, 300.0, 230.0)             # cua thoat gio mat sau: x, z, rong, cao (ton duc lo, ti le ho ~50 %)

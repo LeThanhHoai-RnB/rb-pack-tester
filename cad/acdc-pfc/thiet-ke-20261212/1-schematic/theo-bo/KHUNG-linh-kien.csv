@@ -11,6 +11,9 @@ FB6,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc
 FB7,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 phia luoi)",,1 - Cong suat
 FB8,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh vao bo P2 sau cuon chan)",,1 - Cong suat
 FB9,gG 25A 690VAC 10x38,"Cau chi nhanh gG 25 A / 690 VAC 10x38, de cau chi 3 cuc (nhanh tu loc Cf)",,1 - Cong suat
+FB10,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat
+FB11,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat
+FB12,gG 20A 690VAC 10x38,"Cau chi nhanh gG 20 A / 690 VAC 10x38, de 3 cuc bat sat coc K1 (day ve cua dien tro nap AC)",,1 - Cong suat
 FL1,CMC 3P 100A ~0.5mH,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",,1 - Cong suat
 FS1,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
 FS2,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), de cau chi 1 cuc, dat sat diem lay mau",,3 - Do luong va bao ve
@@ -25,11 +28,8 @@ J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat
 K1,"Contactor 3P 115A AC-1, cuon 24VDC","Contactor 3P >=115 A AC-1 / 440 VAC, cuon 24 VDC, co tiep diem phu NO",,1 - Cong suat
 K3,Contactor DC 1500V 150A,"Contactor DC 1500 VDC / 150 A (kieu EV), cuon 24 VDC, tiep diem phu",,1 - Cong suat
 K4,Contactor DC 1500V 150A,"Contactor DC 1500 VDC / 150 A (kieu EV), cuon 24 VDC, tiep diem phu",,1 - Cong suat
-L1,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
 L2,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
-L3,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
 L4,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
-L5,50uH 100Arms,"Cuon cam phia luoi 50 uH, 100 Arms",,1 - Cong suat
 L6,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat
 R1,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
 R2,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat

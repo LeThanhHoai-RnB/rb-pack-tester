@@ -62,6 +62,7 @@ def footprint(c):
         if cls.startswith(("Tu gom 10 uF", "Tu gom 22 uF")): return "C_1206", two(pins, 1.5, 1.0, 1.6), (4.6, 2.2)
         if cls.startswith("Tu X2"): return "CAP_X2_BOX_32x18_P28", two(pins, 14.0, 2.4, 2.4, 1.2), (32, 18)
         if cls.startswith("Tu Y2"): return "CAP_Y2_P10", two(pins, 5.0, 2.2, 2.2, 1.0), (13, 6)
+        if cls.startswith("Dien tro dap tu Y"): return "R_TRUC_2W_P15", two(pins, 7.5, 2.2, 2.2, 1.0), (18, 5)
         if cls.startswith("Tu loc AC MKP"): return "CAP_MKP_BOX_58x45_P52", two(pins, 26.0, 3.2, 3.2, 1.6), (58, 45)
         return "RC_0805", two(pins, 1.0, 0.9, 1.2), (3.2, 1.6)
     if part == "MOV_V":

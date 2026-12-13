@@ -9,26 +9,26 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W01 | Cầu đấu lưới J1 → cầu chì F1–F3 | A35 | 3 | 450 | Đầu cốt M8 |
 | W02 | Cầu chì F1–F3 → cuộn chặn đồng pha FL1 | A35 | 3 | 350 |  |
 | W03 | FL1 → contactor K1 (phía lưới) | A35 | 3 | 400 |  |
-| W04 | K1 (phía tải) → cuộn cảm phía lưới 50 µH | A35 | 3 | 600 |  |
-| W05 | Cuộn 50 µH → cuộn 300 µH | A35 | 3 | 750 |  |
+| W04 | K1 (phía tải) → cuộn cảm 300 µH | A35 | 3 | 800 | Cuộn 50 µH phía lưới đã bỏ 13/12/2026 (điện cảm rò biến áp cách ly thay thế) |
 | W06 | Cuộn 300 µH → cọc AC X1 trên bo P1 | A35 | 3 | 700 | Đầu cốt M6; dây mang điện áp xung PWM — đi sát tấm đáy, xa dây tín hiệu |
 | W07 | Cọc DC X2 trên P1 → contactor K3, K4 | D16 | 2 | 750 | Đầu cốt M6; đi sát nhau thành cặp |
 | W08 | K3, K4 → cầu đấu cổng DC J2 | D16 | 2 | 650 | Đầu cốt M8 |
-| W09 | Nối đất: J1, J2 → cọc PE vỏ | PE16 | 2 | 700 |  |
-| W10 | Nối đất bo P2 (X15) → cọc PE vỏ | PE4 | 1 | 600 | Đường xả của bộ chống sét — càng ngắn càng tốt |
+| W09 | Nối đất: J1, J2 → cọc PE vỏ | PE16 | 2 | 850 |  |
+| W10 | Nối đất bo P2 (X15) → cọc PE vỏ | PE4 | 1 | 750 | Đường xả của bộ chống sét — càng ngắn càng tốt |
 
 ## Nhánh phụ cao áp (bo P2, điện trở nạp / dập / xả)
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W11 | Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ) | A2.5K | 3 | 450 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
-| W12 | FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X) | A2.5 | 3 | 550 | Sau cầu chì 20 A |
-| W13 | Trước K1 → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ) | A2.5K | 3 | 350 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
-| W14 | FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y) | A2.5 | 3 | 500 | Sau cầu chì 20 A |
+| W11 | Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ) | A2.5K | 3 | 550 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
+| W12 | FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X) | A2.5 | 3 | 500 | Sau cầu chì 20 A |
+| W13 | Trước K1 → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ) | A2.5K | 3 | 400 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
+| W14 | FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y) | A2.5 | 3 | 450 | Sau cầu chì 20 A |
 | W15 | P2 X13 → 3 điện trở nạp AC R1, R3, R5 | A2.5 | 3 | 700 | Sau cầu chì 20 A |
-| W16 | Điện trở nạp AC → K1 phía tải (đoạn chưa có bảo vệ) | A2.5K | 3 | 550 | Còn hở: phía K1 không có cầu chì — xem điểm lưu ý 1 |
-| W17 | Điểm giữa hai cuộn cảm → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ) | A2.5K | 3 | 550 | Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt |
-| W18 | FB3/6/9 → 3 điện trở dập Rd (R2, R4, R6) | A2.5 | 3 | 600 | Sau cầu chì 25 A; ngắn, xoắn 3 sợi |
+| W16 | Điện trở nạp AC → cầu chì FB10–12 | A2.5 | 3 | 500 | Sau cầu chì 20 A |
+| W16A | K1 phía tải → cầu chì FB10–12 (đoạn chưa có bảo vệ) | A2.5K | 3 | 350 | Đế cầu chì bắt sát K1; giữ ngắn nhất có thể; cách điện kép |
+| W17 | Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ) | A2.5K | 3 | 550 | Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt |
+| W18 | FB3/6/9 → 3 điện trở dập Rd (R2, R4, R6) | A2.5 | 3 | 550 | Sau cầu chì 25 A; ngắn, xoắn 3 sợi |
 | W19 | Điện trở dập Rd → P2 X14 (tụ lọc Cf) | A2.5 | 3 | 550 | Ngắn, xoắn 3 sợi |
 | W20 | P1 X3 → điện trở xả R31 | D2.5 | 2 | 950 | 1100 V DC; sau cầu chì DC F4 trên P1 |
 | W21 | P1 X4 → điện trở nạp DC R32 | D2.5 | 2 | 750 | 1100 V DC |
@@ -79,11 +79,13 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W60 | Nguồn phụ 24 V → C J7 | C1.5 | 2 | 500 | Nguồn phụ chưa thiết kế chi tiết; đầu vào AC của nguồn CHƯA CHỐT — xem điểm lưu ý 3 |
-| W61 | C J8 → 4 quạt 24 V (song song) | C0.75 | 3 | 750 | Giắc J8 chỉ có 1 đường tốc độ cho 4 quạt — xem điểm lưu ý 4 |
+| W60 | Nguồn phụ 24 V → C J7 | C1.5 | 2 | 500 | Nguồn phụ 240 W (chưa chọn mã) |
+| W66 | Giắc 230 V phụ (mặt sau) → nguồn phụ | C1.5 | 2 | 1000 | 230 V lấy từ PHÍA SƠ CẤP biến áp cách ly (lưới đã nối đất), qua áp-tô-mát riêng 6 A ở tủ đầu vào; không lấy từ mạng nổi |
+| W61 | C J8 → đường điều tốc và báo tốc độ của quạt (quạt 4 dây) | C0.75 | 2 | 750 | J8.2 là cực máng hở: kéo xuống = quạt chậm, hở mạch = quạt 100 %. J8.1 để trống. Chỉ quạt số 1 báo tốc độ |
+| W65 | Nguồn phụ 24 V → cầu chì quạt FQ 8 A → 6 quạt | C1.5 | 2 | 700 | Quạt lấy điện thẳng từ nguồn phụ, không qua bo C |
 | W62 | C J6 → giắc E-STOP mặt trước (tiếp điểm thường đóng) | C0.75 | 2 | 550 | Mạch an toàn: đứt dây = cắt +24V_SAFE |
 | W63 | C J5 → 2 giắc CAN mặt trước (vào/ra) | CAN | 4 | 550 | Bọc chống nhiễu nối vỏ tại mặt trước |
-| W64 | Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE | PE4 | 4 | 1250 | Mỗi phần kim loại một dây riêng về cọc PE |
+| W64 | Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE | PE4 | 4 | 1400 | Mỗi phần kim loại một dây riêng về cọc PE |
 
 ## Cắm trực tiếp bo–bo
 
@@ -97,20 +99,20 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã loại | Mô tả | Tổng dài ước lượng |
 |---|---|---|
-| A35 | Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái) | 8.8 m |
+| A35 | Dây đồng mềm lớp 5, 35 mm², 0,6/1 kV, cách điện ≥ 90 °C (hoặc thanh cái — chốt ở bước thanh cái) | 7.4 m |
 | D16 | Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C | 2.6 m |
 | PE16 | Dây nối đất vàng-xanh 16 mm² | 1.4 m |
-| PE4 | Dây nối đất vàng-xanh 4 mm² | 4.8 m |
-| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 8.2 m |
-| A2.5K | Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác) | 5.3 m |
+| PE4 | Dây nối đất vàng-xanh 4 mm² | 5.3 m |
+| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 9.1 m |
+| A2.5K | Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác) | 5.4 m |
 | D2.5 | Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép | 4.0 m |
 | HV0.5 | Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi | 8.2 m |
 | TP8 | Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm | 0.5 m |
 | TP6 | Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm | 1.8 m |
 | S3 | Cáp 3 lõi 0,25 mm² có bọc chống nhiễu | 2.2 m |
 | TP1 | Đôi dây xoắn 0,25 mm² | 1.6 m |
-| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 22.9 m |
-| C1.5 | Dây 1,5 mm², 300 V | 1.0 m |
+| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 22.1 m |
+| C1.5 | Dây 1,5 mm², 300 V | 4.4 m |
 | CAN | Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu | 0.6 m |
 | CAM | Cắm trực tiếp bo–bo (hàng chân 9 cực), không có dây | — |
 
@@ -127,12 +129,9 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W03 | 1 | FL1.2 | K1.1 | VC_A | nâu L1 |
 | W03 | 2 | FL1.4 | K1.3 | VC_B | đen L2 |
 | W03 | 3 | FL1.6 | K1.5 | VC_C | xám L3 |
-| W04 | 1 | K1.2 | L1.1 | Net-(K1-Pad2) | nâu L1 |
-| W04 | 2 | K1.4 | L3.1 | Net-(K1-Pad4) | đen L2 |
-| W04 | 3 | K1.6 | L5.1 | Net-(K1-Pad6) | xám L3 |
-| W05 | 1 | L1.2 | L2.1 | LM_A | nâu L1 |
-| W05 | 2 | L3.2 | L4.1 | LM_B | đen L2 |
-| W05 | 3 | L5.2 | L6.1 | LM_C | xám L3 |
+| W04 | 1 | K1.2 | L2.1 | LM_A | nâu L1 |
+| W04 | 2 | K1.4 | L4.1 | LM_B | đen L2 |
+| W04 | 3 | K1.6 | L6.1 | LM_C | xám L3 |
 | W06 | 1 | L2.2 | P1 X1.1 | AC_A | nâu L1 |
 | W06 | 2 | L4.2 | P1 X1.2 | AC_B | đen L2 |
 | W06 | 3 | L6.2 | P1 X1.3 | AC_C | xám L3 |
@@ -158,12 +157,15 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W15 | 1 | P2 X13.1 | R1.1 | PRE_A | nâu L1 |
 | W15 | 2 | P2 X13.2 | R3.1 | PRE_B | đen L2 |
 | W15 | 3 | P2 X13.3 | R5.1 | PRE_C | xám L3 |
-| W16 | 1 | R1.2 | K1.2 | Net-(K1-Pad2) | nâu L1 |
-| W16 | 2 | R3.2 | K1.4 | Net-(K1-Pad4) | đen L2 |
-| W16 | 3 | R5.2 | K1.6 | Net-(K1-Pad6) | xám L3 |
-| W17 | 1 | L1.2 | FB3.1 | LM_A | nâu L1 |
-| W17 | 2 | L3.2 | FB6.1 | LM_B | đen L2 |
-| W17 | 3 | L5.2 | FB9.1 | LM_C | xám L3 |
+| W16 | 1 | R1.2 | FB10.2 | PRF_A | nâu L1 |
+| W16 | 2 | R3.2 | FB11.2 | PRF_B | đen L2 |
+| W16 | 3 | R5.2 | FB12.2 | PRF_C | xám L3 |
+| W16A | 1 | K1.2 | FB10.1 | LM_A | nâu L1 |
+| W16A | 2 | K1.4 | FB11.1 | LM_B | đen L2 |
+| W16A | 3 | K1.6 | FB12.1 | LM_C | xám L3 |
+| W17 | 1 | L2.1 | FB3.1 | LM_A | nâu L1 |
+| W17 | 2 | L4.1 | FB6.1 | LM_B | đen L2 |
+| W17 | 3 | L6.1 | FB9.1 | LM_C | xám L3 |
 | W18 | 1 | FB3.2 | R2.1 | CFF_A | nâu L1 |
 | W18 | 2 | FB6.2 | R4.1 | CFF_B | đen L2 |
 | W18 | 3 | FB9.2 | R6.1 | CFF_C | xám L3 |
@@ -293,9 +295,12 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W50 | 2 | XT1 A4 | K4.14 | K4_AUX | trắng |
 | W60 | 1 | Nguồn phụ +24V | C J7.1 | +24V_IN | đỏ |
 | W60 | 2 | Nguồn phụ 0V | C J7.2 | GND | xanh dương |
-| W61 | 1 | C J8.1 | Quạt +24V | +24V | đỏ |
-| W61 | 2 | C J8.2 | Quạt PWM− | FAN_SW | đen |
-| W61 | 3 | C J8.3 | Quạt TACH | FAN_TACH | vàng |
+| W66 | 1 | Giắc 230 V phụ L | Nguồn phụ L | (ngoài schematic) | nâu |
+| W66 | 2 | Giắc 230 V phụ N | Nguồn phụ N | (ngoài schematic) | xanh dương |
+| W61 | 1 | C J8.2 | Quạt PWM | FAN_SW | xanh dương |
+| W61 | 2 | C J8.3 | Quạt TACH-1 | FAN_TACH | vàng |
+| W65 | 1 | Nguồn phụ +24V | Quạt +24V | (ngoài schematic) | đỏ |
+| W65 | 2 | Nguồn phụ 0V | Quạt 0V | (ngoài schematic) | xanh dương |
 | W62 | 1 | C J6.1 | Mặt trước EPO-1 | +24V | đỏ |
 | W62 | 2 | C J6.2 | Mặt trước EPO-2 | +24V_SAFE | đỏ |
 | W63 | 1 | C J5.1 | Mặt trước CAN_H | CAN_H | đôi 1 |

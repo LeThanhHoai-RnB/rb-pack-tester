@@ -1,0 +1,10 @@
+﻿Ma ban ve,Ten chi tiet,Vat lieu,So luong
+GC-01-than-vo,"Thân vỏ: đáy + 4 thành, trải phẳng","Thép tấm mạ kẽm 1,5 mm",1
+GC-02-nap,"Nắp trên, có mép gấp 20 mm bốn cạnh","Thép tấm mạ kẽm 1,2 mm",1
+GC-03-vach-ngan,Vách ngăn khoang lực | khoang điều khiển,"Thép tấm mạ kẽm 1,5 mm",1
+GC-04-gia-cau-chi,"Giá đỡ cầu chì lưới F1–F3, trải phẳng",Thép tấm mạ kẽm 3 mm,1
+GC-05-tam-cach-dien,Tấm ngăn cách điện dưới giàn tụ bo P1,"FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175, chịu ≥ 105 °C",1
+GC-06-thanh-cai,"Thanh cái đồng TC1–TC7 (chiều dài trải, CHƯA có vị trí uốn)","Đồng thanh E-Cu dày 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu",7
+GC-07-tan-nhiet,"Tản nhiệt: đế nhôm 440 × 140 × 15, cánh ghép 98 × 1,5 × 90, khe 3,0","Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, nhám Ra ≤ 1,6",1
+(mua san),Tru cach dien M5 x 145 do bo P2,"Nhua / su, dinh muc >= 1 kV",4
+(mua san),Ong co nhiet >= 2 kV cho thanh cai,,~2 m

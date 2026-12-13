@@ -23,6 +23,9 @@ typedef struct {
     float k_np;             /* can bang diem giua */
     float np_i_sat;         /* A: id bao hoa cho he so can bang */
     float ff_load;          /* he so bu tai tu Hall DC (1 = bu du) */
+    float droop_v;          /* V: do sut gia tri dat ap bus o cong suat dinh muc p_rated (chia tai khi nhieu mo-dun chung bus DC); 0 = tat */
+    float droop_tau;        /* s: loc cong suat dung cho droop */
+    float ff_tau;           /* s: loc thong thap cho thanh phan bu tai; 0 = khong loc (mot mo-dun). Bat buoc > 0 khi chung bus DC */
     float i_max;            /* A dinh: gioi han dong dat */
     float p_lim_margin;     /* he so du khi doi gioi han cong suat (phia DC) -> gioi han dong AC */
     float dtc;              /* he so bu dead-time (1 = bu du) */

@@ -34,9 +34,9 @@ Anh Hoài đã chốt giữ bus 1100 V (12/12/2026).
 | Dòng DC | 50 kW / 1100 V | 45 A |
 | Hệ số điều chế | √2·230 / 550 | ≈ 0,59 (dư nhiều để điều khiển khi lưới +10 %) |
 | L1 (phía cầu) | Gợn xấu nhất = (Vdc/2)/(4·L·fsw) = 550/(4·300 µH·16 kHz) | 300 µH → gợn ≤ 29 A đỉnh-đỉnh; **Isat ≥ 200 A** (1,2 × đỉnh quá độ 165 A ở lưới yếu; bản trước ghi 170 A là quá sát) |
-| L2 (phía lưới) | chọn L2 ≈ L1/6 | 50 µH |
+| L2 (phía lưới) | chọn L2 ≈ L1/6 | 50 µH — **đã bỏ khỏi schematic 13/12/2026**: điện cảm rò của biến áp cách ly (ước 320–480 µH) thay thế. Cộng hưởng khi đó ước 2,6–2,9 kHz. Đã mô phỏng không có cuộn này với uk 4 %, 6 % và 8 % (13/12): ổn định, THD 0,4–0,7 % ở 50 kW cả hai chiều, PF 0,9997, đỉnh dòng quá độ 161–173 A khi đảo chiều tức thời (ngưỡng cắt 190 A). Nếu biến áp thật có uk < 4 %: thêm cuộn kháng nối tiếp cạnh biến áp |
 | Cf | công suất phản kháng 3·2π·50·Cf·230² ≤ 2 % | 20 µF → 1,0 kvar (2 %) |
-| Cộng hưởng LCL | 1/(2π√(L1∥L2 · Cf)) | 5,4 kHz (4,1 kHz khi lưới có thêm 50 µH) — nằm giữa 10·50 Hz và fsw/2 |
+| Cộng hưởng LCL | 1/(2π√(L1∥L2 · Cf)) | 5,4 kHz (4,1 kHz khi lưới có thêm 50 µH) — nằm giữa 10·50 Hz và fsw/2 Số này là của bộ lọc cũ có cuộn 50 µH; từ 13/12/2026 xem dòng L2 ở trên |
 | Rd (dập cộng hưởng) | ≈ 1/(3·2π·fres·Cf) | 0,5 Ω, tổn hao ~12 W (mô phỏng) |
 | Tụ bus | mỗi nửa 6 chuỗi × (2 tụ 1000 µF/400 V nối tiếp) | 3000 µF mỗi nửa, 1500 µF toàn bus, năng lượng 907 J ở 1100 V |
 | Điện áp trên mỗi tụ | 550 V / 2 | 275 V (69 % định mức 400 V) |
@@ -83,6 +83,49 @@ Dù phương án nào, phía pack là mạng nổi (IT) và cần bộ giám sá
 - Hiệu suất cả cụm (biến áp + AC/DC) ước còn 94,5–95 %.
 - Biến áp nằm ngoài vỏ mô-đun 680 × 800 × 300 mm.
 - Tầng DC/DC phía sau là loại hạ áp không cách ly; bus 1100 V giữ nguyên.
+
+**Sơ đồ nối đất và vị trí biến áp (bổ sung 13/12/2026, sau khi anh Hoài xác nhận lại phương án B).** Thông số biến áp anh chưa chốt; mọi con số dưới đây là **giả định** để thiết kế tiếp.
+
+| Phần | Kiểu nối đất | Ghi chú |
+|---|---|---|
+| Lưới nhà máy → sơ cấp biến áp | Theo lưới nhà máy (thường là trung tính nối đất) | Chống sét chính, áp-tô-mát, cầu chì đặt ở phía này |
+| Thứ cấp biến áp → bo P2 → cầu NPC → bus 1100 V → DC/DC không cách ly → pack | **Một mạng nổi duy nhất (IT)**, không điểm nào nối đất | Trung tính thứ cấp và điểm giữa bus NP đều để hở. Không nối đất NP: nếu nối, cực âm pack sẽ nằm cố định ở −550 V so với vỏ và BMS của pack sẽ báo lỗi cách điện |
+| Vỏ biến áp, màn chắn tĩnh điện, vỏ mô-đun, tản nhiệt | Nối đất bảo vệ (PE) | |
+| Mạch điều khiển 24 V, CAN | Nối đất tại một điểm | Cách ly tăng cường với mạng nổi |
+
+Hệ quả:
+
+- Khi một cực chạm đất (sự cố thứ nhất) máy vẫn chạy được, nhưng cực kia lên tới **1100 V so với đất**. Mọi cách điện giữa mạng nổi và đất/mạch điều khiển phải tính theo 1100 V, không phải 550 V. Vì vậy khe 14 mm cao áp–hạ áp trên bo G, S, P2 **không đủ cho cách điện tăng cường** theo số tôi nhớ (cần ~25 mm); xem `7-lam-mat/09`, mục 6.
+- Cần **một** bộ giám sát cách điện cho cả mạng nổi (loại dùng được cho mạng có bộ biến đổi, tới 1100 V DC), cắt hoặc cảnh báo khi điện trở cách điện thấp. BMS của pack cũng tự đo cách điện; hai bộ đo cùng lúc sẽ làm sai số của nhau, nên phải quy định bộ nào đo lúc nào. **Chưa thiết kế.**
+- Tụ Y trên bo P2 nối mạng nổi với PE: tổng điện dung tới đất phải nhỏ để dòng chạm không nguy hiểm và bộ giám sát cách điện đo được. Chưa tính.
+- Nguồn phụ 24 V nên lấy điện từ **phía sơ cấp** (lưới đã nối đất), không lấy từ mạng nổi.
+- Bộ chống sét trên bo P2 nằm sau biến áp, chỉ còn vai trò bảo vệ tinh; bộ chống sét chính nên đặt ở sơ cấp.
+
+Vị trí biến áp (giả định 63 kVA kiểu khô: khoảng 700 × 400 × 650 mm, 300–400 kg, tỏa 1–1,2 kW):
+
+- Đặt **ngoài vỏ mô-đun**, ở đáy tủ B hoặc tủ/bệ riêng sát tủ B, trên sàn chịu lực; có lối gió riêng, không thổi gió nóng của biến áp vào cửa hút của mô-đun.
+- Cáp thứ cấp → cọc J1 của mô-đun: 3 pha + PE, 35 mm², càng ngắn càng tốt (đề xuất ≤ 3 m), đi máng kim loại nối đất vì đây là dây mang nhiễu đồng pha của bộ biến đổi.
+- Cấu hình 4 mô-đun (chốt 13/12/2026): mỗi mô-đun một cuộn thứ cấp riêng — bốn biến áp 63 kVA, hoặc một biến áp ~250 kVA có 4 cuộn thứ cấp tách rời. Các thứ cấp **không** nối chung với nhau ở phía AC; chỗ nối chung là bus DC (xem đoạn "Ghép 4 mô-đun" bên dưới).
+
+**Ghép 4 mô-đun chung bus DC (anh Hoài chốt 13/12/2026).** Cấu hình: 4 mô-đun 50 kW, mỗi mô-đun một cuộn thứ cấp biến áp riêng, cực DC+ và DC− của 4 mô-đun nối chung thành một bus 1100 V; 4 tầng DC/DC không cách ly lấy điện từ bus này, nên **4 pack nối điện với nhau**. Thiết kế mô-đun (schematic, PCB, vỏ) **chưa sửa gì** theo quyết định này; các điểm dưới đây là để kỹ sư xem xét, cách xử lý anh Hoài chưa quyết.
+
+| # | Hệ quả | Vì sao | Hướng xử lý đề xuất (chưa quyết) |
+|---|---|---|---|
+| 1 | Cả cụm (4 thứ cấp, bus, 4 pack) là **một mạng nổi**. Một pack chạm vỏ làm cả 4 kênh mất dự phòng cách điện. Hai điểm chạm ở hai pack khác cực là **ngắn mạch qua vỏ**, dòng do cả 4 pack và 4 mô-đun cấp | Không còn hàng rào cách ly nào giữa các kênh | Sự cố chạm đất thứ nhất phải dừng cả 4 kênh, không chỉ kênh bị lỗi. Mỗi kênh cần cầu chì DC và contactor hai cực ở phía pack, chọn theo dòng ngắn mạch của cả cụm. Vỏ các pack và đồ gá phải nối đẳng thế chắc chắn |
+| 2 | 4 BMS cùng đo cách điện trên một mạng, cộng với bộ giám sát của trạm | Mỗi bộ đo bơm tín hiệu riêng và nối điện trở đo xuống vỏ; chúng làm sai số của nhau và làm điện trở cách điện đo được thấp đi | Một bộ giám sát cách điện chung của trạm làm chủ. Cần biết BMS từng loại pack có cho tắt hoặc hoãn phép đo cách điện không (qua CAN); nếu không, phải tính ngưỡng theo trường hợp 4 mạch đo nối song song. **Chưa có thông tin, chưa thiết kế** |
+| 3 | Điểm giữa bus (NP) giữa 4 mô-đun: nối chung hay để riêng | Xem lý do bên dưới | **Để riêng — anh Hoài chốt 13/12/2026** |
+| 4 | Một mô-đun dừng trong khi các mô-đun khác còn chạy | Bus chung vẫn có 1100 V | Mô-đun dừng phải mở K3/K4 trước; **chỉ được xả tụ (K6) khi tiếp điểm phụ K3 và K4 báo đã mở**, nếu không điện trở xả sẽ gánh cả bus và các pack. Mô-đun vào lại phải nạp tụ của mình lên bằng áp bus qua mạch nạp DC (K5, 220 Ω) rồi mới đóng K3/K4. Phần cứng đã có đủ (K5, K6, tiếp điểm phụ, đo áp cổng DC); đây là yêu cầu cho firmware |
+| 5 | Năng lượng sự cố trên bus tăng 4 lần | 4 giàn tụ song song cùng xả vào điểm ngắn mạch | Kiểm lại cầu chì DC của từng mô-đun và thanh cái bus chung theo dòng xả của cả 4 giàn tụ. Chưa tính |
+| 6 | Tổng điện dung tới đất tăng 4 lần | Tụ Y trên 4 bo P2 và điện dung ký sinh của 4 pack cộng lại | Ảnh hưởng dòng chạm và thời gian đo của bộ giám sát cách điện. Chưa tính |
+| 7 | Chia tải giữa 4 mô-đun | 4 bộ điều áp cùng giữ một bus | Phiên firmware đang làm chia tải kiểu droop; không cần đổi phần cứng |
+
+**Đề xuất cho điểm 3 — không nối chung điểm giữa bus; chỉ nối DC+ và DC−.** Lý do:
+
+- Mỗi mô-đun có thứ cấp biến áp riêng và nổi, nên khi chỉ nối hai cực thì không có đường khép kín cho dòng chạy vòng giữa các mô-đun. Mỗi mô-đun tự cân bằng điểm giữa của mình như thiết kế hiện tại, không phải sửa gì.
+- Nếu nối chung điểm giữa, 4 vòng cân bằng (đều có khâu tích phân) cùng điều khiển một điểm. Sai lệch nhỏ giữa các mạch đo sẽ làm các khâu tích phân kéo ngược nhau, sinh dòng chạy vòng qua dây điểm giữa. Khi đó phải đổi thuật toán (một mô-đun làm chủ, ba mô-đun còn lại chỉ dùng khâu tỉ lệ).
+- Sự cố lệch nửa bus ở một mô-đun không lan sang mô-đun khác.
+
+Điều kiện đi kèm: tầng DC/DC phía sau chỉ lấy DC+ và DC−. Nếu sau này DC/DC là loại 3 mức cần điểm giữa thì phải xét lại: hoặc DC/DC có tụ chia riêng, hoặc nối chung điểm giữa và đổi thuật toán như trên. **Anh Hoài đã chốt theo đề xuất này ngày 13/12/2026** ("Chốt theo đề xuất"): không nối chung điểm giữa, chỉ nối DC+ và DC−.
 
 **Chống tách đảo khi trả lưới.** Schematic có sẵn phần cứng cần thiết (đo áp 3 pha, PLL, contactor K1 cắt được cả 3 pha). Phần bảo vệ nằm ở firmware, **chưa viết và chưa mô phỏng**:
 

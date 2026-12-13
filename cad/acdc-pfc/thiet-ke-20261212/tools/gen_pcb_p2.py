@@ -25,9 +25,10 @@ for g, y in ((ga, 85), (gb, 110), (gc, 135)):
     x2 = byv(g, "X2")
     A([r for r in x2 if "VG_" in comps[r]["pins"]["1"]][0], 35, y)          # tu X2 phia luoi -> diem sao XN_GRID
     A([r for r in x2 if "VC_" in comps[r]["pins"]["1"]][0], 130, y)         # tu X2 phia bo bien doi -> diem sao XN_CONV
-# --- vung sau cuon chan CM: giac, tu Y2 ve PE, ro-le nap mem K2
+# tu Y2 + dien tro dap noi tiep ve PE: tu 13/12/2026 nam PHIA LUOI cua cuon chan (EMC, tai lieu 11)
+for g, y in ((ga, 68), (gb, 84), (gc, 100)): A(byv(g, "Y2")[0], 64, y); A(byv(g, "dap Y")[0], 86, y)
+# --- vung sau cuon chan CM: giac, ro-le nap mem K2
 A(x12, 100, 40, 90)
-for g, y in ((ga, 20), (gb, 40), (gc, 60)): A(byv(g, "Y2")[0], 125, y)
 k2 = [r for r in ga if comps[r]["part"] == "REL3"][0]; A(k2, 212, 100)      # tiep diem x = 210/220/230, y = 92.5 (VC) / 107.5 (PRE); cuon day x = 190
 A(x13, 220, 140); A(x16, 170, 100, 90)
 # --- tu loc Cf (qua 3 dien tro dap Rd gan tren khung)

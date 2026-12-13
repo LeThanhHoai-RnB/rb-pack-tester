@@ -131,6 +131,18 @@
    },
    {
     "netclass": "AC",
+    "pattern": "N_C3_2"
+   },
+   {
+    "netclass": "AC",
+    "pattern": "N_C7_2"
+   },
+   {
+    "netclass": "AC",
+    "pattern": "N_C11_2"
+   },
+   {
+    "netclass": "AC",
     "pattern": "PRE_A"
    },
    {

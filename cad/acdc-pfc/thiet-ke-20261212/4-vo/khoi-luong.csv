@@ -10,26 +10,30 @@
 9,"Cam bien Hall (3 AC + 1 DC)",4,0.4
 10,"Vach ngan thep (luc | dieu khien)",1,2.6
 11,"Bo dieu khien C 220x160 (dung, tren vach)",1,0.5
-12,"Nguon phu 24 V 150 W",1,0.9
+12,"Nguon phu 24 V 240 W kieu ray DIN 63x125x114 (ray bat day vo)",1,1.0
 13,"Cau dau dieu khien + ro-le an toan",1,0.6
 14,"Giac mat truoc: CAN x2, 24 V, E-STOP, den",1,0.3
 15,"Contactor K1 3P 115 A",1,2.5
 16,"Cuon loc dong pha",1,3.0
-17,"Bo P2 325x170 loc luoi + nap mem AC (nam ngang tren gia do)",1,1.9
-18,"Cuon 50 uH phia luoi L1 L3 L5",3,9.0
+17,"Bo P2 325x170 loc luoi + nap mem AC (nam ngang tren 4 tru M5 xuong day)",1,1.9
 19,"Dien tro nap AC 22 Ohm R1 R3 R5 (xep chong, canh K1)",3,0.6
 20,"Dien tro nap DC 220 Ohm / xa 1 kOhm",2,0.9
 21,"Contactor DC K3, K4",2,2.4
 22,"Cau dau luoi L1 L2 L3 (M8) - mat sau",1,0.6
 23,"Cau dau DC+ DC- (M8) - mat sau",1,0.5
-24,"Coc noi dat PE M8",1,0.1
+24,"Coc noi dat PE M8 (giua J1 va cua thoat gio)",1,0.1
 25,"Tu bus D35 x 50",24,2.0
 29,"Bo S do ap cach ly 170x104 (dung, mat luc cua vach)",1,0.2
 30,"Dien tro dap Rd 0,5 Ohm R2 R4 R6 (bat day vo)",3,0.6
 31,"Cau chi luoi F1-F3 aR 125 A (tren gia do, tren cuon loc dong pha)",1,1.2
 32,"De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)",1,0.6
 33,"Cau chi day do FS (8 cai, kieu gan tren day)",8,0.4
+34,"Quat 80x80x25 cho tang tren (2 cai, de xuat 13/12)",2,0.2
+35,"De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat K1)",1,0.2
+36,"Tru do bo P2 M5 x 145 (4 cai, cach dien)",4,0.1
+37,"Gia do cau chi luoi: ton gap 3 mm (mat + 2 chan)",3,0.8
+38,"Giac 230 V phu (mat sau, khoang phai)",1,0.1
 26,"Vo thep (day 1,5 + vach + nap 1,2)",1,26.0
 27,"Day dan, thanh cai",1,5.0
 28,"Oc vit, gia do, tru cach dien",1,3.0
-,"TONG",,109.3
+,"TONG",,101.8

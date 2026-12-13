@@ -23,6 +23,7 @@
 | 16 | Bảo vệ cứng | Quá dòng, quá áp từng nửa bus, DESAT, quá nhiệt, E-STOP cắt nguồn cuộn contactor | Đã thiết kế |
 | 17 | Bảo vệ lưới | Quá/thấp áp, quá/thấp tần, mất pha, mất cân bằng, chống tách đảo khi trả lưới | Phần cứng có; firmware chưa viết |
 | 18 | Cách ly với pack | **Biến áp cách ly 50 Hz 3 pha phía lưới**; tầng DC/DC phía sau là loại hạ áp không cách ly | **Anh Hoài chốt 12/12/2026** (thông số biến áp: tài liệu 02, mục 4) |
+| 18b | Ghép 4 kênh | **4 mô-đun 50 kW, mỗi mô-đun một cuộn thứ cấp biến áp riêng, bus DC 1100 V nối chung; 4 pack nối điện với nhau, không cách ly giữa các pack** | **Anh Hoài chốt 13/12/2026** ("Chấp nhận 4 pack nối điện với nhau"). Hệ quả và các điểm chưa quyết: tài liệu 02, mục 4 |
 | 19 | Truyền thông | CAN-FD cách ly tới bộ điều khiển trạm | Đã thiết kế phần cứng |
 | 20 | Tiêu chuẩn tham chiếu | IEC 62477-1 (an toàn bộ biến đổi), IEC 60664-1 (cách điện), IEC 61000-6-2/-6-4 (EMC công nghiệp), IEC 61000-3-12 (hài), IEC 60204-1 (dừng khẩn) | Đề xuất; chưa đối chiếu từng điều khoản |
 | 21 | Vỏ thiết bị | Vỏ kim loại nối đất, lắp trong tủ; chống chạm, khóa liên động cửa, nhãn cảnh báo thời gian xả | Có bản khái niệm 680 × 800 × 300 mm (`4-vo/06`); chưa có bản vẽ chế tạo |

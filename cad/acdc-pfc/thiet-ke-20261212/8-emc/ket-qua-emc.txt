@@ -1,0 +1,45 @@
+UOC LUONG NHIEU DAN - mo hinh tap trung, ky sinh GIA DINH, gioi han CISPR 11 lop A THEO TRI NHO
+
+1) SO LECH tai LISN 50 Ohm [dBuV], duong bao tren. Gioi han: > 20 kVA / <= 20 kVA
+   f          khong bien ap   bien ap 320 uH   bien ap 480 uH   gioi han
+       160 kHz       47              27               21          100 / 79
+       304 kHz       56              19               28          100 / 79
+       512 kHz       48              29               30           86 / 73
+      1008 kHz       53              42               42           86 / 73
+      2000 kHz       61              56               56           86 / 73
+      5008 kHz       66              66               66           90 / 73
+     10000 kHz       68              69               69           83 / 73
+     30000 kHz       57              57               57           73 / 73
+   khong bien ap  : bien du nho nhat so voi gioi han > 20 kVA = -23 dB tai 19040 kHz
+   bien ap 320 uH : bien du nho nhat so voi gioi han > 20 kVA = -24 dB tai 19040 kHz
+
+2) DONG PHA - 1 mo-dun, nguon Vcm buoc Vdc/6 = 183 V, tai cac hai cua 16 kHz
+   C pack+DC/DC toi dat   I dat tong [A rms]   hai lon nhat           V bus-dat [V rms]   I vao thu cap bien ap [mA rms]
+       0 nF                 0.12                 336 kHz:  0.02 A        102                  17
+      20 nF                 0.72                 176 kHz:  0.37 A         58                 307
+     100 nF                 1.28                 112 kHz:  1.03 A         23                 538
+     400 nF                 1.15                 112 kHz:  0.72 A          6                 443
+
+3) Cong huong vong dong pha (quet lien tuc 5 kHz - 2 MHz, tro khang vong nho nhat)
+   1 mo-dun, khong pack                : 141 kHz (|Z| 1103 Ohm, gan hai bac 8.8); 330 kHz (|Z| 162 Ohm, gan hai bac 20.6)
+   1 mo-dun, pack 100 nF               : 110 kHz (|Z| 11 Ohm, gan hai bac 6.9); 166 kHz (|Z| 27 Ohm, gan hai bac 10.4)
+   4 mo-dun chung bus, khong pack      : 104 kHz (|Z| 10 Ohm, gan hai bac 6.5); 164 kHz (|Z| 42 Ohm, gan hai bac 10.2); 339 kHz (|Z| 426 Ohm, gan hai bac 21.2)
+   4 mo-dun chung bus, 4 pack 400 nF   : 104 kHz (|Z| 9 Ohm, gan hai bac 6.5); 165 kHz (|Z| 31 Ohm, gan hai bac 10.3)
+
+4) 4 mo-dun chung bus: dong dong pha do MOT mo-dun gay ra, chay vong qua cac mo-dun khac va pack
+   pack tong   0 nF: I tong 0.88 A rms, hai lon nhat 96 kHz = 0.54 A rms, V bus-dat 26 V rms
+   pack tong 400 nF: I tong 1.14 A rms, hai lon nhat 112 kHz = 0.67 A rms, V bus-dat 6 V rms
+
+5) Do nhay: tu Y moi pha (1 mo-dun, pack 100 nF) -> I dat tong / V bus-dat
+   Y =   1.0 nF/pha: 0.48 A rms, 8 V rms
+   Y =   4.7 nF/pha: 1.28 A rms, 23 V rms
+   Y =  22.0 nF/pha: 4.46 A rms, 98 V rms
+   Y = 100.0 nF/pha: 3.53 A rms, 123 V rms
+
+6) Thu cach dap cong huong (I dat tong [A rms] / V bus-dat [V rms])
+   phuong an                                     1 mo-dun+pack 100 nF    4 mo-dun khong pack    4 mo-dun+400 nF
+   hien tai                                      1.28 /  23              0.88 /  26             1.14 /   6
+   tu Y noi tiep 100 Ohm moi pha                 0.79 /  19              0.64 /  25             0.82 /   5
+   bo tu Y phia bo bien doi                      0.26 /   5              0.22 /  22             0.27 /   1
+   them cuon chan dong pha DC 1 mH moi mo-dun    0.49 /  95              0.63 / 131             0.74 / 155
+   ca hai: Y + 100 Ohm va cuon DC 1 mH           0.46 /  91              0.53 / 113             0.63 / 134

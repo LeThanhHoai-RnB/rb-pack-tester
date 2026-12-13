@@ -51,8 +51,8 @@ L3 = ("nâu L1", "đen L2", "xám L3")
 W("W01", "luc", "A35", "Cầu đấu lưới J1 → cầu chì F1–F3", [("J1.%d" % i, "F%d.1" % i, L3[i - 1]) for i in (1, 2, 3)], "Đầu cốt M8")
 W("W02", "luc", "A35", "Cầu chì F1–F3 → cuộn chặn đồng pha FL1", [("F%d.2" % i, "FL1.%d" % (2 * i - 1), L3[i - 1]) for i in (1, 2, 3)])
 W("W03", "luc", "A35", "FL1 → contactor K1 (phía lưới)", [("FL1.%d" % (2 * i), "K1.%d" % (2 * i - 1), L3[i - 1]) for i in (1, 2, 3)])
-W("W04", "luc", "A35", "K1 (phía tải) → cuộn cảm phía lưới 50 µH", [("K1.%d" % (2 * i), "L%d.1" % (2 * i - 1), L3[i - 1]) for i in (1, 2, 3)])
-W("W05", "luc", "A35", "Cuộn 50 µH → cuộn 300 µH", [("L%d.2" % (2 * i - 1), "L%d.1" % (2 * i), L3[i - 1]) for i in (1, 2, 3)])
+W("W04", "luc", "A35", "K1 (phía tải) → cuộn cảm 300 µH", [("K1.%d" % (2 * i), "L%d.1" % (2 * i), L3[i - 1]) for i in (1, 2, 3)], "Cuộn 50 µH phía lưới đã bỏ 13/12/2026 (điện cảm rò biến áp cách ly thay thế)")
+# W05 (cuon 50 uH -> cuon 300 uH) da bo cung voi cuon 50 uH
 W("W06", "luc", "A35", "Cuộn 300 µH → cọc AC X1 trên bo P1", [("L%d.2" % (2 * i), "X1.%d" % i, L3[i - 1]) for i in (1, 2, 3)], "Đầu cốt M6; dây mang điện áp xung PWM — đi sát tấm đáy, xa dây tín hiệu")
 # ---- mach luc DC
 W("W07", "luc", "D16", "Cọc DC X2 trên P1 → contactor K3, K4", [("X2.1", "K3.1", "đỏ DC+"), ("X2.2", "K4.1", "đen DC−")], "Đầu cốt M6; đi sát nhau thành cặp")
@@ -66,8 +66,9 @@ W("W12", "nhanh", "A2.5", "FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X)", [("
 W("W13", "nhanh", "A2.5K", "Trước K1 → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ)", [("K1.%d" % (2 * i - 1), "FB%d.1" % (3 * i - 1), L3[i - 1]) for i in PH], "Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ")
 W("W14", "nhanh", "A2.5", "FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y)", [("FB%d.2" % (3 * i - 1), "X12.%d" % i, L3[i - 1]) for i in PH], "Sau cầu chì 20 A")
 W("W15", "nhanh", "A2.5", "P2 X13 → 3 điện trở nạp AC R1, R3, R5", [("X13.%d" % i, "R%d.1" % (2 * i - 1), L3[i - 1]) for i in PH], "Sau cầu chì 20 A")
-W("W16", "nhanh", "A2.5K", "Điện trở nạp AC → K1 phía tải (đoạn chưa có bảo vệ)", [("R%d.2" % (2 * i - 1), "K1.%d" % (2 * i), L3[i - 1]) for i in PH], "Còn hở: phía K1 không có cầu chì — xem điểm lưu ý 1")
-W("W17", "nhanh", "A2.5K", "Điểm giữa hai cuộn cảm → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ)", [("L%d.2" % (2 * i - 1), "FB%d.1" % (3 * i), L3[i - 1]) for i in PH], "Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt")
+W("W16", "nhanh", "A2.5", "Điện trở nạp AC → cầu chì FB10–12", [("R%d.2" % (2 * i - 1), "FB%d.2" % (9 + i), L3[i - 1]) for i in PH], "Sau cầu chì 20 A")
+W("W16A", "nhanh", "A2.5K", "K1 phía tải → cầu chì FB10–12 (đoạn chưa có bảo vệ)", [("K1.%d" % (2 * i), "FB%d.1" % (9 + i), L3[i - 1]) for i in PH], "Đế cầu chì bắt sát K1; giữ ngắn nhất có thể; cách điện kép")
+W("W17", "nhanh", "A2.5K", "Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ)", [("L%d.1" % (2 * i), "FB%d.1" % (3 * i), L3[i - 1]) for i in PH], "Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt")
 W("W18", "nhanh", "A2.5", "FB3/6/9 → 3 điện trở dập Rd (R2, R4, R6)", [("FB%d.2" % (3 * i), "R%d.1" % (2 * i), L3[i - 1]) for i in PH], "Sau cầu chì 25 A; ngắn, xoắn 3 sợi")
 W("W19", "nhanh", "A2.5", "Điện trở dập Rd → P2 X14 (tụ lọc Cf)", [("R%d.2" % (2 * i), "X14.%d" % i, L3[i - 1]) for i in PH], "Ngắn, xoắn 3 sợi")
 # ---- nhanh phu cao ap DC
@@ -99,8 +100,11 @@ for wid, k, a1, a2 in (("W42", "K1", "K1.A1", "K1.A2"), ("W43", "K3", "K3.A1", "
 for wid, k, n in (("W48", "K1", "A1"), ("W49", "K3", "A3"), ("W50", "K4", "A4")):
     W(wid, "dk", "C0.75", "XT1 → tiếp điểm phụ %s" % k, [("@XT1:24V", k + ".13", "đỏ"), ("@XT1:" + n, k + ".14", "trắng")], "Một đôi xoắn")
 # ---- ngoai schematic (mot dau la thiet bi chua co trong schematic)
-W("W60", "ngoai", "C1.5", "Nguồn phụ 24 V → C J7", [("@PSU:+24V", "J7.1", "đỏ"), ("@PSU:0V", "J7.2", "xanh dương")], "Nguồn phụ chưa thiết kế chi tiết; đầu vào AC của nguồn CHƯA CHỐT — xem điểm lưu ý 3")
-W("W61", "ngoai", "C0.75", "C J8 → 4 quạt 24 V (song song)", [("J8.1", "@QUAT:+24V", "đỏ"), ("J8.2", "@QUAT:PWM−", "đen"), ("J8.3", "@QUAT:TACH", "vàng")], "Giắc J8 chỉ có 1 đường tốc độ cho 4 quạt — xem điểm lưu ý 4")
+W("W60", "ngoai", "C1.5", "Nguồn phụ 24 V → C J7", [("@PSU:+24V", "J7.1", "đỏ"), ("@PSU:0V", "J7.2", "xanh dương")], "Nguồn phụ 240 W (chưa chọn mã)")
+W("W66", "ngoai", "C1.5", "Giắc 230 V phụ (mặt sau) → nguồn phụ", [("@AC230:L", "@PSU:L", "nâu"), ("@AC230:N", "@PSU:N", "xanh dương")], "230 V lấy từ PHÍA SƠ CẤP biến áp cách ly (lưới đã nối đất), qua áp-tô-mát riêng 6 A ở tủ đầu vào; không lấy từ mạng nổi")
+W("W61", "ngoai", "C0.75", "C J8 → đường điều tốc và báo tốc độ của quạt (quạt 4 dây)", [("J8.2", "@QUAT:PWM", "xanh dương"), ("J8.3", "@QUAT:TACH-1", "vàng")],
+  "J8.2 là cực máng hở: kéo xuống = quạt chậm, hở mạch = quạt 100 %. J8.1 để trống. Chỉ quạt số 1 báo tốc độ")
+W("W65", "ngoai", "C1.5", "Nguồn phụ 24 V → cầu chì quạt FQ 8 A → 6 quạt", [("@PSU:+24V", "@QUAT:+24V", "đỏ"), ("@PSU:0V", "@QUAT:0V", "xanh dương")], "Quạt lấy điện thẳng từ nguồn phụ, không qua bo C")
 W("W62", "ngoai", "C0.75", "C J6 → giắc E-STOP mặt trước (tiếp điểm thường đóng)", [("J6.1", "@MT:EPO-1", "đỏ"), ("J6.2", "@MT:EPO-2", "đỏ")], "Mạch an toàn: đứt dây = cắt +24V_SAFE")
 W("W63", "ngoai", "CAN", "C J5 → 2 giắc CAN mặt trước (vào/ra)", [("J5.1", "@MT:CAN_H", "đôi 1"), ("J5.2", "@MT:CAN_L", "đôi 1"), ("J5.3", "@MT:GND_CAN", "đôi 2"), ("J5.4", "@MT:+5V_CAN", "đôi 2")], "Bọc chống nhiễu nối vỏ tại mặt trước")
 W("W64", "ngoai", "PE4", "Dây nối đất vỏ: nguồn phụ, nắp, vách ngăn, đế tản nhiệt → cọc PE", [("@PSU:PE", "@PE", "vàng-xanh"), ("@NAP", "@PE", "vàng-xanh"), ("@VACH", "@PE", "vàng-xanh"), ("@TANNHIET", "@PE", "vàng-xanh")], "Mỗi phần kim loại một dây riêng về cọc PE")
@@ -113,17 +117,17 @@ P1POS = {}
 for r in csv.DictReader(open("3-layout/p1-vi-tri.csv", encoding="utf-8-sig")):
     x, y = V.p1(float(r["X [mm]"]), float(r["Y [mm]"])); P1POS[r["Ky hieu"]] = (x, y, V.ZB + 10)
 POS = dict(P1POS)
-POS.update({"J1": (95, 784, 215), "J2": (595, 784, 215), "@PE": (335, 790, 30), "FL1": (85, 715, 40), "K1": (90, 570, 80), "K3": (570, 550, 50), "K4": (570, 660, 50),
-            "R31": (412, 720, 16), "R32": (412, 720, 56), "P2": (330, 590, 225), "C": (528, 170, 180), "S": (507, 377, 200), "@XT1": (580, 350, 50), "@PSU": (650, 140, 70),
+POS.update({"J1": (95, 784, 215), "J2": (595, 784, 215), "@PE": (180, 790, 30), "FL1": (85, 715, 40), "K1": (90, 570, 80), "K3": (570, 550, 50), "K4": (570, 660, 50),
+            "R31": (412, 720, 16), "R32": (412, 720, 56), "P2": (330, 590, 225), "C": (528, 170, 180), "S": (507, 377, 200), "@XT1": (580, 350, 50), "@PSU": (641, 122, 70), "@AC230": (665, 790, 130),
             "@QUAT": (270, 20, 75), "@MT": (595, 5, 110), "@NAP": (340, 400, 298), "@VACH": (515, 250, 150), "@TANNHIET": (260, 190, 60)})
 for i in (1, 2, 3):
     POS["F%d" % i] = (10 + 40 * i, 710, 115)                      # cau chi luoi (khoi 31)
-    POS["L%d" % (2 * i - 1)] = (270, 545 + 97 * (i - 1), 105)     # cuon 50 uH (khoi 18)
     POS["L%d" % (2 * i)] = (110 + 155 * (i - 1), 375, 125)        # cuon 300 uH (khoi 7)
-    POS["R%d" % (2 * i - 1)] = (193, 722, 20 + 36 * (i - 1))     # dien tro nap AC (khoi 19)
+    POS["R%d" % (2 * i - 1)] = (203, 722, 20 + 36 * (i - 1))     # dien tro nap AC (khoi 19)
     POS["R%d" % (2 * i)] = (380, 525 + 60 * (i - 1), 30)          # dien tro dap Rd (khoi 30)
     POS["RT%d" % i] = (130 + 140 * (i - 1), 190, 122)
-for n in range(1, 10): POS["FB%d" % n] = (194, 635 - 54 * ((n - 1) % 3), 90)   # 3 de 3 cuc: [FB1,4,7] [FB2,5,8] [FB3,6,9] (khoi 32)
+for n in range(10, 13): POS["FB%d" % n] = (184, 552, 90)     # de 3 cuc sat K1 (khoi 35)
+for n in range(1, 10): POS["FB%d" % n] = (257, 635 - 54 * ((n - 1) % 3), 90)   # 3 de 3 cuc: [FB1,4,7] [FB2,5,8] [FB3,6,9] (khoi 32)
 for n in range(1, 9): POS["FS%d" % n] = (503, 545, 230) if n <= 3 else (15, 335, 175) if n <= 6 else (666, 730, 200)   # khoi 33
 for g, cx in (("G-A", 100), ("G-B", 240), ("G-C", 380)): POS[g] = (V.X0 + cx - 60, 190, V.ZB + 75)
 def pos(end):
@@ -137,6 +141,7 @@ def length(a, b, loai):
     return int(math.ceil((sum(abs(u - v) for u, v in zip(pa, pb)) + 200) / 50.0) * 50)
 
 # ------------------------------------------------------------------ kiem tra
+DE_TRONG = {"J8.1": "quat lay 24 V thang tu nguon phu qua cau chi rieng, khong qua bo C (xem 7-lam-mat/09)"}
 err = []; warn = []
 par = {}
 def find(x):
@@ -177,9 +182,11 @@ for n, v in sorted(nets.items()):
 for e in sorted(pinnet):
     r = e.split(".")[0]
     if re.match(r"X\d+$", r) and e not in used: err.append("CHAN GIAC BO TRONG: %s (net %s) khong co loi cap nao" % (e, pinnet[e]))
-    if re.match(r"J[5-8]$", r) and e not in used: err.append("CHAN GIAC BO TRONG: %s (net %s)" % (e, pinnet[e]))
+    if re.match(r"J[5-8]$", r) and e not in used:
+        if e in DE_TRONG: warn.append("%s de trong co chu y: %s" % (e, DE_TRONG[e]))
+        else: err.append("CHAN GIAC BO TRONG: %s (net %s)" % (e, pinnet[e]))
 for e, k in sorted(nwire.items()):
-    lim = 12 if e in ("@PE", "@XT1:24S", "@XT1:24V") else 2
+    lim = 12 if e in ("@PE", "@XT1:24S", "@XT1:24V", "@PSU:+24V", "@PSU:0V") else 2
     if k > lim: err.append("QUA NHIEU DAY TREN MOT DAU CUC: %s co %d day (gioi han %d)" % (e, k, lim))
     elif k == 2 and not e.startswith("@"): warn.append("%s: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)" % e)
 
@@ -188,7 +195,7 @@ NHOM = collections.OrderedDict([("luc", "Mạch lực và nối đất"), ("nhan
                                 ("th", "Tín hiệu"), ("dk", "Điều khiển 24 V (qua cầu đấu XT1)"), ("ngoai", "Thiết bị chưa có trong schematic"), ("cam", "Cắm trực tiếp bo–bo")])
 def lbl(e):
     if e.startswith("@"):
-        k = e[1:].split(":"); nm = {"PE": "Cọc PE vỏ", "XT1": "XT1", "PSU": "Nguồn phụ", "QUAT": "Quạt", "MT": "Mặt trước", "NAP": "Nắp", "VACH": "Vách ngăn", "TANNHIET": "Đế tản nhiệt"}[k[0]]
+        k = e[1:].split(":"); nm = {"PE": "Cọc PE vỏ", "XT1": "XT1", "PSU": "Nguồn phụ", "AC230": "Giắc 230 V phụ", "QUAT": "Quạt", "MT": "Mặt trước", "NAP": "Nắp", "VACH": "Vách ngăn", "TANNHIET": "Đế tản nhiệt"}[k[0]]
         return nm + (" " + k[1] if len(k) > 1 else "")
     r = e.split(".")[0]; b = BOARD[r]
     return e if b == "KHUNG" else "%s %s" % (b, e)
@@ -318,7 +325,7 @@ GR, YE, BL, OR = "#eef3f8", "#fdf6e3", "#e8f4ea", "#fdebd8"
 # --- so do A: mach luc + cao ap
 BA = collections.OrderedDict([
     ("J1", (40, 130, 130, 90, "J1", "Cầu đấu lưới\nL1 L2 L3 PE (M8)", OR)), ("F", (240, 130, 140, 90, "F1–F3", "Cầu chì aR\n125 A", OR)), ("FL1", (450, 130, 150, 90, "FL1", "Cuộn chặn\nđồng pha", OR)),
-    ("K1", (680, 130, 160, 90, "K1", "Contactor AC\n3P 115 A", OR)), ("Lg", (960, 130, 160, 90, "L1 L3 L5", "Cuộn cảm phía lưới\n3 × 50 µH", OR)), ("Lc", (1240, 130, 170, 90, "L2 L4 L6", "Cuộn cảm phía bộ\nbiến đổi 3 × 300 µH", OR)),
+    ("K1", (680, 130, 160, 90, "K1", "Contactor AC\n3P 115 A", OR)), ("FBp", (960, 215, 150, 60, "FB10–FB12", "Cầu chì mạch nạp\n(sát K1)", YE)), ("Lc", (1240, 130, 170, 90, "L2 L4 L6", "Cuộn cảm phía bộ\nbiến đổi 3 × 300 µH", OR)),
     ("P1", (1540, 100, 230, 900, "Bo P1", "công suất + DC-link\n\nX1: AC (M6)\nX2: DC (M6) + OUT_P\nX3: điện trở xả\nX4: điện trở nạp DC\nX7: lấy mẫu áp bus", GR)),
     ("FB", (520, 330, 130, 60, "FB1–FB9", "Cầu chì nhánh 10×38", YE)), ("FS", (1230, 740, 150, 70, "FS1–FS8", "Cầu chì dây đo 1 A\n(gắn trên dây)", YE)),
     ("Rpre", (1010, 330, 150, 70, "R1 R3 R5", "Điện trở nạp AC\n3 × 22 Ω", YE)), ("Rd", (760, 330, 150, 70, "R2 R4 R6", "Điện trở dập Rd\n3 × 0,5 Ω", YE)),
@@ -327,8 +334,8 @@ BA = collections.OrderedDict([
     ("R31", (1230, 470, 150, 60, "R31", "Điện trở xả 1 kΩ", YE)), ("R32", (1230, 590, 150, 60, "R32", "Điện trở nạp DC 220 Ω", YE)),
     ("Kdc", (1190, 930, 180, 90, "K3, K4", "Contactor DC\n1500 V 150 A", OR)), ("J2", (880, 930, 150, 90, "J2", "Cầu đấu cổng DC\nDC+ DC− PE (M8)", OR)),
     ("PE", (40, 930, 130, 90, "Cọc PE", "nối đất vỏ (M8)", BL))])
-MA = {"J1": "J1", "F1": "F", "F2": "F", "F3": "F", "FL1": "FL1", "K1": "K1", "L1": "Lg", "L3": "Lg", "L5": "Lg", "L2": "Lc", "L4": "Lc", "L6": "Lc", "R1": "Rpre", "R3": "Rpre", "R5": "Rpre",
-      "R2": "Rd", "R4": "Rd", "R6": "Rd", **{"FB%d" % n: "FB" for n in range(1, 10)}, **{"FS%d" % n: "FS" for n in range(1, 9)}, "R31": "R31", "R32": "R32", "K3": "Kdc", "K4": "Kdc", "J2": "J2", "@PE": "PE"}
+MA = {"J1": "J1", "F1": "F", "F2": "F", "F3": "F", "FL1": "FL1", "K1": "K1", "L2": "Lc", "L4": "Lc", "L6": "Lc", "R1": "Rpre", "R3": "Rpre", "R5": "Rpre",
+      "R2": "Rd", "R4": "Rd", "R6": "Rd", **{"FB%d" % n: "FB" for n in range(1, 10)}, **{"FB%d" % n: "FBp" for n in range(10, 13)}, **{"FS%d" % n: "FS" for n in range(1, 9)}, "R31": "R31", "R32": "R32", "K3": "Kdc", "K4": "Kdc", "J2": "J2", "@PE": "PE"}
 def rbA(e):
     r = e.split(".")[0].split(":")[0]
     return MA[r] if r in MA else BOARD[r]
@@ -341,7 +348,7 @@ BB = collections.OrderedDict([
     ("G-A", (330, 270, 230, 70, "Bo G-A", "driver pha A — X22, X23", GR)), ("G-B", (330, 400, 230, 70, "Bo G-B", "driver pha B — X24, X25", GR)), ("G-C", (330, 530, 230, 70, "Bo G-C", "driver pha C — X26, X27", GR)),
     ("HALL", (330, 680, 230, 80, "U1–U4", "4 cảm biến Hall trên P1\n(giắc riêng trên cảm biến)", YE)), ("RT", (330, 830, 230, 70, "RT1–RT3", "3 NTC trên đế tản nhiệt", YE)),
     ("C", (790, 240, 260, 560, "Bo C", "điều khiển\n\nX28 ← bo S\nX29–X31 → driver\nX32–X35 ← Hall\nX36 ← NTC\nX37 cuộn K1–K6\nX38 tiếp điểm phụ\nJ5 CAN · J6 E-STOP\nJ7 24 V · J8 quạt", GR)),
-    ("PSU", (700, 80, 190, 70, "Nguồn phụ", "24 V 150 W", BL)), ("MT", (960, 80, 230, 70, "Mặt trước", "2 giắc CAN · giắc E-STOP", BL)), ("QUAT", (810, 900, 220, 70, "4 quạt 24 V", "120 × 38 mm", BL)),
+    ("PSU", (700, 80, 190, 70, "Nguồn phụ", "24 V 240 W", BL)), ("AC230", (960, 5, 230, 55, "Giắc 230 V phụ", "từ sơ cấp biến áp", BL)), ("MT", (960, 80, 230, 70, "Mặt trước", "2 giắc CAN · giắc E-STOP", BL)), ("QUAT", (810, 900, 220, 70, "6 quạt 24 V, 4 dây", "4 × 120 mm + 2 × 80 mm", BL)),
     ("XT1", (1250, 300, 190, 440, "XT1", "cầu đấu điều khiển\n\n1–2: +24V_SAFE\n3–8: cuộn K1…K6\n9: +24 V\n10–12: tiếp điểm\nphụ K1, K3, K4", BL)),
     ("K1", (1600, 130, 200, 70, "K1", "cuộn A1/A2 + tiếp điểm 13/14", OR)), ("K3", (1600, 260, 200, 70, "K3", "cuộn A1/A2 + tiếp điểm 13/14", OR)), ("K4", (1600, 390, 200, 70, "K4", "cuộn A1/A2 + tiếp điểm 13/14", OR)),
     ("P2x", (1600, 540, 200, 70, "Bo P2 — X16", "cuộn rơ-le nạp AC K2", GR)), ("P1a", (1600, 670, 200, 70, "Bo P1 — X5", "cuộn rơ-le nạp DC K5", GR)), ("P1b", (1600, 800, 200, 70, "Bo P1 — X6", "cuộn rơ-le xả K6", GR))])

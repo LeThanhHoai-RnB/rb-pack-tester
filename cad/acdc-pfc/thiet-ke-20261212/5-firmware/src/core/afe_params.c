@@ -26,6 +26,12 @@ void afe_params_default(afe_params_t *p)
     p->k_np = 2.0f;
     p->np_i_sat = 10.0f;
     p->ff_load = 1.0f;
+    /* Chia tai khi 4 mo-dun chung bus DC (anh Hoai chot cau hinh 13/12/2026; thu bang test/run_parallel.py):
+     * droop 22 V = 2 % o 50 kW -> bus 1078 V khi chinh luu du tai, 1122 V khi tra luoi du tai.
+     * Sai so do ap bus 0.3 % (3.3 V) giua cac mo-dun -> lech chia tai ~7.5 kW. Mot mo-dun chay rieng: dat droop_v = 0, ff_tau = 0. */
+    p->droop_v = 22.0f;             /* [DX] */
+    p->droop_tau = 0.001f;          /* [DX] 5 ms: thu 4 mo-dun khong on dinh */
+    p->ff_tau = 0.001f;             /* [DX] 0 (khong loc): 4 mo-dun dao dong ~330 Hz; 1 ms: on dinh, bus 1067..1132 V khi dao 400 kW tuc thi */
     p->i_max = 135.0f;
     p->p_lim_margin = 1.15f;        /* [DX] gioi han cong suat tinh o phia DC; dong AC can them ton hao (~2.5 %) va phan du de vong ap keo bus ve.
                                      * Thu vong kin: dat dung 1.00 thi o 50 kW chinh luu bus tut 1066 V va khong hoi lai. */
