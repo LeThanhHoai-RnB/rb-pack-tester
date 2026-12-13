@@ -170,8 +170,9 @@ void afe_prot_slow(afe_app_t *a, const afe_slow_in_t *in)
     /* ---- qua tai AC, qua dong DC ---- */
     if (tmr(&s->t_ovl, s->irms_max > p->i_rms_cont * 0.01f * p->overload_pct, p->overload_ms))
         flt |= AFE_FBIT(AFE_F_AC_OVERLOAD);
-    pl = a->ctrl.pl_lp;
+    pl = a->ctrl.pl_hall;       /* qua dong DC: luon theo Hall tho, ke ca khi Hall bi nghi hong (bao ve khong dung uoc luong) */
     if (tmr(&s->t_idc, afe_absf(pl) > p->idc_oc * afe_maxf(vdc, 100.0f), p->idc_oc_ms)) flt |= AFE_FBIT(AFE_F_DC_OC);
+    pl = a->ctrl.pl_lp;         /* tu day: cong suat tai dang dung cho dieu khien (Hall, hoac uoc luong khi Hall hong) */
 
     /* ---- doc cong suat tai (yeu cau 10b): do tren cua so 3 ms, chi canh bao ---- */
     slew = afe_absf(pl - s->pl_hist[2]) * (1000.0f / 3.0f);
@@ -184,6 +185,7 @@ void afe_prot_slow(afe_app_t *a, const afe_slow_in_t *in)
         float pac = -1.5f * a->pll.vdn * a->ctrl.id;
         s->pdc_f += (pl - s->pdc_f) * 0.02f; s->pac_f += (pac - s->pac_f) * 0.02f;
         if (!a->pwm_on) { s->t_ff = 0u; s->ff_lost = 0u; }
+        else if (a->ctrl.hall_bad) s->ff_lost = 1u;             /* nguon doi chieu thu hai (ngat nhanh) da thay Hall sai */
         else if (p->ff_chk_w > 0.0f && !a->ctrl.pq_on && tmr(&s->t_ff, afe_absf(s->pdc_f - s->pac_f) > p->ff_chk_w, p->ff_chk_ms)) s->ff_lost = 1u;
         if ((s->ff_lost || p->ff_load < 0.5f) && !a->ctrl.pq_on) s->warn |= AFE_W_FF_LOST; else s->warn &= ~AFE_W_FF_LOST;
     }

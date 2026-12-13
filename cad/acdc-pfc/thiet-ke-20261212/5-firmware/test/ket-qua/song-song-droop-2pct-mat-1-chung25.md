@@ -22,5 +22,5 @@ Bus chung tu luc Ready: 846 .. 880 V.
 - mo-dun 3: t = 5801 ms: bat xung, bus 566 V; t = 6671 ms: MO PHONG: EPO mo-dun nay (mat 1 mo-dun khi dang mang tai); t = 6672 ms: khoa xung, bus 867 V
 - mo-dun 4: t = 5801 ms: bat xung, bus 566 V
 
-Thoi gian chay: 116 s.
+Thoi gian chay: 142 s.
 

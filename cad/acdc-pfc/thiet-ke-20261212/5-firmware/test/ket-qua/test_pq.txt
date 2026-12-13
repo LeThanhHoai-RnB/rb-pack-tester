@@ -6,4 +6,4 @@
   DAT        cua so ap bus                                  lenh sac 50 kW: bus 920 V -> bop con 25 kW, 936 V -> dao thanh -25 kW; lenh xa: bus 824 V -> dao thanh +25 kW
   DAT        chia gioi han dong giua P va Q                 luoi 342 V, 50 kW + 30 kvar can 139 A > 135 A: uu tien P -> id -119 / iq -63 A; uu tien Q -> id -114 / iq -72 A
   DAT        dung may khi dang mang tai                     lenh dung khi dang sac 50 kW: lenh P ve 0, khoa xung, ve STANDBY sau 4088 ms, khong loi
-== test_pq: 8 / 8 dat (1.6 s)
+== test_pq: 8 / 8 dat (1.8 s)

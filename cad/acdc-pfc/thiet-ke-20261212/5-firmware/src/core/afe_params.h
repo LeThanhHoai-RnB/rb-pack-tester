@@ -49,6 +49,9 @@ typedef struct {
     float p_load_slew_warn; /* W/s: nguong canh bao tai doi nhanh (yeu cau 10b) */
     float p_slew_nom;       /* W/s: doc cong suat tai cho phep khi bu tai hop le (bao ra CAN) */
     float p_slew_ff_lost;   /* W/s: doc cho phep khi mat bu tai (yeu cau 10c) */
+    uint32_t obs_en;        /* 1 = bat nguon doi chieu thu hai cho Hall DC (uoc luong tu P luoi va tu bus) */
+    float obs_tau;          /* s: hang so loc cua uoc luong */
+    uint32_t obs_chk_n;     /* so mau 32 kHz lien tiep Hall lech qua ff_chk_w thi coi la hong */
     float ff_chk_w;         /* W: lech |P Hall DC - P luoi| coi la bu tai khong hop le; 0 = tat giam sat */
     uint32_t ff_chk_ms;
 

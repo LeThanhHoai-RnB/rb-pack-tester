@@ -25,6 +25,13 @@ typedef struct {
     float pl_lp;            /* cong suat tai loc 0.5 ms [W] (tac vu cham do doc tu day) */
     float pl_ffl;           /* cong suat bu tai sau loc ff_tau [W] */
     float pl_droop;         /* cong suat tai loc droop_tau [W], dung cho droop */
+    /* nguon doi chieu thu hai cho Hall DC: cong suat ra cong DC uoc luong = P luoi vao - dE/dt cua tu bus */
+    float obs_e, obs_pac;   /* nang luong tu bus [J] va cong suat luoi vao [W], loc obs_tau */
+    float obs_hall;         /* cong suat Hall DC loc cung obs_tau [W] */
+    float pl_obs;           /* W: uoc luong (khong dung Hall) */
+    float pl_hall;          /* W: Hall DC tho loc 0.5 ms - bao ve qua dong DC LUON dung gia tri nay */
+    uint32_t obs_t, obs_cnt;
+    uint32_t hall_bad;      /* 1 = Hall DC khong khop uoc luong: bu tai + droop chuyen sang dung pl_obs. Chot toi khi tat xung */
     float vref_eff;         /* V: gia tri dat sau droop */
     float p_r, q_r;         /* lenh P, Q sau doc */
     uint32_t pq_lim;        /* 1 = lenh P dang bi bop boi cua so ap bus */

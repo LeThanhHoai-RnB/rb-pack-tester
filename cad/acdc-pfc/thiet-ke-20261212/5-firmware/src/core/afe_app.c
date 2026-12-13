@@ -67,6 +67,7 @@ void afe_app_fast(afe_app_t *a, const afe_fast_in_t *in, afe_fast_out_t *out)
         out->pwm_enable = 0u;
         /* van theo doi cong suat tai de trinh tu dung va CAN co so lieu */
         a->ctrl.pl_lp += (a->m.idc * vdc - a->ctrl.pl_lp) * (AFE_TC / 0.0005f);
+        a->ctrl.pl_hall = a->ctrl.pl_lp;                 /* xung tat: khong co uoc luong, bao ve qua dong DC van theo Hall */
     }
 }
 

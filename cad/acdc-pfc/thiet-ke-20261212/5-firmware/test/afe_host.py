@@ -116,6 +116,7 @@ class Bench:
     """Mo hinh hanh vi buoc 1 ms. Cac co 'hong' de tao tinh huong loi."""
     def __init__(self, fw=None, addr=1, vll=400.0, f=50.0, c_ext_tau=0.02):
         self.fw = fw or Fw(); self.fw.init()
+        if not getattr(self, "HAS_PLANT", False): self.fw.set("par.obs_en", 0)   # ban thu tong hop khong co cong suat luoi khop dong DC
         self.addr = addr
         self.syn = Synth(); self.set_grid(vll, f)
         self.syn.seq = 1.0
@@ -227,6 +228,7 @@ class Bench:
 
 
 class Rig(Bench):
+    HAS_PLANT = True
     """Bench + mach luc chuyen mach. Trinh tu khoi dong chay tren mo hinh hanh vi; tu mau firmware bat xung tro di,
     dong / ap lay tu plant.py (buoc 0.49 us), firmware duoc goi moi 31.25 us voi so ADC da luong tu hoa 12 bit."""
     def __init__(self, fw=None, plant_kw=None, noise_lsb=0.0, seed=1, **kw):

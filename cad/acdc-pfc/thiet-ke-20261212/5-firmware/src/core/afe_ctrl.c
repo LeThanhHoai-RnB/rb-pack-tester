@@ -12,6 +12,7 @@ void afe_ctrl_init(afe_ctrl_t *c, const afe_params_t *p)
     c->vref = 0.0f; c->xv = 0.0f; c->xid = 0.0f; c->xiq = 0.0f;
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
     c->pl_ff = 0.0f; c->pl_lp = 0.0f; c->pl_droop = 0.0f; c->pl_ffl = 0.0f; c->vref_eff = 0.0f;
+    c->obs_e = 0.0f; c->obs_pac = 0.0f; c->obs_hall = 0.0f; c->pl_obs = 0.0f; c->pl_hall = 0.0f; c->obs_t = 0u; c->obs_cnt = 0u; c->hall_bad = 0u;
     c->id = c->iq = c->idref = c->iqref = 0.0f; c->ud = c->uq = 0.0f;
     c->p_ac = 0.0f; c->q_ac = 0.0f; c->sat_i = 0u; c->sat_v = 0u;
 }
@@ -19,11 +20,12 @@ void afe_ctrl_init(afe_ctrl_t *c, const afe_params_t *p)
 void afe_ctrl_start(afe_ctrl_t *c, const afe_params_t *p, const afe_meas_t *m)
 {
     float vdc = m->v1 + m->v2;
-    (void)p;
     c->vref = vdc;                       /* bat dau doc tu ap dang co -> khong giat dong */
     c->xv = 0.0f; c->xid = 0.0f; c->xiq = 0.0f;
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
     c->pl_ff = m->idc * vdc; c->pl_lp = c->pl_ff; c->pl_droop = c->pl_ff; c->pl_ffl = c->pl_ff; c->vref_eff = vdc;
+    c->obs_e = p->c_bus * (m->v1 * m->v1 + m->v2 * m->v2); c->obs_pac = 0.0f; c->obs_hall = c->pl_ff; c->pl_obs = c->pl_ff; c->pl_hall = c->pl_ff;
+    c->obs_t = 0u; c->obs_cnt = 0u; c->hall_bad = 0u;
     c->idref = 0.0f; c->iqref = 0.0f; c->sat_i = 0u; c->sat_v = 0u;
     c->p_r = 0.0f; c->q_r = 0.0f; c->pq_lim = 0u;
 }
@@ -53,6 +55,23 @@ void afe_ctrl_step(afe_ctrl_t *c, const afe_params_t *p, const afe_pll_t *pll, c
 
     /* cong suat tai do bang Hall DC */
     pl = m->idc * vdc;
+    c->pl_hall += (pl - c->pl_hall) * (Tc / 0.0005f);
+    /* Nguon doi chieu thu hai (khong can phan cung): cong suat ra cong DC = cong suat luoi dua vao - toc do tang nang luong tu bus.
+     * Dung thuc ve vat ly voi ca bus DC chung (Hall do dong roi tu cua chinh mo-dun). Sai so: ton hao (~2 %), dung sai tu,
+     * nang luong cuon cam. Hall lech qua ff_chk_w lien tuc obs_chk_ms -> hall_bad: bu tai va droop dung uoc luong thay Hall. */
+    {
+        const float to = afe_maxf(p->obs_tau, Tc), ao = Tc / to;
+        const float e = p->c_bus * (m->v1 * m->v1 + m->v2 * m->v2);              /* 0.5 x (2 c_bus) x (v1^2 + v2^2) */
+        const float pin = -1.5f * (pll->vd * id + pll->vq * iq);                 /* duong = luoi -> bus */
+        c->obs_e += (e - c->obs_e) * ao; c->obs_pac += (pin - c->obs_pac) * ao; c->obs_hall += (pl - c->obs_hall) * ao;
+        c->pl_obs = c->obs_pac - (e - c->obs_e) / to;                            /* LPF(P vao) - d/dt LPF(E) */
+        if (c->obs_t < 0xFFFFFFFFu) c->obs_t++;
+        if (p->obs_en && p->ff_chk_w > 0.0f && !c->hall_bad && c->obs_t > 640u) {                  /* bo 20 ms dau sau khi bat xung */
+            if (afe_absf(c->obs_hall - c->pl_obs) > p->ff_chk_w) { if (++c->obs_cnt >= p->obs_chk_n) c->hall_bad = 1u; }
+            else c->obs_cnt = 0u;
+        }
+        if (c->hall_bad) pl = c->pl_obs;
+    }
     c->pl_lp += (pl - c->pl_lp) * (Tc / 0.0005f);       /* loc 0.5 ms; tac vu cham tinh doc tu gia tri nay */
     if (p->p_ff_slew > 0.0f) {
         float st = p->p_ff_slew * Tc;

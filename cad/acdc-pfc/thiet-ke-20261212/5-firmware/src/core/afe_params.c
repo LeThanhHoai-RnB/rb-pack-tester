@@ -62,6 +62,9 @@ void afe_params_default(afe_params_t *p)
     p->p_load_slew_warn = 12.0e6f;  /* [00] #10b: 10 MW/s, +20 % du sai so do */
     p->p_slew_nom = 10.0e6f;        /* [00] #10b */
     p->p_slew_ff_lost = 1.0e6f;     /* [00] #10c: anh Hoai duyet 1 MW/s 13/12/2026 (2.5 MW/s van cat qua ap khi co droop) */
+    p->obs_en = 1u;                 /* [DX] */
+    p->obs_tau = 0.001f;            /* [DX] 1 ms */
+    p->obs_chk_n = 96u;             /* [DX] 3 ms */
     p->ff_chk_w = 10000.0f;         /* [DX] 20 % dinh muc; ton hao ~2 % */
     p->ff_chk_ms = 50u;             /* anh Hoai quyet 13/12/2026 (truoc: 300 ms, qua cham: Hall DC doc 0 lam ca 4 mo-dun cat qua ap) */
 

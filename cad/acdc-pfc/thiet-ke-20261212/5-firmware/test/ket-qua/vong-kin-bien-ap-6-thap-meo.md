@@ -4,7 +4,7 @@ Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_R
 
 - t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 484 V
 - t = 6401 ms: RUN + Ready
-- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 26 s
+- ket thuc: trang thai RUN, loi khong, canh bao 0x20A, thoi gian chay 31 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|

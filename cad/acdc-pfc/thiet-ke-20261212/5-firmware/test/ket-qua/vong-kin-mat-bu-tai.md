@@ -5,7 +5,7 @@ Trinh tu (ms): INIT@0 -> STANDBY@285 -> PRECHG_AC@4999 -> CLOSE_K1@5549 -> BUS_R
 - t = 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
 - t = 6401 ms: RUN + Ready
 - t = 6652 ms: khoa xung, quay ve mo hinh hanh vi, bus 952 V
-- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 30 s
+- ket thuc: trang thai FAULT, loi ['BUS_OV'], canh bao 0x10208, thoi gian chay 7 s
 
 | Che do | I luoi rms [A] fw / tham chieu | THD [%] fw / tham chieu | PF fw / tham chieu | I L1 dinh [A] | Vdc tb [V] | Gon Vdc pp [V] | Gon diem giua pp [V] | Lech diem giua tb [V] |
 |---|---|---|---|---|---|---|---|---|

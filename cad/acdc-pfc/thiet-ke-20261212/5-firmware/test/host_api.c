@@ -46,7 +46,7 @@ static const ent_t tab[] = {
     EF(pll.th), EF(pll.w), EF(pll.vd), EF(pll.vq), EF(pll.vdf), EF(pll.vdn), EF(pll.f_hz), EF(pll.vq_lp), EF(pll.jump_rad),
     EF(pll.seq_lp), EF(pll.neg2_lp), EF(pll.vrms[0]), EF(pll.vrms[1]), EF(pll.vrms[2]), EF(pll.irms[0]), EF(pll.irms[1]), EF(pll.irms[2]),
     EF(ctrl.vref), EF(ctrl.vref_target), EF(ctrl.id), EF(ctrl.iq), EF(ctrl.idref), EF(ctrl.iqref), EF(ctrl.xv), EF(ctrl.p_ac), EF(ctrl.q_ac),
-    EF(ctrl.pl_lp), EF(ctrl.pl_droop), EF(ctrl.vref_eff), EF(ctrl.id_lim_rect), EF(ctrl.id_lim_regen), EU(ctrl.sat_i), EU(ctrl.sat_v),
+    EF(ctrl.pl_lp), EF(ctrl.pl_obs), EF(ctrl.pl_hall), EF(ctrl.obs_hall), EU(ctrl.hall_bad), EU(par.obs_en), EF(par.obs_tau), EU(par.obs_chk_n), EF(ctrl.pl_droop), EF(ctrl.vref_eff), EF(ctrl.id_lim_rect), EF(ctrl.id_lim_regen), EU(ctrl.sat_i), EU(ctrl.sat_v),
     EU(prot.grid_viol), EU(prot.grid_ok), EU(prot.pll_lock), EF(prot.vrms_avg), EF(prot.vrms_max), EF(prot.vrms_min), EF(prot.irms_max),
     EF(prot.unbal_pct), EF(prot.rocof), EF(prot.temp[0]), EF(prot.temp[1]), EF(prot.temp[2]), EF(prot.temp_max), EF(prot.derate),
     EU(prot.warn), EU(prot.hw_guess), EU(prot.hw_cause), EF(prot.i_pk_hold),

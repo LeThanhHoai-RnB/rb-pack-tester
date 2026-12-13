@@ -1,0 +1,6 @@
+  DAT        Hall tot, tai dao 10 MW/s                      tu -20 %: lech lon nhat 2.3 kW, vuot nguong lien tuc dai nhat 0.00 ms (cho phep 3 ms), bus 853 .. 899 V, RUN; tu +20 %: lech lon nhat 1.6 kW, vuot nguong lien tuc dai nhat 0.00 ms (cho phep 3 ms), bus 856 .. 899 V, RUN
+  DAT        Hall tot, tai nhay TUC THI 0 -> +50 -> -50 kW  tu -20 %: lech lon nhat 11.1 kW, vuot nguong lien tuc dai nhat 0.41 ms (cho phep 3 ms), bus 843 .. 927 V, RUN; tu +20 %: lech lon nhat 6.4 kW, vuot nguong lien tuc dai nhat 0.00 ms (cho phep 3 ms), bus 852 .. 914 V, RUN
+  DAT        Hall tot, tuc thi, luoi 360 V + bien ap 6 % + meo tu -20 %: lech lon nhat 13.5 kW, vuot nguong lien tuc dai nhat 0.72 ms (cho phep 3 ms), bus 830 .. 941 V, RUN; tu +20 %: lech lon nhat 7.4 kW, vuot nguong lien tuc dai nhat 0.00 ms (cho phep 3 ms), bus 844 .. 921 V, RUN
+  DAT        Hall ket gia tri, tai dao 10 MW/s              tu -20 %: phat hien sau 4.6 ms, bus 853 .. 924 V, nua bus 463 V; tu +20 %: phat hien sau 5.0 ms, bus 856 .. 922 V, nua bus 461 V
+  DAT        Hall doc 0 A tu dau, tai dao 10 MW/s           tu -20 %: phat hien sau 4.7 ms, bus 817 .. 908 V, nua bus 455 V; tu +20 %: phat hien sau 5.1 ms, bus 823 .. 909 V, nua bus 455 V
+== test_obs_c: 5 / 5 dat (74.6 s)

@@ -7,7 +7,7 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **87 / 87 đạt**: PWM 4, CAN 6, trình tự 29, bảo vệ 27, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Test đơn vị | **102 / 102 đạt**: PWM 4, CAN 6, trình tự 29, bảo vệ 28, lưu tham số 11, lệnh P/Q 8, ước lượng Hall DC 10 + 5 (dung sai tụ). Kết quả từng test: `test/ket-qua/test_*.txt`. |
 | Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
 | Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
 | Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
@@ -665,3 +665,66 @@ Kịch bản `hall-*-tre-50` và `hall-*-tre-100` trong `test/run_parallel.py`: 
 | Đọc một nửa | 0,118 s | chạy, 844–902 V | chạy, 844–902 V | chạy, 844–902 V |
 
 Kết luận: không có ngưỡng trễ "đạt / không đạt" cố định. Điều quyết định là dốc đã được hạ **trước** lần đổi tải lớn kế tiếp hay chưa. Khoảng hở tính từ lúc cảm biến hỏng = ~68 ms phát hiện + độ trễ của tầng DC/DC: khoảng 90 ms nếu DC/DC phản ứng trong 20 ms, 120 ms nếu 50 ms, 170 ms nếu 100 ms. Một lần đảo tải 10 MW/s rơi vào khoảng hở đó thì cả 4 mô-đun cắt quá áp. Nửa bus cao nhất khi chạy được: 471 V (cách ngưỡng 475 V 4 V).
+
+### 18.12 Nguồn đối chiếu thứ hai cho cảm biến Hall DC (13/12/2026, anh Hoài yêu cầu: "Thêm nguồn đối chiếu thứ hai cho cảm biến kẹt giá trị")
+
+**Cách làm — không thêm phần cứng, không cần CAN.** Trong `afe_ctrl.c` (32 kHz) firmware tự ước lượng công suất ra cổng DC:
+
+`pl_obs` = (công suất lưới đưa vào, lọc `obs_tau`) − (tốc độ tăng năng lượng tụ bus, cùng bộ lọc)
+
+Đúng về vật lý cả khi 4 mô-đun chung bus, vì Hall DC đo dòng rời tụ của chính mô-đun. So `pl_obs` với Hall DC (lọc cùng `obs_tau`): lệch quá `ff_chk_w` (10 kW) liên tục `obs_chk_n` mẫu (96 mẫu = 3 ms) → `ctrl.hall_bad` = 1:
+- bù tải và droop chuyển sang dùng `pl_obs` thay Hall;
+- `FF_LOST` (bit 16) bật ngay → Diag `FfLost` = 1, `SlewLimit` = 1 MW/s như cũ;
+- **bảo vệ quá dòng DC vẫn luôn dùng Hall thô** (`ctrl.pl_hall`), không dùng ước lượng;
+- chốt tới khi tắt xung (Hall tốt lại khi đang chạy không tự xoá).
+
+Tham số mới (mặc định, đều là [DX] — đề xuất, chưa có kỹ sư duyệt): `obs_en` = 1, `obs_tau` = 1 ms, `obs_chk_n` = 96. Chưa đưa vào bảng tham số lưu flash / CAN. Giám sát 50 ms cũ (mục 18.10) vẫn giữ làm lớp thứ hai.
+
+**Test đơn vị riêng `test/test_obs.py` (10 / 10 đạt; mã C thật + mạch lực, một mô-đun):**
+
+| Test | Kết quả |
+|---|---|
+| Độ chính xác xác lập | lệch +195 W ở +50 kW, +155 W ở −50 kW, +1 W ở 12,5 kW (giới hạn 2,5 kW) |
+| Tải nhảy tức thì 0 → +50 → −50 kW, Hall tốt | không báo; lệch lớn nhất 1,6 kW (ngưỡng 10 kW giữ 3 ms) |
+| Lưới 360 V qua biến áp 6 %, méo bậc 5 / 7, nhiễu ADC 2 LSB | không báo |
+| Hall đọc 0 A | phát hiện 3,3 ms sau khi có tải; vẫn chạy; bus 807–945 V (tải nhảy tức thì) |
+| Hall kẹt, tải đảo 10 MW/s | phát hiện sau 4,8 ms; vẫn chạy; bus 855–923 V |
+| Đối chứng `obs_en` = 0 | không phát hiện, BUS_OV 951 V |
+| Hall đọc 50 % / 90 % | phát hiện sau 3,6 ms / không báo (lệch 5 kW < ngưỡng) |
+| Hall đọc 180 % (báo 102 A) | điều khiển dùng ước lượng; vẫn cắt DC_OC theo Hall thô |
+| Hall tốt lại khi đang chạy | `hall_bad`, `FF_LOST` vẫn giữ |
+| Ngoài yêu cầu: Hall kẹt + tải đảo TỨC THÌ 100 kW | BUS_OV 951 V; rút `obs_chk_n` xuống 32 (1 ms) vẫn BUS_OV 950 V — chỉ ghi nhận |
+
+**4 mô-đun chung bus, Hall mô-đun 2 hỏng, tầng DC/DC KHÔNG hạ dốc** (kịch bản `obs-*` trong `run_parallel.py`; biến áp riêng / lõi chung 25 %):
+
+| Kiểu hỏng | Tải đảo 10 MW/s | Tải nhảy tức thì |
+|---|---|---|
+| Đọc 0 A từ đầu | chạy, 848–901 / 845–899 V | chạy, 836–935 / 830–941 V |
+| Đọc 0 A, hỏng lúc 0,15 s | chạy, 849–906 / 847–903 V (phát hiện sau 4 ms) | chạy, 838–936 / 832–942 V |
+| Kẹt giá trị cuối | chạy, 850–900 / 847–898 V (phát hiện 6 ms sau khi tải đổi) | chạy 838–940 V / **lõi chung: cả 4 BUS_OV 972 V** |
+| Đọc một nửa | chạy, 847–908 / 844–906 V | chạy, 837–936 / 830–943 V |
+| Kịch trần | mô-đun 2 DC_OC sau 100 ms, 3 mô-đun còn lại BUS_UV (như mục 18.9: N−1 ở 200 kW) | như bên trái |
+
+So với mục 18.9–18.11 (không có ước lượng): kẹt giá trị trước đây làm cả 4 cắt ở 966 V kể cả ở dốc 10 MW/s; đọc 0 A + DC/DC trễ 100 ms cắt ở 968 V. Các kịch bản `hall-*` cũ nay ghim `obs_en` = 0 để giữ số liệu đối chứng.
+
+**Kiểm báo nhầm:** chạy lại toàn bộ (20 kịch bản một mô-đun, 3 tách đảo, 6 P/Q, toàn bộ kịch bản 4 mô-đun với biến áp riêng và lõi chung): không kịch bản nào không có lỗi cảm biến mà bật `FF_LOST` / `hall_bad`; điện áp bus của chúng không đổi so với commit `bcf8838`.
+
+**Rủi ro còn lại:**
+- Hall kẹt + tải đổi tức thì (không qua dốc) với lõi chung: vẫn cắt cả 4 (972 V, dưới ngưỡng cứng 976 V 4 V). Trong 3 ms xác nhận, mô-đun hỏng bù tải sai dấu; rút thời gian xác nhận không cứu được. Yêu cầu dốc ≤ 10 MW/s của 10c vẫn cần.
+- Hall lệch dưới 10 kW (ví dụ hệ số sai 10–20 %) không bị bắt — chỉ làm chia tải lệch.
+- Ước lượng phụ thuộc `c_bus` (dung sai tụ ±20 % làm sai số trong quá độ lớn hơn mô phỏng) và cảm biến áp lưới / dòng pha; hỏng các cảm biến đó có lớp bảo vệ riêng nhưng chưa thử kết hợp.
+- Ngưỡng 10 kW / 3 ms mới kiểm trên mô hình; chưa chạy trên chip, chưa có kỹ sư duyệt.
+
+### 18.13 Bộ ước lượng khi tụ bus thật lệch ±20 % (13/12/2026, anh Hoài yêu cầu; mã firmware không đổi)
+
+`test/test_obs_c.py` (5 / 5 đạt): mạch lực dùng C1 = C2 = 3000 µF × 0,8 hoặc × 1,2; firmware vẫn tin `c_bus` = 1500 µF. Một mô-đun, tham số mặc định.
+
+| Trường hợp | Tụ −20 % | Tụ +20 % |
+|---|---|---|
+| Hall tốt, tải đảo 10 MW/s | lệch lớn nhất 2,3 kW; không báo; bus 853–899 V | 1,6 kW; không báo; 856–899 V |
+| Hall tốt, tải nhảy tức thì 0 → +50 → −50 kW | lệch tới 11,1 kW, vượt ngưỡng 10 kW liên tục 0,41 ms (cần 3 ms mới báo); không báo; 843–927 V | 6,4 kW; không báo; 852–914 V |
+| Như trên + lưới 360 V, biến áp 6 %, méo bậc 5 / 7 | lệch tới 13,5 kW, vượt ngưỡng 0,72 ms; không báo; 830–941 V | 7,4 kW; không báo; 844–921 V |
+| Hall kẹt, tải đảo 10 MW/s | phát hiện sau 4,6 ms; chạy; 853–924 V | 5,0 ms; chạy; 856–922 V |
+| Hall đọc 0 A, tải đảo 10 MW/s | phát hiện sau 4,7 ms; chạy; 817–908 V | 5,1 ms; chạy; 823–909 V |
+
+Nhận xét: tụ đúng giá trị thì lệch lớn nhất chỉ 1,6 kW (mục 18.12). Tụ nhỏ hơn 20 % là chiều xấu: sai số ước lượng tỉ lệ với ΔC × tốc độ đổi áp bus nên tăng vọt trong ~0,5 ms đầu sau bước tải tức thì, có lúc vượt ngưỡng 10 kW. Chưa báo nhầm vì phải kéo dài 3 ms; dự trữ về thời gian còn khoảng 4 lần (0,72 ms so với 3 ms). Ở dốc 10 MW/s dự trữ về biên độ còn hơn 4 lần. Tụ điện phân còn giảm dung theo tuổi và nhiệt độ thấp — nếu lệch hơn −20 % thì nên hiệu chuẩn `c_bus` (chưa có trong bảng tham số lưu flash). Chưa thử dung sai tụ với 4 mô-đun chung bus / lõi chung.
