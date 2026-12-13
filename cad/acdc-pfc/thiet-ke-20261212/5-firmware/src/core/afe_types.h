@@ -97,6 +97,10 @@ typedef enum {
 #define AFE_W_I_LIMIT         (1u << 6)   /* dang cham gioi han dong */
 #define AFE_W_HW_TRIP_GUESS_OC (1u << 7)  /* suy doan: chot cung cat do qua dong */
 #define AFE_W_HW_TRIP_GUESS_OV (1u << 8)  /* suy doan: chot cung cat do qua ap nua bus */
+#define AFE_W_NVM_DEFAULT     (1u << 9)   /* khong co ban tham so hop le trong flash: dang chay mac dinh, CHUA hieu chuan */
+#define AFE_W_NVM_FAIL        (1u << 10)  /* ghi flash that bai */
+#define AFE_W_PQ_BUS_LIMIT    (1u << 11)  /* che do P/Q: lenh P bi bop vi ap bus cham cua so cho phep */
+#define AFE_W_PQ_CMD_LOST     (1u << 12)  /* mat ban tin PQCmd: lenh P, Q ve 0 */
 
 /* ---- ngo vao so (tac vu cham) ---- */
 #define AFE_DI_EPO_OK   (1u << 0)   /* 1 = vong EPO kin */
@@ -122,6 +126,12 @@ typedef enum {
     AFE_MODE_RECT_ONLY = 1,   /* chi chinh luu (luoi -> bus) */
     AFE_MODE_REGEN_ONLY = 2   /* chi tra luoi */
 } afe_mode_t;
+
+/* ---- ung dung (tham so app_mode) ---- */
+typedef enum {
+    AFE_APP_BUS = 0,          /* giu ap bus DC (bo sac / tram test pack): cong suat do tai phia DC quyet dinh */
+    AFE_APP_PQ = 1            /* PCS bam luoi: nhan lenh P, Q; ap bus do nguon phia DC (tang DC/DC hoac pin) giu */
+} afe_app_mode_t;
 
 static inline float afe_clampf(float x, float lo, float hi) { return x < lo ? lo : (x > hi ? hi : x); }
 static inline float afe_absf(float x) { return x < 0.0f ? -x : x; }

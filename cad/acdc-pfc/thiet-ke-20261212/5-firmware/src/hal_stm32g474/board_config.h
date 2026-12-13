@@ -48,8 +48,10 @@
  * 5 ADC lay mau dong thoi bang nhom injected, kich boi HRTIM ADC trigger 2 (su kien chu ky Master).
  *   ADC1: JSQ1 = IA,   JSQ2 = VGA        ADC2: JSQ1 = IB,   JSQ2 = VGB
  *   ADC3: JSQ1 = IC,   JSQ2 = VGC        ADC4: JSQ1 = VDCP, JSQ2 = IDC
- *   ADC5: JSQ1 = VDCN, JSQ2 = VOUT       ADC5 nhom regular (kich mem): NTC1..3
- * So kenh duoi day la GIU CHO - lay tu CubeMX sau khi chot chan. */
+ *   ADC5: JSQ1 = VDCN, JSQ2 = VOUT       nhom regular (kich mem): NTC1, NTC2 tren ADC5; NTC3 tren ADC3
+ * So kenh da doi chieu voi bang chan cua phien thiet ke (1-schematic/so-do-chan-mcu.csv, theo datasheet
+ * ST DS12288 Rev 6 bang 12) ngay 13/12/2026. Luu y: kenh 7..10 cua ADC3/4/5 la PD10..PD13 (K3..K6_CMD) -
+ * KHONG duoc dung cac so kenh nay. Chua kiem bang CubeMX / tren chip. */
 #define BRD_ADC1_CH_IA          1u      /* PA0 */
 #define BRD_ADC1_CH_VGA         2u      /* PA1 */
 #define BRD_ADC2_CH_IB          3u      /* PA6 */
@@ -58,11 +60,11 @@
 #define BRD_ADC3_CH_VGC         1u      /* PB1 */
 #define BRD_ADC4_CH_VDCP        1u      /* PE14 */
 #define BRD_ADC4_CH_IDC         2u      /* PE15 */
-#define BRD_ADC5_CH_VDCN        8u      /* PE10 */
-#define BRD_ADC5_CH_VOUT        9u      /* PE11 */
-#define BRD_ADC5_CH_NTC1        10u     /* PE12 */
-#define BRD_ADC5_CH_NTC2        6u      /* PE8 */
-#define BRD_ADC5_CH_NTC3        7u      /* PE9 */
+#define BRD_ADC5_CH_VDCN        14u     /* PE10 = ADC345_IN14 */
+#define BRD_ADC5_CH_VOUT        15u     /* PE11 = ADC345_IN15 */
+#define BRD_ADC5_CH_NTC1        16u     /* PE12 = ADC345_IN16 */
+#define BRD_ADC5_CH_NTC2        6u      /* PE8 = ADC345_IN6 */
+#define BRD_ADC3_CH_NTC3        2u      /* PE9 = ADC3_IN2 (chan nay KHONG co tren ADC5) */
 #define BRD_ADC_JEXTSEL_HRTIM_TRG2   19u    /* [TAM] ma chon nguon kich injected = hrtim_adc_trg2; PHAI tra bang JEXTSEL trong RM0440 cho tung ADC */
 #define BRD_ADC_SMP_FAST        2u      /* 12.5 chu ky ADC (kiem voi tro khang nguon 100 Ohm + 10 nF) */
 
@@ -90,7 +92,8 @@
 #define BRD_PORT_ADDR           GPIOC
 #define BRD_PIN_ADDR0           0u      /* DIP noi GND khi ON, keo len trong MCU -> doc dao */
 /* ADDR1..3 = PC1..PC3 */
-/* quat: TIM3_CH1 PWM 25 kHz, FAN_TACH do bang ngat ngoai */
+/* quat: TIM3_CH1 (PB4) PWM 25 kHz; FAN_TACH = PB5 (TIM3_CH2 hoac EXTI5) - chan do phien thiet ke dat tren PCB bo C.
+ * UART go loi: USART3 TX/RX = PC10/PC11 (da dat tren PCB; firmware chua dung UART). */
 #define BRD_FAN_PWM_HZ          25000u
 #define BRD_FAN_PULSES_PER_REV  2u
 
@@ -105,5 +108,13 @@
 /* IWDG: LSI 32 kHz / 4 = 8 kHz, nap lai 80 -> 10 ms */
 #define BRD_IWDG_PRESC          0u
 #define BRD_IWDG_RELOAD         80u
+
+/* ---------------- luu tham so trong flash [TAM] ----------------
+ * STM32G474VET6: 512 kB, che do 2 bank (DBANK = 1) -> moi bank 256 kB = 128 trang 2 kB.
+ * Dung 2 trang cuoi cua bank 2 (0x0807F000, 0x0807F800). File linker phai de trong vung nay. PHAI doi chieu RM0440. */
+#define BRD_NVM_PAGE_SIZE       2048u
+#define BRD_NVM_BANK2_BASE_OFS  0x40000u    /* bank 2 bat dau tai FLASH_BASE + 256 kB */
+#define BRD_NVM_PAGE_A          126u        /* so trang trong bank 2 */
+#define BRD_NVM_PAGE_B          127u
 
 #endif

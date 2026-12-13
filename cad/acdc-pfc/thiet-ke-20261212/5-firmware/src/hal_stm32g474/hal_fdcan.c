@@ -24,9 +24,11 @@ void hal_can_init(uint32_t addr)
     FDCAN1->NBTP = ((BRD_CAN_SJW - 1u) << FDCAN_NBTP_NSJW_Pos) | ((BRD_CAN_PRESC - 1u) << FDCAN_NBTP_NBRP_Pos)
                  | ((BRD_CAN_TSEG1 - 1u) << FDCAN_NBTP_NTSEG1_Pos) | ((BRD_CAN_TSEG2 - 1u) << FDCAN_NBTP_NTSEG2_Pos);
 
-    /* 1 bo loc chuan: chi nhan dung ID lenh cua mo-dun nay (0x100 + addr) vao FIFO0; con lai tu choi */
+    /* 3 bo loc chuan: chi nhan dung ID cua mo-dun nay vao FIFO0 (Cmd 0x100, ParReq 0x580, PQCmd 0x680, + addr); con lai tu choi */
     flt[0] = (2u << 30) | (1u << 27) | ((0x100u + addr) << 16) | 0x7FFu;  /* SFT = 10 (ID + mat na), SFEC = 001 (FIFO0) */
-    FDCAN1->RXGFC = (1u << FDCAN_RXGFC_LSS_Pos) | (2u << FDCAN_RXGFC_ANFS_Pos) | (2u << FDCAN_RXGFC_ANFE_Pos)
+    flt[1] = (2u << 30) | (1u << 27) | ((0x580u + addr) << 16) | 0x7FFu;
+    flt[2] = (2u << 30) | (1u << 27) | ((0x680u + addr) << 16) | 0x7FFu;
+    FDCAN1->RXGFC = (3u << FDCAN_RXGFC_LSS_Pos) | (2u << FDCAN_RXGFC_ANFS_Pos) | (2u << FDCAN_RXGFC_ANFE_Pos)
                   | FDCAN_RXGFC_RRFS | FDCAN_RXGFC_RRFE;
     FDCAN1->TXBC &= ~FDCAN_TXBC_TFQM;                                     /* che do FIFO */
     FDCAN1->CCCR &= ~FDCAN_CCCR_INIT;

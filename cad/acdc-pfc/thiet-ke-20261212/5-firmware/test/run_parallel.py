@@ -11,6 +11,7 @@ Cach dung:  python run_parallel.py [ten kich ban ...]     Ket qua: test/ket-qua/
 import math, os, shutil, sys, time
 import numpy as np
 from afe_host import Rig, Fw, metrics, DO_K5
+from plant4 import PlantC, half4
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "ket-qua")
@@ -27,7 +28,7 @@ class Mod(Rig):
         dll = os.path.join(BUILD, "afe_host_p%d_m%d.dll" % (os.getpid(), idx))
         shutil.copyfile(os.path.join(BUILD, "afe_host.dll"), dll)
         super().__init__(fw=Fw(dll), plant_kw=dict(plant_kw, C_ext=100e-6), addr=idx)
-        self.idx = idx; self.gv = 1.0 + gv_pct / 100.0; self.t_off = 0.0; self.hot_bus = None; self.recs = []
+        self.idx = idx; self.gv = 1.0 + gv_pct / 100.0; self.t_off = 0.0; self.hot_bus = None; self.recs = []; self.pending = None
 
     def _adc(self):
         x = super()._adc()
@@ -50,8 +51,7 @@ class Mod(Rig):
             k, self.pwm, self.ang = self.fw.fast_synth(self.syn, 1, 1)
             self.k_in_ms += k
             if self.pwm:
-                from plant import Plant
-                self.pl = Plant(**self.pk); self.pl.start(0.0, self.v, th0=self.ang)
+                self.pl = PlantC(**self.pk); self.pl.start(0.0, self.v, th0=self.ang)
                 self.pl.vout = self.vout; self.duty = (0.0, 0.0, 0.0); self.t_off = t_glob
                 self.events.append((self.t_ms, "bat xung, bus %.0f V" % self.v))
         else:
@@ -68,9 +68,9 @@ class Mod(Rig):
                 self.recs.append((self.t_off, self.pl.get_rec())); self.pl = None; self.Pl = 0.0
             else:
                 self.Pl = p_ext if self.aux[3] else 0.0
-                self.pl.half(self.duty[0], self.duty[1], self.duty[2], self.Pl, k3=self.aux[3], k5=bool(self.dout & DO_K5) and self.aux[4])
+                # mach luc cua moi mo-dun duoc tien CUNG LUC trong run_scen (half4) vi chung bien ap
+                self.pending = (self.duty[0], self.duty[1], self.duty[2], self.Pl, self.aux[3], bool(self.dout & DO_K5) and self.aux[4])
                 self.duty = (da, db, dc_); self.pwm = 1
-                self.v = self.vdc(); self.vout = self.pl.vout
             self.k_in_ms += 1
             if self.k_in_ms == 32 and self.pl is not None: self._contactors()
         if self.k_in_ms >= 32:
@@ -140,6 +140,11 @@ def run_scen(name, verbose=True):
     opt = dict(opt); opt["set"] = dict(opt.get("set", {}), **cli_set())
     t0w = time.time()
     pk = dict(TR6); pk.update(opt.get("plant", {}))
+    lc, rc = 0.0, 0.0
+    if "--xf" in sys.argv:                           # --xf Lc_uH,Rc_mOhm,Ls_uH,Rs_mOhm : mot bien ap, phan ro chung + phan ro rieng
+        x = [float(v) for v in sys.argv[sys.argv.index("--xf") + 1].split(",")]
+        lc, rc = x[0] * 1e-6, x[1] * 1e-3; pk["Lg"] = x[2] * 1e-6; pk["Rg"] = x[3] * 1e-3
+    xf = (lc, rc, pk["Lg"], pk["Rg"])
     mods = [Mod(i + 1, pk, gv[i]) for i in range(N)]
     for m in mods:
         if m.boot() is None: return dict(name=name, err="mo-dun %d khong ra khoi INIT: %s" % (m.idx, m.fw.fault_names()))
@@ -181,6 +186,10 @@ def run_scen(name, verbose=True):
             lm.hot_bus = vb if (J and not lm.joined()) else (None if lm.joined() else lm.hot_bus)
         tick_ms = False
         for m in mods: tick_ms = m.tick(pext.get(m.idx, 0.0), t_glob) or tick_ms
+        act = [m for m in mods if m.pending is not None and m.pl is not None]
+        if act:
+            half4([m.pl for m in act], [m.pending for m in act], lc, rc)
+            for m in act: m.v = m.vdc(); m.vout = m.pl.vout; m.pending = None
         n += 1; t_glob = n * TC
         if tick_ms:
             ms.append([tr, vb, pload] + [m.fw.get("ctrl.pl_lp") for m in mods] + [m.fw.get("ctrl.vref_eff") for m in mods]
@@ -191,7 +200,7 @@ def run_scen(name, verbose=True):
                     " ".join("%6.1f" % (m.fw.get("ctrl.pl_lp") / 1e3) for m in mods)), flush=True)
             if t_run is not None and tr >= t_end: break
             if t_run is None and any(m.fw.state() == "FAULT" for m in first): break
-    res = dict(name=name, droop=droop, gv=gv, wall=time.time() - t0w, mods=[], t_run=t_run, opt=opt, wins=[],
+    res = dict(xf=xf, name=name, droop=droop, gv=gv, wall=time.time() - t0w, mods=[], t_run=t_run, opt=opt, wins=[],
                vb=(vb_min, vb_max))
     if t_run is None:
         res["err"] = "khong toi Ready: " + ", ".join("%d:%s %s" % (m.idx, m.state(), m.fw.fault_names()) for m in mods); return res
@@ -228,8 +237,10 @@ def run_scen(name, verbose=True):
 def fmt(res):
     L = ["### 4 mo-dun chung bus DC - kich ban `%s`" % res["name"], ""]
     if "err" in res: return "\n".join(L + ["**KHONG CHAY DUOC:** %s" % res["err"], ""])
-    L += ["droop_v = %.0f V o 50 kW; sai so do ap bus tung mo-dun: %s %%; dien tro noi hieu dung %.0f mOhm; moi mo-dun mot bien ap 480 uH + 40 mOhm."
-          % (res["droop"], ", ".join("%+.1f" % g for g in res["gv"]), (R_LINK + TC / C_MOD) * 1e3), ""]
+    L += ["droop_v = %.0f V o 50 kW; sai so do ap bus tung mo-dun: %s %%; dien tro noi hieu dung %.0f mOhm."
+          % (res["droop"], ", ".join("%+.1f" % g for g in res["gv"]), (R_LINK + TC / C_MOD) * 1e3),
+          "Bien ap: phan ro CHUNG %.0f uH + %.0f mOhm (so cap + luoi, mang dong ca 4 mo-dun); phan ro RIENG moi thu cap %.0f uH + %.0f mOhm."
+          % (res["xf"][0] * 1e6, res["xf"][1] * 1e3, res["xf"][2] * 1e6, res["xf"][3] * 1e3), ""]
     if res["opt"].get("set"): L += ["Tham so ghi de: " + ", ".join("%s = %g" % kv for kv in sorted(res["opt"]["set"].items())), ""]
     L += ["| Che do | Bus chung tb [V] | P DC tung mo-dun [kW] | Lech lon nhat so voi trung binh [kW] | I luoi rms [A] | THD [%] | PF |", "|---|---|---|---|---|---|---|"]
     def f(v, fm): return "-" if v is None else fm % v

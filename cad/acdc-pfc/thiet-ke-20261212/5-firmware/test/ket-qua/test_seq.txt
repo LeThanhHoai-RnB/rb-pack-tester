@@ -17,4 +17,4 @@
   DAT        dia chi DIP = 0                                DIP = 0: loi ADDR, khong phat ban tin nao
   DAT        bus DC chung co dien san                       bus DC chung da co 1095 V: nap DC 119 ms roi dong K3
   DAT        chot cung luc khoi dong                        chot ket: loi HW_TRIP sau 3001 ms; chot xoa duoc bang FLT_RST#: vao STANDBY sau 286 ms
-== test_seq: 19 / 19 dat (1.7 s)
+== test_seq: 19 / 19 dat (1.8 s)

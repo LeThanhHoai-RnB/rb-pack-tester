@@ -1,0 +1,12 @@
+  DAT        bang tham so khop bang-ban-tin.md              58 tham so: ma, kieu, gioi han khop bang-ban-tin.md; moi gia tri mac dinh nam trong gioi han
+  DAT        doc tham so qua CAN                            READ, READ_IDX (liet ke 58 tham so), INFO; chua co ban luu -> canh bao NVM_DEFAULT
+  DAT        khoa ghi, gioi han, ma la                      chua mo khoa / khoa sai / het 60 s -> E_LOCKED; ngoai gioi han, NaN -> E_RANGE; ma la -> E_ID
+  DAT        cam ghi / luu khi dang chay                    dang RUN: WRITE / SAVE / DEFAULTS -> E_BUSY, READ van duoc
+  DAT        luu -> khoi dong lai -> nap                    ban luu 480 byte; sau khoi dong lai: droop 11 V, timeout 800 ms, app_mode 1, cal 1.0030 / 0.9975 duoc khoi phuc
+  DAT        ban luu hong bi tu choi                        lat 1 bit o 6 vi tri, cat ngan, flash trang -> tu choi, chay mac dinh + canh bao
+  DAT        hai o A/B                                      o A/B: chon so thu tu lon hon, loai o hong, chiu duoc tran so thu tu; dinh dang khop ban tu dung doc lap
+  DAT        ban luu cua phien ban khac                     ban luu co ma la, gia tri ngoai gioi han (i_max 500 A), sai kieu: bo 3 muc, nhan 2 muc con lai
+  DAT        ghi flash that bai                             ghi flash loi -> E_FAIL + canh bao NVM_FAIL, so thu tu khong tang; luu lai duoc
+  DAT        hieu chuan kenh do ap bus                      he so 1.003 tren 2 kenh ap bus: so do 1000.0 -> 1003.0 V (+0.30 %); DEFAULTS tra ve 1000.0 V
+  DAT        doi dinh muc luoi 480 V / 60 Hz                doi dinh muc sang 480 V / 60 Hz qua CAN: PLL khoa lai 60.00 Hz, trinh tu khoi dong toi RUN (mo hinh hanh vi, KHONG co mach luc)
+== test_nvm: 11 / 11 dat (1.5 s)

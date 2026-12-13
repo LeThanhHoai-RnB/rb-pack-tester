@@ -11,6 +11,9 @@
  *   0x400+n  RB_ACDC_Vph      200 ms
  *   0x480+n  RB_ACDC_Iph      200 ms
  *   0x500+n  RB_ACDC_Info     1000 ms
+ *   0x580+n  RB_ACDC_ParReq   tram -> mo-dun, theo su kien (doc / ghi / luu tham so, xem afe_nvm.h)
+ *   0x600+n  RB_ACDC_ParRsp   tra loi, theo su kien
+ *   0x680+n  RB_ACDC_PQCmd    tram -> mo-dun, chu ky 100 ms (lenh P, Q)
  */
 #include "afe_app.h"
 
@@ -23,6 +26,9 @@
 #define ID_VPH      0x400u
 #define ID_IPH      0x480u
 #define ID_INFO     0x500u
+#define ID_PAR_REQ  0x580u
+#define ID_PAR_RSP  0x600u
+#define ID_PQ_CMD   0x680u
 
 void afe_can_init(afe_app_t *a)
 {
@@ -31,6 +37,7 @@ void afe_can_init(afe_app_t *a)
     c->vset = a->par.vdc_ref_nom; c->p_lim_rect = a->par.p_rated; c->p_lim_regen = a->par.p_rated;
     c->alive_prev = 0xFFu; c->rx_seen = 0u; c->rx_age_ms = 0xFFFFFFFFu;
     c->alive_tx = 0u; c->t_tx = 0u; c->fault_sent = 0u;
+    c->p_set = 0.0f; c->q_set = 0.0f; c->pq_age_ms = 0xFFFFFFFFu; c->par_rsp_pending = 0u;
 }
 
 static void put16(uint8_t *d, uint32_t v) { d[0] = (uint8_t)(v & 0xFFu); d[1] = (uint8_t)((v >> 8) & 0xFFu); }
@@ -58,7 +65,21 @@ void afe_can_rx(afe_app_t *a, const afe_can_frame_t *f)
     uint32_t alive, rst, mode, v;
     float vset, pr, pg;
 
-    if (a->addr == 0u || f->id != (ID_CMD + a->addr) || f->dlc != 8u) return;
+    if (a->addr == 0u || f->dlc != 8u) return;
+    if (f->id == ID_PAR_REQ + a->addr) {                /* kenh tham so */
+        if (afe_par_request(a, f->data, c->par_rsp)) c->par_rsp_pending = 1u;
+        return;
+    }
+    if (f->id == ID_PQ_CMD + a->addr) {                 /* lenh P, Q: byte0..1 PSet 0.01 kW co dau, byte2..3 QSet 0.01 kvar co dau */
+        int32_t pi = (int32_t)(int16_t)get16(&f->data[0]), qi = (int32_t)(int16_t)get16(&f->data[2]);
+        float ps = 10.0f * (float)pi, qs = 10.0f * (float)qi;
+        if (afe_absf(ps) > p->p_rated || afe_absf(qs) > p->q_max) a->prot.warn |= AFE_W_CMD_RANGE;
+        c->p_set = afe_clampf(ps, -p->p_rated, p->p_rated);
+        c->q_set = afe_clampf(qs, -p->q_max, p->q_max);
+        c->pq_age_ms = 0u;
+        return;
+    }
+    if (f->id != (ID_CMD + a->addr)) return;
     alive = f->data[1] & 0x0Fu;
     if (alive == c->alive_prev) return;                 /* ban tin lap: bo, de timeout tu chay */
     c->alive_prev = alive;
@@ -106,6 +127,13 @@ uint32_t afe_can_tx(afe_app_t *a, afe_can_frame_t *out, uint32_t max)
     if (n == 0u) return 0u;                              /* chua co dia chi: im lang, khong chiem ID cua mo-dun khac */
     t = c->t_tx++;
 
+    if (c->par_rsp_pending && k < max) {                 /* tra loi kenh tham so */
+        uint32_t i;
+        frame(&out[k], ID_PAR_RSP + n);
+        for (i = 0; i < 8u; i++) out[k].data[i] = c->par_rsp[i];
+        c->par_rsp_pending = 0u;
+        k++;
+    }
     if ((t % 50u) == 0u && k < max) {                    /* Status */
         float pav = a->par.p_rated * pr->derate;
         frame(&out[k], ID_STATUS + n); d = out[k].data;
@@ -115,7 +143,8 @@ uint32_t afe_can_tx(afe_app_t *a, afe_can_frame_t *out, uint32_t max)
              | ((warn & AFE_W_TEMP_DERATE) ? 64u : 0u) | ((warn & (AFE_W_START_INHIBIT | AFE_W_RESTART_WAIT)) ? 128u : 0u));
         d[2] = (uint8_t)((s->dout & 0x3Fu) | ((a->din & AFE_DI_K1_AUX) ? 64u : 0u) | ((a->din & AFE_DI_K3_AUX) ? 128u : 0u));
         d[3] = (uint8_t)(((a->din & AFE_DI_K4_AUX) ? 1u : 0u) | ((c->mode & 3u) << 1) | ((warn & AFE_W_I_LIMIT) ? 8u : 0u)
-             | (warn ? 16u : 0u) | ((warn & AFE_W_LOAD_SLEW) ? 32u : 0u));
+             | (warn ? 16u : 0u) | ((warn & AFE_W_LOAD_SLEW) ? 32u : 0u)
+             | (a->ctrl.pq_on ? 64u : 0u) | (a->nvm.valid ? 128u : 0u));
         d[4] = (uint8_t)a->first_fault;
         d[5] = (uint8_t)((c->alive_tx & 0x0Fu) | ((n & 0x0Fu) << 4));
         put16(&d[6], u16sat(pav * 0.01f));

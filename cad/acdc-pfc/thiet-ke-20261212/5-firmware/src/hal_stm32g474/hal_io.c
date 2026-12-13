@@ -58,7 +58,7 @@ void hal_io_init(void)
     TIM3->CCER = TIM_CCER_CC1E;
     TIM3->CR1 = TIM_CR1_ARPE | TIM_CR1_CEN;
     s_tach_edges = 0u;
-    /* FAN_TACH: cau hinh ngat ngoai (EXTI) goi hal_fan_tach_isr - de lai cho CubeMX khi chot chan */
+    /* FAN_TACH = PB5: cau hinh ngat ngoai (EXTI5) hoac bat xung TIM3_CH2 goi hal_fan_tach_isr - chua viet */
 }
 
 void hal_io_write(uint32_t dout)

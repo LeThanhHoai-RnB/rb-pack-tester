@@ -3,5 +3,5 @@
   DAT        Status / MeasDC khi RUN                        Vbus 1100.1 V, Vout 1100.1 V, Vnp 0.0 V
   DAT        kep lenh ngoai dai, bo lenh sai                1300 V -> kep 1120 V + canh bao; Mode 3 -> bo ca ban tin
   DAT        loc theo dia chi mo-dun                        dia chi 2: bo ID 0x103, nhan ID 0x102
-  DAT        file DBC khop bang dinh nghia                  rb_acdc.dbc: 36 ban tin, 264 tin hieu (4 mo-dun)
+  DAT        file DBC khop bang dinh nghia                  rb_acdc.dbc: 48 ban tin, 312 tin hieu (4 mo-dun)
 == test_can: 6 / 6 dat (0.2 s)

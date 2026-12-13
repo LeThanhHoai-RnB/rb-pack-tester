@@ -37,6 +37,10 @@ static const ent_t tab[] = {
     EU(par.ramp_ok_ms), EU(par.ramp_timeout_ms), EU(par.dc_precharge_en), EF(par.ss_dc_tol_v), EU(par.ss_dc_min_ms),
     EU(par.ss_dc_timeout_ms), EU(par.k3_k5_overlap_ms), EF(par.stop_p_w), EU(par.stop_wait_ms), EF(par.discharge_v),
     EU(par.discharge_timeout_ms), EU(par.restart_lock_ms), EU(par.flt_rst_ms),
+    EU(par.app_mode), EF(par.q_max), EF(par.pq_ramp), EU(par.q_prio), EF(par.pq_vbus_lo), EF(par.pq_vbus_hi), EF(par.pq_vbus_band), EU(par.pq_timeout_ms),
+    EF(scale.cal[0]), EF(scale.cal[1]), EF(scale.cal[2]), EF(scale.cal[3]), EF(scale.cal[4]), EF(scale.cal[5]), EF(scale.cal[6]), EF(scale.cal[7]), EF(scale.cal[8]), EF(scale.cal[9]),
+    EU(nvm.valid), EU(nvm.seq), EU(nvm.n_applied), EU(nvm.n_rejected), EU(nvm.dirty), EU(nvm.save_req), EU(nvm.save_fail), EU(nvm.unlock_ms), EU(nvm.reinit_req),
+    EF(ctrl.p_cmd), EF(ctrl.q_cmd), EU(ctrl.pq_on), EF(ctrl.p_r), EF(ctrl.q_r), EU(ctrl.pq_lim), EF(can.p_set), EF(can.q_set), EU(can.pq_age_ms),
     /* quan sat */
     EF(m.ia), EF(m.ib), EF(m.ic), EF(m.vga), EF(m.vgb), EF(m.vgc), EF(m.v1), EF(m.v2), EF(m.idc), EF(m.vout),
     EF(pll.th), EF(pll.w), EF(pll.vd), EF(pll.vq), EF(pll.vdf), EF(pll.vdn), EF(pll.f_hz), EF(pll.vq_lp), EF(pll.jump_rad),
@@ -62,6 +66,20 @@ static const ent_t *find(const char *name)
 }
 
 EXPORT void h_init(void) { afe_app_init(&g); }
+
+/* ---- luu tham so: mo phong lop phan cung (2 o flash nam o phia Python) ---- */
+EXPORT uint32_t h_nvm_load(const uint8_t *buf, uint32_t len) { return afe_nvm_load(&g, len ? buf : 0, len); }
+EXPORT int h_nvm_pick(const uint8_t *a, uint32_t la, const uint8_t *b, uint32_t lb) { return afe_nvm_pick(a, la, b, lb); }
+EXPORT uint32_t h_nvm_save_begin(uint8_t *buf, uint32_t max) { return afe_nvm_save_begin(&g, buf, max); }
+EXPORT void h_nvm_save_end(int ok) { afe_nvm_save_end(&g, ok); }
+EXPORT uint32_t h_par_count(void) { return afe_par_count(); }
+EXPORT int h_par_desc(uint32_t idx, uint32_t *id, uint32_t *type, float *lo, float *hi)
+{
+    const afe_par_desc_t *d = afe_par_desc(idx);
+    if (!d) return -1;
+    *id = d->id; *type = d->type; *lo = d->min; *hi = d->max;
+    return 0;
+}
 
 EXPORT int h_get(const char *name, double *v)
 {

@@ -27,6 +27,10 @@ void hal_adc_init(void);
 void hal_adc_read_fast(uint16_t *adc);  /* 10 kenh theo AFE_ADC_* */
 void hal_adc_ntc_poll(uint16_t *ntc);   /* goi moi ms: moi lan 1 kenh */
 
+/* luu tham so + hieu chuan (hal_flash.c) */
+uint32_t hal_flash_load(uint8_t *buf, uint32_t max);    /* tra so byte cua ban luu hop le moi nhat, 0 = khong co */
+int hal_flash_store(const uint8_t *buf, uint32_t len);  /* 1 = ghi + doc lai dung */
+
 void hal_can_init(uint32_t addr);
 int hal_can_rx(afe_can_frame_t *f);     /* 1 = co ban tin */
 int hal_can_tx(const afe_can_frame_t *f);

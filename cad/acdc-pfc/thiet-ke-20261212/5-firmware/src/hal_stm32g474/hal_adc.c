@@ -56,19 +56,22 @@ void hal_adc_read_fast(uint16_t *adc)
     adc[AFE_ADC_VDCN] = (uint16_t)ADC5->JDR1; adc[AFE_ADC_VOUT] = (uint16_t)ADC5->JDR2;
 }
 
-/* NTC: nhom regular cua ADC5, kich mem, moi ms doc ket qua kenh truoc va khoi dong kenh ke */
+/* NTC: nhom regular, kich mem, moi ms doc ket qua kenh truoc va khoi dong kenh ke.
+ * NTC1, NTC2 tren ADC5; NTC3 (PE9) chi co tren ADC3. Nhom injected (32 kHz) chen ngang nhom regular, khong mat mau. */
 void hal_adc_ntc_poll(uint16_t *ntc)
 {
-    static const uint32_t ch[3] = { BRD_ADC5_CH_NTC1, BRD_ADC5_CH_NTC2, BRD_ADC5_CH_NTC3 };
+    static const uint32_t ch[3] = { BRD_ADC5_CH_NTC1, BRD_ADC5_CH_NTC2, BRD_ADC3_CH_NTC3 };
     static uint32_t idx = 0u, started = 0u;
-    if (started && (ADC5->ISR & ADC_ISR_EOC)) {
-        ntc[idx] = (uint16_t)ADC5->DR;
+    ADC_TypeDef *adc = (idx == 2u) ? ADC3 : ADC5;
+    if (started && (adc->ISR & ADC_ISR_EOC)) {
+        ntc[idx] = (uint16_t)adc->DR;
         idx = (idx + 1u) % 3u;
         started = 0u;
+        adc = (idx == 2u) ? ADC3 : ADC5;
     }
-    if (!started && !(ADC5->CR & ADC_CR_ADSTART)) {
-        ADC5->SQR1 = (ch[idx] << ADC_SQR1_SQ1_Pos);                       /* L = 0: 1 lan chuyen doi */
-        ADC5->CR |= ADC_CR_ADSTART;
+    if (!started && !(adc->CR & ADC_CR_ADSTART)) {
+        adc->SQR1 = (ch[idx] << ADC_SQR1_SQ1_Pos);                        /* L = 0: 1 lan chuyen doi */
+        adc->CR |= ADC_CR_ADSTART;
         started = 1u;
     }
 }

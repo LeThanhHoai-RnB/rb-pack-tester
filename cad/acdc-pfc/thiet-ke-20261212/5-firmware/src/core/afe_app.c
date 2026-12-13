@@ -18,6 +18,8 @@ void afe_app_init(afe_app_t *a)
     for (i = 0; i < AFE_LOG_N; i++) { a->log[i].t_ms = 0u; a->log[i].code = 0u; a->log[i].state = 0u;
                                       a->log[i].vdc = 0.0f; a->log[i].ipk = 0.0f; a->log[i].vg = 0.0f; a->log[i].f = 0.0f; }
     a->fan_duty = 0.0f;
+    a->nvm.valid = 0u; a->nvm.seq = 0u; a->nvm.n_applied = 0u; a->nvm.n_rejected = 0u; a->nvm.dirty = 0u;
+    a->nvm.save_req = 0u; a->nvm.save_fail = 0u; a->nvm.unlock_ms = 0u; a->nvm.reinit_req = 0u;
     afe_prot_init(a);
     afe_seq_init(a);
     afe_can_init(a);
@@ -31,6 +33,10 @@ void afe_app_fast(afe_app_t *a, const afe_fast_in_t *in, afe_fast_out_t *out)
     a->fast_count++;
     a->hw_trip_now = in->hw_trip ? 1u : 0u;
 
+    if (a->nvm.reinit_req && !a->pwm_on && !a->pwm_req) {      /* dinh muc luoi vua doi qua kenh tham so: PLL bat dau lai */
+        afe_pll_init(&a->pll, &a->par);
+        a->nvm.reinit_req = 0u;
+    }
     afe_meas_convert(&a->scale, in->adc, &a->m);
     afe_pll_step(&a->pll, &a->par, &a->m);
 
@@ -95,6 +101,23 @@ void afe_app_slow(afe_app_t *a, const afe_slow_in_t *in, afe_slow_out_t *out)
     a->ctrl.id_lim_regen = ilim_g;
 
     afe_seq_step(a, in);
+
+    /* lenh P, Q (ban tin PQCmd). Q co tac dung o ca hai ung dung; P chi o ung dung P/Q.
+     * Ngoai trang thai RUN, hoac mat PQCmd: lenh ve 0 (ngat tu ha theo doc pq_ramp). */
+    if (a->can.pq_age_ms < 0xFFFFFFFFu) a->can.pq_age_ms++;
+    {
+        const int run = (a->seq.state == AFE_ST_RUN);
+        const int fresh_pq = (a->can.pq_age_ms <= p->pq_timeout_ms);
+        const int pq_app = (p->app_mode == AFE_APP_PQ);
+        float ps = 0.0f, qs = 0.0f;
+        if (run && fresh_pq) { ps = pq_app ? a->can.p_set : 0.0f; qs = a->can.q_set; }
+        if (run && !fresh_pq && (pq_app || a->can.q_set != 0.0f)) a->prot.warn |= AFE_W_PQ_CMD_LOST;
+        else a->prot.warn &= ~AFE_W_PQ_CMD_LOST;
+        a->ctrl.p_cmd = ps; a->ctrl.q_cmd = qs;
+        a->ctrl.pq_on = (pq_app && (run || a->seq.state == AFE_ST_STOPPING)) ? 1u : 0u;
+        if (a->ctrl.pq_lim && a->ctrl.pq_on) a->prot.warn |= AFE_W_PQ_BUS_LIMIT; else a->prot.warn &= ~AFE_W_PQ_BUS_LIMIT;
+    }
+    afe_nvm_slow(a);
 
     /* nhat ky loi */
     faults = a->fault_slow | (a->clear_fast_req ? 0u : a->fault_fast);   /* dang cho ngat xoa loi thi chua tinh loi nhanh */

@@ -13,6 +13,7 @@
 #include "afe_meas.h"
 #include "afe_pll.h"
 #include "afe_ctrl.h"
+#include "afe_nvm.h"
 
 #define AFE_FW_VER_MAJOR   0u
 #define AFE_FW_VER_MINOR   1u
@@ -100,6 +101,10 @@ typedef struct {
     uint32_t mode;
     float vset;                 /* V */
     float p_lim_rect, p_lim_regen;   /* W */
+    float p_set, q_set;         /* lenh PQCmd: W (duong = luoi -> bus), var (duong = phat ra luoi) */
+    uint32_t pq_age_ms;
+    uint32_t par_rsp_pending;   /* co tra loi kenh tham so cho gui */
+    uint8_t par_rsp[8];
     uint32_t alive_prev;
     uint32_t rx_seen;           /* da tung nhan lenh hop le */
     uint32_t rx_age_ms;
@@ -114,7 +119,7 @@ typedef struct {
     float vdc, ipk, vg, f;
 } afe_log_entry_t;
 
-typedef struct {
+typedef struct afe_app_s {
     afe_params_t par;
     afe_scale_t  scale;
     afe_meas_t   m;
@@ -123,6 +128,7 @@ typedef struct {
     afe_prot_t   prot;
     afe_seq_t    seq;
     afe_can_t    can;
+    afe_nvm_t    nvm;
 
     volatile uint32_t fault_fast;
     volatile uint32_t fault_slow;

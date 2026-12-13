@@ -147,6 +147,8 @@ class Bench:
     def send_cmd(self):
         c = dict(self.cmd); c["AliveCounter"] = self.alive & 15; self.alive += 1
         self.fw.can_rx(gen_dbc.msg_id("Cmd", self.addr), gen_dbc.encode("Cmd", **c))
+        pq = getattr(self, "pq", None)                  # (P kW, Q kvar) hoac None = khong gui PQCmd
+        if pq is not None: self.fw.can_rx(gen_dbc.msg_id("PQCmd", self.addr), gen_dbc.encode("PQCmd", PSet=pq[0], QSet=pq[1]))
 
     def _din(self):
         return (DI_EPO if self.epo_ok else 0) | (DI_K1 if self.aux[1] else 0) | (DI_K3 if self.aux[3] else 0) | (DI_K4 if self.aux[4] else 0)

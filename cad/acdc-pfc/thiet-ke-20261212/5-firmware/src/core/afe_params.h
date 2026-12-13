@@ -14,6 +14,15 @@ typedef struct {
     float vdc_ref_nom;      /* V */
     float vdc_set_min, vdc_set_max;   /* dai cho phep cua lenh dat ap bus qua CAN */
 
+    /* ---- ung dung ---- */
+    uint32_t app_mode;      /* afe_app_mode_t */
+    float q_max;            /* var: gioi han lenh cong suat phan khang */
+    float pq_ramp;          /* W/s va var/s: doc cua lenh P, Q */
+    uint32_t q_prio;        /* 1 = uu tien Q khi cham gioi han dong (mac dinh 0 = uu tien P) */
+    float pq_vbus_lo, pq_vbus_hi;   /* V: cua so ap bus trong che do P/Q; ngoai cua so lenh P bi bop / dao chieu de keo bus ve */
+    float pq_vbus_band;     /* V: be rong vung bop */
+    uint32_t pq_timeout_ms; /* mat PQCmd qua thoi gian nay -> P, Q ve 0 */
+
     /* ---- dieu khien (lay tu sim_afe.py) ---- */
     float l_c;              /* H: L1 + L2 dung cho khu ghep */
     float c_bus;            /* F: dien dung toan bus (2 nua noi tiep) */

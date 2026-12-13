@@ -23,5 +23,5 @@
   DAT        canh bao doc tai 10 MW/s                       tai len 50 kW voi doc 10 MW/s: khong canh bao; buoc 50 kW tuc thi: co canh bao LOAD_SLEW, khong cat
   DAT        tu kiem offset cam bien dong                   offset cam bien dong 40 A (124 buoc ADC): loi SELFTEST; 10 A: chap nhan, offset hoc duoc 2079.0 buoc (mong doi 2079.0)
   DAT        che do + gioi han cong suat + kep lenh         mac dinh 117 / 117 A; PLim 25 / 10 kW -> 59 / 23 A; chi chinh luu -> tra luoi 0.0 A; chi tra luoi -> chinh luu 0.0 A; VbusSet 1300 V kep ve 1120 V + canh bao
-  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2630 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 0, 'FaultCount': 1, 'StateAtFault': 7}
-== test_prot: 26 / 26 dat (3.3 s)
+  DAT        nhat ky loi                                    nhat ky: ma 14 (BUS_OV) luc t = 2630 ms, trang thai RUN, bus 1210 V; ban tin Fault: {'FaultBits': 16384, 'WarnBits': 512, 'FaultCount': 1, 'StateAtFault': 7}
+== test_prot: 26 / 26 dat (3.5 s)

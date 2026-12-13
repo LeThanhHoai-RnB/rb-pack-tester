@@ -30,11 +30,13 @@ int main(void)
     afe_slow_in_t sin;
     afe_slow_out_t sout;
     afe_can_frame_t rx, tx[4];
+    static uint8_t nvm_buf[AFE_NVM_MAX_BYTES];
     uint32_t n, i;
 
     hal_clock_init();
     hal_io_init();                       /* moi cuon day o muc 0 */
     afe_app_init(&g_app);
+    (void)afe_nvm_load(&g_app, nvm_buf, hal_flash_load(nvm_buf, sizeof(nvm_buf)));   /* khong co ban hop le -> mac dinh + canh bao */
     hal_can_init(hal_addr_read());
     hal_hrtim_init();                    /* ngo ra van bi cam */
     hal_adc_init();
@@ -58,5 +60,15 @@ int main(void)
         n = afe_can_tx(&g_app, tx, 4u);
         for (i = 0; i < n; i++) (void)hal_can_tx(&tx[i]);
         if (sout.wdg_kick) hal_wdg_kick();
+
+        /* luu tham so: core chi dat yeu cau khi khoa xung va dang STANDBY / FAULT. Ghi flash mat ~25 ms:
+         * tac vu cham bi tre trong luc do (ngat 32 kHz van chay vi ma nam o bank 1). */
+        n = afe_nvm_save_begin(&g_app, nvm_buf, sizeof(nvm_buf));
+        if (n) {
+            int ok = hal_flash_store(nvm_buf, n);
+            __disable_irq(); g_slow_due = 0u; __enable_irq();          /* bo cac nhip 1 ms bi don lai */
+            hal_wdg_kick();
+            afe_nvm_save_end(&g_app, ok);
+        }
     }
 }

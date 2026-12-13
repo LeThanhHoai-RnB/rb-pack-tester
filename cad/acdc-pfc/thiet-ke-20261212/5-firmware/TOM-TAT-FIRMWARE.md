@@ -7,11 +7,13 @@ Cập nhật: 12/12/2026. Đây là **bản để kỹ sư xem xét, chưa phả
 | Hạng mục | Trạng thái |
 |---|---|
 | Mã thuật toán C (`src/core`, 16 file) | **Đã biên dịch và chạy trên máy tính** (zig cc 0.17.1, `-Wall -Wextra`, 0 cảnh báo). Chạy vòng kín với mô hình mạch lực: khớp bảng mô phỏng (mục 3). |
-| Test đơn vị | **55 / 55 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 26. Kết quả từng test: `test/ket-qua/test_*.txt`. |
-| Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 15 / 15 file, 0 cảnh báo; mã 17,8 kB, RAM 2,1 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
+| Test đơn vị | **74 / 74 đạt**: PWM 4, CAN 6, trình tự 19, bảo vệ 26, lưu tham số 11, lệnh P/Q 8. Kết quả từng test: `test/ket-qua/test_*.txt`. |
+| Lưu tham số + hiệu chuẩn | 58 tham số có mã, đọc / ghi qua CAN, lưu vào flash trong của chip (hai ô A/B, CRC). Phần lõi đã test trên máy tính; **hàm ghi flash thật chưa chạy trên chip** (mục 12). |
+| Ứng dụng P/Q (PCS) | Chọn bằng tham số `app_mode`. Nhận lệnh P, Q qua CAN; đã chạy vòng kín với mạch lực 6 kịch bản, không lỗi (mục 13). Lệnh Q dùng được cả ở ứng dụng giữ bus. |
+| Mã phần cứng STM32G474 (`src/hal_stm32g474`, 8 file) | Biên dịch được cho Cortex-M4F với header chính thức của ST (arm-none-eabi-gcc 14.2: 17 / 17 file, 0 cảnh báo; mã 23,7 kB, RAM 3,3 kB so với 512 kB / 128 kB của chip). **Chưa chạy trên chip, chưa liên kết thành file nạp**; giá trị ghi vào thanh ghi viết theo trí nhớ về RM0440, chưa đối chiếu CubeMX. |
 | CAN | `can/rb_acdc.dbc` (36 bản tin = 9 × 4 mô-đun, 264 tín hiệu), `can/bang-ban-tin.md`. Test xác nhận firmware phát/nhận đúng theo chính bảng sinh ra DBC. |
 | 4 mô-đun chung bus DC | Đã thêm chia tải (droop 22 V, lọc bù tải 1 ms) và thử 9 kịch bản 4 mô-đun trên mô hình: ổn định, lệch chia tải ~7 kW với sai số đo áp bus 0,3 % (mục 11.1). Các kịch bản một mô-đun ở mục 3 chạy với droop tắt để so với bảng mô phỏng. |
-| Chống tách đảo | Thử trên mô hình với mức mặc định 14 A/Hz, ±30 A (anh Hoài chốt 13/12/2026): cắt sau 114 ms với tải RLC hệ số phẩm chất 1 và 132 ms với hệ số 2,5 (mục 6). Chưa thử nhiều mô-đun song song, chưa thử theo IEC 62116. |
+| Chống tách đảo | Thử trên mô hình với mức mặc định 14 A/Hz, ±30 A (anh Hoài chốt 13/12/2026): cắt sau 115 ms với tải RLC hệ số phẩm chất 1 và 132 ms với hệ số 2,5 (mục 6). Chưa thử nhiều mô-đun song song, chưa thử theo IEC 62116. |
 
 Mọi kết quả là trên **mô hình**, chưa có gì chạy trên phần cứng.
 
@@ -27,12 +29,14 @@ Mọi kết quả là trên **mô hình**, chưa có gì chạy trên phần c�
     afe_ctrl.c           vòng dòng dq + vòng áp bus + bù tải + cân bằng điểm giữa + điều chế 3 mức + bù dead-time
     afe_prot.c           bảo vệ phần mềm (nhanh 32 kHz + chậm 1 ms), chống tách đảo
     afe_seq.c            máy trạng thái khởi động / dừng / lỗi
-    afe_can.c            nhận lệnh, phát 8 bản tin
+    afe_can.c            nhận lệnh (Cmd, PQCmd, ParReq), phát 8 bản tin chu kỳ + trả lời kênh tham số
+    afe_nvm.h/.c         bảng tham số có mã, hiệu chuẩn, đóng gói bản lưu, chọn ô A/B (mục 12)
     afe_pwm.c            đổi hệ số điều chế → giá trị so sánh HRTIM
     afe_app.c            ghép tất cả: afe_app_fast() gọi trong ngắt 32 kHz, afe_app_slow() gọi mỗi 1 ms
   src/board/board_scaling.h      hệ số đổi ADC tính từ trị số linh kiện schematic
   src/hal_stm32g474/   lớp phần cứng: HRTIM 12 kênh, ADC đồng bộ PWM, FDCAN, GPIO, watchdog, main
     board_config.h       MỌI thứ phụ thuộc sơ đồ chân – đánh dấu CHƯA CHỐT
+    hal_flash.c          ghi / đọc 2 ô lưu trong flash của chip – chưa chạy trên chip
   can/                 gen_dbc.py (một bảng gốc) → rb_acdc.dbc + bang-ban-tin.md
   test/                kiểm chứng trên máy tính (Python gọi đúng mã C qua thư viện động)
 ```
@@ -204,7 +208,8 @@ Chi tiết từng tín hiệu: `can/bang-ban-tin.md`. Sửa giao thức: chỉ s
 Tất cả nằm trong `src/hal_stm32g474/board_config.h`, **chưa chốt**:
 
 - HRTIM: Timer A/C/E = cặp S1/S3, Timer B/D/F = cặp S2/S4 của pha A/B/C; chân PA8–PA11, PB12–PB15, PC6–PC9; lỗi cứng vào FLT1 (PA12), mức thấp = đã cắt.
-- ADC: 5 bộ lấy mẫu đồng thời, kích bởi HRTIM ở đầu và giữa chu kỳ sóng mang; số kênh là giữ chỗ.
+- ADC: 5 bộ lấy mẫu đồng thời, kích bởi HRTIM ở đầu và giữa chu kỳ sóng mang. Số kênh đã đối chiếu ngày 13/12/2026 với bảng chân của phiên thiết kế (`1-schematic/so-do-chan-mcu.csv`, theo datasheet ST DS12288 Rev 6): sửa VDCN PE10 → kênh 14, VOUT PE11 → kênh 15, NTC1 PE12 → kênh 16 (trước ghi 8 / 9 / 10, là các chân PD11–PD13 của lệnh rơ-le); NTC3 PE9 chuyển sang ADC3 kênh 2 vì chân này không có trên ADC5. Mã nguồn kích (`JEXTSEL`) vẫn là giữ chỗ. Chưa kiểm bằng CubeMX hay trên chip.
+- Chân mới nhận từ phiên thiết kế (đã đặt trên PCB bo C): FAN_TACH = PB5, UART gỡ lỗi = PC10 / PC11 (USART3). Firmware chưa viết phần đo tốc độ quạt và chưa dùng UART.
 - GPIO: K1…K6 ở PD8…PD13; FLT_RST#, DRV_RST# ở PD14, PD15; EPO và tiếp điểm phụ ở PE2…PE5; DIP ở PC0…PC3; FDCAN1 ở PD0/PD1.
 - Chưa viết: file khởi động, linker script, `system_stm32g4xx.c`, đo tốc độ quạt (để CubeMX sinh).
 - Giới hạn công suất qua CAN được hiểu là công suất phía DC; giới hạn dòng AC = 1,15 × mức đó. Tầng DC/DC phải tự giữ tải trong `PAvail` – bo AC→DC không thể ép tải.
@@ -228,6 +233,9 @@ python test_pwm_map.py          4 test ánh xạ PWM
 python test_can.py              6 test CAN + DBC
 python test_seq.py              19 test trình tự
 python test_prot.py             26 test bảo vệ
+python test_nvm.py              11 test lưu tham số + hiệu chuẩn
+python test_pq.py               8 test lệnh P/Q (không có mạch lực)
+python run_pq.py                ứng dụng P/Q vòng kín với mạch lực (6 kịch bản, mỗi cái ~1 phút) → test/ket-qua/pq-*.md
 python run_closed_loop.py       9 kịch bản vòng kín (~10 s mỗi cái) → test/ket-qua/vong-kin-*.md
 python run_parallel.py           4 mô-đun chung bus DC (9 kịch bản, mỗi cái ~1 phút) → test/ket-qua/song-song-*.md
 python run_island.py 50 1       thử tách đảo (P kW, hệ số phẩm chất) → test/ket-qua/tach-dao-*.md
@@ -279,30 +287,30 @@ Cấu hình: 4 mô-đun AC→DC, mỗi mô-đun một thứ cấp biến áp ri�
 | `ff_tau` | 1 ms | Lọc khâu bù tải. Không lọc thì 4 mô-đun **dao động ~330 Hz, đẩy ±25 kW cho nhau** rồi cắt quá áp / quá dòng: dòng DC của mỗi mô-đun gồm cả dòng trao đổi giữa các mô-đun nên bù tải trực tiếp thành hồi tiếp dương |
 | Trình tự vào bus | – | Mô-đun vào sau khi bus chung đang mang tải tự đưa bus của mình về đúng áp bus chung trước khi đóng K3 (nếu không, chênh áp do droop có thể vượt ngưỡng 20 V và báo lỗi nạp mềm DC) |
 
-Một mô-đun chạy riêng: đặt `droop_v = 0`, `ff_tau = 0` (các kịch bản so với bảng mô phỏng ở mục 3 chạy như vậy).
+Một mô-đun chạy riêng: đặt `droop_v = 0`, `ff_tau = 0` (các kịch bản so với bảng mô phỏng ở mục 3 chạy như vậy, và với `ff_a = 0,05` như `sim_afe.py`).
 
 **Kết quả 4 mô-đun** (tải 0 → +200 kW → −200 kW tức thì → +50 kW; sai số đo áp bus +0,3 / −0,3 / +0,1 / 0 %; `test/ket-qua/song-song-*.md`):
 
 | Kịch bản | Kết quả | Bus chung [V] | Công suất từng mô-đun ở 200 kW [kW] | Lệch lớn nhất so với trung bình |
 |---|---|---|---|---|
-| droop 22 V (mặc định), tải nhảy bước | 4 mô-đun RUN, không lỗi, THD 0,4–0,7 % | 1 067 – 1 132 | 43,9 / 57,2 / 48,4 / 50,7 | 7,1 kW (trả lưới 7,8 kW) |
-| như trên, tải dốc 40 MW/s | không lỗi | 1 073 – 1 123 | như trên | 7,1 kW |
-| như trên, lưới 342 V có méo | không lỗi, dòng đỉnh 160 A | 1 065 – 1 132 | 44,7 / 54,9 / 49,2 / 51,5 | 5,4 kW |
-| droop 22 V, sai số đo ±1 % (chưa hiệu chuẩn) | không lỗi nhưng chia tải kém; ở 50 kW một mô-đun trả lưới 7,6 kW trong khi mô-đun khác chỉnh lưu 38,9 kW | 1 066 – 1 129 | 36,9 / 57,2 / 48,9 / 57,2 | 13,1 kW (trả lưới 19,7; tải nhẹ 26,4) |
-| droop 11 V | không lỗi, chia tải kém hơn | 1 069 – 1 139 | 40,6 / 57,2 / 49,1 / 53,3 | 9,5 kW (trả lưới 13,3) |
-| không droop | không lỗi nhưng các mô-đun chạm giới hạn; ở 50 kW tổng: −57,8 / +57,2 / −6,3 / +57,2 kW (công suất chạy vòng) | 1 067 – 1 146 | 28,6 / 57,2 / 57,2 / 57,2 | 21,4 kW (tải nhẹ 70,4) |
-| droop 22 V, bù tải không lọc | **cả 4 mô-đun cắt** sau khi đảo chiều (BUS_OV, SW_OC, một mô-đun chốt cứng 192 A) | tới 1 206 | – | – |
-| mất 1 mô-đun (EPO) khi đang mang 150 kW | 3 mô-đun còn lại nhận tải (43,2 / 56,9 / 50,1 kW), không lỗi | 1 074 – 1 101 | – | 6,8 kW |
-| mô-đun thứ 4 vào khi 3 mô-đun đang mang 150 kW | vào được, không lỗi; sau đó 31,3 / 44,9 / 35,8 / 38,1 kW | 1 067 – 1 100 | – | 7,4 kW |
+| droop 22 V (mặc định), tải nhảy bước | 4 mô-đun RUN, không lỗi, THD 0,3–0,7 %, dòng đỉnh 143 A | 1 065 – 1 136 | 43,9 / 57,2 / 48,4 / 50,7 | 7,1 kW (trả lưới 7,8 kW) |
+| như trên, tải dốc 40 MW/s | không lỗi | 1 072 – 1 123 | như trên | 7,1 kW |
+| như trên, lưới 342 V có méo | không lỗi, dòng đỉnh 169 A | 1 063 – 1 136 | 44,7 / 54,9 / 49,2 / 51,5 | 5,4 kW |
+| droop 22 V, sai số đo ±1 % (chưa hiệu chuẩn) | không lỗi nhưng chia tải kém; ở 50 kW một mô-đun trả lưới 7,6 kW trong khi mô-đun khác chỉnh lưu 38,9 kW | 1 063 – 1 133 | 36,9 / 57,2 / 48,9 / 57,2 | 13,1 kW (trả lưới 19,7; tải nhẹ 26,4) |
+| droop 11 V | không lỗi, chia tải kém hơn | 1 067 – 1 142 | 40,6 / 57,2 / 49,0 / 53,3 | 9,5 kW (trả lưới 13,3) |
+| không droop | không lỗi nhưng các mô-đun chạm giới hạn; ở 50 kW tổng: −57,8 / +57,2 / +9,4 / +41,4 kW (công suất chạy vòng) | 1 064 – 1 150 | 28,7 / 57,2 / 57,2 / 57,2 | 21,4 kW (tải nhẹ 70,4) |
+| droop 22 V, bù tải không lọc | không cắt nhưng **dao động khi trả lưới: THD tới 16,7 %, PF 0,89** (với `ff_a` 0,05 cũ: cả 4 mô-đun cắt, bus tới 1 206 V) | 1 072 – 1 131 | – | – |
+| mất 1 mô-đun (EPO) khi đang mang 150 kW | 3 mô-đun còn lại nhận tải (43,3 / 56,9 / 50,1 kW), không lỗi | 1 073 – 1 101 | – | 6,8 kW |
+| mô-đun thứ 4 vào khi 3 mô-đun đang mang 150 kW | vào được, không lỗi; sau đó 31,4 / 44,9 / 35,8 / 38,1 kW | 1 065 – 1 100 | – | 7,4 kW |
 
 Mô-đun có số đo áp bus thấp nhất nhận nhiều tải nhất và chạm giới hạn công suất (57 kW) trước; giới hạn này giữ nó không quá tải.
 
-**Một mô-đun chạy với mặc định mới** (droop + lọc bù tải, biến áp 6 %, lưới 342 V có méo, đảo chiều 100 kW tức thì): không lỗi, bus 1 067–1 131 V (không droop: 1 080–1 124 V), dòng đỉnh 145 A (không droop: 173 A), THD 1,38 % ở 50 kW. Tách đảo với mặc định mới: 114 ms (hệ số phẩm chất 1), 131 ms (hệ số 2,5).
+**Một mô-đun chạy với mặc định hiện tại** (droop + lọc bù tải + `ff_a` 0,01, biến áp 6 %, lưới 342 V có méo, đảo chiều 100 kW tức thì): không lỗi, bus 1 065–1 136 V (cài đặt một mô-đun riêng: 1 080–1 124 V), dòng đỉnh 152 A (riêng: 173 A), THD 1,38 % ở 50 kW. Lưới cứng không biến áp: THD 0,70 %, bus 1 073–1 129 V, đỉnh 117 A. Tách đảo: 115 ms (hệ số phẩm chất 1), 132 ms (hệ số 2,5), 16 ms ở 12,5 kW.
 
 **Hệ quả và giới hạn:**
 
 - **Hiệu chuẩn đo áp bus là bắt buộc.** Lệch chia tải ≈ (sai số đo áp giữa hai mô-đun) / 22 V × 50 kW: 0,3 % → ~7 kW; 1 % → tới 26 kW và có công suất chạy vòng ở tải nhẹ. Cần hiệu chuẩn từng mô-đun về ≤ 0,3 % khi xuất xưởng, hoặc thêm khâu cân bằng chậm qua CAN (chưa làm).
-- **Áp bus đổi theo tải** trong dải 1 078–1 122 V xác lập, 1 065–1 132 V quá độ. Tầng DC/DC phải chạy được trong dải này. Dải cho phép theo yêu cầu là 1 050–1 150 V nên còn dư ít.
+- **Áp bus đổi theo tải** trong dải 1 078–1 122 V xác lập; quá độ 1 063–1 136 V khi 4 phía AC độc lập, **1 058–1 142 V với biến áp lõi chung có 25 % điện kháng rò ở sơ cấp** (mục 11.2). Tầng DC/DC phải chạy được trong dải này. Dải cho phép theo yêu cầu là 1 050–1 150 V nên còn dư ít.
 - **Công suất khả dụng của cụm nhỏ hơn 4 × 50 kW** một lượng bằng độ lệch chia tải (với hiệu chuẩn 0,3 %: mô-đun nặng nhất chạm 57 kW khi tổng ~200 kW).
 - **Bốn pack chung một mạng nổi:** một điểm chạm đất ở bất kỳ pack hay mô-đun nào là sự cố của cả cụm; chỉ dùng **một** bộ giám sát cách điện cho cả mạng, và BMS của 4 pack cùng đo cách điện sẽ ảnh hưởng nhau. Firmware AC→DC không đo cách điện; việc cắt khi cách điện thấp phải do bộ giám sát và bộ điều khiển trạm ra lệnh (dừng cả 4 mô-đun).
 - **Khi một mô-đun dừng hoặc lỗi:** nó khoá xung, mở K3/K4 rồi mới xả bus riêng của nó; bus chung không bị xả. Trong ~30 ms trước khi K3 mở, tụ của nó vẫn nối vào bus chung (mô hình bỏ qua đoạn này). Mô-đun lỗi do chốt cứng không phân biệt được nguyên nhân (mục 8). Bộ điều khiển trạm phải giảm tải tổng xuống theo số mô-đun còn chạy (`PAvail` của từng mô-đun).
@@ -310,9 +318,97 @@ Mô-đun có số đo áp bus thấp nhất nhận nhiều tải nhất và ch�
 - **Điểm giữa bus** của 4 mô-đun nối chung hay để riêng: phiên thiết kế chưa chốt; mô phỏng để riêng.
 - Cảm biến áp cổng DC phải đo được áp bus chung khi K3/K4 còn mở (firmware dùng số đo này để nhận biết bus đang sống).
 
-### 11.2 Biến áp: một máy 250 kVA, 4 cuộn thứ cấp 63 kVA (anh Hoài chốt 13/12/2026)
+### 11.2 Biến áp: một máy 250 kVA, 4 cuộn thứ cấp 63 kVA (anh Hoài chốt 13/12/2026) – mô phỏng lõi chung
 
-- Mô phỏng 4 mô-đun ở mục 11.1 coi 4 phía AC **độc lập** (mỗi mô-đun 480 µH riêng). Với một lõi chung, phần điện kháng rò nằm ở sơ cấp là **chung** cho cả 4 mô-đun, nên các vòng dòng, PLL và khâu chống tách đảo của 4 mô-đun sẽ tương tác qua phía AC. Chưa mô phỏng.
-- Cần từ nhà cung cấp: điện áp ngắn mạch từng cặp sơ cấp–thứ cấp và giữa các thứ cấp với nhau (để tách phần rò chung và phần rò riêng), điện trở cuộn dây, dòng xung kích. Có số thì sửa `run_parallel.py` thêm phần điện kháng chung rồi chạy lại.
-- Yêu cầu nên ghi khi đặt hàng: phần lớn điện kháng rò nằm ở phía thứ cấp (các thứ cấp ghép lỏng với nhau), để mô-đun này ít ảnh hưởng mô-đun kia.
-- Hỏng biến áp thì dừng cả 4 kênh; firmware không đổi gì vì việc này.
+Mô hình (`test/plant4.py`, dùng bởi `run_parallel.py --xf Lc,Rc,Ls,Rs`): lưới → điện kháng rò **chung** Lc (sơ cấp + lưới nhà máy, mang dòng cả 4 mô-đun) → nút chung → điện kháng rò **riêng** Ls của từng thứ cấp → mô-đun. `test_plant4.py` kiểm mô hình này trùng tuyệt đối với `plant.py` khi Lc = 0, và trùng với một mô-đun có Lg = Ls + Lc. Chưa có số của nhà cung cấp; các mức ghép dưới đây là giả định. Lưới nhà máy lấy 50 µH.
+
+**Điểm chính: phần rò chung bị nhân 4.** Khi 4 mô-đun cùng mang tải, mỗi mô-đun thấy điện kháng phía lưới = Ls + 4 × Lc. Thử riêng một mô-đun với mô hình gốc (droop bật): với `ff_a` = 0,05 ổn định tới 640 µH, 760 µH THD 12 %, từ 850 µH cắt; với `ff_a` = 0,01 ổn định tới ~1 000 µH (1 300 µH: THD 2–6 %, lưới thấp thì cắt; 1 700 µH cắt).
+
+**`ff_a` đổi từ 0,05 sang 0,01 (anh Hoài chốt 13/12/2026).** Tham số này là hệ số bộ lọc của tín hiệu bù áp lưới (từ ~255 Hz xuống ~51 Hz). Giá trị 0,05 lấy từ `sim_afe.py` của phiên thiết kế; phiên thiết kế nên kiểm lại 0,01 trong mô phỏng của mình. Các kịch bản tham chiếu ở mục 3 vẫn đặt 0,05 để so với bảng mô phỏng.
+
+Kết quả 4 mô-đun, điện áp ngắn mạch sơ–thứ 4 % (320 µH trên 63 kVA), lưới 50 µH, tải 0 → +200 kW → −200 kW → +50 kW:
+
+| Phần điện kháng rò ở sơ cấp | Lc + Ls [µH] | `ff_a` 0,05 (cũ) | `ff_a` 0,01 (mặc định hiện tại), lưới 400 V | `ff_a` 0,01, lưới 342 V có méo |
+|---|---|---|---|---|
+| 0 % (chỉ chung lưới; cũng là trường hợp 4 biến áp rời) | 50 + 320 | chạy tốt | không lỗi, THD ≤ 0,6 %, bus 1 064–1 137 V, đỉnh 145 A | không lỗi, đỉnh 171 A |
+| 25 % | 130 + 240 | chạy nhưng THD 4,9–6,5 %, PF 0,95–0,97 | không lỗi, THD ≤ 0,5 %, bus 1 060–1 142 V, đỉnh 154 A | không lỗi, bus 1 058–1 142 V, đỉnh **181 A** |
+| 50 % | 210 + 160 | **cắt lúc nâng bus** | không lỗi, THD ≤ 0,5 %, bus 1 056–1 146 V, đỉnh 162 A | không lỗi nhưng đỉnh **189 A** (ngưỡng chốt cứng 190 A – hết dư) |
+| 75 % | 290 + 80 | cắt lúc nâng bus | không lỗi, THD ≤ 0,9 %, bus 1 052–1 150 V (sát biên) | **cả 4 mô-đun cắt quá dòng** khi đảo chiều |
+| 100 % | 370 + 0 | cắt | không cắt nhưng không dùng được: THD 5–8 %, PF 0,95–0,97, bus 1 049–1 156 V | chưa thử |
+
+Với 25 % ở sơ cấp, cả 9 kịch bản của mục 11.1 đều chạy lại không lỗi (mất một mô-đun: bus 1 071–1 100 V; mô-đun vào bus đang mang tải: 1 062–1 100 V; tải dốc: 1 070–1 123 V). Chia tải DC không đổi (lệch ~7 kW). Điện áp ngắn mạch 6 % với `ff_a` 0,05: cả ba mức 25 / 50 / 75 % đều cắt; với 0,01 chưa thử. Kết quả: `test/ket-qua/song-song-*rieng*.md`, `*chung*.md`.
+
+**Yêu cầu nên ghi cho nhà cung cấp biến áp:**
+
+- Điện áp ngắn mạch từng cặp sơ cấp–thứ cấp: 4 % trên 63 kVA (không lấy 6 %).
+- Phần điện kháng rò chung (phía sơ cấp) không quá 25 % của giá trị trên. Cách ghi đo được: **điện áp ngắn mạch giữa hai thứ cấp bất kỳ ≥ 1,5 lần điện áp ngắn mạch sơ cấp–thứ cấp** (cùng cơ sở 63 kVA); càng gần 2 lần càng tốt.
+- Báo giá phải ghi cả hai giá trị đo để chạy lại mô phỏng.
+
+**Chưa mô phỏng:** ghép từ giữa các thứ cấp ngoài mô hình chữ T (điện kháng rò giữa từng cặp thứ cấp không đều), bão hoà lõi, chống tách đảo với lõi chung, điện kháng lưới nhà máy khác 50 µH (phần này cũng bị nhân 4).
+
+## 12. Lưu tham số và hiệu chuẩn (thêm 13/12/2026 theo yêu cầu của anh Hoài)
+
+Mục đích: đổi cài đặt và hệ số hiệu chuẩn mà không biên dịch lại, và giữ được sau khi tắt nguồn. Đây là nền cho việc chọn ứng dụng (mục 13), bộ ngưỡng lưới theo từng nước, và hiệu chuẩn đo áp bus ≤ 0,3 % mà chia tải 4 mô-đun cần (mục 11.1).
+
+**Cách hoạt động**
+
+- **Bảng tham số** (`src/core/afe_nvm.c`): 58 mục, mỗi mục có mã 16 bit, kiểu, giới hạn nhỏ nhất / lớn nhất. Gồm định mức lưới (điện áp 380–480 V, tần số 50–60 Hz), chọn ứng dụng, hệ số điều khiển, ngưỡng và thời gian bảo vệ lưới, nhiệt độ, quạt, và 10 hệ số hiệu chuẩn (một hệ số cho mỗi kênh đo nhanh, cho phép 0,90–1,10). Danh sách đầy đủ: cuối file `can/bang-ban-tin.md`.
+- **Cố ý không cho chỉnh qua CAN:** ngưỡng quá dòng, quá áp bus, thông số mạch lực, thời gian trình tự contactor. Muốn đổi phải biên dịch lại.
+- **Qua CAN** (bản tin `ParReq` 0x580+n, `ParRsp` 0x600+n): đọc, đọc theo chỉ số (để công cụ tự liệt kê), ghi, lưu, về mặc định. Ghi / lưu / về mặc định chỉ được khi đã mở khoá (khoá tự đóng sau 60 s), mô-đun đang STANDBY hoặc FAULT và không có lệnh chạy. Giá trị ngoài giới hạn bị từ chối.
+- **Bản lưu:** đầu 16 byte (dấu hiệu, phiên bản, số mục, số thứ tự, CRC32) + mỗi mục 8 byte; hiện 480 byte. Mục có mã lạ, sai kiểu hoặc ngoài giới hạn bị bỏ qua và giữ mặc định, nên firmware mới đọc được bản lưu cũ và ngược lại.
+- **Hai ô A/B** trong flash trong của STM32G474 (2 trang 2 kB cuối bank 2), ghi luân phiên: mất điện lúc đang ghi vẫn còn bản cũ. Không cần thêm linh kiện.
+- **Chưa có bản lưu hợp lệ** (chip mới, flash hỏng): chạy bằng mặc định và báo cảnh báo `NVM_DEFAULT`; bit `NvmValid` trong bản tin Status = 0. Bộ điều khiển trạm nên coi mô-đun này là chưa hiệu chuẩn.
+- **Đổi định mức lưới** (điện áp, tần số): bộ khoá pha tự khởi động lại, chỉ khi đang khoá xung.
+
+**Quy trình hiệu chuẩn đo áp bus (đề xuất):** cấp một điện áp DC chuẩn vào bus với mô-đun ở STANDBY, đọc `Vbus` và `Vout` trên CAN, ghi hệ số = (giá trị chuẩn / giá trị đọc) × hệ số cũ vào mã 0x1006, 0x1007, 0x1009, rồi lưu. Cần phiên thiết kế cho điểm đo chuẩn.
+
+**Đã test trên máy tính** (`test/test_nvm.py`, 11 / 11 đạt): bảng trong mã C khớp `bang-ban-tin.md`; đọc / liệt kê; khoá ghi, giới hạn, giá trị NaN; cấm ghi khi đang chạy; lưu → khởi động lại → nạp đúng; bản lưu hỏng 1 bit, cắt ngắn, flash trắng đều bị từ chối; chọn ô A/B kể cả khi tràn số thứ tự; bản lưu của phiên bản khác; ghi flash lỗi; hệ số 1,003 làm số đo áp bus tăng đúng 0,30 %; đổi định mức sang 480 V / 60 Hz rồi khởi động tới RUN (mô hình hành vi, **không** có mạch lực).
+
+**Chưa làm / chưa kiểm:**
+
+- `hal_flash.c` (mở khoá, xoá trang, ghi, đọc lại) chỉ mới biên dịch được cho Arm, viết theo trí nhớ về RM0440: **chưa chạy trên chip**, phải đối chiếu tài liệu ST. File liên kết phải để trống 2 trang này; chip phải ở chế độ hai bank.
+- Trong ~25 ms ghi flash, tác vụ 1 ms bị trễ (ngắt 32 kHz vẫn chạy). Chỉ xảy ra khi khoá xung.
+- 60 Hz / 480 V mới thử ở mức trình tự; **chưa chạy vòng kín với mạch lực ở 60 Hz**, và phần cứng có chịu được 480 V hay không do phiên thiết kế trả lời.
+- Chưa có công cụ phía máy tính để ghi tham số hàng loạt; chưa có bộ ngưỡng dựng sẵn theo từng nước.
+
+## 13. Ứng dụng P/Q cho PCS và lệnh công suất phản kháng (thêm 13/12/2026)
+
+**Hai ứng dụng, chọn bằng tham số `app_mode` (mã 0x0110, lưu trong flash):**
+
+| `app_mode` | Ai giữ áp bus DC | AC→DC làm gì |
+|---|---|---|
+| 0 – giữ bus (mặc định) | AC→DC | Bộ sạc / trạm test pack như trước; công suất do tải phía DC quyết định |
+| 1 – P/Q | Nguồn phía DC (tầng DC/DC hoặc pin) | Bám lệnh P và Q từ bộ điều khiển trạm |
+
+- **Lệnh:** bản tin `PQCmd` (0x680+n, chu kỳ 100 ms): `PSet` (dương = sạc, lưới → bus) và `QSet` (dương = phát ra lưới), bước 0,01 kW / kvar. **`QSet` có tác dụng ở cả hai ứng dụng**; `PSet` chỉ khi `app_mode` = 1.
+- **Dốc lệnh:** `pq_ramp` 500 kW/s (0 → định mức trong 0,1 s). Khi chuyển sang P/Q, lệnh bắt đầu từ công suất đang có nên không giật.
+- **Giới hạn:** `PLimRect`, `PLimRegen`, `Mode` của bản tin Cmd và giảm công suất theo nhiệt vẫn có hiệu lực. Dòng đỉnh tổng bị kẹp ở 135 A, chia giữa P và Q theo `q_prio` (mặc định ưu tiên P).
+- **Cửa sổ áp bus** (`pq_vbus_lo` 1 040 V, `pq_vbus_hi` 1 160 V, vùng bóp 20 V): nếu nguồn DC không nhận / cấp đủ công suất, áp bus trôi tới mép cửa sổ thì lệnh P bị bóp dần về 0 và đảo chiều ngoài cửa sổ, nên mô-đun tự giữ bus thay vì cắt quá / thấp áp. Có cảnh báo `PQ_BUS_LIMIT`.
+- **Mất `PQCmd` quá 500 ms:** P và Q về 0 theo dốc, cảnh báo `PQ_CMD_LOST`, máy vẫn chạy. Mất bản tin Cmd vẫn là lỗi dừng máy như cũ.
+- **Dừng máy:** lệnh P về 0 theo dốc rồi mới khoá xung.
+- **Trình tự khởi động không đổi:** mô-đun tự nâng bus lên giá trị đặt, khớp áp với bus DC đang sống, đóng K3, rồi mới chuyển sang bám P/Q.
+
+**Vòng kín với mạch lực chuyển mạch** (`test/run_pq.py`; nguồn DC = 1 100 V nối tiếp 0,5 Ω có giới hạn dòng; kết quả `test/ket-qua/pq-*.md`). Chuỗi lệnh: sạc 50 kW → xả 50 kW → xả 40 kW + phát 30 kvar → 0 kW + hút 30 kvar → sạc 50 kW + phát 30 kvar.
+
+| Kịch bản | Kết quả | P đo so với lệnh | Q đo so với lệnh | THD khi mang tải | Bus [V] | Dòng đỉnh |
+|---|---|---|---|---|---|---|
+| Lưới cứng 400 V | không lỗi | lệch ≤ 0,07 kW | cao hơn ~1 kvar | 0,5–1,2 % | 1 076–1 122 | 125 A |
+| Qua biến áp 4 % (370 µH) | không lỗi | lệch ≤ 0,05 kW | cao hơn ~1 kvar | 0,4–0,8 % | 1 076–1 122 | 124 A |
+| Biến áp 4 %, lưới 342 V có méo | không lỗi; 50 kW + 30 kvar chạm giới hạn dòng → Q còn 28,1 kvar | lệch ≤ 0,14 kW | như trên | 0,5–1,1 % | 1 076–1 123 | 141 A |
+| Như trên, ưu tiên Q | không lỗi; 50 kW + 30 kvar → P còn 48,6 kW, Q đủ | – | – | 0,5–1,1 % | 1 076–1 123 | 142 A |
+| Nguồn DC yếu (chỉ nhận / cấp 22 kW) | không lỗi; lệnh ±50 kW tự bóp còn +23,1 / −20,9 kW | – | đủ | 0,8–1,3 % | 1 048–1 151 | 80 A |
+| Mất nguồn DC khi đang sạc 50 kW | **không cắt**; P về 0, bus đứng ở 1 160 V (lệnh sạc) hoặc 1 040 V (lệnh xả); Q vẫn chạy đủ | – | đủ | – | 1 038–1 163 | 105 A |
+
+Bus 1 076–1 122 V ở ba dòng đầu là do điện trở 0,5 Ω của nguồn DC trong mô hình (50 kW × 0,5 Ω / 1 100 V ≈ 23 V), không phải do firmware.
+
+**Test logic** (`test/test_pq.py`, 8 / 8 đạt, không có mạch lực): Q ở ứng dụng giữ bus; bám lệnh P và thời gian dốc; giới hạn của trạm; mất `PQCmd`; kẹp lệnh ngoài dải; cửa sổ áp bus; chia giới hạn dòng giữa P và Q; dừng máy khi đang mang tải.
+
+**Giới hạn và việc chưa làm:**
+
+- **Q đo cao hơn lệnh khoảng 1 kvar** ở mọi mức: đó là tụ lọc 20 µF phía lưới, firmware chưa bù.
+- Đây là PCS **bám lưới**. **Chưa có** chạy độc lập tạo lưới, và chưa có các chức năng hỗ trợ lưới mà tiêu chuẩn EU / Mỹ yêu cầu: vượt qua sụt áp, tự điều chỉnh Q theo điện áp, giảm P theo tần số, tự đóng lại. Lệnh P, Q hiện do bộ điều khiển trạm tính và gửi xuống.
+- Chưa mô phỏng P/Q với 4 mô-đun song song, với biến áp lõi chung, và chống tách đảo khi đang phát Q.
+- Nguồn DC trong mô hình là nguồn áp lý tưởng có điện trở; chưa có vòng điều khiển thật của tầng DC/DC. Cửa sổ áp bus của AC→DC và vòng giữ bus của DC/DC phải được chỉnh cho khớp khi có thiết kế DC/DC.
+- Đo tại điểm đo áp lưới của mô-đun (sau biến áp); công suất tại điểm đấu nối nhà máy lệch thêm phần tổn hao và điện kháng biến áp.
+
+**Phần giữ bus không đổi sau khi thêm mục 12 và 13:** chạy lại 13 kịch bản một mô-đun, 3 phép thử tách đảo (115 / 132 / 16 ms) và 18 kịch bản 4 mô-đun (AC độc lập + lõi chung 25 %): mọi con số trùng với trước khi sửa; khác biệt duy nhất là cảnh báo mới `NVM_DEFAULT` (0x200) vì mô hình không có bản lưu.

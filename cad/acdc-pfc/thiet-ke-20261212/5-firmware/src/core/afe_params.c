@@ -16,6 +16,16 @@ void afe_params_default(afe_params_t *p)
     p->vdc_set_min = 1050.0f;       /* [DX] can duoi cua dai qua do cho phep [00] #10 */
     p->vdc_set_max = 1120.0f;       /* [DX] 1120 + vot 22 V luc dao chieu ([03] muc 2b: 1122 V khi dat 1100) = 1142 < 1150 cua [00] #10 */
 
+    /* ung dung */
+    p->app_mode = AFE_APP_BUS;      /* mac dinh: bo sac / tram test pack */
+    p->q_max = 30000.0f;            /* [DX] 0.6 x dinh muc (he so cong suat 0.8 khi P = 40 kW); dong dinh van bi kep boi i_max */
+    p->pq_ramp = 500000.0f;         /* [DX] 0 -> dinh muc trong 0.1 s */
+    p->q_prio = 0u;
+    p->pq_vbus_lo = 1040.0f;        /* [DX] duoi can duoi 1050 V cua dai qua do [00] #10 */
+    p->pq_vbus_hi = 1160.0f;        /* [DX] tren can tren 1150 V, duoi nguong cat 1200 V */
+    p->pq_vbus_band = 20.0f;
+    p->pq_timeout_ms = 500u;
+
     /* dieu khien - toan bo tu [SIM] */
     p->l_c = 350e-6f;               /* L1 300 uH + L2 50 uH */
     p->c_bus = 1500e-6f;            /* 3000 uF noi tiep 3000 uF */
@@ -38,7 +48,9 @@ void afe_params_default(afe_params_t *p)
     p->dtc = 1.0f;
     p->tdead = 1.5e-6f;             /* [02] */
     p->dt_i_sat = 4.0f;
-    p->ff_a = 0.05f;
+    p->ff_a = 0.01f;                /* [DX] sim_afe.py dung 0.05. Voi 4 mo-dun chung bien ap, phan dien khang ro chung bi nhan 4:
+                                       0.05 chi on dinh toi ~640 uH tuong duong, 0.01 toi ~1000 uH (TOM-TAT muc 11.2).
+                                       Anh Hoai chot 0.01 ngay 13/12/2026. */
     p->vn_tau = 0.02f;
     p->vref_ramp = 2670.0f;
     p->pll_kp = 178.0f;

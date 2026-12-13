@@ -8,7 +8,7 @@ def main():
     S = Suite("test_can")
     def periodic():
         b = Bench(); b.boot(); b.rx_count = {}; b.step_ms(2000)
-        exp = {m[0]: 2000 // m[3] for m in gen_dbc.MESSAGES if m[2] == "RB_ACDC"}
+        exp = {m[0]: 2000 // m[3] for m in gen_dbc.MESSAGES if m[2] == "RB_ACDC" and m[3] > 0}
         for k, v in exp.items():
             S.check(abs(b.rx_count.get(k, 0) - v) <= 1, "%s: %d ban tin / 2 s, mong doi %d" % (k, b.rx_count.get(k, 0), v))
         return ", ".join("%s %d" % (k, b.rx_count[k]) for k in exp)

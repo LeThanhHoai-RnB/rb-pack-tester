@@ -20,8 +20,8 @@ def load_std(t, ready):
 TR6 = dict(Lg=480e-6, Rg=0.04)
 # Bang tham chieu la MOT mo-dun, khong droop, bu tai khong loc -> cac kich ban so voi bang dat lai nhu vay.
 # Kich ban "-chia-tai" chay voi mac dinh cua firmware (droop 22 V, loc bu tai 1 ms): bus xac lap lech theo tai la DUNG y do.
-BASE = {"par.droop_v": 0.0, "par.ff_tau": 0.0}
-SHARE = {"par.droop_v": 22.0, "par.ff_tau": 0.001}
+BASE = {"par.droop_v": 0.0, "par.ff_tau": 0.0, "par.ff_a": 0.05}       # ff_a 0.05 = gia tri cua sim_afe.py
+SHARE = {"par.droop_v": 22.0, "par.ff_tau": 0.001, "par.ff_a": 0.01}   # = mac dinh cua firmware
 SCEN = {
     # ten: (tham so mach luc, tuy chon, tham chieu bang-ket-qua.md: [(Irms, THD, PF) x 3], (Vmin, Vmax, Ipk))
     "chinh": (dict(), dict(), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
@@ -33,6 +33,7 @@ SCEN = {
     "chinh-nhieu-2lsb": (dict(), dict(noise=2.0), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
     "chinh-goc-2.5": (dict(), dict(set={"par.ang_adv": 2.5}), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
     "bien-ap-6-thap-meo-ai-14": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(set={"par.ai_k": 14.0, "par.ai_i_max": 30.0}), [(86.6, 1.41, 0.9988), (82.6, 0.70, 0.9992), (21.4, 3.01, 0.9968)], (1084, 1122, 182)),
+    "chinh-chia-tai": (dict(), dict(set=SHARE), [(72.6, 0.64, 0.9998), (71.7, 0.71, 0.9998), (18.2, 3.43, 0.9961)], (1091, 1112, 137)),
     "bien-ap-6-chia-tai": (TR6, dict(set=SHARE), [(73.5, 0.46, 0.9997), (71.0, 0.44, 0.9997), (18.2, 2.54, 0.9966)], (1086, 1120, 164)),
     "bien-ap-6-thap-meo-chia-tai": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(set=SHARE), [(86.6, 1.41, 0.9988), (82.6, 0.70, 0.9992), (21.4, 3.01, 0.9968)], (1084, 1122, 182)),
     "bien-ap-6-thap-meo-doc-chia-tai": (dict(TR6, Vll=342.0, h5=0.03, h7=0.02), dict(p_slew=10e6, set=SHARE), [(86.6, 1.40, 0.9988), (82.6, 0.66, 0.9992), (21.4, 2.91, 0.9969)], (1094, 1105, 127)),

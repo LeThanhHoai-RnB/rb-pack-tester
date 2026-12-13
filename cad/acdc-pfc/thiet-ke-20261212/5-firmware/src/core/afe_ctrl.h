@@ -13,6 +13,9 @@ typedef struct {
     float id_lim_rect;      /* A >= 0: gioi han dong chieu chinh luu */
     float id_lim_regen;     /* A >= 0: gioi han dong chieu tra luoi */
     float iq_ext;           /* A: lenh dong phan khang ngoai (mac dinh 0) */
+    float p_cmd;            /* W: lenh cong suat tac dung, duong = luoi -> bus (chi dung khi pq_on) */
+    float q_cmd;            /* var: lenh cong suat phan khang, duong = phat ra luoi (dung o ca hai ung dung) */
+    uint32_t pq_on;         /* 1 = ung dung P/Q dang chay: bo vong ap bus, bam p_cmd */
     /* trang thai */
     float vref;             /* gia tri dat dang chay theo doc */
     float xv;               /* tich phan vong ap [W] */
@@ -23,6 +26,8 @@ typedef struct {
     float pl_ffl;           /* cong suat bu tai sau loc ff_tau [W] */
     float pl_droop;         /* cong suat tai loc droop_tau [W], dung cho droop */
     float vref_eff;         /* V: gia tri dat sau droop */
+    float p_r, q_r;         /* lenh P, Q sau doc */
+    uint32_t pq_lim;        /* 1 = lenh P dang bi bop boi cua so ap bus */
     /* ngo ra / quan sat */
     float id, iq, idref, iqref;
     float ud, uq;

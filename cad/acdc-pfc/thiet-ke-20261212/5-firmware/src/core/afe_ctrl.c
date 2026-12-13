@@ -8,6 +8,7 @@ void afe_ctrl_init(afe_ctrl_t *c, const afe_params_t *p)
 {
     c->vref_target = p->vdc_ref_nom;
     c->id_lim_rect = p->i_max; c->id_lim_regen = p->i_max; c->iq_ext = 0.0f;
+    c->p_cmd = 0.0f; c->q_cmd = 0.0f; c->pq_on = 0u; c->p_r = 0.0f; c->q_r = 0.0f; c->pq_lim = 0u;
     c->vref = 0.0f; c->xv = 0.0f; c->xid = 0.0f; c->xiq = 0.0f;
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
     c->pl_ff = 0.0f; c->pl_lp = 0.0f; c->pl_droop = 0.0f; c->pl_ffl = 0.0f; c->vref_eff = 0.0f;
@@ -24,6 +25,7 @@ void afe_ctrl_start(afe_ctrl_t *c, const afe_params_t *p, const afe_meas_t *m)
     c->rd1 = c->rd2 = c->rq1 = c->rq2 = 0.0f;
     c->pl_ff = m->idc * vdc; c->pl_lp = c->pl_ff; c->pl_droop = c->pl_ff; c->pl_ffl = c->pl_ff; c->vref_eff = vdc;
     c->idref = 0.0f; c->iqref = 0.0f; c->sat_i = 0u; c->sat_v = 0u;
+    c->p_r = 0.0f; c->q_r = 0.0f; c->pq_lim = 0u;
 }
 
 static float sat1(float x) { return x > 1.0f ? 1.0f : (x < -1.0f ? -1.0f : x); }
@@ -40,6 +42,7 @@ void afe_ctrl_step(afe_ctrl_t *c, const afe_params_t *p, const afe_pll_t *pll, c
     float vdc = m->v1 + m->v2;
     float ial, ibe, id, iq, pl, ev, pref, idref, iqref, ed, eq, ud, uq, vlim, mag;
     float dlt, c2, s2, al, be, xa, xb, xc, mx, mn, z, g, kd;
+    float vdn, iqx, lim_r, lim_g, room, st_pq;
 
     /* dong sang khung dq (goc tai thoi diem lay mau) */
     ial = (2.0f * m->ia - m->ib - m->ic) * (1.0f / 3.0f);
@@ -71,12 +74,42 @@ void afe_ctrl_step(afe_ctrl_t *c, const afe_params_t *p, const afe_pll_t *pll, c
     c->pl_droop += (pl - c->pl_droop) * (Tc / afe_maxf(p->droop_tau, Tc));
     c->vref_eff = c->vref - p->droop_v * afe_clampf(c->pl_droop / p->p_rated, -1.5f, 1.5f);
     ev = c->vref_eff - vdc;
-    pref = kp_v * ev + c->xv + p->ff_load * c->pl_ffl;
-    idref = -pref / (1.5f * afe_maxf(pll->vdn, 100.0f));
-    if (idref > c->id_lim_regen) { idref = c->id_lim_regen; c->sat_i = 1u; }
-    else if (idref < -c->id_lim_rect) { idref = -c->id_lim_rect; c->sat_i = 1u; }
-    else { c->xv += ki_v * ev * Tc; c->sat_i = 0u; }
-    iqref = c->iq_ext + iq_ai;
+    vdn = afe_maxf(pll->vdn, 100.0f);
+    st_pq = p->pq_ramp * Tc;
+    if (c->pq_on) {
+        /* Ung dung P/Q: ap bus do nguon phia DC giu. Lenh P di theo doc; neu ap bus ra khoi cua so [lo, hi] thi
+         * lenh bi bop ve 0 trong vung "band" va dao chieu ngoai cua so -> bo bien doi tu keo bus ve, khong de cat qua/thap ap. */
+        const float band = afe_maxf(p->pq_vbus_band, 1.0f);
+        const float pr_max = p->p_rated * afe_clampf((p->pq_vbus_hi - vdc) / band, -1.0f, 1.0f);    /* tran cua chieu chinh luu */
+        const float pg_max = p->p_rated * afe_clampf((vdc - p->pq_vbus_lo) / band, -1.0f, 1.0f);    /* tran cua chieu tra luoi */
+        c->p_r += afe_clampf(c->p_cmd - c->p_r, -st_pq, st_pq);
+        pref = c->p_r; c->pq_lim = 0u;
+        if (pref > pr_max) { pref = pr_max; c->pq_lim = 1u; }
+        if (pref < -pg_max) { pref = -pg_max; c->pq_lim = 1u; }
+        c->xv = 0.0f;
+    } else {
+        pref = kp_v * ev + c->xv + p->ff_load * c->pl_ffl;
+        c->p_r = pref; c->pq_lim = 0u;              /* de chuyen sang P/Q khong giat */
+    }
+    idref = -pref / (1.5f * vdn);
+
+    /* lenh Q -> iq (q > 0 = phat ra luoi -> iq < 0), chia gioi han dong i_max giua id va iq */
+    c->q_r += afe_clampf(c->q_cmd - c->q_r, -st_pq, st_pq);
+    iqx = c->iq_ext - c->q_r / (1.5f * vdn);
+    lim_r = c->id_lim_rect; lim_g = c->id_lim_regen;
+    if (p->q_prio) {
+        iqx = afe_clampf(iqx, -p->i_max, p->i_max);
+        room = sqrtf(afe_maxf(p->i_max * p->i_max - iqx * iqx, 0.0f));
+        lim_r = afe_minf(lim_r, room); lim_g = afe_minf(lim_g, room);
+    }
+    if (idref > lim_g) { idref = lim_g; c->sat_i = 1u; }
+    else if (idref < -lim_r) { idref = -lim_r; c->sat_i = 1u; }
+    else { if (!c->pq_on) c->xv += ki_v * ev * Tc; c->sat_i = 0u; }
+    if (!p->q_prio) {
+        room = sqrtf(afe_maxf(p->i_max * p->i_max - idref * idref, 0.0f));
+        if (iqx > room) { iqx = room; c->sat_i = 1u; } else if (iqx < -room) { iqx = -room; c->sat_i = 1u; }
+    }
+    iqref = iqx + iq_ai;
     c->idref = idref; c->iqref = iqref;
 
     /* vong dong */
