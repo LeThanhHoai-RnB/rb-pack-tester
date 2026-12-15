@@ -54,3 +54,6 @@ cad/**/tai-lieu-hang/**/*.txt
 cad/**/tools/freerouting/
 cad/**/tools/poppler/
 *.npz
+
+# File giao viec noi bo (khong dua len Git)
+TASK-deepseek-*.md
