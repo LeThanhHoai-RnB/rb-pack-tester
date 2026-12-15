@@ -343,6 +343,30 @@ static int SelfTest(bool verbose = false)
     CHK(new Cutoff { Type = CutoffType.Energy, Cmp = Cmp.Ge, Value = 40 }.Met(new StepMeas { EnergyWh = 50 }), "cutoff Energy ≥ ngưỡng");
     CHK(new Cutoff { Type = CutoffType.Power, Cmp = Cmp.Ge, Value = 20000 }.Met(new StepMeas { V = 400, I = 52 }), "cutoff Power |V*I| ≥");
     CHK(new Cutoff { Type = CutoffType.DeltaVNeg, Cmp = Cmp.Ge, Value = 0.03 }.Met(new StepMeas { DvNeg = 0.05 }), "cutoff −ΔV ≥");
+    {   // bước TẮT không được nạp xuống tủ (LoadActive)
+        string laf = Path.Combine(Path.GetTempPath(), "rb-la-" + Guid.NewGuid().ToString("N") + ".json");
+        string J3(string en1, string en3, string extra = "") => "{\"Name\":\"t\",\"Steps\":[" +
+            "{\"Name\":\"Xa\",\"Enabled\":" + en1 + ",\"Mode\":\"CC\",\"Current\":-52,\"Cutoffs\":[{\"Type\":\"Soc\",\"Cmp\":\"Le\",\"Value\":31,\"Action\":\"Next\"}]}," +
+            "{\"Name\":\"Sac\",\"Mode\":\"CC\",\"Current\":52,\"Cutoffs\":[{\"Type\":\"Soc\",\"Cmp\":\"Ge\",\"Value\":31,\"Action\":\"Next\"" + extra + "},{\"Type\":\"Time\",\"Cmp\":\"Ge\",\"Value\":3000,\"Action\":\"Stop\"}]}," +
+            "{\"Name\":\"Nghi\",\"Enabled\":" + en3 + ",\"Mode\":\"Rest\",\"Cutoffs\":[{\"Type\":\"Time\",\"Cmp\":\"Ge\",\"Value\":300,\"Action\":\"Stop\"}]}]}";
+        try
+        {
+            File.WriteAllText(laf, J3("true", "true")); var la0 = TestFlow.LoadActive(laf);
+            CHK(la0.Steps.Count == 3 && la0.ActiveNote == "" && la0.Steps[1].Cutoffs[0].Action == CutoffAction.Next, "LoadActive: không bước nào tắt -> giữ nguyên");
+            File.WriteAllText(laf, J3("false", "true")); var la1 = TestFlow.LoadActive(laf);
+            CHK(la1.Steps.Count == 2 && la1.Steps[0].Name == "Sac" && la1.Steps.All(s => s.Current >= 0) && la1.ActiveNote != "", "LoadActive: bước xả TẮT -> không còn trong danh sách nạp xuống tủ");
+            CHK(SxWrite.AddStep(Guid.NewGuid().ToString(), 1, la1.Steps).Length < SxWrite.AddStep(Guid.NewGuid().ToString(), 1, TestFlow.Load(laf).Steps).Length, "LoadActive: gói nạp bước ngắn hơn khi bỏ bước tắt");
+            File.WriteAllText(laf, J3("true", "false")); var la2 = TestFlow.LoadActive(laf);
+            CHK(la2.Steps.Count == 2 && la2.Steps[^1].Name == "Sac" && la2.Steps[^1].Cutoffs.All(c => c.Action == CutoffAction.Stop), "LoadActive: bước cuối tắt -> 'Next' của bước cuối còn lại đổi thành 'Stop'");
+            File.WriteAllText(laf, J3("false", "false").Replace("\"Mode\":\"CC\",\"Current\":52", "\"Enabled\":false,\"Mode\":\"CC\",\"Current\":52"));
+            bool laAll = false; try { TestFlow.LoadActive(laf); } catch (InvalidDataException) { laAll = true; }
+            CHK(laAll, "LoadActive: mọi bước tắt -> từ chối");
+            File.WriteAllText(laf, J3("false", "true").Replace("\"Value\":31,\"Action\":\"Next\"},{\"Type\":\"Time\"", "\"Value\":31,\"Action\":\"JumpTo\"},{\"Type\":\"Time\""));
+            bool laJ = false; try { TestFlow.LoadActive(laf); } catch (InvalidDataException) { laJ = true; }
+            CHK(laJ, "LoadActive: có bước tắt + JumpTo -> từ chối");
+        }
+        finally { try { File.Delete(laf); } catch { } }
+    }
     CHK(new Cutoff { Type = CutoffType.Dcir, Cmp = Cmp.Le, Value = 100 }.Met(new StepMeas { Dcir = 80 }), "cutoff DCIR ≤");
     var p1f = TestFlow.Parse("{\"steps\":[{\"name\":\"CC\",\"mode\":\"CC\",\"current\":52,\"cutoffs\":[{\"type\":\"Energy\",\"cmp\":\"Ge\",\"value\":40,\"action\":\"Stop\"}]}]}");
     var p1r = new FlowRunner(p1f); p1r.Start(0); p1r.Tick(new StepMeas { EnergyWh = 50 }, 1000);

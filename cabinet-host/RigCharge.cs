@@ -439,7 +439,7 @@ public static partial class RigCharge
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
         string dbcPath = Arg(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
-        string packCodeSig = Arg(a, "--pack-code") ?? "";   // tên tín hiệu mã pack BMS (yc #8) — "Msg.Sig" hoặc "Sig"
+        _packCodeSig = Arg(a, "--pack-code") ?? "";   // tên tín hiệu mã pack BMS (yc #8) — "Msg.Sig" hoặc "Sig"
         bool go = a.Contains("--go");
 
         RigProfile prof; PackProfile pack; Dbc dbc;
@@ -476,7 +476,7 @@ public static partial class RigCharge
         {
             if (stage == "startstop" && Arg(a, "--rest-flow") is { } rf)
             {   // quy trình đã soạn ở console — CHỈ nhận khi mọi bước là NGHỈ, cắt theo thời gian (tủ không xuất dòng/áp)
-                TestFlow tf; try { tf = TestFlow.Load(rf); } catch (Exception e) { Console.WriteLine($"  Không đọc được quy trình: {e.Message}"); return 1; }
+                TestFlow tf; try { tf = TestFlow.LoadActive(rf); if (tf.ActiveNote != "") Console.WriteLine("  [quy trình] " + tf.ActiveNote); } catch (Exception e) { Console.WriteLine($"  Không đọc được quy trình: {e.Message}"); return 1; }
                 string? why = RestOnlyProblem(tf);
                 if (why != null) { Console.WriteLine($"  Quy trình '{tf.Name}' KHÔNG gửi tới tủ: {why}"); Console.WriteLine("  Từ giao diện chỉ chạy được quy trình toàn bước NGHỈ; bước sạc/xả cần pack và các nấc hv/charge ở dòng lệnh."); return 1; }
                 cfg.Steps = tf.Steps; _nRest = tf.Steps.Count; _flowNote = $"quy trình '{tf.Name}': " + string.Join(" → ", tf.Steps.Select(x => $"{x.Cutoffs[0].Value:F0}s"));
@@ -486,7 +486,9 @@ public static partial class RigCharge
                     Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 60, Action = k == _nRest ? CutoffAction.Stop : CutoffAction.Next } } }).ToList();
             else if (Arg(a, "--flow") is { } fp)
             {
-                var tf = TestFlow.Load(fp); cfg.Steps = tf.Steps; _flowNote = $"quy trình '{tf.Name}' {tf.Steps.Count} bước ({string.Join(" → ", tf.Steps.Select(x => x.Mode == StepMode.Rest ? "nghỉ" : x.Current < 0 ? "xả" : "sạc"))})";
+                TestFlow tf; try { tf = TestFlow.LoadActive(fp); } catch (InvalidDataException e) { Console.WriteLine($"  Quy trình KHÔNG chạy: {e.Message}"); return 1; }
+                if (tf.ActiveNote != "") Console.WriteLine("  [quy trình] " + tf.ActiveNote);
+                cfg.Steps = tf.Steps; _flowNote = $"quy trình '{tf.Name}' {tf.Steps.Count} bước ({string.Join(" → ", tf.Steps.Select(x => x.Mode == StepMode.Rest ? "nghỉ" : x.Current < 0 ? "xả" : "sạc"))})";
                 if (tf.Steps.Count is < 1 or > 10) { Console.WriteLine("Quy trình phải có 1–10 bước -> không chạy."); return 1; }
                 if (tf.Steps.Any(x => x.Mode == StepMode.Loop || x.Cutoffs.Count == 0)) { Console.WriteLine("Quy trình có bước lặp hoặc bước thiếu điều kiện cắt -> không chạy ở nấc charge."); return 1; }
                 _sup = new RigFlowSupervisor(tf.Steps);
@@ -604,6 +606,7 @@ public static partial class RigCharge
     /// <summary>Yêu cầu dừng có trình tự cho MỘT kênh (console/WMS đặt file; luồng kênh thấy thì tự dừng). Mỗi kênh một file.</summary>
     public static string StopReqPath(int ch) => Path.Combine(Path.GetTempPath(), $"rb-rig-stop-ch{ch}.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
+    private static string _packCodeSig = "";   // tên tín hiệu mã pack BMS (--pack-code); rỗng = không kiểm
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được được cho qua (mặc định bit 58 DBC offline; --stop-on-dbc-offline để dừng)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
     private static string? _hisDir, _hisId; private static string _hisModel = "", _hisBar = "";
@@ -962,9 +965,9 @@ public static partial class RigCharge
                             else if (s.Name == nV) fb.BmsVolt = v; else if (s.Name == nI) fb.PackCur = v; else if (s.Name == nSoc) fb.Soc = v; else if (s.Name == nAllow) fb.AllowChg = v; else if (s.Name == nT) fb.CellTempMax = v;
                         }
                     }
-                    if (packCodeSig != "" && !packCodeChecked && fb.BmsOnline)
+                    if (_packCodeSig != "" && !packCodeChecked && fb.BmsOnline)
                     {
-                        var key = tele.All.Keys.FirstOrDefault(k => k.EndsWith(packCodeSig, StringComparison.OrdinalIgnoreCase));
+                        var key = tele.All.Keys.FirstOrDefault(k => k.EndsWith(_packCodeSig, StringComparison.OrdinalIgnoreCase));
                         if (key != null && tele.All[key] is double val && val > 0)
                         {
                             packCodeChecked = true;

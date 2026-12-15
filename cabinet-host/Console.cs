@@ -151,7 +151,7 @@ public sealed class RbConsole
     /// Trả null nếu quy trình chỉ gồm bước nghỉ (đi đường cũ).</summary>
     public (int status, string ctype, string body)? PackStart(int ch, string fname, string fpath, PackModel? pm, string bc, bool pauseAfter, string who, bool withPack = false)
     {
-        string? notRest; try { notRest = RigCharge.RestOnlyProblem(TestFlow.Load(fpath)); } catch (Exception e) { return Err(400, "bad_flow: " + e.Message); }
+        string? notRest; try { notRest = RigCharge.RestOnlyProblem(TestFlow.LoadActive(fpath)); } catch (Exception e) { return Err(400, "bad_flow: " + e.Message); }
         if (notRest == null && !withPack) return null;   // WithPack: quy trình toàn bước NGHỈ nhưng vẫn chạy CÓ PACK (đóng HV, dòng 0) — thử an toàn trước khi sạc/xả
         if (pm == null) return Err(409, "pack_need_model");
         if (!string.Equals(fname, pm.Flow, StringComparison.OrdinalIgnoreCase)) return Err(409, "flow_mismatch");
@@ -740,7 +740,7 @@ public sealed class RbConsole
         string bc = Clip(req.BarCode, 64).Replace(",", "");
         try
         {
-            if (RigCharge.RestOnlyProblem(TestFlow.Load(fpath)) != null)
+            if (RigCharge.RestOnlyProblem(TestFlow.LoadActive(fpath)) != null)
             {   // quy trình có sạc/xả -> chuỗi có pack (cùng điều kiện với nút Start của giao diện); job theo dõi qua mã lần chạy tạo sẵn
                 var pr = PackLaunch(req.Channel, fpath, pm, bc, "wms");
                 return pr.ok ? (true, pr.id) : (false, pr.code != "" ? pr.code : "start_failed: " + pr.msg);

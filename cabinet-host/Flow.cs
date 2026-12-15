@@ -83,6 +83,26 @@ public sealed class TestFlow
     { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
     public static TestFlow Parse(string json) => JsonSerializer.Deserialize<TestFlow>(json, Opt) ?? new();
     public static TestFlow Load(string path) => Parse(File.ReadAllText(path));
+
+    /// <summary>Ghi chú của lần LoadActive gần nhất ("" nếu không bước nào tắt) — để in ra nhật ký lần chạy.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public string ActiveNote { get; private set; } = "";
+    /// <summary>Đọc quy trình để NẠP XUỐNG TỦ: bước đã tắt (Enabled=false) bị loại hẳn, tủ không nhận và không chạy bước đó.
+    /// Ném InvalidDataException nếu không loại an toàn được (mọi bước đều tắt, hoặc có bước lặp/JumpTo nên số thứ tự bước sẽ lệch).
+    /// Nếu bước cuối còn lại có điều kiện cắt "Next" (bước sau nó đã tắt) thì đổi thành "Stop": hết bước = dừng.</summary>
+    public static TestFlow LoadActive(string path)
+    {
+        var f = Load(path);
+        var off = f.Steps.Where(s => !s.Enabled).Select(s => s.Name).ToList();
+        if (off.Count == 0) return f;
+        if (f.Steps.Any(s => s.Mode == StepMode.Loop || s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo)))
+            throw new InvalidDataException("quy trình có bước đang TẮT cùng với bước lặp/JumpTo — số thứ tự bước sẽ lệch; bật lại bước hoặc bỏ lặp/JumpTo");
+        f.Steps.RemoveAll(s => !s.Enabled);
+        if (f.Steps.Count == 0) throw new InvalidDataException("mọi bước của quy trình đều đang TẮT");
+        int fixedN = 0;
+        foreach (var c in f.Steps[^1].Cutoffs) if (c.Action == CutoffAction.Next) { c.Action = CutoffAction.Stop; fixedN++; }
+        f.ActiveNote = $"bỏ {off.Count} bước đang tắt ({string.Join(", ", off)}), còn {f.Steps.Count} bước" + (fixedN > 0 ? "; bước cuối: 'sang bước kế' đổi thành 'dừng'" : "");
+        return f;
+    }
 }
 
 public enum FlowState { Idle, Running, Complete, Stopped, Error }

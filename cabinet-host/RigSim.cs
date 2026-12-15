@@ -265,7 +265,7 @@ public static class RigSim
          {"Name":"Rest","Mode":"Rest","Current":0,"Cutoffs":[{"Type":"Time","Cmp":"Ge","Value":4,"Action":"Stop","SignalKey":0}]}]}
         """);
         if (A(a, "--sim-flow") is { } userFlow) flow = userFlow;   // thử một quy trình có sẵn (vd toàn bước nghỉ, dòng 0)
-        cab.Steps = TestFlow.Load(flow).Steps;
+        cab.Steps = TestFlow.LoadActive(flow).Steps;
         var args = new Dictionary<int, List<string>>();
         foreach (int ch in new[] { 1, 2 })
         {
