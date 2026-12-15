@@ -1346,6 +1346,19 @@ static int SelfTest(bool verbose = false)
             "HV tắt -> KL15 mở, BMS+ và crash còn giữ");
         qfb.SysSts = 6; qo.Advance(qfb, 2500);
         CHK(qo.Phase == StartPhase.Stopped && !qdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)) && !qcr.IsOn, "Sys_STS=6 -> cắt BMS+ + tắt crash, Stopped");
+        {   // VinFast yc #13: sau khi mở KL15 phải GIỮ BMS+ ít nhất Kl15OffHoldMs, kể cả khi BMS đã báo ngủ sớm
+            var he = new MockEstop(true); var hg = new SafetyGuard(he); hg.Arm(); var hdo = new MockDigitalOut(); var hwr = new MockWriter(); var hcr = new MockCrashSignal();
+            var ho = new StartOrchestrator(hg, new Pci1734Do(hdo, hg), hdo, new CanetPump(new MockCanPort(), hg), new GuardedWriter(hwr, hg),
+                new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StopStepTimeoutMs = 5000, Kl15OffHoldMs = 12000 }, hcr);
+            var hfb = new MockFeedback { BmsOnline = true, HvilOk = true, SysSts = 1, HvSts = 2, PackVolt = 368 };
+            for (int k = 0; k < 20 && ho.Phase != StartPhase.Running; k++) ho.Advance(hfb, 0);
+            ho.BeginStop(1000); hfb.HvSts = 0; ho.Advance(hfb, 2000);
+            CHK(ho.Phase == StartPhase.StopKl15Off && !hdo.GetBit(Pci1734Do.BitOf(1, ChLine.Kl15)), "giữ BMS+: HV tắt -> KL15 mở tại t=2000");
+            hfb.SysSts = 6; ho.Advance(hfb, 3000); ho.Advance(hfb, 13900);
+            CHK(ho.Phase == StartPhase.StopKl15Off && hdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "giữ BMS+: BMS đã ngủ nhưng chưa đủ 12 s sau KL15 -> BMS+ còn giữ");
+            ho.Advance(hfb, 14000);
+            CHK(ho.Phase == StartPhase.Stopped && !hdo.GetBit(Pci1734Do.BitOf(1, ChLine.BmsPower)), "giữ BMS+: đủ 12 s sau KL15 -> cắt BMS+, Stopped");
+        }
         // BMS không bao giờ báo ngủ: quá hạn vẫn cắt hết
         var q2do = new MockDigitalOut(); var q2 = new StartOrchestrator(qg, new Pci1734Do(q2do, qg), q2do, new CanetPump(new MockCanPort(), qg), new GuardedWriter(new MockWriter(), qg),
             new StartConfig { Channel = 1, BmsPowerSettleMs = 0, R1PulseMs = 0, StopStepTimeoutMs = 5000 });

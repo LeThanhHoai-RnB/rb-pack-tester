@@ -462,6 +462,7 @@ public static partial class RigCharge
         };
         var cfg = new StartConfig
         {
+            Kl15OffHoldMs = (long)Num(a, "--kl15-hold", 12) * 1000,   // VinFast yc #13: tắt KL15 trước, chờ 10–15 s rồi mới cắt nguồn BMS
             InsulationSettleMs = (long)Num(a, "--ins-settle", 30) * 1000,
             RestBusAfterInsulation = !a.Contains("--restbus-at-wake"),   // mặc định từ 08/12/2026 (anh Hoài duyệt): BMS chỉ đo cách điện khi chưa có rest-bus; --restbus-at-wake = trình tự cũ
             RestBusSettleMs = (long)Num(a, "--restbus-settle", 15) * 1000,   // phiên Haosen 07/12: giá trị cách điện của BMS chỉ ổn định sau ~24 s kể từ lúc thức

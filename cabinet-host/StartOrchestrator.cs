@@ -38,6 +38,7 @@ public sealed class StartConfig
     public long OcvSettleMs;                         // thời gian cho điện áp đo vào cửa sổ OCV sau khi HV ON (realtime của tủ trễ 1–2 s); 0 = xét ngay
     public long PhaseTimeoutMs = 10000;              // H1: timeout mỗi phase CHỜ (0 = tắt). Quá hạn -> Abort.
     public long StopStepTimeoutMs = 5000;            // dừng êm: hạn chờ mỗi bước (HV tắt / BMS ngủ); quá hạn vẫn cắt tiếp (fail-safe)
+    public long Kl15OffHoldMs = 0;                   // sau khi mở KL15: giữ BMS+ ít nhất chừng này rồi mới cắt (VinFast: 10–15 s để BMS lưu SOC); 0 = cắt ngay khi BMS ngủ
     public int SleepSysSts = 6;                      // scheme VF3 bước 15: Sys_STS = 6 trước khi cắt BMS+
     public long R1PulseMs = 1000;                    // scheme VF3 bước 6: R1 đóng rồi mở (xả tụ) trước khi nạp C1. 0 = bỏ qua
     public List<(string msg, string sig, double val)> InsulationReqSignals = new();   // scheme VF3 bước 6: khung yêu cầu đo cách điện (0x217) — tên từ pack-profile
@@ -272,7 +273,7 @@ public sealed class StartOrchestrator
                 Set(late && fb.HvSts == 2 ? "HV chưa báo tắt (quá hạn) — vẫn mở KL15, chờ BMS ngủ" : "HV tắt, KL15 mở — chờ BMS ngủ", StartPhase.StopKl15Off);
             }
         }
-        else if (fb.SysSts == _c.SleepSysSts || late)
+        else if (nowMs - _tStop >= _c.Kl15OffHoldMs && (fb.SysSts == _c.SleepSysSts || late))
         {
             bool slept = fb.SysSts == _c.SleepSysSts;
             _crash?.Off();

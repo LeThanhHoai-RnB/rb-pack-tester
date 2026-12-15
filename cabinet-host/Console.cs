@@ -61,7 +61,7 @@ public sealed class RbConsole
     public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool WithPack { get; set; } public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
     /// <summary>Thông tin một bên (khách hàng / nhà cung cấp) — in ở đầu báo cáo. Người dùng tự điền, không có giá trị mặc định.</summary>
     public sealed class Party { public string Name { get; set; } = ""; public string Address { get; set; } = ""; public string Phone { get; set; } = ""; public string Email { get; set; } = ""; public string Website { get; set; } = ""; public string Contact { get; set; } = ""; }
-    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true; public string DbcPath { get; set; } = ""; public string PackCodeSignal { get; set; } = "";
+    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true; public string DbcPath { get; set; } = ""; public string ReportDir { get; set; } = ""; public string PackCodeSignal { get; set; } = "";
         // Chạy có pack (sạc/xả) từ nút Start: CHỈ model có tên trong PackRun mới được chạy; giá trị = tham số riêng của model cho chuỗi --rig-charge
         // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
         public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600;
@@ -182,7 +182,7 @@ public sealed class RbConsole
         args.AddRange(SplitArgs(extra)); args.Add("--go");
         string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
         void Orphan(string why) { try { var rec = _his.GetRun(id); if (rec != null && string.Equals(rec.Result, "running", StringComparison.OrdinalIgnoreCase)) { rec.Reasons = why; _his.SaveRun(rec); _his.EndRun(id, "Fail", DateTime.Now.ToString("o")); } } catch { } }
-        var res = (PackLauncher ?? LaunchPackRun)(args, plog, code => Orphan($"lần chạy có pack kết thúc trước khi ghi kết quả (mã thoát {code}) — xem {Path.GetFileName(plog)}"));
+        var res = (PackLauncher ?? LaunchPackRun)(args, plog, code => { Orphan($"lần chạy có pack kết thúc trước khi ghi kết quả (mã thoát {code}) — xem {Path.GetFileName(plog)}"); System.Threading.Tasks.Task.Run(() => AutoExportReport(id)); });
         if (!res.ok) Orphan("không khởi động được lần chạy có pack: " + res.msg);
         _audit.Record(who, "pack-start", $"kênh {ch} · {pm.Flow} · {pm.Name} · {bc} · {(res.ok ? "đã khởi động " + id : "LỖI " + res.msg)}");
         return (res.ok, "", id, plog, res.msg);
@@ -477,17 +477,19 @@ public sealed class RbConsole
                 if (method == "GET") return Json(new { settings = LoadSettings(), version = Ver(), dataDir = _dir });
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
-                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval, DbcPath = Clip(s.DbcPath, 300), PackCodeSignal = Clip(s.PackCodeSignal, 120) };
+                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval, DbcPath = Clip(s.DbcPath, 300), ReportDir = Clip(s.ReportDir, 300), PackCodeSignal = Clip(s.PackCodeSignal, 120) };
                 { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; clean.Wms = cur.Wms; clean.AutoProbe = cur.AutoProbe; }   // phần chạy có pack chỉ sửa trong file của trạm
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });
             }
+            if (path == "/api/models/limits") return ModelLimits(method, Q(query, "name") ?? "", reqBody, who);
             if (path == "/api/models")
             {
                 if (method == "GET") return Json(LoadModels().Select(x => new { x.Name, x.PnPattern, x.Flow, x.Note, x.SocEndMin, x.SocEndMax, x.PackVMin, x.PackVMax, x.TempMax, x.ApprovedBy, x.ApprovedAt, Approval = ApprovalState(x) }));
                 var m = JsonSerializer.Deserialize<PackModel>(reqBody, J) ?? new();
                 m.ApprovedBy = ""; m.ApprovedAt = ""; m.FlowHash = "";     // lưu lại = phải duyệt lại
+                if (string.IsNullOrEmpty(m.Profile)) m.Profile = LoadModels().FirstOrDefault(x => string.Equals(x.Name, m.Name, StringComparison.OrdinalIgnoreCase))?.Profile ?? "";   // sửa model trên giao diện không được làm mất hồ sơ giới hạn
                 static double? Lim(double? v, double lo, double hi) => v is { } x && !double.IsNaN(x) ? Math.Clamp(x, lo, hi) : null;
                 m.SocEndMin = Lim(m.SocEndMin, 0, 100); m.SocEndMax = Lim(m.SocEndMax, 0, 100); m.PackVMin = Lim(m.PackVMin, 0, 2000); m.PackVMax = Lim(m.PackVMax, 0, 2000); m.TempMax = Lim(m.TempMax, -50, 200);
                 m.Name = Clip(m.Name, 40).Replace(",", ""); m.PnPattern = string.Join("; ", PnList(Clip(m.PnPattern, 300))); m.Flow = FlowSafe(m.Flow); m.Note = Clip(m.Note, 200);
@@ -634,6 +636,76 @@ public sealed class RbConsole
     }
 
     /// <summary>Sinh báo cáo ĐẦY ĐỦ (có bảng kiểm trước/sau, đồ thị, DCIR) bằng công cụ python trong kho mã, trả HTML để in. Cần --repo và model khai Profile.</summary>
+    /// <summary>VinFast yc #5: sau MỖI lần chạy có pack, tự xuất báo cáo (HTML) + file log bảng (CSV) vào thư mục báo cáo,
+    /// tên file = mã pack + ngày giờ + PASS/FAIL (công cụ báo cáo tự đặt tên khi --out là thư mục). Lỗi chỉ ghi nhật ký, không ảnh hưởng lần chạy.</summary>
+    private void AutoExportReport(string id)
+    {
+        try
+        {
+            id = SafeId(id); var run = _his.GetRun(id); if (run == null || string.IsNullOrEmpty(RepoDir)) return;
+            if (string.Equals(run.Result, "running", StringComparison.OrdinalIgnoreCase)) return;
+            var pm = LoadModels().FirstOrDefault(x => string.Equals(x.Name, run.Model, StringComparison.OrdinalIgnoreCase));
+            if (pm == null || string.IsNullOrEmpty(pm.Flow) || string.IsNullOrEmpty(pm.Profile) || !File.Exists(pm.Profile)) return;
+            string flow = FlowPath(pm.Flow); string tool = Path.Combine(RepoDir, "cabinet-host", "tools", "bao_cao_lan_chay.py");
+            if (!File.Exists(flow) || !File.Exists(tool) || !File.Exists(Path.Combine(_dir, "his", id, "tele.csv"))) return;
+            string rd = LoadSettings().ReportDir; string dir = string.IsNullOrWhiteSpace(rd) ? Path.Combine(_dir, "bao-cao-tu-dong") : rd.Trim();
+            Directory.CreateDirectory(dir);
+            var psi = new System.Diagnostics.ProcessStartInfo("python") { RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false, CreateNoWindow = true };
+            foreach (var a in new[] { "-X", "utf8", tool, "--data", _dir, "--run", id, "--flow", flow, "--profile", pm.Profile, "--out", dir, "--ver", Ver() }) psi.ArgumentList.Add(a);
+            using var p = System.Diagnostics.Process.Start(psi); if (p == null) return;
+            string so = p.StandardOutput.ReadToEnd(); p.StandardError.ReadToEnd();
+            if (!p.WaitForExit(60000)) { try { p.Kill(true); } catch { } _audit.Record("system", "report-auto", $"{id} · quá thời gian"); return; }
+            _audit.Record("system", "report-auto", p.ExitCode == 0 ? $"{id} · {dir}" : $"{id} · LỖI mã {p.ExitCode}");
+        }
+        catch (Exception e) { try { _audit.Record("system", "report-auto", $"{id} · LỖI {e.Message}"); } catch { } }
+    }
+
+    // Các thông số kiểm (spec) nhà máy sửa được trên giao diện — khoá trong "limits" của hồ sơ model.
+    private static readonly string[] SpecKeys = { "soc", "ocvBefore", "cellVBefore", "socAfter", "ocvAfter", "cellVAfter", "cellV", "cellVdiff", "tempC", "tempDiff",
+        "hvil", "errorLevel", "shuntTemp", "chargeCurrent", "dischargeCurrent", "hvSts", "relaySts" };
+    private (int, string, string) ModelLimits(string method, string name, string reqBody, string who)
+    {
+        var pm = LoadModels().FirstOrDefault(x => string.Equals(x.Name, name, StringComparison.OrdinalIgnoreCase)); if (pm == null) return Err(404, "no_model");
+        if (string.IsNullOrEmpty(pm.Profile) || !File.Exists(pm.Profile)) return Err(400, "no_profile");
+        var jopt = new JsonDocumentOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };
+        System.Text.Json.Nodes.JsonObject? root; try { root = System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(pm.Profile), null, jopt) as System.Text.Json.Nodes.JsonObject; } catch (Exception e) { return Err(400, "bad_profile: " + e.Message); }
+        if (root == null) return Err(400, "bad_profile");
+        string lk = root.Select(kv => kv.Key).FirstOrDefault(k => string.Equals(k, "limits", StringComparison.OrdinalIgnoreCase)) ?? "limits";
+        var lim = root[lk] as System.Text.Json.Nodes.JsonObject; if (lim == null) { lim = new System.Text.Json.Nodes.JsonObject(); root[lk] = lim; }
+        string? Find(string key) => lim.Select(kv => kv.Key).FirstOrDefault(k => string.Equals(k, key, StringComparison.OrdinalIgnoreCase));
+        static double? D(System.Text.Json.Nodes.JsonNode? n) { try { return n == null ? null : n.GetValue<double>(); } catch { return null; } }
+        double? Get(System.Text.Json.Nodes.JsonObject o, string k) { var kk = o.Select(kv => kv.Key).FirstOrDefault(x => string.Equals(x, k, StringComparison.OrdinalIgnoreCase)); return kk == null ? null : D(o[kk]); }
+        if (method == "GET")
+            return Json(new { profile = Path.GetFileName(pm.Profile), sharedBy = LoadModels().Where(x => string.Equals(x.Profile, pm.Profile, StringComparison.OrdinalIgnoreCase)).Select(x => x.Name).ToArray(),
+                limits = SpecKeys.Select(k => { var o = Find(k) is { } f ? lim[f] as System.Text.Json.Nodes.JsonObject : null; return new { key = k, min = o == null ? null : Get(o, "min"), max = o == null ? null : Get(o, "max") }; }).ToArray() });
+        Dictionary<string, Dictionary<string, double?>?>? body; try { body = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, double?>?>>(reqBody, J); } catch { return Err(400, "bad_limits"); }
+        if (body == null) return Err(400, "bad_limits");
+        var changed = new List<string>();
+        foreach (var k in SpecKeys)
+        {
+            var hit = body.FirstOrDefault(kv => string.Equals(kv.Key, k, StringComparison.OrdinalIgnoreCase)); if (hit.Key == null) continue;
+            double? mn = null, mx = null; if (hit.Value != null) { foreach (var kv in hit.Value) { if (string.Equals(kv.Key, "min", StringComparison.OrdinalIgnoreCase)) mn = kv.Value; if (string.Equals(kv.Key, "max", StringComparison.OrdinalIgnoreCase)) mx = kv.Value; } }
+            if (mn is { } a1 && (double.IsNaN(a1) || double.IsInfinity(a1))) mn = null; if (mx is { } a2 && (double.IsNaN(a2) || double.IsInfinity(a2))) mx = null;
+            if (mn != null && mx != null && mn > mx) return Err(400, $"bad_limits: {k} min > max");
+            string? cur = Find(k); var old = cur != null ? lim[cur] as System.Text.Json.Nodes.JsonObject : null; double? omn = old == null ? null : Get(old, "min"), omx = old == null ? null : Get(old, "max");
+            if (omn == mn && omx == mx) continue;
+            if (cur != null) lim.Remove(cur);
+            if (mn != null || mx != null) { var o = new System.Text.Json.Nodes.JsonObject(); if (mn != null) o["min"] = mn; if (mx != null) o["max"] = mx; lim[cur ?? k] = o; }
+            changed.Add(k);   // KHÔNG ghi giá trị vào nhật ký (giới hạn pack là dữ liệu của khách)
+        }
+        if (changed.Count == 0) return Json(new { ok = true, changed = 0 });
+        lock (_lock)
+        {
+            File.Copy(pm.Profile, pm.Profile + ".bak-" + DateTime.Now.ToString("yyyyMMdd-HHmmss"), true);
+            File.WriteAllText(pm.Profile, root.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping }));
+            var list = LoadModels(); int n = 0;
+            foreach (var x in list.Where(x => string.Equals(x.Profile, pm.Profile, StringComparison.OrdinalIgnoreCase) && x.ApprovedBy != "")) { x.ApprovedBy = ""; x.ApprovedAt = ""; x.FlowHash = ""; n++; }   // đổi spec = phải duyệt lại
+            if (n > 0) File.WriteAllText(ModelsPath, JsonSerializer.Serialize(list.OrderBy(x => x.Name, StringComparer.OrdinalIgnoreCase).ToList(), JW));
+        }
+        _audit.Record(who, "model-limits", $"{pm.Name} · {Path.GetFileName(pm.Profile)} · đổi: {string.Join(", ", changed)}");
+        return Json(new { ok = true, changed = changed.Count });
+    }
+
     private (int, string, string) RunReportHtml(string id)
     {
         id = SafeId(id);
