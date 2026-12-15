@@ -120,7 +120,7 @@ Dưới bảng bước có dòng **Mẫu điều kiện cắt**: bấm vào ô �
 | SOC, điện áp pack, điện áp cell sau khi chạy | Bảng "sau khi chạy" |
 | Chênh áp cell (mV), chênh nhiệt (°C), nhiệt độ đầu dò | Trước, trong và sau |
 | HVIL HS / LS, Pack ERROR Level, nhiệt độ shunt | Trước và sau; ERROR Level và shunt cả trong khi chạy |
-| Dòng sạc, dòng xả, BMS_HV_Sts, trạng thái rơ-le chính | Bảng "trong khi chạy" |
+| Dòng sạc, dòng xả, điện áp cell khi có dòng, BMS_HV_Sts, trạng thái rơ-le chính | Bảng "trong khi chạy" |
 
 - Để trống cả hai ô = **bỏ** thông số đó khỏi danh sách kiểm. Nhập số = **thêm** vào danh sách kiểm.
 - Nhiều model có thể dùng chung một hồ sơ spec; bảng ghi rõ các model bị ảnh hưởng.

@@ -303,7 +303,7 @@ def main():
         if dis:
             vs = steady([-x for x in dis]); lo, hi = rng("dischargeCurrent")
             out.append(("Dòng xả (BMS đo, đoạn ổn định)", span(min(vs), max(vs), 1, "A"), crit(lo, hi, "A", 1), jj(min(vs), max(vs), lo, hi)))
-        lo, hi = rng("cellV")
+        lo, hi = rng("cellVRun")   # giới hạn riêng khi có dòng; "cellV" là giới hạn lúc nghỉ nên không dùng ở đây
         a_, b_ = mm("cellVmin")[0], mm("cellVmax")[1]
         out.append(("Điện áp cell (thấp nhất – cao nhất)", span(a_, b_, 3, "V") if a_ is not None and b_ is not None else "—", crit(lo, hi, "V", 3), jj(a_, b_, lo, hi) if a_ is not None and b_ is not None else ""))
         lo, hi = rng("tempC")

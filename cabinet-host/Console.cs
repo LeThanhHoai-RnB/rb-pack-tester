@@ -661,7 +661,7 @@ public sealed class RbConsole
     }
 
     // Các thông số kiểm (spec) nhà máy sửa được trên giao diện — khoá trong "limits" của hồ sơ model.
-    private static readonly string[] SpecKeys = { "soc", "ocvBefore", "cellVBefore", "socAfter", "ocvAfter", "cellVAfter", "cellV", "cellVdiff", "tempC", "tempDiff",
+    private static readonly string[] SpecKeys = { "soc", "ocvBefore", "cellVBefore", "socAfter", "ocvAfter", "cellVAfter", "cellV", "cellVRun", "cellVdiff", "tempC", "tempDiff",
         "hvil", "errorLevel", "shuntTemp", "chargeCurrent", "dischargeCurrent", "hvSts", "relaySts" };
     private (int, string, string) ModelLimits(string method, string name, string reqBody, string who)
     {
