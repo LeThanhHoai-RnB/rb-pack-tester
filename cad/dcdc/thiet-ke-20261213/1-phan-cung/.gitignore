@@ -1,0 +1,6 @@
+# Datasheet cua hang (ban quyen cua hang) va ban trich van ban: chi giu tren may, KHONG dua len repo cong khai. Danh muc + SHA-256 o tai-lieu-hang/DANH-MUC.csv
+tai-lieu-hang/**/*.pdf
+tai-lieu-hang/**/ds.txt
+# Cong cu di day (64 MB) va file tam
+tools/freerouting/
+*.kicad_prl

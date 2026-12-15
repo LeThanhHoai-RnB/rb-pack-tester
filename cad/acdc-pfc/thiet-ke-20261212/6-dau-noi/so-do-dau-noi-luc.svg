@@ -17,7 +17,8 @@
 <polyline points="575.3,330.0 539.6,220.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
 <polyline points="592.3,390.0 619.1,500.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
 <polyline points="613.4,330.0 717.4,220.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
-<polyline points="781.2,500.0 1010.0,398.3" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="975.0,420.0 1015.0,400.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
+<polyline points="650.0,377.7 850.0,432.3" fill="none" stroke="#e67e22" stroke-width="2.0"/>
 <polyline points="1047.5,275.0 1070.4,330.0" fill="none" stroke="#e67e22" stroke-width="2.0"/>
 <polyline points="960.0,225.9 840.0,195.4" fill="none" stroke="#e67e22" stroke-width="2.0"/>
 <polyline points="650.0,342.1 1180.0,195.7" fill="none" stroke="#e67e22" stroke-width="2.0"/>
@@ -39,7 +40,7 @@
 <rect x="240.0" y="130.0" width="140.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
 <text x="289.5" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">F1–F3</text>
 <text x="282.8" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cầu chì aR</text>
-<text x="295.8" y="194.5" font-family="Arial" font-size="11" fill="#000000">125 A</text>
+<text x="295.8" y="194.5" font-family="Arial" font-size="11" fill="#000000">160 A</text>
 <rect x="450.0" y="130.0" width="150.0" height="90.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
 <text x="512.5" y="163.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">FL1</text>
 <text x="498.8" y="177.5" font-family="Arial" font-size="11" fill="#000000">Cuộn chặn</text>
@@ -75,6 +76,10 @@
 <text x="1045.0" y="633.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">FS4–FS8</text>
 <text x="1028.8" y="647.5" font-family="Arial" font-size="11" fill="#000000">Cầu chì dây đo 1 A</text>
 <text x="1041.5" y="664.5" font-family="Arial" font-size="11" fill="#000000">(gắn trên dây)</text>
+<rect x="850.0" y="420.0" width="130.0" height="60.0" fill="#fdebd8" stroke="#000000" stroke-width="1.5"/>
+<text x="906.0" y="438.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">K2</text>
+<text x="871.8" y="452.5" font-family="Arial" font-size="11" fill="#000000">Contactor nạp AC</text>
+<text x="893.0" y="469.5" font-family="Arial" font-size="11" fill="#000000">(ray DIN)</text>
 <rect x="1010.0" y="330.0" width="150.0" height="70.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
 <text x="1054.0" y="353.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R1 R3 R5</text>
 <text x="1045.8" y="367.5" font-family="Arial" font-size="11" fill="#000000">Điện trở nạp AC</text>
@@ -85,8 +90,8 @@
 <text x="812.8" y="384.5" font-family="Arial" font-size="11" fill="#000000">3 × 0,5 Ω</text>
 <rect x="470.0" y="500.0" width="330.0" height="130.0" fill="#eef3f8" stroke="#000000" stroke-width="1.5"/>
 <text x="615.0" y="545.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Bo P2</text>
-<text x="578.8" y="559.0" font-family="Arial" font-size="11" fill="#000000">lọc lưới + nạp mềm AC</text>
-<text x="539.8" y="576.0" font-family="Arial" font-size="11" fill="#000000">X11 lưới · X12 trước K1 · X13 ra R nạp</text>
+<text x="616.8" y="559.0" font-family="Arial" font-size="11" fill="#000000">lọc lưới</text>
+<text x="576.5" y="576.0" font-family="Arial" font-size="11" fill="#000000">X11 lưới · X12 trước K1</text>
 <text x="501.2" y="593.0" font-family="Arial" font-size="11" fill="#000000">X14 từ Rd · X15 PE · X17 lấy mẫu áp lưới (qua FS1–3)</text>
 <rect x="880.0" y="740.0" width="260.0" height="110.0" fill="#eef3f8" stroke="#000000" stroke-width="1.5"/>
 <text x="994.0" y="783.5" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">Bo S</text>
@@ -94,7 +99,7 @@
 <text x="927.0" y="814.5" font-family="Arial" font-size="11" fill="#000000">X18 lưới · X19 bus · X20 cổng DC</text>
 <rect x="1230.0" y="470.0" width="150.0" height="60.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
 <text x="1292.0" y="497.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R31</text>
-<text x="1265.5" y="511.0" font-family="Arial" font-size="11" fill="#000000">Điện trở xả 1 kΩ</text>
+<text x="1262.2" y="511.0" font-family="Arial" font-size="11" fill="#000000">Điện trở xả 750 Ω</text>
 <rect x="1230.0" y="590.0" width="150.0" height="60.0" fill="#fdf6e3" stroke="#000000" stroke-width="1.5"/>
 <text x="1292.0" y="617.0" font-family="Arial" font-size="14" font-weight="bold" fill="#000000">R32</text>
 <text x="1249.5" y="631.0" font-family="Arial" font-size="11" fill="#000000">Điện trở nạp DC 220 Ω</text>
@@ -161,9 +166,12 @@
 <rect x="639.2" y="260.0" width="52.5" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
 <text x="653.2" y="273.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W13</text>
 <text x="643.2" y="286.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5K</text>
-<rect x="872.6" y="434.2" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
-<text x="883.4" y="447.2" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W15</text>
-<text x="876.6" y="460.2" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
+<rect x="972.0" y="395.0" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="982.8" y="408.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W15</text>
+<text x="976.0" y="421.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
+<rect x="727.0" y="390.0" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
+<text x="733.5" y="403.0" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W15B</text>
+<text x="731.0" y="416.0" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
 <rect x="1036.0" y="287.5" width="46.0" height="30.0" fill="#ffffff" stroke="#e67e22" stroke-width="1.0"/>
 <text x="1046.7" y="300.5" font-family="Arial" font-size="12" font-weight="bold" fill="#e67e22">W16</text>
 <text x="1040.0" y="313.5" font-family="Arial" font-size="10" fill="#333333">3 × A2.5</text>
@@ -222,6 +230,6 @@
 <polyline points="40.0,1274.0 74.0,1274.0" fill="none" stroke="#b565c9" stroke-width="2.0"/>
 <text x="82.0" y="1277.0" font-family="Arial" font-size="11" fill="#000000">D2.5 — Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép</text>
 <polyline points="40.0,1293.0 74.0,1293.0" fill="none" stroke="#d4a017" stroke-width="2.0"/>
-<text x="82.0" y="1296.0" font-family="Arial" font-size="11" fill="#000000">HV0.5 — Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi</text>
+<text x="82.0" y="1296.0" font-family="Arial" font-size="11" fill="#000000">HV0.5 — Dây đo cao áp H1Z2Z2-K 1 × 1,5 mm² (EN 50618, 1,5 kV DC, cách điện kép), đi tách từng sợi</text>
 <text x="30.0" y="1317.0" font-family="Arial" font-size="11" fill="#777777">RB AC/DC 50 kW — bản nháp 13/12/2026 — sinh từ netlist bằng tools/gen_dau_noi.py — chưa được kỹ sư duyệt, không dùng để sản xuất</text>
 </svg>

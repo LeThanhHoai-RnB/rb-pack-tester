@@ -2,7 +2,7 @@ Nhom,Vi tri,Mo ta / yeu cau,Gia tri,So luong,Ky hieu,Loai
 2 Lam mat va nguon phu,Mat truoc,"Quat huong truc 120x120x38, 24 VDC, 4 day PWM + tach, >= 0.085 m3/s, >= 300 Pa",Quat 120x38,3,M1-M3,mua
 2 Lam mat va nguon phu,Mat truoc tang tren,"Quat huong truc 80x80x38, 24 VDC, PWM + tach, ap tinh cao (thoi qua tam loc G3)",Quat 80x38,2,M5-M6,mua
 2 Lam mat va nguon phu,Day vo,"Tan nhiet nhom de 380x170x15, canh 85x1.5x90, <= 0.025 K/W o 0.19 m3/s (ban rack 19 inch)",Tan nhiet,1,HS1,gia cong
-2 Lam mat va nguon phu,Mat truoc,"Luoi loc bui + khung quat 120 mm",Loc bui 120,3,-,mua
+2 Lam mat va nguon phu,Mat truoc,"Khung loc chung cho 3 quat 120 (360 x 120, thao tu mat truoc) + bong loc G3 cat theo khung; khong dung tam loc Qualtek 09450 vi rong 125,2 > buoc quat 120",Loc bui 120,1,-,gia cong
 2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Nguon DIN 24 V 240 W -> DA DUYET tang len 480 W, vao 100-240 VAC",Nguon 24V 480W,1,PS-AUX,mua
 2 Lam mat va nguon phu,Ray DIN khoang dieu khien,"Mo-dun dem 24 V (giu nguon khi luoi sut) - DE XUAT, chua co trong thiet ke",Dem 24V,1,-,mua
 2 Lam mat va nguon phu,Ray DIN,"Cau chi 8 A + de cho nhanh quat 24 V",Cau chi 8A,1,-,mua
@@ -10,10 +10,10 @@ Nhom,Vi tri,Mo ta / yeu cau,Gia tri,So luong,Ky hieu,Loai
 2 Lam mat va nguon phu,Mo-dun NPC,"Keo / tam tan nhiet cho mo-dun",TIM,3,-,mua
 3 Co khi,Vo,"Ray DIN 35 mm",Ray DIN,~0.6 m,-,mua
 2 Lam mat va nguon phu,Mat truoc tang dieu khien,"Quat huong truc 60x60x25, 24 VDC, PWM + tach (khoang dieu khien va bo P2/S)",Quat 60x25,1,M7,mua
-2 Lam mat va nguon phu,Mat truoc,"Tam loc bui G3 + khung thao nhanh cho quat nho: 2 x 80 mm, 1 x 60 mm",Loc G3 quat nho,3,-,mua
+2 Lam mat va nguon phu,Mat truoc,"Tam loc + chan quat Qualtek 09325-F/45 (80 mm, 2 cai) va 09250-F/45 (60 mm, 1 cai)",Loc G3 quat nho,3,-,mua
 3 Co khi,Tang luc,"Tam huong gio gian tu bus: polycarbonate V-0 2 mm, vach chan co cua so + ham chu U (ban ve GC-15) + 4 tru nhua M4x30",Tam huong gio tu,1 bo,-,gia cong
 3 Co khi,Tang luc,"Tam cach dien giua bo driver va bo P1: polycarbonate V-0 0,5 mm 116x99 (ban ve GC-14)",Tam cach dien driver,3,-,gia cong
-3 Co khi,Tang luc,"Tru nhua M3 x 11 mm (duc-cai) + oc nhua M3 do bo driver",Tru nhua driver,12,-,mua
+3 Co khi,Tang luc,"Tru nhua M3 x 10 mm duc-cai (Wurth 971100365) + vong dem nhua M3 day 1 mm + oc nhua M3 do bo driver (tong 11 mm = o cam 8,5 + nhua chan cam 2,54)",Tru nhua driver,12,-,mua
 3 Co khi,San sau,"Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate V-0 1 mm (ban ve GC-16)",Tam lot P2 S,1 bo,-,gia cong
 3 Co khi,Lap rap,"Keo silicone trung tinh (RTV, khong axit) co dinh than tu, linh kien nang va dau cam",Keo co dinh,1 tuyp,-,mua
 3 Co khi,Lap rap,"Son danh dau mo-men (torque seal) cho vit luc da siet",Son danh dau,1 lo,-,mua
@@ -23,7 +23,7 @@ Nhom,Vi tri,Mo ta / yeu cau,Gia tri,So luong,Ky hieu,Loai
 3 Co khi,Kenh gio,"Gioang xop tu dinh kin khi cho noc kenh va quanh de tan nhiet",Gioang,~4 m,-,mua
 3 Co khi,Bo mach,"Son phu bao ve (conformal coating) cho bo G, S, R, vung cao ap P2 va vung chan mo-dun P1",Son phu bo,1 bo,-,mua
 3 Co khi,Tu rack,"Ray do / khay rack 19 inch chiu >= 150 kg, sau >= 850 mm (mo-dun ~100 kg, tai rack khong chiu tai)",Ray do rack,1 bo,-,mua
-3 Co khi,Vo,3 Co khi,Vo,"Kep cap nhua / de dan day rut cho bo day tin hieu (chua liet ke chi tiet)",Kep cap,1 bo,-,mua
+3 Co khi,Vo,"Kep cap nhua / de dan day rut cho bo day tin hieu (chua liet ke chi tiet)",Kep cap,1 bo,-,mua
 3 Co khi,Vo,"Tru do bo mach M3/M4 kim loai va nhua, cac co",Tru bo mach,~40,-,mua
 3 Co khi,Vo,"Oc vit M3-M8, dem venh, dai oc tan (chua liet ke chi tiet)",Oc vit,1 bo,-,mua
 3 Co khi,Vo,"Vong dem cao su lo luon cap 32 mm",Grommet 32,3,-,mua

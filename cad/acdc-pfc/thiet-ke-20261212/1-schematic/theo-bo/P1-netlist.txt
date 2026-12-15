@@ -1,7 +1,7 @@
 Netlist rieng cua bo P1 - cong suat + DC-link (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
-DCN                [ra ngoai] C14.2 C16.2 C18.2 C22.2 C26.2 C30.2 C34.2 C38.2 C42.2 Q12.E Q4.E Q8.E R10.2 R14.2 R18.2 R22.2 R26.2 R30.2 X10.8 X2.2 X7.3 X8.8 X9.8
-DCP                [ra ngoai] C13.1 C15.1 C17.1 C19.1 C23.1 C27.1 C31.1 C35.1 C39.1 D15.2 D23.2 D7.2 Q1.C Q5.C Q9.C R11.1 R15.1 R19.1 R23.1 R27.1 R7.1 X2.1 X3.1 X7.1
+DCN                [ra ngoai] C14.2 C16.2 C18.2 C22.2 C26.2 C30.2 C34.2 C38.2 C42.2 Q12.E Q4.E Q8.E R10.2 R14.2 R18.2 R22.2 R26.2 R30.2 RL6.2 X10.8 X2.2 X7.3 X8.8 X9.8
+DCP                [ra ngoai] C13.1 C15.1 C17.1 C19.1 C23.1 C27.1 C31.1 C35.1 C39.1 D15.2 D23.2 D7.2 Q1.C Q5.C Q9.C R11.1 R15.1 R19.1 R23.1 R27.1 R7.1 RL1.1 X2.1 X3.1 X7.1
 DIS_R              [ra ngoai] X3.2
 DS1A               [ra ngoai] D7.1 X8.9
 DS1B               [ra ngoai] D15.1 X9.9
@@ -24,6 +24,12 @@ G3C                [ra ngoai] Q11.G X10.5
 G4A                [ra ngoai] Q4.G X8.7
 G4B                [ra ngoai] Q8.G X9.7
 G4C                [ra ngoai] Q12.G X10.7
+IND_A              DL1.1 DZ1.2 RL3.2
+IND_K              DL1.2 DZ1.1 RL4.1
+IND_N1             RL4.2 RL5.1
+IND_N2             RL5.2 RL6.1
+IND_P1             RL1.2 RL2.1
+IND_P2             RL2.2 RL3.1
 NP                 [ra ngoai] C13.2 C14.1 C15.2 C16.1 C17.2 C18.1 C20.2 C21.1 C24.2 C25.1 C28.2 C29.1 C32.2 C33.1 C36.2 C37.1 C40.2 C41.1 D1.1 D2.2 D3.1 D4.2 D5.1 D6.2 R12.2 R13.1 R16.2 R17.1 R20.2 R21.1 R24.2 R25.1 R28.2 R29.1 R8.2 R9.1 X7.2
 Net-(C19-Pad2)     C19.2 C20.1 R7.2 R8.1
 Net-(C21-Pad2)     C21.2 C22.1 R10.1 R9.2

@@ -1,0 +1,51 @@
+Netlist rieng cua bo C - dieu khien (bo rb-acdc-c dung lai) (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_H             [ra ngoai] X19.1 X20.1
++24V               [ra ngoai] X23.1 X24.1
++24V_DRV           [ra ngoai] X17.1 X17.13 X18.1 X18.13
++24V_SAFE          [ra ngoai] X22.1 X22.2
++3V3               [ra ngoai] X17.3 X18.3
++3V3A              [ra ngoai] X16.13
++5V                [ra ngoai] X16.15
+-15V_H             [ra ngoai] X19.3 X20.3
+AGND               [ra ngoai] X16.14 X25.1 X25.2
+COIL_K1H           [ra ngoai] X22.9
+COIL_K2            [ra ngoai] X22.4
+COIL_K3            [ra ngoai] X22.5
+COIL_K4            [ra ngoai] X22.6
+COIL_K6            [ra ngoai] X22.8
+DRV_FLT_A#         [ra ngoai] X17.9
+DRV_FLT_B#         [ra ngoai] X18.9
+DRV_RDY            [ra ngoai] X17.10 X18.10
+DRV_RST#           [ra ngoai] X17.11 X18.11
+GND                [ra ngoai] X16.16 X17.12 X17.14 X17.2 X17.4 X18.12 X18.14 X18.2 X18.4 X24.2
+IHALL_A            [ra ngoai] X19.2
+IHALL_B            [ra ngoai] X20.2
+IHALL_DC           [ra ngoai] X21.2
+K1_AUX             [ra ngoai] X23.2
+K3_AUX             [ra ngoai] X23.3
+K4_AUX             [ra ngoai] X23.4
+PWM_1A             [ra ngoai] X17.5
+PWM_1B             [ra ngoai] X18.5
+PWM_3A             [ra ngoai] X17.7
+PWM_3B             [ra ngoai] X18.7
+VS_VDCN_N          [ra ngoai] X16.10
+VS_VDCN_P          [ra ngoai] X16.9
+VS_VDCP_N          [ra ngoai] X16.8
+VS_VDCP_P          [ra ngoai] X16.7
+VS_VGA_N           [ra ngoai] X16.2
+VS_VGA_P           [ra ngoai] X16.1
+VS_VGB_N           [ra ngoai] X16.4
+VS_VGB_P           [ra ngoai] X16.3
+VS_VGC_N           [ra ngoai] X16.6
+VS_VGC_P           [ra ngoai] X16.5
+VS_VOUT_N          [ra ngoai] X16.12
+VS_VOUT_P          [ra ngoai] X16.11
+unconnected-(X17-Pad6) X17.6
+unconnected-(X17-Pad8) X17.8
+unconnected-(X18-Pad6) X18.6
+unconnected-(X18-Pad8) X18.8
+unconnected-(X21-Pad1) X21.1
+unconnected-(X21-Pad3) X21.3
+unconnected-(X22-Pad3) X22.3
+unconnected-(X22-Pad7) X22.7

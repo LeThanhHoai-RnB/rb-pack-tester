@@ -42,6 +42,8 @@ public sealed class PackLimits
     public NumRange? OcvAfter { get; set; }
     public NumRange? Soc { get; set; }            // %
     public NumRange? CellV { get; set; }
+    public NumRange? CellVBefore { get; set; }    // điện áp cell trước sạc (SPEC: 3,182–3,4 V)
+    public NumRange? CellVAfter { get; set; }     // điện áp cell sau sạc (SPEC: 3,2–3,5 V)
     public NumRange? TempC { get; set; }
     public NumRange? PackV { get; set; }
     public double? ChargeCurrentA { get; set; }
@@ -53,6 +55,10 @@ public sealed class PackLimits
     public double? InsulationMinKohm { get; set; }
     public NumRange? Hvil { get; set; }
     public double? NomCapAh { get; set; }
+    public NumRange? CellVdiff { get; set; }          // chênh áp cell max (mV)
+    public NumRange? TempDiff { get; set; }           // chênh nhiệt max (°C)
+    public NumRange? ErrorLevel { get; set; }         // Pack ERROR Level (0-1)
+    public NumRange? ShuntTemp { get; set; }          // nhiệt độ shunt (°C)
     // Ngưỡng bảo vệ của QUY TRÌNH gửi xuống tủ (0x0211). Khuyết -> ProtV lấy PackV, ProtCurrentA lấy ChargeCurrentA, công suất không gửi.
     public NumRange? ProtV { get; set; }
     public double? ProtCurrentA { get; set; }      // ± A

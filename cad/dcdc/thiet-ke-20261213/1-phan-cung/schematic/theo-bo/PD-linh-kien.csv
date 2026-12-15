@@ -1,0 +1,21 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C1,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C2,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C3,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C4,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C5,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C6,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C7,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C8,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C9,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+C10,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",,1 - Cong suat
+R3,51k 3W,"Dien tro can bang 51 k 3 W 500 V, truc, chan xuyen lo. CHUA CHON MA",,1 - Cong suat
+R4,51k 3W,"Dien tro can bang 51 k 3 W 500 V, truc, chan xuyen lo. CHUA CHON MA",,1 - Cong suat
+R5,51k 3W,"Dien tro can bang 51 k 3 W 500 V, truc, chan xuyen lo. CHUA CHON MA",,1 - Cong suat
+R6,51k 3W,"Dien tro can bang 51 k 3 W 500 V, truc, chan xuyen lo. CHUA CHON MA",,1 - Cong suat
+X10,"Vao tu bus (sau KB): DCP2, DCN2","Lo M6 bat dau cot truc tiep len mat dong (pad 14 mm), 100 A. Kieu coc / dem CHUA CHON MA",,4 - Giac noi giua cac bo
+X11,"Bat len cuc DC mo-dun QU (vit M6): 4 = DCP2, 3 = M","Lo bat vit M6 cuc luc EconoDUAL 3, cach nhau 22 mm",,4 - Giac noi giua cac bo
+X12,"Bat len cuc DC mo-dun QL (vit M6): 4 = M, 3 = DCN2","Lo bat vit M6 cuc luc EconoDUAL 3, cach nhau 22 mm",,4 - Giac noi giua cac bo
+X13,"Tu ra: VO1, VO2 (nhanh re tu cuon cam)","Lo M6 bat dau cot truc tiep len mat dong (pad 14 mm), 100 A. Kieu coc / dem CHUA CHON MA",,4 - Giac noi giua cac bo
+X14,Lay mau ap sang cau chi day do -> bo SD,"3 lo han day cao ap roi (lo 1,3 mm), moi lo nam trong mat dong cua net do",,4 - Giac noi giua cac bo
+X15,Diem do can bang (khong noi),2 diem do roi cach xa nhau (chenh 488 V - KHONG dung header),,4 - Giac noi giua cac bo

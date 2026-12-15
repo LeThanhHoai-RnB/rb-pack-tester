@@ -97,3 +97,50 @@ Chỉ có bản thường mở. 1500 V DC, 350 A; cắt 150 A/1500 V 2500 lần;
 
 ## TE ECK100BH5AAA — datasheet "High Voltage DC Contactor ECK100B Series" trang 3 (đọc từ hình 13/12)
 Thân trụ Ø39,5 (phần dưới Ø35); tai bắt 55,1 rộng, 2 lỗ Ø4,4 cách nhau 46,3 (vít M4, 1,8–2,5 N·m; lỗ khoan trên khung 2 × Ø4,5). Cao tổng 57,8 (thân 52,7). 2 cọc chính M5 ở mặt trên, cách nhau 17,8 (3,5–4,4 N·m). Dây cuộn và dây tiếp điểm phụ là dây mềm 20 AWG dài 300 mm (không có giắc). Nặng 0,18 kg. Không lắp cọc chính quay xuống dưới.
+
+## Bước 2 (13/12/2026) — số liệu đối chiếu cho các mã đã duyệt ở hồ sơ 24
+
+Nguồn "PDF" = datasheet đã tải, có trong DANH-MUC.csv. Nguồn "web" = đọc trên trang/PDF chính hãng qua công cụ đọc web (file không lưu vào đây vì trang chặn tải tự động) — độ tin thấp hơn, kỹ sư cần mở lại.
+
+| Mã | Số liệu | Nguồn |
+|---|---|---|
+| TI OPA320 DBV (SOT-23-5) | 1 OUT, 2 V−, 3 +IN, 4 −IN, 5 V+ | PDF |
+| Microchip MCP6567 SOIC-8 | 1 OUTA, 2 −INA, 3 +INA, 4 VSS, 5 +INB, 6 −INB, 7 OUTB, 8 VDD; tPHL 56 ns điển hình | PDF |
+| TI SN74LVC1G74 DCU | 1 CLK, 2 D, 3 Q#, 4 GND, 5 Q, 6 CLR#, 7 PRE#, 8 VCC | PDF |
+| TI SN74LVC1G17 DBV | 1 NC, 2 A, 3 GND, 4 Y, 5 VCC | PDF |
+| TI SN74LV21A | 1 1A, 2 1B, 3 NC, 4 1C, 5 1D, 6 1Y, 7 GND, 8 2Y, 9 2A, 10 2B, 11 NC, 12 2C, 13 2D, 14 VCC | PDF |
+| TI REF3425 DBV-6 | 1 GND_F, 2 GND_S, 3 EN, 4 IN, 5 OUT_S, 6 OUT_F | PDF |
+| TI REF2033 DDC-5 | 1 VBIAS (1,65 V), 2 GND, 3 EN, 4 VIN, 5 VREF (3,3 V) | PDF |
+| TI TPS70933 DBV | 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT | PDF |
+| ST LD39100PU33R DFN6 3×3 | 1 EN, 2 GND, 3 PG, 4 VOUT, 5 NC, 6 VIN, đế tản nhiệt; bước 0,95 | PDF |
+| Recom R-78K5.0-2.0 | SIP3 bước 2,54: 1 +Vin, 2 GND, 3 +Vout; 11,5 × 8,5 × 17,5 | PDF |
+| Vishay PR03 / PR02 | PR03: Ø5,2 × 16,7 (19,5 cả đoạn sơn), 750 V. PR02: Ø3,9 × 10 (12), 500 V | PDF |
+| Vishay TNPV1206 | 700 V, 160 k–2 M, 0,1 % 25 ppm có E96 (402 k) | PDF |
+| Vishay BYG23T | 1300 V, 75 ns, SMA | PDF |
+| Vishay NTCALUG01T103F | 10 k 1 %, B 3984; lỗ cốt Ø3,7 (M3); 2700 VAC cực–cốt | PDF |
+| Mean Well SDR-480-24 | Rơ-le DC-OK 30 V / 1 A; 85,5 × 125,2 × 128,5 | PDF |
+| Würth 7461097 (M6) | thân 10 × 10, cao 10,5; chân bước 2,54 trong khung 7,62 × 7,62 (16 chân); lỗ hoàn thiện Ø1,475; 180 A | web |
+| Würth 7461147 (M5) | thân 9 × 9, cao 7; chân như trên; 180 A | web |
+| Würth 7461096 (M4 ren ngoài) | thân 7 × 7; khung chân 5,08 × 5,08; 130 A | web |
+| Würth 61300421821 + 61300421121 | ổ 2×2 thân cao 8,5; chân cắm nhựa 2,54; ghép ≈ 11,04 mm (tính, hãng không ghi); lỗ Ø1,02 / Ø1,1 | web |
+| Würth WR-BHD 16 cực 61201622821 | dài tổng 39,82 (cần gạt dài); chân 2 × 8 bước 2,54; lỗ Ø1,02. **Không có bản 12 cực** → dùng 14 cực | web |
+| Würth WR-MPC3 662 0xx 111 22 | bước 3,0; dài 3(n−1)+6,65; lỗ chân Ø1,02; chốt định vị Ø1,27; 5 A | web |
+| Würth 971100365 | trụ M3 thân 10,0, lục giác 6 | web |
+| Phoenix MKDS 5 HV/3-9,52 | 28,56 × 16 × 21,5; chân 0,9 vuông, lỗ Ø1,3; 1000 V ở III/2, 800 V ở III/3 | web |
+| Phoenix MKDS 5 HV/2-9,52 | rộng 19,04 | web |
+| Phoenix GMKDS 3/3-7,62 | 22,86 × 11,2 × 18; lỗ Ø1,3; 630 V III/2 | web |
+| Lapp SKINTOP ST-M 25 | kẹp Ø8–17 (bản cũ 9–17); ren dài 10 | web |
+| Sanyo 9GV1224P1J01 | 36 W, 6,35 m³/min, 360 Pa, 64 dB(A); đường cong P–Q dạng số chưa có | web |
+| Qualtek 09450 / 09325 / 09250 | ngoài 125,2 / 83,3 / 60; tâm lỗ 104,7 / 71,37 / 50 | web |
+| Harting Han S 200 | 200 A, 1500 V, M8; **bản vẽ lỗ khoét chưa lấy được** | web |
+
+Chưa lấy được datasheet (trang chặn tải tự động hoặc không có link PDF cố định): Nexperia BUK98180, Toshiba SSM3K341R, Lite-On LTV-817S, Panasonic EEU-FR, TDK A81-A600X, Eaton CHPV15L85, Schurter OGN / 4304, Wago 281-611, Arcol HS300, Littelfuse (SMBJ, SMCJ, 218, SPXV).
+
+## TDK B32656A0225K (tụ film DC-link) — datasheet B3265*A/G/J/T, bản 6/26 (đọc 13/12)
+2,2 µF, 1000 V DC / 500 V AC; thân tối đa 30 (rộng) × 45 (cao) × 42 (dài); 2 chân cách 37,5 ±0,4, dây chân Ø1,0; 16,0 A rms (100 kHz, 85 °C); ESR 4,4 mΩ. Bản 4 chân B32656G0225: cùng thân, 20,0 A, 2,9 mΩ, dây Ø1,2. Dòng 27,5 mm (B32654) chỉ tới 1,5 µF ở 1000 V. **Footprint P1 cũ (27,5 mm, thân 32 × 15) sai; đã sửa thành 37,5 mm, thân 42 × 30, lỗ 1,3.**
+
+## Vishay PR02 (điện trở cân bằng) — datasheet PR01/02/03 (đọc 13/12)
+Thân tối đa Ø3,9 × 12,0 (L2), dây Ø0,78 hoặc 0,58. Footprint P1: bước 17,5, lỗ 1,1 → **khớp** (uốn chân tay, mỗi bên dư 2,75 mm). Tên footprint còn ghi "3W" là tên cũ.
+
+## Samtec FTSH-103-01-L-DV — catalog ftsh_smt.pdf (đọc 13/12)
+Xác nhận bước 1,27 mm, 3,4 A/chân, 280 VAC. Catalog **không có** land pattern; footprint vẫn theo trí nhớ, cần bản vẽ footprint riêng của Samtec.

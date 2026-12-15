@@ -1,0 +1,4 @@
+  DAT        ti le dan                                      ti le dan 0.05..0.95, STK + PAR 3 / 4 nhanh: sai lon nhat 0.0011 (do kep gia tri so sanh nho nhat)
+  DAT        tam xung va thoi diem lay mau                  STK: bo A tam xung o giua chu ky, bo B o dau chu ky (lech 180 do) -> hai lan lay mau roi vao giua xung / giua khoang tat cua ca hai
+  DAT        gia tri bien                                   duty ngoai [0, 1] va NaN: bi kep vao 0.02..0.98, gia tri so sanh luon hop le
+== test_pwm: 3 / 3 dat (0.0 s)

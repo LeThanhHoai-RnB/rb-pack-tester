@@ -1,0 +1,6 @@
+  DAT        4 kenh cung sac / cung xa                      4 kenh cung len +150 A (kep 50 kW) (47 + 50 + 50 + 50 = 197 kW): bus 862..880 V; cung dao chieu sang -150 A: bus 863..897 V
+  DAT        2 sac + 2 xa, doi vai                          2 kenh sac + 2 kenh xa (nang luong chay vong qua bus): AC->DC chi cap -1.2 kW, bus 880.0..880.2 V; doi vai cung luc: bus 879..881 V
+  DAT        1 kenh / 4 kenh khoa xung tuc thi              1 kenh khoa xung tuc thi o ~50 kW: 3 kenh con lai van RUN (dong lech 2.1 A), bus toi 868 V; ca 4 kenh E-STOP cung luc (~170 kW): bus toi 885 V theo mo hinh hanh vi (duoi 950 V)
+  DAT        FfLost -> ca 4 kenh ha doc                     1 mo-dun AC->DC bao FfLost: ca 4 kenh ha ve 1 MW/s trong <= 25 ms; cung len 150 A: bus 862..876 V
+  DAT        chia diem dat khi ghep song song (logic)       kenh chu CV 450 V -> 49.9 A; kenh theo (CC, ISet = dong do cua chu, chep moi 20 ms) -> 50.0 A. LUU Y: hai pack rieng trong mo hinh, chua mo phong 2 kenh chung 1 pack
+== run_bus4 [STK]: 5 / 5 dat (2.9 s)

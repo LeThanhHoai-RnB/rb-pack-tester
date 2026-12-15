@@ -1,0 +1,44 @@
+===== capngan (tu ra 200 uF moi nua)
+
+== 7. Cap bus NGAN (0,3-1,2 uH), lech pha 180 do: dong gon sang tu AC/DC va gon nua bus ==
+Vpack  Iset   Lc[uH]  bien phap            | gon_I_cap_bus_rms  gon_Cu_pp  gon_Ipack_rms
+   333  150.0    0.3  khong                |    25.90       8.11     0.17
+   333  150.0    0.3  loc ap nua bus 1 ms  |    25.90       8.03     0.12
+   333  150.0    0.5  khong                |     9.79       7.56     0.09
+   333  150.0    0.5  loc ap nua bus 1 ms  |     9.92       7.64     0.11
+   333  150.0    0.7  khong                |     6.46       7.28     0.10
+   333  150.0    0.7  loc ap nua bus 1 ms  |     6.00       7.44     0.21
+   333  150.0    1.0  khong                |     4.05       7.47     0.08
+   333  150.0    1.0  loc ap nua bus 1 ms  |     3.85       7.41     0.08
+   333  150.0    1.2  khong                |     3.55       7.53     0.12
+   333  150.0    1.2  loc ap nua bus 1 ms  |     3.26       7.45     0.21
+   200  150.0    0.3  khong                |    47.49       8.25     0.19
+   200  150.0    0.3  loc ap nua bus 1 ms  |    46.94       8.22     0.19
+   200  150.0    0.5  khong                |    17.53       6.78     0.18
+   200  150.0    0.5  loc ap nua bus 1 ms  |    17.55       6.77     0.16
+   200  150.0    0.7  khong                |    10.79       6.41     0.14
+   200  150.0    0.7  loc ap nua bus 1 ms  |    10.81       6.52     0.16
+   200  150.0    1.0  khong                |     6.86       6.22     0.15
+   200  150.0    1.0  loc ap nua bus 1 ms  |     6.85       6.17     0.12
+   200  150.0    1.2  khong                |     5.60       6.15     0.15
+   200  150.0    1.2  loc ap nua bus 1 ms  |     5.66       6.31     0.15
+   600   83.3    0.3  khong                |    24.81       4.71     0.15
+   600   83.3    0.3  loc ap nua bus 1 ms  |    24.79       4.71     0.17
+   600   83.3    0.5  khong                |     9.37       4.07     0.24
+   600   83.3    0.5  loc ap nua bus 1 ms  |     9.24       4.02     0.16
+   600   83.3    0.7  khong                |     6.04       3.97     0.15
+   600   83.3    0.7  loc ap nua bus 1 ms  |     5.69       3.85     0.14
+   600   83.3    1.0  khong                |     4.04       3.95     0.23
+   600   83.3    1.0  loc ap nua bus 1 ms  |     3.62       3.79     0.20
+   600   83.3    1.2  khong                |     3.71       3.94     0.20
+   600   83.3    1.2  loc ap nua bus 1 ms  |     2.98       3.77     0.16
+   333 -150.0    0.3  khong                |    37.57       8.69     0.19
+   333 -150.0    0.3  loc ap nua bus 1 ms  |    37.82       8.85     0.14
+   333 -150.0    0.5  khong                |    14.49       7.87     0.11
+   333 -150.0    0.5  loc ap nua bus 1 ms  |    14.33       7.98     0.12
+   333 -150.0    0.7  khong                |    11.92       7.67     0.10
+   333 -150.0    0.7  loc ap nua bus 1 ms  |    10.01       7.64     0.14
+   333 -150.0    1.0  khong                |     5.69       7.33     0.19
+   333 -150.0    1.0  loc ap nua bus 1 ms  |     5.96       7.54     0.16
+   333 -150.0    1.2  khong                |     4.79       7.57     0.14
+   333 -150.0    1.2  loc ap nua bus 1 ms  |     5.02       7.43     0.13

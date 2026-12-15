@@ -34,7 +34,7 @@ for k, cx in enumerate(CX):
     b.rect(cx - 28.4, YC - 8, cx + 28.4, YC + 46, "F.SilkS", 0.2)
     for nm, sx in ((lm, -1), (vc, 1)):
         tx = cx + sx * 15.85
-        b.add("X%d-%d" % (5 if sx < 0 else 4, k + 1), dict(part="STUD", val="Coc M6 " + nm, cls="", grp="", idx=0, pins={"1": nm}), tx, 18, 0, fp=("COC_M6_HAN", [P("1", 0, 0, 14.0, 14.0, 6.5)], (15.0, 15.0)))
+        b.add("X%d-%d" % (5 if sx < 0 else 4, k + 1), dict(part="STUD", val="Coc M6 " + nm, cls="", grp="", idx=0, pins={"1": nm}), tx, 18, 0, fp=("WE_7461097_M6", [P("1", (i % 4 - 1.5) * 2.54, (i // 4 - 1.5) * 2.54, 2.2, 2.2, 1.6) for i in range(16)], (10.5, 10.5)))
         for L in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
             b.zones.append((nm, L, tx - 12.5, 8, tx + 12.5, YC + 4)); b.wire(nm, [(tx, 18), (tx, YC)], L, 10.0)
     rh = dict(part="RW", val="100R 5W", cls="", grp="", idx=0, pins={"1": "COIL_K1", "2": "COIL_K1H"})

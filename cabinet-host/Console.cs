@@ -61,7 +61,7 @@ public sealed class RbConsole
     public sealed class LiveReq { public int Channel { get; set; } = 1; public string Op { get; set; } = ""; public int Step { get; set; } = 2; public string Flow { get; set; } = ""; public bool WithPack { get; set; } public bool PauseAfter { get; set; } public string Model { get; set; } = ""; public string BarCode { get; set; } = ""; }
     /// <summary>Thông tin một bên (khách hàng / nhà cung cấp) — in ở đầu báo cáo. Người dùng tự điền, không có giá trị mặc định.</summary>
     public sealed class Party { public string Name { get; set; } = ""; public string Address { get; set; } = ""; public string Phone { get; set; } = ""; public string Email { get; set; } = ""; public string Website { get; set; } = ""; public string Contact { get; set; } = ""; }
-    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true;
+    public sealed class StationSettings { public Party Customer { get; set; } = new(); public Party Vendor { get; set; } = new(); public string Plant { get; set; } = ""; public string Line { get; set; } = ""; public string Station { get; set; } = ""; public bool RequireBarcode { get; set; } = true; public bool RequireApproval { get; set; } = true; public string DbcPath { get; set; } = ""; public string PackCodeSignal { get; set; } = "";
         // Chạy có pack (sạc/xả) từ nút Start: CHỈ model có tên trong PackRun mới được chạy; giá trị = tham số riêng của model cho chuỗi --rig-charge
         // (số cell, hồ sơ rest-bus, file giới hạn…). Quản trị sửa trực tiếp trong settings.json của trạm; giao diện không sửa được và không làm mất.
         public Dictionary<string, string> PackRun { get; set; } = new(StringComparer.OrdinalIgnoreCase); public string PackRunChannels { get; set; } = "1"; public int PackRunMaxSecs { get; set; } = 3600;
@@ -177,6 +177,8 @@ public sealed class RbConsole
         string id; try { id = _his.StartRun(new RunRecord { Model = pm.Name, Flow = "rig-charge", Channel = ch, BarCode = bc, Source = "live" }); } catch (Exception e) { return (false, "", "", "", "không tạo được lần chạy trong Lịch sử: " + e.Message); }
         var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--his-id", id, "--can-log",
             "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
+        if (!string.IsNullOrWhiteSpace(st.DbcPath)) { args.Add("--dbc"); args.Add(st.DbcPath.Trim()); }              // đổi file DBC (yc #10)
+        if (!string.IsNullOrWhiteSpace(st.PackCodeSignal)) { args.Add("--pack-code"); args.Add(st.PackCodeSignal.Trim()); }  // check mã pack BMS (yc #8)
         args.AddRange(SplitArgs(extra)); args.Add("--go");
         string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
         void Orphan(string why) { try { var rec = _his.GetRun(id); if (rec != null && string.Equals(rec.Result, "running", StringComparison.OrdinalIgnoreCase)) { rec.Reasons = why; _his.SaveRun(rec); _his.EndRun(id, "Fail", DateTime.Now.ToString("o")); } } catch { } }
@@ -475,7 +477,7 @@ public sealed class RbConsole
                 if (method == "GET") return Json(new { settings = LoadSettings(), version = Ver(), dataDir = _dir });
                 var s = JsonSerializer.Deserialize<StationSettings>(reqBody, J) ?? new();
                 static Party P(Party? p) { p ??= new(); return new Party { Name = Clip(p.Name, 120), Address = Clip(p.Address, 240), Phone = Clip(p.Phone, 60), Email = Clip(p.Email, 120), Website = Clip(p.Website, 120), Contact = Clip(p.Contact, 120) }; }
-                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval };
+                var clean = new StationSettings { Customer = P(s.Customer), Vendor = P(s.Vendor), Plant = Clip(s.Plant, 120), Line = Clip(s.Line, 120), Station = Clip(s.Station, 120), RequireBarcode = s.RequireBarcode, RequireApproval = s.RequireApproval, DbcPath = Clip(s.DbcPath, 300), PackCodeSignal = Clip(s.PackCodeSignal, 120) };
                 { var cur = LoadSettings(); clean.PackRun = cur.PackRun; clean.PackRunChannels = cur.PackRunChannels; clean.PackRunMaxSecs = cur.PackRunMaxSecs; clean.Wms = cur.Wms; clean.AutoProbe = cur.AutoProbe; }   // phần chạy có pack chỉ sửa trong file của trạm
                 lock (_lock) File.WriteAllText(SetPath, JsonSerializer.Serialize(clean, JW));
                 _audit.Record(who, "settings-save");

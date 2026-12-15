@@ -1,0 +1,66 @@
+Netlist rieng cua bo KHUNG - linh kien gan khung, dau day truc tiep (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++15V_H             [ra ngoai] U1.V+ U3.V+
++15V_P             PS1.+V U2.V+
++24V               [ra ngoai] K1.13 K3.13 K4.13 PS1.VIN
++24V_SAFE          [ra ngoai] K1.A1 K2.A1 K3.A1 K4.A1 K6.A1
+-15V_H             [ra ngoai] U1.V- U3.V-
+-15V_P             PS1.-V U2.V-
+AGND               [ra ngoai] PS1.COM
+BUSF               F1.2 FS10.1 K1.1 K2.1
+BUSN               F2.1 J1.2
+BUSP               F1.1 J1.1
+C1_L               [ra ngoai] Q2.9
+C1_U               [ra ngoai] Q1.9
+COIL_K1H           [ra ngoai] K1.A2
+COIL_K2            [ra ngoai] K2.A2
+COIL_K3            [ra ngoai] K3.A2
+COIL_K4            [ra ngoai] K4.A2
+COIL_K6            [ra ngoai] K6.A2
+DCN2               [ra ngoai] F2.2 F3.2 FS5.1 Q2.3
+DCP2               [ra ngoai] FS1.1 K1.2 Q1.4 R1.2 R2.1
+E1_L               [ra ngoai] Q2.8
+E1_U               [ra ngoai] Q1.8
+E2_L               [ra ngoai] Q2.2
+E2_U               [ra ngoai] Q1.2
+G1_L               [ra ngoai] Q2.7
+G1_U               [ra ngoai] Q1.7
+G2_L               [ra ngoai] Q2.1
+G2_U               [ra ngoai] Q1.1
+GND                [ra ngoai] PS1.GND
+IHALL_A            [ra ngoai] U1.M
+IHALL_B            [ra ngoai] U3.M
+IHALL_DC           [ra ngoai] U2.M
+K1_AUX             [ra ngoai] K1.14
+K3_AUX             [ra ngoai] K3.14
+K4_AUX             [ra ngoai] K4.14
+M                  [ra ngoai] FS2.1 FS3.1 FS4.1 Q1.3 Q2.4
+NTCM_LA            [ra ngoai] Q2.6
+NTCM_LB            [ra ngoai] Q2.5
+NTCM_UA            [ra ngoai] Q1.6
+NTCM_UB            [ra ngoai] Q1.5
+Net-(F3-Pad1)      F3.1 K6.2
+Net-(F4-Pad2)      F4.2 U2.P+
+Net-(F5-Pad2)      F5.2 K4.1
+Net-(K2-Pad2)      K2.2 R1.1
+Net-(K3-Pad1)      K3.1 U2.P-
+Net-(K6-Pad1)      K6.1 R2.2
+Net-(L1-Pad1)      L1.1 U1.P-
+Net-(L2-Pad1)      L2.1 U3.P-
+PE                 J1.3 J2.3
+PKN                FS9.1 J2.2 K4.2
+PKP                FS8.1 J2.1 K3.2
+SWA                Q1.10 Q1.11 U1.P+
+SWB                Q2.10 Q2.11 U3.P+
+S_BUSF             [ra ngoai] FS10.2
+S_DCN2             [ra ngoai] FS5.2
+S_DCP2             [ra ngoai] FS1.2
+S_M                [ra ngoai] FS2.2
+S_ML               [ra ngoai] FS3.2
+S_MO               [ra ngoai] FS4.2
+S_PKN              [ra ngoai] FS9.2
+S_PKP              [ra ngoai] FS8.2
+S_VO1              [ra ngoai] FS6.2
+S_VO2              [ra ngoai] FS7.2
+VO1                [ra ngoai] F4.1 FS6.1 L1.2
+VO2                [ra ngoai] F5.1 FS7.1 L2.2

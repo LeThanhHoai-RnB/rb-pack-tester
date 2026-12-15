@@ -1,0 +1,26 @@
+﻿Hang muc oc vit / tru (chi tiet),Co,So luong,Vi tri,Mo-men siet,Nguon so mo-men,Ghi chu
+Vit mo-dun NPC xuong tan nhiet,"M5 (lo tren mo-dun O5,5) hoac M4 - CHUA CHOT, ban ve GC-07 ghi M4",6,"3 mo-dun x 2 lo O5,5",Theo huong dan lap flow2 cua Vincotech,CHUA DOC,"Siet 2 buoc, cheo; co ren theo huong dan lap cua Vincotech"
+"Vit bo P1 vao tru mo-dun (lo O2,2)","Vit tu cat ren cho nhua, co theo Vincotech",12,3 mo-dun x 4 tru,Theo huong dan hang,CHUA DOC,
+Tru do bo P1,"M4 duc-cai dai 12 mm, thep ma",14,14 lo M4 tren P1,"2,5 N.m",Gia tri chung thep 8.8,Chieu dai = khoang cach bo - mat tan nhiet 12 mm; kiem lai tren ban ve lap
+Vit bo P1,M4 x 8 + dem,14,Len tru P1,"2,5 N.m",Gia tri chung,
+Tru nhua bo driver,M3 x 10 duc-cai (Wurth 971100365) + dem nhua 1 mm + oc nhua M3,12,3 bo driver x 4,"Siet tay 0,3 N.m",Uoc luong cho nhua,Da co trong BOM chinh
+Tru + vit bo P2,Tru M3 x 12 kim loai + 2 vit M3 x 6,6 tru / 12 vit,San sau,"1,0 N.m",Gia tri chung,
+Tru + vit bo S,Tru M3 x 12 nhua (vung cao ap) + 2 vit M3 x 6 nhua,4 / 8,San sau,"0,3 N.m",Uoc luong cho nhua,Tru nhua de giu duong ro
+Tru + vit bo C,Tru M3 x 10 kim loai + 2 vit M3 x 6,4 / 8,San dieu khien,"1,0 N.m",Gia tri chung,
+Tru + vit bo R,Tru M3 x 8 nhua + 2 vit M3 x 6,6 / 12,"Vach trai, qua tam cach dien GC-09","0,3 N.m",Uoc luong cho nhua,
+Vit quat 120,M4 x 12 + dai oc tan / dai oc khoa,12,3 quat x 4,"1,5 N.m",Uoc luong (vo quat nhua),
+Vit quat 80,M4 x 12 + dai oc,8,2 quat x 4,"1,5 N.m",Uoc luong,
+Vit quat 60,M4 x 12 + dai oc,4,1 quat,"1,5 N.m",Uoc luong,"Kiem lo quat 60 (4,3 mm)"
+Vit bat contactor ECK100B,M4 x 10,8,4 contactor x 2 tai,"1,8 - 2,5 N.m",Datasheet TE ECK100B 11/24,
+Bu-long coc chinh ECK100B,M5 x 10 + dem venh,8,4 contactor x 2 coc,"3,5 - 4,4 N.m",Datasheet TE ECK100B 11/24,"Khong vuot 4,4 N.m"
+Bu-long coc REDCUBE M6,M6 x 12 + dem venh,12,"P1: X1 (3), X2 (3); bo R (6)",Theo datasheet Wurth 7461097,CHUA DOC (trang hang chan tai),
+Bu-long coc REDCUBE M5 / M4,M5 x 10; M4 x 8,1 / 1,P1 (OUT_P); P2 (PE),Theo datasheet Wurth,CHUA DOC,
+Bu-long cau chi AC Mersen co 30,"Theo ren dau cau chi (datasheet Mersen, chua doc co ren)",6,3 cau chi x 2 dau,Theo datasheet Mersen,CHUA DOC,
+Bu-long cau chi DC NH1XL,Theo luoi cau chi (lo chua doc),4,2 cau chi x 2 dau,Theo datasheet Mersen,CHUA DOC,
+Vit cam bien Hall LA 205-S,M4 x 16,8,4 cam bien x 2,Theo datasheet LEM,CHUA DOC so mo-men,
+Vit dien tro vo nhom,M4 x 10 (HS50) / M5 x 12 (HS300),~24 / 8,"Noc kenh, gia dien tro","2,5 / 5 N.m",Gia tri chung,Co keo tan nhiet
+Bu-long thanh cai,"M6 x 16 / M8 x 20 + dem + dem venh, thep 8.8",~20,Thanh cai GC-06,8 / 20 N.m,Gia tri chung thep 8.8 - ky su chot,Danh dau son sau khi siet
+Coc noi dat PE,M8 dong thau + 2 dai oc + dem rang,1,Mat sau,20 N.m,Gia tri chung,
+"Vit nap vo, san, vach","M4 x 8 dau du, dai oc tan M4",~60,Vo,"2,5 N.m",Gia tri chung,
+Vit tai rack,M5 x 12 + dai oc long rack M6 (theo tu),8 + 8,Tai rack GC-10,5 N.m,Gia tri chung,
+LUU Y,,,,,,"So luong co dau ~ la uoc luong theo mo hinh 3D, phai dem lai tren ban ve lap; mo-men ghi 'gia tri chung' chua co nguon datasheet"

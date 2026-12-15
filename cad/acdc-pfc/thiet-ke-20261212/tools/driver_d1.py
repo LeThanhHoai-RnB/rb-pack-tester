@@ -12,4 +12,5 @@ PINS = {1: [(-30.5, 6.37), (-33.04, 6.37)], 2: [(-30.5, 3.83), (-33.04, 3.83)],
 PAD, DRILL = 1.7, 1.0
 # tru do nhua M3 cao 11 mm: (u, v, ban kinh cam dong tren P1). 2 tru o dai ha ap (cam dong r = 5 de du duong ro doc tru), 1 tru trong dao 4
 HOLES = [(-48.0, -32.5, 5.0), (54.5, -6.0, 3.5), (-50.0, 56.0, 5.0), (54.0, 56.0, 5.0)]
+# Da thu them 2 lo thong 7 mm thang truc thap vit mo-dun (u = +-46,5) de siet lai vit ma khong rut bo: KHONG di day duoc (chan mat duong +15 V cua dao 1 va dao 4) -> bo; siet lai vit thi rut bo driver.
 OX = [13.0, 40.0, 67.0, 94.0]; IW = 20.5      # 4 dao cao ap tren bo driver (mep trai, be rong); khe giua dao 6.5 mm

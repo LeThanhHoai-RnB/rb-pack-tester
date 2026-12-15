@@ -48,11 +48,17 @@ def footprint(c):
         n = int(part[4:]); names = [str(i + 1) for i in range(n)]
         if "2x" in cls:
             nc = n // 2; sh = 1.25 if nc % 2 == 0 else 0
-            return "HDR_2x%d_P2.5" % nc, [P(names[i], (i // 2 - (nc - 1) / 2.0) * 2.5 + sh, (i % 2) * 2.5 - 1.5, 1.6, 1.6, 0.9) for i in range(n)], (nc * 2.5 + 3, 7.5)
+            # Wurth WR-BHD 612 0xx 228 21 (can gat dai): 2 hang buoc 2,54, lo 1,02; dai tong 16 cuc = 39,82 -> nc * 2,54 + 19,5. Be rong 10,8 la so lon nhat tren ban ve (chua gan duoc chieu)
+            return "WR_BHD_2x%d_P2.54" % nc, [P(names[i], (i // 2 - (nc - 1) / 2.0) * 2.54, (i % 2) * 2.54 - 1.27, 1.7, 1.7, 1.0) for i in range(n)], (nc * 2.54 + 19.5, 10.8)
         m = re.search(r'buoc >= ([\d.]+)', cls)
-        if m: p = 15.0 if float(m.group(1)) > 7 else 9.0; d, dr = 2.5, 1.3; kind = "HV"
-        elif "400 VAC" in cls: p, d, dr, kind = 10.0, 3.0, 1.6, "DAUDAY"
-        elif "M4" in cls: p, d, dr, kind = 10.0, 7.0, 4.3, "COC_M4"
+        if m:      # Phoenix MKDS 5 HV/x-9,52 (1000 V o III/2): buoc 9,52, chan 0,9 vuong, lo 1,3, than sau 16. 2 cuc "buoc >= 12.5": vo 3 cuc, bo trong cuc giua -> 19,04
+            wide = float(m.group(1)) > 7 and n == 2; k_ = 2 if wide else 1
+            return "MKDS5HV_%dP%s" % (3 if wide else n, "_BO_GIUA" if wide else ""), [P(names[i], (i - (n - 1) / 2.0) * 9.52 * k_, 0, 2.6, 2.6, 1.3) for i in range(n)], ((3 if wide else n) * 9.52, 16.0)
+        elif "400 VAC" in cls: return "MKDS5HV_%dP" % n, [P(names[i], (i - (n - 1) / 2.0) * 9.52, 0, 2.6, 2.6, 1.3) for i in range(n)], (n * 9.52, 16.0)   # Phoenix MKDS 5 HV/3-9,52 (GMKDS 7,62 chi con khe 5 mm giua pad, thieu so voi luat 6,3 mm cua bo)
+        elif "M4" in cls: return "WE_7461096_M4", [P(names[0], (i % 3 - 1) * 2.54, (i // 3 - 1) * 2.54, 2.1, 2.1, 1.5) for i in range(9)], (7.0, 7.0)   # Wurth 7461096: than 7 x 7, khung chan 5,08 x 5,08 buoc 2,54; 3 x 3 chan la SUY RA
+        elif "1.27 mm 6" in cls: return "FTSH_2x3_P1.27_SMD", [P(names[i], (i // 2 - 1) * 1.27, 1.95 if i % 2 == 0 else -1.95, 0.74, 2.4) for i in range(6)], (5.8, 6.4)   # Samtec FTSH-103-01-L-DV: land THEO TRI NHO, chua doi chieu
+        elif ("co khoa" in cls or cls.startswith("Jack")) and "5.08" not in cls:   # Wurth WR-MPC3 662 0xx 111 22: buoc 3,0, lo 1,02, dai 3(n-1)+6,65; be rong 6 va chot dinh vi CHUA doi chieu
+            return "WR_MPC3_1x%d_P3" % n, [P(names[i], (i - (n - 1) / 2.0) * 3.0, 0, 1.8, 1.8, 1.0) for i in range(n)], (3.0 * (n - 1) + 6.65, 6.0)
         else: p, d, dr, kind = 2.5, 1.6, 0.9, "HDR"
         sh = 1.25 if (p == 2.5 and n % 2 == 0) else 0
         return "%s_1x%d_P%s" % (kind, n, f(p)), [P(names[i], (i - (n - 1) / 2.0) * p + sh, 0, d, d, dr) for i in range(n)], ((n - 1) * p + d + 3, d + 4)
@@ -68,25 +74,47 @@ def footprint(c):
         return "RC_0805", two(pins, 1.0, 0.9, 1.2), (3.2, 1.6)
     if part == "MOV_V":
         return ("GDT_P10" if cls.startswith("Ong phong") else "MOV_D20_P10"), two(pins, 5.0, 2.4, 2.4, 1.3), (22, 8)   # TDK S20K510: buoc chan 10, chan 1.0, rong 21.5, day 7.1 (khop). GDT: chua doi chieu
-    if part == "CP_V": return "CAP_RADIAL_D10_P5", [P(sorted(pins)[0], 0, -2.5, 1.8, 1.8, 0.9), P(sorted(pins)[1], 0, 2.5, 1.8, 1.8, 0.9)], (10.5, 10.5)
+    if part == "CP_V": return "CAP_RADIAL_D12.5_P5", [P(sorted(pins)[0], 0, -2.5, 1.8, 1.8, 0.9), P(sorted(pins)[1], 0, 2.5, 1.8, 1.8, 0.9)], (13.0, 13.0)   # Panasonic EEU-FR 470 uF 50 V: D12,5 x 20, buoc 5 (so tra web)
     if part in ("D_H", "D_V", "DU_V"):
-        if "noi tiep" in cls: return "D_2x_NOI_TIEP_P9", two(pins, 4.5, 1.5, 2.0), (11, 2.8)
+        if "noi tiep" in cls:   # 2 than SMA noi tiep (Vishay BYG23T, Mounting Pad Layout: pad 1,88 x >= 1,88, khe 1,52, tong 5,28); pad giua khong net noi 2 diode
+            a, b2 = sorted(pins); return "D_2xSMA_NOI_TIEP", [P(a, -5.1, 0, 1.88, 2.0), P("M", 0, 0, 5.28, 2.0), P(b2, 5.1, 0, 1.88, 2.0)], (12.6, 3.0)
         if "1.5 kW" in cls or "5 A" in cls: return "D_SMC", two(pins, 3.5, 2.0, 3.0), (9.5, 6.4)
-        return "D_SMA", two(pins, 2.0, 1.4, 1.6), (5.8, 3.0)
+        return "D_SMA", two(pins, 1.70, 1.88, 2.0), (5.8, 3.0)   # theo Mounting Pad Layout SMA cua Vishay (datasheet BYG23T)
     if part == "FUSE_H" and "10x38" in cls:   # 2 kep Schurter CSO 0751.050x (1500 V, 32 A): moi kep 2 chan lo 2.35 cach 15, lo giua 3.4; hai kep cach tam 30. Lo giua noi cung net voi kep
         a, b2 = sorted(pins); return "FUSE_10x38_2xCSO", [P(a, -22.5, 0, 4.0, 4.0, 2.35), P(a, -15.0, 0, 4.6, 4.6, 3.4), P(a, -7.5, 0, 4.0, 4.0, 2.35), P(b2, 7.5, 0, 4.0, 4.0, 2.35), P(b2, 15.0, 0, 4.6, 4.6, 3.4), P(b2, 22.5, 0, 4.0, 4.0, 2.35)], (52, 14)
-    if part == "FUSE_H": return "FUSE_5x20_HOLDER_P22", two(pins, 11.0, 2.4, 2.4, 1.3), (25, 8)
-    if part == "XTAL_H": return "XTAL_SMD_P4", two(pins, 2.0, 1.4, 2.0), (6, 3.6)
-    if part == "NMOS":
-        a, b, c3 = sorted(pins); return "SOT23_GIUCHO", [P("G" if "G" in pins else a, -1.0, 1.0, 0.6, 0.9), P("S" if "S" in pins else b, 1.0, 1.0, 0.6, 0.9), P("D" if "D" in pins else c3, 0, -1.0, 0.6, 0.9)], (3.4, 3.6)
-    if part == "VREF": return "SOT23_GIUCHO", [P("VIN", -1.0, 1.0, 0.6, 0.9), P("GND", 1.0, 1.0, 0.6, 0.9), P("VOUT", 0, -1.0, 0.6, 0.9)], (3.4, 3.6)
-    if part == "OPA": return "SOT23-5_GIUCHO", dual(["IN+", "V-", "IN-"], ["OUT", "", "V+"], 1.5, w=0.9, h=0.5), (4.4, 3.4)
-    if part == "BUFST": return "SOT23-5_GIUCHO", dual(["A", "GND"], ["VCC", "Y"], 1.5, w=0.9, h=0.5), (4.4, 3.0)
-    if part == "CMP2": return "SO8_GIUCHO_P1", dual(["1OUT", "1IN-", "1IN+", "V-"], ["V+", "2OUT", "2IN-", "2IN+"], 2.5), (7.4, 5.0)
-    if part == "LATCH": return "SO6_GIUCHO_P1", dual(["S#", "R#", "GND"], ["VCC", "Q", "Q#"], 2.5), (7.4, 4.0)
-    if part == "AND8": return "SO12_GIUCHO_P1", dual(["A", "B", "C", "D", "E", "GND"], ["VCC", "F", "G", "H", "", "Y"], 2.5), (7.4, 7.0)
-    if part == "AND4": return "SO14_GIUCHO_P1", dual(["1A", "1B", "1Y", "2A", "2B", "2Y", "GND"], ["VCC", "4B", "4A", "4Y", "3B", "3A", "3Y"], 2.5), (7.4, 8.0)
-    if part == "OPTO": return "OPTO_4_GIUCHO", dual(["A", "K"], ["C", "E"], 4.0, pl=2.0), (10.4, 5.0)
+    if part == "FUSE_H": return "FUSE_5x20_OGN_P22.5", two(pins, 11.25, 2.4, 2.4, 1.3), (25, 9)   # Schurter OGN: buoc 22,5 (so tra web, datasheet chua tai duoc)
+    if part == "XTAL_H":      # Abracon ABM3B 5,0 x 3,2, 4 pad: 1 va 3 la thach anh, 2 va 4 noi dat. Kich thuoc pad THEO TRI NHO
+        a, b2 = sorted(pins); return "XTAL_5032_4PAD", [P(a, -1.85, 1.15, 1.5, 1.3), P("@GND", 1.85, 1.15, 1.5, 1.3), P(b2, 1.85, -1.15, 1.5, 1.3), P("@GND", -1.85, -1.15, 1.5, 1.3)], (5.4, 3.8)
+    if part == "NMOS" and "SOT-223" in cls:   # Nexperia BUK98180-100A SOT-223: 1 G, 2 D, 3 S, canh tan nhiet = D. Land theo chuan SOT-223 (datasheet hang chua tai duoc)
+        return "SOT223", [P("G", -2.3, 3.15, 1.2, 2.2), P("D", 0, 3.15, 1.2, 2.2), P("S", 2.3, 3.15, 1.2, 2.2), P("D", 0, -3.15, 3.3, 2.2)], (6.9, 8.6)
+    if part == "NMOS":        # Toshiba SSM3K341R SOT-23F: 1 G, 2 S, 3 D. Land theo chuan SOT-23 (datasheet hang chua tai duoc)
+        return "SOT23", [P("G", -0.95, 1.1, 0.8, 0.9), P("S", 0.95, 1.1, 0.8, 0.9), P("D", 0, -1.1, 0.8, 0.9)], (3.4, 3.6)
+    SOT5 = dict(row=1.3, pl=0.95, w=1.1, h=0.6)       # SOT-23-5/6 (TI DBV/DDC): buoc 0,95, hai hang cach 2,6
+    if part == "VREF" and cls.startswith("LDO 3.3 V"):   # TI TPS70933DBV: 1 IN, 2 GND, 3 EN (noi IN), 4 NC, 5 OUT
+        return "SOT23-5_TPS709", dual(["VIN", "GND", "VIN"], ["VOUT", "", "NC"], **SOT5), (3.4, 3.2)
+    if part == "VREF":        # TI REF3425IDBV (SOT-23-6): 1 GND_F, 2 GND_S, 3 EN (noi IN), 4 IN, 5 OUT_S, 6 OUT_F
+        return "SOT23-6_REF34", dual(["GND", "GND", "VIN"], ["VOUT", "VOUT", "VIN"], **SOT5), (3.4, 3.2)
+    if part == "VREFD":       # TI REF2033 DDC (SOT-23-5): 1 VBIAS 1,65 V, 2 GND, 3 EN (noi VIN), 4 VIN, 5 VREF 3,3 V
+        return "SOT23-5_REF2033", dual(["VOUT", "GND", "VIN"], ["VREF", "", "VIN"], **SOT5), (3.4, 3.2)
+    if part == "OPA":         # TI OPA320 DBV: 1 OUT, 2 V-, 3 +IN, 4 -IN, 5 V+
+        return "SOT23-5_OPA320", dual(["OUT", "V-", "IN+"], ["V+", "", "IN-"], **SOT5), (3.4, 3.2)
+    if part == "BUFST":       # TI SN74LVC1G17 DBV: 1 NC, 2 A, 3 GND, 4 Y, 5 VCC
+        return "SOT23-5_LVC1G17", dual(["NC", "A", "GND"], ["VCC", "", "Y"], **SOT5), (3.4, 3.2)
+    if part == "CMP2":        # Microchip MCP6567 SOIC-8: 1 OUTA, 2 -INA, 3 +INA, 4 VSS, 5 +INB, 6 -INB, 7 OUTB, 8 VDD
+        return "SOIC8_MCP6567", dual(["1OUT", "1IN-", "1IN+", "V-"], ["V+", "2OUT", "2IN-", "2IN+"], 2.7, pl=1.27, w=1.55, h=0.6), (7.4, 5.2)
+    VS8 = dict(row=1.55, pl=0.5, w=0.9, h=0.3)        # VSSOP-8 (TI DCU): buoc 0,5
+    if part == "LATCH":       # TI SN74LVC1G74 DCU: 1 CLK, 2 D (ca hai noi GND), 3 Q#, 4 GND, 5 Q, 6 CLR#, 7 PRE#, 8 VCC
+        return "VSSOP8_LVC1G74", dual(["@GND", "@GND", "Q#", "GND"], ["VCC", "S#", "R#", "Q"], **VS8), (4.2, 2.4)
+    if part == "AND2X2":      # TI SN74LVC2G08 DCU: 1 1A, 2 1B, 3 2Y, 4 GND, 5 2A, 6 2B, 7 1Y, 8 VCC
+        return "VSSOP8_LVC2G08", dual(["1A", "1B", "2Y", "GND"], ["VCC", "1Y", "2B", "2A"], **VS8), (4.2, 2.4)
+    TS = dict(row=2.85, pl=0.65, w=1.5, h=0.4)        # TSSOP (TI PW): buoc 0,65, hai hang cach 5,7
+    if part == "AND4":        # TI SN74LVC08A PW
+        return "TSSOP14_LVC08A", dual(["1A", "1B", "1Y", "2A", "2B", "2Y", "GND"], ["VCC", "4B", "4A", "4Y", "3B", "3A", "3Y"], **TS), (7.6, 5.2)
+    if part == "AND4X2":      # TI SN74LV21A PW: 1 1A, 2 1B, 3 NC, 4 1C, 5 1D, 6 1Y, 7 GND, 8 2Y, 9 2A, 10 2B, 11 NC, 12 2C, 13 2D, 14 VCC
+        return "TSSOP14_LV21A", dual(["1A", "1B", "NC", "1C", "1D", "1Y", "GND"], ["VCC", "2D", "2C", "NC", "2B", "2A", "2Y"], **TS), (7.6, 5.2)
+    if part == "BUF8":        # TI SN74AHCT541 PW: 1 OE1#, 2-9 A1-A8, 10 GND, 11-18 Y8-Y1, 19 OE2#, 20 VCC
+        return "TSSOP20_AHCT541", dual(["@GND"] + ["A%d" % k for k in range(1, 9)] + ["GND"], ["VCC", "@GND"] + ["Y%d" % k for k in range(1, 9)], **TS), (7.6, 6.8)
+    if part == "OPTO": return "OPTO_SMD4_P2.54", dual(["A", "K"], ["C", "E"], 4.6, pl=2.54, w=1.8, h=1.3), (11.2, 5.0)   # Lite-On LTV-817S (SMD-4): buoc 2,54; khoang cach hang CHUA doi chieu (datasheet chua tai duoc)
     if part == "ISOCAN":      # TI ISO1042 DW-16 (SLLSF09F): pad 2.0x0.6, buoc 1.27, tam hang 9.3
         return "SOIC16W_ISO1042", dual(["VCC1", "GND1", "TXD", "NC", "RXD", "NC", "NC", "GND1"], ["VCC2", "GND2", "NC", "CANH", "CANL", "VCC2", "GND2", "GND2"], 4.65, pl=1.27, w=2.0, h=0.6), (11.4, 10.3)
     if part == "ISOCAN_CU": return "SO8W_CACH_LY_GIUCHO", dual(["VCC1", "TXD", "RXD", "GND1"], ["VCC2", "CANH", "CANL", "GND2"], 5.0), (12.4, 5.0)
@@ -108,12 +136,13 @@ def footprint(c):
     if part == "DCDC" and cls.startswith("Module/IC buck"):   # RECOM RPMB-3.0 (REV 1/2020): LGA 25 pad 1.06, luoi 5x5 buoc 2.29; hang A-E, cot 1-5
         fn = {"A1": "VIN", "A2": "VIN", "A5": "VOUT", "B5": "VOUT", "C5": "VOUT", "C1": "NC", "D1": "NC", "E1": "NC", "E2": "NC", "E5": "NC"}   # C5 = Sense noi Vout; C1 CTRL de ho = bat; E5 Trim de ho
         return "RPMB_LGA25", [P(fn.get("ABCDE"[r] + str(c + 1), "GND"), (c - 2) * 2.29, (r - 2) * 2.29, 1.06, 1.06) for r in range(5) for c in range(5)], (12.19, 12.19)
-    if part == "DCDC": return "DCDC_SIP3_GIUCHO", [P("VIN", -2.5, 0, 1.6, 1.6, 0.9), P("GND", 0, 0, 1.6, 1.6, 0.9), P("VOUT", 2.5, 0, 1.6, 1.6, 0.9)], (12, 8)
+    if part == "DCDC":        # ST LD39100PU33R DFN6 3x3: 1 EN (noi VIN), 2 GND, 3 PG (ho), 4 VOUT, 5 NC, 6 VIN, de tan nhiet 1,6 x 2,4 noi GND; buoc 0,95
+        return "DFN6_3x3_LD39100", dual(["VIN", "GND", "NC"], ["VIN", "NC", "VOUT"], 1.4, pl=0.95, w=0.85, h=0.4) + [P("GND", 0, 0, 1.5, 2.4)], (3.4, 3.4)   # de 1,5 (hang ghi 1,6) de giu khe 0,2 mm voi pad chan
     if part == "DCDC2":       # Traco THD 10-2423N (Rev 10/2026): DIP-24 31.8x20.3, buoc 2.54, hang cach 15.22. Lo khoan 1.1 mm la GIA DINH
         fn = {1: "NC", 2: "GND", 3: "GND", 9: "COM", 11: "-VO", 14: "+VO", 16: "COM", 22: "VIN", 23: "VIN"}
         return "THD10_DIP24", [P(nm, ((n - 1) if n <= 12 else (24 - n)) * 2.54 - 13.97, 7.61 if n <= 12 else -7.61, 2.0, 2.0, 1.1) for n, nm in fn.items()], (31.8, 20.3)
     if part == "DCDC2_CU": return "DCDC_SIP5_GIUCHO", [P("VIN", -7.5, 0, 1.6, 1.6, 0.9), P("GND", -5, 0, 1.6, 1.6, 0.9), P("+VO", 2.5, 0, 1.6, 1.6, 0.9), P("COM", 5, 0, 1.6, 1.6, 0.9), P("-VO", 7.5, 0, 1.6, 1.6, 0.9)], (22, 10)
-    if part == "DIP4": return "DIP_SW4_GIUCHO", dual(["1", "2", "3", "4"], ["8", "7", "6", "5"], 4.0, pl=2.0, w=1.5, h=1.5, th=0.8), (10, 10)
+    if part == "DIP4": return "DIP8_THT_SW4", dual(["1", "2", "3", "4"], ["8", "7", "6", "5"], 3.81, pl=2.54, w=1.6, h=1.6, th=0.8), (10, 11.5)   # cong tac DIP 4 xuyen lo, chan chuan DIP-8 (hang cach 7,62, buoc 2,54)
     if part == "REL3":   # ro-le 3 cuc: tiep diem 1-2, 3-4, 5-6 (2 hang, ra day len tren / xuong duoi); cuon A1, A2 o canh ben, cach tiep diem >= 14 mm
         return "RELAY_3P_GIUCHO", [P(str(2 * k + 1), (k - 1) * 10.0 + 8, -7.5, 3.0, 3.0, 1.6) for k in range(3)] + [P(str(2 * k + 2), (k - 1) * 10.0 + 8, 7.5, 3.0, 3.0, 1.6) for k in range(3)] + \
                [P("A1", -22, -5, 2.0, 2.0, 1.0), P("A2", -22, 5, 2.0, 2.0, 1.0)], (54, 30)
@@ -165,7 +194,7 @@ class Board:
             o.append('(fp_rect (start %s %s) (end %s %s) (stroke (width %s) (type solid)) (fill none) (layer "%s"))' % (f(-bw / 2 - e), f(-bh / 2 - e), f(bw / 2 + e), f(bh / 2 + e), wd, L))
         for p in pads:
             dx, dy = R(p["x"], p["y"]); w, h = (p["h"], p["w"]) if rot in (90, 270) else (p["w"], p["h"])
-            net = c["pins"].get(p["n"]); ns = ' (net %d "%s")' % (s.nid(net), net) if net else ""
+            net = p["n"][1:] if p["n"].startswith("@") else c["pins"].get(p["n"]); ns = ' (net %d "%s")' % (s.nid(net), net) if net else ""
             if p.get("slot"):      # lo ranh ma (chan det cua ro-le cong suat): slot = (dai theo x, rong theo y) truoc khi quay
                 sw, sh_ = (p["slot"][1], p["slot"][0]) if rot in (90, 270) else p["slot"]
                 o.append('(pad "%s" thru_hole oval (at %s %s) (size %s %s) (drill oval %s %s) (layers "*.Cu" "*.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), f(sw), f(sh_), ns))
@@ -173,8 +202,9 @@ class Board:
             else: o.append('(pad "%s" smd rect (at %s %s) (size %s %s) (layers "F.Cu" "F.Paste" "F.Mask")%s)' % (p["n"], f(dx), f(dy), f(w), f(h), ns))
             ax, ay = x + dx, y + dy
             gx, gy = round(ax / G) * G, round(ay / G) * G      # chan lech luoi: file KiCad giu vi tri that, bo di day dung diem luoi gan nhat (phai nam trong pad)
-            assert abs(gx - ax) <= w / 2 - 0.02 and abs(gy - ay) <= h / 2 - 0.02, ("diem luoi gan nhat nam ngoai pad", ref, p["n"], ax, ay, w, h)
-            ax, ay = gx, gy
+            ok_ = abs(gx - ax) <= w / 2 - 0.02 and abs(gy - ay) <= h / 2 - 0.02
+            assert ok_ or getattr(s, "loose", False), ("diem luoi gan nhat nam ngoai pad", ref, p["n"], ax, ay, w, h)
+            if ok_: ax, ay = gx, gy
             s.pads.append(dict(ref=ref, pin=p["n"], net=net, x=ax, y=ay, w=w, h=h, th=p["th"]))
         missing = set(c["pins"]) - {p["n"] for p in pads}
         assert not missing, ("footprint thieu chan", ref, c["part"], missing)
@@ -491,6 +521,39 @@ class Board:
             j = json.load(open(pro, encoding="utf-8")); j["board"]["design_settings"]["rules"]["min_track_width"] = w; json.dump(j, open(pro, "w", encoding="utf-8"), indent=1)
             s.drc(out)
         return done
+    def widen(s, out, nets, w, loops=10):
+        """Noi rong day cua cac net da cho len w; doan nao lam DRC bao loi thi tra ve be rong cu. Tra ve (so doan da noi rong, tong so doan cua cac net do)."""
+        import pcbnew
+        pcb = "%s/%s.kicad_pcb" % (out, s.name)
+        key = lambda tr: (tr.GetNetname(), tr.GetLayerName(), tr.GetStart().x, tr.GetStart().y, tr.GetEnd().x, tr.GetEnd().y)
+        segs = lambda bd: [tr for tr in bd.GetTracks() if tr.GetClass() == "PCB_TRACK"]
+        bd = pcbnew.LoadBoard(pcb); old = {}
+        for tr in segs(bd):
+            if tr.GetNetname() in nets and pcbnew.ToMM(tr.GetWidth()) < w - 1e-6: old[key(tr)] = tr.GetWidth(); tr.SetWidth(pcbnew.FromMM(w))
+        pcbnew.SaveBoard(pcb, bd); back = set()
+        def dist(tr, x, y):
+            ax, ay, bx, by = (pcbnew.ToMM(v) for v in (tr.GetStart().x, tr.GetStart().y, tr.GetEnd().x, tr.GetEnd().y))
+            dx, dy = bx - ax, by - ay; L = dx * dx + dy * dy
+            t = 0 if L == 0 else max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / L))
+            return ((ax + t * dx - x) ** 2 + (ay + t * dy - y) ** 2) ** 0.5
+        for it in range(loops):
+            nv, nu, kinds = s.drc(out)
+            if os.environ.get("WIDEN_DEBUG"): print("   widen:", nv, nu, kinds, len(old) - len(back))
+            if not nv and not nu: break
+            t = open("%s/%s-drc.rpt" % (out, s.name), encoding="utf-8").read()
+            pts = [(float(x), float(y)) for x, y in re.findall(r'@\(([\d.]+) mm, ([\d.]+) mm\)', t)]
+            bd = pcbnew.LoadBoard(pcb); n = 0
+            for tr in segs(bd):
+                k = key(tr)
+                if k in old and k not in back and (it == loops - 1 or any(dist(tr, x, y) < w / 2 + 0.6 for x, y in pts)):
+                    tr.SetWidth(old[k]); back.add(k); n += 1
+            if not n:
+                for tr in segs(bd):
+                    k = key(tr)
+                    if k in old and k not in back: tr.SetWidth(old[k]); back.add(k)
+            pcbnew.SaveBoard(pcb, bd)
+        s.drc(out)
+        return len(old) - len(back), len(old)
     def finish(s, out, nrule):
         nv, nu, kinds = s.drc(out)
         print("%s: %s x %s mm, %d footprint, %d net, %d doan day, %d via, %d luat cach dien | di day hong %d | DRC %d vi pham, %d chan chua noi %s" % (

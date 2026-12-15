@@ -1,0 +1,35 @@
+Netlist rieng cua bo GD-L - driver cong mo-dun duoi (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++24V_DRV           [ra ngoai] C25.1 C30.1 PS4.VIN PS5.VIN X4.1 X4.13
++3V3               [ra ngoai] C24.1 C29.1 U6.VCC1 U7.VCC1 X4.3
+C1_L               [ra ngoai] D5.2 X3.9
+DRV_FLT_B#         [ra ngoai] U6.FLT# U7.FLT# X4.9
+DRV_RDY            [ra ngoai] U6.RDY U7.RDY X4.10
+DRV_RST#           [ra ngoai] U6.RST# U7.RST# X4.11
+E1_L               [ra ngoai] C21.2 C22.2 C23.1 D6.2 D7.2 PS4.COM R18.2 U6.GND2 X3.8
+E2_L               [ra ngoai] C26.2 C27.2 C28.1 D8.2 PS5.COM R22.2 U7.GND2 X3.2
+G1_L               [ra ngoai] D6.1 R16.2 R17.2 R18.1 U6.CLAMP X3.7
+G2_L               [ra ngoai] D8.1 R20.2 R21.2 R22.1 U7.CLAMP X3.1
+GND                [ra ngoai] C24.2 C25.2 C29.2 C30.2 PS4.GND PS5.GND U6.GND1 U6.IN- U7.GND1 U7.IN- X4.12 X4.14 X4.2 X4.4
+NTCM_LA            [ra ngoai] X3.6
+NTCM_LB            [ra ngoai] X3.5
+Net-(C21-Pad1)     C21.1 R15.1 U6.DESAT
+Net-(C26-Pad1)     C26.1 R19.1 U7.DESAT
+Net-(D5-Pad1)      D5.1 R15.2
+Net-(D7-Pad1)      D7.1 R19.2
+Net-(R16-Pad1)     R16.1 U6.OUTH
+Net-(R17-Pad1)     R17.1 U6.OUTL
+Net-(R20-Pad1)     R20.1 U7.OUTH
+Net-(R21-Pad1)     R21.1 U7.OUTL
+PWM_1B             [ra ngoai] U6.IN+ X4.5
+PWM_3B             [ra ngoai] U7.IN+ X4.7
+VDD_1L             C22.1 PS4.+15 U6.VCC2
+VDD_2L             C27.1 PS5.+15 U7.VCC2
+VEE_1L             C23.2 PS4.-5 U6.VEE2
+VEE_2L             C28.2 PS5.-5 U7.VEE2
+unconnected-(PS4-Pad-10) PS4.-10
+unconnected-(PS4-PadDIS) PS4.DIS
+unconnected-(PS5-Pad-10) PS5.-10
+unconnected-(PS5-PadDIS) PS5.DIS
+unconnected-(X4-Pad6) X4.6
+unconnected-(X4-Pad8) X4.8

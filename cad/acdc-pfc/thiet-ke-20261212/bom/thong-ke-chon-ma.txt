@@ -1,29 +1,76 @@
-BOM tong: 277 dong
-  CHUA CHON                    197
+BOM tong: 281 dong
+  CHON 13/12 - datasheet da tai (DS12288) 1
+  CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet 89
+  CHUA CHON DUOC - cho thong tin tu rack cua tram 2
+  CHUA CHON DUOC - ngoai pham vi mo-dun, chua thiet ke 2
   CHUA DOI CHIEU               2
+  CHUA DOI CHIEU - can ky su chot 1
   DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 3
+  DA DUYET 13/12 (ho so 24) - da doi chieu datasheet 11
+  DA DUYET 13/12 (ho so 24) - da doi chieu datasheet (trang 33) 1
+  DA DUYET 13/12 (ho so 24) - datasheet da tai 13
+  DA DUYET 13/12 (ho so 24) - doi chieu mot phan 2
+  DA DUYET 13/12 (ho so 24) - doi kieu chan S -> A theo datasheet goc, da doi chieu datasheet 1
+  DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet 27
+  DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc 18
+  DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc - CHO HANG XAC NHAN NANG LUONG XUNG 1
+  DA DUYET 13/12 (ho so 24), doi PR03 -> PR02 o buoc 2 - datasheet da tai 1
+  DA DUYET 13/12 (ho so 25 muc 2-C) - so lieu tra web - CHO HANG XAC NHAN NANG LUONG XUNG 0.9 kJ 1
+  DA DUYET 13/12 (ho so 25 muc 3-B) - da doi chieu datasheet 1
+  DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm 11
+  DA DUYET 13/12 (ho so 26 muc 3-B) - CHUA doi chieu datasheet 2
+  DA DUYET 13/12 (ho so 26 muc 4-B) - hang bat ky dat EN 50618 1
+  DA DUYET 13/12 (ho so 26) - CHUA doi chieu datasheet 2
   DA DUYET 13/12 (phuong an B) - doi chieu mot phan 1
-  DA DUYET 13/12 - da doi chieu datasheet 27
-  DA DUYET 13/12 - doi chieu mot phan 24
-  DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 2
-  DAT RIENG - chua co nha che tao 2
-  GIA CONG                     19
+  DA DUYET 13/12 - da doi chieu datasheet 26
+  DA DUYET 13/12 - doi chieu mot phan 23
+  DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 1
+  DAT RIENG - chua co nha che tao 3
+  DE XUAT - CHUA DOI CHIEU datasheet hang cu the 6
+  GIA CONG                     21
+  KHONG MUA RIENG - thuoc mo-dun NPC 6
+  NGOAI MO-DUN - chua thiet ke 1
 
 Theo nhom:
-  1 Dien tu (schematic)              CHUA CHON              150
+  1 Dien tu (schematic)              CHON 13/12 - datasheet da tai (DS12288) 1
+  1 Dien tu (schematic)              CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet 61
   1 Dien tu (schematic)              CHUA DOI CHIEU         2
+  1 Dien tu (schematic)              CHUA DOI CHIEU - can ky su chot 1
   1 Dien tu (schematic)              DA DUYET 13/12 (anh Hoai chon bus 880 V) - da doi chieu datasheet 3
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - da doi chieu datasheet 11
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - datasheet da tai 13
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - doi chieu mot phan 2
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - doi kieu chan S -> A theo datasheet goc, da doi chieu datasheet 1
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet 27
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc 10
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc - CHO HANG XAC NHAN NANG LUONG XUNG 1
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 24), doi PR03 -> PR02 o buoc 2 - datasheet da tai 1
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 25 muc 2-C) - so lieu tra web - CHO HANG XAC NHAN NANG LUONG XUNG 0.9 kJ 1
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 25 muc 3-B) - da doi chieu datasheet 1
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm 11
+  1 Dien tu (schematic)              DA DUYET 13/12 (ho so 26) - CHUA doi chieu datasheet 2
   1 Dien tu (schematic)              DA DUYET 13/12 (phuong an B) - doi chieu mot phan 1
-  1 Dien tu (schematic)              DA DUYET 13/12 - da doi chieu datasheet 21
-  1 Dien tu (schematic)              DA DUYET 13/12 - doi chieu mot phan 23
-  1 Dien tu (schematic)              DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 2
+  1 Dien tu (schematic)              DA DUYET 13/12 - da doi chieu datasheet 20
+  1 Dien tu (schematic)              DA DUYET 13/12 - doi chieu mot phan 22
+  1 Dien tu (schematic)              DA DUYET 13/12 cho mau thu - CHO HANG XAC NHAN NANG LUONG XUNG 1
   1 Dien tu (schematic)              DAT RIENG - chua co nha che tao 1
-  2 Lam mat va nguon phu             CHUA CHON              6
+  1 Dien tu (schematic)              DE XUAT - CHUA DOI CHIEU datasheet hang cu the 6
+  1 Dien tu (schematic)              KHONG MUA RIENG - thuoc mo-dun NPC 6
+  2 Lam mat va nguon phu             DA DUYET 13/12 (ho so 24) - da doi chieu datasheet (trang 33) 1
+  2 Lam mat va nguon phu             DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc 4
   2 Lam mat va nguon phu             DA DUYET 13/12 - da doi chieu datasheet 3
   2 Lam mat va nguon phu             DA DUYET 13/12 - doi chieu mot phan 1
   2 Lam mat va nguon phu             DAT RIENG - chua co nha che tao 1
-  3 Co khi                           CHUA CHON              16
-  3 Co khi                           GIA CONG               19
-  4 Day cap                          CHUA CHON              22
-  5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) CHUA CHON              3
+  2 Lam mat va nguon phu             GIA CONG               1
+  3 Co khi                           CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet 10
+  3 Co khi                           CHUA CHON DUOC - cho thong tin tu rack cua tram 2
+  3 Co khi                           DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc 4
+  3 Co khi                           GIA CONG               20
+  4 Day cap                          CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet 18
+  4 Day cap                          CHUA CHON DUOC - ngoai pham vi mo-dun, chua thiet ke 1
+  4 Day cap                          DA DUYET 13/12 (ho so 26 muc 3-B) - CHUA doi chieu datasheet 2
+  4 Day cap                          DA DUYET 13/12 (ho so 26 muc 4-B) - hang bat ky dat EN 50618 1
+  5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) CHUA CHON DUOC - ngoai pham vi mo-dun, chua thiet ke 1
   5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) DA DUYET 13/12 - da doi chieu datasheet 3
+  5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) DAT RIENG - chua co nha che tao 1
+  5 Thiet bi ngoai mo-dun (cho ca cum 4 mo-dun) NGOAI MO-DUN - chua thiet ke 1

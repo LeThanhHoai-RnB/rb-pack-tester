@@ -1,0 +1,79 @@
+﻿STT,Ky hieu,So luong,Mo ta / yeu cau,Gia tri,Footprint tren bo,Hang,Ma hang,Ung vien khac,Trang thai,Ghi chu
+1,C92 C94 C96 C98 C100 C102 C112 C114 C116 C118,10,Tu 10 nF C0G,10nF C0G,RC_0805,Murata,GRM2195C1H103JA01D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+2,C111 C113 C115 C117,4,Tu 4.7 nF C0G,4.7nF C0G,RC_0805,Murata,GRM2165C1H472JA01D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+3,C119 C120 C121 C134 C135,5,Tu gom 1 uF X7R,1uF,RC_0805,Murata,GRM21BR71E105KA99L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+4,C122,1,Tu 3.3 nF C0G (tre ~3 us),3.3nF C0G,RC_0805,Murata,GRM2165C1H332JA01D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+5,C123 C124 C125 C138 C148 C149,6,Tu gom 100 nF X7R,100nF,RC_0805,Murata,GRM21BR71H104KA01L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+6,C126 C127,2,Tu 12 pF C0G,12pF C0G,RC_0805,Murata,GRM2165C1H120JA01D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",Gia tri phu thuoc CL thach anh - kiem lai khi do
+7,C128 C129 C130 C131 C132 C133 C136 C139 C140 C141,10,Tu gom 100 nF 50 V X7R,100nF,RC_0805,Murata,GRM21BR71H104KA01L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+8,C137,1,Tu gom 10 uF 16 V X7R,10uF 16V,C_1206,Murata,GRM31CR71C106KAC7L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+9,C142,1,Tu hoa 470 uF 50 V,470uF 50V,CAP_RADIAL_D12.5_P5,Panasonic,EEU-FR1H471,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+10,C143 C144 C145 C146 C147,5,Tu gom 22 uF 25 V X7R,22uF,C_1206,Murata,GRM31CR61E226KE15L (X5R),,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",Mo ta ghi X7R; co 1206 25 V chi pho bien loai X5R - ky su chot
+11,D31 D32 D33 D34 D35 D36,6,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",TVS 2 chieu 36V 600W,D_SMA,Littelfuse,SMBJ36CA,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+12,D37,1,Diode Schottky 5 A 60 V (chong nguoc cuc),Schottky 5A 60V,D_SMC,Diodes Inc.,B560C-13-F,,DA DUYET 13/12 (ho so 24) - datasheet da tai,
+13,D38,1,TVS 33 V 1.5 kW,TVS 33V 1.5kW,D_SMC,Littelfuse,SMCJ33A,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+14,D39,1,LED 0805,LED xanh,RC_0805,Wurth,150080VS75000 (xanh) / 150080RS75000 (do),,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+15,D40,1,LED 0805,LED do,RC_0805,Wurth,150080VS75000 (xanh) / 150080RS75000 (do),,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+16,F7,1,Cau chi 5 A cham,T5A,FUSE_5x20_OGN_P22.5,Littelfuse,0218005.MXP + de Schurter OGN 0031.8201,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc",
+17,F8,1,Cau chi 2 A cham 5x20 (nhanh 24 V cap 12 nguon cong),T2A 5x20,FUSE_5x20_OGN_P22.5,Littelfuse,0218002.MXP + de Schurter OGN 0031.8201,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc",
+18,J3,1,Header 1.27 mm 6 chan,SWD 6 chan,FTSH_2x3_P1.27_SMD,Samtec,FTSH-103-01-L-DV,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc",
+19,J4,1,Header 2.54 mm 3 chan,UART debug,HDR_1x3_P2.5,Wurth,61300311121 (WR-PHD 1x3),,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+20,J5,1,Jack 4 chan co khoa,CAN (vao/ra noi chuoi),WR_MPC3_1x4_P3,Molex,Micro-Fit 3.0 43650-0N15; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+21,J6,1,Jack 2 chan co khoa,EPO (tiep diem NC ngoai),WR_MPC3_1x2_P3,Molex,Micro-Fit 3.0 43650-0N15; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+22,J7,1,Jack nguon 2 chan 5 A,24V vao,WR_MPC3_1x2_P3,Molex,Micro-Fit 3.0 43650-0N15; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+23,J8,1,Jack 3 chan,Quat 24V PWM,WR_MPC3_1x3_P3,Molex,Micro-Fit 3.0 43650-0N15; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+24,JP1,1,Jumper 2.54 mm,Jumper dau cuoi,HDR_1x2_P2.5,Wurth,60900213421 + hang chan 61300211121,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet goc",
+25,L7,1,Ferrite bead 600 Ohm 0805,Ferrite 600R,RC_0805,Murata,BLM21AG601SN1D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+26,PS17,1,DC/DC cach ly 1 W 5 V->5 V,DC/DC cach ly 1W 5V,R1SX_SMD,RECOM,R1SX-0505/H,,DA DUYET 13/12 - da doi chieu datasheet,Muc cach ly thap hon transceiver 5 kVrms - du cho CAN (mach SELV hai phia)
+27,PS18,1,Module/IC buck 24 V->5 V 3 A,Buck 24->5V 3A,RPMB_LGA25,RECOM,RPMB5.0-3.0,,DA DUYET 13/12 - da doi chieu datasheet,
+28,PS19,1,On ap 3.3 V 1 A nhieu thap,LDO/buck 5->3.3V 1A,DFN6_3x3_LD39100,STMicroelectronics,LD39100PU33R,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+29,PS20,1,DC/DC 24 V->+-15 V 10 W (cap 4 Hall),DC/DC 24->+-15V 10W,THD10_DIP24,Traco,THD 10-2423N,,DA DUYET 13/12 - da doi chieu datasheet,"Duong kinh chan chua doc - lo khoan 1,1 mm trong footprint la gia dinh"
+30,Q13 Q14 Q15 Q16 Q17 Q18 Q19,7,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",NMOS 100V 3A logic,SOT223,Nexperia,BUK98180-100A,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",Trang hang chan tai tu dong
+31,Q20,1,MOSFET N 60 V 3 A muc logic,NMOS 60V 3A logic,SOT23,Toshiba,SSM3K341R,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",Trang hang chan tai tu dong
+32,R82 R83 R84 R85,4,R 4.7 k 0805,4k7,RC_0805,Yageo,RC0805FR-074K7L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+33,R92 R93 R103 R104 R114 R115 R125 R126 R136 R137 R147 R148 R154 R159 R164 R169 R173 R176 R181 R183 R185,21,R 10 k 0.1%,10k 0.1%,RC_0805,Panasonic,ERA-6AEB103V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+34,R94 R95 R105 R106 R116 R117 R127 R128 R138 R139 R149 R150,12,R 15 k 0.1%,15k 0.1%,RC_0805,Panasonic,ERA-6AEB153V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+35,R96 R107 R118 R129 R140 R151 R156 R161 R166 R171,10,R 100 Ohm,100R,RC_0805,Yageo,RC0805FR-07100RL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+36,R152 R157 R162 R167,4,Dien tro tai Hall 10 Ohm 0.1% 0.5 W,10R 0.1% 0.5W,R_1210,Vishay,"TNPW1210 10R0 0,1 % 25 ppm (TNPW121010R0BEEA)",,DA DUYET 13/12 (ho so 26) - CHUA doi chieu datasheet,"Mo ta ghi 0,5 W; 1210 mang mong 0,1 % chi co 0,33 W"
+37,R153 R158 R163 R168,4,R 1 k 0.1%,1k,RC_0805,Panasonic,ERA-6AEB102V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+38,R155 R160 R165 R170,4,R 11 k 0.1%,11k 0.1%,RC_0805,Panasonic,ERA-6AEB113V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+39,R172 R174,2,R 12.4 k 0.1%,12k4 0.1%,RC_0805,Panasonic,ERA-6AEB1242V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+40,R175,1,R 1.15 k 0.1%,1k15 0.1%,RC_0805,Panasonic,ERA-6AEB1151V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet","Nguong qua ap cung 976,5 V"
+41,R177 R178,2,R 2.2 k,2k2,RC_0805,Yageo,RC0805FR-072K2L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+42,R179,1,R 1 k 1%,1k,RC_0805,Yageo,RC0805FR-071KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+43,R180 R188 R211 R219 R223 R225,6,R 10 k,10k,RC_0805,Yageo,RC0805FR-0710KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+44,R182 R184 R186 R220 R221,5,R 1 k,1k,RC_0805,Yageo,RC0805FR-071KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+45,R187,1,R 0 Ohm 0805,0R (noi AGND-GND 1 diem),RC_0805,Yageo,RC0805JR-070RL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+46,R189,1,R 120 Ohm 0.25 W,120R,RC_0805,Panasonic,ERJ-P06F1200V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",Footprint tren bo la 0805
+47,R190 R193 R195 R197 R199 R201 R218,7,R 220 Ohm,220R,RC_0805,Yageo,RC0805FR-07220RL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+48,R191 R192 R194 R196 R198 R200 R202 R203 R204 R205 R206 R207 R208 R209,14,R 100 k,100k,RC_0805,Yageo,RC0805FR-07100KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+49,R210,1,R 4.7 k 0.5 W,4k7 0.5W,R_1210,Yageo,RC1210FR-074K7L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+50,R212 R214 R216,3,R 22 k,22k,RC_0805,Yageo,RC0805FR-0722KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+51,R213 R215 R217,3,R 3.3 k,3k3,RC_0805,Yageo,RC0805FR-073K3L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+52,R222 R224,2,R 100 k 1%,100k,RC_0805,Yageo,RC0805FR-07100KL,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+53,SW1,1,DIP switch 4 bit,DIP 4 bit dia chi,DIP8_THT_SW4,Grayhill,"76SB04T (xuyen lo, chan DIP-8); tuong duong: CTS 206-4, Omron A6E-4104",,DA DUYET 13/12 (ho so 26) - CHUA doi chieu datasheet,"Doi tu Wurth 418121270804 (SMD, chua co ban ve) sang loai xuyen lo chan chuan de het footprint giu cho"
+54,U18 U20 U22 U24 U26 U28 U33 U35 U37 U39,10,"Op-amp RRIO 10 MHz, offset thap",Op-amp RRIO,SOT23-5_OPA320,Texas Instruments,OPA320AIDBVR (ban don cua OPA2320),,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,Schematic dung op-amp don nen chon ban don cung ho
+55,U34 U36 U38 U40,4,"Bo so sanh kep nhanh (<100 ns), ra open-drain",So sanh kep open-drain,SOIC8_MCP6567,Microchip,MCP6567-E/SN,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+56,U41,1,"IC dien ap chuan kep 3.3 V + 1.65 V 0.05 % (ngo 1,65 V dung lam diem giua ADC), cap 5 V",Chuan ap 1.65V,SOT23-5_REF2033,Texas Instruments,REF2033AIDDCR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+57,U42,1,"IC dien ap chuan 2.5 V 0.1 %, 25 ppm/C, SOT-23 (chuan cho nguong qua ap cung)",Chuan ap 2.5V 0.1%,SOT23-6_REF34,Texas Instruments,REF3425IDBVR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+58,U43,1,"IC 2 cong AND 4 ngo vao, 3.3 V (gom 8 tin hieu loi)",2x AND 4 ngo vao,TSSOP14_LV21A,Texas Instruments,SN74LV21APWR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+59,U44,1,"IC 2 cong AND 2 ngo vao, 3.3 V (ALL_OK va khoa PWM_EN_OUTER)",2x AND 2 ngo vao,VSSOP8_LVC2G08,Texas Instruments,SN74LVC2G08DCUR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,Them o buoc 2 (thay cong AND 8 ngo + khoa PWM_EN_OUTER)
+60,U45,1,"Chot SR / D flip-flop co set-reset khong dong bo, 3.3 V",Chot SR (uu tien Set),VSSOP8_LVC1G74,Texas Instruments,SN74LVC1G74DCUR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+61,U46,1,Cong dem Schmitt-trigger 3.3 V,Dem Schmitt,SOT23-5_LVC1G17,Texas Instruments,SN74LVC1G17DBVR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+62,U47 U48 U49,3,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",4x AND 2 ngo vao,TSSOP14_LVC08A,Texas Instruments,SN74LVC08APWR,,DA DUYET 13/12 (ho so 24) - doi chieu mot phan,
+63,U50,1,"MCU STM32G474 LQFP100 (HRTIM 12 ngo ra, 5 ADC)",STM32G474VET6 (chan: 1-schematic/so-do-chan-mcu.csv),LQFP100_P0.5_STM32G474V,STMicroelectronics,STM32G474VET6 (khay) / STM32G474VET6TR (cuon),,CHON 13/12 - datasheet da tai (DS12288),Ban VET3 chiu 125 C neu can
+64,U51,1,Transceiver CAN-FD cach ly tang cuong 5 kVrms,Transceiver CAN-FD cach ly,SOIC16W_ISO1042,Texas Instruments,ISO1042 (vo DW-16),,DA DUYET 13/12 - doi chieu mot phan,"Doc trang san pham, chua doc datasheet. Ung vien 2: NXP TJA1052IT/5"
+65,U52,1,"IC dem 8 kenh 5 V ngo vao muc TTL (nhan 3,3 V), TSSOP-20",Dem 8 kenh 5V vao TTL,TSSOP20_AHCT541,Texas Instruments,SN74AHCT541PWR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,Them o buoc 2 (diem A2 ho so 24)
+66,U53,1,Optocoupler transistor CTR >= 100%,Opto transistor,OPTO_SMD4_P2.54,Lite-On,LTV-817S-TA1 hang C,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+67,X28,1,Giac 2x8 chan 2.54 mm co khoa,Tin hieu do ap tu bo S,WR_BHD_2x8_P2.54,Wurth,WR-BHD 61201622821 + dau IDC 61201623021,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+68,X29,1,Giac 2x7 chan 2.54 mm co khoa,Ra bo driver G-A,WR_BHD_2x7_P2.54,Wurth,WR-BHD 61201422821 + dau IDC 61201423021,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",Ma 14 cuc suy tu mau ma 16 cuc
+69,X30,1,Giac 2x7 chan 2.54 mm co khoa,Ra bo driver G-B,WR_BHD_2x7_P2.54,Wurth,WR-BHD 61201422821 + dau IDC 61201423021,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",Ma 14 cuc suy tu mau ma 16 cuc
+70,X31,1,Giac 2x7 chan 2.54 mm co khoa,Ra bo driver G-C,WR_BHD_2x7_P2.54,Wurth,WR-BHD 61201422821 + dau IDC 61201423021,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",Ma 14 cuc suy tu mau ma 16 cuc
+71,X32,1,Giac 3 chan co khoa,Cam bien Hall A,WR_MPC3_1x3_P3,Molex,Micro-Fit 3.0 43650-0315; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+72,X33,1,Giac 3 chan co khoa,Cam bien Hall B,WR_MPC3_1x3_P3,Molex,Micro-Fit 3.0 43650-0315; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+73,X34,1,Giac 3 chan co khoa,Cam bien Hall C,WR_MPC3_1x3_P3,Molex,Micro-Fit 3.0 43650-0315; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+74,X35,1,Giac 3 chan co khoa,Cam bien Hall DC,WR_MPC3_1x3_P3,Molex,Micro-Fit 3.0 43650-0315; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+75,X36,1,Giac 6 chan co khoa,3 NTC tan nhiet,WR_MPC3_1x6_P3,Molex,Micro-Fit 3.0 43650-0615; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+76,X37,1,Giac 9 chan co khoa 3 A,Cuon contactor / ro-le K1..K6,WR_MPC3_1x9_P3,Molex,Micro-Fit 3.0 43650-0915; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+77,X38,1,Giac 4 chan co khoa,"Tiep diem phu K1, K3, K4",WR_MPC3_1x4_P3,Molex,Micro-Fit 3.0 43650-0415; tuong duong: Wurth WR-MPC3 cung so cuc,,"DA DUYET 13/12 (ho so 26 muc 2-B) - CHUA lay duoc ban ve Molex (trang hang khong tra file), footprint giu theo buoc 3,0 mm",
+78,Y1,1,Thach anh 8 MHz 10 ppm,8MHz,XTAL_5032_4PAD,Abracon,ABM3B-8.000MHZ-10-1-U-T,,DA DUYET 13/12 (ho so 24) - doi chieu mot phan,

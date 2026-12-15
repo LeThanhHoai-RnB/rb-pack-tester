@@ -1,0 +1,84 @@
+== ghep DC/DC [STK] + AC->DC that, 1 kenh / 1 mo-dun, pack 480 V (18 s may)
+AC->DC: trang thai RUN, loi []   |   DC/DC: trang thai FAULT, loi ['EPO'], canh bao []
+   AC->DC t= 5801 ms: bat xung, chuyen sang mach luc chuyen mach, bus 566 V
+   AC->DC t= 6401 ms: RUN + Ready
+giai doan (tu luc bat dau toi giai doan sau)   bus min   bus max   t DC/DC
+nap mem bus DC/DC                                875.0     881.7     256 ms
+noi pack                                         877.0     882.1     470 ms
+0 -> +50 kW                                      855.9     881.4     882 ms
++50 -> -50 kW                                    862.3     896.6    1082 ms
+-50 -> +50 kW                                    858.0     896.6    1282 ms
+E-STOP o +50 kW (khoa xung tuc thi)              862.5     898.3    1482 ms
+thoi gian (ms DC/DC) | bus V | P DC/DC rut tu bus kW | dong pack A | DC/DC | AC->DC   (moi 25 ms)
+     256    879.4     0.00      0.0  STANDBY      RUN
+     281    881.3     0.00      0.0  STANDBY      RUN
+     306    880.6     0.00      0.0  PRECHG_BUS   RUN
+     331    879.1  3711.71      0.0  PRECHG_BUS   RUN
+     356    879.7   707.82      0.0  PRECHG_BUS   RUN
+     381    878.9   129.04      0.0  PRECHG_BUS   RUN
+     406    879.4    22.98      0.0  PRECHG_BUS   RUN
+     431    881.4   -53.66      0.0  PRECHG_BUS   RUN
+     456    880.5   227.85      0.0  PRECHG_BUS   RUN
+     481    878.7    57.16      0.0  PRECHG_PACK  RUN
+     506    879.5  -197.87      0.0  PRECHG_PACK  RUN
+     531    881.3   -68.54      0.0  PRECHG_PACK  RUN
+     556    880.5   230.34      0.0  PRECHG_PACK  RUN
+     581    878.7    52.24      0.0  PRECHG_PACK  RUN
+     606    879.6  -196.85      0.0  PRECHG_PACK  RUN
+     631    881.3   -64.89      0.0  PRECHG_PACK  RUN
+     656    880.5   236.19      0.0  PRECHG_PACK  RUN
+     681    878.7    70.80      0.0  PRECHG_PACK  RUN
+     706    879.6  -201.05      0.0  PRECHG_PACK  RUN
+     731    881.2   -63.68      0.0  PRECHG_PACK  RUN
+     756    880.4   249.94      0.0  PRECHG_PACK  RUN
+     781    878.7    54.59      0.0  PRECHG_PACK  RUN
+     806    881.5   313.24      0.0  PRECHG_PACK  RUN
+     831    878.6   185.93      0.0  PRECHG_PACK  RUN
+     856    879.5  -213.85      0.0  PRECHG_PACK  RUN
+     881    881.3   -58.31      0.0  PRECHG_PACK  RUN
+     906    862.9  30255.91     61.9  RUN          RUN
+     931    863.2  49456.89    100.3  RUN          RUN
+     956    862.8  49420.51    100.2  RUN          RUN
+     981    862.7  49417.71    100.1  RUN          RUN
+    1006    862.7  49323.71     99.9  RUN          RUN
+    1031    862.5  49311.57    100.0  RUN          RUN
+    1056    862.7  49327.73    100.0  RUN          RUN
+    1081    862.6  49169.30     99.7  RUN          RUN
+    1106    883.1  10695.16     21.6  RUN          RUN
+    1131    895.1  -46607.88    -99.7  RUN          RUN
+    1156    896.5  -47017.25   -100.5  RUN          RUN
+    1181    896.5  -46745.47    -99.7  RUN          RUN
+    1206    896.4  -46208.23   -100.0  RUN          RUN
+    1231    896.4  -46814.30   -100.2  RUN          RUN
+    1256    896.5  -46835.70   -100.2  RUN          RUN
+    1281    896.3  -47061.78   -100.5  RUN          RUN
+    1306    880.7  -10351.71    -20.7  RUN          RUN
+    1331    864.4  49455.25    100.1  RUN          RUN
+    1356    862.9  49243.63     99.8  RUN          RUN
+    1381    862.7  49229.08     99.9  RUN          RUN
+    1406    862.6  49184.80     99.8  RUN          RUN
+    1431    862.6  49257.00     99.9  RUN          RUN
+    1456    862.9  49207.49     99.9  RUN          RUN
+    1481    862.5  49452.85    100.3  RUN          RUN
+    1506    878.4     0.00      0.0  FAULT        RUN
+    1531    881.5     0.00      0.0  FAULT        RUN
+    1556    880.5     0.00      0.0  FAULT        RUN
+    1581    878.6     0.00      0.0  FAULT        RUN
+    1606    879.5     0.00      0.0  FAULT        RUN
+    1631    881.3     0.00      0.0  FAULT        RUN
+    1656    880.7     0.00      0.0  FAULT        RUN
+    1681    878.7     0.00      0.0  FAULT        RUN
+    1706    879.4     0.00      0.0  FAULT        RUN
+    1731    881.3     0.00      0.0  FAULT        RUN
+    1756    880.7     0.00      0.0  FAULT        RUN
+    1781    878.7     0.00      0.0  FAULT        RUN
+    1806    879.3     0.00      0.0  FAULT        RUN
+    1831    881.3     0.00      0.0  FAULT        RUN
+    1856    880.6     0.00      0.0  FAULT        RUN
+    1881    878.6     0.00      0.0  FAULT        RUN
+    1906    879.5     0.00      0.0  FAULT        RUN
+    1931    881.4     0.00      0.0  FAULT        RUN
+    1956    880.6     0.00      0.0  FAULT        RUN
+    1981    878.5     0.00      0.0  FAULT        RUN
+bus trong luc DC/DC chay: 855.9 .. 898.3 V (khong cat: 790-950; chot cung 960)
+KET LUAN: DAT - AC->DC van RUN, khong loi, sau khi DC/DC khoa xung tuc thi o 50 kW

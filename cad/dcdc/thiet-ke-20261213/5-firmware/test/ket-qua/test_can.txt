@@ -1,0 +1,6 @@
+  DAT        ID khong trung, khop bang AC->DC               150 ID DC/DC, 195 ID AC->DC, khong trung; 5 tin hieu AC->DC khop bang goc
+  DAT        khung phat: noi dung + chu ky                  chu ky 8 ban tin dung; PBus 24.85 kW (mo hinh 24.47); AhChg 0.040 Ah
+  DAT        khung nhan: Cmd, Lim                           Lim, ISet, PSet, Mode giai ma dung; Lim chi siet khi dang noi pack
+  DAT        dia chi                                        dia chi 0: loi SELFTEST, khong phat; lenh dung dia chi moi nhan
+  DAT        AliveCounter dung yen                          AliveCounter dung yen -> CAN_TIMEOUT sau 198 ms
+== test_can: 5 / 5 dat (0.8 s)

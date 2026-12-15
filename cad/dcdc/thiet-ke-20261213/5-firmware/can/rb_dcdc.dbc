@@ -1,0 +1,490 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: STATION RB_DCDC_1 RB_DCDC_2 RB_DCDC_3 RB_DCDC_4
+
+BO_ 273 RB_DCDC1_Cmd: 8 STATION
+ SG_ Run : 0|1@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ FaultReset : 1|1@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ Connect : 2|1@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ PrechgMode : 3|1@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ Mode : 4|3@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ EnergyClr : 7|1@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|0] "" RB_DCDC_1
+ SG_ ISet : 16|16@1- (0.01,0) [0|0] "A" RB_DCDC_1
+ SG_ VSet : 32|16@1+ (0.1,0) [0|0] "V" RB_DCDC_1
+ SG_ PSet : 48|16@1- (0.01,0) [0|0] "kW" RB_DCDC_1
+
+BO_ 401 RB_DCDC1_Status: 8 RB_DCDC_1
+ SG_ State : 0|4@1+ (1,0) [0|0] "" STATION
+ SG_ AliveCounter : 4|4@1+ (1,0) [0|0] "" STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|0] "" STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|0] "" STATION
+ SG_ EpoOk : 10|1@1+ (1,0) [0|0] "" STATION
+ SG_ HwTrip : 11|1@1+ (1,0) [0|0] "" STATION
+ SG_ Derating : 12|1@1+ (1,0) [0|0] "" STATION
+ SG_ SlewLow : 13|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimValid : 14|1@1+ (1,0) [0|0] "" STATION
+ SG_ BusReady : 15|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCV : 16|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCP : 17|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimI : 18|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimSlew : 19|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimBus : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimZero : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimTemp : 22|1@1+ (1,0) [0|0] "" STATION
+ SG_ Lockout : 23|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbCmd : 24|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbpCmd : 25|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosCmd : 26|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegCmd : 27|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbAux : 28|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosAux : 29|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegAux : 30|1@1+ (1,0) [0|0] "" STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|0] "" STATION
+ SG_ Addr : 40|4@1+ (1,0) [0|0] "" STATION
+ SG_ ModeAct : 44|3@1+ (1,0) [0|0] "" STATION
+ SG_ PAvail : 48|16@1+ (0.01,0) [0|0] "kW" STATION
+
+BO_ 529 RB_DCDC1_Meas: 8 RB_DCDC_1
+ SG_ VPack : 0|16@1- (0.1,0) [0|0] "V" STATION
+ SG_ IPack : 16|16@1- (0.01,0) [0|0] "A" STATION
+ SG_ VBus : 32|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ PBus : 48|16@1- (0.01,0) [0|0] "kW" STATION
+
+BO_ 657 RB_DCDC1_Meas2: 8 RB_DCDC_1
+ SG_ VOut : 0|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ VBusIn : 16|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ IL1 : 32|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL2 : 40|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL3 : 48|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL4 : 56|8@1- (2,0) [0|0] "A" STATION
+
+BO_ 785 RB_DCDC1_MeasAux: 8 RB_DCDC_1
+ SG_ T1 : 0|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T2 : 8|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T3 : 16|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ TMax : 24|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ FanDuty : 32|8@1+ (1,0) [0|0] "%" STATION
+ SG_ FanRpm : 40|16@1+ (1,0) [0|0] "rpm" STATION
+
+BO_ 913 RB_DCDC1_Fault: 8 RB_DCDC_1
+ SG_ FaultBits : 0|32@1+ (1,0) [0|0] "" STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|0] "" STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|0] "" STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 1041 RB_DCDC1_Lim: 8 STATION
+ SG_ VMax : 0|16@1+ (0.1,0) [0|0] "V" RB_DCDC_1
+ SG_ VMin : 16|16@1+ (0.1,0) [0|0] "V" RB_DCDC_1
+ SG_ IChgMax : 32|16@1+ (0.1,0) [0|0] "A" RB_DCDC_1
+ SG_ IDisMax : 48|16@1+ (0.1,0) [0|0] "A" RB_DCDC_1
+
+BO_ 1169 RB_DCDC1_Energy: 8 RB_DCDC_1
+ SG_ AhChg : 0|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ AhDis : 16|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ KWhChg : 32|16@1+ (0.01,0) [0|0] "kWh" STATION
+ SG_ KWhDis : 48|16@1+ (0.01,0) [0|0] "kWh" STATION
+
+BO_ 1297 RB_DCDC1_Info: 8 RB_DCDC_1
+ SG_ FwMajor : 0|8@1+ (1,0) [0|0] "" STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|0] "" STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|0] "" STATION
+ SG_ NPh : 24|4@1+ (1,0) [0|0] "" STATION
+ SG_ Topo : 28|4@1+ (1,0) [0|0] "" STATION
+ SG_ IRated : 32|16@1+ (0.1,0) [0|0] "A" STATION
+ SG_ PRated : 48|8@1+ (1,0) [0|0] "kW" STATION
+ SG_ VPackMax : 56|8@1+ (10,0) [0|0] "V" STATION
+
+BO_ 1809 RB_DCDC1_Diag: 8 RB_DCDC_1
+ SG_ SlewLimit : 0|16@1+ (0.01,0) [0|0] "MW/s" STATION
+ SG_ NReady : 16|4@1+ (1,0) [0|0] "" STATION
+ SG_ FfLostAny : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ DiagLostAny : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ OpenLoadedCnt : 24|8@1+ (1,0) [0|0] "" STATION
+ SG_ VMidBus : 32|8@1- (1,0) [0|0] "V" STATION
+ SG_ VMidOut : 40|8@1- (1,0) [0|0] "V" STATION
+ SG_ IPeakHold : 48|8@1+ (1,0) [0|0] "A" STATION
+ SG_ SeqPhase : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 274 RB_DCDC2_Cmd: 8 STATION
+ SG_ Run : 0|1@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ FaultReset : 1|1@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ Connect : 2|1@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ PrechgMode : 3|1@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ Mode : 4|3@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ EnergyClr : 7|1@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|0] "" RB_DCDC_2
+ SG_ ISet : 16|16@1- (0.01,0) [0|0] "A" RB_DCDC_2
+ SG_ VSet : 32|16@1+ (0.1,0) [0|0] "V" RB_DCDC_2
+ SG_ PSet : 48|16@1- (0.01,0) [0|0] "kW" RB_DCDC_2
+
+BO_ 402 RB_DCDC2_Status: 8 RB_DCDC_2
+ SG_ State : 0|4@1+ (1,0) [0|0] "" STATION
+ SG_ AliveCounter : 4|4@1+ (1,0) [0|0] "" STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|0] "" STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|0] "" STATION
+ SG_ EpoOk : 10|1@1+ (1,0) [0|0] "" STATION
+ SG_ HwTrip : 11|1@1+ (1,0) [0|0] "" STATION
+ SG_ Derating : 12|1@1+ (1,0) [0|0] "" STATION
+ SG_ SlewLow : 13|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimValid : 14|1@1+ (1,0) [0|0] "" STATION
+ SG_ BusReady : 15|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCV : 16|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCP : 17|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimI : 18|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimSlew : 19|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimBus : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimZero : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimTemp : 22|1@1+ (1,0) [0|0] "" STATION
+ SG_ Lockout : 23|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbCmd : 24|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbpCmd : 25|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosCmd : 26|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegCmd : 27|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbAux : 28|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosAux : 29|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegAux : 30|1@1+ (1,0) [0|0] "" STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|0] "" STATION
+ SG_ Addr : 40|4@1+ (1,0) [0|0] "" STATION
+ SG_ ModeAct : 44|3@1+ (1,0) [0|0] "" STATION
+ SG_ PAvail : 48|16@1+ (0.01,0) [0|0] "kW" STATION
+
+BO_ 530 RB_DCDC2_Meas: 8 RB_DCDC_2
+ SG_ VPack : 0|16@1- (0.1,0) [0|0] "V" STATION
+ SG_ IPack : 16|16@1- (0.01,0) [0|0] "A" STATION
+ SG_ VBus : 32|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ PBus : 48|16@1- (0.01,0) [0|0] "kW" STATION
+
+BO_ 658 RB_DCDC2_Meas2: 8 RB_DCDC_2
+ SG_ VOut : 0|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ VBusIn : 16|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ IL1 : 32|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL2 : 40|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL3 : 48|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL4 : 56|8@1- (2,0) [0|0] "A" STATION
+
+BO_ 786 RB_DCDC2_MeasAux: 8 RB_DCDC_2
+ SG_ T1 : 0|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T2 : 8|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T3 : 16|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ TMax : 24|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ FanDuty : 32|8@1+ (1,0) [0|0] "%" STATION
+ SG_ FanRpm : 40|16@1+ (1,0) [0|0] "rpm" STATION
+
+BO_ 914 RB_DCDC2_Fault: 8 RB_DCDC_2
+ SG_ FaultBits : 0|32@1+ (1,0) [0|0] "" STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|0] "" STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|0] "" STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 1042 RB_DCDC2_Lim: 8 STATION
+ SG_ VMax : 0|16@1+ (0.1,0) [0|0] "V" RB_DCDC_2
+ SG_ VMin : 16|16@1+ (0.1,0) [0|0] "V" RB_DCDC_2
+ SG_ IChgMax : 32|16@1+ (0.1,0) [0|0] "A" RB_DCDC_2
+ SG_ IDisMax : 48|16@1+ (0.1,0) [0|0] "A" RB_DCDC_2
+
+BO_ 1170 RB_DCDC2_Energy: 8 RB_DCDC_2
+ SG_ AhChg : 0|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ AhDis : 16|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ KWhChg : 32|16@1+ (0.01,0) [0|0] "kWh" STATION
+ SG_ KWhDis : 48|16@1+ (0.01,0) [0|0] "kWh" STATION
+
+BO_ 1298 RB_DCDC2_Info: 8 RB_DCDC_2
+ SG_ FwMajor : 0|8@1+ (1,0) [0|0] "" STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|0] "" STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|0] "" STATION
+ SG_ NPh : 24|4@1+ (1,0) [0|0] "" STATION
+ SG_ Topo : 28|4@1+ (1,0) [0|0] "" STATION
+ SG_ IRated : 32|16@1+ (0.1,0) [0|0] "A" STATION
+ SG_ PRated : 48|8@1+ (1,0) [0|0] "kW" STATION
+ SG_ VPackMax : 56|8@1+ (10,0) [0|0] "V" STATION
+
+BO_ 1810 RB_DCDC2_Diag: 8 RB_DCDC_2
+ SG_ SlewLimit : 0|16@1+ (0.01,0) [0|0] "MW/s" STATION
+ SG_ NReady : 16|4@1+ (1,0) [0|0] "" STATION
+ SG_ FfLostAny : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ DiagLostAny : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ OpenLoadedCnt : 24|8@1+ (1,0) [0|0] "" STATION
+ SG_ VMidBus : 32|8@1- (1,0) [0|0] "V" STATION
+ SG_ VMidOut : 40|8@1- (1,0) [0|0] "V" STATION
+ SG_ IPeakHold : 48|8@1+ (1,0) [0|0] "A" STATION
+ SG_ SeqPhase : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 275 RB_DCDC3_Cmd: 8 STATION
+ SG_ Run : 0|1@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ FaultReset : 1|1@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ Connect : 2|1@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ PrechgMode : 3|1@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ Mode : 4|3@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ EnergyClr : 7|1@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|0] "" RB_DCDC_3
+ SG_ ISet : 16|16@1- (0.01,0) [0|0] "A" RB_DCDC_3
+ SG_ VSet : 32|16@1+ (0.1,0) [0|0] "V" RB_DCDC_3
+ SG_ PSet : 48|16@1- (0.01,0) [0|0] "kW" RB_DCDC_3
+
+BO_ 403 RB_DCDC3_Status: 8 RB_DCDC_3
+ SG_ State : 0|4@1+ (1,0) [0|0] "" STATION
+ SG_ AliveCounter : 4|4@1+ (1,0) [0|0] "" STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|0] "" STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|0] "" STATION
+ SG_ EpoOk : 10|1@1+ (1,0) [0|0] "" STATION
+ SG_ HwTrip : 11|1@1+ (1,0) [0|0] "" STATION
+ SG_ Derating : 12|1@1+ (1,0) [0|0] "" STATION
+ SG_ SlewLow : 13|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimValid : 14|1@1+ (1,0) [0|0] "" STATION
+ SG_ BusReady : 15|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCV : 16|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCP : 17|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimI : 18|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimSlew : 19|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimBus : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimZero : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimTemp : 22|1@1+ (1,0) [0|0] "" STATION
+ SG_ Lockout : 23|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbCmd : 24|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbpCmd : 25|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosCmd : 26|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegCmd : 27|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbAux : 28|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosAux : 29|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegAux : 30|1@1+ (1,0) [0|0] "" STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|0] "" STATION
+ SG_ Addr : 40|4@1+ (1,0) [0|0] "" STATION
+ SG_ ModeAct : 44|3@1+ (1,0) [0|0] "" STATION
+ SG_ PAvail : 48|16@1+ (0.01,0) [0|0] "kW" STATION
+
+BO_ 531 RB_DCDC3_Meas: 8 RB_DCDC_3
+ SG_ VPack : 0|16@1- (0.1,0) [0|0] "V" STATION
+ SG_ IPack : 16|16@1- (0.01,0) [0|0] "A" STATION
+ SG_ VBus : 32|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ PBus : 48|16@1- (0.01,0) [0|0] "kW" STATION
+
+BO_ 659 RB_DCDC3_Meas2: 8 RB_DCDC_3
+ SG_ VOut : 0|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ VBusIn : 16|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ IL1 : 32|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL2 : 40|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL3 : 48|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL4 : 56|8@1- (2,0) [0|0] "A" STATION
+
+BO_ 787 RB_DCDC3_MeasAux: 8 RB_DCDC_3
+ SG_ T1 : 0|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T2 : 8|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T3 : 16|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ TMax : 24|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ FanDuty : 32|8@1+ (1,0) [0|0] "%" STATION
+ SG_ FanRpm : 40|16@1+ (1,0) [0|0] "rpm" STATION
+
+BO_ 915 RB_DCDC3_Fault: 8 RB_DCDC_3
+ SG_ FaultBits : 0|32@1+ (1,0) [0|0] "" STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|0] "" STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|0] "" STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 1043 RB_DCDC3_Lim: 8 STATION
+ SG_ VMax : 0|16@1+ (0.1,0) [0|0] "V" RB_DCDC_3
+ SG_ VMin : 16|16@1+ (0.1,0) [0|0] "V" RB_DCDC_3
+ SG_ IChgMax : 32|16@1+ (0.1,0) [0|0] "A" RB_DCDC_3
+ SG_ IDisMax : 48|16@1+ (0.1,0) [0|0] "A" RB_DCDC_3
+
+BO_ 1171 RB_DCDC3_Energy: 8 RB_DCDC_3
+ SG_ AhChg : 0|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ AhDis : 16|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ KWhChg : 32|16@1+ (0.01,0) [0|0] "kWh" STATION
+ SG_ KWhDis : 48|16@1+ (0.01,0) [0|0] "kWh" STATION
+
+BO_ 1299 RB_DCDC3_Info: 8 RB_DCDC_3
+ SG_ FwMajor : 0|8@1+ (1,0) [0|0] "" STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|0] "" STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|0] "" STATION
+ SG_ NPh : 24|4@1+ (1,0) [0|0] "" STATION
+ SG_ Topo : 28|4@1+ (1,0) [0|0] "" STATION
+ SG_ IRated : 32|16@1+ (0.1,0) [0|0] "A" STATION
+ SG_ PRated : 48|8@1+ (1,0) [0|0] "kW" STATION
+ SG_ VPackMax : 56|8@1+ (10,0) [0|0] "V" STATION
+
+BO_ 1811 RB_DCDC3_Diag: 8 RB_DCDC_3
+ SG_ SlewLimit : 0|16@1+ (0.01,0) [0|0] "MW/s" STATION
+ SG_ NReady : 16|4@1+ (1,0) [0|0] "" STATION
+ SG_ FfLostAny : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ DiagLostAny : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ OpenLoadedCnt : 24|8@1+ (1,0) [0|0] "" STATION
+ SG_ VMidBus : 32|8@1- (1,0) [0|0] "V" STATION
+ SG_ VMidOut : 40|8@1- (1,0) [0|0] "V" STATION
+ SG_ IPeakHold : 48|8@1+ (1,0) [0|0] "A" STATION
+ SG_ SeqPhase : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 276 RB_DCDC4_Cmd: 8 STATION
+ SG_ Run : 0|1@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ FaultReset : 1|1@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ Connect : 2|1@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ PrechgMode : 3|1@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ Mode : 4|3@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ EnergyClr : 7|1@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ AliveCounter : 8|4@1+ (1,0) [0|0] "" RB_DCDC_4
+ SG_ ISet : 16|16@1- (0.01,0) [0|0] "A" RB_DCDC_4
+ SG_ VSet : 32|16@1+ (0.1,0) [0|0] "V" RB_DCDC_4
+ SG_ PSet : 48|16@1- (0.01,0) [0|0] "kW" RB_DCDC_4
+
+BO_ 404 RB_DCDC4_Status: 8 RB_DCDC_4
+ SG_ State : 0|4@1+ (1,0) [0|0] "" STATION
+ SG_ AliveCounter : 4|4@1+ (1,0) [0|0] "" STATION
+ SG_ Ready : 8|1@1+ (1,0) [0|0] "" STATION
+ SG_ PwmOn : 9|1@1+ (1,0) [0|0] "" STATION
+ SG_ EpoOk : 10|1@1+ (1,0) [0|0] "" STATION
+ SG_ HwTrip : 11|1@1+ (1,0) [0|0] "" STATION
+ SG_ Derating : 12|1@1+ (1,0) [0|0] "" STATION
+ SG_ SlewLow : 13|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimValid : 14|1@1+ (1,0) [0|0] "" STATION
+ SG_ BusReady : 15|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCV : 16|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimCP : 17|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimI : 18|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimSlew : 19|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimBus : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimZero : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ LimTemp : 22|1@1+ (1,0) [0|0] "" STATION
+ SG_ Lockout : 23|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbCmd : 24|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbpCmd : 25|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosCmd : 26|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegCmd : 27|1@1+ (1,0) [0|0] "" STATION
+ SG_ KbAux : 28|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpPosAux : 29|1@1+ (1,0) [0|0] "" STATION
+ SG_ KpNegAux : 30|1@1+ (1,0) [0|0] "" STATION
+ SG_ FirstFault : 32|8@1+ (1,0) [0|0] "" STATION
+ SG_ Addr : 40|4@1+ (1,0) [0|0] "" STATION
+ SG_ ModeAct : 44|3@1+ (1,0) [0|0] "" STATION
+ SG_ PAvail : 48|16@1+ (0.01,0) [0|0] "kW" STATION
+
+BO_ 532 RB_DCDC4_Meas: 8 RB_DCDC_4
+ SG_ VPack : 0|16@1- (0.1,0) [0|0] "V" STATION
+ SG_ IPack : 16|16@1- (0.01,0) [0|0] "A" STATION
+ SG_ VBus : 32|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ PBus : 48|16@1- (0.01,0) [0|0] "kW" STATION
+
+BO_ 660 RB_DCDC4_Meas2: 8 RB_DCDC_4
+ SG_ VOut : 0|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ VBusIn : 16|16@1+ (0.1,0) [0|0] "V" STATION
+ SG_ IL1 : 32|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL2 : 40|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL3 : 48|8@1- (2,0) [0|0] "A" STATION
+ SG_ IL4 : 56|8@1- (2,0) [0|0] "A" STATION
+
+BO_ 788 RB_DCDC4_MeasAux: 8 RB_DCDC_4
+ SG_ T1 : 0|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T2 : 8|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ T3 : 16|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ TMax : 24|8@1+ (1,-40) [0|0] "degC" STATION
+ SG_ FanDuty : 32|8@1+ (1,0) [0|0] "%" STATION
+ SG_ FanRpm : 40|16@1+ (1,0) [0|0] "rpm" STATION
+
+BO_ 916 RB_DCDC4_Fault: 8 RB_DCDC_4
+ SG_ FaultBits : 0|32@1+ (1,0) [0|0] "" STATION
+ SG_ WarnBits : 32|16@1+ (1,0) [0|0] "" STATION
+ SG_ FaultCount : 48|8@1+ (1,0) [0|0] "" STATION
+ SG_ StateAtFault : 56|8@1+ (1,0) [0|0] "" STATION
+
+BO_ 1044 RB_DCDC4_Lim: 8 STATION
+ SG_ VMax : 0|16@1+ (0.1,0) [0|0] "V" RB_DCDC_4
+ SG_ VMin : 16|16@1+ (0.1,0) [0|0] "V" RB_DCDC_4
+ SG_ IChgMax : 32|16@1+ (0.1,0) [0|0] "A" RB_DCDC_4
+ SG_ IDisMax : 48|16@1+ (0.1,0) [0|0] "A" RB_DCDC_4
+
+BO_ 1172 RB_DCDC4_Energy: 8 RB_DCDC_4
+ SG_ AhChg : 0|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ AhDis : 16|16@1+ (0.01,0) [0|0] "Ah" STATION
+ SG_ KWhChg : 32|16@1+ (0.01,0) [0|0] "kWh" STATION
+ SG_ KWhDis : 48|16@1+ (0.01,0) [0|0] "kWh" STATION
+
+BO_ 1300 RB_DCDC4_Info: 8 RB_DCDC_4
+ SG_ FwMajor : 0|8@1+ (1,0) [0|0] "" STATION
+ SG_ FwMinor : 8|8@1+ (1,0) [0|0] "" STATION
+ SG_ ProtoVer : 16|8@1+ (1,0) [0|0] "" STATION
+ SG_ NPh : 24|4@1+ (1,0) [0|0] "" STATION
+ SG_ Topo : 28|4@1+ (1,0) [0|0] "" STATION
+ SG_ IRated : 32|16@1+ (0.1,0) [0|0] "A" STATION
+ SG_ PRated : 48|8@1+ (1,0) [0|0] "kW" STATION
+ SG_ VPackMax : 56|8@1+ (10,0) [0|0] "V" STATION
+
+BO_ 1812 RB_DCDC4_Diag: 8 RB_DCDC_4
+ SG_ SlewLimit : 0|16@1+ (0.01,0) [0|0] "MW/s" STATION
+ SG_ NReady : 16|4@1+ (1,0) [0|0] "" STATION
+ SG_ FfLostAny : 20|1@1+ (1,0) [0|0] "" STATION
+ SG_ DiagLostAny : 21|1@1+ (1,0) [0|0] "" STATION
+ SG_ OpenLoadedCnt : 24|8@1+ (1,0) [0|0] "" STATION
+ SG_ VMidBus : 32|8@1- (1,0) [0|0] "V" STATION
+ SG_ VMidOut : 40|8@1- (1,0) [0|0] "V" STATION
+ SG_ IPeakHold : 48|8@1+ (1,0) [0|0] "A" STATION
+ SG_ SeqPhase : 56|8@1+ (1,0) [0|0] "" STATION
+
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 10000;
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_ "GenMsgCycleTime" BO_ 273 20;
+BA_ "GenMsgCycleTime" BO_ 401 50;
+BA_ "GenMsgCycleTime" BO_ 529 20;
+BA_ "GenMsgCycleTime" BO_ 657 100;
+BA_ "GenMsgCycleTime" BO_ 785 500;
+BA_ "GenMsgCycleTime" BO_ 913 200;
+BA_ "GenMsgCycleTime" BO_ 1041 100;
+BA_ "GenMsgCycleTime" BO_ 1169 100;
+BA_ "GenMsgCycleTime" BO_ 1297 1000;
+BA_ "GenMsgCycleTime" BO_ 1809 100;
+BA_ "GenMsgCycleTime" BO_ 274 20;
+BA_ "GenMsgCycleTime" BO_ 402 50;
+BA_ "GenMsgCycleTime" BO_ 530 20;
+BA_ "GenMsgCycleTime" BO_ 658 100;
+BA_ "GenMsgCycleTime" BO_ 786 500;
+BA_ "GenMsgCycleTime" BO_ 914 200;
+BA_ "GenMsgCycleTime" BO_ 1042 100;
+BA_ "GenMsgCycleTime" BO_ 1170 100;
+BA_ "GenMsgCycleTime" BO_ 1298 1000;
+BA_ "GenMsgCycleTime" BO_ 1810 100;
+BA_ "GenMsgCycleTime" BO_ 275 20;
+BA_ "GenMsgCycleTime" BO_ 403 50;
+BA_ "GenMsgCycleTime" BO_ 531 20;
+BA_ "GenMsgCycleTime" BO_ 659 100;
+BA_ "GenMsgCycleTime" BO_ 787 500;
+BA_ "GenMsgCycleTime" BO_ 915 200;
+BA_ "GenMsgCycleTime" BO_ 1043 100;
+BA_ "GenMsgCycleTime" BO_ 1171 100;
+BA_ "GenMsgCycleTime" BO_ 1299 1000;
+BA_ "GenMsgCycleTime" BO_ 1811 100;
+BA_ "GenMsgCycleTime" BO_ 276 20;
+BA_ "GenMsgCycleTime" BO_ 404 50;
+BA_ "GenMsgCycleTime" BO_ 532 20;
+BA_ "GenMsgCycleTime" BO_ 660 100;
+BA_ "GenMsgCycleTime" BO_ 788 500;
+BA_ "GenMsgCycleTime" BO_ 916 200;
+BA_ "GenMsgCycleTime" BO_ 1044 100;
+BA_ "GenMsgCycleTime" BO_ 1172 100;
+BA_ "GenMsgCycleTime" BO_ 1300 1000;
+BA_ "GenMsgCycleTime" BO_ 1812 100;
+VAL_ 273 Mode 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 401 State 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 401 FirstFault 0 "NONE" 1 "EPO" 2 "HW_TRIP" 3 "SW_OC" 4 "OUT_OC" 5 "PACK_SHORT" 6 "PACK_OV" 7 "PACK_UV" 8 "REVERSE" 9 "BUS_OV" 10 "BUS_UV" 11 "NP_IMBAL" 12 "OVERTEMP" 13 "NTC" 14 "INTERLOCK" 15 "KPOS_FB" 16 "KNEG_FB" 17 "PRECHG" 18 "PACK_WINDOW" 19 "CAN_TIMEOUT" 20 "SENSOR_I" 21 "SENSOR_V" 22 "PH_IMBAL" 23 "SELFTEST" 24 "I_NOT_OFF" 25 "TASK_OVERRUN" 26 "WELD" 27 "OVERLOAD" 28 "DISCHARGE" 29 "BUS_NOT_READY" 30 "KB_FB" 31 "PRECHG_BUS" ;
+VAL_ 401 ModeAct 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 913 StateAtFault 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 1297 Topo 0 "PAR" 1 "STK" ;
+VAL_ 274 Mode 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 402 State 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 402 FirstFault 0 "NONE" 1 "EPO" 2 "HW_TRIP" 3 "SW_OC" 4 "OUT_OC" 5 "PACK_SHORT" 6 "PACK_OV" 7 "PACK_UV" 8 "REVERSE" 9 "BUS_OV" 10 "BUS_UV" 11 "NP_IMBAL" 12 "OVERTEMP" 13 "NTC" 14 "INTERLOCK" 15 "KPOS_FB" 16 "KNEG_FB" 17 "PRECHG" 18 "PACK_WINDOW" 19 "CAN_TIMEOUT" 20 "SENSOR_I" 21 "SENSOR_V" 22 "PH_IMBAL" 23 "SELFTEST" 24 "I_NOT_OFF" 25 "TASK_OVERRUN" 26 "WELD" 27 "OVERLOAD" 28 "DISCHARGE" 29 "BUS_NOT_READY" 30 "KB_FB" 31 "PRECHG_BUS" ;
+VAL_ 402 ModeAct 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 914 StateAtFault 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 1298 Topo 0 "PAR" 1 "STK" ;
+VAL_ 275 Mode 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 403 State 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 403 FirstFault 0 "NONE" 1 "EPO" 2 "HW_TRIP" 3 "SW_OC" 4 "OUT_OC" 5 "PACK_SHORT" 6 "PACK_OV" 7 "PACK_UV" 8 "REVERSE" 9 "BUS_OV" 10 "BUS_UV" 11 "NP_IMBAL" 12 "OVERTEMP" 13 "NTC" 14 "INTERLOCK" 15 "KPOS_FB" 16 "KNEG_FB" 17 "PRECHG" 18 "PACK_WINDOW" 19 "CAN_TIMEOUT" 20 "SENSOR_I" 21 "SENSOR_V" 22 "PH_IMBAL" 23 "SELFTEST" 24 "I_NOT_OFF" 25 "TASK_OVERRUN" 26 "WELD" 27 "OVERLOAD" 28 "DISCHARGE" 29 "BUS_NOT_READY" 30 "KB_FB" 31 "PRECHG_BUS" ;
+VAL_ 403 ModeAct 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 915 StateAtFault 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 1299 Topo 0 "PAR" 1 "STK" ;
+VAL_ 276 Mode 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 404 State 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 404 FirstFault 0 "NONE" 1 "EPO" 2 "HW_TRIP" 3 "SW_OC" 4 "OUT_OC" 5 "PACK_SHORT" 6 "PACK_OV" 7 "PACK_UV" 8 "REVERSE" 9 "BUS_OV" 10 "BUS_UV" 11 "NP_IMBAL" 12 "OVERTEMP" 13 "NTC" 14 "INTERLOCK" 15 "KPOS_FB" 16 "KNEG_FB" 17 "PRECHG" 18 "PACK_WINDOW" 19 "CAN_TIMEOUT" 20 "SENSOR_I" 21 "SENSOR_V" 22 "PH_IMBAL" 23 "SELFTEST" 24 "I_NOT_OFF" 25 "TASK_OVERRUN" 26 "WELD" 27 "OVERLOAD" 28 "DISCHARGE" 29 "BUS_NOT_READY" 30 "KB_FB" 31 "PRECHG_BUS" ;
+VAL_ 404 ModeAct 0 "IDLE" 1 "CC" 2 "CV" 3 "CP" ;
+VAL_ 916 StateAtFault 0 "INIT" 1 "STANDBY" 2 "PRECHG_BUS" 3 "STANDBY_BUS" 4 "PRECHG_PACK" 5 "CONNECTED" 6 "RUN" 7 "STOPPING" 8 "DISCONNECT" 9 "DISCHARGE" 10 "FAULT" ;
+VAL_ 1300 Topo 0 "PAR" 1 "STK" ;

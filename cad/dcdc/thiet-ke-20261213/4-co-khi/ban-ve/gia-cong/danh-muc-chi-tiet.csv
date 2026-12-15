@@ -1,0 +1,20 @@
+﻿Ma ban ve,Ten chi tiet,Vat lieu,So luong (1 mo-dun hoac ca tu)
+GD-01-than-vo,"Thân vỏ mô-đun DC→DC 440 × 840 × 355: đáy + 4 thành, trải phẳng","Thép tấm mạ kẽm 1,5 mm",1
+GD-02-nap,"Nắp trên, mép gấp 20 mm bốn cạnh","Thép tấm mạ kẽm 1,2 mm",1
+GD-03-san-dieu-khien,"Sàn khoang điều khiển (z = 270), mép gấp 15 mm","Thép tấm mạ kẽm 1,5 mm",1
+GD-09-san-sau,Sàn sau (z = 300) đỡ bo đo áp SD,Thép tấm mạ kẽm 2 mm,1
+GD-04-noc-kenh-gio,"Nóc kênh gió, tấm sau ở cao độ 192 (đỡ tầng khí cụ)","Thép tấm mạ kẽm 2 mm; mép gấp xuống 15 mm hai bên, dán gioăng xốp kín khí",1
+GD-05-tam-cach-dien-bo-luc,"Tấm cách điện phủ nóc kênh trước, dưới bo PD và khí cụ phía bus","FR-4 hoặc polycarbonate V-0 dày 2 mm, CTI ≥ 175, chịu ≥ 105 °C",1
+GD-06-thanh-cai-mo-dun,"Thanh đồng TC1–TC4 trong mô-đun (chiều dài trải ƯỚC LƯỢNG, CHƯA có vị trí uốn)",Đồng E-Cu 25 × 4 mm mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu,mỗi loại 1
+GD-07-thanh-cai-bus,"Thanh cái bus DC chung: thanh đứng Tủ 1 (trên, 2 cái) và Tủ 2 (dưới, 2 cái)",Đồng E-Cu 30 × 5 mm mạ thiếc; bọc co nhiệt ≥ 2 kV trừ vùng lỗ,2 + 2
+GD-08-tan-nhiet,"Tản nhiệt: đế nhôm 380 × 170 × 15, cánh ghép 85 × 1,5 × 90, khe 3,0 (phôi chung với GC-07 của AC→DC)","Nhôm 6063-T5; mặt lắp mô-đun phay phẳng ≤ 0,05 mm / 100 mm, Ra ≤ 1,6",1
+GD-10-tai-rack-8U,"Tai rack 19 inch cao 8U (2 cái, trái/phải đối xứng), trải phẳng","Thép tấm 3 mm, sơn hoặc mạ",2
+GD-11-tam-do-cau-chi,"Tấm đỡ 4 cầu chì DC (FB+, FB−, FP+, FP−)","GPO-3 (UPGM 203) dày 6 mm, CTI ≥ 600",1
+GD-12-tam-lot-bo-S,Tấm lót cách điện dưới bo đo áp S,"FR-4 hoặc polycarbonate UL 94 V-0 dày 1 mm, CTI ≥ 175",1
+GD-13-tam-coc-pack,"Tấm cọc ra pack XP1–XP4 (ngăn ra pack, Tủ 2) và nắp che trong suốt","Tấm cọc: GPO-3 dày 10 mm, CTI ≥ 600. Nắp che: polycarbonate V-0 dày 4 mm, cùng biên dạng, bắt 4 trụ cao 60",1
+GD-14-nap-che-thanh-cai,"Nắp che thanh cái bus (4 tấm: trước và sau, mỗi tủ)",Polycarbonate UL 94 V-0 dày 3 mm,4
+(mua san),"Ray do rack 19 inch chiu >= 100 kg, sau >= 860",,2 / mo-dun
+(mua san),Oc siet cap M25 IP54,,4 / mo-dun
+(mua san),"Tru cach dien M8 >= 1,5 kV do thanh cai bus",,~16
+(mua san),Ong co nhiet >= 2 kV,,~20 m
+(chua ve),"Vach dan gio 2 ben tan nhiet, 3 tam noc nho, khung tam loc, tay nam, ke goc",,

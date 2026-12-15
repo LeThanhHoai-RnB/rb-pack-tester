@@ -1,0 +1,77 @@
+﻿Bo,So luong / kenh,Gia tri,Yeu cau ky thuat / ma,Trang thai chon ma,Ky hieu
+C,1,Bo dieu khien rb-acdc-c (lap rap san),"Dung lai NGUYEN bo dieu khien cua tang AC/DC (cad/acdc-pfc/thiet-ke-20261212), chi doi vai gia tri linh kien - xem TOM-TAT","DUNG LAI THIET KE DA CO - chua che tao, chua thu",-
+KHUNG,1,LEM LA 205-S 1:2000 (iLA),"Cam bien dong Hall vong kin +-300 A dinh, 1:2000, cap +-15 V - LEM LA 205-S (da duyet o AC/DC), bat khung, day xuyen lo",DUNG LAI MA DA DUYET O AC/DC,U1
+KHUNG,1,LEM LA 205-S 1:2000 (iLB),"Cam bien dong Hall vong kin +-300 A dinh, 1:2000, cap +-15 V - LEM LA 205-S (da duyet o AC/DC), bat khung, day xuyen lo",DUNG LAI MA DA DUYET O AC/DC,U3
+KHUNG,1,LEM IN 200-S (do dong pack),"Cam bien dong fluxgate vong kin +-200 A, cap +-15 V toi 0,32 A - LEM IN 200-S (anh Hoai duyet 13/12/2026); can nguon +-15 V rieng, xem TOM-TAT",DA DUYET 13/12/2026 (anh Hoai),U2
+KHUNG,2,Mersen D100QS250-4 aR 250A 1000VDC,"Cau chi aR 250 A / 1000 VDC, cat 100 kA (L/R <= 1 ms), dong cat nho nhat 2430 A, bat bu-long - Mersen D100QS250-4 (anh Hoai duyet 13/12/2026)",DA DUYET 13/12/2026 (anh Hoai),F4 F5
+KHUNG,2,aR 100A 1000VDC,Cau chi ban dan aR 100 A / 1000 VDC bat bu-long (cung ho voi cau chi pack). CHUA CHON MA,CHUA CHON MA,F1 F2
+KHUNG,10,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",LINH KIEN THUONG - chua chon ma,FS1 FS2 FS3 FS4 FS5 FS6 FS7 FS8 FS9 FS10
+KHUNG,1,gPV 2A 1500VDC 10x85,Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85 (chong ngan mach nhanh xa). CHUA CHON MA,CHUA CHON MA,F3
+KHUNG,1,KB - TE ECK100BH5AAA,"Contactor DC 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5",DA DUYET 13/12/2026 - lay tu kho RB,K1
+KHUNG,1,KBP - TE ECK100BH5AAA (nap mem),"Contactor DC 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5",DA DUYET 13/12/2026 - lay tu kho RB,K2
+KHUNG,1,KP+ - TE ECK250B,"Contactor DC 1000 VDC / 250 A, hai chieu, cuon 9-36 V co mach tiet kiem (khoi dong 3,6 A, giu 1,7 W), tiep diem phu NO - TE ECK250B (anh Hoai duyet 13/12/2026; ma dat hang day du CHUA doi chieu datasheet)",DA DUYET 13/12/2026 (anh Hoai),K3
+KHUNG,1,KP- - TE ECK250B,"Contactor DC 1000 VDC / 250 A, hai chieu, cuon 9-36 V co mach tiet kiem (khoi dong 3,6 A, giu 1,7 W), tiep diem phu NO - TE ECK250B (anh Hoai duyet 13/12/2026; ma dat hang day du CHUA doi chieu datasheet)",DA DUYET 13/12/2026 (anh Hoai),K4
+KHUNG,2,230uH 150A Isat>=220A,"Cuon cam 230 uH (>= 160 uH o 200 A), 150 A lien tuc, Isat >= 220 A, cach dien 1000 VDC voi dat - DAT RIENG, xem 02-thong-so-va-tinh-toan.md muc 3","DAT RIENG - chua co nha lam, chua thiet ke tu",L1 L2
+KHUNG,1,100R xung>=100J,"Dien tro nap mem 100 Ohm, chiu xung >= 100 J moi lan (tinh: 71 J), vo nhom bat khung. CHUA CHON MA",CHUA CHON MA,R1
+KHUNG,1,5k6 300W lien tuc,"Dien tro xa 5,6 k, vo nhom bat khung co tan nhiet, chiu LIEN TUC 170 W (976 V) + xung 120 J; chon co 300 W. CHUA CHON MA",CHUA CHON MA,R2
+KHUNG,1,Infineon FF450R12ME7_B11 (QU),"Mo-dun nua cau IGBT7 1200 V / 450 A EconoDUAL 3, de dong, cuc luc vit M6, chan phu ep (PressFIT) - Infineon FF450R12ME7_B11 (anh Hoai duyet 13/12/2026)",DA DUYET 13/12/2026 (anh Hoai),Q1
+KHUNG,1,Infineon FF450R12ME7_B11 (QL),"Mo-dun nua cau IGBT7 1200 V / 450 A EconoDUAL 3, de dong, cuc luc vit M6, chan phu ep (PressFIT) - Infineon FF450R12ME7_B11 (anh Hoai duyet 13/12/2026)",DA DUYET 13/12/2026 (anh Hoai),Q2
+KHUNG,1,Nguon +-15 V cho IN 200-S,"Nguon 24 V -> +-15 V >= 0,5 A moi nhanh cho LEM IN 200-S, ray DIN. CHUA CHON MA (bo C chi cap duoc ~0,33 A)",CHUA CHON MA,PS1
+KHUNG,1,KXA - ro-le cao ap THUONG DONG (xa),"Ro-le cao ap 1 cuc THUONG DONG >= 1000 VDC, >= 1 A, cuon 24 VDC: cap dien cuon = NGUNG xa, mat 24 V = tu xa (anh Hoai duyet Q2-3 phuong an A, 13/12/2026). CHUA CHON MA",CHUA CHON MA,K6
+KHUNG,1,BUS DC CHUNG (M8),"Terminal M8 1000 V, 100 A",LINH KIEN THUONG - chua chon ma,J1
+KHUNG,1,PACK (M8 / giac pack),"Terminal M8 1000 V, 200 A",LINH KIEN THUONG - chua chon ma,J2
+PD,1,Diem do can bang (khong noi),2 diem do roi cach xa nhau (chenh 488 V - KHONG dung header),KHONG PHAI LINH KIEN (lo tren bo mach),X15
+PD,1,Lay mau ap sang cau chi day do -> bo SD,"3 lo han day cao ap roi (lo 1,3 mm), moi lo nam trong mat dong cua net do",KHONG PHAI LINH KIEN (lo tren bo mach),X14
+PD,4,51k 3W,"Dien tro can bang 51 k 3 W 500 V, truc, chan xuyen lo. CHUA CHON MA",CHUA CHON MA,R3 R4 R5 R6
+PD,1,"Vao tu bus (sau KB): DCP2, DCN2","Lo M6 bat dau cot truc tiep len mat dong (pad 14 mm), 100 A. Kieu coc / dem CHUA CHON MA",CHUA CHON MA,X10
+PD,1,"Tu ra: VO1, VO2 (nhanh re tu cuon cam)","Lo M6 bat dau cot truc tiep len mat dong (pad 14 mm), 100 A. Kieu coc / dem CHUA CHON MA",CHUA CHON MA,X13
+PD,1,"Bat len cuc DC mo-dun QU (vit M6): 4 = DCP2, 3 = M","Lo bat vit M6 cuc luc EconoDUAL 3, cach nhau 22 mm",KHONG PHAI LINH KIEN (lo tren bo mach),X11
+PD,1,"Bat len cuc DC mo-dun QL (vit M6): 4 = M, 3 = DCN2","Lo bat vit M6 cuc luc EconoDUAL 3, cach nhau 22 mm",KHONG PHAI LINH KIEN (lo tren bo mach),X12
+PD,10,100uF 800V film,"Tu film DC-link 100 uF 800 V (700 V o 85 C), 4 chan buoc 52,5 x 20,3, 34,5 A rms - TDK B32778G8107 (anh Hoai duyet 13/12/2026). Dat cap dung sai J (+-5 %); 6 tu dau vao phai DO va GHEP CAP luc lap: tong hai nua lech <= 1 %",DA DUYET 13/12/2026 (anh Hoai),C1 C2 C3 C4 C5 C6 C7 C8 C9 C10
+GD-U,2,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",LINH KIEN THUONG - chua chon ma,D1 D3
+GD-U,1,7 chan phu mo-dun QU (PressFIT),7 lo ep chan phu EconoDUAL 3 theo ban ve datasheet FF450R12ME7_B11 (lo theo AN2006-05 cua Infineon - CHUA doc),KHONG PHAI LINH KIEN (lo tren bo mach),X1
+GD-U,2,MGJ3T24150505MC +15/-5V 120mA,"DC/DC cach ly 3 W vao 18-36 V, ra +15 V / -5 V 120 mA (cau hinh IGBT), 15 pF, duong ro 7 mm - Murata MGJ3T24150505MC. DE XUAT, CHUA DUYET (thay MGJ1 1 W: FF450 can ~2,1 W moi kenh o 16 kHz)",DE XUAT - CHO ANH HOAI DUYET,PS2 PS3
+GD-U,2,Rg_on 2R2 2W,Dien tro cong mo 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),LINH KIEN THUONG - chua chon ma,R8 R12
+GD-U,2,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),LINH KIEN THUONG - chua chon ma,R9 R13
+GD-U,1,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,DUNG LAI LOAI DA DUNG O AC/DC (ma day du xem BOM AC/DC),X2
+GD-U,2,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong, DESAT, Miller clamp, tat mem, UVLO, ra +-10 A - TI UCC21750 (da duyet o AC/DC)",DUNG LAI MA DA DUYET O AC/DC,U4 U5
+GD-U,2,1k,R 1 k 1% 0805,LINH KIEN THUONG - chua chon ma,R7 R11
+GD-U,2,10k,R 10 k 0805,LINH KIEN THUONG - chua chon ma,R10 R14
+GD-U,2,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),LINH KIEN THUONG - chua chon ma,D2 D4
+GD-U,2,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),LINH KIEN THUONG - chua chon ma,C11 C16
+GD-U,4,10uF 25V,Tu gom 10 uF 25 V X7R,LINH KIEN THUONG - chua chon ma,C12 C13 C17 C18
+GD-U,2,100nF,Tu gom 100 nF 50 V X7R,LINH KIEN THUONG - chua chon ma,C14 C19
+GD-U,2,10uF 25V,Tu gom 22 uF 25 V X7R,LINH KIEN THUONG - chua chon ma,C15 C20
+GD-L,2,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",LINH KIEN THUONG - chua chon ma,D5 D7
+GD-L,1,7 chan phu mo-dun QL (PressFIT),7 lo ep chan phu EconoDUAL 3 theo ban ve datasheet FF450R12ME7_B11 (lo theo AN2006-05 cua Infineon - CHUA doc),KHONG PHAI LINH KIEN (lo tren bo mach),X3
+GD-L,2,MGJ3T24150505MC +15/-5V 120mA,"DC/DC cach ly 3 W vao 18-36 V, ra +15 V / -5 V 120 mA (cau hinh IGBT), 15 pF, duong ro 7 mm - Murata MGJ3T24150505MC. DE XUAT, CHUA DUYET (thay MGJ1 1 W: FF450 can ~2,1 W moi kenh o 16 kHz)",DE XUAT - CHO ANH HOAI DUYET,PS4 PS5
+GD-L,2,Rg_on 2R2 2W,Dien tro cong mo 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),LINH KIEN THUONG - chua chon ma,R16 R20
+GD-L,2,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),LINH KIEN THUONG - chua chon ma,R17 R21
+GD-L,1,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,DUNG LAI LOAI DA DUNG O AC/DC (ma day du xem BOM AC/DC),X4
+GD-L,2,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong, DESAT, Miller clamp, tat mem, UVLO, ra +-10 A - TI UCC21750 (da duyet o AC/DC)",DUNG LAI MA DA DUYET O AC/DC,U6 U7
+GD-L,2,1k,R 1 k 1% 0805,LINH KIEN THUONG - chua chon ma,R15 R19
+GD-L,2,10k,R 10 k 0805,LINH KIEN THUONG - chua chon ma,R18 R22
+GD-L,2,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),LINH KIEN THUONG - chua chon ma,D6 D8
+GD-L,2,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),LINH KIEN THUONG - chua chon ma,C21 C26
+GD-L,4,10uF 25V,Tu gom 10 uF 25 V X7R,LINH KIEN THUONG - chua chon ma,C22 C23 C27 C28
+GD-L,2,100nF,Tu gom 100 nF 50 V X7R,LINH KIEN THUONG - chua chon ma,C24 C29
+GD-L,2,10uF 25V,Tu gom 22 uF 25 V X7R,LINH KIEN THUONG - chua chon ma,C25 C30
+SD,4,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",LINH KIEN THUONG - chua chon ma,PS6 PS7 PS8 PS9
+SD,1,"Mien M: DCP2, VO1, tham chieu M","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",KHONG PHAI LINH KIEN (lo tren bo mach),X5
+SD,1,"Mien N: M (day rieng), BUSF, tham chieu DCN2","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",KHONG PHAI LINH KIEN (lo tren bo mach),X6
+SD,1,"Mien O2: M (day rieng), tham chieu VO2","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",KHONG PHAI LINH KIEN (lo tren bo mach),X7
+SD,1,"Mien PK: PKP, tham chieu PKN","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",KHONG PHAI LINH KIEN (lo tren bo mach),X8
+SD,30,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",DUNG LAI LOAI DA DUNG O AC/DC (ma day du xem BOM AC/DC),R23 R24 R25 R26 R27 R29 R30 R31 R32 R33 R35 R36 R37 R38 R39 R41 R42 R43 R44 R45 R47 R48 R49 R50 R51 R53 R54 R55 R56 R57
+SD,1,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),DUNG LAI LOAI DA DUNG O AC/DC (ma day du xem BOM AC/DC),X9
+SD,6,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",LINH KIEN THUONG - chua chon ma,U8 U9 U10 U11 U12 U13
+SD,4,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",LINH KIEN THUONG - chua chon ma,U14 U15 U16 U17
+SD,1,2k0 0.1%,R 2k0 0.1% 25 ppm,LINH KIEN THUONG - chua chon ma,R46
+SD,1,2k87 0.1%,R 2k87 0.1% 25 ppm,LINH KIEN THUONG - chua chon ma,R58
+SD,2,4k02 0.1%,R 4k02 0.1% 25 ppm,LINH KIEN THUONG - chua chon ma,R34 R52
+SD,2,6k2 0.1%,R 6k2 0.1% 25 ppm,LINH KIEN THUONG - chua chon ma,R28 R40
+SD,1,6k65 0.1%,R 6k65 0.1% 25 ppm,LINH KIEN THUONG - chua chon ma,R59
+SD,6,1nF C0G,Tu 1 nF C0G,LINH KIEN THUONG - chua chon ma,C31 C33 C35 C37 C39 C41
+SD,8,1uF 25V,Tu gom 1 uF X7R 25 V,LINH KIEN THUONG - chua chon ma,C43 C44 C45 C46 C47 C48 C49 C50
+SD,6,100nF,Tu gom 100 nF 50 V X7R,LINH KIEN THUONG - chua chon ma,C32 C34 C36 C38 C40 C42
+KHUNG,2,Tan nhiet + quat cho 2 mo-dun,"Ton hao ban dan toi 1,33 kW / kenh (uoc luong +-30 %), Rth tan nhiet-khi <= 0,025 K/W - phien co khi chon",CHUA CHON - phien co khi,-
+KHUNG,1,"Nhanh dap R-C 470 uF + 0,3 Ohm (tuy chon)",Chi lap neu cap bus > 5 uH va firmware khong loc duoc - xem mo-phong/ket-qua.md,CHUA CHON MA - tuy chon,-

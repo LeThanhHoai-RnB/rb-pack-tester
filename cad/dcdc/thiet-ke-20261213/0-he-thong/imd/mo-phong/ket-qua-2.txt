@@ -1,0 +1,436 @@
+
+== KHONG co BMS, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       >20M    >20M    >20M    NHANH  9       | >20M     0.97     -
+1.00M / 1.00M    | TIN       499k    999k    999k    NHANH  9       | 500k     1.00     -
+200k / 200k      | TIN       100k    200k    200k    NHANH  9       | 100k     1.00     -
+100k / >20M      | TIN       100k    100k    >20M    NHANH  13      | 100k     1.00     2.4
+>20M / 100k      | TIN       100k    >20M    100k    NHANH  9       | 100k     1.00     2.3
+500k / >20M      | TIN       494k    499k    >20M    NHANH  13      | 495k     1.00     -
+50k / >20M       | TIN       50k     50k     >20M    NHANH  13      | 50k      1.00     2.1
+>20M / 50k       | TIN       50k     >20M    50k     NHANH  9       | 50k      1.00     2.1
+10k / >20M       | TIN       10k     10k     >20M    NHANH  9       | 10k      0.98     2.0
+300k / >20M      | TIN       298k    300k    >20M    NHANH  13      | 298k     1.00     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== KHONG co BMS, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       14.02M  >20M    >20M    NHANH  22      | >20M     0.56     -
+1.00M / 1.00M    | TIN       493k    986k    986k    NHANH  13      | 500k     0.99     -
+200k / 200k      | TIN       99k     199k    199k    NHANH  9       | 100k     0.99     -
+100k / >20M      | TIN       99k     100k    >20M    NHANH  13      | 100k     0.99     3.8
+>20M / 100k      | TIN       99k     >20M    100k    NHANH  9       | 100k     0.99     3.6
+500k / >20M      | TIN       491k    497k    >20M    NHANH  72      | 495k     0.99     -
+50k / >20M       | TIN       50k     50k     >20M    NHANH  13      | 50k      1.00     2.6
+>20M / 50k       | TIN       50k     >20M    50k     NHANH  9       | 50k      1.00     2.6
+10k / >20M       | TIN       10k     10k     >20M    NHANH  13      | 10k      0.98     2.1
+300k / >20M      | TIN       295k    298k    >20M    NHANH  13      | 298k     0.99     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== KHONG co BMS, bus 0 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       >20M    -       -       NHANH  9       | >20M     0.97     -
+1.00M / 1.00M    | TIN       499k    -       -       NHANH  9       | 500k     1.00     -
+200k / 200k      | TIN       100k    -       -       NHANH  9       | 100k     1.00     -
+100k / >20M      | TIN       100k    -       -       NHANH  9       | 100k     1.00     -
+>20M / 100k      | TIN       100k    -       -       NHANH  9       | 100k     1.00     -
+500k / >20M      | TIN       494k    -       -       NHANH  9       | 495k     1.00     -
+50k / >20M       | TIN       50k     -       -       NHANH  9       | 50k      1.00     -
+>20M / 50k       | TIN       50k     -       -       NHANH  9       | 50k      1.00     -
+10k / >20M       | TIN       10k     -       -       NHANH  9       | 10k      0.98     -
+300k / >20M      | TIN       298k    -       -       NHANH  9       | 298k     1.00     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 0.3 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       961k    -       -       CHAM   63      | >20M     0.04     -
+1.00M / 1.00M    | TIN       333k    -       -       CHAM   63      | 500k     0.67     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+500k / >20M      | TIN       331k    -       -       CHAM   63      | 495k     0.67     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      0.99     2.0
+300k / >20M      | TIN       230k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.99 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 0.3 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       737k    -       -       CHAM   63      | >20M     0.03     -
+1.00M / 1.00M    | TIN       327k    -       -       CHAM   63      | 500k     0.65     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+500k / >20M      | TIN       325k    -       -       CHAM   63      | 495k     0.66     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     8.6
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     5.9
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      0.99     2.1
+300k / >20M      | TIN       229k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.99 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 0.5 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       961k    -       -       CHAM   63      | >20M     0.04     -
+1.00M / 1.00M    | TIN       333k    -       -       CHAM   63      | 500k     0.67     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+500k / >20M      | TIN       331k    -       -       CHAM   63      | 495k     0.67     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      0.99     2.0
+300k / >20M      | TIN       230k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.99 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 0.5 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       737k    -       -       CHAM   63      | >20M     0.03     -
+1.00M / 1.00M    | TIN       327k    -       -       CHAM   63      | 500k     0.65     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+500k / >20M      | TIN       325k    -       -       CHAM   63      | 495k     0.66     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      0.99     2.1
+300k / >20M      | TIN       229k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.99 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 1.3 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       830k    -       -       CHAM   87      | >20M     0.03     -
+1.00M / 1.00M    | TIN       298k    -       -       CHAM   87      | 500k     0.60     -
+200k / 200k      | TIN       85k     -       -       CHAM   87      | 100k     0.85     -
+100k / >20M      | TIN       84k     -       -       CHAM   87      | 100k     0.85     -
+>20M / 100k      | TIN       84k     -       -       CHAM   87      | 100k     0.85     -
+500k / >20M      | TIN       296k    -       -       CHAM   87      | 495k     0.60     -
+50k / >20M       | TIN       45k     -       -       CHAM   63      | 50k      0.90     -
+>20M / 50k       | TIN       45k     -       -       CHAM   63      | 50k      0.90     -
+10k / >20M       | TIN       9k      -       -       CHAM   63      | 10k      0.94     2.0
+300k / >20M      | TIN       208k    -       -       CHAM   87      | 298k     0.70     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.94 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 1.3 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       836k    -       -       CHAM   63      | >20M     0.03     -
+1.00M / 1.00M    | TIN       310k    -       -       CHAM   63      | 500k     0.62     -
+200k / 200k      | TIN       83k     -       -       CHAM   63      | 100k     0.83     -
+100k / >20M      | TIN       83k     -       -       CHAM   63      | 100k     0.83     -
+>20M / 100k      | TIN       83k     -       -       CHAM   63      | 100k     0.83     -
+500k / >20M      | TIN       308k    -       -       CHAM   63      | 495k     0.62     -
+50k / >20M       | TIN       44k     -       -       CHAM   63      | 50k      0.87     -
+>20M / 50k       | TIN       44k     -       -       CHAM   63      | 50k      0.87     -
+10k / >20M       | TIN       9k      -       -       CHAM   63      | 10k      0.93     2.1
+300k / >20M      | TIN       215k    -       -       CHAM   63      | 298k     0.72     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.93 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'alt' 1 M, doi moi 2.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       961k    -       -       CHAM   63      | >20M     0.04     -
+1.00M / 1.00M    | TIN       333k    -       -       CHAM   63      | 500k     0.67     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   67      | 100k     0.91     -
+500k / >20M      | TIN       331k    -       -       CHAM   63      | 495k     0.67     -
+50k / >20M       | KHONG TIN -       -       -       CHAM   -       | 50k      -        6.0
+>20M / 50k       | KHONG TIN -       -       -       NHANH  -       | 50k      -        4.0
+10k / >20M       | KHONG TIN -       -       -       NHANH  -       | 10k      -        2.0
+300k / >20M      | TIN       230k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.91 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 3 / 10
+
+== BMS 'alt' 1 M, doi moi 2.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       737k    -       -       CHAM   63      | >20M     0.03     -
+1.00M / 1.00M    | TIN       327k    -       -       CHAM   63      | 500k     0.65     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+500k / >20M      | TIN       325k    -       -       CHAM   63      | 495k     0.66     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     6.1
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     4.1
+10k / >20M       | KHONG TIN -       -       -       CHAM   -       | 10k      -        2.1
+300k / >20M      | TIN       229k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.95 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 1 / 10
+
+== BMS 'alt' 1 M, doi moi 3.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       961k    -       -       CHAM   63      | >20M     0.04     -
+1.00M / 1.00M    | TIN       333k    -       -       CHAM   63      | 500k     0.67     -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        2.3
+>20M / 100k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        5.2
+500k / >20M      | TIN       331k    -       -       CHAM   63      | 495k     0.67     -
+50k / >20M       | KHONG TIN -       -       -       NHANH  -       | 50k      -        2.1
+>20M / 50k       | KHONG TIN -       -       -       NHANH  -       | 50k      -        5.0
+10k / >20M       | KHONG TIN -       -       -       NHANH  -       | 10k      -        2.0
+300k / >20M      | TIN       230k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.77 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 6 / 10
+
+== BMS 'alt' 1 M, doi moi 3.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       737k    -       -       CHAM   63      | >20M     0.03     -
+1.00M / 1.00M    | TIN       327k    -       -       CHAM   63      | 500k     0.65     -
+200k / 200k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     -
+100k / >20M      | TIN       91k     -       -       CHAM   63      | 100k     0.91     8.7
+>20M / 100k      | TIN       91k     -       -       CHAM   63      | 100k     0.91     5.8
+500k / >20M      | TIN       325k    -       -       CHAM   63      | 495k     0.66     -
+50k / >20M       | TIN       48k     -       -       CHAM   63      | 50k      0.95     2.6
+>20M / 50k       | TIN       48k     -       -       CHAM   63      | 50k      0.95     5.1
+10k / >20M       | KHONG TIN -       -       -       NHANH  -       | 10k      -        2.1
+300k / >20M      | TIN       229k    -       -       CHAM   63      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.95 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 1 / 10
+
+== BMS 'alt' 1 M, doi moi 5.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN 91k     199k    166k    NHANH  59      | 100k     -        -
+100k / >20M      | KHONG TIN 90k     100k    976k    NHANH  59      | 100k     -        2.3
+>20M / 100k      | KHONG TIN 90k     >20M    91k     NHANH  59      | 100k     -        7.1
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN 47k     50k     972k    NHANH  59      | 50k      -        2.1
+>20M / 50k       | KHONG TIN 47k     >20M    47k     NHANH  59      | 50k      -        7.0
+10k / >20M       | TIN       10k     10k     >20M    NHANH  59      | 10k      0.99     2.0
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.99 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 9 / 10
+
+== BMS 'alt' 1 M, doi moi 5.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       NHANH  -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        3.5
+>20M / 100k      | KHONG TIN -       -       -       NHANH  -       | 100k     -        7.7
+500k / >20M      | KHONG TIN -       -       -       NHANH  -       | 495k     -        -
+50k / >20M       | KHONG TIN -       -       -       CHAM   -       | 50k      -        2.6
+>20M / 50k       | KHONG TIN -       -       -       NHANH  -       | 50k      -        7.1
+10k / >20M       | KHONG TIN 10k     10k     942k    NHANH  59      | 10k      -        2.1
+300k / >20M      | KHONG TIN -       -       -       NHANH  -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 10 / 10
+
+== BMS 'alt' 1 M, doi moi 10.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN 964k    982k    >20M    NHANH  148     | >20M     -        -
+1.00M / 1.00M    | KHONG TIN 333k    500k    1.00M   NHANH  28      | 500k     -        -
+200k / 200k      | TIN       91k     200k    167k    NHANH  28      | 100k     0.91     -
+100k / >20M      | TIN       91k     100k    980k    NHANH  28      | 100k     0.91     2.3
+>20M / 100k      | TIN       91k     >20M    91k     NHANH  9       | 100k     0.91     12.1
+500k / >20M      | KHONG TIN 331k    333k    >20M    NHANH  28      | 495k     -        -
+50k / >20M       | TIN       48k     50k     980k    NHANH  28      | 50k      0.95     2.1
+>20M / 50k       | TIN       48k     >20M    48k     NHANH  9       | 50k      0.95     12.0
+10k / >20M       | TIN       10k     10k     977k    NHANH  9       | 10k      0.98     2.0
+300k / >20M      | TIN       230k    300k    980k    NHANH  28      | 298k     0.77     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.98 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 3 / 10
+
+== BMS 'alt' 1 M, doi moi 10.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       NHANH  -       | 500k     -        -
+200k / 200k      | KHONG TIN 92k     168k    201k    NHANH  28      | 100k     -        -
+100k / >20M      | KHONG TIN 91k     92k     >20M    NHANH  28      | 100k     -        3.5
+>20M / 100k      | KHONG TIN 91k     990k    101k    NHANH  28      | 100k     -        12.7
+500k / >20M      | KHONG TIN -       -       -       NHANH  -       | 495k     -        -
+50k / >20M       | TIN       48k     50k     980k    NHANH  28      | 50k      0.95     2.6
+>20M / 50k       | TIN       48k     >20M    48k     NHANH  9       | 50k      0.95     12.1
+10k / >20M       | TIN       10k     10k     977k    NHANH  28      | 10k      0.98     2.1
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.98 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 7 / 10
+
+== BMS 'gap' 1 M, doi moi 0.3 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       1.86M   -       -       CHAM   63      | >20M     0.07     -
+1.00M / 1.00M    | TIN       401k    -       -       CHAM   63      | 500k     0.80     -
+200k / 200k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+100k / >20M      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+>20M / 100k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+500k / >20M      | TIN       398k    -       -       CHAM   63      | 495k     0.80     -
+50k / >20M       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+>20M / 50k       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      1.00     2.0
+300k / >20M      | TIN       260k    -       -       CHAM   63      | 298k     0.87     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'gap' 1 M, doi moi 0.3 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN 1.22M   -       -       CHAM   63      | >20M     -        -
+1.00M / 1.00M    | TIN       386k    -       -       CHAM   63      | 500k     0.77     -
+200k / 200k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+100k / >20M      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+>20M / 100k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+500k / >20M      | TIN       383k    -       -       CHAM   63      | 495k     0.77     -
+50k / >20M       | TIN       49k     -       -       CHAM   63      | 50k      0.98     3.0
+>20M / 50k       | TIN       49k     -       -       CHAM   63      | 50k      0.98     2.7
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      1.00     2.1
+300k / >20M      | TIN       257k    -       -       CHAM   63      | 298k     0.86     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 1 / 10
+
+== BMS 'gap' 1 M, doi moi 0.5 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       1.87M   -       -       CHAM   63      | >20M     0.07     -
+1.00M / 1.00M    | TIN       402k    -       -       CHAM   63      | 500k     0.80     -
+200k / 200k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+100k / >20M      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+>20M / 100k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+500k / >20M      | TIN       399k    -       -       CHAM   63      | 495k     0.81     -
+50k / >20M       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+>20M / 50k       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      1.00     2.0
+300k / >20M      | TIN       261k    -       -       CHAM   63      | 298k     0.87     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 0 / 10
+
+== BMS 'gap' 1 M, doi moi 0.5 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN 1.22M   -       -       CHAM   63      | >20M     -        -
+1.00M / 1.00M    | TIN       386k    -       -       CHAM   63      | 500k     0.77     -
+200k / 200k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+100k / >20M      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+>20M / 100k      | TIN       95k     -       -       CHAM   63      | 100k     0.95     -
+500k / >20M      | TIN       383k    -       -       CHAM   63      | 495k     0.77     -
+50k / >20M       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+>20M / 50k       | TIN       49k     -       -       CHAM   63      | 50k      0.98     -
+10k / >20M       | TIN       10k     -       -       CHAM   63      | 10k      1.00     2.1
+300k / >20M      | TIN       257k    -       -       CHAM   63      | 298k     0.86     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 1 / 10
+
+== BMS 'gap' 1 M, doi moi 1.3 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN 1.50M   -       -       CHAM   117     | >20M     -        -
+1.00M / 1.00M    | KHONG TIN 423k    -       -       CHAM   87      | 500k     -        -
+200k / 200k      | KHONG TIN 110k    -       -       CHAM   87      | 100k     -        -
+100k / >20M      | KHONG TIN 111k    -       -       CHAM   87      | 100k     -        2.3
+>20M / 100k      | KHONG TIN 108k    -       -       CHAM   87      | 100k     -        3.5
+500k / >20M      | KHONG TIN 472k    -       -       CHAM   87      | 495k     -        -
+50k / >20M       | KHONG TIN 57k     -       -       CHAM   87      | 50k      -        2.1
+>20M / 50k       | KHONG TIN 55k     -       -       CHAM   87      | 50k      -        3.3
+10k / >20M       | KHONG TIN -       -       -       CHAM   -       | 10k      -        2.0
+300k / >20M      | KHONG TIN 307k    -       -       CHAM   87      | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.00 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 10 / 10
+
+== BMS 'gap' 1 M, doi moi 1.3 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN 1.22M   -       -       CHAM   141     | >20M     -        -
+1.00M / 1.00M    | TIN       424k    -       -       CHAM   63      | 500k     0.85     -
+200k / 200k      | KHONG TIN 82k     -       -       CHAM   87      | 100k     -        -
+100k / >20M      | KHONG TIN 107k    -       -       CHAM   87      | 100k     -        6.8
+>20M / 100k      | KHONG TIN 82k     -       -       CHAM   87      | 100k     -        4.3
+500k / >20M      | TIN       427k    -       -       CHAM   63      | 495k     0.86     -
+50k / >20M       | KHONG TIN 56k     -       -       CHAM   87      | 50k      -        2.6
+>20M / 50k       | KHONG TIN 54k     -       -       CHAM   87      | 50k      -        3.4
+10k / >20M       | KHONG TIN -       -       -       NHANH  -       | 10k      -        2.1
+300k / >20M      | TIN       305k    -       -       CHAM   117     | 298k     1.02     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.02 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 7 / 10
+
+== BMS 'gap' 1 M, doi moi 2.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        2.3
+>20M / 100k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        4.2
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN -       -       -       NHANH  -       | 50k      -        2.1
+>20M / 50k       | KHONG TIN -       -       -       NHANH  -       | 50k      -        4.0
+10k / >20M       | TIN       9k      9k      11.29M  NHANH  28      | 10k      0.88     2.0
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.88 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 9 / 10
+
+== BMS 'gap' 1 M, doi moi 2.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | TIN       2.51M   -       -       CHAM   249     | >20M     0.10     -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        3.5
+>20M / 100k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        5.0
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN -       -       -       CHAM   -       | 50k      -        2.6
+>20M / 50k       | KHONG TIN -       -       -       CHAM   -       | 50k      -        4.1
+10k / >20M       | TIN       9k      9k      11.35M  NHANH  59      | 10k      0.88     2.1
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.88 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 8 / 10
+
+== BMS 'gap' 1 M, doi moi 3.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        2.3
+>20M / 100k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        5.2
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN -       -       -       NHANH  -       | 50k      -        2.1
+>20M / 50k       | KHONG TIN -       -       -       NHANH  -       | 50k      -        5.0
+10k / >20M       | TIN       9k      9k      >20M    NHANH  28      | 10k      0.94     2.0
+300k / >20M      | TIN       267k    -       -       CHAM   63      | 298k     0.90     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.94 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 8 / 10
+
+== BMS 'gap' 1 M, doi moi 3.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       CHAM   -       | 100k     -        3.5
+>20M / 100k      | KHONG TIN -       -       -       CHAM   -       | 100k     -        6.0
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN -       -       -       NHANH  -       | 50k      -        2.6
+>20M / 50k       | TIN       70k     >20M    69k     NHANH  118     | 50k      1.40     5.1
+10k / >20M       | TIN       9k      9k      >20M    NHANH  41      | 10k      0.95     2.1
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.40 ; so truong hop BAO TOT HON THAT > 15 %: 1 ; so truong hop KHONG TIN: 8 / 10
+
+== BMS 'gap' 1 M, doi moi 5.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       NHANH  -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       NHANH  -       | 500k     -        -
+200k / 200k      | KHONG TIN 100k    201k    201k    NHANH  59      | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       NHANH  -       | 100k     -        2.3
+>20M / 100k      | KHONG TIN 100k    >20M    100k    NHANH  59      | 100k     -        7.2
+500k / >20M      | KHONG TIN -       -       -       NHANH  -       | 495k     -        -
+50k / >20M       | KHONG TIN 50k     50k     >20M    NHANH  59      | 50k      -        2.1
+>20M / 50k       | KHONG TIN 50k     >20M    50k     NHANH  59      | 50k      -        7.0
+10k / >20M       | TIN       10k     10k     >20M    NHANH  9       | 10k      0.97     2.0
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.97 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 9 / 10
+
+== BMS 'gap' 1 M, doi moi 5.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       CHAM   -       | 500k     -        -
+200k / 200k      | KHONG TIN -       -       -       NHANH  -       | 100k     -        -
+100k / >20M      | KHONG TIN -       -       -       NHANH  -       | 100k     -        3.5
+>20M / 100k      | KHONG TIN -       -       -       NHANH  -       | 100k     -        7.8
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | KHONG TIN 45k     45k     >20M    CHAM   46      | 50k      -        2.6
+>20M / 50k       | TIN       48k     >20M    48k     NHANH  50      | 50k      0.97     7.1
+10k / >20M       | TIN       10k     10k     >20M    NHANH  22      | 10k      0.97     2.1
+300k / >20M      | KHONG TIN -       -       -       CHAM   -       | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 0.97 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 8 / 10
+
+== BMS 'gap' 1 M, doi moi 10.0 s, bus 880 V, Ce 1 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN >20M    >20M    >20M    NHANH  140     | >20M     -        -
+1.00M / 1.00M    | TIN       502k    1.00M   1.00M   NHANH  37      | 500k     1.00     -
+200k / 200k      | TIN       100k    200k    200k    NHANH  37      | 100k     1.00     -
+100k / >20M      | TIN       100k    100k    >20M    NHANH  37      | 100k     1.00     2.3
+>20M / 100k      | TIN       100k    >20M    100k    NHANH  9       | 100k     1.00     12.2
+500k / >20M      | TIN       497k    501k    >20M    NHANH  37      | 495k     1.00     -
+50k / >20M       | TIN       50k     50k     >20M    NHANH  37      | 50k      1.00     2.1
+>20M / 50k       | TIN       50k     >20M    50k     NHANH  9       | 50k      1.00     12.0
+10k / >20M       | TIN       10k     10k     >20M    NHANH  9       | 10k      0.97     2.0
+300k / >20M      | TIN       317k    317k    >20M    NHANH  37      | 298k     1.06     -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.06 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 1 / 10
+
+== BMS 'gap' 1 M, doi moi 10.0 s, bus 880 V, Ce 5 uF
+Rp / Rn that     | trang thai R// do  Rp do   Rn do   che do t tin s | R// that do/that  nhanh tho s
+>20M / >20M      | KHONG TIN -       -       -       CHAM   -       | >20M     -        -
+1.00M / 1.00M    | KHONG TIN -       -       -       NHANH  -       | 500k     -        -
+200k / 200k      | TIN       104k    208k    209k    NHANH  37      | 100k     1.04     -
+100k / >20M      | TIN       104k    104k    >20M    NHANH  18      | 100k     1.04     3.5
+>20M / 100k      | KHONG TIN 99k     >20M    99k     NHANH  37      | 100k     -        12.8
+500k / >20M      | KHONG TIN -       -       -       CHAM   -       | 495k     -        -
+50k / >20M       | TIN       47k     47k     >20M    NHANH  18      | 50k      0.94     2.6
+>20M / 50k       | TIN       50k     >20M    50k     NHANH  9       | 50k      1.00     12.1
+10k / >20M       | TIN       10k     10k     >20M    NHANH  13      | 10k      0.97     2.1
+300k / >20M      | KHONG TIN 233k    304k    998k    NHANH  46      | 298k     -        -
+-> do/that lon nhat (R// that <= 1 M, trang thai TIN): 1.04 ; so truong hop BAO TOT HON THAT > 15 %: 0 ; so truong hop KHONG TIN: 5 / 10
+
+#### TONG: 310 truong hop; BAO TOT HON THAT > 15 %: 1; KHONG TIN: 115

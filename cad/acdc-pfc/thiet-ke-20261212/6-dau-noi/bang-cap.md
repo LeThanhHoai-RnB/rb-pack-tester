@@ -23,8 +23,9 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W11 | Đầu vào FL1 → cầu chì nhánh FB1/4/7 (đoạn chưa có bảo vệ) | A2.5K | 3 | 450 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
 | W12 | FB1/4/7 → P2 X11 (phía lưới: MOV, tụ X) | A2.5 | 3 | 600 | Sau cầu chì 20 A |
 | W13 | Cọc lưới X4 của bo R → cầu chì nhánh FB2/5/8 (đoạn chưa có bảo vệ) | A2.5K | 3 | 350 | Giữ ngắn nhất có thể; cách điện kép, đi tách khỏi vỏ |
-| W14 | FB2/5/8 → P2 X12 (rơ-le nạp K2, tụ X, tụ Y) | A2.5 | 3 | 550 | Sau cầu chì 20 A |
-| W15 | P2 X13 → 3 điện trở nạp AC R1, R3, R5 | A2.5 | 3 | 650 | Sau cầu chì 20 A |
+| W14 | FB2/5/8 → P2 X12 (tụ X phía bộ biến đổi) | A2.5 | 3 | 550 | Sau cầu chì 20 A |
+| W15 | Contactor nạp K2 → 3 điện trở nạp AC R1, R3, R5 | A2.5 | 3 | 450 | Sau cầu chì 20 A |
+| W15B | FB2/5/8 → contactor nạp K2 (chung cọc cầu chì với W14) | A2.5 | 3 | 600 | Sau cầu chì 20 A; K2 gắn ray DIN (duyệt 13/12) |
 | W16 | Điện trở nạp AC → cầu chì FB10–12 | A2.5 | 3 | 600 | Sau cầu chì 20 A |
 | W16A | Cọc X5 của bo R (phía tải K1) → cầu chì FB10–12 (đoạn chưa có bảo vệ) | A2.5K | 3 | 400 | Đế cầu chì bắt sát bo R; giữ ngắn nhất có thể; cách điện kép |
 | W17 | Đầu vào cuộn 300 µH → cầu chì nhánh FB3/6/9 (đoạn chưa có bảo vệ) | A2.5K | 3 | 600 | Giữ ngắn nhất có thể; cách điện kép; mang dòng gợn tần số đóng cắt |
@@ -37,8 +38,8 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
-| W23 | P1 X7 → cầu chì dây đo FS4–FS6 (đoạn chưa có bảo vệ) | HV0.5 | 3 | 300 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
-| W24 | FS4–FS6 → S X19 (áp bus) | HV0.5 | 3 | 950 | Sau cầu chì 1 A 1500 V DC |
+| W23 | P1 X7 → cầu chì dây đo FS4–FS6 (đoạn chưa có bảo vệ) | HV0.5 | 3 | 350 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
+| W24 | FS4–FS6 → S X19 (áp bus) | HV0.5 | 3 | 900 | Sau cầu chì 1 A 1500 V DC |
 | W25 | P2 X17 → S X18 (áp lưới; cầu chì dây đo FS1–FS3 nằm trên bo P2) | HV0.5 | 3 | 400 | Sau cầu chì nhánh 20 A và cầu chì 1 A trên P2 |
 | W27 | Cầu đấu cổng DC J2 → cầu chì dây đo FS7, FS8 (đoạn chưa có bảo vệ) | HV0.5 | 2 | 350 | Giữ ngắn nhất có thể, đi tách khỏi vỏ |
 | W28 | FS7, FS8 → S X20 (áp cổng DC) | HV0.5 | 2 | 400 | Sau cầu chì 1 A 1500 V DC |
@@ -48,12 +49,12 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | Mã | Tuyến | Loại dây | Số lõi | Dài ~ [mm] | Ghi chú |
 |---|---|---|---|---|---|
 | W30 | Tín hiệu đo áp: S X21 ↔ C X28 (nối 1–1) | TP8 | 16 | 1000 | Mỗi cặp vi sai VS_*_P/N nằm trên một đôi xoắn |
-| W31 | PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1) | TP6 | 12 | 400 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
-| W32 | PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1) | TP6 | 12 | 450 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
-| W33 | PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1) | TP6 | 12 | 550 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W31 | PWM + nguồn driver: C X29 ↔ G-A X23 (nối 1–1) | TP6 | 14 | 400 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W32 | PWM + nguồn driver: C X30 ↔ G-B X25 (nối 1–1) | TP6 | 14 | 450 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
+| W33 | PWM + nguồn driver: C X31 ↔ G-C X27 (nối 1–1) | TP6 | 14 | 550 | Đi xa dây lực; bọc chống nhiễu nối GND một đầu phía bo C |
 | W34 | Cảm biến Hall U1 (gắn khung) ↔ C X32 | S3 | 3 | 450 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W35 | Cảm biến Hall U2 (gắn khung) ↔ C X33 | S3 | 3 | 450 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
-| W36 | Cảm biến Hall U3 (gắn khung) ↔ C X34 | S3 | 3 | 650 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
+| W36 | Cảm biến Hall U3 (gắn khung) ↔ C X34 | S3 | 3 | 600 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W37 | Cảm biến Hall U4 (gắn khung) ↔ C X35 | S3 | 3 | 1100 | Tín hiệu dòng (1:2000), điện trở tải nằm trên bo C |
 | W38 | 3 NTC tản nhiệt ↔ C X36 (3 đôi) | TP1 | 6 | 650 | NTC loại đầu cốt cách điện, bắt lên đế tản nhiệt cạnh từng mô-đun |
 
@@ -66,7 +67,7 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W42 | XT1 → bo rơ-le R giắc X6 (cuộn hút + giữ K1, tiếp điểm phụ) | C0.75 | 5 | 950 | Cáp 5 lõi; K1_AUX = 3 tiếp điểm thường đóng nối tiếp |
 | W43 | XT1 → cuộn K3 | C0.75 | 2 | 600 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
 | W44 | XT1 → cuộn K4 | C0.75 | 2 | 650 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
-| W45 | XT1 → cuộn K2 (giắc X16 trên bo P2) | C0.75 | 2 | 600 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
+| W45 | XT1 → cuộn K2 | C0.75 | 2 | 850 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
 | W46 | XT1 → cuộn K5 | C0.75 | 2 | 700 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
 | W47 | XT1 → cuộn K6 | C0.75 | 2 | 750 | Một đôi xoắn cho mỗi cuộn; contactor ECK100B có sẵn dây cuộn dài 300 mm — nối dài bằng đầu nối bọc co nhiệt |
 | W49 | XT1 → tiếp điểm phụ K3 | C0.75 | 2 | 600 | Một đôi xoắn |
@@ -100,15 +101,15 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | D16 | Dây đồng mềm 16 mm², điện áp định mức 1,5 kV DC, cách điện kép ≥ 90 °C | 3.8 m |
 | PE16 | Dây nối đất vàng-xanh 16 mm² | 0.8 m |
 | PE4 | Dây nối đất vàng-xanh 4 mm² | 4.2 m |
-| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 10.3 m |
+| A2.5 | Dây đồng mềm 2,5 mm², 0,6/1 kV, cách điện ≥ 90 °C | 11.6 m |
 | A2.5K | Dây 2,5 mm² cách điện kép 0,6/1 kV (đoạn ngắn trước cầu chì nhánh, đi tách khỏi vỏ và dây khác) | 5.2 m |
 | D2.5 | Dây đồng mềm 2,5 mm², 1,5 kV DC, cách điện kép | 4.3 m |
-| HV0.5 | Dây đo cao áp 0,5 mm², cách điện silicone ≥ 3 kV, đi tách từng sợi | 6.5 m |
-| TP8 | Cáp 8 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu IDC/crimp 2×8 bước 2,54 mm | 1.0 m |
-| TP6 | Cáp 6 đôi xoắn 0,14 mm² có bọc chống nhiễu, đầu 2×6 bước 2,54 mm | 1.4 m |
+| HV0.5 | Dây đo cao áp H1Z2Z2-K 1 × 1,5 mm² (EN 50618, 1,5 kV DC, cách điện kép), đi tách từng sợi | 6.5 m |
+| TP8 | Cáp 8 đôi xoắn dạng dẹt bước 1,27 mm (AWG 28), đầu IDC 2×8 bước 2,54 mm, dài ≤ 0,5 m | 1.0 m |
+| TP6 | Cáp 7 đôi xoắn dạng dẹt bước 1,27 mm (AWG 28), đầu IDC 2×7 bước 2,54 mm (Würth WR-BHD 14 cực), dài ≤ 0,5 m | 1.4 m |
 | S3 | Cáp 3 lõi 0,25 mm² có bọc chống nhiễu | 2.6 m |
 | TP1 | Đôi dây xoắn 0,25 mm² | 1.6 m |
-| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 24.1 m |
+| C0.75 | Dây điều khiển 0,75 mm², 300 V, xoắn đôi theo từng cuộn | 24.6 m |
 | C1.5 | Dây 1,5 mm², 300 V | 4.3 m |
 | CAN | Cáp CAN 2 đôi xoắn 0,22 mm², 120 Ω, có bọc chống nhiễu | 0.6 m |
 | CAM | Cắm trực tiếp bo–bo (cụm chân cắm 9 cực, bo driver úp ngang trên mô-đun), không có dây | — |
@@ -157,9 +158,12 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W14 | 1 | FB2.2 | P2 X12.1 | FVC_A | nâu L1 |
 | W14 | 2 | FB5.2 | P2 X12.2 | FVC_B | đen L2 |
 | W14 | 3 | FB8.2 | P2 X12.3 | FVC_C | xám L3 |
-| W15 | 1 | P2 X13.1 | R1.1 | PRE_A | nâu L1 |
-| W15 | 2 | P2 X13.2 | R3.1 | PRE_B | đen L2 |
-| W15 | 3 | P2 X13.3 | R5.1 | PRE_C | xám L3 |
+| W15 | 1 | K2.2 | R1.1 | Net-(K2-Pad2) | nâu L1 |
+| W15 | 2 | K2.4 | R3.1 | Net-(K2-Pad4) | đen L2 |
+| W15 | 3 | K2.6 | R5.1 | Net-(K2-Pad6) | xám L3 |
+| W15B | 1 | FB2.2 | K2.1 | FVC_A | nâu L1 |
+| W15B | 2 | FB5.2 | K2.3 | FVC_B | đen L2 |
+| W15B | 3 | FB8.2 | K2.5 | FVC_C | xám L3 |
 | W16 | 1 | R1.2 | FB10.2 | PRF_A | nâu L1 |
 | W16 | 2 | R3.2 | FB11.2 | PRF_B | đen L2 |
 | W16 | 3 | R5.2 | FB12.2 | PRF_C | xám L3 |
@@ -224,6 +228,8 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W31 | 10 | C X29.10 | G-A X23.10 | DRV_RDY | đôi 5 |
 | W31 | 11 | C X29.11 | G-A X23.11 | DRV_RST# | đôi 6 |
 | W31 | 12 | C X29.12 | G-A X23.12 | GND | đôi 6 |
+| W31 | 13 | C X29.13 | G-A X23.13 | +24V_DRV | đôi 7 |
+| W31 | 14 | C X29.14 | G-A X23.14 | GND | đôi 7 |
 | W32 | 1 | C X30.1 | G-B X25.1 | +24V_DRV | đôi 1 |
 | W32 | 2 | C X30.2 | G-B X25.2 | GND | đôi 1 |
 | W32 | 3 | C X30.3 | G-B X25.3 | +3V3 | đôi 2 |
@@ -236,6 +242,8 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W32 | 10 | C X30.10 | G-B X25.10 | DRV_RDY | đôi 5 |
 | W32 | 11 | C X30.11 | G-B X25.11 | DRV_RST# | đôi 6 |
 | W32 | 12 | C X30.12 | G-B X25.12 | GND | đôi 6 |
+| W32 | 13 | C X30.13 | G-B X25.13 | +24V_DRV | đôi 7 |
+| W32 | 14 | C X30.14 | G-B X25.14 | GND | đôi 7 |
 | W33 | 1 | C X31.1 | G-C X27.1 | +24V_DRV | đôi 1 |
 | W33 | 2 | C X31.2 | G-C X27.2 | GND | đôi 1 |
 | W33 | 3 | C X31.3 | G-C X27.3 | +3V3 | đôi 2 |
@@ -248,6 +256,8 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W33 | 10 | C X31.10 | G-C X27.10 | DRV_RDY | đôi 5 |
 | W33 | 11 | C X31.11 | G-C X27.11 | DRV_RST# | đôi 6 |
 | W33 | 12 | C X31.12 | G-C X27.12 | GND | đôi 6 |
+| W33 | 13 | C X31.13 | G-C X27.13 | +24V_DRV | đôi 7 |
+| W33 | 14 | C X31.14 | G-C X27.14 | GND | đôi 7 |
 | W34 | 1 | C X32.1 | U1.V+ | +15V_H | đỏ +15 V |
 | W34 | 2 | C X32.2 | U1.M | IHALL_A | trắng tín hiệu |
 | W34 | 3 | C X32.3 | U1.V- | -15V_H | xanh −15 V |
@@ -288,8 +298,8 @@ Chiều dài là ước lượng từ mô hình khối 3D (đường đi vuông 
 | W43 | 2 | XT1 K3 | K3.A2 | COIL_K3 | trắng |
 | W44 | 1 | XT1 24S | K4.A1 | +24V_SAFE | đỏ |
 | W44 | 2 | XT1 K4 | K4.A2 | COIL_K4 | trắng |
-| W45 | 1 | XT1 24S | P2 X16.1 | +24V_SAFE | đỏ |
-| W45 | 2 | XT1 K2 | P2 X16.2 | COIL_K2 | trắng |
+| W45 | 1 | XT1 24S | K2.A1 | +24V_SAFE | đỏ |
+| W45 | 2 | XT1 K2 | K2.A2 | COIL_K2 | trắng |
 | W46 | 1 | XT1 24S | K5.A1 | +24V_SAFE | đỏ |
 | W46 | 2 | XT1 K5 | K5.A2 | COIL_K5 | trắng |
 | W47 | 1 | XT1 24S | K6.A1 | +24V_SAFE | đỏ |

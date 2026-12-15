@@ -48,39 +48,47 @@ R29,"150k 3W",R_AXIAL_3W_P17.5,321.25,14
 C42,"1000uF 400V 105C",CAP_D35_P10,310,165
 R30,"150k 3W",R_AXIAL_3W_P17.5,321.25,6
 M1,"Vincotech 30-FT12NIA200H7-LG00F18 (Q1-Q4, D1-D2) - o MAT DUOI",VINCOTECH_FLOW2_4T13_46P,85,275
-C13,"2.2uF 900V film",CAP_FILM_P27.5,65,228
-C14,"2.2uF 900V film",CAP_FILM_P27.5,105,228
+C13,"2.2uF 900V film",CAP_FILM_B32656_P37.5,62,216
+C14,"2.2uF 900V film",CAP_FILM_B32656_P37.5,108,216
 X8,"Giac bo driver G-A",CUM_CHAN_CAM_BO_BO_9_CUC_D1,85,275
-D7,"2x diode nhanh 1kV nt",D_2x_NOI_TIEP_P10_GIUCHO,47,265.5
+D7,"2x diode nhanh 1kV nt",D_2xSMA_NOI_TIEP,45.8,265.5
 XT1,"NTC trong mo-dun pha A - DU PHONG, coi nhu CAO AP",DAU_DAY_2P_P5.08,52.94,347
 HGA1,"Lo tru nhua M3 x 11 do bo driver",LO_M3,37,242.5
 HGA2,"Lo tru nhua M3 x 11 do bo driver",LO_M3,139.5,269
 HGA3,"Lo tru nhua M3 x 11 do bo driver",LO_M3,35,331
 HGA4,"Lo tru nhua M3 x 11 do bo driver",LO_M3,139,331
 M2,"Vincotech 30-FT12NIA200H7-LG00F18 (Q5-Q8, D3-D4) - o MAT DUOI",VINCOTECH_FLOW2_4T13_46P,207,275
-C15,"2.2uF 900V film",CAP_FILM_P27.5,187,228
-C16,"2.2uF 900V film",CAP_FILM_P27.5,227,228
+C15,"2.2uF 900V film",CAP_FILM_B32656_P37.5,184,216
+C16,"2.2uF 900V film",CAP_FILM_B32656_P37.5,230,216
 X9,"Giac bo driver G-B",CUM_CHAN_CAM_BO_BO_9_CUC_D1,207,275
-D15,"2x diode nhanh 1kV nt",D_2x_NOI_TIEP_P10_GIUCHO,169,265.5
+D15,"2x diode nhanh 1kV nt",D_2xSMA_NOI_TIEP,167.8,265.5
 XT2,"NTC trong mo-dun pha B - DU PHONG, coi nhu CAO AP",DAU_DAY_2P_P5.08,174.94,347
 HGB1,"Lo tru nhua M3 x 11 do bo driver",LO_M3,159,242.5
 HGB2,"Lo tru nhua M3 x 11 do bo driver",LO_M3,261.5,269
 HGB3,"Lo tru nhua M3 x 11 do bo driver",LO_M3,157,331
 HGB4,"Lo tru nhua M3 x 11 do bo driver",LO_M3,261,331
 M3,"Vincotech 30-FT12NIA200H7-LG00F18 (Q9-Q12, D5-D6) - o MAT DUOI",VINCOTECH_FLOW2_4T13_46P,329,275
-C17,"2.2uF 900V film",CAP_FILM_P27.5,309,228
-C18,"2.2uF 900V film",CAP_FILM_P27.5,349,228
+C17,"2.2uF 900V film",CAP_FILM_B32656_P37.5,306,216
+C18,"2.2uF 900V film",CAP_FILM_B32656_P37.5,352,216
 X10,"Giac bo driver G-C",CUM_CHAN_CAM_BO_BO_9_CUC_D1,329,275
-D23,"2x diode nhanh 1kV nt",D_2x_NOI_TIEP_P10_GIUCHO,291,265.5
+D23,"2x diode nhanh 1kV nt",D_2xSMA_NOI_TIEP,289.8,265.5
 XT3,"NTC trong mo-dun pha C - DU PHONG, coi nhu CAO AP",DAU_DAY_2P_P5.08,296.94,347
 HGC1,"Lo tru nhua M3 x 11 do bo driver",LO_M3,281,242.5
 HGC2,"Lo tru nhua M3 x 11 do bo driver",LO_M3,383.5,269
 HGC3,"Lo tru nhua M3 x 11 do bo driver",LO_M3,279,331
 HGC4,"Lo tru nhua M3 x 11 do bo driver",LO_M3,383,331
-X1,"Coc AC ra cuon L1 (3 x M6)",COC_M6_X3,215,380
-X2,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",COC_M6_M6_M5,375,130
+X1,"Coc AC ra cuon L1 (3 x M6)",WE_7461097_M6_X3,215,380
+X2,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",WE_7461097_X2_7461147,375,130
 X3,"Dau day dien tro xa (gan khung)",DAU_DAY_2P_P24,57,30
 X7,"Lay mau ap bus sang bo S",DAU_DAY_CAO_AP_3P_P20,30,130
+RL1,"120k 1W 2512",R_2512,13,104
+RL2,"120k 1W 2512",R_2512,13,113
+RL3,"120k 1W 2512",R_2512,13,122
+RL4,"120k 1W 2512",R_2512,13,139
+RL5,"120k 1W 2512",R_2512,13,148
+RL6,"120k 1W 2512",R_2512,13,157
+DL1,"LED do hieu suat cao",LED_0805,13,130.5
+DZ1,"Zener 5V1 (bao ve LED)",D_SOD123,6.5,130.5
 H1,"Lo bat M4 (tru cach dien)",LO_M4,6,6
 H2,"Lo bat M4 (tru cach dien)",LO_M4,408,6
 H3,"Lo bat M4 (tru cach dien)",LO_M4,6,394

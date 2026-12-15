@@ -1,0 +1,66 @@
+TINH NHIET SO BO MO-DUN DC->DC - mo hinh giai tich; quat va ton hao la GIA DINH. Moi truong 45 C.
+He so can ngoai tan nhiet K = 8.8 (loc + 2 cuon cam + cua sau), tiet dien kenh 0.0524 m2
+
+1) Tro nhiet va luu luong theo loai tan nhiet (de rong 380, canh cao 90):
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    3 quat: 85 canh, Q 0.181 m3/s, v khe  6.8 m/s, Rth 0.0251 K/W
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    2 quat: 85 canh, Q 0.139 m3/s, v khe  5.2 m/s, Rth 0.0276 K/W
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                3 quat: 33 canh, Q 0.202 m3/s, v khe  6.6 m/s, Rth 0.0514 K/W
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                2 quat: 33 canh, Q 0.151 m3/s, v khe  4.9 m/s, Rth 0.0573 K/W
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             3 quat: 40 canh, Q 0.199 m3/s, v khe  6.9 m/s, Rth 0.0426 K/W
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             2 quat: 40 canh, Q 0.149 m3/s, v khe  5.2 m/s, Rth 0.0473 K/W
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           3 quat: 40 canh, Q 0.197 m3/s, v khe  6.8 m/s, Rth 0.0368 K/W
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           2 quat: 40 canh, Q 0.148 m3/s, v khe  5.1 m/s, Rth 0.0407 K/W
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    3 quat: 48 canh, Q 0.197 m3/s, v khe  6.6 m/s, Rth 0.0331 K/W
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    2 quat: 48 canh, Q 0.148 m3/s, v khe  5.0 m/s, Rth 0.0365 K/W
+
+2) Nhiet do de tan nhiet / gio ra, 3 quat va khi hong 1 quat (nhiet do moi noi CHUA tinh: chua co Rth cua mo-dun de xuat):
+   Nguong: de <= 80 C (muc tieu cua phien phan cung, giao-cho-co-khi.md muc 2).
+   --- 800 V / 62,5 A: ban dan 530 W, cuon cam 60 W, khoang dien tu 61 W
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    | 3q: de  58, gio ra 48 C DAT | 2q: de  60, gio ra 49 C DAT
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                | 3q: de  72, gio ra 48 C DAT | 2q: de  75, gio ra 49 C DAT
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             | 3q: de  68, gio ra 48 C DAT | 2q: de  70, gio ra 49 C DAT
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           | 3q: de  64, gio ra 48 C DAT | 2q: de  67, gio ra 49 C DAT
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    | 3q: de  63, gio ra 48 C DAT | 2q: de  64, gio ra 49 C DAT
+   --- 500 V / 100 A: ban dan 870 W, cuon cam 120 W, khoang dien tu 85 W
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    | 3q: de  67, gio ra 50 C DAT | 2q: de  69, gio ra 52 C DAT
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                | 3q: de  90, gio ra 50 C KHONG | 2q: de  95, gio ra 51 C KHONG
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             | 3q: de  82, gio ra 50 C KHONG | 2q: de  86, gio ra 51 C KHONG
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           | 3q: de  77, gio ra 50 C DAT | 2q: de  80, gio ra 51 C KHONG
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    | 3q: de  74, gio ra 50 C DAT | 2q: de  77, gio ra 51 C DAT
+   --- 333 V / 150 A (xau nhat): ban dan 1330 W, cuon cam 250 W, khoang dien tu 135 W
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    | 3q: de  78, gio ra 53 C DAT | 2q: de  82, gio ra 55 C KHONG
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                | 3q: de 113, gio ra 52 C KHONG | 2q: de 121, gio ra 55 C KHONG
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             | 3q: de 102, gio ra 52 C KHONG | 2q: de 108, gio ra 55 C KHONG
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           | 3q: de  94, gio ra 52 C KHONG | 2q: de  99, gio ra 55 C KHONG
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    | 3q: de  89, gio ra 52 C KHONG | 2q: de  94, gio ra 55 C KHONG
+   --- 333 V / 150 A, ban dan +30 % (bien sai so cua phien phan cung): ban dan 1730 W, cuon cam 250 W, khoang dien tu 135 W
+   A - canh ghep 85 x 1,5, khe 3,0 (CHI TIET GC-07 CUA AC->DC, hang dat)    | 3q: de  88, gio ra 55 C KHONG | 2q: de  93, gio ra 58 C KHONG
+   B1 - nhom dun thong thuong 10:1 (khe 9, day 2,5), dai 170                | 3q: de 134, gio ra 54 C KHONG | 2q: de 144, gio ra 57 C KHONG
+   B2 - nhom dun 13:1 (khe 7, day 2,5), dai 170                             | 3q: de 119, gio ra 54 C KHONG | 2q: de 127, gio ra 57 C KHONG
+   B2 - nhom dun 13:1, dai 250 (con cho trong vo)                           | 3q: de 109, gio ra 54 C KHONG | 2q: de 115, gio ra 57 C KHONG
+   B3 - nhom dun gioi han 15:1 (khe 6, day 2,0), dai 250                    | 3q: de 102, gio ra 54 C KHONG | 2q: de 108, gio ra 57 C KHONG
+
+2b) TAN NHIET A VOI VI TRI MO-DUN THAT (layout phan cung: 2 mo-dun cach tam 90 mm, cum nguon nhiet 152.5 x 152 giua de 380 x 170):
+    Muc 2 gia dinh tro lan toa 0,004 K/W (nguon nhiet trai rong nhu AC->DC). O day thay bang cong thuc Lee 1995 ghi theo tri nho - CHUA doi chieu, chua co FEM.
+    3 quat: tro canh 0.0211 + lan toa trung binh 0.0082 (lon nhat 0.0159) = 0.0293 K/W
+       800 V / 62,5 A                                                 de duoi mo-dun: trung binh  61 C, diem nong nhat  65 C  DAT
+       500 V / 100 A                                                  de duoi mo-dun: trung binh  71 C, diem nong nhat  77 C  DAT
+       333 V / 150 A (xau nhat)                                       de duoi mo-dun: trung binh  84 C, diem nong nhat  94 C  KHONG
+       333 V / 150 A, ban dan +30 % (bien sai so cua phien phan cung) de duoi mo-dun: trung binh  96 C, diem nong nhat 109 C  KHONG
+    2 quat: tro canh 0.0236 + lan toa trung binh 0.0084 (lon nhat 0.0162) = 0.0321 K/W
+       800 V / 62,5 A                                                 de duoi mo-dun: trung binh  62 C, diem nong nhat  66 C  DAT
+       500 V / 100 A                                                  de duoi mo-dun: trung binh  73 C, diem nong nhat  80 C  DAT
+       333 V / 150 A (xau nhat)                                       de duoi mo-dun: trung binh  88 C, diem nong nhat  98 C  KHONG
+       333 V / 150 A, ban dan +30 % (bien sai so cua phien phan cung) de duoi mo-dun: trung binh 100 C, diem nong nhat 114 C  KHONG
+
+3) Gio qua cuon cam (sau tan nhiet), tan nhiet A, 3 quat, truong hop 150 A:
+   2 cuon cam canh nhau cung nhan gio 52 C (moi cuon toa 125 W); ti le che tiet dien kenh sau 68 %
+   gio ra mat sau 53 C. Nhiet do day quan CHUA tinh (chua co thiet ke tu).
+
+4) Khoang dien tu (bo, tu film, contactor, cau chi, dien tro): 2 quat 80x38 qua tam loc, GIA DINH 0,03 m3/s (theo ho so AC->DC, chua co duong cong quat):
+   800 V / 62,5 A                                                           61 W -> khi nong them 2 K (47 C o moi truong 45 C)
+   500 V / 100 A                                                            85 W -> khi nong them 3 K (48 C o moi truong 45 C)
+   333 V / 150 A (xau nhat)                                                 135 W -> khi nong them 4 K (49 C o moi truong 45 C)
+   333 V / 150 A, ban dan +30 % (bien sai so cua phien phan cung)           135 W -> khi nong them 4 K (49 C o moi truong 45 C)
+
+5) Ca Tu 2 (4 mo-dun), truong hop 150 A: toa 6.9 kW, gio kenh 0.72 m3/s + khoang dien tu 0,12 m3/s

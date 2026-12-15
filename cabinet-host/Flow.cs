@@ -63,6 +63,7 @@ public sealed class Cutoff
 public sealed class TestStep
 {
     public string Name { get; set; } = "";
+    public bool Enabled { get; set; } = true;   // on/off từng bước (VinFast yc #3) — bước tắt bị bỏ qua khi chạy
     public StepMode Mode { get; set; }
     public double Current { get; set; }        // A (CC/CCCV) — dương=sạc, âm=xả
     public double Voltage { get; set; }        // V (CV/CCCV)
@@ -108,8 +109,8 @@ public sealed class FlowRunner
 
     public void Start(long nowMs)
     {
-        _cur = 0; _stepStart = nowMs; _runStart = nowMs; _loopLeft.Clear();
-        State = _flow.Steps.Count > 0 ? FlowState.Running : FlowState.Complete;
+        _cur = FirstEnabled(0); _stepStart = nowMs; _runStart = nowMs; _loopLeft.Clear();
+        State = _cur >= 0 ? FlowState.Running : FlowState.Complete;
         EnterStep();
     }
     public void Stop(string why) { State = FlowState.Stopped; Note = "STOP: " + why; }
@@ -159,7 +160,8 @@ public sealed class FlowRunner
         else { _loopLeft.Remove(_cur); Advance(now); }
     }
     private void Advance(long now)
-    { if (_cur + 1 >= _flow.Steps.Count) { State = FlowState.Complete; Note = "hết bước → hoàn tất"; } else Goto(_cur + 1, now); }
-    private void Goto(int idx, long now) { _cur = Math.Clamp(idx, 0, _flow.Steps.Count - 1); _stepStart = now; EnterStep(); }
+    { int nxt = FirstEnabled(_cur + 1); if (nxt < 0) { State = FlowState.Complete; Note = "hết bước → hoàn tất"; } else Goto(nxt, now); }
+    private void Goto(int idx, long now) { _cur = Math.Clamp(idx, 0, _flow.Steps.Count - 1); if (!_flow.Steps[_cur].Enabled) _cur = FirstEnabled(_cur); if (_cur < 0) { State = FlowState.Complete; Note = "hết bước → hoàn tất"; return; } _stepStart = now; EnterStep(); }
+    private int FirstEnabled(int from) { for (int i = from; i < _flow.Steps.Count; i++) if (_flow.Steps[i].Enabled) return i; return -1; }
     private void EnterStep() { var s = Current; if (s != null) Note = $"bước {_cur + 1}/{_flow.Steps.Count} '{s.Name}' {s.Mode}"; }
 }

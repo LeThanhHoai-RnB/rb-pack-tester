@@ -28,17 +28,23 @@ for x in (34, 205, 368): add(48, "Oc siet cap kin M25 qua noc kenh (6 cai: 3 tru
 for x in (82, 116, 150): add(48, "Oc siet cap kin M25 qua noc kenh (6 cai: 3 truoc ve Hall, 3 sau ve bo R)", "vo", x, 470, ZK, 30, 24, 28, 0.03)
 # --- tang luc (nua truoc)
 add(4, "Bo P1 cong suat + DC-link 414x400", "luc", X0, Y0, ZB, PW, PH, 2.4, 1.45)
+# coc bat cap Wurth REDCUBE ep tren P1 (than ~12 x 12, cao ~10 + dau bu-long va dau cot ~14: kich thuoc UOC, chua co ban ve hang)
+for _bx, _by in [(215 + m - MODX[1], 380) for m in MODX] + [(375, 130), (375, 175), (390, 50)]:
+    _x, _y = p1(_bx, _by); add(56, "Coc bat cap REDCUBE M6/M5 tren P1 + dau cot (6 cai, kich thuoc uoc)", "luc", _x - 8, _y - 8, ZB + 2.4, 16, 16, 24, 0.03)
 for cx in MODX:      # D-1 (13/12): bo driver 116x99 UP NGANG ngay tren mo-dun, cach mat P1 11 mm (cam bo-bo); canh sau dung truoc tu film
     x, y = p1(cx - 58, 275 + 62)
     add(5, "Bo driver cong G 116x99 (3 cai, up ngang tren mo-dun, cam bo-bo len P1)", "dk", x, y, ZB + 2.4 + 11, 116, 99, 12, 0.12)
     add(49, "Tam cach dien giua bo driver va bo P1: polycarbonate 0,5 mm (3 tam)", "cachdien", x, y, ZB + 2.4 + 7, 116, 99, 0.5, 0.01)
+for cx in MODX:      # 6 tu film DC-link TDK B32656A0225K: than 42 (doc hang chan) x 30 x cao 45 (datasheet), tam tai (cx +-23, 216) tren P1
+    for dx in (-23, 23):
+        _x, _y = p1(cx + dx, 216); add(57, "Tu film DC-link 2,2 uF 1000 V 42x30x45 tren P1 (6 cai)", "tu", _x - 21, _y - 15, ZB + 2.4, 42, 30, 45, 0.06)
 add(6, "Tam cach dien 2 mm tren noc kenh, duoi bo P1", "cachdien", X0, 62, ZR, PW, 43, 2, 0.08)
 add(6, "Tam cach dien 2 mm tren noc kenh, duoi bo P1", "cachdien", X0, 275, ZR, PW, 193, 2, 0.35)
-for x in (16, 187, 350): add(9, "Cam bien Hall LEM LA 205-S (3 AC + 1 DC)", "luc", x, 46, 165, 66, 56.5, 56.3, 0.11)
-add(40, "Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc", "vo", 12, 44, 161, 408, 62, 3, 0.6)
-for x in (100, 262): add(34, "Quat 80x80x38 cho tang luc va tang khi cu (2 cai, co tam loc)", "gio", x, T, 150, 80, 38, 80, 0.15)
+for x in (16, 187, 350): add(9, "Cam bien Hall LEM LA 205-S (3 AC + 1 DC)", "luc", x, 46, 183, 66, 56.5, 56.3, 0.11)
+add(40, "Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc", "vo", 12, 44, 179, 408, 62, 3, 0.6)      # 13/12: nang 18 mm (161 -> 179) de cach dinh coc AC X1 + dau cot (uoc 163) >= 14 mm
+for x in (100, 262): add(34, "Quat 80x80x25 Sanyo 9GA0824P4J001 cho tang luc va tang khi cu (2 cai, co tam loc)", "gio", x, T, 150, 80, 25, 80, 0.11)
 for x in (100, 262): add(50, "Tam loc G3 + khung cho quat nho (2 x 80, 1 x 60)", "gio", x, -10, 150, 80, 10, 80, 0.03)
-for i in range(3): add(33, "Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)", "luc", 16, 280, 160 + 24 * i, 22, 80, 22, 0.05)      # FS4-6 canh X7 cua P1
+for i in range(3): add(33, "Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)", "luc", 16, 346, 160 + 24 * i, 22, 80, 22, 0.05)      # FS4-6 canh X7 cua P1; 13/12 doi 280 -> 346 de khong che den bao bus DL1 (x 26, y 334,5)
 # tam huong gio gian tu bus (anh Hoai quyet 13/12): vach chan toan be rong o y 270 co cua so, + ham chu U up tren 24 tu
 TN = "Tam huong gio gian tu bus: polycarbonate V-0 2 mm (vach chan co cua so + ham chu U, treo duoi san dieu khien)"
 add(52, TN, "cachdien", 4, 270, 213, 432, 2, 31, 0.03)          # vach chan: phan tren cua so, toi sat san dieu khien
@@ -50,7 +56,7 @@ add(52, TN, "cachdien", 354, 272, 144, 2, 173, 69, 0.03)
 # --- tang dieu khien (nua truoc, tren san thep)
 add(10, "San khoang dieu khien: thep 1,5 mm o cao do 245", "vo", 4, 30, 245, 432, 430, 1.5, 2.2)
 add(11, "Bo dieu khien C 220x160 (nam ngang tren tru 12 mm)", "dk", 15, 60, 259, 220, 160, 30, 0.45)
-add(12, "Nguon phu 24 V 240 W 125x114x63 (dat nam)", "dk", 290, 60, 247, 125, 114, 63, 1.0)
+add(12, "Nguon phu 24 V 480 W Mean Well SDR-480-24, 85,5x125,2x128,5 (dat nam)", "dk", 290, 60, 247, 128.5, 125.2, 85.5, 1.6)
 add(13, "Cau dau dieu khien XT1", "dk", 240, 250, 247, 180, 80, 60, 0.6)
 add(14, "Giac mat truoc: CAN x2, 24 V, E-STOP, den", "dk", 310, -12, 255, 110, 12, 90, 0.3)
 add(51, "Quat 60x60x25 cho tang dieu khien va tang bo P2/S (1 cai, co tam loc)", "gio", 242, T, 265, 60, 25, 60, 0.05)
@@ -64,10 +70,12 @@ add(16, "Cuon loc dong pha FL1", "tu", 145, 500, ZK, 110, 110, 70, 3.0)
 add(31, "Cau chi luoi F1-F3 aR 125 A (de bat san, canh cuon loc dong pha)", "luc", 145, 620, ZK, 110, 110, 60, 1.2)
 add(43, "Tam do cau chi DC: GPO-3 6 mm (1 tam, 2 cau chi canh nhau)", "cachdien", 258, 474, ZK, 92, 206, 6, 0.2)
 for i in range(2): add(8, "Cau chi DC F5, F6 gBat 80 A NH1XL (canh nhau, cach contactor >= 30 mm)", "luc", 262 + 44 * i, 480, ZK + 6, 39.5, 192.5, 52.5, 0.45)
+add(54, "Ray DIN 35 x 7,5 dai 70 (cho K2)", "luc", 286, 762, ZK, 70, 35, 7.5, 0.05)
+add(55, "Contactor nap mem AC K2 Siemens 3RT2018-1BB41 45x58x73 (gan ray DIN)", "luc", 300, 750, ZK + 7.5, 45, 58, 73, 0.3)
 for i in range(4): add(21, "Contactor DC TE ECK100B (4 cai: K3 K4 K5 K6)", "luc", 380, 480 + 46 * i, ZK, 55.1, 39.5, 57.8, 0.18)
 add(9, "Cam bien Hall LEM LA 205-S (3 AC + 1 DC)", "luc", 290, 684, ZK, 66, 56.5, 56.3, 0.11)
-add(39, "Cau chi nhanh xa F4 10x85 (de gan san)", "luc", 262, 760, ZK, 108, 25, 30, 0.08)
-for i in range(2): add(20, "Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31 (xep 2)", "nhiet", 376, 668, ZK + 40 * i, 60, 165, 30, 0.45)
+add(39, "Cau chi nhanh xa F4 10x85 + de Eaton CHPV15L85 22x129x69 (ray DIN doc)", "luc", 258, 702, ZK, 22, 129, 69, 0.15)
+for i in range(2): add(20, "Dien tro nap DC 220 Ohm R32 / xa 750 Ohm R31, Arcol HS300 73x146x42 (xep 2)", "nhiet", 362, 676, ZK + 46 * i, 73, 150, 42, 0.5)
 # dien tro: loai toa nhiet LIEN TUC (Rd dap loc) bat truc tiep len noc kenh thep co keo tan nhiet; loai lam viec ngan han (nap AC) dat tang tren, tren gia
 for x in (85, 150, 205):
     y = 728 if x == 85 else 735
@@ -80,7 +88,7 @@ add(29, "Bo S do ap cach ly 206x104 (nam ngang tren san sau, tru 12 mm)", "dk", 
 add(53, "Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate 1 mm, gap mep", "cachdien", 91, 491, 247, 333, 211, 1, 0.1)
 add(53, "Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate 1 mm, gap mep", "cachdien", 156, 703, 247, 214, 108, 1, 0.03)
 add(22, "Cau dau luoi L1 L2 L3 (M8) - mat sau", "luc", 20, D - 30, 250, 130, 28, 70, 0.6)
-add(23, "Cau dau DC+ DC- (M8) - mat sau", "luc", 290, D - 30, 250, 110, 28, 70, 0.5)
+add(23, "Cong DC+ DC-: 2 dau noi Harting Han S 200 (kich thuoc CHUA co ban ve, giu khoi cu) - mat sau", "luc", 290, D - 30, 250, 110, 28, 70, 0.5)
 add(24, "Coc noi dat PE M8 (mat sau)", "vo", 200, D - 14, 250, 30, 12, 30, 0.1)
 add(38, "Giac 230 V phu (mat sau)", "dk", 410, D - 14, 255, 20, 12, 40, 0.05)
 for i in range(2): add(33, "Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)", "luc", 405, 716, 262 + 24 * i, 22, 80, 22, 0.05)    # FS7-8 canh J2

@@ -1,0 +1,33 @@
+-- Infineon FF300R12ME7_B11 (IGBT7, 125 C)
+   333 V / 150.0 A: IGBT  397 W (dT j-h  56 K), diode  241 W (dT  57 K); ca kenh  1276 W = 2.56 %
+   500 V / 100.0 A: IGBT  279 W (dT j-h  39 K), diode  131 W (dT  31 K); ca kenh   818 W = 1.64 %
+   800 V /  62.5 A: IGBT  190 W (dT j-h  27 K), diode   56 W (dT  13 K); ca kenh   493 W = 0.99 %
+   100 V / 150.0 A: IGBT  349 W (dT j-h  49 K), diode  293 W (dT  69 K); ca kenh  1284 W = 8.56 %
+-- Infineon FF450R12ME7_B11 (IGBT7, 125 C)
+   333 V / 150.0 A: IGBT  451 W (dT j-h  48 K), diode  216 W (dT  40 K); ca kenh  1334 W = 2.67 %
+   500 V / 100.0 A: IGBT  315 W (dT j-h  33 K), diode  118 W (dT  22 K); ca kenh   866 W = 1.73 %
+   800 V /  62.5 A: IGBT  213 W (dT j-h  23 K), diode   51 W (dT   9 K); ca kenh   526 W = 1.05 %
+   100 V / 150.0 A: IGBT  409 W (dT j-h  43 K), diode  263 W (dT  49 K); ca kenh  1343 W = 8.96 %
+-- Infineon FF300R12KE4 (62 mm, 125 C)
+   333 V / 150.0 A: IGBT  430 W (dT j-h  54 K), diode  271 W (dT  55 K); ca kenh  1403 W = 2.81 %
+   500 V / 100.0 A: IGBT  301 W (dT j-h  38 K), diode  151 W (dT  31 K); ca kenh   905 W = 1.81 %
+   800 V /  62.5 A: IGBT  204 W (dT j-h  26 K), diode   70 W (dT  14 K); ca kenh   547 W = 1.09 %
+   100 V / 150.0 A: IGBT  375 W (dT j-h  47 K), diode  322 W (dT  65 K); ca kenh  1395 W = 9.30 %
+-- Infineon FF2MR12KM1H (SiC 62 mm, cong +15 V: Rds nong ~3,8 mOhm = 3,17 x 1,2)
+   333 V / 150.0 A, 16 kHz: dan   85 W + dong cat  104 W moi nua cau (dT j-h <=  27 K neu don vao 1 van); ca kenh   379 W = 0.76 %
+   333 V / 150.0 A, 32 kHz: dan   85 W + dong cat  208 W moi nua cau (dT j-h <=  43 K neu don vao 1 van); ca kenh   587 W = 1.17 %
+   500 V / 100.0 A, 16 kHz: dan   38 W + dong cat   69 W moi nua cau (dT j-h <=  16 K neu don vao 1 van); ca kenh   215 W = 0.43 %
+   500 V / 100.0 A, 32 kHz: dan   38 W + dong cat  139 W moi nua cau (dT j-h <=  26 K neu don vao 1 van); ca kenh   353 W = 0.71 %
+   800 V /  62.5 A, 16 kHz: dan   15 W + dong cat   43 W moi nua cau (dT j-h <=   8 K neu don vao 1 van); ca kenh   116 W = 0.23 %
+   800 V /  62.5 A, 32 kHz: dan   15 W + dong cat   87 W moi nua cau (dT j-h <=  15 K neu don vao 1 van); ca kenh   203 W = 0.41 %
+   100 V / 150.0 A, 16 kHz: dan   85 W + dong cat  104 W moi nua cau (dT j-h <=  27 K neu don vao 1 van); ca kenh   379 W = 2.53 %
+   100 V / 150.0 A, 32 kHz: dan   85 W + dong cat  208 W moi nua cau (dT j-h <=  43 K neu don vao 1 van); ca kenh   587 W = 3.91 %
+-- Wolfspeed CAB450M12XM3 (SiC, Rds ~4,2 mOhm o 150 C - noi suy)
+   333 V / 150.0 A, 16 kHz: dan   94 W + dong cat  129 W moi nua cau (dT j-h <=  28 K neu don vao 1 van); ca kenh   447 W = 0.90 %
+   333 V / 150.0 A, 32 kHz: dan   94 W + dong cat  258 W moi nua cau (dT j-h <=  44 K neu don vao 1 van); ca kenh   705 W = 1.41 %
+   500 V / 100.0 A, 16 kHz: dan   42 W + dong cat   86 W moi nua cau (dT j-h <=  16 K neu don vao 1 van); ca kenh   256 W = 0.51 %
+   500 V / 100.0 A, 32 kHz: dan   42 W + dong cat  172 W moi nua cau (dT j-h <=  27 K neu don vao 1 van); ca kenh   428 W = 0.86 %
+   800 V /  62.5 A, 16 kHz: dan   16 W + dong cat   54 W moi nua cau (dT j-h <=   9 K neu don vao 1 van); ca kenh   140 W = 0.28 %
+   800 V /  62.5 A, 32 kHz: dan   16 W + dong cat  108 W moi nua cau (dT j-h <=  15 K neu don vao 1 van); ca kenh   248 W = 0.50 %
+   100 V / 150.0 A, 16 kHz: dan   94 W + dong cat  129 W moi nua cau (dT j-h <=  28 K neu don vao 1 van); ca kenh   447 W = 2.98 %
+   100 V / 150.0 A, 32 kHz: dan   94 W + dong cat  258 W moi nua cau (dT j-h <=  44 K neu don vao 1 van); ca kenh   705 W = 4.70 %

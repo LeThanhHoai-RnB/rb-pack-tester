@@ -1,0 +1,2 @@
+DA BIEN DICH bang zig cc (python.exe -m ziglang) -> build/dcd_host.dll (280576 byte)
+khong co canh bao (-Wall -Wextra)

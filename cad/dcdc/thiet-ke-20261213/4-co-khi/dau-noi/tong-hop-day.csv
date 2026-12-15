@@ -1,0 +1,20 @@
+﻿Loai day,"Tong dai uoc [m] (4 mo-dun DC->DC + cap tu, da cong 30 % du)"
+"Cap mem 50 mm2, 1,5 kV DC, 90 C (pack 150 A trong mo-dun, cuon cam)",17.6
+"Cap mem 70 mm2, 1,5 kV DC, 90 C (pack 150 A tu mo-dun ra coc XP)",20.8
+"Cap mem 16 mm2, 1,5 kV DC, 90 C (bus 60 A mot kenh)",31.8
+"Day 2,5 mm2, 1,5 kV DC, cach dien kep (nhanh nap mem, xa)",14.6
+"Day silicone 0,5 mm2 >= 3 kV, tung soi roi (lay mau ap)",81.1
+Day PE vang-xanh 16 mm2,20.3
+Day PE vang-xanh 4 mm2,20.0
+Day PE vang-xanh 35 mm2,4.4
+"Cap 3 x 35 mm2 + PE 16, 0,6/1 kV (thu cap bien ap -> AC->DC)",19.5
+"Thanh dong 25 x 4 mm ma thiec, boc co nhiet >= 2 kV (cau chi - contactor pack - coc J2)",7.1
+"Thanh dong 30 x 5 mm ma thiec, boc co nhiet >= 2 kV (bus chung)",9.0
+Cap 6 doi xoan co boc (PWM + nguon driver),7.4
+Cap 8 doi xoan co boc (do ap S -> C),4.8
+Cap 3 loi co boc (Hall),11.7
+"Doi xoan co boc 0,25 mm2 (NTC, quat)",7.3
+"Doi xoan 0,75 mm2 (cuon hut / tiep diem phu)",50.8
+"2 x 1,5 mm2 (24 V)",16.1
+"Cap CAN 120 Ohm, 1 doi xoan + GND, co boc",14.8
+"Cap 4 x 0,75 mm2 co boc (vong dung khan 2 kenh)",59.2

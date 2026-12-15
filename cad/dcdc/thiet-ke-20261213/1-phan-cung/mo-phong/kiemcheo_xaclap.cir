@@ -1,0 +1,44 @@
+* Kiem cheo xac lap vong ho: pack 333 V, d = 0.45, dien tro cuon cam tang len 0,2 Ohm de dap dao dong vi sai; bus 880 V cung, lech pha 180 do
+.param fsw=16k T={1/fsw} d=0.45
+Vbus bp 0 880
+Lc bp dcp 1u ic=56.7
+Rc dcp dcp2 2m
+Cu dcp2 m 300u ic=440
+Cl m dcn 300u ic=440
+Vn dcn 0 0
+* nhanh tren: S1 dcp2->a, S2 a->m
+Vga ga 0 PULSE(0 1 0 10n 10n {d*T} {T})
+Vgb gb 0 PULSE(0 1 {T/2} 10n 10n {d*T} {T})
+S1 dcp2 a ga 0 sw
+S2 a m ga 0 swn
+S4 b dcn gb 0 sw
+S3 m b gb 0 swn
+.model sw sw(vt=0.5 ron=1m roff=1meg)
+.model swn sw(vt=0.5 ron=1meg roff=1m)
+La a la1 230u ic=126
+Rla la1 pp 0.2
+Lb pn lb1 230u ic=126
+Rlb lb1 b 0.2
+Co1 pp m 100u ic=172.8
+Co2 m pn 100u ic=172.8
+Lp pp p1 5u ic=126
+Rp p1 p2 0.1
+Vpack p2 pn 333
+.options savecurrents
+.tran 50n 30m 0 50n uic
+.control
+run
+let vuu = v(dcp2)-v(m)
+let vout = v(pp)-v(pn)
+meas tran ila_avg avg i(La) from=29.75m to=30m
+meas tran ila_pp pp i(La) from=29.75m to=30m
+meas tran icu_rms rms @cu[i] from=29.75m to=30m
+meas tran vu_pp pp vuu from=29.75m to=30m
+meas tran vo_pp pp vout from=29.75m to=30m
+meas tran ip_avg avg i(Lp) from=29.75m to=30m
+meas tran ip_rms rms i(Lp) from=29.75m to=30m
+meas tran ic_rms rms i(Lc) from=29.75m to=30m
+meas tran ic_avg avg i(Lc) from=29.75m to=30m
+print sqrt(ip_rms*ip_rms-ip_avg*ip_avg) sqrt(ic_rms*ic_rms-ic_avg*ic_avg)
+.endc
+.end

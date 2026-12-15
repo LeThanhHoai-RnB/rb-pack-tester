@@ -20,7 +20,7 @@ Sinh lại bản vẽ cơ khí: `python tools/gen_gia_cong.py` (lấy kích thư
 | R rơ-le AC | 250 × 122 | 4 | 2,4 mm | Đồng 105 µm cả 4 lớp; lỗ rãnh mạ (chân dẹt rơ-le); CTI ≥ 400 |
 | P2 lọc lưới | 325 × 205 | 2 | 1,6 mm | Đồng 70 µm; CTI ≥ 400 |
 | S đo áp | 206 × 104 | 4 | 1,6 mm | CTI ≥ 400; phủ bảo vệ phía cao áp |
-| G-A, G-B, G-C driver | 156 × 82 | 4 | 1,6 mm | Ba bo giống nhau về mạch, khác file; có rãnh phay cách ly |
+| G-A, G-B, G-C driver | 116 × 99 | 4 | 1,6 mm | Ba bo giống nhau về mạch, khác file; có rãnh phay cách ly |
 | C điều khiển | 220 × 160 | 4 | 1,6 mm | Dây nhỏ nhất 0,18 mm, khoảng cách nhỏ nhất 0,2 mm |
 
 Trạng thái 13/12: cả 9 bo qua kiểm luật (DRC) 0 vi phạm, 0 chân chưa nối, khớp schematic 594 linh kiện. File trong `pcb/<tên bo>/`, xuất bằng `tools/xuat_san_xuat.sh`.
@@ -43,7 +43,7 @@ Trạng thái 13/12: cả 9 bo qua kiểm luật (DRC) 0 vi phạm, 0 chân chư
 | GC-03 | Vách ngăn | Thép mạ kẽm 1,5 mm | Biên dạng, mép gấp, 3 lỗ luồn cáp | Lỗ trụ bo C và bo S (lấy theo file PCB) |
 | GC-04 | Giá đỡ cầu chì lưới | Thép mạ kẽm 3 mm | Trải phẳng 318 × 114, 4 đường gấp, 4 lỗ chân | Lỗ bắt đế cầu chì |
 | GC-05 | Tấm cách điện dưới giàn tụ | FR-4 hoặc PC chống cháy 2 mm | Biên dạng, 6 lỗ trụ nhựa | — |
-| GC-06 | Thanh cái TC1–TC7 | Đồng 3 mm mạ thiếc | Chiều dài trải ước lượng, bề rộng, lỗ đầu | **Vị trí uốn và chiều dài chính xác** — phải đo khi lắp thử |
+| GC-06 | Thanh cái TC4, TC5 (xem mục 9) | Đồng tấm 3 mm mạ thiếc | Hình trải chữ L, hai nếp bẻ bậc, bán kính trong 3 mm, lỗ đầu | Kích thước lấy từ mô hình khối: phải đo lại trên mẫu lắp thật; lỗ Ø9 phía cầu chì chưa đối chiếu bản vẽ Mersen |
 | GC-07 | Tản nhiệt | Nhôm 6063 | Đế, mặt cắt cánh, 3 lỗ NTC | Lỗ ren bắt mô-đun |
 
 ## 4. Hai xung đột bố trí phát hiện khi vẽ, đã sửa trong mô hình 3D
@@ -82,3 +82,31 @@ Vỏ đổi sang 440 × 840 × 355 (8U). Bản vẽ cơ khí nay gồm 13 chi ti
 
 - **13/12 — D-1:** bo G-A/B/C nay **116 × 99 mm** (dòng 156 × 82 ở bảng trên là bản cũ), 4 lớp, 1,6 mm, hai hàng rãnh phay cách ly. **GC-14** đổi thành tấm cách điện polycarbonate 0,5 mm giữa bo driver và P1 (3 tấm). Bo P1 thêm 12 lỗ trụ nhựa M3 cho bo driver, 5 lỗ đỡ giàn tụ và hầm gió. File sản xuất của bo G và P1 phải xuất lại từ bản mới.
 - File sản xuất của bo P1 và ba bo G đã xuất lại từ bản D-1 (13/12).
+
+## 9. Cập nhật 13/12/2026 — hoàn thiện phần thiếu
+
+- **GC-06** vẽ lại: hai thanh cái cắt từ đồng tấm 3 mm theo hình chữ L (TC4: 128,2 × 190,4; TC5: 84,2 × 235,4), mỗi thanh có 2 nếp 90° ngược chiều tạo bậc cao 18,2 mm, nếp ở 40 và 55,8 mm tính từ tâm lỗ Ø6,6. Bán kính trong 3 mm, hệ số K 0,4 là giả định; xưởng chỉnh theo máy. Các số "dài 310 mm" ở mục 8 và trong tài liệu 08 không còn dùng.
+- **Chưa vẽ được:** lỗ khoét cổng DC (chưa có bản vẽ Harting Han S 200; trang hãng không cho tải tự động); lỗ bắt linh kiện mua ngoài trên các tấm vỏ.
+- **PCB:** hết footprint giữ chỗ trên P1, ba bo driver và bo C (diode DESAT = 2 thân SMA nối tiếp theo datasheet Vishay BYG23T; công tắc địa chỉ = DIP-8 xuyên lỗ chuẩn). Bo P2 không còn rơ-le K2 (K2 ra ray DIN, anh Hoài duyệt 13/12) nên hết footprint giữ chỗ.
+- **GC-17 (mới)**: khung giữ tấm lọc bụi chung cho 3 quạt 120; bước lỗ quạt 105 mm và cửa Ø116 là kích thước thông dụng, chưa đối chiếu bản vẽ Sanyo Denki. Bộ bản vẽ nay 17 chi tiết.
+- Thứ tự lắp tổng: tài liệu 21 mục 8. Mô-men siết: `bom/oc-vit-lap-rap.csv`. BOM từng bo: `bom/BOM-bo-*.csv`.
+- **GC-08 giá đỡ Hall AC nâng 18 mm** (cao độ 161 → 179): khi thêm khối 3D cho 6 cọc bắt cáp trên bo P1 thì thấy đỉnh cọc AC cộng đầu cốt (ước cao 24 mm, chưa có bản vẽ hãng) chỉ cách giá thép nối đất khoảng 2 mm. Sau khi nâng còn khoảng 15 mm; cảm biến Hall cách sàn điều khiển 5,7 mm. Phải đo lại khi có cọc thật; nên bọc chụp cách điện cho đầu cốt.
+- Thêm ray DIN 70 mm và contactor K2 trên nóc kênh gió, cạnh giá điện trở (khối 54, 55).
+
+## 10. Lỗ bắt linh kiện mua ngoài trên vỏ: hiện trạng nguồn số liệu (13/12)
+
+Chưa vẽ lỗ nào trong nhóm này, vì chưa có bản vẽ hãng; không vẽ theo trí nhớ để tránh khoan sai.
+
+| Linh kiện | Tấm mang | Cần số liệu gì | Nguồn hiện có |
+|---|---|---|---|
+| Quạt 80 × 38 và 60 × 25 (Sanyo Denki) | Mặt trước, vách | Bước lỗ, Ø lỗ, Ø cửa gió | Trang hãng không tải được; bước 71,5 / 50 mm là giá trị thông dụng, CHƯA ĐỐI CHIẾU |
+| Cổng DC Harting Han S 200 | Mặt sau | Lỗ khoét, 4 lỗ bắt | Chưa có bản vẽ |
+| Giắc 230 V Schurter 4304.6020 | Mặt sau | Lỗ khoét | Chưa có bản vẽ |
+| Ốc siết cáp M25 | Mặt sau, nóc kênh | Lỗ Ø25,4 (ren M25 × 1,5) | Kích thước ren tiêu chuẩn |
+| Điện trở vỏ nhôm HS300 / HS50 | Vách, sàn | Bước 2 hoặc 4 lỗ bắt | Trang Ohmite/Arcol từ chối tải tự động |
+| Contactor DC K3/K4, rơ-le xả K6 | Sàn sau | Bước lỗ chân đế | Chưa có bản vẽ |
+| Cảm biến Hall LEM LA 205-S | Giá Hall | Bước lỗ chân đế | Có số trong so-lieu-footprint.md, chưa đưa vào bản vẽ GC |
+| Đế cầu chì NH / cỡ 30 | Giá cầu chì | Bước bu-lông | Mersen cỡ 30: có datasheet; NH1: chưa |
+| Ray DIN 35 × 7,5 | Sàn sau | Lỗ M5 bước tự chọn | Không cần bản vẽ hãng |
+
+Cách làm đề xuất: mua mẫu từng loại, đo trên mẫu, rồi mới khoan (hoặc gia công tấm vỏ sau khi có linh kiện trong tay).

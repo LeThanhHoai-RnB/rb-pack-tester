@@ -1,6 +1,6 @@
 ﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang,Bo,Nhom,Stt
 J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat,KHUNG,,1
-F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_A,1
+F1,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_A,1
 FL1,CMC 3P 100A ~0.5mH,"Cuon chan common-mode 3 pha 100 A, loi nanocrystalline",,1 - Cong suat,KHUNG,AC_A,2
 RV1,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_A,3
 C1,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_A,4
@@ -8,13 +8,13 @@ K1,3 x Omron G9KA-1A1B-E (ro-le han bo),"Ro-le han bo AC 1 cuc 1000 VAC / 300 A 
 C2,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_A,6
 C3,Y2 4.7nF,Tu Y2 4.7 nF 300 VAC,,1 - Cong suat,P2,AC_A,7
 RY1,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat,P2,AC_A,8
-K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat,P2,AC_A,9
+K2,Contactor nap mem AC 3P (ray DIN),"Contactor nap mem AC 3 cuc 16 A AC-1 / 400 VAC, cuon 24 VDC, gan ray DIN (duyet 13/12, ho so 26 muc 1)",,1 - Cong suat,KHUNG,AC_A,9
 R1,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat,KHUNG,AC_A,10
 L2,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >= 200 A, loi bot/amorphous",,1 - Cong suat,KHUNG,AC_A,11
 R2,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat,KHUNG,AC_A,12
 C4,20uF 480VAC MKP,"Tu loc AC MKP 20 uF 350 VAC (dau sao, chiu ap pha)",,1 - Cong suat,P2,AC_A,13
 U1,"LEM LA 205-S 1:2000 (bat khung, day xuyen lo)","Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat,KHUNG,AC_A,14
-F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_B,1
+F2,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_B,1
 RV2,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_B,2
 C5,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_B,3
 C6,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_B,4
@@ -25,7 +25,7 @@ L4,300uH 100Arms Isat>=200A,"Cuon cam phia bo bien doi 300 uH, 100 Arms, Isat >=
 R4,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat,KHUNG,AC_B,9
 C8,20uF 480VAC MKP,"Tu loc AC MKP 20 uF 350 VAC (dau sao, chiu ap pha)",,1 - Cong suat,P2,AC_B,10
 U2,"LEM LA 205-S 1:2000 (bat khung, day xuyen lo)","Cam bien dong Hall vong kin, In 100-150 Arms, +-300 A dinh, cap +-15 V, cach ly tang cuong",,1 - Cong suat,KHUNG,AC_B,11
-F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_C,1
+F3,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat,KHUNG,AC_C,1
 RV3,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat,P2,AC_C,2
 C9,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_C,3
 C10,X2 2.2uF 310VAC,Tu X2 2.2 uF 310 VAC,,1 - Cong suat,P2,AC_C,4
@@ -121,7 +121,15 @@ C41,1000uF 400V 105C,"Tu hoa snap-in 1000 uF 400 V 105 C, dong gon cao",,1 - Con
 C42,1000uF 400V 105C,"Tu hoa snap-in 1000 uF 400 V 105 C, dong gon cao",,1 - Cong suat,P1,BUS,46
 R29,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat,P1,BUS,47
 R30,150k 3W,Dien tro can bang 150 k 3 W 500 V,,1 - Cong suat,P1,BUS,48
-R31,1k xung>=1kJ,"Dien tro xa 1 k, chiu xung >= 1 kJ, co cau chi nhiet",,1 - Cong suat,KHUNG,DC,1
+RL1,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,49
+RL2,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,50
+RL3,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,51
+DL1,LED do hieu suat cao,LED do 0805 hieu suat cao (den bao bus con dien),,1 - Cong suat,P1,BUS,52
+DZ1,Zener 5V1 (bao ve LED),"Zener 5,1 V 0,5 W SOD-123 (song song LED: giu chuoi kin neu LED ho mach)",,1 - Cong suat,P1,BUS,53
+RL4,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,54
+RL5,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,55
+RL6,120k 1W 2512,"Dien tro den bao bus 120 k 1 % 1 W 2512, ap lam viec >= 200 V",,1 - Cong suat,P1,BUS,56
+R31,750R xung>=1kJ,"Dien tro xa 750 Ohm, chiu xung >= 1 kJ, co cau chi nhiet",,1 - Cong suat,KHUNG,DC,1
 K6,"TE ECK100BH5AAA 1000V (xa, thuong MO)","Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat,KHUNG,DC,2
 F4,gPV 2A 1500VDC 10x85,"Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85, lop du phong thu hai (chong ngan mach nhanh xa; KHONG bao ve qua tai dien tro - viec do la firmware nha K6). CHUA CHON MA",,1 - Cong suat,KHUNG,DC,3
 F5,gBat 80A 1500VDC NH1XL,"Cau chi DC gBat 80 A / 1500 VDC, NH1XL bat bu-long len thanh cai",,1 - Cong suat,KHUNG,DC,4
@@ -281,11 +289,11 @@ R82,4k7,R 4.7 k 0805,,2 - Gate driver,C,PU,1
 R83,4k7,R 4.7 k 0805,,2 - Gate driver,C,PU,2
 R84,4k7,R 4.7 k 0805,,2 - Gate driver,C,PU,3
 R85,4k7,R 4.7 k 0805,,2 - Gate driver,C,PU,4
-R86,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS0,1
-R87,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS0,2
-R88,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS0,3
-R89,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS0,4
-R90,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS0,5
+R86,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS0,1
+R87,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS0,2
+R88,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS0,3
+R89,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS0,4
+R90,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS0,5
 U17,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS0,6
 R91,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS0,7
 C91,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS0,8
@@ -296,11 +304,11 @@ R94,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS0,12
 R95,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS0,13
 R96,100R,R 100 Ohm,,3 - Do luong va bao ve,C,VS0,14
 C92,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,VS0,15
-R97,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS1,1
-R98,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS1,2
-R99,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS1,3
-R100,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS1,4
-R101,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS1,5
+R97,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS1,1
+R98,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS1,2
+R99,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS1,3
+R100,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS1,4
+R101,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS1,5
 U19,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS1,6
 R102,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS1,7
 C93,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS1,8
@@ -311,11 +319,11 @@ R105,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS1,12
 R106,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS1,13
 R107,100R,R 100 Ohm,,3 - Do luong va bao ve,C,VS1,14
 C94,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,VS1,15
-R108,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS2,1
-R109,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS2,2
-R110,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS2,3
-R111,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS2,4
-R112,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS2,5
+R108,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS2,1
+R109,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS2,2
+R110,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS2,3
+R111,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS2,4
+R112,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS2,5
 U21,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS2,6
 R113,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS2,7
 C95,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS2,8
@@ -326,11 +334,11 @@ R116,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS2,12
 R117,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS2,13
 R118,100R,R 100 Ohm,,3 - Do luong va bao ve,C,VS2,14
 C96,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,VS2,15
-R119,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS3,1
-R120,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS3,2
-R121,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS3,3
-R122,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS3,4
-R123,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS3,5
+R119,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS3,1
+R120,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS3,2
+R121,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS3,3
+R122,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS3,4
+R123,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS3,5
 U23,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS3,6
 R124,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS3,7
 C97,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS3,8
@@ -341,11 +349,11 @@ R127,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS3,12
 R128,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS3,13
 R129,100R,R 100 Ohm,,3 - Do luong va bao ve,C,VS3,14
 C98,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,VS3,15
-R130,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS4,1
-R131,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS4,2
-R132,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS4,3
-R133,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS4,4
-R134,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS4,5
+R130,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS4,1
+R131,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS4,2
+R132,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS4,3
+R133,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS4,4
+R134,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS4,5
 U25,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS4,6
 R135,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS4,7
 C99,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS4,8
@@ -356,11 +364,11 @@ R138,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS4,12
 R139,15k 0.1%,R 15 k 0.1%,,3 - Do luong va bao ve,C,VS4,13
 R140,100R,R 100 Ohm,,3 - Do luong va bao ve,C,VS4,14
 C100,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,VS4,15
-R141,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS5,1
-R142,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS5,2
-R143,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS5,3
-R144,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS5,4
-R145,400k 0.1% HV,"Dien tro cao ap 400 k 0.1% 25 ppm, >= 500 V lam viec (5 con noi tiep = 2 M)",,3 - Do luong va bao ve,S,VS5,5
+R141,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS5,1
+R142,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS5,2
+R143,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS5,3
+R144,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS5,4
+R145,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do luong va bao ve,S,VS5,5
 U27,AMC1411,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do luong va bao ve,S,VS5,6
 R146,3k3 0.1%,R 3k3 0.1% 25 ppm,,3 - Do luong va bao ve,S,VS5,7
 C101,1nF C0G,Tu 1 nF C0G,,3 - Do luong va bao ve,S,VS5,8
@@ -433,56 +441,58 @@ C118,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve,C,IS3,8
 R172,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve,C,THR,1
 R173,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve,C,THR,2
 R174,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve,C,THR,3
-R175,1k10 0.1%,R 1.10 k 0.1%,,3 - Do luong va bao ve,C,THR,4
+R175,1k15 0.1%,R 1.15 k 0.1%,,3 - Do luong va bao ve,C,THR,4
 R176,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve,C,THR,5
 U40,So sanh kep open-drain,"Bo so sanh kep nhanh (<100 ns), ra open-drain",,3 - Do luong va bao ve,C,THR,6
 R177,2k2,R 2.2 k,,3 - Do luong va bao ve,C,THR,7
 R178,2k2,R 2.2 k,,3 - Do luong va bao ve,C,THR,8
-U41,Chuan ap 1.65V,"IC dien ap chuan 1.65 V (hoac 3.3 V chia doi + dem), 0.1%",,3 - Do luong va bao ve,C,THR,9
+U41,Chuan ap 1.65V,"IC dien ap chuan kep 3.3 V + 1.65 V 0.05 % (ngo 1,65 V dung lam diem giua ADC), cap 5 V",,3 - Do luong va bao ve,C,THR,9
 C119,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve,C,THR,10
-U42,Chuan ap 2.5V 0.1%,"IC dien ap chuan 2.5 V 0.1 %, 25 ppm/C, SOT-23 (chuan cho nguong qua ap cung)",,3 - Do luong va bao ve,C,THR,11
-C120,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve,C,THR,12
-U43,AND 8 ngo vao,"Cong AND 8 ngo vao (hoac 2x AND4), 3.3 V",,3 - Do luong va bao ve,C,LOG,1
-U44,Chot SR (uu tien Set),"Chot SR / D flip-flop co set-reset khong dong bo, 3.3 V",,3 - Do luong va bao ve,C,LOG,2
-R179,1k,R 1 k 1%,,3 - Do luong va bao ve,C,LOG,3
-C121,3.3nF C0G,Tu 3.3 nF C0G (tre ~3 us),,3 - Do luong va bao ve,C,LOG,4
-U45,Dem Schmitt,Cong dem Schmitt-trigger 3.3 V,,3 - Do luong va bao ve,C,LOG,5
-R180,10k,R 10 k,,3 - Do luong va bao ve,C,LOG,6
-U46,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve,C,LOG,7
+C120,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve,C,THR,11
+U42,Chuan ap 2.5V 0.1%,"IC dien ap chuan 2.5 V 0.1 %, 25 ppm/C, SOT-23 (chuan cho nguong qua ap cung)",,3 - Do luong va bao ve,C,THR,12
+C121,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve,C,THR,13
+U43,2x AND 4 ngo vao,"IC 2 cong AND 4 ngo vao, 3.3 V (gom 8 tin hieu loi)",,3 - Do luong va bao ve,C,LOG,1
+U44,2x AND 2 ngo vao,"IC 2 cong AND 2 ngo vao, 3.3 V (ALL_OK va khoa PWM_EN_OUTER)",,3 - Do luong va bao ve,C,LOG,2
+U45,Chot SR (uu tien Set),"Chot SR / D flip-flop co set-reset khong dong bo, 3.3 V",,3 - Do luong va bao ve,C,LOG,3
+R179,1k,R 1 k 1%,,3 - Do luong va bao ve,C,LOG,4
+C122,3.3nF C0G,Tu 3.3 nF C0G (tre ~3 us),,3 - Do luong va bao ve,C,LOG,5
+U46,Dem Schmitt,Cong dem Schmitt-trigger 3.3 V,,3 - Do luong va bao ve,C,LOG,6
+R180,10k,R 10 k,,3 - Do luong va bao ve,C,LOG,7
 U47,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve,C,LOG,8
 U48,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve,C,LOG,9
+U49,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve,C,LOG,10
 R181,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve,C,NTC0,1
 RT1,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve,KHUNG,NTC0,2
 R182,1k,R 1 k,,3 - Do luong va bao ve,C,NTC0,3
-C122,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC0,4
+C123,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC0,4
 R183,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve,C,NTC1,1
 RT2,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve,KHUNG,NTC1,2
 R184,1k,R 1 k,,3 - Do luong va bao ve,C,NTC1,3
-C123,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC1,4
+C124,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC1,4
 R185,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve,C,NTC2,1
 RT3,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve,KHUNG,NTC2,2
 R186,1k,R 1 k,,3 - Do luong va bao ve,C,NTC2,3
-C124,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC2,4
-U49,STM32G474VET6 (chan: 1-schematic/so-do-chan-mcu.csv),"MCU STM32G474 LQFP100 (HRTIM 12 ngo ra, 5 ADC)",,4 - Dieu khien,C,MCU,1
+C125,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve,C,NTC2,4
+U50,STM32G474VET6 (chan: 1-schematic/so-do-chan-mcu.csv),"MCU STM32G474 LQFP100 (HRTIM 12 ngo ra, 5 ADC)",,4 - Dieu khien,C,MCU,1
 Y1,8MHz,Thach anh 8 MHz 10 ppm,,4 - Dieu khien,C,XTAL,1
-C125,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien,C,XTAL,2
-C126,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien,C,XTAL,3
+C126,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien,C,XTAL,2
+C127,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien,C,XTAL,3
 J3,SWD 6 chan,Header 1.27 mm 6 chan,,4 - Dieu khien,C,DBG,1
 J4,UART debug,Header 2.54 mm 3 chan,,4 - Dieu khien,C,DBG,2
-C127,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,1
-C128,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,2
-C129,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,3
-C130,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,4
-C131,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,5
-C132,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,6
-C133,1uF,Tu gom 1 uF X7R,,4 - Dieu khien,C,DEC,7
-C134,1uF,Tu gom 1 uF X7R,,4 - Dieu khien,C,DEC,8
+C128,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,1
+C129,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,2
+C130,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,3
+C131,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,4
+C132,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,5
+C133,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,DEC,6
+C134,1uF,Tu gom 1 uF X7R,,4 - Dieu khien,C,DEC,7
+C135,1uF,Tu gom 1 uF X7R,,4 - Dieu khien,C,DEC,8
 L7,Ferrite 600R,Ferrite bead 600 Ohm 0805,,4 - Dieu khien,C,DEC,9
 R187,0R (noi AGND-GND 1 diem),R 0 Ohm 0805,,4 - Dieu khien,C,DEC,10
 R188,10k,R 10 k,,4 - Dieu khien,C,RST,1
-C135,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,RST,2
+C136,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,RST,2
 SW1,DIP 4 bit dia chi,DIP switch 4 bit,,4 - Dieu khien,C,ADDR,1
-U50,Transceiver CAN-FD cach ly,Transceiver CAN-FD cach ly tang cuong 5 kVrms,,4 - Dieu khien,C,CAN,1
+U51,Transceiver CAN-FD cach ly,Transceiver CAN-FD cach ly tang cuong 5 kVrms,,4 - Dieu khien,C,CAN,1
 PS17,DC/DC cach ly 1W 5V,DC/DC cach ly 1 W 5 V->5 V,,4 - Dieu khien,C,CAN,2
 R189,120R,R 120 Ohm 0.25 W,,4 - Dieu khien,C,CAN,3
 JP1,Jumper dau cuoi,Jumper 2.54 mm,,4 - Dieu khien,C,CAN,4
@@ -491,7 +501,7 @@ R190,220R,R 220 Ohm,,4 - Dieu khien,C,DRV1,1
 Q13,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien,C,DRV1,2
 R191,100k,R 100 k,,4 - Dieu khien,C,DRV1,3
 D31,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien,C,DRV1,4
-C136,10uF 16V,Tu gom 10 uF 16 V X7R,,4 - Dieu khien,C,K1PICK,1
+C137,10uF 16V,Tu gom 10 uF 16 V X7R,,4 - Dieu khien,C,K1PICK,1
 R192,100k,R 100 k,,4 - Dieu khien,C,K1PICK,2
 Q14,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien,C,K1PICK,3
 R193,220R,R 220 Ohm,,4 - Dieu khien,C,DRV2,1
@@ -514,47 +524,56 @@ R201,220R,R 220 Ohm,,4 - Dieu khien,C,DRV6,1
 Q19,NMOS 100V 3A logic,"MOSFET N 100 V 3 A muc logic SOT-223 (lai cuon hut, kep TVS)",,4 - Dieu khien,C,DRV6,2
 R202,100k,R 100 k,,4 - Dieu khien,C,DRV6,3
 D36,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien,C,DRV6,4
+U52,Dem 8 kenh 5V vao TTL,"IC dem 8 kenh 5 V ngo vao muc TTL (nhan 3,3 V), TSSOP-20",,4 - Dieu khien,C,BUF5,1
+C138,100nF,Tu gom 100 nF X7R,,4 - Dieu khien,C,BUF5,2
+R203,100k,R 100 k,,4 - Dieu khien,C,BUF5,3
+R204,100k,R 100 k,,4 - Dieu khien,C,BUF5,4
+R205,100k,R 100 k,,4 - Dieu khien,C,BUF5,5
+R206,100k,R 100 k,,4 - Dieu khien,C,BUF5,6
+R207,100k,R 100 k,,4 - Dieu khien,C,BUF5,7
+R208,100k,R 100 k,,4 - Dieu khien,C,BUF5,8
+R209,100k,R 100 k,,4 - Dieu khien,C,BUF5,9
 J6,EPO (tiep diem NC ngoai),Jack 2 chan co khoa,,4 - Dieu khien,C,EPO,1
-R203,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien,C,EPO,2
-U51,Opto transistor,Optocoupler transistor CTR >= 100%,,4 - Dieu khien,C,EPO,3
-R204,10k,R 10 k,,4 - Dieu khien,C,EPO,4
-R205,22k,R 22 k,,4 - Dieu khien,C,AUX0,1
-R206,3k3,R 3.3 k,,4 - Dieu khien,C,AUX0,2
-C137,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX0,3
-R207,22k,R 22 k,,4 - Dieu khien,C,AUX1,1
-R208,3k3,R 3.3 k,,4 - Dieu khien,C,AUX1,2
-C138,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX1,3
-R209,22k,R 22 k,,4 - Dieu khien,C,AUX2,1
-R210,3k3,R 3.3 k,,4 - Dieu khien,C,AUX2,2
-C139,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX2,3
+R210,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien,C,EPO,2
+U53,Opto transistor,Optocoupler transistor CTR >= 100%,,4 - Dieu khien,C,EPO,3
+R211,10k,R 10 k,,4 - Dieu khien,C,EPO,4
+R212,22k,R 22 k,,4 - Dieu khien,C,AUX0,1
+R213,3k3,R 3.3 k,,4 - Dieu khien,C,AUX0,2
+C139,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX0,3
+R214,22k,R 22 k,,4 - Dieu khien,C,AUX1,1
+R215,3k3,R 3.3 k,,4 - Dieu khien,C,AUX1,2
+C140,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX1,3
+R216,22k,R 22 k,,4 - Dieu khien,C,AUX2,1
+R217,3k3,R 3.3 k,,4 - Dieu khien,C,AUX2,2
+C141,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien,C,AUX2,3
 J7,24V vao,Jack nguon 2 chan 5 A,,4 - Dieu khien,C,PSU,1
 F7,T5A,Cau chi 5 A cham,,4 - Dieu khien,C,PSU,2
 D37,Schottky 5A 60V,Diode Schottky 5 A 60 V (chong nguoc cuc),,4 - Dieu khien,C,PSU,3
 D38,TVS 33V 1.5kW,TVS 33 V 1.5 kW,,4 - Dieu khien,C,PSU,4
-C140,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien,C,PSU,5
+C142,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien,C,PSU,5
 PS18,Buck 24->5V 3A,Module/IC buck 24 V->5 V 3 A,,4 - Dieu khien,C,PSU,6
-C141,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,7
+C143,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,7
 PS19,LDO/buck 5->3.3V 1A,On ap 3.3 V 1 A nhieu thap,,4 - Dieu khien,C,PSU,8
-C142,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,9
+C144,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,9
 F8,T2A 5x20,Cau chi 2 A cham 5x20 (nhanh 24 V cap 12 nguon cong),,4 - Dieu khien,C,PSU,10
-C143,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,11
+C145,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,11
 PS20,DC/DC 24->+-15V 10W,DC/DC 24 V->+-15 V 10 W (cap 4 Hall),,4 - Dieu khien,C,PSU,12
-C144,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,13
-C145,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,14
+C146,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,13
+C147,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien,C,PSU,14
 J8,Quat 24V PWM,Jack 3 chan,,4 - Dieu khien,C,FAN,1
-R211,220R,R 220 Ohm,,4 - Dieu khien,C,FAN,2
+R218,220R,R 220 Ohm,,4 - Dieu khien,C,FAN,2
 Q20,NMOS 60V 3A logic,MOSFET N 60 V 3 A muc logic,,4 - Dieu khien,C,FAN,3
-R212,10k,R 10 k,,4 - Dieu khien,C,FAN,4
-R213,1k,R 1 k,,4 - Dieu khien,C,FAN,5
+R219,10k,R 10 k,,4 - Dieu khien,C,FAN,4
+R220,1k,R 1 k,,4 - Dieu khien,C,FAN,5
 D39,LED xanh,LED 0805,,4 - Dieu khien,C,FAN,6
-R214,1k,R 1 k,,4 - Dieu khien,C,FAN,7
+R221,1k,R 1 k,,4 - Dieu khien,C,FAN,7
 D40,LED do,LED 0805,,4 - Dieu khien,C,FAN,8
-R215,100k,R 100 k 1%,,4 - Dieu khien,C,MON,1
-R216,10k,R 10 k,,4 - Dieu khien,C,MON,2
-C146,100nF,Tu gom 100 nF X7R,,4 - Dieu khien,C,MON,3
-R217,100k,R 100 k 1%,,4 - Dieu khien,C,MON,4
-R218,10k,R 10 k,,4 - Dieu khien,C,MON,5
-C147,100nF,Tu gom 100 nF X7R,,4 - Dieu khien,C,MON,6
+R222,100k,R 100 k 1%,,4 - Dieu khien,C,MON,1
+R223,10k,R 10 k,,4 - Dieu khien,C,MON,2
+C148,100nF,Tu gom 100 nF X7R,,4 - Dieu khien,C,MON,3
+R224,100k,R 100 k 1%,,4 - Dieu khien,C,MON,4
+R225,10k,R 10 k,,4 - Dieu khien,C,MON,5
+C149,100nF,Tu gom 100 nF X7R,,4 - Dieu khien,C,MON,6
 X1,Coc AC ra cuon L1 (3 x M6),"Coc dong M6 han len PCB, 100 A",,5 - Giac noi giua cac bo,P1,X,1
 X2,"Coc DC ra cau chi F4, F5 (M6) va OUT_P (M5)",Coc dong M6/M5 han len PCB,,5 - Giac noi giua cac bo,P1,X,2
 X3,Dau day dien tro xa (gan khung),"Dau day 2 cuc cao ap, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,P1,X,3
@@ -567,29 +586,27 @@ X9,Giac bo driver G-B,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan co
 X10,Giac bo driver G-C,"Cum chan cam bo-bo 9 cuc, 2 chan moi cuc, dat sat chan cong mo-dun (bo driver up ngang; cuc 9 = anode diode DESAT kenh 1)",,5 - Giac noi giua cac bo,P1,X,10
 X11,Luoi sau cau chi nhanh (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,11
 X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,12
-X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,13
-X14,Tu 3 dien tro dap Rd ve tu loc Cf,Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,14
-X15,PE,Coc M4 noi dat,,5 - Giac noi giua cac bo,P2,X,15
-X16,Cuon K2 (tu bo C),Header 2 chan co khoa,,5 - Giac noi giua cac bo,P2,X,16
-X17,Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo),"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo,P2,X,17
-X18,Ap luoi tu bo P2,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo,S,X,18
-X19,Ap bus tu bo P1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,19
-X20,Ap cong DC (sau K3/K4),"Giac cao ap 2 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,20
-X21,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),,5 - Giac noi giua cac bo,S,X,21
-X22,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-A,X,22
-X23,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-A,X,23
-X24,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-B,X,24
-X25,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-B,X,25
-X26,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-C,X,26
-X27,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-C,X,27
-X28,Tin hieu do ap tu bo S,Giac 2x8 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,28
-X29,Ra bo driver G-A,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,29
-X30,Ra bo driver G-B,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,30
-X31,Ra bo driver G-C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,31
-X32,Cam bien Hall A,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,32
-X33,Cam bien Hall B,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,33
-X34,Cam bien Hall C,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,34
-X35,Cam bien Hall DC,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,35
-X36,3 NTC tan nhiet,Giac 6 chan co khoa,,5 - Giac noi giua cac bo,C,X,36
-X37,Cuon contactor / ro-le K1..K6,Giac 9 chan co khoa 3 A,,5 - Giac noi giua cac bo,C,X,37
-X38,"Tiep diem phu K1, K3, K4",Giac 4 chan co khoa,,5 - Giac noi giua cac bo,C,X,38
+X14,Tu 3 dien tro dap Rd ve tu loc Cf,Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo,P2,X,13
+X15,PE,Coc M4 noi dat,,5 - Giac noi giua cac bo,P2,X,14
+X17,Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo),"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo,P2,X,15
+X18,Ap luoi tu bo P2,"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo,S,X,16
+X19,Ap bus tu bo P1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,17
+X20,Ap cong DC (sau K3/K4),"Giac cao ap 2 cuc, buoc >= 12.5 mm",,5 - Giac noi giua cac bo,S,X,18
+X21,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),,5 - Giac noi giua cac bo,S,X,19
+X22,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-A,X,20
+X23,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-A,X,21
+X24,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-B,X,22
+X25,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-B,X,23
+X26,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo,G-C,X,24
+X27,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,G-C,X,25
+X28,Tin hieu do ap tu bo S,Giac 2x8 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,26
+X29,Ra bo driver G-A,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,27
+X30,Ra bo driver G-B,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,28
+X31,Ra bo driver G-C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo,C,X,29
+X32,Cam bien Hall A,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,30
+X33,Cam bien Hall B,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,31
+X34,Cam bien Hall C,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,32
+X35,Cam bien Hall DC,Giac 3 chan co khoa,,5 - Giac noi giua cac bo,C,X,33
+X36,3 NTC tan nhiet,Giac 6 chan co khoa,,5 - Giac noi giua cac bo,C,X,34
+X37,Cuon contactor / ro-le K1..K6,Giac 9 chan co khoa 3 A,,5 - Giac noi giua cac bo,C,X,35
+X38,"Tiep diem phu K1, K3, K4",Giac 4 chan co khoa,,5 - Giac noi giua cac bo,C,X,36

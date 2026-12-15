@@ -1,0 +1,43 @@
+﻿So,Ten khoi,So luong,Khoi luong uoc tinh [kg]
+1,"Quat 120x120x38 (3 cai)",3,1.0
+2,"Luoi loc tho + khung quat 120 (thao tu mat truoc)",3,0.3
+3,"Tan nhiet nhom 380x170: de 15 + canh 90 (cung chi tiet voi AC->DC)",1,9.1
+4,"Mo-dun ban dan nua cau 152x62.5x17 (2 cai, cach tam 90) - ds",2,0.7
+5,"Cuon cam 2 cai canh nhau trong kenh gio (uoc 150x200x180, 12 kg)",2,24.0
+6,"Noc kenh gio: thep 2 mm, dan gioang (nua truoc z 129, bac dung, nua sau z 192)",6,4.9
+7,"Tam dan gio bit khe ben tan nhiet",2,0.1
+8,"Oc siet cap kin M32 qua noc kenh (4 cai: day cuon cam)",4,0.2
+10,"Bo PD 146x362 (10 tu film + thanh cai), mep sau bat len 4 cuc DC cua 2 mo-dun - layout",1,0.5
+11,"Bo driver 100x74 (up tren mo-dun, cao linh kien 14,2) - layout",2,0.2
+13,"Tu film dau vao 60x57,5 cao 45 (6 cai) - ds",6,1.2
+14,"Tu film dau ra 60x57,5 cao 45 (4 cai) - ds",4,0.8
+15,"Tam cach dien 2 mm phu noc kenh truoc (duoi bo PD va khi cu)",1,0.3
+16,"Quat 80x80x38 cho khoang dien tu (2 cai, co tam loc)",2,0.3
+17,"Tam loc G3 + khung cho quat nho (2 x 80, 1 x 60)",3,0.1
+20,"San khoang dieu khien: thep 1,5 mm o cao do 270",1,1.5
+21,"Bo dieu khien C 220x160 (nam ngang tren tru 12 mm)",1,0.5
+22,"Cau dau dieu khien XT1",1,0.6
+23,"Giac mat truoc: CAN x2, 24 V vao, E-STOP, DIP dia chi, den trang thai, DEN BAO CON DIEN AP (lay thang tu tu vao)",1,0.3
+24,"Quat 60x60x25 cho tang dieu khien (1 cai, co tam loc)",1,0.1
+30,"Tam do 4 cau chi: GPO-3 6 mm",1,0.5
+31,"Cau chi DC: FB+ FB- phia bus (100 A, chua co ma) va FP+ FP- phia pack (250 A, dai 129, lo cach 106 - ds mot phan); hop bao gd 40x150x40",4,1.2
+32,"Contactor bus KB: TE ECK100B (ds, ho so AC->DC)",1,0.2
+32,"Contactor nap mem KBP: TE ECK100B (ds, ho so AC->DC)",1,0.2
+32,"Contactor pack KP+ KP-: TE ECK250B - kich thuoc CHUA CO, gd 90x70x100",2,0.8
+33,"Cam bien Hall LEM LA 205-S (2 cai: dong cuon cam LA, LB)",2,0.2
+33,"Cam bien dong pack LEM IN 200-S 93x49,5x78,8 dat dung, lo xuyen 28,2 (phien phan cung doc datasheet); vo kim loai noi dat, day ve cach >= 30 mm",1,0.3
+34,"Dien tro nap mem bus 100 Ohm - gd 60x165x30",1,0.5
+35,"Ro-le xa cao ap THUONG DONG (chua co ma, chua co kich thuoc - gd 55x40x58)",1,0.2
+36,"Nguon +-15 V cho cam bien dong pack, co ray DIN (chua co ma - gd 40x90x60)",1,0.3
+37,"Dien tro xa 5,6 kOhm co 300 W vo nhom, bat duoi noc kenh gio truoc (chua co ma - gd 70x220x45)",1,0.9
+40,"San sau: thep 2 mm o cao do 300, do bo do ap SD",1,0.5
+41,"Bo do ap cach ly SD 230x104 (nam ngang, tru nhua) - layout",1,0.3
+42,"Tam lot cach dien duoi bo SD: FR-4 / polycarbonate 1 mm",1,0.0
+43,"10 de cau chi day do 1 A 10x85 gan ray (gd ca cum 80x180x60)",1,0.6
+50,"Coc bus DC+ DC- (M8) - mat sau",1,0.5
+51,"Coc pack+ pack- (M10) - mat sau",1,0.6
+52,"Coc noi dat PE M8 (mat sau)",1,0.1
+90,"Vo thep (day + 4 vach 1,5; nap 1,2) - uoc",1,24.0
+91,"Day dan, thanh cai - uoc",1,6.0
+92,"Oc vit, gia do, tru cach dien - uoc",1,3.5
+,"TONG",,87.9

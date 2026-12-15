@@ -1,0 +1,19 @@
+﻿So,Ten khoi,So luong,Khoi luong uoc tinh [kg]
+1,"Bien ap cach ly 250 kVA, 4 thu cap (gd 1100x900x1600, ~1000 kg)",1,1000.0
+2,"Hop dau vao: ap-to-mat chinh, chong set, ap-to-mat nguon phu (gd)",1,40.0
+3,"Khung tu rack 42U 800x1200x2000 (4 tru + de + noc) x 2 tu - gd",12,256.0
+10,"Mo-dun AC->DC 50 kW 440x840x355 (8U) x 4",4,420.0
+11,"Ray do mo-dun (thep goc 30 rong x 3 day, bat tru truoc-sau), 2 cai / mo-dun",16,40.0
+12,"Ngan noi bus DC (4U): hop che thanh cai ngang + coc noi sang Tu 2",1,6.0
+20,"Ngan ra pack (6U): 8 coc M10 pack 1-4 sau nap co khoa lien dong, 4 den bao con dien ap (moi cap coc 1 den), cho dat board giam sat cach dien RB",1,25.0
+21,"Mo-dun DC->DC 50 kW 440x840x355 (8U) x 4",4,352.0
+22,"Ngan dieu khien (4U): bo dieu khien tram, nguon 24 V, ro-le an toan E-STOP",1,12.0
+30,"Thanh cai dung bus DC 30x5 dong, boc co nhiet (DC+ / DC-, 2 thanh moi tu)",4,8.6
+31,"Thanh cai ngang noi 2 tu (DC+ tren, DC- duoi), cach thanh dung 25 mm bang tru dem",2,0.7
+32,"Nap che thanh cai: polycarbonate 3 mm (phia truoc va phia sau thanh)",4,4.0
+33,"Thanh noi dat PE dong 30x5 (moi tu 1 thanh, noi nhau va noi ve PE nha may)",2,1.6
+34,"Mang kim loai cap thu cap bien ap -> J1 cac mo-dun AC->DC (sau Tu 1, ben trai)",1,8.0
+35,"Mang nhua day dieu khien (CAN, 24 V, E-STOP) doc tru truoc ben phai",2,4.0
+36,"Mang cap pack di xuong san (sau Tu 2, ben phai)",1,3.0
+90,"Cua, vach ben, cap, phu kien 2 tu - uoc",1,120.0
+,"TONG",,2300.9

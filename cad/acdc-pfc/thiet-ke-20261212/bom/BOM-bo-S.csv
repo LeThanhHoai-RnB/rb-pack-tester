@@ -1,0 +1,14 @@
+﻿STT,Ky hieu,So luong,Mo ta / yeu cau,Gia tri,Footprint tren bo,Hang,Ma hang,Ung vien khac,Trang thai,Ghi chu
+1,C91 C93 C95 C97 C99 C101,6,Tu 1 nF C0G,1nF C0G,RC_0805,Murata,GRM2165C1H102JA01D,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+2,C103 C104 C105 C106 C107 C108 C109 C110,8,Tu gom 1 uF X7R 25 V,1uF 25V,RC_0805,Murata,GRM21BR71E105KA99L,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+3,PS13 PS14 PS15 PS16,4,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",RHV2-0505S/R20,RHV2_SIP16,RECOM,RHV2-0505S/R20,,DA DUYET 13/12 - doi chieu mot phan,"Da them on ap 3,3 V phia cao ap (LDO + 2 tu moi mien). Bo S dai them: 206x104 mm. Lo khoan 0,8 mm la gia dinh; dien ap ra o tai nhe chua co duong cong"
+4,R86 R87 R88 R89 R90 R97 R98 R99 R100 R101 R108 R109 R110 R111 R112 R119 R120 R121 R122 R123 R130 R131 R132 R133 R134 R141 R142 R143 R144 R145,30,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",402k 0.1% HV,R_2512,Vishay,"TNPW2512 402K 0,1 % 25 ppm (CHUA DOI CHIEU)",,CHUA DOI CHIEU - can ky su chot,
+5,R91 R102 R113,3,R 4k02 0.1% 25 ppm,4k02 0.1%,RC_0805,Panasonic,ERA-6AEB4021V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+6,R124 R135,2,R 6k2 0.1% 25 ppm,6k2 0.1%,RC_0805,Panasonic,ERA-6AEB622V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+7,R146,1,R 3k3 0.1% 25 ppm,3k3 0.1%,RC_0805,Panasonic,ERA-6AEB332V,,"CHON 13/12 - ma thong dung, tuong duong duoc - CHUA doi chieu datasheet",
+8,U17 U19 U21 U23 U25 U27,6,"Khuech dai cach ly tang cuong (vao +-1 V / 0-2 V, ra vi sai), CMTI >= 50 V/ns",AMC1411,SOIC8_DWL_AMC1411,Texas Instruments,AMC1411 (vo DWL),Broadcom ACNT-H79B,DA DUYET 13/12 - da doi chieu datasheet,"Khop gia dinh he so 1 cua firmware. Nguon phia cao ap 3,0-5,5 V, 7-10 mA. Chan 3 SHTDN noi GND1. Footprint that da dung tren bo S (DRC 0)"
+9,U29 U30 U31 U32,4,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",LDO 3.3V,SOT23-5_TPS709,Texas Instruments,TPS70933DBVR,,DA DUYET 13/12 (ho so 24) - da doi chieu datasheet,
+10,X18,1,"Giac cao ap 3 cuc, buoc >= 6.3 mm",Ap luoi tu bo P2,DAU_DAY_CAO_AP_ROI,Phoenix Contact,"MKDS 5 HV/3-9,52 (1904150)",,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+11,X19,1,"Giac cao ap 3 cuc, buoc >= 12.5 mm",Ap bus tu bo P1,DAU_DAY_CAO_AP_ROI,Phoenix Contact,"MKDS 5 HV/3-9,52 (1904150)",,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+12,X20,1,"Giac cao ap 2 cuc, buoc >= 12.5 mm",Ap cong DC (sau K3/K4),DAU_DAY_CAO_AP_ROI,Phoenix Contact,"MKDS 5 HV/3-9,52 (1904150)",,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",
+13,X21,1,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),Tin hieu do ap ve bo C,WR_BHD_2x8_P2.54,Wurth,WR-BHD 61201622821 + dau IDC 61201623021,,"DA DUYET 13/12 (ho so 24) - so lieu tra web, chua co datasheet",

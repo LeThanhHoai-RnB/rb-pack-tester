@@ -1,0 +1,11 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+X16,Tin hieu do ap tu bo SD,Giac 2x8 chan 2.54 mm co khoa,,4 - Giac noi giua cac bo
+X17,Ra bo driver GD-U (giac driver pha A cua bo C),Giac 2x7 chan 2.54 mm co khoa,,4 - Giac noi giua cac bo
+X18,Ra bo driver GD-L (giac driver pha B cua bo C),Giac 2x7 chan 2.54 mm co khoa,,4 - Giac noi giua cac bo
+X19,Cam bien Hall iLA (giac Hall A),Giac 3 chan co khoa,,4 - Giac noi giua cac bo
+X20,Cam bien Hall iLB (giac Hall B),Giac 3 chan co khoa,,4 - Giac noi giua cac bo
+X21,Do dong pack IN 200-S (giac Hall DC; chi day tin hieu M + AGND),Giac 3 chan co khoa,,4 - Giac noi giua cac bo
+X22,Cuon hut (giac cuon K1..K6 cua bo C),Giac 9 chan co khoa 3 A,,4 - Giac noi giua cac bo
+X23,"Tiep diem phu KB, KP+, KP-",Giac 4 chan co khoa,,4 - Giac noi giua cac bo
+X24,Nguon 24 V / AGND ra khung (nguon +-15 V cua IN 200-S),Giac nguon 2 chan 5 A,,4 - Giac noi giua cac bo
+X25,AGND ra nguon +-15 V cua IN 200-S,Header 2.54 mm 2 chan,,4 - Giac noi giua cac bo

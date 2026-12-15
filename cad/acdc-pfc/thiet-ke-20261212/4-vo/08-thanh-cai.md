@@ -61,3 +61,7 @@ Tuyến DC đổi theo bố trí mới: TC4/TC5 = P1 X2 → cầu chì F5/F6; TC
 ## 7. Bản PA-1 (13/12/2026)
 
 Cầu chì DC F5, F6 nay đặt cạnh nhau trên nóc kênh gió (cao độ 137). Hai thanh cái TC4, TC5 tính lại: cùng 20 × 3, dài 310 mm (bản vẽ GC-06). Phần còn lại vẫn là cáp.
+
+## Cập nhật 13/12/2026 — bản vẽ có vị trí uốn
+
+GC-06 nay là hình trải chữ L có 2 nếp bẻ bậc (chi tiết ở `9-gia-cong/12-ban-ve-gia-cong.md` mục 9). Các câu "chưa có vị trí uốn" và "dài 310 mm" ở trên không còn đúng. Kích thước vẫn lấy từ mô hình khối, phải đo lại khi lắp thử.

@@ -1,6 +1,6 @@
 Netlist rieng cua bo G-B - driver cong pha B (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
-+24V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1
++24V_DRV           [ra ngoai] PS5.VIN PS6.VIN PS7.VIN PS8.VIN X25.1 X25.13
 +3V3               [ra ngoai] C62.1 C66.1 C70.1 C74.1 U10.VCC1 U11.VCC1 U12.VCC1 U9.VCC1 X25.3
 DCN                [ra ngoai] C71.2 C72.2 C73.1 D22.2 PS8.COM R65.2 U12.GND2 X24.8
 DRV_FLT_B#         [ra ngoai] U10.FLT# U11.FLT# U12.FLT# U9.FLT# X25.9
@@ -13,7 +13,7 @@ G1B                [ra ngoai] D16.1 R51.2 R52.2 R53.1 U9.CLAMP X24.1
 G2B                [ra ngoai] D18.1 R55.2 R56.2 R57.1 U10.CLAMP X24.3
 G3B                [ra ngoai] D20.1 R59.2 R60.2 R61.1 U11.CLAMP X24.5
 G4B                [ra ngoai] D22.1 R63.2 R64.2 R65.1 U12.CLAMP X24.7
-GND                [ra ngoai] C62.2 C66.2 C70.2 C74.2 PS5.GND PS6.GND PS7.GND PS8.GND U10.GND1 U10.IN- U11.GND1 U11.IN- U12.GND1 U12.IN- U9.GND1 U9.IN- X25.12 X25.2 X25.4
+GND                [ra ngoai] C62.2 C66.2 C70.2 C74.2 PS5.GND PS6.GND PS7.GND PS8.GND U10.GND1 U10.IN- U11.GND1 U11.IN- U12.GND1 U12.IN- U9.GND1 U9.IN- X25.12 X25.14 X25.2 X25.4
 Net-(C59-Pad1)     C59.1 R50.1 U9.DESAT
 Net-(C63-Pad1)     C63.1 R54.1 U10.DESAT
 Net-(C67-Pad1)     C67.1 R58.1 U11.DESAT

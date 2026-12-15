@@ -1,7 +1,7 @@
 ﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
-F1,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
-F2,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
-F3,aR 125A 690VAC,"Cau chi ban dan aR 125 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F1,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F2,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat
+F3,aR 160A 690VAC,"Cau chi ban dan aR 160 A / 690 VAC, I2t < I2t van",,1 - Cong suat
 F4,gPV 2A 1500VDC 10x85,"Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85, lop du phong thu hai (chong ngan mach nhanh xa; KHONG bao ve qua tai dien tro - viec do la firmware nha K6). CHUA CHON MA",,1 - Cong suat
 F5,gBat 80A 1500VDC NH1XL,"Cau chi DC gBat 80 A / 1500 VDC, NH1XL bat bu-long len thanh cai",,1 - Cong suat
 F6,gBat 80A 1500VDC NH1XL,"Cau chi DC gBat 80 A / 1500 VDC, NH1XL bat bu-long len thanh cai",,1 - Cong suat
@@ -25,6 +25,7 @@ FS7,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 
 FS8,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,3 - Do luong va bao ve
 J1,LUOI 3P+PE (M8),Terminal M8 4 cuc 100A,,1 - Cong suat
 J2,CONG DC (M8),Terminal M8 1500 V,,1 - Cong suat
+K2,Contactor nap mem AC 3P (ray DIN),"Contactor nap mem AC 3 cuc 16 A AC-1 / 400 VAC, cuon 24 VDC, gan ray DIN (duyet 13/12, ho so 26 muc 1)",,1 - Cong suat
 K3,TE ECK100BH5AAA 1000V,"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
 K4,TE ECK100BH5AAA 1000V,"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
 K5,TE ECK100BH5AAA 1000V (nap DC),"Contactor DC K3/K4 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5; chi dung khi bus + nguong qua ap <= 1000 V",,1 - Cong suat
@@ -38,7 +39,7 @@ R3,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
 R4,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat
 R5,22R 50W xung>=200J,"Dien tro nap day quan vo nhom, chiu xung",,1 - Cong suat
 R6,0R5 50W,Dien tro dap LCL 0.5 Ohm 50 W khong cam,,1 - Cong suat
-R31,1k xung>=1kJ,"Dien tro xa 1 k, chiu xung >= 1 kJ, co cau chi nhiet",,1 - Cong suat
+R31,750R xung>=1kJ,"Dien tro xa 750 Ohm, chiu xung >= 1 kJ, co cau chi nhiet",,1 - Cong suat
 R32,220R xung>=1kJ,"Dien tro nap DC 220 Ohm, chiu xung >= 1 kJ",,1 - Cong suat
 RT1,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve
 RT2,NTC 10k B3435 (ngoai board),"NTC 10 k dau cot cach dien, bat len tan nhiet","ngoai board, qua jack",3 - Do luong va bao ve

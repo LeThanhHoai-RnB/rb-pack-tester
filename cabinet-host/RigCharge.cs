@@ -439,6 +439,7 @@ public static partial class RigCharge
         string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
         string dbcPath = Arg(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
+        string packCodeSig = Arg(a, "--pack-code") ?? "";   // tên tín hiệu mã pack BMS (yc #8) — "Msg.Sig" hoặc "Sig"
         bool go = a.Contains("--go");
 
         RigProfile prof; PackProfile pack; Dbc dbc;
@@ -933,7 +934,7 @@ public static partial class RigCharge
             Action<bool, string>? liveRef = null;   // để khối catch bên dưới báo "đã xong" cho giao diện (Live là hàm cục bộ trong try)
             try
             {
-                bool trimDone = false; long nextLive = 0, lastDc = 0; string lastCab = ""; var liveLog = new List<string>();
+                bool trimDone = false; long nextLive = 0, lastDc = 0; string lastCab = ""; var liveLog = new List<string>(); bool packCodeChecked = false;
                 liveRef = Live;
                 void Live(bool done, string result)
                 {
@@ -959,6 +960,20 @@ public static partial class RigCharge
                             if (s.Name == nHv) fb.HvSts = (int)Math.Round(v); else if (s.Name == nSys) fb.SysSts = (int)Math.Round(v);
                             else if (s.Name == nHvil) fb.HvilOk = Math.Abs(v) < 0.5; else if (s.Name == nIns) fb.InsulationKohm = v;
                             else if (s.Name == nV) fb.BmsVolt = v; else if (s.Name == nI) fb.PackCur = v; else if (s.Name == nSoc) fb.Soc = v; else if (s.Name == nAllow) fb.AllowChg = v; else if (s.Name == nT) fb.CellTempMax = v;
+                        }
+                    }
+                    if (packCodeSig != "" && !packCodeChecked && fb.BmsOnline)
+                    {
+                        var key = tele.All.Keys.FirstOrDefault(k => k.EndsWith(packCodeSig, StringComparison.OrdinalIgnoreCase));
+                        if (key != null && tele.All[key] is double val && val > 0)
+                        {
+                            packCodeChecked = true;
+                            string bms = ((long)val).ToString();
+                            string want = cfg.BarCode ?? "";
+                            bool ok = want != "" && (want.Contains(bms) || bms.Contains(want));
+                            string msg = $"[mã pack] BMS báo {bms} · mã quét {want} → {(ok ? "KHỚP" : "SAI — dừng")}";
+                            Console.WriteLine("  " + msg); liveLog.Add(msg); Ev("packcode", msg);
+                            if (!ok) { orch.Abort("mã pack BMS không khớp mã quét"); break; }
                         }
                     }
                     if (cabOk) Cabinet();

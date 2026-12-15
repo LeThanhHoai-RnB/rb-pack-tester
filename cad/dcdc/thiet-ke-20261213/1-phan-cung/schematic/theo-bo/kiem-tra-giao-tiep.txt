@@ -1,0 +1,4 @@
+Kiem tra giao tiep giua cac bo: 70 net di qua >= 2 bo, 0 loi
+
+
+So linh kien tung bo: PD=20, GD-U=28, GD-L=28, SD=76, C=10, KHUNG=32

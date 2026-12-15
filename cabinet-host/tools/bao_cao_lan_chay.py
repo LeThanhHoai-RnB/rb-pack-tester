@@ -7,7 +7,7 @@
 Chỉ đọc dữ liệu đã ghi của lần chạy (run.json, tele.csv, events.csv, dcir.jsonl, temps.csv) và hồ sơ giới hạn;
 không nối tủ, không sửa dữ liệu. Giới hạn đọc từ hồ sơ lúc chạy — không ghi sẵn con số nào trong mã.
 """
-import argparse, csv, html, json, os, sys
+import argparse, csv, html, json, os, re, sys
 
 
 def num(s):
@@ -162,6 +162,25 @@ def main():
     p = os.path.join(rd, "dcir.jsonl")
     if os.path.exists(p):
         dcir = [json.loads(l) for l in open(p, encoding="utf-8") if l.strip()]
+    # bms.csv: mọi tín hiệu BMS (cột động) — lấy HVIL HS/LS, Pack ERROR Level, nhiệt độ shunt, relay STS (SPEC VinFast)
+    bms_hdr, bms_rows = [], []
+    bp = os.path.join(rd, "bms.csv")
+    if os.path.exists(bp):
+        _bl = [r for r in load_csv(bp) if str(r.get("t", "")).strip().lower() != "unit"]
+        if _bl:
+            bms_hdr = [k for k in _bl[0].keys() if k != "t"]
+            bms_rows = _bl
+
+    def bms_last(suffix):
+        """Giá trị cuối của tín hiệu BMS có tên kết thúc bằng suffix."""
+        col = next((c for c in bms_hdr if c.lower().endswith(suffix.lower())), None)
+        if col is None:
+            return None
+        for r in reversed(bms_rows):
+            v = num(r.get(col))
+            if v is not None:
+                return v
+        return None
 
     segs = segments(rows)
     run_rows = [r for r in rows if r["phase"] == "Running"]
@@ -192,7 +211,7 @@ def main():
             return f"{fmt(lo, d)} – {fmt(hi, d)} {unit}"
         return (f"≥ {fmt(lo, d)} {unit}" if lo is not None else f"≤ {fmt(hi, d)} {unit}")
 
-    def check_rows(r, soc_key, ocv_key, with_ins):
+    def check_rows(r, soc_key, ocv_key, with_ins, cellv_key="cellV"):
         tlo, thi = trange(r)
         out = []
         if with_ins:
@@ -203,15 +222,33 @@ def main():
         out.append(("SOC (BMS)", fmt(r.get("SOC"), 1, "%"), crit(lo, hi, "%", 0), judge(r.get("SOC"), lo, hi)))
         lo, hi = rng(ocv_key) if ocv_key else (None, None)
         out.append(("Điện áp pack (BMS)", fmt(r.get("V"), 1, "V"), crit(lo, hi, "V", 1), judge(r.get("V"), lo, hi)))
-        lo, hi = rng("cellV")
+        lo, hi = rng(cellv_key)
+        if lo is None and hi is None:
+            lo, hi = rng("cellV")
         out.append(("Điện áp cell cao nhất", fmt(r.get("cellVmax"), 3, "V"), crit(lo, hi, "V", 3), judge(r.get("cellVmax"), lo, hi)))
         out.append(("Điện áp cell thấp nhất", fmt(r.get("cellVmin"), 3, "V"), crit(lo, hi, "V", 3), judge(r.get("cellVmin"), lo, hi)))
         dv = r.get("cellVdiff")
-        out.append(("Chênh áp cell (ΔV)", fmt(dv * 1000 if dv is not None else None, 0, "mV"), "chưa có trong hồ sơ", ""))
+        dv_mv = dv * 1000 if dv is not None else None
+        lo, hi = rng("cellVdiff")
+        out.append(("Chênh áp cell (ΔV)", fmt(dv_mv, 0, "mV"), crit(lo, hi, "mV", 0), judge(dv_mv, lo, hi)))
         lo, hi = rng("tempC")
         out.append(("Nhiệt độ cao nhất (đầu dò)", fmt(thi, 0, "°C"), crit(lo, hi, "°C", 0), judge(thi, lo, hi)))
         out.append(("Nhiệt độ thấp nhất (đầu dò)", fmt(tlo, 0, "°C"), crit(lo, hi, "°C", 0), judge(tlo, lo, hi)))
-        out.append(("Chênh nhiệt (ΔT)", fmt((thi - tlo) if thi is not None and tlo is not None else None, 0, "°C"), "chưa có trong hồ sơ", ""))
+        dt = (thi - tlo) if thi is not None and tlo is not None else None
+        lo, hi = rng("tempDiff")
+        out.append(("Chênh nhiệt (ΔT)", fmt(dt, 0, "°C"), crit(lo, hi, "°C", 0), judge(dt, lo, hi)))
+        # Tín hiệu từ bms.csv (SPEC VinFast File 2): HVIL HS/LS, Pack ERROR Level, nhiệt độ shunt
+        v_hs = bms_last("HVIL_HS_Volt") or bms_last("HVIL_HS")
+        lo, hi = rng("hvil")
+        out.append(("HVIL HS (BMS)", fmt(v_hs, 3, "V"), crit(lo, hi, "V", 3), judge(v_hs, lo, hi)))
+        v_ls = bms_last("HVIL_LS_Volt") or bms_last("HVIL_LS")
+        out.append(("HVIL LS (BMS)", fmt(v_ls, 3, "V"), crit(lo, hi, "V", 3), judge(v_ls, lo, hi)))
+        v_el = bms_last("ERR_LEV") or bms_last("ErrorLevel")
+        lo, hi = rng("errorLevel")
+        out.append(("Pack ERROR Level", fmt(v_el, 0), crit(lo, hi, "", 0), judge(v_el, lo, hi)))
+        v_st = bms_last("Shunt_temp") or bms_last("ShuntTemp")
+        lo, hi = rng("shuntTemp")
+        out.append(("Nhiệt độ shunt", fmt(v_st, 1, "°C"), crit(lo, hi, "°C", 1), judge(v_st, lo, hi)))
         return out
 
     def table(head, body):
@@ -370,10 +407,10 @@ def main():
 
     H.append("<h2>3. Kiểm tra trước khi chạy</h2>")
     H.append(f"<div class='note'>Số đo tại t = {hms(before['t'])}, ngay trước khi tủ bắt đầu bước đầu tiên.</div>")
-    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(before, "soc", "ocvBefore", True)))
+    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(before, "soc", "ocvBefore", True, "cellVBefore")))
     H.append("<h2>4. Kiểm tra sau khi chạy</h2>")
     H.append(f"<div class='note'>Số đo tại t = {hms(after['t'])}, cuối bước nghỉ.</div>")
-    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", None, False)))
+    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", None, False, "cellVAfter")))
 
     H.append("<h2 class='pb'>5. Đồ thị</h2>")
     for c in charts:
@@ -401,9 +438,16 @@ def main():
     H.append(f"<div class='note'>Thư mục lần chạy trên máy trạm: <code>{e(rd)}</code> — gồm số đo 5 s/lần (tele.csv), điện áp từng cell (cells.csv), 14 đầu dò nhiệt (temps.csv), toàn bộ tín hiệu BMS (bms.csv), "
              "khung CAN thô (can.csv), sự kiện (events.csv). Báo cáo này lập tự động từ các tệp đó, không chỉnh sửa số liệu.</div>")
     H.append("</body></html>")
-    with open(a.out, "w", encoding="utf-8") as f:
+    out_path = a.out
+    if os.path.isdir(a.out):
+        # Tên file tự động (yêu cầu VinFast #5): mã Pack + ngày giờ + PASS/FAIL
+        bc = re.sub(r"[^A-Za-z0-9_-]", "_", str(run.get("BarCode", "") or "pack"))
+        ts = (run.get("StartIso") or "")[:19].replace(":", "").replace("-", "").replace("T", "_")
+        res = "PASS" if run.get("Result") == "Pass" else "FAIL"
+        out_path = os.path.join(a.out, f"{bc}_{ts}_{res}.html")
+    with open(out_path, "w", encoding="utf-8") as f:
         f.write("".join(H))
-    print("đã ghi", a.out)
+    print("đã ghi", out_path)
 
 
 if __name__ == "__main__":

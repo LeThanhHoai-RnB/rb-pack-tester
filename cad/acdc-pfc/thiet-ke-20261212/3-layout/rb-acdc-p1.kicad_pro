@@ -202,6 +202,57 @@
     "wire_width": 6
    },
    {
+    "name": "INDL",
+    "clearance": 0.5,
+    "track_width": 0.5,
+    "via_diameter": 1.6,
+    "via_drill": 0.8,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "INDM",
+    "clearance": 0.5,
+    "track_width": 0.5,
+    "via_diameter": 1.6,
+    "via_drill": 0.8,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
+    "name": "INDU",
+    "clearance": 0.5,
+    "track_width": 0.5,
+    "via_diameter": 1.6,
+    "via_drill": 0.8,
+    "bus_width": 12,
+    "diff_pair_gap": 0.25,
+    "diff_pair_via_gap": 0.25,
+    "diff_pair_width": 0.2,
+    "line_style": 0,
+    "microvia_diameter": 0.3,
+    "microvia_drill": 0.1,
+    "pcb_color": "rgba(0, 0, 0, 0.000)",
+    "schematic_color": "rgba(0, 0, 0, 0.000)",
+    "wire_width": 6
+   },
+   {
     "name": "ML",
     "clearance": 0.5,
     "track_width": 0.5,
@@ -439,6 +490,10 @@
     "pattern": "N_C41_2"
    },
    {
+    "netclass": "E1A",
+    "pattern": "MX14A"
+   },
+   {
     "netclass": "SWA",
     "pattern": "PHA_SW"
    },
@@ -467,12 +522,24 @@
     "pattern": "E1A"
    },
    {
+    "netclass": "E1A",
+    "pattern": "MX11A"
+   },
+   {
     "netclass": "SWA",
     "pattern": "KE2A"
    },
    {
     "netclass": "SWA",
     "pattern": "G2A"
+   },
+   {
+    "netclass": "E3A",
+    "pattern": "MX15A"
+   },
+   {
+    "netclass": "E3A",
+    "pattern": "MX12A"
    },
    {
     "netclass": "E3A",
@@ -485,6 +552,10 @@
    {
     "netclass": "E1A",
     "pattern": "DS1A"
+   },
+   {
+    "netclass": "E1B",
+    "pattern": "MX14B"
    },
    {
     "netclass": "SWB",
@@ -515,12 +586,24 @@
     "pattern": "E1B"
    },
    {
+    "netclass": "E1B",
+    "pattern": "MX11B"
+   },
+   {
     "netclass": "SWB",
     "pattern": "KE2B"
    },
    {
     "netclass": "SWB",
     "pattern": "G2B"
+   },
+   {
+    "netclass": "E3B",
+    "pattern": "MX15B"
+   },
+   {
+    "netclass": "E3B",
+    "pattern": "MX12B"
    },
    {
     "netclass": "E3B",
@@ -533,6 +616,10 @@
    {
     "netclass": "E1B",
     "pattern": "DS1B"
+   },
+   {
+    "netclass": "E1C",
+    "pattern": "MX14C"
    },
    {
     "netclass": "SWC",
@@ -563,12 +650,24 @@
     "pattern": "E1C"
    },
    {
+    "netclass": "E1C",
+    "pattern": "MX11C"
+   },
+   {
     "netclass": "SWC",
     "pattern": "KE2C"
    },
    {
     "netclass": "SWC",
     "pattern": "G2C"
+   },
+   {
+    "netclass": "E3C",
+    "pattern": "MX15C"
+   },
+   {
+    "netclass": "E3C",
+    "pattern": "MX12C"
    },
    {
     "netclass": "E3C",
@@ -589,6 +688,30 @@
    {
     "netclass": "DIS",
     "pattern": "DIS_R"
+   },
+   {
+    "netclass": "INDU",
+    "pattern": "IND_P1"
+   },
+   {
+    "netclass": "INDU",
+    "pattern": "IND_P2"
+   },
+   {
+    "netclass": "INDM",
+    "pattern": "IND_A"
+   },
+   {
+    "netclass": "INDM",
+    "pattern": "IND_K"
+   },
+   {
+    "netclass": "INDL",
+    "pattern": "IND_N1"
+   },
+   {
+    "netclass": "INDL",
+    "pattern": "IND_N2"
    }
   ]
  },

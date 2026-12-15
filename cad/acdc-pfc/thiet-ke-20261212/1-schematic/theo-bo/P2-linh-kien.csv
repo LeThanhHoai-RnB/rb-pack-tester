@@ -15,7 +15,6 @@ FS1,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), kep cau chi han tren bo
 FS2,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), kep cau chi han tren bo P2",,3 - Do luong va bao ve
 FS3,1A 690VAC 10x38,"Cau chi day do 1 A 10x38 (690 VAC), kep cau chi han tren bo P2",,3 - Do luong va bao ve
 GDT1,GDT 600V 20kA,Ong phong khi 600 V,,1 - Cong suat
-K2,Ro-le soft start AC 3P 16A 440VAC,"Ro-le 3 cuc 16 A / 440 VAC, cuon 24 VDC",,1 - Cong suat
 RV1,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
 RV2,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
 RV3,S20K510 6.5kA,"Varistor 510 VAC, dia 20 mm, Imax 6.5 kA 8/20 (bao ve tinh; chong set chinh dat o so cap bien ap)",,1 - Cong suat
@@ -24,8 +23,6 @@ RY2,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Co
 RY3,68R 2W dap Y,"Dien tro dap tu Y 68 Ohm 2 W chiu xung, chan xuyen lo",,1 - Cong suat
 X11,Luoi sau cau chi nhanh (3 day),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X12,"Sau cuon chan CM / truoc K1, qua cau chi nhanh (3 day)",Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
-X13,Ra 3 dien tro nap AC (gan khung),Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X14,Tu 3 dien tro dap Rd ve tu loc Cf,Dau day 3 cuc 400 VAC 16 A,,5 - Giac noi giua cac bo
 X15,PE,Coc M4 noi dat,,5 - Giac noi giua cac bo
-X16,Cuon K2 (tu bo C),Header 2 chan co khoa,,5 - Giac noi giua cac bo
 X17,Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo),"Giac cao ap 3 cuc, buoc >= 6.3 mm",,5 - Giac noi giua cac bo

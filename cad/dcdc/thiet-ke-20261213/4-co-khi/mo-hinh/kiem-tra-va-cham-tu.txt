@@ -1,0 +1,5 @@
+RB - BỐ TRÍ CẢ TỦ PA-1: khoang biến áp | Tủ 1 (AC→DC) | Tủ 2 (DC→DC)
+So khoi: 57 (khong ke vo). Cap khoi chong lan nhau (the tich chung > 1 mm3): 0
+Bao cua cac khoi: x 0.0..2800.0, y 0.0..1200.0, z 0.0..2000.0 (bao ngoai 2800 x 1200 x 2000)
+Tong khoi luong uoc: 2301 kg
+LUU Y: day la kiem HOP BAO. Khong kiem khe cach dien, ban kinh uon cap, loi van vit, day va thanh cai chua ve.

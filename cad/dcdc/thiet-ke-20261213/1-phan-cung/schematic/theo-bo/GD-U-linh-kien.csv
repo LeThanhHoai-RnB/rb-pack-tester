@@ -1,0 +1,29 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C11,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Driver cong
+C12,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Driver cong
+C13,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Driver cong
+C14,100nF,Tu gom 100 nF 50 V X7R,,2 - Driver cong
+C15,10uF 25V,Tu gom 22 uF 25 V X7R,,2 - Driver cong
+C16,100pF C0G,Tu 100 pF C0G 50 V (thoi gian mu DESAT),,2 - Driver cong
+C17,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Driver cong
+C18,10uF 25V,Tu gom 10 uF 25 V X7R,,2 - Driver cong
+C19,100nF,Tu gom 100 nF 50 V X7R,,2 - Driver cong
+C20,10uF 25V,Tu gom 22 uF 25 V X7R,,2 - Driver cong
+D1,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Driver cong
+D2,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Driver cong
+D3,2x diode nhanh 1kV nt,"2 diode nhanh 1 kV noi tiep (DESAT), Cj thap",,2 - Driver cong
+D4,TVS 2 chieu +-18V,TVS hai chieu 18 V 600 W (bao ve cuc cong),,2 - Driver cong
+PS2,MGJ3T24150505MC +15/-5V 120mA,"DC/DC cach ly 3 W vao 18-36 V, ra +15 V / -5 V 120 mA (cau hinh IGBT), 15 pF, duong ro 7 mm - Murata MGJ3T24150505MC. DE XUAT, CHUA DUYET (thay MGJ1 1 W: FF450 can ~2,1 W moi kenh o 16 kHz)",,2 - Driver cong
+PS3,MGJ3T24150505MC +15/-5V 120mA,"DC/DC cach ly 3 W vao 18-36 V, ra +15 V / -5 V 120 mA (cau hinh IGBT), 15 pF, duong ro 7 mm - Murata MGJ3T24150505MC. DE XUAT, CHUA DUYET (thay MGJ1 1 W: FF450 can ~2,1 W moi kenh o 16 kHz)",,2 - Driver cong
+R7,1k,R 1 k 1% 0805,,2 - Driver cong
+R8,Rg_on 2R2 2W,Dien tro cong mo 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),,2 - Driver cong
+R9,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),,2 - Driver cong
+R10,10k,R 10 k 0805,,2 - Driver cong
+R11,1k,R 1 k 1% 0805,,2 - Driver cong
+R12,Rg_on 2R2 2W,Dien tro cong mo 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),,2 - Driver cong
+R13,Rg_off 2R2 2W,Dien tro cong tat 2.2 Ohm 2 W chiu xung 2512 (chinh theo do xung kep),,2 - Driver cong
+R14,10k,R 10 k 0805,,2 - Driver cong
+U4,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong, DESAT, Miller clamp, tat mem, UVLO, ra +-10 A - TI UCC21750 (da duyet o AC/DC)",,2 - Driver cong
+U5,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong, DESAT, Miller clamp, tat mem, UVLO, ra +-10 A - TI UCC21750 (da duyet o AC/DC)",,2 - Driver cong
+X1,7 chan phu mo-dun QU (PressFIT),7 lo ep chan phu EconoDUAL 3 theo ban ve datasheet FF450R12ME7_B11 (lo theo AN2006-05 cua Infineon - CHUA doc),,2 - Driver cong
+X2,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,,2 - Driver cong

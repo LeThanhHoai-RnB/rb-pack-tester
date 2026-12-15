@@ -35,7 +35,7 @@ Bản bố trí tổng thể hiện hành: `4-vo/ban-ve-3-hinh-chieu.png` (khung
 
 Sinh lại: `python tools/gen_pcb.py` rồi `kicad-cli pcb drc --refill-zones --save-board` (đứng ở thư mục `thiet-ke-20261212`, dùng Python của KiCad).
 
-**Footprint đều là hình giữ chỗ tự vẽ** (mô-đun 122 × 62 mm, tụ Ø35 chân cách 10 mm, Hall, rơ-le, cầu chì…). Khi chọn mã linh kiện thật phải thay kích thước theo datasheet rồi chạy lại DRC.
+*(Đoạn này mô tả bản đầu; hiện trạng footprint xem mục "Cập nhật 13/12/2026 — hoàn thiện phần thiếu" ở cuối.)* **Footprint đều là hình giữ chỗ tự vẽ** (mô-đun 122 × 62 mm, tụ Ø35 chân cách 10 mm, Hall, rơ-le, cầu chì…). Khi chọn mã linh kiện thật phải thay kích thước theo datasheet rồi chạy lại DRC.
 
 **Bổ sung 12/12/2026 trên P1:**
 
@@ -149,7 +149,8 @@ File sản xuất (Gerber, khoan, toạ độ) của S, G-A/B/C, P2, P1, R đã 
 ### Bo P1 làm lại (`tools/gen_pcb.py`)
 
 - **Mô-đun thật:** footprint 46 chân Vincotech flow2 theo bảng toạ độ trang 33, đặt quay 180° (hàng DC hướng về giàn tụ, hàng pha hướng về cọc AC). Lỗ Ø12 cho 2 tháp bắt vít tản nhiệt (cách nhau 93 mm), 4 lỗ Ø2,7 cho trụ bắt bo (lưới 82 × 39) kèm vùng cấm đồng bán kính 3,5 mm. Chân TM11/12/14/15 và hai chân nhiệt điện trở để hở.
-- **Hướng đặt chân là điểm phải kiểm trước tiên:** tôi hiểu bảng toạ độ là hình nhìn từ phía chân (phía PCB) nên không lật gương. Nếu hiểu sai thì toàn bộ footprint bị lật. Phải đối chiếu với file 3D/CAD của hãng.
+- **Hướng đặt chân — đã đối chiếu 13/12 (bước 2):** hình "Outline" trang 33 datasheet vẽ mặt có chân, trụ bắt bo và tháp vít (không phải mặt đế), trục X sang phải, Y lên trên, gốc tại chân 23. Mô-đun nằm dưới P1, chân xuyên lên, nên nhìn từ mặt trên P1 chính là hình đó. `gen_pcb.py` đặt chân tại (35,45 − X ; Y − 18,45) với trục y của KiCad hướng xuống: đây là phép quay 180°, không lật gương → đúng. Vẫn nên in footprint tỉ lệ 1:1 và ướm mô-đun thật trước khi đặt bo.
+- *(ghi chú cũ)* **Hướng đặt chân là điểm phải kiểm trước tiên:** tôi hiểu bảng toạ độ là hình nhìn từ phía chân (phía PCB) nên không lật gương. Nếu hiểu sai thì toàn bộ footprint bị lật. Phải đối chiếu với file 3D/CAD của hãng.
 - **Thanh pha:** Ph1 và Ph2 của mô-đun nối nhau trên bo bằng mặt đồng 4 lớp rồi xuống cọc M6. Hai lớp trong nguyên vẹn (~55 mm), hai lớp ngoài bị dây cổng khoét. Ước IPC-2221: 131 A cho phép so với 85 A cần (1,5 lần) nếu chỉ tính hai lớp trong, đồng 105 µm.
 - **Dây cổng:** 4 kênh đi xuống qua khe giữa các nhóm chân pha tới hàng 9 chân của bo driver. Kênh 1–3 trên mặt trên, kênh 4 (thế DCN) trên mặt dưới để cắt chéo kênh 3 ở lớp khác. Dây cổng dài 45–110 mm (pha B dài hơn 20 mm) — dài hơn mong muốn, do bo driver dài 156 mm; cần kỹ sư đánh giá điện cảm vòng cổng.
 - **Bo driver:** đứng thẳng, song song cạnh dưới mô-đun. Bo dài 156 mm > bước mô-đun 140 mm nên bo pha B lùi xuống 20 mm so với A và C. Khe giữa hai bo driver kề nhau khoảng 20 mm trừ chiều cao linh kiện.
@@ -207,10 +208,36 @@ Anh Hoài chọn D-1 và T-1 (hồ sơ 22). Phần này thay cho mọi đoạn p
 - Thêm 12 lỗ trụ nhựa cho bo driver; 3 lỗ giữa giàn tụ và 2 lỗ cạnh hầm gió; lỗ bắt (230, 8) cũ thay bằng hai lỗ (66, 10) và (372, 10).
 - Kiểm: 96 footprint, 53 mạng, đối chiếu 194 chân với schematic lệch 0; **DRC 0 vi phạm, 0 chân hở**.
 
-### Chưa làm hoặc chưa kiểm
+### Các điểm hở đã xử lý (13/12/2026, lượt 2)
 
-- Đường cổng **trên bo driver** vẫn rộng 0,3 mm do bộ đi dây tự động dùng một bề rộng; dòng hồi đi qua mặt phẳng phát ngay lớp dưới. Nên nới lên 0,8–1 mm bằng tay trước khi sản xuất.
-- Trên P1, vết rạch do đường điểm giữa tụ để lại trên mặt phẳng NP lớp ngoài chưa được đánh giá bằng mô phỏng điện cảm.
-- Chân TM11–TM15 của mô-đun không ghi chức năng trong bảng chân; đang để hở, chưa kiểm thế của chúng so với các đường mới.
-- Chiều cao thật của tháp vít mô-đun, của ổ cắm bo–bo và của linh kiện mặt dưới chưa đối chiếu datasheet; 11 mm là giá trị thiết kế.
-- Kế hoạch thử xung kép (tài liệu 19 mục 5) chưa viết lại theo vòng cổng mới.
+| Điểm | Kết quả |
+|---|---|
+| Đường cổng trên bo driver rộng 0,3 mm | Đã nới lên 0,8 mm ở mọi đoạn còn đủ khoảng cách: 206/351 đoạn (pha A), 177/360 (B), 184/345 (C). Các đoạn còn 0,3 mm là đoạn sát chân IC hoặc chạy kề nhau trên lưới 0,5 mm. DRC 0 vi phạm, 0 chân hở cả ba bo |
+| Chiều cao mô-đun | Bản vẽ vỏ của hãng (Flow2-4T13): mặt dưới bo cách tản nhiệt 12 mm — đúng với mô hình. Tháp vít nhô 2,3 mm, đầu chân nhô 2,8 mm trên mặt P1 (bo 2,4 mm); tấm cách điện ở 7 mm, bo driver ở 11 mm |
+| Chân TM11, TM12, TM14, TM15 | Datasheet trang 34: bốn điểm đo nội bộ, mang điện áp cao (TM11 = cực phát T11; TM14 = nút kẹp trên; TM12 = cực phát T14; TM15 = nút kẹp dưới). Để hở, không nối. Đã gán cấp điện áp trên P1 để DRC kiểm khoảng cách: 0 vi phạm |
+| Ổ cắm bo–bo | Ổ cắm 2,54 mm thân cao 8,5 mm có bán (đã tra). Mỗi pha: 4 ổ 2×2 + 1 ổ đơn. Tổng 11 mm khi ghép với hàng chân thân 2,54 mm là kích thước chuẩn theo trí nhớ, **chưa thấy datasheet ghi**: đo trên linh kiện thật |
+| Vết rạch trên mặt phẳng DC do đường điểm giữa tụ | Đánh giá hình học (chưa mô phỏng): các đường chạy dọc theo chiều dòng DC từ tụ về mô-đun nên dòng không phải vòng qua; chỉ nằm trên hai lớp ngoài, hai lớp trong còn nguyên. Ảnh hưởng tới điện cảm vòng chuyển mạch ước là nhỏ |
+| Lỗ luồn tua vít siết vít mô-đun | Đã thử thêm 2 lỗ 7 mm trên bo driver: **không đi dây được** (chặn đường +15 V của đảo 1 và đảo 4). Bỏ. Siết lại vít thì rút bo driver (4 đai ốc nhựa) |
+| Hạ sàn điều khiển 25 mm | Không làm: vỏ vẫn là 8U. Muốn xuống 7U phải bớt 45 mm, giàn tụ cao 70 mm và hầm gió không cho phép |
+| File sản xuất | P1 và ba bo G đã xuất lại sau lần sửa cuối |
+
+### Vẫn chưa kiểm được trên máy
+
+- Chiều cao ghép thật của ổ cắm và hàng chân (11 mm).
+- Điện cảm vòng cổng và vòng chuyển mạch: mọi con số là ước lượng, cần đo xung kép.
+- Kế hoạch thử xung kép cho bản D-1: tài liệu 19 mục 9.
+
+## Cập nhật 13/12/2026 — hoàn thiện phần thiếu (hiện trạng 8 bo)
+
+| Bo | Kích thước | Kiểm luật | Footprint giữ chỗ | Ghi chú |
+|---|---|---|---|---|
+| P1 | 414 × 400 | 0 vi phạm, 0 chân hở | Không | Diode DESAT = 2 thân SMA nối tiếp theo datasheet Vishay BYG23T |
+| P2 | 325 × 205 | 0 / 0 | Không | Bỏ rơ-le K2, giắc X13, X16; 27 linh kiện |
+| S | 206 × 104 | 0 / 0 | Không | Không đổi |
+| R | 250 × 122 | 0 / 0 | Không | Không đổi |
+| G-A, G-B, G-C | 116 × 99 | 0 / 0 | Không | Diode DESAT như P1 |
+| C | 220 × 160 | 0 / 0 (2 đoạn dây thu hẹp còn 0,18 mm) | Không | Công tắc địa chỉ = DIP-8 xuyên lỗ chuẩn |
+
+Chưa đối chiếu bản vẽ hãng: giắc bước 3,0 mm (Molex / Würth), giắc Würth WR-BHD, cọc REDCUBE, SOT-23, SOT-223, thạch anh, tụ Y2, ống phóng khí, điện trở trục PR02 (bước chân trên bo 17,5 mm; theo trí nhớ thân PR02 hợp bước 15 mm — phải kiểm). Vì vậy dòng chữ "footprint giữ chỗ — chưa được kỹ sư duyệt" trên các bo vẫn giữ. File sản xuất trong `9-gia-cong/pcb/` đã xuất lại cho cả 8 bo; ảnh 3D ở `3-layout/rb-acdc-*-3d.png`.
+
+**Sửa 13/12 (đối chiếu datasheet TDK):** 6 tụ film C13–C18 trên P1 đổi footprint từ chân 27,5 mm / thân 32 × 15 sang chân 37,5 mm / thân 42 × 30 (cao 45), tâm dời từ y 228 lên y 216 và hai tụ mỗi pha cách tâm mô-đun ±23 mm. Cách cạnh bo driver 7 mm. Vòng dẫn tụ → chân DC mô-đun dài thêm khoảng 12 mm: điện cảm vòng tăng, **chưa tính lại quá áp khi cắt**. DRC 0/0.

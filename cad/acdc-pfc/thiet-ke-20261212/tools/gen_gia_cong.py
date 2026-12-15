@@ -117,6 +117,8 @@ for ma, no, ten, vl, ghi in (("GC-03-san-dieu-khien", 10, "Sàn khoang điều k
     for bn, nm in ((11, "bo C 220×160"), (12, "nguồn phụ"), (13, "XT1"), (17, "bo P2 325×205"), (29, "bo S 206×104")):
         for c in blk(bn):
             if b[5] < c[5] < b[5] + 30 and b[4] <= c[4] <= b[4] + b[7]: g.rect(c[3] - b[3], c[4] - b[4], c[6], c[7], "ref"); g.text(c[3] - b[3] + 4, c[4] - b[4] + 6, nm, 8)
+    if no == 10:      # lo nhin den bao "bus con dien" (LED DL1 tren bo P1 tai x 13, y 130,5 cua bo)
+        lx, ly = d.p1(13, 130.5); g.circ(lx - b[3], ly - b[4], 12); g.text(lx - b[3] + 10, ly - b[4] - 4, "Ø12 lỗ nhìn đèn báo BUS CÒN ĐIỆN (gắn nắp nhựa trong + nhãn)", 8)
     rows.append(g.save())
 # ---------------------------------------------------------------- GC-04 noc kenh gio (tam sau, mang tang khi cu)
 b = max(blk(46), key=lambda q: q[6] * q[7])
@@ -137,14 +139,27 @@ g = Dwg("GC-05-tam-cach-dien", "Tấm cách điện trên nóc kênh, dưới bo
 g.rect(0, 0, b[6], b[7]); g.dimh(0, b[6], 0, -18); g.dimv(0, b[7], 0, -22); g.holes([(10, 10), (b[6] - 10, 10), (10, b[7] - 10), (b[6] - 10, b[7] - 10), (b[6] / 2, 10), (b[6] / 2, b[7] - 10)], 4.5, "6 × Ø4,5 (trụ nhựa)")
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-06 thanh cai
-def _tc(stud_by, fuse_z):          # chieu dai trai uoc luong = quang duong vuong goc tu coc X2 cua P1 toi dau truoc cau chi + 30 mm hai dau
+def _tc(stud_by, fuse_z):          # do lech tu coc X2 cua P1 toi dau truoc cau chi DC: (dx ngang, dy doc, dz cao)
     sx, sy = d.p1(375, stud_by); f = blk(8)[fuse_z]
-    return int(round((abs(sx - (f[3] + f[6] / 2)) + abs(f[4] + 10 - sy) + abs(d.ZB + 8 - (f[5] + f[8] / 2)) + 30) / 10.0)) * 10
-TC = [("TC4", 1, 20, _tc(130, 0), 6.6, 9.0, "P1 X2 DC+ → cầu chì F5"), ("TC5", 1, 20, _tc(175, 1), 6.6, 9.0, "P1 X2 DC− → cầu chì F6")]
-g = Dwg("GC-06-thanh-cai", "Thanh cái đồng TC4, TC5 (chiều dài trải, CHƯA có vị trí uốn)", "Đồng thanh E-Cu 20 × 3 mm, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu", "2", 480, 60 * len(TC) + 10, ["Chiều dài là ƯỚC LƯỢNG từ mô hình khối — đo lại khi lắp thử với linh kiện thật rồi mới cắt, uốn.", "Bản rack 19 inch chỉ còn 2 thanh cái; các đoạn TC1–TC3, TC6, TC7 của bản trước nay dùng cáp (phải xuyên sàn thép sau).", "Hai thanh đi cặp sát nhau, cách nhau bằng tấm cách điện 2 mm, đỡ bằng trụ cách điện ≥ 1,5 kV."])
-for i, (nm, sl, w, L, d1, d2, ghi) in enumerate(TC):
-    y = 60 * (len(TC) - 1 - i) + 10; g.rect(0, y, L, w); g.circ(12, y + w / 2, d1); g.circ(L - 12, y + w / 2, d2); g.dimh(0, L, y, -10); g.dimv(y, y + w, L, 16)
-    g.text(L + 40 if L < 320 else 30, y + w + 12 if L >= 320 else y + 6, "%s  ×%d  %d×3  Ø%g / Ø%g  —  %s" % (nm, sl, w, d1, d2, ghi), 8)
+    return round(abs(sx - (f[3] + f[6] / 2)), 1), round(abs(f[4] + 10 - sy), 1), round(abs((f[5] + f[8] / 2) - (d.ZB + 8)), 1)
+# Thanh cai cat phang hinh chu L tu dong tam 3 mm, roi be bac (2 nep 90 do) de len cao do luoi cau chi.
+RB_, TB_, KB_ = 3.0, 3.0, 0.4                      # ban kinh trong, be day, he so K (gia dinh cho dong mem - xuong chinh theo may)
+BA_ = 3.14159 / 2 * (RB_ + KB_ * TB_)              # chieu dai trai cua 1 nep 90 do
+TC = [("TC4", "P1 X2 DC+ → cầu chì F5") + _tc(130, 0), ("TC5", "P1 X2 DC− → cầu chì F6") + _tc(175, 1)]
+g = Dwg("GC-06-thanh-cai", "Thanh cái đồng TC4, TC5: hình trải chữ L, có 2 nếp bẻ bậc", "Đồng tấm E-Cu 3 mm, rộng thanh 20, mạ thiếc; bọc co nhiệt ≥ 2 kV trừ 25 mm hai đầu", "mỗi loại 1", 560, 330,
+        ["Bẻ bậc: 2 nếp 90° ngược chiều, bán kính trong 3 mm, hệ số K 0,4 (giả định).", "Kích thước lấy từ mô hình khối, phải đo lại trên mẫu lắp thật.", "Lỗ Ø9 đầu cầu chì CHƯA đối chiếu bản vẽ Mersen."])
+for i_, (nm, ghi, dx, dy, dz) in enumerate(TC):
+    ox, oy = 150 + 280 * i_, 20                    # tam lo coc
+    lv = dz - 2 * RB_ - TB_                        # doan thang dung giua 2 nep
+    ext = 2 * BA_ + lv - (2 * RB_ + TB_)           # phan dai them cua hinh trai so voi hinh chieu bang
+    L = round(dy + ext, 1); y1 = 40.0; y2 = round(y1 + BA_ + lv, 1)
+    P_ = [(-10, -12), (10, -12), (10, L + 10), (-dx - 12, L + 10), (-dx - 12, L - 10), (-10, L - 10)]
+    for a, b in zip(P_, P_[1:] + P_[:1]): g.line(ox + a[0], oy + a[1], ox + b[0], oy + b[1], "cut")
+    g.circ(ox, oy, 6.6); g.circ(ox - dx, oy + L, 9.0)
+    g.line(ox - 10, oy + y1, ox + 10, oy + y1, "bend"); g.line(ox - 10, oy + y2, ox + 10, oy + y2, "bend")
+    g.dimv(oy - 12, oy + L + 10, ox + 10, 22); g.dimh(ox - dx - 12, ox + 10, oy + L + 10, 16); g.dimv(oy, oy + y1, ox - 10, -14); g.dimv(oy + y1, oy + y2, ox - 10, -14); g.dimh(ox - dx, ox, oy + L - 10, -14)
+    g.text(ox - dx - 12, oy + L + 34, "%s — %s" % (nm, ghi), 8)
+    g.text(ox - dx - 12, oy - 34, "lệch ngang %g, dọc %g, bậc cao %g; nếp ở %g và %g từ tâm lỗ Ø6,6" % (dx, dy, dz, y1, y2), 7)
 rows.append(g.save())
 # ---------------------------------------------------------------- GC-07 tan nhiet
 b = blk(2)[0]
@@ -218,6 +233,14 @@ bb = sorted(blk(53), key=lambda q: -q[6]); a_, b_ = bb[0], bb[1]
 g = Dwg("GC-16-tam-lot-cach-dien-P2-S", "Tấm lót cách điện dưới bo P2 (trái) và bo S (phải)", "FR-4 hoặc polycarbonate UL 94 V-0 dày 1 mm, CTI ≥ 175", 1, a_[6] + 40 + b_[6], max(a_[7], b_[7]), ["Lót giữa sàn sau (thép) và bo; rộng hơn mép bo 4 mm mỗi phía.", "Khoét lỗ Ø8 tại các trụ đỡ bo theo vị trí lỗ bắt của bo thật.", "Bo R đã có tấm GC-09."])
 g.rect(0, 0, a_[6], a_[7]); g.dimh(0, a_[6], 0, -18); g.dimv(0, a_[7], 0, -22); g.text(20, 30, "dưới bo P2", 9)
 g.rect(a_[6] + 40, 0, b_[6], b_[7]); g.dimh(a_[6] + 40, a_[6] + 40 + b_[6], 0, -18); g.dimv(b_[7], 0, a_[6] + 40 + b_[6], 20); g.text(a_[6] + 60, 30, "dưới bo S", 9)
+rows.append(g.save())
+# ---------------------------------------------------------------- GC-17 khung giu tam loc bui chung cho 3 quat 120
+g = Dwg("GC-17-khung-loc-bui", "Khung giữ tấm lọc bụi chung cho 3 quạt 120 (tháo từ mặt trước)", "Thép tấm mạ kẽm 1 mm hoặc nhôm 1,5 mm; sơn tĩnh điện", 1, 376, 136,
+        ["Tấm lọc G3 cắt 360 × 120, kẹp giữa khung và mặt trước.", "Bước lỗ quạt 105 × 105 và cửa Ø116 là kích thước thông dụng của quạt 120, CHƯA đối chiếu bản vẽ Sanyo Denki.", "4 vít tai hồng M4 để tháo không cần dụng cụ."])
+g.rect(0, 0, 376, 136); g.dimh(0, 376, 0, -18); g.dimv(0, 136, 0, -22)
+for i in range(3):
+    cx = 68 + 120 * i; g.circ(cx, 68, 116); g.holes([(cx + a, 68 + b) for a in (-52.5, 52.5) for b in (-52.5, 52.5)], 4.5)
+g.holes([(4, 68), (372, 68), (128, 4), (248, 132)], 4.5, None); g.dimh(68, 188, 136, 14); g.dimh(15.5, 120.5, 136, 30); g.text(8, 122, "3 × cửa Ø116; 12 × Ø4,5 (bước 105); 4 × Ø4,5 bắt khung", 8)
 rows.append(g.save())
 with open(OUT + "/danh-muc-chi-tiet.csv", "w", newline="", encoding="utf-8-sig") as f:
     w = csv.writer(f); w.writerow(["Ma ban ve", "Ten chi tiet", "Vat lieu", "So luong"]); w.writerows(rows)

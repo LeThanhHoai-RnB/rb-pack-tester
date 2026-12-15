@@ -42,12 +42,12 @@ Anh Hoài đã chốt giữ bus 1100 V (12/12/2026).
 | Điện áp trên mỗi tụ | 550 V / 2 | 275 V (69 % định mức 400 V) |
 | Điện trở cân bằng | 150 kΩ / tụ | 0,5 W mỗi điện trở, tổng 12 W |
 | Xả thụ động | 100 kΩ tương đương × 1500 µF | τ = 150 s → dưới 60 V sau ~6,7 phút ở bus 880 V |
-| Xả chủ động | K6 (thường đóng) + 1 kΩ | Bus 880 V (tính tay 13/12): dưới 60 V sau 4,0 s; điện trở chịu 581 J. K6 nay thường MỞ, đóng chủ động. (Bus 1100 V cũ: 4,4 s, 907 J theo ngspice) |
+| Xả chủ động | K6 + **750 Ω** (duyệt 13/12, hồ sơ 25; trước 1 kΩ) | Bus 880 V: dưới 60 V sau 3,0 s danh định, 4,0 s ở góc xấu nhất; điện trở chịu 581 J danh định, tới 0,9 kJ xấu nhất. K6 nay thường MỞ, đóng chủ động. (Bus 1100 V cũ: 4,4 s, 907 J theo ngspice) |
 | Nạp AC | K2 + 3 × 22 Ω | bus 547 V sau 0,5 s; dòng đỉnh 13 A; 112 J mỗi điện trở (ngspice) |
 | Nạp DC | K5 + 220 Ω | 95 % sau 1 s; 581 J ở bus 880 V (tính tay; 907 J ở 1100 V theo ngspice) |
 | Ngưỡng quá dòng cứng | cửa sổ so sánh trên tín hiệu Hall | ±190 A (1,56 × dòng đỉnh lúc lưới thấp) |
 | Ngưỡng quá áp cứng | so sánh từng nửa bus | **488 V mỗi nửa (976 V)** từ 13/12 (bus 880 V). Ngưỡng lấy từ IC điện áp chuẩn 2,5 V 0,1 % qua chia 1,10 k/10 k (2,252 V), không còn phụ thuộc nguồn 3,3 V analog; sai số ước tính của tôi khoảng ±0,5 % (971–981 V), chủ yếu do khuếch đại cách ly. Trước: 620 V |
-| Cầu chì AC / DC | aR 125 A 690 VAC / aR 80 A 1500 VDC | ≥ 1,25 × dòng làm việc lớn nhất |
+| Cầu chì AC / DC | aR **160 A** 690 VAC (duyệt 13/12, hồ sơ 25; trước 125 A) / aR 80 A 1500 VDC | ≥ 1,25 × dòng làm việc lớn nhất |
 | Tổn hao bán dẫn | mô phỏng, thông số IGBT **giả định** | ~1,06 kW ở 50 kW; ~1,27 kW lúc lưới thấp |
 | Tản nhiệt | (85 °C − 45 °C) / 1,27 kW | cần ≤ 0,03 K/W → gió cưỡng bức, 3 quạt 120 mm |
 

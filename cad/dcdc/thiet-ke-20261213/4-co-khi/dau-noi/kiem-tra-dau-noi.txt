@@ -1,0 +1,3 @@
+Tu kiem danh sach cap (KHONG phai kiem voi netlist - chua co schematic DC->DC)
+Mo-dun: 48 cap / thanh, 144 loi. Tu: 60 cap / thanh. Ma trung, dau khong co khoi, dau cuc luc bo trong: 0 loi
+Dau cuc bat tu 2 day tro len: J1.DC+ (2), J1.DC- (2), J2.PACK+ (2), J2.PACK- (2), KB.1 (2), KB.2 (2)

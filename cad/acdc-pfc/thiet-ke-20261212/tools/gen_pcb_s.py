@@ -46,7 +46,7 @@ b.regions["OUT_N"] = [(BAND["O"][0], HV_Y1, BAND["O"][1], BY2), (REFC["OUT_N"][0
 for i, (r, d) in enumerate(zip(group(comps, "ISO"), "GPNO")):
     b.add(r, comps[r], PSX[d], PSY, 90)             # chan vao y = 9.95 / 12.49 (ha ap), chan ra y = 42.97 / 48.05 (mien cao ap), x = PSX - 6
     ld, c1, c2 = group(comps, "LDO%d" % i); raw = comps[ld]["pins"]["VIN"]; cls[raw] = d + "0"; reg[raw] = d + "0"
-    b.add(ld, comps[ld], LDX[d], 41.5); b.add(c1, comps[c1], LDX[d], 45.0); b.add(c2, comps[c2], LDX[d], 47.5)   # nguon cach ly 5 V cua tung mien, bac qua khe
+    b.add(ld, comps[ld], LDX[d] - 0.3, 41.5); b.add(c1, comps[c1], LDX[d], 45.0); b.add(c2, comps[c2], LDX[d], 47.5)   # nguon cach ly 5 V cua tung mien, bac qua khe
 b.region = lambda n: reg[n]; b.cls = lambda n: cls[n]
 def clear(a, c):
     if a == c: return 0
@@ -69,7 +69,7 @@ x18, x19, x20, x21 = group(comps, "X")
 def hv(ref, pins):                                 # dau day cao ap dat roi theo cot cua tung kenh; goc footprint = chan 1
     x0 = pins[0][1]; b.add(ref, comps[ref], x0, YX, 0, fp=("DAU_DAY_CAO_AP_ROI", [P(n, x - x0, 0, 2.5, 2.5, 1.3) for n, x in pins], (3.0, 3.0)))
 hv(x18, [("1", 14.0), ("2", 26.0), ("3", 38.0)]); hv(x19, [("1", 74.0), ("2", 87.0), ("3", 135.0)]); hv(x20, [("1", 170.0), ("2", 188.5)])
-b.add(x21, comps[x21], 28, 6, 0)
+b.add(x21, comps[x21], 21.5, 13, 0)
 b.hole(4, 4); b.hole(W - 4, 4); b.hole(63, H - 5); b.hole(152, H - 5)
 b.text("TRU NHUA", 58, H - 9.5, 0.9); b.text("TRU NHUA", 147, H - 9.5, 0.9)
 b.rect(0.5, LV_Y2 + 0.3, W - 0.5, HV_Y1 - 0.3); b.text("KHE CACH LY 14 mm - KHONG DAT DONG", 55, LV_Y2 + 2.5, 1.2, "Cmts.User")

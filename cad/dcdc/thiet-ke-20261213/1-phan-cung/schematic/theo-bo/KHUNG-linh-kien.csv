@@ -1,0 +1,33 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+F1,aR 100A 1000VDC,Cau chi ban dan aR 100 A / 1000 VDC bat bu-long (cung ho voi cau chi pack). CHUA CHON MA,,1 - Cong suat
+F2,aR 100A 1000VDC,Cau chi ban dan aR 100 A / 1000 VDC bat bu-long (cung ho voi cau chi pack). CHUA CHON MA,,1 - Cong suat
+F3,gPV 2A 1500VDC 10x85,Cau chi nhanh xa gPV 2 A / 1500 VDC 10x85 (chong ngan mach nhanh xa). CHUA CHON MA,,1 - Cong suat
+F4,Mersen D100QS250-4 aR 250A 1000VDC,"Cau chi aR 250 A / 1000 VDC, cat 100 kA (L/R <= 1 ms), dong cat nho nhat 2430 A, bat bu-long - Mersen D100QS250-4 (anh Hoai duyet 13/12/2026)",,1 - Cong suat
+F5,Mersen D100QS250-4 aR 250A 1000VDC,"Cau chi aR 250 A / 1000 VDC, cat 100 kA (L/R <= 1 ms), dong cat nho nhat 2430 A, bat bu-long - Mersen D100QS250-4 (anh Hoai duyet 13/12/2026)",,1 - Cong suat
+FS1,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS2,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS3,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS4,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS5,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS6,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS7,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS8,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS9,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+FS10,gPV 1A 1500VDC 10x85,"Cau chi day do 1 A 10x85 (gPV 1500 VDC), de cau chi 1 cuc gan ray, dat sat diem lay mau",,1 - Cong suat
+J1,BUS DC CHUNG (M8),"Terminal M8 1000 V, 100 A",,1 - Cong suat
+J2,PACK (M8 / giac pack),"Terminal M8 1000 V, 200 A",,1 - Cong suat
+K1,KB - TE ECK100BH5AAA,"Contactor DC 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5",,1 - Cong suat
+K2,KBP - TE ECK100BH5AAA (nap mem),"Contactor DC 1000 VDC / 100 A o 85 C, hai chieu, cuon 24 VDC 6 W, tiep diem phu NO - TE ECK100BH5AAA (kho RB), coc M5",,1 - Cong suat
+K3,KP+ - TE ECK250B,"Contactor DC 1000 VDC / 250 A, hai chieu, cuon 9-36 V co mach tiet kiem (khoi dong 3,6 A, giu 1,7 W), tiep diem phu NO - TE ECK250B (anh Hoai duyet 13/12/2026; ma dat hang day du CHUA doi chieu datasheet)",,1 - Cong suat
+K4,KP- - TE ECK250B,"Contactor DC 1000 VDC / 250 A, hai chieu, cuon 9-36 V co mach tiet kiem (khoi dong 3,6 A, giu 1,7 W), tiep diem phu NO - TE ECK250B (anh Hoai duyet 13/12/2026; ma dat hang day du CHUA doi chieu datasheet)",,1 - Cong suat
+K6,KXA - ro-le cao ap THUONG DONG (xa),"Ro-le cao ap 1 cuc THUONG DONG >= 1000 VDC, >= 1 A, cuon 24 VDC: cap dien cuon = NGUNG xa, mat 24 V = tu xa (anh Hoai duyet Q2-3 phuong an A, 13/12/2026). CHUA CHON MA",ky hieu ve dang thuong mo,1 - Cong suat
+L1,230uH 150A Isat>=220A,"Cuon cam 230 uH (>= 160 uH o 200 A), 150 A lien tuc, Isat >= 220 A, cach dien 1000 VDC voi dat - DAT RIENG, xem 02-thong-so-va-tinh-toan.md muc 3",,1 - Cong suat
+L2,230uH 150A Isat>=220A,"Cuon cam 230 uH (>= 160 uH o 200 A), 150 A lien tuc, Isat >= 220 A, cach dien 1000 VDC voi dat - DAT RIENG, xem 02-thong-so-va-tinh-toan.md muc 3",,1 - Cong suat
+PS1,Nguon +-15 V cho IN 200-S,"Nguon 24 V -> +-15 V >= 0,5 A moi nhanh cho LEM IN 200-S, ray DIN. CHUA CHON MA (bo C chi cap duoc ~0,33 A)",,1 - Cong suat
+Q1,Infineon FF450R12ME7_B11 (QU),"Mo-dun nua cau IGBT7 1200 V / 450 A EconoDUAL 3, de dong, cuc luc vit M6, chan phu ep (PressFIT) - Infineon FF450R12ME7_B11 (anh Hoai duyet 13/12/2026)",,1 - Cong suat
+Q2,Infineon FF450R12ME7_B11 (QL),"Mo-dun nua cau IGBT7 1200 V / 450 A EconoDUAL 3, de dong, cuc luc vit M6, chan phu ep (PressFIT) - Infineon FF450R12ME7_B11 (anh Hoai duyet 13/12/2026)",,1 - Cong suat
+R1,100R xung>=100J,"Dien tro nap mem 100 Ohm, chiu xung >= 100 J moi lan (tinh: 71 J), vo nhom bat khung. CHUA CHON MA",,1 - Cong suat
+R2,5k6 300W lien tuc,"Dien tro xa 5,6 k, vo nhom bat khung co tan nhiet, chiu LIEN TUC 170 W (976 V) + xung 120 J; chon co 300 W. CHUA CHON MA",,1 - Cong suat
+U1,LEM LA 205-S 1:2000 (iLA),"Cam bien dong Hall vong kin +-300 A dinh, 1:2000, cap +-15 V - LEM LA 205-S (da duyet o AC/DC), bat khung, day xuyen lo",,1 - Cong suat
+U2,LEM IN 200-S (do dong pack),"Cam bien dong fluxgate vong kin +-200 A, cap +-15 V toi 0,32 A - LEM IN 200-S (anh Hoai duyet 13/12/2026); can nguon +-15 V rieng, xem TOM-TAT",,1 - Cong suat
+U3,LEM LA 205-S 1:2000 (iLB),"Cam bien dong Hall vong kin +-300 A dinh, 1:2000, cap +-15 V - LEM LA 205-S (da duyet o AC/DC), bat khung, day xuyen lo",,1 - Cong suat

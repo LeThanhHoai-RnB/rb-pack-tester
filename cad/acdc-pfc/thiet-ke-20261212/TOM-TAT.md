@@ -140,3 +140,68 @@ Công cụ: KiCad 10.0.8 (kèm ngspice và Python) và FreeCAD 1.1, đều đã 
 5an. **13/12 — anh Hoài quyết sửa ngay driver nằm ngang + giàn tụ về gió mát (thay G-1), và đưa ba việc làm ngay vào hồ sơ.** (a) Ba việc đã làm: `21-yeu-cau-lap-rap.md` (keo, vạch sơn, nhãn dây); điện trở dập Rd bắt thẳng lên nóc kênh, điện trở nạp ở tầng trên; tấm lót dưới bo P2, S (khối 53, GC-16). 3D 116 khối, 0 chồng lấn; đấu nối 0 lỗi; 16 bản vẽ; BOM 274 dòng. (b) Phương án bo: `22-ho-so-phuong-an-driver-nam-ngang-va-gian-tu.md` — driver D-1/D-2/D-3 (đề xuất D-1: bo úp ngang trên mô-đun, vòng cổng ước 15–25 nH), giàn tụ T-1/T-2/T-3 (đề xuất T-1: giữ tại chỗ, gió có lọc vào thẳng hầm tụ); số tụ chốt 24. **Chờ anh chọn; chưa sửa bo.**
 
 5ao. **13/12 — anh Hoài chọn D-1 và T-1; đã dựng.** (a) Schematic: đôi diode DESAT kênh 1 (D7, D15, D23) chuyển sang bo P1; cực 9 của giắc driver X8–X10 / X22, X24, X26 nay là mạng **DS1A/B/C** (trước là DCP); ERC 0, 594 linh kiện, 377 mạng, 0 lỗi giao tiếp. Không đổi tín hiệu nào về bo C, **firmware không bị ảnh hưởng**. (b) Bo G-A/B/C: 116 × 99, úp ngang trên mô-đun, cách P1 11 mm, DRC 0/0 cả ba. (c) Bo P1: cụm chân cắm sát chân cổng, đường cổng–phát chồng lớp, điện trở cân bằng ra ngoài hầm tụ, giắc NTC dự phòng XT1–3, lỗ đỡ; DRC 0/0, đối chiếu 194 chân lệch 0. (d) 3D 118 khối, 0 chồng lấn; nhiệt tụ: lõi 49–51 °C, 14,5–17 năm; đấu nối 0 lỗi; 16 bản vẽ (GC-14 = tấm cách điện dưới bo driver); BOM 277 dòng; file sản xuất P1 và G đã xuất lại. (e) Hình học dùng chung: `tools/driver_d1.py`. **Còn hở:** đường cổng trên bo driver còn 0,3 mm; chiều cao ổ cắm và tháp vít chưa đối chiếu datasheet; chân TM của mô-đun chưa rõ chức năng; sàn điều khiển chưa hạ. Chi tiết: `3-layout/04` mục "Bản D-1", hồ sơ 22 mục 7.
+
+5ap. **13/12 — xử lý các điểm hở sau D-1.** Bo G: đường phía cao áp nới lên 0,8 mm ở khoảng 55 % số đoạn, DRC 0/0 cả ba; thử lỗ siết vít: không khả thi, bỏ. P1: chân TM của mô-đun đã gán cấp điện áp (datasheet trang 34), DRC 0/0. Chiều cao mô-đun 12 mm khớp bản vẽ vỏ của hãng. Sàn điều khiển không hạ (không đổi được cỡ U). File sản xuất P1 và G xuất lại. Thêm `23-yeu-cau-linh-kien-dat-rieng.md` (cuộn cảm 300 µH, tản nhiệt). `tools/pcblib.py` có hàm `widen`. Chi tiết: `3-layout/04` cuối mục "Bản D-1".
+
+5aq. **13/12 — bước 1 (chọn mã) đã có hồ sơ trình duyệt:** `24-ho-so-chon-ma-buoc-1.md` — khoảng 60 chức năng, mỗi dòng 2–3 ứng viên và đề xuất; 10 điểm thiết kế phải sửa do việc tra mã làm lộ ra (mục A: trụ 11 mm không có, MOSFET cuộn hút cần lái 5 V, 400 kΩ → 402 kΩ, lỗ NTC M3, cổng DC dùng Han S 200…). Số liệu từ tra web, chưa mở datasheet gốc. **Chờ anh Hoài duyệt** rồi mới sang bước 2 (tải datasheet, sửa footprint, đi dây lại). A2 có thể đụng firmware nếu đổi cực tính tín hiệu lái cuộn hút — sẽ báo phiên firmware khi sửa.
+
+5ar. **13/12 — anh Hoài duyệt bảng chọn mã bước 1 theo đề xuất** ("Duyệt theo đề xuất"), gồm cả 10 điểm sửa ở mục A của hồ sơ 24. Bắt đầu bước 2: tải datasheet chính hãng của các mã được duyệt, đối chiếu, sửa footprint và schematic.
+
+5as. **13/12 — bước 2 (đối chiếu datasheet, sửa footprint, đi dây lại), phần đã xong:**
+- 26 datasheet chính hãng trong `tai-lieu-hang/` (+ `DANH-MUC.csv`); số liệu ở `tai-lieu-hang/so-lieu-footprint.md`. Mười trang hãng chặn tải tự động — số liệu các mã đó là đọc trên web.
+- **Schematic (605 linh kiện, 389 mạng, ERC 0, 0 lỗi giao tiếp):** thêm SN74AHCT541 (5 V) đệm K1_CMD…K6_CMD và FAN_PWM tới cực cổng MOSFET (cực tính không đổi, ngõ vào kéo xuống 100 k); cổng AND 8 ngõ → SN74LV21A + SN74LVC2G08; **PWM_EN_OUTER = Q# AND ALL_OK** (chốt 74LVC1G74: đặt và xóa cùng thấp thì Q = Q# = 1); chuẩn 1,65 V = REF2033 cấp từ +5V (thêm mạng VREF_3V3X có tụ 1 µF); chia áp 5 × 402 kΩ = 2,01 MΩ (**hệ số đo áp −0,5 %, đã báo phiên firmware**; ngưỡng quá áp cứng dịch 977 → ~982 V, chưa chỉnh); giắc cáp dẹt C ↔ G thành 2×7 (chân 13 = +24V_DRV, 14 = GND).
+- **Footprint thật** thay footprint tạm cho: op-amp, bộ so sánh, chốt, cổng logic, chuẩn áp, LDO, MOSFET, thạch anh, giắc cáp dẹt, giắc dây–bo WR-MPC3, giắc cao áp MKDS 5 HV 9,52, cọc ép REDCUBE M6/M5/M4. Còn footprint tạm: DIP 4, một số mã cũ (`*_CU`).
+- **DRC 0 vi phạm, 0 chân hở:** P1, P2, S, R, G-A, G-B, G-C. **Bo C: đang đi dây lại** (xem mục kế).
+- Khác với đề xuất đã duyệt (lý do ở hồ sơ 24 mục G): PR02 thay PR03; điện trở chia áp giữ thân 2512 (mã chưa đối chiếu); đầu dây 400 VAC dùng MKDS 5 HV 9,52; giắc dẹt 14 cực; giữ RPMB5.0-3.0 và NTCALUG91A đã duyệt trước.
+- Đấu nối: 52 cáp + 3 chỗ cắm, 205 lõi, 0 LỖI. BOM-TONG 279 dòng. `bom/chon-ma.csv` thêm 30 dòng mã.
+- **Chưa làm của bước 2:** khối 3D và bản vẽ gia công theo kích thước mới (cọc ép cao 10,5, nguồn SDR-480, quạt, đầu nối Han S 200, điện trở nạp HS300, đế cầu chì); trụ 10 mm + đệm (A1); "chiều đặt chân mô-đun"; sơ đồ chân MCU cuối.
+
+5at. **13/12 — bo C sau bước 2:** 225 footprint, 185 mạng, 2647 đoạn dây, 445 via; **DRC 0 vi phạm, 0 chân hở** (2 đoạn dây thu xuống 0,18 mm; đế tản nhiệt của LD39100 vẽ rộng 1,5 mm thay 1,6 mm để giữ khe 0,2 mm). File sản xuất đã xuất lại. Cả 7 bo nay 0 / 0. Còn footprint tạm trên bo C: DIP 4; footprint chưa có datasheet: SOT-223, SOT-23F, opto, thạch anh (pad), giắc SWD.
+
+5au. **13/12 — bước 2, phần còn lại (anh Hoài: "Có, làm tiếp"):**
+- **Ngưỡng quá áp cứng về lại 977 V:** điện trở ngưỡng 1,10 k → **1,15 k 0,1 %** (OV_REF 2,242 V; ADC_VDC = 4,592 mV/V với chuỗi 5 × 402 k). ERC 0; bo C dựng lại từ kết quả đi dây cũ, DRC 0 / 0, file sản xuất xuất lại.
+- **3D (118 khối, 0 chồng lấn, 105,8 kg):** nguồn SDR-480-24 85,5 × 125,2 × 128,5 đặt nằm; quạt 80 × 25; điện trở nạp/xả Arcol HS300 73 × 150 × 42 dời về x = 362; đế cầu chì xả Eaton CHPV15L85 22 × 129 × 69 dời về (258, 702) đặt dọc. Cổng DC (Han S 200): chưa có bản vẽ lỗ khoét, giữ khối cũ. Cọc ép REDCUBE cao 10,5 trên P1 chưa dựng thành khối.
+- **Trụ bo driver:** ổ cắm 8,5 + nhựa chân cắm 2,54 = 11,04 mm → giữ khoảng cách 11 mm, dùng trụ M3 × 10 + đệm nhựa 1 mm (BOM đã sửa).
+- **Lọc quạt 120:** Qualtek 09450 rộng 125,2 > bước quạt 120 → dùng một khung lọc chung gia công 360 × 120 + bông G3 (BOM đã sửa; **chưa có bản vẽ khung**). Quạt 80 / 60 dùng Qualtek 09325 / 09250.
+- **Chiều đặt chân mô-đun: đã đối chiếu** với hình Outline trang 33 (nhìn từ phía chân; generator quay 180°, không lật gương) — xem 04 mục "Hướng đặt chân".
+- **Chân MCU:** 12 kênh HRTIM, HRTIM_FLT, 13 kênh ADC, quạt, UART, CAN trên bo C khớp `5-firmware/src/hal_stm32g474/board_config.h` (chỉ đọc). Các chân GPIO rơ-le / tiếp điểm phụ / LED chưa so từng chân.
+- Bản vẽ gia công (16), đấu nối (0 lỗi), BOM (279 dòng) đã sinh lại.
+
+5av. **13/12 — bốn điểm dự phòng thấp (anh Hoài: "Giao xử lý"):** hồ sơ `25-ho-so-bon-diem-du-phong-thap.md`, bảng phương án **chờ anh Hoài duyệt**. Ngưỡng quá áp cứng danh định 976,5 V, thật 961…992 V. Đề xuất: giữ 976 V + đo khi nghiệm thu; điện trở xả 1 kΩ → 750 Ω (1 kΩ xấu nhất 5,3 s, không đạt 5 s); cầu chì AC 125 → 160 A cùng thân; nhiệt đế giữ nguyên chờ đo. K2 và MGJ1 đủ. Chưa sửa schematic theo các phương án này.
+
+5aw. **13/12 — "hoàn thiện toàn bộ các phần đang thiếu" (lượt 1).** Chưa commit. Chưa ai duyệt.
+- **BOM:** `BOM-TONG.csv` 279 dòng, 0 dòng "CHUA CHON" (trước 147). 85 dòng là mã thông dụng chưa đối chiếu datasheet; 21 dòng chờ duyệt ở hồ sơ `26-ho-so-phuong-an-hoan-thien-BOM.md` (8 mục: rơ-le K2, họ giắc 3,0 mm, cáp dẹt, dây đo cao áp, điện trở tải Hall, tụ 22 µF, công tắc DIP, ray rack).
+- **BOM từng bo:** `bom/BOM-bo-<P1|P2|S|C|R|G-A|G-B|G-C>.csv`, `bom/BOM-bo-day.csv`, `bom/BOM-co-khi-lap-rap.csv` (kèm `bom/oc-vit-lap-rap.csv`: ốc vít và mô-men, có cột nguồn). Kiểm khớp với file vị trí linh kiện: cả 8 bo khớp (`bom/kiem-khop-vi-tri.txt`). Sinh bằng `tools/gen_bom_bo.py`.
+- **Footprint:** diode DESAT nay là 2 thân SMA nối tiếp theo datasheet Vishay BYG23T (P1 và ba bo driver); công tắc địa chỉ là DIP-8 xuyên lỗ chuẩn (bo C). Còn 1 footprint giữ chỗ: rơ-le K2 trên P2, chờ hồ sơ 26 mục 1. Dòng chữ "footprint giữ chỗ" trên các bo vẫn giữ vì còn footprint vẽ theo kích thước thông dụng chưa có bản vẽ hãng (giắc Würth, SOT-23, thạch anh…).
+- **Bản vẽ:** GC-06 thanh cái có vị trí và bán kính uốn; thêm GC-17 khung lọc bụi (17 bản vẽ). Chưa vẽ được cổng DC (chưa có bản vẽ Harting). Thứ tự lắp tổng ở tài liệu 21 mục 8. Ảnh 3D từng bo: `3-layout/rb-acdc-*-3d.png` (không có thân linh kiện vì footprint tự vẽ không kèm mô hình 3D).
+- **Hàng đặt riêng:** tài liệu 23 thêm biến áp và bảng thông tin xin báo giá. Chưa liên hệ nhà chế tạo.
+- **Cách điện P1:** `27-bang-khoang-cach-cach-dien-P1.md`; chưa có bản gốc tiêu chuẩn nên không kết luận đạt.
+- **Bộ hồ sơ duyệt:** `28-bo-ho-so-cho-ky-su-duyet.md` (danh mục kiểm điện và cơ khí, điểm mở, ô chữ ký).
+- **Phát hiện:** yêu cầu 15 (mất nguồn điều khiển thì bus tự xả) chưa đạt vì K6 là tiếp điểm thường mở; BOM ghi K2 là contactor ray DIN nhưng bo P2 vẽ rơ-le hàn bo.
+
+5ax. **13/12 — anh Hoài duyệt hồ sơ 25 và 26 theo đề xuất ("Duyệt theo đề xuất").** Chưa commit.
+- Hồ sơ 25: giữ chốt cứng 977 V; **điện trở xả R31 = 750 Ω** (trước 1 kΩ); **cầu chì lưới F1–F3 = 160 A** Mersen PC30UD69V160TF (trước 125 A); giữ ngưỡng nhiệt, đo trên mẫu.
+- Hồ sơ 26: **K2 = contactor Siemens 3RT2018-1BB41 trên ray DIN**, không còn trên bo P2 (bo P2 bỏ X13, X16; 27 linh kiện; DRC 0/0; hết footprint giữ chỗ). Giắc 3,0 mm = Molex Micro-Fit (chưa có bản vẽ hãng). Cáp dẹt xoắn đôi; dây đo cao áp H1Z2Z2-K 1,5 mm²; tải Hall TNPW1210; tụ 22 µF X5R 1206; công tắc DIP-8 xuyên lỗ. Ray rack còn mở.
+- Schematic 603 linh kiện, 389 mạng, ERC 0, 0 lỗi giao tiếp. Đấu nối 53 cáp, 0 lỗi. Mô hình 3D 120 khối, 0 va chạm. BOM tổng 278 dòng.
+- **Cho firmware:** không đổi chân, không đổi hệ số đo. Xả bus nhanh hơn: về 60 V trong 3,0 s danh định (4,0 s xấu nhất), trước là 4,0 / 5,3 s. Tín hiệu COIL_K2 giữ nguyên trên X37.4 của bo C.
+
+5ay. **13/12 — làm tiếp các điểm hở.** Chưa commit.
+- **Bo C** đi dây lại xong với DIP-8: DRC 0/0, đã xuất file sản xuất. Cả 8 bo nay DRC 0/0, không còn footprint giữ chỗ, BOM khớp file vị trí.
+- **Sửa cơ khí:** thêm khối 3D 6 cọc bắt cáp trên P1 thì lộ ra giá đỡ Hall AC (thép nối đất) chỉ cách đỉnh cọc AC khoảng 2 mm → nâng giá và 3 cảm biến Hall lên 18 mm. Mô hình 126 khối, 0 va chạm. Chiều cao cọc là ước lượng.
+- **K2:** đóng 30–100 ms, nhả 7–13 ms (datasheet). Danh sách cáp: dây đo cao áp H1Z2Z2-K 1,5 mm², cáp tín hiệu dẹt xoắn đôi.
+- **Yêu cầu 15** (xả khi mất nguồn điều khiển) chưa đạt: 4 phương án ở `29-ho-so-phuong-an-xa-khi-mat-nguon.md`, đề xuất A cho mẫu thử, chờ anh Hoài chọn.
+- **Không lấy được:** bản vẽ Molex Micro-Fit và Harting Han S 200 (trang hãng từ chối tải tự động).
+
+5az. **13/12 — anh Hoài chọn phương án A của hồ sơ 29 ("Chọn A").** Chưa commit.
+- Yêu cầu 15 sửa thành: ≤ 5 s khi dừng; mất nguồn điều khiển thì xả thụ động ≤ 10 phút, có đèn báo và nhãn. B (tự xả khi mất nguồn) phải quyết trước khi làm loạt.
+- **Đèn báo "bus còn điện" trên bo P1:** RL1–RL6 (120 kΩ 2512), DL1 (LED đỏ), DZ1 (zener 5,1 V), nối thẳng DCP–DCN. Mạng mới IND_P1, IND_P2, IND_A, IND_K, IND_N1, IND_N2 chỉ nằm trên P1. Schematic 611 linh kiện, 395 mạng, ERC 0. P1: 104 footprint, DRC 0/0, đã xuất file.
+- Cơ khí: lỗ nhìn Ø12 trên sàn điều khiển (GC-03); dời FS4–FS6; 3D 126 khối, 0 va chạm. Nhãn: tài liệu 21 mục 9. BOM tổng 281 dòng.
+- **Chưa thử:** độ sáng LED ở 80 µA (bus 60 V).
+- **Cho firmware:** không đổi gì (không chân mới, không tín hiệu mới).
+
+5ba. **13/12 — rà tiếp điểm hở ("làm tiếp các điểm còn hở đi").** Chưa commit.
+- **Lỗi footprint tìm thấy và đã sửa:** tụ film DC-link 2,2 µF 1000 V (TDK B32656) có chân 37,5 mm, thân 30 × 45 × 42 theo datasheet gốc; footprint P1 đang vẽ 27,5 mm / thân 32 × 15. Đã đổi footprint, dời vị trí, thêm 6 khối tụ vào 3D (132 khối, 0 va chạm), P1 DRC 0/0, xuất lại file. Mã đổi kiểu chân S → A (B32656A0225K, 16 A rms, 4,4 mΩ). Chưa tính lại quá áp khi cắt với vòng dẫn dài hơn 12 mm.
+- PR02 khớp footprint 17,5 mm (thân tối đa 12 mm). FTSH: catalog không có land pattern.
+- Datasheet tải thêm: TDK B3265x, Samtec FTSH, TI ISO1042, RECOM RHV2. **Từ chối tải tự động (không vòng qua):** Littelfuse, Nexperia, Toshiba, Ohmite/Arcol, Lite-On, Panasonic, Murata; TDK A81 và B3292x sai địa chỉ.
+- Lỗ bắt linh kiện mua ngoài: không vẽ vì thiếu bản vẽ hãng; bảng hiện trạng ở tài liệu 12 mục 10.
+- **Cho firmware:** không đổi gì.

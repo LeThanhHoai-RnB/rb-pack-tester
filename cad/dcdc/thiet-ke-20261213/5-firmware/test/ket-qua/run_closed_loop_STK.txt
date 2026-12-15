@@ -1,0 +1,36 @@
+      100 V  +150 A: dong +150.00 A (lech +0.00), gon 1.93 A, dinh cuon cam 160 A, lech M 0.7 V, PBus lech +470 W
+      100 V   +10 A: dong   +9.99 A (lech -0.01), gon 1.41 A, dinh cuon cam 17 A, lech M 0.1 V, PBus lech -138 W
+      100 V   -10 A: dong  -10.00 A (lech -0.00), gon 1.59 A, dinh cuon cam 17 A, lech M -0.0 V, PBus lech -97 W
+      100 V  -150 A: dong -149.99 A (lech +0.01), gon 1.88 A, dinh cuon cam 158 A, lech M -0.2 V, PBus lech +688 W
+      200 V  +150 A: dong +150.01 A (lech +0.01), gon 2.07 A, dinh cuon cam 165 A, lech M 0.8 V, PBus lech +908 W
+      200 V   +10 A: dong  +10.01 A (lech +0.01), gon 1.57 A, dinh cuon cam 21 A, lech M 0.2 V, PBus lech -256 W
+      200 V   -10 A: dong   -9.99 A (lech +0.01), gon 0.81 A, dinh cuon cam 21 A, lech M 0.1 V, PBus lech -257 W
+      200 V  -150 A: dong -149.99 A (lech +0.01), gon 2.39 A, dinh cuon cam 165 A, lech M 1.4 V, PBus lech +26 W
+      320 V  +150 A: dong +149.27 A (lech -0.00), gon 2.19 A, dinh cuon cam 169 A, lech M 0.7 V, PBus lech +876 W
+      320 V   +10 A: dong  +10.00 A (lech -0.00), gon 1.48 A, dinh cuon cam 25 A, lech M 0.3 V, PBus lech -297 W
+      320 V   -10 A: dong  -10.00 A (lech +0.00), gon 1.56 A, dinh cuon cam 25 A, lech M 0.1 V, PBus lech -185 W
+      320 V  -150 A: dong -150.02 A (lech -0.02), gon 1.85 A, dinh cuon cam 169 A, lech M -0.0 V, PBus lech +444 W
+      400 V  +150 A: dong +121.33 A (lech -0.00), gon 1.45 A, dinh cuon cam 140 A, lech M 0.8 V, PBus lech -141 W
+      400 V   +10 A: dong  +10.00 A (lech -0.00), gon 1.42 A, dinh cuon cam 26 A, lech M 0.3 V, PBus lech -316 W
+      400 V   -10 A: dong  -10.00 A (lech +0.00), gon 2.20 A, dinh cuon cam 28 A, lech M 0.2 V, PBus lech -175 W
+      400 V  -150 A: dong -129.15 A (lech -0.02), gon 2.54 A, dinh cuon cam 149 A, lech M -0.1 V, PBus lech +721 W
+      600 V  +150 A: dong  +82.18 A (lech -0.00), gon 1.62 A, dinh cuon cam 97 A, lech M 0.9 V, PBus lech +248 W
+      600 V   +10 A: dong  +10.00 A (lech -0.00), gon 1.52 A, dinh cuon cam 24 A, lech M 0.5 V, PBus lech -120 W
+      600 V   -10 A: dong  -10.00 A (lech +0.00), gon 1.90 A, dinh cuon cam 24 A, lech M 0.4 V, PBus lech -112 W
+      600 V  -150 A: dong  -84.48 A (lech +0.00), gon 3.86 A, dinh cuon cam 103 A, lech M 1.6 V, PBus lech -342 W
+      760 V  +150 A: dong  +65.22 A (lech +0.00), gon 1.64 A, dinh cuon cam 73 A, lech M 0.8 V, PBus lech +721 W
+      760 V   +10 A: dong  +10.00 A (lech -0.00), gon 1.54 A, dinh cuon cam 18 A, lech M 0.3 V, PBus lech +632 W
+      760 V   -10 A: dong  -10.02 A (lech -0.02), gon 4.74 A, dinh cuon cam 20 A, lech M 0.1 V, PBus lech +223 W
+      760 V  -150 A: dong  -66.35 A (lech +0.01), gon 4.23 A, dinh cuon cam 77 A, lech M -0.5 V, PBus lech +747 W
+  DAT        xac lap 24 diem                                24 diem (100-760 V, +-10 / +-150 A, tran 50 kW): lech dong lon nhat 0.02 A, gon dinh-dinh lon nhat 4.7 A. Pack 60 V: sac 150 A duoc, XA chi -3.7 A (do rong xung toi thieu + thoi gian chet)
+  DAT        gon dong pack (O-06; phu thuoc tu ra cua phan cung) tu ra 200 uF, hai bo lech 180 do: 0.40 A hieu dung; tu ra 200 uF, hai bo lech 0 do: 2.53 A hieu dung; tu ra 100 uF, hai bo lech 180 do: 0.61 A hieu dung; tu ra 50 uF, hai bo lech 180 do: 0.78 A hieu dung
+  DAT        buoc tai 0 -> dinh muc                         200 V 0->150 A: 10-90 % 3.31 ms, vot 1.5 %, doc lon nhat 8.5 MW/s; 320 V 0->150 A: 10-90 % 5.03 ms, vot 0.4 %, doc lon nhat 8.5 MW/s; 400 V 0->120 A: 10-90 % 5.38 ms, vot 0.8 %, doc lon nhat 8.7 MW/s; 700 V 0->69 A: 10-90 % 5.34 ms, vot 1.3 %, doc lon nhat 8.5 MW/s
+  DAT        dao chieu sac <-> xa                           200 V +150->-150 A: 6.44 ms, vot 0.6 %, 7.9 MW/s; nguoc lai 6.41 ms, vot 0.5 %, 8.9 MW/s; lech M lon nhat 5 V; 320 V +150->-150 A: 10.25 ms, vot 0.2 %, 8.0 MW/s; nguoc lai 10.22 ms, vot 0.2 %, 8.7 MW/s; lech M lon nhat 7 V; 400 V +120->-120 A: 10.16 ms, vot 0.4 %, 8.0 MW/s; nguoc lai 10.22 ms, vot 0.5 %, 8.5 MW/s; lech M lon nhat 6 V; 700 V +68->-68 A: 10.28 ms, vot 1.5 %, 8.7 MW/s; nguoc lai 10.16 ms, vot 1.0 %, 8.4 MW/s; lech M lon nhat 6 V
+  DAT        doc cong suat, FF_LOST, mat Diag               FfLost: ha doc sau 1 ms, buoc 20->100 A chay 0.86 MW/s (50 ms); mat Diag: ha doc sau 251 ms; 2 / 4 mo-dun Ready: doc 5.0 MW/s; dung thuong (Mode = 0) tu 40 kW: doc 7.8 MW/s
+  DAT        CV                                             R pack 0.02 ohm: 442.00 V, 100.0 A, dao dong 1.0 A, ap lon nhat 442.6 V, khau = CC; R pack 0.10 ohm: 445.00 V, 50.3 A, dao dong 0.7 A, ap lon nhat 445.1 V, khau = CV; R pack 0.50 ohm: 445.00 V, 10.1 A, dao dong 0.7 A, ap lon nhat 445.2 V, khau = CV; xa CV 435 V: 435.00 V, -51.4 A
+  DAT        CP                                             dat +40 kW -> +40.00 kW; dat -30 kW -> -30.04 kW; dat +5 kW -> +5.00 kW; CC 100 A voi tran 20 kW -> 20.00 kW
+  DAT        bus dao dong + bop theo ap bus                 bus nhay bac tuc thi (nhan tao) 840-920 V o 100 A: dong lech toi da 13.9 A, khong loi; bus 815 V: sac bop con 70 A; bus 935 V: xa bop con -67 A
+  DAT        can bang diem giua                             320 V +150 A: lech 30 V ve < 5 V sau 2 ms (lon nhat 36 V); 320 V -150 A: lech 30 V ve < 5 V sau 3 ms (lon nhat 35 V); 400 V +100 A: lech 30 V ve < 5 V sau 3 ms (lon nhat 35 V); 400 V -100 A: lech 30 V ve < 5 V sau 3 ms (lon nhat 35 V); 760 V +62 A: lech 30 V ve < 5 V sau 7 ms (lon nhat 31 V); 760 V -62 A: lech 30 V ve < 5 V sau 2 ms (lon nhat 36 V); 100 V +150 A: lech 30 V ve < 5 V sau 2 ms (lon nhat 32 V); 100 V -150 A: lech 30 V ve < 5 V sau 3 ms (lon nhat 32 V); 400 V +8 A: lech 30 V ve < 5 V sau 34 ms (lon nhat 30 V); 700 V, 0.3 A giu 4 s tu lech 10 V: con 1.6 V (lon nhat 10 V), RUN; tu vao ghep cap +-1 % (D-17), tu ra +-5 %: sau nap mem hai nua bus lech 11 V; dao chieu -120->+120 A: lech M lon nhat 6 V, cuoi 1 V
+  DAT        quet cap + noi tro pack                        1 uH / 0.02 ohm: 5.3 ms, vot 1.4 %, gon 0.35 A hd; 1 uH / 0.50 ohm: 5.7 ms, vot 0.0 %, gon 0.14 A hd; 5 uH / 0.02 ohm: 5.3 ms, vot 1.2 %, gon 0.48 A hd; 5 uH / 0.50 ohm: 5.7 ms, vot 0.0 %, gon 0.15 A hd; 20 uH / 0.02 ohm: 5.3 ms, vot 2.1 %, gon 0.55 A hd; 20 uH / 0.50 ohm: 5.7 ms, vot 0.0 %, gon 0.17 A hd; 50 uH / 0.02 ohm: 5.3 ms, vot 1.9 %, gon 0.50 A hd; 50 uH / 0.50 ohm: 5.7 ms, vot 0.0 %, gon 0.16 A hd
+  DAT        nhieu ADC                                      nhieu +-3 buoc ADC tren moi kenh: dong trung binh 50.00 A (dat 50), khong loi
+== run_closed_loop [STK]: 11 / 11 dat (9.4 s)

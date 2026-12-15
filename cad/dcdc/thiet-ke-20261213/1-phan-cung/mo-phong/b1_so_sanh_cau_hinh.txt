@@ -1,0 +1,68 @@
+== Gia dinh tam: P = 50 kW, |I| <= 150 A, pack 50-800 V, bus 880 V ==
+
+A. 2 muc, 3 pha xen ke, van 1700 V, 20 kHz/pha, L = 550 uH/pha
+  Vpack  Ipack  gon1pha  gon_tong  I_tu_vao_rms
+     50  150.0      4.3      3.77       18.8
+    100  150.0      8.1      5.99       23.7
+    200  150.0     14.0      5.79       23.3
+    333  150.0     18.8      3.12       17.1
+    440  113.6     20.0      6.67       18.9
+    600   83.3     17.4      1.16        5.8
+    700   71.4     13.0      6.32       11.6
+    800   62.5      6.6      5.29        9.3
+  gon 1 pha xau nhat 20.0 A tai 440 V
+  gon tong xau nhat 6.67 A tai 440 V
+  dong gon tu vao xau nhat 25.0 A rms tai 145 V
+  dong dinh 1 pha 60.0 A; nang luong tu 3 cuon 2.97 J
+
+B. Hai bo buck 440 V xep chong (dung diem giua RIENG cua DC/DC), 16 kHz
+  -- 1 pha moi nua, L = 230 uH moi cuon (2 cuon)
+  Vpack  Ipack  gon1cuon  I_tu_moi_nua_rms
+     50  150.0      6.4         34.7
+    100  150.0     12.0         47.6
+    200  150.0     21.0         62.9
+    333  150.0     28.1         72.7
+    440  113.6     29.9         56.8
+    600   83.3     25.9         38.8
+    700   71.4     19.5         28.8
+    800   62.5      9.9         18.0
+  dong gon tu moi nua xau nhat 72.6 A rms tai 330 V
+  dong dinh 1 cuon 164.9 A; nang luong tu 2 cuon 6.26 J
+  -- 2 pha moi nua, L = 460 uH moi cuon (4 cuon)
+  Vpack  Ipack  gon1cuon  I_tu_moi_nua_rms
+     50  150.0      3.2         23.8
+    100  150.0      6.0         31.4
+    200  150.0     10.5         37.3
+    333  150.0     14.1         32.2
+    440  113.6     14.9          0.0
+    600   83.3     13.0         20.0
+    700   71.4      9.7         17.6
+    800   62.5      4.9         12.1
+  dong gon tu moi nua xau nhat 37.5 A rms tai 220 V
+  dong dinh 1 cuon 82.5 A; nang luong tu 4 cuon 6.26 J
+
+C. 3 muc tu bay, van 1200 V SiC, 32 kHz/van (hieu dung 64 kHz), 1 cuon L = 150 uH
+  Vpack  Ipack  gon   I_tu_vao_rms  I_tu_bay_rms
+     50  150.0    4.6       34.7         50.6
+    100  150.0    8.0       47.6         71.5
+    200  150.0   11.4       62.9        101.1
+    333  150.0    8.4       72.7        130.5
+    440  113.6    0.0       56.8        113.6
+    600   83.3   10.6       38.8         66.5
+    700   71.4   11.1       28.8         45.7
+    800   62.5    6.8       18.0         26.7
+  gon xau nhat 11.5 A tai 220 V
+  dong dinh 155.7 A; nang luong tu 1.82 J
+
+== Ton hao ban dan uoc tinh (thong so GIA DINH, xem chu thich trong file) ==
+  Vpack  Ipack |  A(SiC1700)  B1(NPC x2)  B1(NPC x4)  B2(HB1200 IGBT)  C(SiC1200 FC)   [W]
+     50  150.0 |       449        1302        1112          1125            597
+    100  150.0 |       449        1301        1111          1124            597
+    200  150.0 |       449        1300        1109          1122            597
+    333  150.0 |       449        1298        1106          1119            597
+    440  113.6 |       323         911         800           823            394
+    600   83.3 |       226         623         563           587            254
+    700   71.4 |       190         518         473           497            206
+    800   62.5 |       164         442         408           430            172
+  B1 voi 2 mo-dun: van trong (dan 100 %) toa 234 W -> chenh nhiet moi noi-tan nhiet 82 K (Rth 0,35 K/W)
+  B1 voi 4 mo-dun: van trong (dan 100 %) toa 92 W -> chenh nhiet moi noi-tan nhiet 32 K (Rth 0,35 K/W)

@@ -95,14 +95,6 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 2 | FVC_B | KHUNG |
 | 3 | FVC_C | KHUNG |
 
-**X13 — Ra 3 dien tro nap AC (gan khung)** (Dau day 3 cuc 400 VAC 16 A)
-
-| Chân | Net | Nối tới |
-|---|---|---|
-| 1 | PRE_A | KHUNG |
-| 2 | PRE_B | KHUNG |
-| 3 | PRE_C | KHUNG |
-
 **X14 — Tu 3 dien tro dap Rd ve tu loc Cf** (Dau day 3 cuc 400 VAC 16 A)
 
 | Chân | Net | Nối tới |
@@ -116,13 +108,6 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | Chân | Net | Nối tới |
 |---|---|---|
 | 1 | PE | KHUNG |
-
-**X16 — Cuon K2 (tu bo C)** (Header 2 chan co khoa)
-
-| Chân | Net | Nối tới |
-|---|---|---|
-| 1 | +24V_SAFE | R, C, KHUNG |
-| 2 | COIL_K2 | C |
 
 **X17 — Lay mau ap luoi sang bo S (sau cau chi 1 A tren bo)** (Giac cao ap 3 cuc, buoc >= 6.3 mm)
 
@@ -194,7 +179,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 8 | DCN | P1, G-B, G-C, KHUNG |
 | 9 | DS1A | P1 |
 
-**X23 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
+**X23 — Tin hieu + nguon tu bo C** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -210,6 +195,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-B, G-C, C |
 | 11 | DRV_RST# | G-B, G-C, C |
 | 12 | GND | S, G-B, G-C, C |
+| 13 | +24V_DRV | G-B, G-C, C |
+| 14 | GND | S, G-B, G-C, C |
 
 ## Bo G-B - driver cong pha B
 
@@ -227,7 +214,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 8 | DCN | P1, G-A, G-C, KHUNG |
 | 9 | DS1B | P1 |
 
-**X25 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
+**X25 — Tin hieu + nguon tu bo C** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -243,6 +230,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-A, G-C, C |
 | 11 | DRV_RST# | G-A, G-C, C |
 | 12 | GND | S, G-A, G-C, C |
+| 13 | +24V_DRV | G-A, G-C, C |
+| 14 | GND | S, G-A, G-C, C |
 
 ## Bo G-C - driver cong pha C
 
@@ -260,7 +249,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 8 | DCN | P1, G-A, G-B, KHUNG |
 | 9 | DS1C | P1 |
 
-**X27 — Tin hieu + nguon tu bo C** (Giac 2x6 chan 2.54 mm co khoa)
+**X27 — Tin hieu + nguon tu bo C** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -276,6 +265,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-A, G-B, C |
 | 11 | DRV_RST# | G-A, G-B, C |
 | 12 | GND | S, G-A, G-B, C |
+| 13 | +24V_DRV | G-A, G-B, C |
+| 14 | GND | S, G-A, G-B, C |
 
 ## Bo R - ro-le AC K1
 
@@ -299,7 +290,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V_SAFE | P2, C, KHUNG |
+| 1 | +24V_SAFE | C, KHUNG |
 | 2 | COIL_K1 | C |
 | 3 | COIL_K1H | C |
 | 4 | +24V | C, KHUNG |
@@ -340,7 +331,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | Chân | Net | Nối tới |
 |---|---|---|
 | 1 | +24V | R, KHUNG |
-| 2 | +24V_SAFE | P2, R, KHUNG |
+| 2 | +24V_SAFE | R, KHUNG |
 
 **J7 — 24V vao** (Jack nguon 2 chan 5 A)
 
@@ -385,7 +376,7 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 15 | +5V | S |
 | 16 | GND | S, G-A, G-B, G-C |
 
-**X29 — Ra bo driver G-A** (Giac 2x6 chan 2.54 mm co khoa)
+**X29 — Ra bo driver G-A** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -401,8 +392,10 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-A, G-B, G-C |
 | 11 | DRV_RST# | G-A, G-B, G-C |
 | 12 | GND | S, G-A, G-B, G-C |
+| 13 | +24V_DRV | G-A, G-B, G-C |
+| 14 | GND | S, G-A, G-B, G-C |
 
-**X30 — Ra bo driver G-B** (Giac 2x6 chan 2.54 mm co khoa)
+**X30 — Ra bo driver G-B** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -418,8 +411,10 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-A, G-B, G-C |
 | 11 | DRV_RST# | G-A, G-B, G-C |
 | 12 | GND | S, G-A, G-B, G-C |
+| 13 | +24V_DRV | G-A, G-B, G-C |
+| 14 | GND | S, G-A, G-B, G-C |
 
-**X31 — Ra bo driver G-C** (Giac 2x6 chan 2.54 mm co khoa)
+**X31 — Ra bo driver G-C** (Giac 2x7 chan 2.54 mm co khoa)
 
 | Chân | Net | Nối tới |
 |---|---|---|
@@ -435,6 +430,8 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 | 10 | DRV_RDY | G-A, G-B, G-C |
 | 11 | DRV_RST# | G-A, G-B, G-C |
 | 12 | GND | S, G-A, G-B, G-C |
+| 13 | +24V_DRV | G-A, G-B, G-C |
+| 14 | GND | S, G-A, G-B, G-C |
 
 **X32 — Cam bien Hall A** (Giac 3 chan co khoa)
 
@@ -483,10 +480,10 @@ Cột "Nối tới" liệt kê các bo khác (hoặc KHUNG) có chân trên cùn
 
 | Chân | Net | Nối tới |
 |---|---|---|
-| 1 | +24V_SAFE | P2, R, KHUNG |
-| 2 | +24V_SAFE | P2, R, KHUNG |
+| 1 | +24V_SAFE | R, KHUNG |
+| 2 | +24V_SAFE | R, KHUNG |
 | 3 | COIL_K1 | R |
-| 4 | COIL_K2 | P2 |
+| 4 | COIL_K2 | KHUNG |
 | 5 | COIL_K3 | KHUNG |
 | 6 | COIL_K4 | KHUNG |
 | 7 | COIL_K5 | KHUNG |

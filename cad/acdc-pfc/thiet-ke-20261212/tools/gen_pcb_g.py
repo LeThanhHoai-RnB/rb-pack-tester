@@ -12,7 +12,7 @@ T1, T2 = 10.0, 18.0          # khe cach ly tren (DC/DC): y 10..18
 B1, B2 = 64.0, 72.0          # khe cach ly duoi (IC driver): y 64..72  -> 8 mm = gioi han cua chinh linh kien (UCC21750 8.1 mm, MGJ1 9.9 mm)
 SX = 5.0                     # dai ha ap doc mep trai: x 1..5 (cach dao 1 dung 8 mm)
 res = []
-for ph in "ABC":
+for ph in os.environ.get("PHA", "ABC"):
     comps = load("G-" + ph); b = Board("rb-acdc-g-" + ph.lower(), W, H, "RB AC/DC BO DRIVER CONG G-%s (D-1: UP NGANG TREN MO-DUN)" % ph)
     em = ["E1" + ph, "PH%s_SW" % ph, "E3" + ph, "DCN"]
     b.regions = dict(LV=[(1, 1, W - 1, T1), (1, B2, W - 1, H - 1), (1, 1, SX, H - 1)], **{"I%d" % (k + 1): [(OX[k] + 0.25, T2 + 0.5, OX[k] + IW - 0.25, B1 - 0.5)] for k in range(4)})
@@ -43,7 +43,7 @@ for ph in "ABC":
         A(ron, 5.5, 58.5); A(rof, 15.5, 58.5)
         A(d, 10.5, 68, 270)                                   # IC driver: chan cao ap y = 63.1, chan ha ap y = 72.9 (dai duoi)
         A(c3, 10.5, 77)                                       # tu loc 3V3 phia ha ap
-        b.text("S%d%s" % (k + 1, ph), ox + 1, 36, 1.4)
+        b.text("S%d%s" % (k + 1, ph), ox + 6, 50, 1.2)
     xh, xl = group(comps, "X")                                   # xh: cum o cam bo-bo xuong P1; xl: giac 2x6 ve bo C
     want = ["G1" + ph, "E1" + ph, "G2" + ph, "PH%s_SW" % ph, "G3" + ph, "E3" + ph, "G4" + ph, "DCN", "DS1" + ph]
     assert [comps[xh]["pins"][str(i + 1)] for i in range(9)] == want, comps[xh]["pins"]
@@ -61,5 +61,7 @@ for ph in "ABC":
     b.route(skip=lvn); nr = b.write(OUT)                          # cao ap: bo di day theo vung cach ly (tu viet)
     nf = b.freeroute(OUT, keepouts=[(SX + 0.3, T1 + 0.3, W, T2 - 0.3), (SX + 0.3, B1 + 0.3, W, B2), (SX + 0.3, T1 + 0.3, OX[0] - 0.3, B2)])   # ha ap: Freerouting; 3 dai cam (khe tren, khe duoi, khe trai) KHONG chua chan nao - dai cam co chan ben trong thi Freerouting bo qua
     print("   Freerouting them %d doan day, %d via phia ha ap" % nf)
+    nw = b.widen(OUT, set(isl), 0.8)                              # day phia cao ap (cong, +15 V, -5 V, DESAT): noi tu 0,3 len 0,8 mm o cho con du khoang cach
+    print("   noi rong day cao ap len 0,8 mm: %d / %d doan" % nw)
     res.append(b.finish(OUT, nr)); b.render(OUT)
 sys.exit(1 if any(v or u for v, u in res) else 0)

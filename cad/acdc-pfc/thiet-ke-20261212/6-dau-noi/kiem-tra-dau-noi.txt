@@ -1,11 +1,14 @@
-Kiem tra dau noi (gen_dau_noi.py): 52 cap/bo day + 3 cho cam truc tiep, 199 loi day; 133 net da kiem lien thong; 0 LOI
+Kiem tra dau noi (gen_dau_noi.py): 53 cap/bo day + 3 cho cam truc tiep, 208 loi day; 133 net da kiem lien thong; 0 LOI
 
 
 
-Luu y (20):
+Luu y (23):
 J8.1 de trong co chu y: quat lay 24 V thang tu nguon phu qua cau chi rieng, khong qua bo C (xem 7-lam-mat/09)
 X2.3 de trong co chu y: coc OUT_P tren P1 con lai tu ban truoc (nhanh nap DC nay nam tren khung) - bo o lan sua PCB sau
 F6.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+FB2.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+FB5.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
+FB8.2: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.1: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.3: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)
 FL1.5: 2 day tren mot dau cuc (dung dau cot doi hoac 2 dau cot chong lung)

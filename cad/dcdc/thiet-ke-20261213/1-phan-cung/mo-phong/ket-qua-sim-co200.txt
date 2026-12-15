@@ -1,0 +1,118 @@
+===== xaclap (tu ra 200 uF moi nua)
+== 1. Xac lap, mo hinh dong cat (gia tri do trong 4 chu ky cuoi) ==
+Vbus Vpack  Iset | iL_tb  gon_pp  dinh | I_tu_vao_rms | gon_Cu_pp | gon_Vpack_pp | gon_Ipack_rms | gon_I_cap_bus_rms
+ 840   333  150.0 |  144.0   27.5  157.7 |   72.8 |  7.86 |  0.19 |  0.07 |  5.33
+ 840   440  113.6 |  110.9   27.9  124.8 |   56.1 |  5.92 |  0.16 |  0.10 |  2.06
+ 840   800   62.5 |   34.1    3.4   35.8 |    5.8 |  0.23 |  0.09 |  0.08 |  0.30
+ 880    50  150.0 |  150.0    8.9  154.5 |   41.3 |  2.48 |  0.22 |  0.18 |  3.37
+ 880    50 -150.0 | -149.9    4.8 -152.3 |   29.4 |  1.26 |  0.22 |  0.20 |  1.85
+ 880   200  150.0 |  150.1   22.4  161.3 |   68.6 |  6.30 |  0.40 |  0.20 |  6.99
+ 880   200 -150.0 | -149.9   20.2 -160.0 |   64.6 |  5.54 |  0.39 |  0.21 |  6.57
+ 880   333  150.0 |  143.4   28.5  157.6 |   71.8 |  7.34 |  0.19 |  0.06 |  3.83
+ 880   333 -150.0 | -150.7   28.0 -164.6 |   75.0 |  7.60 |  0.33 |  0.14 |  5.76
+ 880   440  113.6 |  110.9   29.5  125.6 |   56.0 |  5.86 |  0.11 |  0.09 |  1.12
+ 880   440 -113.6 | -113.8   30.8 -129.1 |   57.5 |  6.05 |  0.12 |  0.12 |  1.24
+ 880   600   83.3 |   82.2   24.6   94.5 |   40.0 |  3.84 |  0.33 |  0.14 |  3.69
+ 880   600  -83.3 |  -83.6   27.8  -97.5 |   41.9 |  4.17 |  0.32 |  0.14 |  3.27
+ 880   800   62.5 |   61.9    7.5   65.6 |   16.0 |  0.88 |  0.24 |  0.16 |  1.21
+ 880   800  -62.5 |  -61.9   12.7  -68.2 |   21.2 |  1.68 |  0.27 |  0.15 |  1.93
+ 920   333  150.0 |  143.9   29.5  158.6 |   72.8 |  7.86 |  0.32 |  0.15 |  6.87
+ 920   440  113.6 |  110.5   31.0  126.0 |   55.6 |  5.83 |  0.06 |  0.07 |  1.15
+ 920   800   62.5 |   61.8   12.0   67.7 |   20.3 |  1.36 |  0.30 |  0.15 |  1.81
+
+== 1b. Anh huong lech pha hai nua va dien cam cap bus (880 V, pack 333 V, 150 A) ==
+lech_pha  Lc[uH] | gon_Vpack_pp  gon_Ipack_rms  gon_I_cap_bus_rms  gon_Cu_pp
+     0     0.3 |   2.71     1.91      99.92       4.82
+     0     1.0 |   2.78     1.91     150.44      21.17
+     0     2.0 |   2.75     1.93      32.24      10.31
+     0     5.0 |   2.78     1.92      12.14       9.84
+     0    10.0 |   3.04     2.06      89.78      37.56
+     0    20.0 |   3.13     2.22     197.45      93.30
+   180     0.3 |   0.24     0.10      25.48       8.08
+   180     1.0 |   0.19     0.06       3.83       7.34
+   180     2.0 |   0.19     0.06       1.81       7.35
+   180     5.0 |   0.22     0.08       5.88       8.61
+   180    10.0 |   0.46     0.55      88.16      35.61
+   180    20.0 |   0.53     1.02     144.75      88.76
+
+== 1c. Gon dong pack theo dien cam/dien tro cap + pack (880 V, 150 A; lech pha 180 do) ==
+Vpack  Lp[uH] Rp[mOhm] | gon_Vpack_pp  gon_Ipack_rms (yeu cau O-06: <= 1,5 A rms; <= 4 V dinh-dinh)
+   220    1.0      20 |   0.40     0.70
+   220    5.0     100 |   0.35     0.13
+   220   50.0     500 |   0.29     0.01
+   333    1.0      20 |   0.28     0.46
+   333    5.0     100 |   0.19     0.06
+   333   50.0     500 |   0.10     0.01
+   440    1.0      20 |   0.07     0.19
+   440    5.0     100 |   0.11     0.09
+   440   50.0     500 |   0.26     0.03
+   660    1.0      20 |   0.41     0.71
+   660    5.0     100 |   0.42     0.21
+   660   50.0     500 |   0.33     0.01
+  -- truong hop cap rat ngan (1 uH, 20 mOhm), pack 220 V: doi tu ra
+     Co = 100 uF moi nua: gon Vpack 1.19 V, gon Ipack 2.05 A rms
+     Co = 150 uF moi nua: gon Vpack 0.62 V, gon Ipack 1.04 A rms
+     Co = 200 uF moi nua: gon Vpack 0.40 V, gon Ipack 0.70 A rms
+===== doc (tu ra 200 uF moi nua)
+
+== 2. Doc cong suat va tuong tac bus (mo hinh trung binh; AC/DC = vong ap PI + bu tai + droop, 1 mo-dun 1500 uF) ==
+kich ban | bus min..max [V] | iL min..max [A] | lech nua bus max [V]
+10 MW/s, co bu tai                         |  862.4.. 897.2 |  -102.6.. 100.5 |   0.0
+10 MW/s, MAT bu tai                        |  754.1..1000.2 |  -102.6.. 100.5 |   0.0
+2,5 MW/s, MAT bu tai                       |  817.6.. 940.6 |  -100.6..  98.7 |   0.0
+1 MW/s, MAT bu tai                         |  844.2.. 914.6 |  -100.3..  98.3 |   0.0
+khong gioi han doc (1000 MW/s), co bu tai  |  862.4.. 897.9 |  -124.6.. 116.1 |   0.0
+  (doi chieu mo hinh AC/DC goc, 00-yeu-cau dong 10c: co bu tai 852-895 V; mat bu tai 10 MW/s dinh 951 V; 2,5 MW/s 826-927 V)
+
+== 2b. Khoa xung tuc thi o day tai (dung khan / bao ve cung) -> buoc tai tuc thi voi AC/DC ==
+  dang sac +50 kW             : bus sau khi khoa  862.4.. 880.0 V
+  dang xa -50 kW              : bus sau khi khoa  880.0.. 897.2 V
+  dang xa -50 kW, mat bu tai  : bus sau khi khoa  820.1.. 897.2 V
+===== suco (tu ra 200 uF moi nua)
+
+== 3. Su co (mo hinh dong cat) ==
+3a. Ngan mach coc ra khi dang sac 150 A / 333 V: dinh dong cuon cam 168 A; KHONG cat qua dong (bo dieu khien van giu dong); dong pack vao diem ngan mach sau 2 ms: -3330 A (pack 0,1 Ohm, 5 uH - gia dinh)
+    pack 800 V, 50 mOhm: dong ngan mach ky vong 16.0 kA, hang so thoi gian L/R 0.10 ms; sau 3 ms: 16.0 kA; dinh cuon cam 117 A
+    pack 800 V, 200 mOhm: dong ngan mach ky vong 4.0 kA, hang so thoi gian L/R 0.03 ms; sau 3 ms: 4.0 kA; dinh cuon cam 117 A
+    pack 400 V, 50 mOhm: dong ngan mach ky vong 8.0 kA, hang so thoi gian L/R 0.10 ms; sau 3 ms: 8.0 kA; dinh cuon cam 150 A
+3b. Van tren chap, pack 100 V: dong cuon cam toi 200 A sau 35 us, 400 A sau 185 us; sau 5 ms: iLA 190 A, ap ra 118 V, nua bus tren/duoi 0/871 V
+     co cat qua dong 200 A (khoa cac van con lai): sau 5 ms iLA -39 A, dinh 462 A, nua bus tren/duoi 29/835 V, nua bus cao nhat 856 V
+3b. Van tren chap, pack 333 V: dong cuon cam toi 200 A sau 55 us, 400 A sau khong toi; sau 5 ms: iLA 244 A, ap ra 354 V, nua bus tren/duoi 0/827 V
+     co cat qua dong 200 A (khoa cac van con lai): sau 5 ms iLA -63 A, dinh 342 A, nua bus tren/duoi 161/706 V, nua bus cao nhat 725 V
+3b. Van tren chap, pack 700 V: dong cuon cam toi 200 A sau khong toi, 400 A sau khong toi; sau 5 ms: iLA 72 A, ap ra 707 V, nua bus tren/duoi 271/592 V
+     co cat qua dong 200 A (khoa cac van con lai): sau 5 ms iLA 72 A, dinh 150 A, nua bus tren/duoi 271/592 V, nua bus cao nhat 593 V
+3c. Khoa xung o +150 A / 333 V: dong cuon cam ve 0 sau 0.20 ms; ap ra cuoi 333 V; bus cuoi 880 V
+3c. Khoa xung o -150 A / 333 V: dong cuon cam ve 0 sau 0.12 ms; ap ra cuoi 333 V; bus cuoi 879 V
+    khoa xung khi xa -150 A / 50 V: dong ve 0 sau 0.08 ms
+    khoa xung khi xa -62 A / 800 V: dong ve 0 sau 0.34 ms
+===== canbang (tu ra 200 uF moi nua)
+
+== 4. Can bang diem giua rieng (mo hinh trung binh, 333 V / 150 A) ==
+  lech ban dau 30 V, CO vong can bang             : lech nua bus sau 50 / 200 / 600 ms =    0.0 /    0.0 /   -0.0 V; lech hai nua ap ra cuoi   -0.0 V
+  lech ban dau 30 V, KHONG vong can bang          : lech nua bus sau 50 / 200 / 600 ms =  701.3 /  606.1 / -670.8 V; lech hai nua ap ra cuoi -323.6 V
+  LB lon hon LA 10 %, co vong can bang            : lech nua bus sau 50 / 200 / 600 ms =   -0.0 /   -0.0 /    0.0 V; lech hai nua ap ra cuoi    0.0 V
+  xa -150 A, lech ban dau 30 V, co vong can bang  : lech nua bus sau 50 / 200 / 600 ms =   -0.0 /    0.0 /   -0.0 V; lech hai nua ap ra cuoi    0.0 V
+===== locvao (tu ra 200 uF moi nua)
+
+== 6. On dinh voi dien cam cap bus lon (tai cong suat khong doi + L-C dau vao); 333 V / 150 A, lech pha 180 do ==
+Lc[uH]  bien phap                              | gon_I_cap_bus_rms  gon_Cu_pp  gon_Ipack_rms
+   1.0  khong                                  |     4.05       7.47     0.08
+   1.0  loc ap nua bus 1 ms (firmware)         |     3.85       7.41     0.08
+   1.0  nhanh dap 470 uF + 0,3 Ohm             |     3.79       7.35     0.09
+   1.0  ca hai                                 |     3.79       7.38     0.14
+   3.0  khong                                  |     4.35       7.80     0.12
+   3.0  loc ap nua bus 1 ms (firmware)         |     1.63       7.42     0.09
+   3.0  nhanh dap 470 uF + 0,3 Ohm             |     1.11       7.28     0.09
+   3.0  ca hai                                 |     1.17       7.33     0.14
+   5.0  khong                                  |     5.38       8.15     0.10
+   5.0  loc ap nua bus 1 ms (firmware)         |     0.75       7.34     0.15
+   5.0  nhanh dap 470 uF + 0,3 Ohm             |     0.67       7.28     0.11
+   5.0  ca hai                                 |     0.66       7.32     0.09
+  10.0  khong                                  |  1571.04     554.66    23.89
+  10.0  loc ap nua bus 1 ms (firmware)         |     0.76       7.47     0.11
+  10.0  nhanh dap 470 uF + 0,3 Ohm             |     0.40       7.37     0.21
+  10.0  ca hai                                 |     0.32       7.25     0.09
+  20.0  khong                                  |  1017.67     547.56    23.12
+  20.0  loc ap nua bus 1 ms (firmware)         |     1.42       7.66     0.15
+  20.0  nhanh dap 470 uF + 0,3 Ohm             |     0.17       7.31     0.11
+  20.0  ca hai                                 |     0.24       7.29     0.21

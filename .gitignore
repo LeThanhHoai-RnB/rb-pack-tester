@@ -47,3 +47,10 @@ cad/**/drc.txt
 # .NET build output
 bin/
 obj/
+
+# Datasheet hang (ban quyen) + ban trich van ban + cong cu + du lieu mo phong — KHONG commit (R33)
+cad/**/tai-lieu-hang/**/*.pdf
+cad/**/tai-lieu-hang/**/*.txt
+cad/**/tools/freerouting/
+cad/**/tools/poppler/
+*.npz

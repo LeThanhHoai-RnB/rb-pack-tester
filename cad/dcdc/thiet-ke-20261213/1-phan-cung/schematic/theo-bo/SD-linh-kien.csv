@@ -1,0 +1,77 @@
+﻿Ref,Gia tri,Cap linh kien,Ghi chu,Trang schematic
+C31,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C32,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C33,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C34,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C35,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C36,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C37,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C38,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C39,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C40,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C41,1nF C0G,Tu 1 nF C0G,,3 - Do ap cach ly
+C42,100nF,Tu gom 100 nF 50 V X7R,,3 - Do ap cach ly
+C43,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C44,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C45,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C46,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C47,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C48,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C49,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+C50,1uF 25V,Tu gom 1 uF X7R 25 V,,3 - Do ap cach ly
+PS6,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do ap cach ly
+PS7,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do ap cach ly
+PS8,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do ap cach ly
+PS9,RHV2-0505S/R20,"DC/DC cach ly 1 W 5 V->5 V, cach ly tang cuong >= 5 kVrms",,3 - Do ap cach ly
+R23,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R24,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R25,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R26,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R27,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R28,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do ap cach ly
+R29,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R30,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R31,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R32,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R33,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R34,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do ap cach ly
+R35,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R36,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R37,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R38,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R39,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R40,6k2 0.1%,R 6k2 0.1% 25 ppm,,3 - Do ap cach ly
+R41,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R42,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R43,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R44,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R45,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R46,2k0 0.1%,R 2k0 0.1% 25 ppm,,3 - Do ap cach ly
+R47,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R48,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R49,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R50,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R51,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R52,4k02 0.1%,R 4k02 0.1% 25 ppm,,3 - Do ap cach ly
+R53,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R54,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R55,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R56,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R57,402k 0.1% HV,"Dien tro cao ap 402 k 0.1% 25 ppm 2512, >= 500 V lam viec (5 con noi tiep = 2,01 M; than 2512 de du duong ro 12,5 mm ca chuoi)",,3 - Do ap cach ly
+R58,2k87 0.1%,R 2k87 0.1% 25 ppm,,3 - Do ap cach ly
+R59,6k65 0.1%,R 6k65 0.1% 25 ppm,,3 - Do ap cach ly
+U8,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U9,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U10,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U11,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U12,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U13,AMC1411,"Khuech dai cach ly tang cuong (vao 0-2 V, ra vi sai), CMTI >= 50 V/ns",,3 - Do ap cach ly
+U14,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do ap cach ly
+U15,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do ap cach ly
+U16,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do ap cach ly
+U17,LDO 3.3V,"LDO 3.3 V 150 mA, vao toi da >= 16 V, SOT-23",,3 - Do ap cach ly
+X5,"Mien M: DCP2, VO1, tham chieu M","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",,3 - Do ap cach ly
+X6,"Mien N: M (day rieng), BUSF, tham chieu DCN2","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",,3 - Do ap cach ly
+X7,"Mien O2: M (day rieng), tham chieu VO2","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",,3 - Do ap cach ly
+X8,"Mien PK: PKP, tham chieu PKN","Dau day cao ap han truc tiep (lo 1,3 mm, day 1000 V co cau chi 1 A o dau nguon), moi kenh mot lo theo cot",,3 - Do ap cach ly
+X9,Tin hieu do ap ve bo C,Giac 2x8 chan 2.54 mm co khoa (cap det xoan doi),,3 - Do ap cach ly

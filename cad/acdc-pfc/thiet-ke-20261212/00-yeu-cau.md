@@ -21,7 +21,7 @@
 | 12 | Độ cao lắp đặt | ≤ 2000 m | Đề xuất |
 | 13 | Ghép song song | 1–4 mô-đun trên bus DC chung (50–200 kW) | Đề xuất; **chưa thiết kế chia dòng và chưa mô phỏng** |
 | 14 | Khởi động | Nạp AC qua điện trở, nâng bus có dốc, nạp DC qua điện trở khi bus chung đã có điện | Đã thiết kế |
-| 15 | Xả tụ | Dưới 60 V trong ≤ 5 s khi dừng hoặc mất nguồn điều khiển | Đã thiết kế (4,4 s) |
+| 15 | Xả tụ | Dưới 60 V trong ≤ 5 s khi dừng (xả chủ động). Khi mất nguồn điều khiển: xả thụ động ≤ 10 phút, có đèn báo "bus còn điện" lấy điện từ chính bus và nhãn cảnh báo. *(Sửa 13/12/2026, anh Hoài chọn phương án A của hồ sơ 29 cho mẫu thử; trước ghi ≤ 5 s cho cả hai trường hợp. Phương án B — tự xả khi mất nguồn — phải quyết trước khi làm loạt.)* | Xả chủ động: đã thiết kế (3,0 s; 4,0 s xấu nhất). Xả thụ động: khoảng 7 phút (tính tay). Đèn báo: đã có trên bo P1, **chưa thử độ sáng ở 60 V** |
 | 16 | Bảo vệ cứng | Quá dòng, quá áp từng nửa bus, DESAT, quá nhiệt, E-STOP cắt nguồn cuộn contactor | Đã thiết kế |
 | 17 | Bảo vệ lưới | Quá/thấp áp, quá/thấp tần, mất pha, mất cân bằng, chống tách đảo khi trả lưới | Phần cứng có; firmware chưa viết |
 | 18 | Cách ly với pack | **Biến áp cách ly 50 Hz 3 pha phía lưới**; tầng DC/DC phía sau là loại hạ áp không cách ly | **Anh Hoài chốt 12/12/2026** (thông số biến áp: tài liệu 02, mục 4) |

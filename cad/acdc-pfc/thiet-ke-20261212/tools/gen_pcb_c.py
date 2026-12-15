@@ -25,7 +25,7 @@ pcblib.MCU_PINS = [_port.get(nm, nm) for n, nm in _rows]; assert len(pcblib.MCU_
 pcblib.TW = 0.25                                         # day tin hieu 0,25 mm: buoc chan MCU 0,5 mm can du khe ho 0,2 mm
 OUT = "3-layout"; W, H = 220.0, 160.0; XS = 74.0          # XS: ranh gioi nua tuong tu (trai) / nua so (phai) tren lop In2
 comps = load("C"); b = Board("rb-acdc-c", W, H, "RB AC/DC BO C DIEU KHIEN")
-b.region = lambda n: None; b.cls = lambda n: "Default"; b.clear = lambda a, c: 0
+b.loose = True; b.region = lambda n: None; b.cls = lambda n: "Default"; b.clear = lambda a, c: 0
 used = []
 def put(r, x, y, rot=0):
     bw, bh = footprint(comps[r])[2]
@@ -49,7 +49,7 @@ def box(refs, x, y, w, gap=2.0, title=None):
     return cy
 X = dict(zip(["VS", "GA", "GB", "GC", "HA", "HB", "HC", "HDC", "NTC", "COIL", "AUX"], group(comps, "X")))
 # ---- nua trai: mach do (tuong tu)
-put(X["VS"], 20, 7)
+put(X["VS"], 30, 7)
 for k in range(6): box("VS%d" % k, 4 + (k % 2) * 35, 13 + (k // 2) * 14, 31)
 for k, c in enumerate(("HA", "HB", "HC", "HDC")):
     put(X[c], 5, 66 + k * 17, 90); box("IS%d" % k, 11, 57 + k * 17, 60)
@@ -62,12 +62,12 @@ put(group(comps, "MCU")[0], 108, 52)
 box("DEC", 84, 22, 44); box("DBG", 84, 2, 40); box("XTAL", 84, 64, 18); box("RST", 104, 64, 12); box("PU", 118, 64, 22); box("ADDR", 141, 24, 12)
 # ---- phai: logic khoa xung + giac ra 3 bo driver, CAN cach ly
 box("LOG", 146, 40, 50, gap=2.5)
-for k, c in enumerate(("GA", "GB", "GC")): put(X[c], 213, 46 + k * 26, 90)
+for k, c in enumerate(("GA", "GB", "GC")): put(X[c], 212, 38 + k * 40, 90)
 box("CAN", 150, 2, 66, gap=3.0)
 # ---- duoi: lai cuon contactor, tiep diem phu, EPO, quat, nguon phu
-for k in range(6): box("DRV%d" % (k + 1), 80 + (k % 3) * 20, 78 + (k // 3) * 14, 17)
-for k in range(3): box("AUX%d" % k, 80 + k * 20, 107, 17)
-box("EPO", 80, 118, 32); box("FAN", 80, 130, 58); box("K1PICK", 142, 80, 30)
+for k in range(6): box("DRV%d" % (k + 1), 80 + (k % 3) * 20, 78 + (k // 3) * 19, 19)
+for k in range(3): box("AUX%d" % k, 80 + k * 20, 117, 17)
+box("EPO", 80, 127, 40); box("FAN", 80, 139, 58); box("K1PICK", 142, 80, 30); box("BUF5", 142, 86, 30)
 put(X["COIL"], 96, 155); put(X["AUX"], 124, 155)
 box("PSU", 142, 98, 62, gap=1.5)
 for x, y in ((4, 4), (W - 4, 4), (4, H - 4), (W - 4, H - 4)): b.hole(x, y)

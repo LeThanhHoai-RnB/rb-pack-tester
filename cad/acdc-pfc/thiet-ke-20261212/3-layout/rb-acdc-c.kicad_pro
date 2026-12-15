@@ -580,6 +580,10 @@
    },
    {
     "netclass": "Default",
+    "pattern": "VREF_3V3X"
+   },
+   {
+    "netclass": "Default",
     "pattern": "NTC1"
    },
    {
@@ -812,11 +816,23 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_U43_Y"
+    "pattern": "OK_A"
    },
    {
     "netclass": "Default",
-    "pattern": "N_C121_1"
+    "pattern": "OK_B"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "ALL_OK"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "LATCH_QN"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "N_C122_1"
    },
    {
     "netclass": "Default",
@@ -892,6 +908,10 @@
    },
    {
     "netclass": "Default",
+    "pattern": "K1_DRV5"
+   },
+   {
+    "netclass": "Default",
     "pattern": "N_Q13_G"
    },
    {
@@ -904,11 +924,19 @@
    },
    {
     "netclass": "Default",
+    "pattern": "K2_DRV5"
+   },
+   {
+    "netclass": "Default",
     "pattern": "N_Q15_G"
    },
    {
     "netclass": "Default",
     "pattern": "COIL_K2"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K3_DRV5"
    },
    {
     "netclass": "Default",
@@ -920,6 +948,10 @@
    },
    {
     "netclass": "Default",
+    "pattern": "K4_DRV5"
+   },
+   {
+    "netclass": "Default",
     "pattern": "N_Q17_G"
    },
    {
@@ -928,11 +960,19 @@
    },
    {
     "netclass": "Default",
+    "pattern": "K5_DRV5"
+   },
+   {
+    "netclass": "Default",
     "pattern": "N_Q18_G"
    },
    {
     "netclass": "Default",
     "pattern": "COIL_K5"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "K6_DRV5"
    },
    {
     "netclass": "Default",
@@ -956,11 +996,15 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_R203_2"
+    "pattern": "N_R210_2"
    },
    {
     "netclass": "Default",
     "pattern": "FAN_SW"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "FAN_DRV5"
    },
    {
     "netclass": "Default",
@@ -976,11 +1020,15 @@
    },
    {
     "netclass": "Default",
-    "pattern": "N_C136_2"
+    "pattern": "N_C137_2"
    },
    {
     "netclass": "Default",
     "pattern": "COIL_K1"
+   },
+   {
+    "netclass": "Default",
+    "pattern": "unconnected-(U52-PadY8)"
    },
    {
     "netclass": "Default",

@@ -1,0 +1,1 @@
+par_table.h: 155 tham so

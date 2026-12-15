@@ -88,23 +88,6 @@
     "wire_width": 6
    },
    {
-    "name": "LV",
-    "clearance": 0.2,
-    "track_width": 0.3,
-    "via_diameter": 0.7,
-    "via_drill": 0.3,
-    "bus_width": 12,
-    "diff_pair_gap": 0.25,
-    "diff_pair_via_gap": 0.25,
-    "diff_pair_width": 0.2,
-    "line_style": 0,
-    "microvia_diameter": 0.3,
-    "microvia_drill": 0.1,
-    "pcb_color": "rgba(0, 0, 0, 0.000)",
-    "schematic_color": "rgba(0, 0, 0, 0.000)",
-    "wire_width": 6
-   },
-   {
     "name": "SENSE",
     "clearance": 6.45,
     "track_width": 1.0,
@@ -186,26 +169,6 @@
    {
     "netclass": "ACS",
     "pattern": "N_C11_2"
-   },
-   {
-    "netclass": "AC",
-    "pattern": "PRE_A"
-   },
-   {
-    "netclass": "AC",
-    "pattern": "PRE_B"
-   },
-   {
-    "netclass": "AC",
-    "pattern": "PRE_C"
-   },
-   {
-    "netclass": "LV",
-    "pattern": "+24V_SAFE"
-   },
-   {
-    "netclass": "LV",
-    "pattern": "COIL_K2"
    },
    {
     "netclass": "AC",

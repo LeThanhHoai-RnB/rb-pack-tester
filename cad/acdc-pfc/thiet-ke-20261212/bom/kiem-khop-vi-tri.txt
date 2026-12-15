@@ -1,0 +1,10 @@
+     (P1: 6 ky hieu nam trong mo-dun NPC, khong co footprint rieng; 29 footprint chi co tren PCB: H HGA HGB HGC XT)
+P1    90 linh kien,  21 dong BOM, 104 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+P2    27 linh kien,  12 dong BOM,  27 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+S     68 linh kien,  13 dong BOM,  68 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+C    225 linh kien,  78 dong BOM, 225 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+R      5 linh kien,   5 dong BOM,  13 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+G-A   49 linh kien,  13 dong BOM,  49 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+G-B   49 linh kien,  13 dong BOM,  49 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+G-C   49 linh kien,  13 dong BOM,  49 dong vi tri | co trong BOM thieu trong vi tri: - | nguoc lai: - | chua chon ma: 0 | footprint giu cho: -
+bo day: 22 dong | co khi + lam mat + lap rap: 47 dong + 25 dong oc vit chi tiet

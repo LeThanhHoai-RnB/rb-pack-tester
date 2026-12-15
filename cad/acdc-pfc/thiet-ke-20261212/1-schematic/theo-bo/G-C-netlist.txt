@@ -1,6 +1,6 @@
 Netlist rieng cua bo G-C - driver cong pha C (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
 
-+24V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1
++24V_DRV           [ra ngoai] PS10.VIN PS11.VIN PS12.VIN PS9.VIN X27.1 X27.13
 +3V3               [ra ngoai] C78.1 C82.1 C86.1 C90.1 U13.VCC1 U14.VCC1 U15.VCC1 U16.VCC1 X27.3
 DCN                [ra ngoai] C87.2 C88.2 C89.1 D30.2 PS12.COM R81.2 U16.GND2 X26.8
 DRV_FLT_C#         [ra ngoai] U13.FLT# U14.FLT# U15.FLT# U16.FLT# X27.9
@@ -13,7 +13,7 @@ G1C                [ra ngoai] D24.1 R67.2 R68.2 R69.1 U13.CLAMP X26.1
 G2C                [ra ngoai] D26.1 R71.2 R72.2 R73.1 U14.CLAMP X26.3
 G3C                [ra ngoai] D28.1 R75.2 R76.2 R77.1 U15.CLAMP X26.5
 G4C                [ra ngoai] D30.1 R79.2 R80.2 R81.1 U16.CLAMP X26.7
-GND                [ra ngoai] C78.2 C82.2 C86.2 C90.2 PS10.GND PS11.GND PS12.GND PS9.GND U13.GND1 U13.IN- U14.GND1 U14.IN- U15.GND1 U15.IN- U16.GND1 U16.IN- X27.12 X27.2 X27.4
+GND                [ra ngoai] C78.2 C82.2 C86.2 C90.2 PS10.GND PS11.GND PS12.GND PS9.GND U13.GND1 U13.IN- U14.GND1 U14.IN- U15.GND1 U15.IN- U16.GND1 U16.IN- X27.12 X27.14 X27.2 X27.4
 Net-(C75-Pad1)     C75.1 R66.1 U13.DESAT
 Net-(C79-Pad1)     C79.1 R70.1 U14.DESAT
 Net-(C83-Pad1)     C83.1 R74.1 U15.DESAT

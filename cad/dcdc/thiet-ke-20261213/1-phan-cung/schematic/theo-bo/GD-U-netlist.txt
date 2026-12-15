@@ -1,0 +1,35 @@
+Netlist rieng cua bo GD-U - driver cong mo-dun tren (chi cac chan nam tren bo nay). [ra ngoai] = net co chan o bo khac / tren khung.
+
++24V_DRV           [ra ngoai] C15.1 C20.1 PS2.VIN PS3.VIN X2.1 X2.13
++3V3               [ra ngoai] C14.1 C19.1 U4.VCC1 U5.VCC1 X2.3
+C1_U               [ra ngoai] D1.2 X1.9
+DRV_FLT_A#         [ra ngoai] U4.FLT# U5.FLT# X2.9
+DRV_RDY            [ra ngoai] U4.RDY U5.RDY X2.10
+DRV_RST#           [ra ngoai] U4.RST# U5.RST# X2.11
+E1_U               [ra ngoai] C11.2 C12.2 C13.1 D2.2 D3.2 PS2.COM R10.2 U4.GND2 X1.8
+E2_U               [ra ngoai] C16.2 C17.2 C18.1 D4.2 PS3.COM R14.2 U5.GND2 X1.2
+G1_U               [ra ngoai] D2.1 R10.1 R8.2 R9.2 U4.CLAMP X1.7
+G2_U               [ra ngoai] D4.1 R12.2 R13.2 R14.1 U5.CLAMP X1.1
+GND                [ra ngoai] C14.2 C15.2 C19.2 C20.2 PS2.GND PS3.GND U4.GND1 U4.IN- U5.GND1 U5.IN- X2.12 X2.14 X2.2 X2.4
+NTCM_UA            [ra ngoai] X1.6
+NTCM_UB            [ra ngoai] X1.5
+Net-(C11-Pad1)     C11.1 R7.1 U4.DESAT
+Net-(C16-Pad1)     C16.1 R11.1 U5.DESAT
+Net-(D1-Pad1)      D1.1 R7.2
+Net-(D3-Pad1)      D3.1 R11.2
+Net-(R12-Pad1)     R12.1 U5.OUTH
+Net-(R13-Pad1)     R13.1 U5.OUTL
+Net-(R8-Pad1)      R8.1 U4.OUTH
+Net-(R9-Pad1)      R9.1 U4.OUTL
+PWM_1A             [ra ngoai] U4.IN+ X2.5
+PWM_3A             [ra ngoai] U5.IN+ X2.7
+VDD_1U             C12.1 PS2.+15 U4.VCC2
+VDD_2U             C17.1 PS3.+15 U5.VCC2
+VEE_1U             C13.2 PS2.-5 U4.VEE2
+VEE_2U             C18.2 PS3.-5 U5.VEE2
+unconnected-(PS2-Pad-10) PS2.-10
+unconnected-(PS2-PadDIS) PS2.DIS
+unconnected-(PS3-Pad-10) PS3.-10
+unconnected-(PS3-PadDIS) PS3.DIS
+unconnected-(X2-Pad6) X2.6
+unconnected-(X2-Pad8) X2.8

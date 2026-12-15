@@ -10,17 +10,17 @@
 9,"Cam bien Hall LEM LA 205-S (3 AC + 1 DC)",4,0.4
 10,"San khoang dieu khien: thep 1,5 mm o cao do 245",1,2.2
 11,"Bo dieu khien C 220x160 (nam ngang tren tru 12 mm)",1,0.5
-12,"Nguon phu 24 V 240 W 125x114x63 (dat nam)",1,1.0
+12,"Nguon phu 24 V 480 W Mean Well SDR-480-24, 85,5x125,2x128,5 (dat nam)",1,1.6
 13,"Cau dau dieu khien XT1",1,0.6
 14,"Giac mat truoc: CAN x2, 24 V, E-STOP, den",1,0.3
 15,"Bo R ro-le AC K1 250x122 (dung sat vach trai, 3 ro-le G9KA)",1,1.1
 16,"Cuon loc dong pha FL1",1,3.0
 17,"Bo P2 325x205 loc luoi + nap mem AC (nam ngang tren san sau, tru 12 mm)",1,2.1
 19,"Dien tro nap AC 22 Ohm R1 R3 R5 (tang tren, tren gia)",3,0.6
-20,"Dien tro nap DC 220 Ohm R32 / xa 1 kOhm R31 (xep 2)",2,0.9
+20,"Dien tro nap DC 220 Ohm R32 / xa 750 Ohm R31, Arcol HS300 73x146x42 (xep 2)",2,1.0
 21,"Contactor DC TE ECK100B (4 cai: K3 K4 K5 K6)",4,0.7
 22,"Cau dau luoi L1 L2 L3 (M8) - mat sau",1,0.6
-23,"Cau dau DC+ DC- (M8) - mat sau",1,0.5
+23,"Cong DC+ DC-: 2 dau noi Harting Han S 200 (kich thuoc CHUA co ban ve, giu khoi cu) - mat sau",1,0.5
 24,"Coc noi dat PE M8 (mat sau)",1,0.1
 25,"Tu bus D35 x 70",24,2.6
 29,"Bo S do ap cach ly 206x104 (nam ngang tren san sau, tru 12 mm)",1,0.3
@@ -28,10 +28,10 @@
 31,"Cau chi luoi F1-F3 aR 125 A (de bat san, canh cuon loc dong pha)",1,1.2
 32,"De cau chi nhanh FB1-FB9 10x38 (3 de 3 cuc, thanh DIN)",1,0.6
 33,"Cau chi day do FS4-FS8 (5 cai, kieu gan tren day; FS1-3 nam tren bo P2)",5,0.2
-34,"Quat 80x80x38 cho tang luc va tang khi cu (2 cai, co tam loc)",2,0.3
+34,"Quat 80x80x25 Sanyo 9GA0824P4J001 cho tang luc va tang khi cu (2 cai, co tam loc)",2,0.2
 35,"De cau chi mach nap FB10-FB12 10x38 (1 de 3 cuc, sat bo R)",1,0.2
 38,"Giac 230 V phu (mat sau)",1,0.1
-39,"Cau chi nhanh xa F4 10x85 (de gan san)",1,0.1
+39,"Cau chi nhanh xa F4 10x85 + de Eaton CHPV15L85 22x129x69 (ray DIN doc)",1,0.1
 40,"Gia do 3 cam bien Hall AC: ton 3 mm bat vach truoc",1,0.6
 41,"Tam cach dien 2 mm giua bo R va vach trai",1,0.1
 42,"San sau: thep 2 mm o cao do 245, do bo P2 va bo S",1,1.8
@@ -46,7 +46,11 @@
 51,"Quat 60x60x25 cho tang dieu khien va tang bo P2/S (1 cai, co tam loc)",1,0.1
 52,"Tam huong gio gian tu bus: polycarbonate V-0 2 mm (vach chan co cua so + ham chu U, treo duoi san dieu khien)",6,0.2
 53,"Tam lot cach dien duoi bo P2 va bo S: FR-4 / polycarbonate 1 mm, gap mep",2,0.1
+54,"Ray DIN 35 x 7,5 dai 70 (cho K2)",1,0.1
+55,"Contactor nap mem AC K2 Siemens 3RT2018-1BB41 45x58x73 (gan ray DIN)",1,0.3
+56,"Coc bat cap REDCUBE M6/M5 tren P1 + dau cot (6 cai, kich thuoc uoc)",6,0.2
+57,"Tu film DC-link 2,2 uF 1000 V 42x30x45 tren P1 (6 cai)",6,0.4
 26,"Vo thep (day 1,5 + vach + nap 1,2)",1,24.0
 27,"Day dan, thanh cai",1,5.0
 28,"Oc vit, gia do, tru cach dien",1,3.0
-,"TONG",,105.1
+,"TONG",,106.7

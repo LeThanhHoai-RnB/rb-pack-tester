@@ -1,0 +1,43 @@
+== Do rong xung va xung hep nhat (Tsw = 62,5 us) ==
+  bus 920 V, pack 50 V: d = 0.054; xung hep nhat 3.4 us
+  bus 880 V, pack 50 V: d = 0.057; xung hep nhat 3.6 us
+  bus 840 V, pack 800 V: d = 0.952; xung hep nhat 3.0 us
+  bus 880 V, pack 800 V: d = 0.909; xung hep nhat 5.7 us
+  bus 823 V, pack 800 V: d = 0.972; xung hep nhat 1.7 us
+== Cuon cam 230 uH ==
+  bus 840 V: gon xau nhat 28.5 A dinh-dinh (d = 0,5; khi do Ipack <= 119 A)
+  bus 880 V: gon xau nhat 29.9 A dinh-dinh (d = 0,5; khi do Ipack <= 114 A)
+  bus 920 V: gon xau nhat 31.2 A dinh-dinh (d = 0,5; khi do Ipack <= 109 A)
+  bus 950 V: gon xau nhat 32.3 A dinh-dinh (d = 0,5; khi do Ipack <= 105 A)
+  gon xau nhat khi dang 150 A (pack <= 333 V, bus 920 V): 28.9 A -> dinh 164.4 A
+  nang luong o 166 A: 3.17 J; o 200 A: 4.60 J
+  uoc so bo: N = 30, tiet dien loi 15.3 cm2, day 38 mm2, cua so 28 cm2, tich dien tich 431 cm4
+  dien tro day (nong) ~4.6 mOhm -> ton hao dong ~102 W moi cuon o 150 A
+== Tu vao rieng (moi nua 300 uF) va nap mem phia bus ==
+  R nap 47 Ohm: tau 7.0 ms; dong dinh 20.8 A (bus 976 V); toi chenh 20 V sau 27 ms; nang luong tren R 58 J (880 V) / 71 J (976 V)
+  R nap 100 Ohm: tau 15.0 ms; dong dinh 9.8 A (bus 976 V); toi chenh 20 V sau 57 ms; nang luong tren R 58 J (880 V) / 71 J (976 V)
+  R nap 220 Ohm: tau 33.0 ms; dong dinh 4.4 A (bus 976 V); toi chenh 20 V sau 125 ms; nang luong tren R 58 J (880 V) / 71 J (976 V)
+== Xa tu ==
+  R xa 1.0 k: tau 0.15 s; duoi 60 V sau 0.42 s (tu 976 V); cong suat dinh 953 W; nang luong 87 J (gom tu ra)
+  R xa 2.0 k: tau 0.30 s; duoi 60 V sau 0.84 s (tu 976 V); cong suat dinh 476 W; nang luong 87 J (gom tu ra)
+  R xa 4.7 k: tau 0.70 s; duoi 60 V sau 1.97 s (tu 976 V); cong suat dinh 203 W; nang luong 87 J (gom tu ra)
+  dien tro can bang 100 k moi nua: 1.94 W (488 V: 2.38 W); xa thu dong tau 30 s -> duoi 60 V sau 81 s
+== Tu ra 100 uF moi nua ==
+  cong huong LA-Co1: 1049 Hz; dong gon tu ra 9.0 A rms; dien dung nhin tu coc pack 50 uF; nang luong o 800 V 16 J
+== Cong huong tu film rieng <-> gian tu AC/DC qua cap bus ==
+  1 mo-dun AC/DC, Lc  0.3 uH: f0 =  24.9 kHz, Z0 =    47 mOhm; khuech dai tai 16 kHz x1.70, tai 32 kHz x1.53
+  1 mo-dun AC/DC, Lc  1.0 uH: f0 =  13.6 kHz, Z0 =    86 mOhm; khuech dai tai 16 kHz x2.64, tai 32 kHz x0.22
+  1 mo-dun AC/DC, Lc  3.0 uH: f0 =   7.9 kHz, Z0 =   148 mOhm; khuech dai tai 16 kHz x0.32, tai 32 kHz x0.06
+  1 mo-dun AC/DC, Lc 10.0 uH: f0 =   4.3 kHz, Z0 =   271 mOhm; khuech dai tai 16 kHz x0.08, tai 32 kHz x0.02
+  1 mo-dun AC/DC, Lc 20.0 uH: f0 =   3.0 kHz, Z0 =   383 mOhm; khuech dai tai 16 kHz x0.04, tai 32 kHz x0.01
+  4 mo-dun AC/DC, Lc  0.3 uH: f0 =  24.0 kHz, Z0 =    45 mOhm; khuech dai tai 16 kHz x1.80, tai 32 kHz x1.29
+  4 mo-dun AC/DC, Lc  1.0 uH: f0 =  13.2 kHz, Z0 =    83 mOhm; khuech dai tai 16 kHz x2.09, tai 32 kHz x0.20
+  4 mo-dun AC/DC, Lc  3.0 uH: f0 =   7.6 kHz, Z0 =   143 mOhm; khuech dai tai 16 kHz x0.29, tai 32 kHz x0.06
+  4 mo-dun AC/DC, Lc 10.0 uH: f0 =   4.2 kHz, Z0 =   261 mOhm; khuech dai tai 16 kHz x0.07, tai 32 kHz x0.02
+  4 mo-dun AC/DC, Lc 20.0 uH: f0 =   2.9 kHz, Z0 =   370 mOhm; khuech dai tai 16 kHz x0.03, tai 32 kHz x0.01
+== Cau chi ==
+  phia pack: dong lam viec 150 A -> In >= I/(0,85 x 0,8) = 221 A (he so nhiet 0,85 va tai lien tuc 0,8 la GIA DINH thong le, chua tra duong cong hang)
+  phia bus: dong lam viec 61 A -> In >= I/(0,85 x 0,8) = 90 A (he so nhiet 0,85 va tai lien tuc 0,8 la GIA DINH thong le, chua tra duong cong hang)
+== Toc do tang ap bus khi DC/DC dang xa ma AC/DC ngung nhan ==
+  1 gian tu, xa 50 kW: 34 V/ms; tu 920 len 960 V mat 1.16 ms
+  4 gian tu, xa 50 kW: 9 V/ms; tu 920 len 960 V mat 4.33 ms

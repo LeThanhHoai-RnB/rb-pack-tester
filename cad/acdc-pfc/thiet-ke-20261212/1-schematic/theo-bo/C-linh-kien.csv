@@ -15,33 +15,35 @@ C117,4.7nF C0G,Tu 4.7 nF C0G,,3 - Do luong va bao ve
 C118,10nF C0G,Tu 10 nF C0G,,3 - Do luong va bao ve
 C119,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve
 C120,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve
-C121,3.3nF C0G,Tu 3.3 nF C0G (tre ~3 us),,3 - Do luong va bao ve
-C122,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve
+C121,1uF,Tu gom 1 uF X7R,,3 - Do luong va bao ve
+C122,3.3nF C0G,Tu 3.3 nF C0G (tre ~3 us),,3 - Do luong va bao ve
 C123,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve
 C124,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve
-C125,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien
+C125,100nF,Tu gom 100 nF X7R,,3 - Do luong va bao ve
 C126,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien
-C127,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C127,12pF C0G,Tu 12 pF C0G,,4 - Dieu khien
 C128,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C129,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C130,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C131,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C132,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C133,1uF,Tu gom 1 uF X7R,,4 - Dieu khien
+C133,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
 C134,1uF,Tu gom 1 uF X7R,,4 - Dieu khien
-C135,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C136,10uF 16V,Tu gom 10 uF 16 V X7R,,4 - Dieu khien
-C137,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C138,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C135,1uF,Tu gom 1 uF X7R,,4 - Dieu khien
+C136,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C137,10uF 16V,Tu gom 10 uF 16 V X7R,,4 - Dieu khien
+C138,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
 C139,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
-C140,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien
-C141,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
-C142,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
+C140,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C141,100nF,Tu gom 100 nF 50 V X7R,,4 - Dieu khien
+C142,470uF 50V,Tu hoa 470 uF 50 V,,4 - Dieu khien
 C143,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C144,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
 C145,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
-C146,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
-C147,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
+C146,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
+C147,22uF,Tu gom 22 uF 25 V X7R,,4 - Dieu khien
+C148,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
+C149,100nF,Tu gom 100 nF X7R,,4 - Dieu khien
 D31,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
 D32,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
 D33,TVS 2 chieu 36V 600W,"TVS hai chieu 36 V 600 W SMB, mac song song cuon hut (nha nhanh; TE canh bao khong dung diode don cho ECK100B)",,4 - Dieu khien
@@ -131,7 +133,7 @@ R171,100R,R 100 Ohm,,3 - Do luong va bao ve
 R172,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
 R173,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R174,12k4 0.1%,R 12.4 k 0.1%,,3 - Do luong va bao ve
-R175,1k10 0.1%,R 1.10 k 0.1%,,3 - Do luong va bao ve
+R175,1k15 0.1%,R 1.15 k 0.1%,,3 - Do luong va bao ve
 R176,10k 0.1%,R 10 k 0.1%,,3 - Do luong va bao ve
 R177,2k2,R 2.2 k,,3 - Do luong va bao ve
 R178,2k2,R 2.2 k,,3 - Do luong va bao ve
@@ -159,22 +161,29 @@ R199,220R,R 220 Ohm,,4 - Dieu khien
 R200,100k,R 100 k,,4 - Dieu khien
 R201,220R,R 220 Ohm,,4 - Dieu khien
 R202,100k,R 100 k,,4 - Dieu khien
-R203,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien
-R204,10k,R 10 k,,4 - Dieu khien
-R205,22k,R 22 k,,4 - Dieu khien
-R206,3k3,R 3.3 k,,4 - Dieu khien
-R207,22k,R 22 k,,4 - Dieu khien
-R208,3k3,R 3.3 k,,4 - Dieu khien
-R209,22k,R 22 k,,4 - Dieu khien
-R210,3k3,R 3.3 k,,4 - Dieu khien
-R211,220R,R 220 Ohm,,4 - Dieu khien
-R212,10k,R 10 k,,4 - Dieu khien
-R213,1k,R 1 k,,4 - Dieu khien
-R214,1k,R 1 k,,4 - Dieu khien
-R215,100k,R 100 k 1%,,4 - Dieu khien
-R216,10k,R 10 k,,4 - Dieu khien
-R217,100k,R 100 k 1%,,4 - Dieu khien
-R218,10k,R 10 k,,4 - Dieu khien
+R203,100k,R 100 k,,4 - Dieu khien
+R204,100k,R 100 k,,4 - Dieu khien
+R205,100k,R 100 k,,4 - Dieu khien
+R206,100k,R 100 k,,4 - Dieu khien
+R207,100k,R 100 k,,4 - Dieu khien
+R208,100k,R 100 k,,4 - Dieu khien
+R209,100k,R 100 k,,4 - Dieu khien
+R210,4k7 0.5W,R 4.7 k 0.5 W,,4 - Dieu khien
+R211,10k,R 10 k,,4 - Dieu khien
+R212,22k,R 22 k,,4 - Dieu khien
+R213,3k3,R 3.3 k,,4 - Dieu khien
+R214,22k,R 22 k,,4 - Dieu khien
+R215,3k3,R 3.3 k,,4 - Dieu khien
+R216,22k,R 22 k,,4 - Dieu khien
+R217,3k3,R 3.3 k,,4 - Dieu khien
+R218,220R,R 220 Ohm,,4 - Dieu khien
+R219,10k,R 10 k,,4 - Dieu khien
+R220,1k,R 1 k,,4 - Dieu khien
+R221,1k,R 1 k,,4 - Dieu khien
+R222,100k,R 100 k 1%,,4 - Dieu khien
+R223,10k,R 10 k,,4 - Dieu khien
+R224,100k,R 100 k 1%,,4 - Dieu khien
+R225,10k,R 10 k,,4 - Dieu khien
 SW1,DIP 4 bit dia chi,DIP switch 4 bit,,4 - Dieu khien
 U18,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
 U20,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
@@ -190,21 +199,23 @@ U37,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
 U38,So sanh kep open-drain,"Bo so sanh kep nhanh (<100 ns), ra open-drain",,3 - Do luong va bao ve
 U39,Op-amp RRIO,"Op-amp RRIO 10 MHz, offset thap",,3 - Do luong va bao ve
 U40,So sanh kep open-drain,"Bo so sanh kep nhanh (<100 ns), ra open-drain",,3 - Do luong va bao ve
-U41,Chuan ap 1.65V,"IC dien ap chuan 1.65 V (hoac 3.3 V chia doi + dem), 0.1%",,3 - Do luong va bao ve
+U41,Chuan ap 1.65V,"IC dien ap chuan kep 3.3 V + 1.65 V 0.05 % (ngo 1,65 V dung lam diem giua ADC), cap 5 V",,3 - Do luong va bao ve
 U42,Chuan ap 2.5V 0.1%,"IC dien ap chuan 2.5 V 0.1 %, 25 ppm/C, SOT-23 (chuan cho nguong qua ap cung)",,3 - Do luong va bao ve
-U43,AND 8 ngo vao,"Cong AND 8 ngo vao (hoac 2x AND4), 3.3 V",,3 - Do luong va bao ve
-U44,Chot SR (uu tien Set),"Chot SR / D flip-flop co set-reset khong dong bo, 3.3 V",,3 - Do luong va bao ve
-U45,Dem Schmitt,Cong dem Schmitt-trigger 3.3 V,,3 - Do luong va bao ve
-U46,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve
+U43,2x AND 4 ngo vao,"IC 2 cong AND 4 ngo vao, 3.3 V (gom 8 tin hieu loi)",,3 - Do luong va bao ve
+U44,2x AND 2 ngo vao,"IC 2 cong AND 2 ngo vao, 3.3 V (ALL_OK va khoa PWM_EN_OUTER)",,3 - Do luong va bao ve
+U45,Chot SR (uu tien Set),"Chot SR / D flip-flop co set-reset khong dong bo, 3.3 V",,3 - Do luong va bao ve
+U46,Dem Schmitt,Cong dem Schmitt-trigger 3.3 V,,3 - Do luong va bao ve
 U47,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve
 U48,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve
-U49,STM32G474VET6 (chan: 1-schematic/so-do-chan-mcu.csv),"MCU STM32G474 LQFP100 (HRTIM 12 ngo ra, 5 ADC)",,4 - Dieu khien
-U50,Transceiver CAN-FD cach ly,Transceiver CAN-FD cach ly tang cuong 5 kVrms,,4 - Dieu khien
-U51,Opto transistor,Optocoupler transistor CTR >= 100%,,4 - Dieu khien
+U49,4x AND 2 ngo vao,"IC 4 cong AND 2 ngo vao, 3.3 V, tre < 10 ns",,3 - Do luong va bao ve
+U50,STM32G474VET6 (chan: 1-schematic/so-do-chan-mcu.csv),"MCU STM32G474 LQFP100 (HRTIM 12 ngo ra, 5 ADC)",,4 - Dieu khien
+U51,Transceiver CAN-FD cach ly,Transceiver CAN-FD cach ly tang cuong 5 kVrms,,4 - Dieu khien
+U52,Dem 8 kenh 5V vao TTL,"IC dem 8 kenh 5 V ngo vao muc TTL (nhan 3,3 V), TSSOP-20",,4 - Dieu khien
+U53,Opto transistor,Optocoupler transistor CTR >= 100%,,4 - Dieu khien
 X28,Tin hieu do ap tu bo S,Giac 2x8 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
-X29,Ra bo driver G-A,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
-X30,Ra bo driver G-B,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
-X31,Ra bo driver G-C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
+X29,Ra bo driver G-A,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
+X30,Ra bo driver G-B,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
+X31,Ra bo driver G-C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
 X32,Cam bien Hall A,Giac 3 chan co khoa,,5 - Giac noi giua cac bo
 X33,Cam bien Hall B,Giac 3 chan co khoa,,5 - Giac noi giua cac bo
 X34,Cam bien Hall C,Giac 3 chan co khoa,,5 - Giac noi giua cac bo

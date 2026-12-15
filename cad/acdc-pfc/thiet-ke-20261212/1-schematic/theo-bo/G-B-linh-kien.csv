@@ -47,4 +47,4 @@ U10,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 k
 U11,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
 U12,"UCC21750 (DESAT, clamp, tat mem)","IC gate driver cach ly tang cuong >= 8 kVpk, CMTI >= 100 V/ns, DESAT, Miller clamp, tat mem, UVLO, ra >= 4 A",,2 - Gate driver
 X24,Cam len bo P1 (chan phu mo-dun),"O cam bo-bo 9 cuc, 2 chan moi cuc, cao 11 mm (bo driver up ngang tren mo-dun)",,5 - Giac noi giua cac bo
-X25,Tin hieu + nguon tu bo C,Giac 2x6 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo
+X25,Tin hieu + nguon tu bo C,Giac 2x7 chan 2.54 mm co khoa,,5 - Giac noi giua cac bo

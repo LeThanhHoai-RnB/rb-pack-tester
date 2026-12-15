@@ -1,0 +1,20 @@
+arm-none-eabi-gcc.exe (Arm GNU Toolchain 14.2.Rel1 (Build arm-14.52)) 14.2.1 20241119
+15 / 15 file bien dich duoc, 0 canh bao
+   text	   data	    bss	    dec	    hex	filename
+   1976	      0	      0	   1976	    7b8	build\arm\dcd_app.o
+   4968	      0	      0	   4968	   1368	build\arm\dcd_can.o
+   3100	      0	      0	   3100	    c1c	build\arm\dcd_ctrl.o
+    744	      0	      0	    744	    2e8	build\arm\dcd_meas.o
+   1132	      0	      0	   1132	    46c	build\arm\dcd_params.o
+   5920	      0	      0	   5920	   1720	build\arm\dcd_prot.o
+    388	      0	      0	    388	    184	build\arm\dcd_pwm.o
+   4272	      0	      0	   4272	   10b0	build\arm\dcd_seq.o
+    456	      0	      8	    464	    1d0	build\arm\hal_adc.o
+    180	      0	      0	    180	     b4	build\arm\hal_clock.o
+    292	      0	      0	    292	    124	build\arm\hal_comp.o
+    336	      0	      0	    336	    150	build\arm\hal_fdcan.o
+    444	      0	      4	    448	    1c0	build\arm\hal_hrtim.o
+   1228	      0	     16	   1244	    4dc	build\arm\hal_io.o
+    320	      8	   2504	   2832	    b10	build\arm\main.o
+  25756	      8	   2532	  28296	   6e88	(TOTALS)
+

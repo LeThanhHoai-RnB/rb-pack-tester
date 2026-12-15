@@ -1,0 +1,14 @@
+stdout ila_avg             =  1.25933e+02 from=  2.97500e-02 to=  3.00000e-02
+stdout ila_pp              =  2.95118e+01 from=  2.97500e-02 to=  3.00000e-02
+stdout icu_rms             =  6.33510e+01 from=  2.97500e-02 to=  3.00000e-02
+stdout vu_pp               =  6.53241e+00 from=  2.97500e-02 to=  3.00000e-02
+stdout vo_pp               =  2.57439e-01 from=  2.97500e-02 to=  3.00000e-02
+stdout ip_avg              =  1.25933e+02 from=  2.97500e-02 to=  3.00000e-02
+stdout ip_rms              =  1.25933e+02 from=  2.97500e-02 to=  3.00000e-02
+stdout ic_rms              =  5.67747e+01 from=  2.97500e-02 to=  3.00000e-02
+stdout ic_avg              =  5.67426e+01 from=  2.97500e-02 to=  3.00000e-02
+stdout sqrt(ip_rms*ip_rms-ip_avg*ip_avg) = 0.000000e+00
+stdout sqrt(ic_rms*ic_rms-ic_avg*ic_avg) = 1.909199e+00
+
+== 5. Kiem cheo voi ngspice (vong ho, d = 0,45, Rl = 0,2 Ohm de dap dao dong vi sai, bus cung 880 V, pack 333 V) ==
+  Python : iL tb 129.7 A, gon 29.7 A, I tu vao 65.3 A rms, gon Cu 6.74 V, gon Vpack 0.22 V, gon Ipack 0.070 A rms, gon I cap bus 1.90 A rms
