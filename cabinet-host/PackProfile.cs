@@ -42,8 +42,8 @@ public sealed class PackLimits
     public NumRange? OcvAfter { get; set; }
     public NumRange? Soc { get; set; }            // %
     public NumRange? CellV { get; set; }
-    public NumRange? CellVBefore { get; set; }    // điện áp cell trước sạc (SPEC: 3,182–3,4 V)
-    public NumRange? CellVAfter { get; set; }     // điện áp cell sau sạc (SPEC: 3,2–3,5 V)
+    public NumRange? CellVBefore { get; set; }    // điện áp cell trước sạc — giới hạn khai trong hồ sơ model (ngoài Git)
+    public NumRange? CellVAfter { get; set; }     // điện áp cell sau sạc
     public NumRange? TempC { get; set; }
     public NumRange? PackV { get; set; }
     public double? ChargeCurrentA { get; set; }
