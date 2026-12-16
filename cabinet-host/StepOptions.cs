@@ -123,7 +123,7 @@ public sealed class RigStepGuard
     }
 }
 
-/// <summary>Bước nghỉ "tới khi điện áp ổn định": cửa sổ trượt WindowMs trên điện áp pack; ổn định khi đã nghỉ đủ một cửa sổ và độ trôi trong cửa sổ nhỏ hơn ngưỡng (mV/phút).</summary>
+/// <summary>Bước nghỉ "tới khi điện áp ổn định": cửa sổ trượt WindowMs trên điện áp pack; ổn định khi đã nghỉ đủ một cửa sổ và độ trôi (trung bình nửa sau − nửa đầu cửa sổ) nhỏ hơn ngưỡng (mV/phút).</summary>
 public sealed class RestSettle
 {
     public const long WindowMs = 60000;
@@ -136,7 +136,11 @@ public sealed class RestSettle
         _q.Enqueue((now, v));
         while (_q.Count > 1 && now - _q.Peek().t > WindowMs) _q.Dequeue();
         if (now - _t0 < WindowMs) return false;
-        double lo = double.MaxValue, hi = double.MinValue; foreach (var (_, x) in _q) { if (x < lo) lo = x; if (x > hi) hi = x; }
-        return (hi - lo) * 1000 / (WindowMs / 60000.0) < mvPerMin;
+        // Độ trôi = chênh trung bình nửa sau so với nửa đầu cửa sổ, quy ra mV/phút. Không dùng (lớn nhất − nhỏ nhất): BMS báo áp pack theo nấc 0,1 V
+        // nên số đo nhảy qua lại một nấc (100 mV) dù pack đã đứng yên — lượt chạy thật A9-1 ngày 16/12/2026 vì thế không bao giờ đạt ngưỡng 20 mV/phút.
+        long mid = now - WindowMs / 2; double s1 = 0, s2 = 0; int n1 = 0, n2 = 0;
+        foreach (var (t, x) in _q) { if (t < mid) { s1 += x; n1++; } else { s2 += x; n2++; } }
+        if (n1 < 3 || n2 < 3) return false;
+        return Math.Abs(s2 / n2 - s1 / n1) * 1000 / (WindowMs / 2 / 60000.0) < mvPerMin;
     }
 }

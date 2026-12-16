@@ -1023,6 +1023,10 @@ static int SelfTest(bool verbose = false)
                 CHK(!so_st1 && so_rs.Feed(60000, 370.001, 5), "nghỉ tới khi ổn định: chưa đủ một cửa sổ 60 s thì chưa kết thúc; đủ và áp gần như đứng yên -> kết thúc");
                 var so_rs2 = new RestSettle(); bool so_st2 = false; for (long tq = 0; tq <= 120000; tq += 1000) so_st2 |= so_rs2.Feed(tq, 370 + tq * 0.0000005, 5);
                 CHK(!so_st2, "nghỉ tới khi ổn định: áp còn hồi 30 mV/phút so với ngưỡng 5 -> chưa kết thúc");
+    var so_rs3 = new RestSettle(); bool so_st3 = false; for (long tq = 0; tq <= 60000; tq += 500) so_st3 |= so_rs3.Feed(tq, (tq / 500) % 3 == 0 ? 369.5 : 369.6, 20);
+    CHK(so_st3, "nghỉ tới khi ổn định: số đo nhảy qua lại một nấc 0,1 V của BMS (pack đứng yên) vẫn được coi là ổn định");
+    var so_rs4 = new RestSettle(); bool so_st4 = false; for (long tq = 0; tq <= 90000; tq += 500) so_st4 |= so_rs4.Feed(tq, Math.Round(374 - tq * 0.00002, 1), 20);
+    CHK(!so_st4, "nghỉ tới khi ổn định: áp còn tụt 1,2 V/phút (đọc theo nấc 0,1 V) -> chưa kết thúc");
                 List<TestStep> so_RF() => new() { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 20, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 600, Action = CutoffAction.Next } } },
                     new TestStep { Name = "NGHI", Mode = StepMode.Rest, SettleMvPerMin = 5, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 1800, Action = CutoffAction.Next } } },
                     new TestStep { Name = "NGHI2", Mode = StepMode.Rest, SettleMvPerMin = 5, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 1800, Action = CutoffAction.Stop } } } };
@@ -1034,7 +1038,8 @@ static int SelfTest(bool verbose = false)
                 CHK(so_a2 == RigFlowSupervisor.Act.Finish, "nghỉ tới khi ổn định: bước nghỉ cuối -> hết quy trình");
                 var so_sp3 = new RigFlowSupervisor(so_RF()); var so_a3 = RigFlowSupervisor.Act.None;
                 for (long tq = 0; tq <= 120000 && so_a3 == RigFlowSupervisor.Act.None; tq += 1000) so_a3 = so_sp3.Tick(1, 30, 20, tq, 370.0).act;
-                CHK(so_a3 == RigFlowSupervisor.Act.None, "nghỉ tới khi ổn định: không áp dụng cho bước sạc dù áp đứng yên");
+                CHK(RigFlowSupervisor.Needed(new() { new TestStep { Name = "NGHI", Mode = StepMode.Rest, SettleMvPerMin = 5, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 600, Action = CutoffAction.Stop } } } }), "nghỉ tới khi ổn định: quy trình chỉ có bước nghỉ ổn định áp vẫn bật bộ giám sát bước phía PC");
+    CHK(so_a3 == RigFlowSupervisor.Act.None, "nghỉ tới khi ổn định: không áp dụng cho bước sạc dù áp đứng yên");
                 var so_bad1 = new TestFlow { Steps = { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, SettleMvPerMin = 5 } } };
                 var so_bad2 = new TestFlow { Steps = { new TestStep { Name = "NGHI", Mode = StepMode.Rest, Measure = new() { "curDiff" } } } };
                 var so_bad3 = new TestFlow { Steps = { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, StopOn = new() { "khongco" } } } };

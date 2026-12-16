@@ -287,6 +287,18 @@ const rigTele=(r,en,f)=>{const c=(r.Cells||[]).filter(v=>v!=null),tp=(r.Temps||[
   +(!r.Done&&can('Operator')?`<button class=danger onclick="rigStop(${r.Ch})">${en?'Stop this run':'Dừng lần chạy'} (A9-${r.Ch})</button>`:'')
   +(r.HisId?`<a class=lnk onclick="page='his';hisSel='${esc(r.HisId)}';history.replaceState(null,'','#his:${esc(r.HisId)}');nav();render()">${en?'Charts, cells, resistance →':'Đồ thị, cell, nội trở →'}</a>`:'')};
 async function rigStop(ch){const en=lang==='en';if(!await ask((en?'Stop the running pack test on A9-':'Dừng lần chạy có pack trên A9-')+ch+(en?' in sequence (Stop to cabinet, then HV off)?':' theo trình tự (Stop tới tủ, rồi cắt HV)?')))return;try{await post('/api/rig/stop?ch='+ch,{})}catch(e){note(t('err')+': '+e.message)}}
+const RIGST=[['RelaysOpen,DbcMapped','Mở rơ-le','Open relays'],['BmsPowered','Cấp nguồn BMS','BMS power'],['Kl15On','Bật KL15','KL15 on'],['BmsWaking,BmsOnline','BMS thức','BMS awake'],['Insulation','Đo cách điện','Insulation'],['ResistorDischarge,PrechargeC1','Xả tụ / nạp trước','Pre-charge'],['HvRequested,HvOn','Đóng HV','HV on'],['OcvChecked,Started','Kiểm OCV · nạp quy trình','OCV · load flow'],['Running','Chạy quy trình','Run flow'],['StopHvOff','Tắt HV','HV off'],['StopKl15Off,Stopped','Tắt KL15 · cắt nguồn','KL15 off · power off']];
+const RIGHINT={BmsWaking:['BMS không phát khung CAN nào — kiểm giắc LV, nguồn 12 V, dây CAN','BMS sent no CAN frame — check LV connector, 12 V supply, CAN wiring'],HvOn:['BMS không đóng HV — xem cờ lỗi BMS trong nhật ký','BMS did not close HV — see BMS error flags in the log'],Insulation:['BMS chưa báo cách điện đạt','BMS did not report insulation OK'],OcvChecked:['Điện áp pack ngoài cửa sổ cho phép hoặc tủ không trả lời','Pack voltage outside the allowed window or no cabinet reply']};
+const rigSteps=(r,en)=>{const gi=ph=>RIGST.findIndex(g=>g[0].split(',').includes(ph)),tm={};let cur=-1,lastPh='';
+ for(const l of (r.Log||[])){const m=/^t=([\d.]+)s \[(\w+)\]/.exec(l);if(!m)continue;const i=gi(m[2]);if(i<0)continue;if(tm[i]==null)tm[i]=m[1];if(i>=cur){cur=i;lastPh=m[2]}}
+ const i0=gi(r.Phase);if(i0>cur){cur=i0;lastPh=r.Phase}
+ const bad=r.Phase==='Aborted'||r.Phase==='Error',fin=r.Phase==='Stopped';if(cur<0&&!bad)return '';
+ const to=/timeout phase (\w+) \(>(\d+)ms\)/.exec(String(r.Result||r.Note||''));if(bad&&to&&gi(to[1])>=0){cur=gi(to[1]);lastPh=to[1]}
+ const chip=(g,i)=>{const st=i<cur||(fin&&i<=cur)?'ok':i===cur?(bad?'bad':'now'):'no',c={ok:['#12301f','#2f8f5b','#9fe0bd','✓'],now:['#3a2f0c','#d9a520','#ffe9a8','●'],bad:['#3a1414','#d05050','#ffc2c2','✕'],no:['transparent','#3a4250','#7d8794','○']}[st];
+  const sub=i===8&&r.CabStep&&st!=='no'?' · '+(en?'step ':'bước ')+esc(r.CabStep):'';
+  return `<div style="border:1px solid ${c[1]};background:${c[0]};color:${c[2]};border-radius:6px;padding:4px 8px;min-width:92px;font-size:12px;line-height:1.35${st==='now'?';box-shadow:0 0 0 1px '+c[1]:''}"><b>${c[3]} ${i+1}. ${en?g[2]:g[1]}</b><br><span style="opacity:.8">${st==='no'?(en?'pending':'chưa tới'):st==='now'?(en?'in progress':'đang làm')+sub:st==='bad'?(en?'STOPPED HERE':'DỪNG Ở ĐÂY'):(tm[i]!=null?'t='+tm[i]+'s':(en?'done':'xong'))+sub}</span></div>`};
+ let why='';if(bad){const g=RIGST[cur],h=RIGHINT[lastPh];why=`<div style="margin-top:6px;color:#ffc2c2"><b>${en?'Stopped at step':'Dừng ở bước'} ${cur+1} «${g?(en?g[2]:g[1]):'?'}»</b>${to?' — '+(en?'no result after ':'quá ')+(to[2]/1000)+(en?' s':' giây không có kết quả'):''}${h?'. '+(en?h[1]:h[0]):''}</div>`}
+ return `<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">${RIGST.map(chip).join('')}</div>${why}`};
 const rigPanel=r=>{if(!r)return '';const f=(x,u,d)=>x==null?'—':(+x).toFixed(d==null?1:d)+u;const en=lang==='en';
  return `<div class=banner style="background:${r.Done?'#1a2230':'#2a2410'};border-color:${r.Done?'#35507a':'#8a6d1f'};color:#e8e2c8">
  <b>${en?'Pack run':'Lần chạy có pack'} · A9-${r.Ch} · ${esc(r.Stage)} · ${esc(r.Model||'')}</b> — ${r.Done?(en?'FINISHED':'ĐÃ XONG'):(en?'RUNNING':'ĐANG CHẠY')} · ${esc(r.At)} · t=${r.Elapsed}s
@@ -294,7 +306,7 @@ const rigPanel=r=>{if(!r)return '';const f=(x,u,d)=>x==null?'—':(+x).toFixed(d
  <div style="margin-top:6px;display:flex;gap:18px;flex-wrap:wrap;font-family:monospace">
  <span>BMS: ${f(r.BmsV,' V')} · ${f(r.BmsI,' A')} · SOC ${f(r.Soc,' %')} · ${f(r.TempMax,' °C',0)}</span>
  <span>HV ${r.Hv===2?'ON':'OFF'} · HVIL ${r.HvilOk?(en?'closed':'kín'):(en?'open':'hở')} · ${en?'insulation':'cách điện'} ${f(r.InsKohm,' kΩ',0)} · ${en?'allowed':'cho phép sạc'} ${f(r.AllowChg,' A')}</span>
- <span>${en?'Cabinet':'Tủ'}: ${esc(r.CabStatus||'—')} · ${f(r.CabV,' V')} · ${f(r.CabI,' A')} · ${en?'step':'bước'} ${esc(r.CabStep||'—')}</span>${rigTele(r,en,f)}</div>
+ <span>${en?'Cabinet':'Tủ'}: ${esc(r.CabStatus||'—')} · ${f(r.CabV,' V')} · ${f(r.CabI,' A')} · ${en?'step':'bước'} ${esc(r.CabStep||'—')}</span>${rigTele(r,en,f)}</div>${rigSteps(r,en)}
  <pre style="margin:6px 0 0;max-height:190px;overflow:auto;font-size:12px;white-space:pre-wrap">${esc((r.Log||[]).join('\n'))}</pre></div>`};
 const liveBody=c=>`<h3>${chn(c.Ch)} ${lsTag(c.Status)}</h3><div class=big>${c.V.toFixed(1)} V · ${c.I.toFixed(1)} A</div>
  <div class=kv style="margin:6px 0"><span>T</span><span>${c.T?c.T.toFixed(1)+' °C':'—'}</span><span>${t('step')}</span><span>${stp(c.Step)}</span><span>${t('alarm')}</span><span class="${c.Alarm==='—'?'':'bad'}">${esc(c.Alarm)}</span><span>${t('limit')}</span><span>${esc(c.Limit||'—')}</span></div>${spark(c.VHist,'#3fbf7f')}`;

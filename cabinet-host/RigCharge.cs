@@ -110,7 +110,7 @@ public sealed class RigFlowSupervisor
     public RigFlowSupervisor(List<TestStep> steps) { _steps = steps; }
     private static bool PcSoc(Cutoff c) => c.Type == CutoffType.Soc && c.SignalKey == 0;
     /// <summary>Quy trình có điều kiện cắt SOC mà PC phải tự xét.</summary>
-    public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc));
+    public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc) || (s.Mode == StepMode.Rest && s.SettleMvPerMin > 0));
     public double MaxAmps => _steps.Count == 0 ? 0 : _steps.Max(s => Math.Abs(s.Current));
     public int Pending => _pendTo;
     /// <summary>Số bước tủ báo chỉ dùng được khi kênh ĐANG chạy bước (Charge/Discharge/Shelve). Ngay sau Start, realtime còn mang trạng thái của lần chạy TRƯỚC
