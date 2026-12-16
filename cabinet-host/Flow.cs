@@ -72,12 +72,20 @@ public sealed class TestStep
     // LOOP: lặp từ LoopStart (1-based) về bước này, Count lần.
     public int LoopStart { get; set; }
     public int LoopCount { get; set; }
+    // Lựa chọn theo bước (VinFast 16/12/2026) — danh mục khoá ở StepOpt. Không khai = hành vi cũ.
+    public List<string>? Measure { get; set; }      // nhóm số liệu được TÍCH đưa vào báo cáo của bước (null = tất cả)
+    public List<string>? StopOn { get; set; }       // mục vượt giới hạn hồ sơ thì TỰ DỪNG (null/rỗng = chỉ ghi Không đạt)
+    public bool LimitByBms { get; set; }            // hạ dòng bước xuống mức BMS cho phép lúc bắt đầu (chỉ hạ)
+    public int LogMs { get; set; }                  // chu kỳ ghi số liệu của PC trong bước, ms (0 = mặc định 2000)
+    public double SettleMvPerMin { get; set; }      // bước nghỉ: kết thúc sớm khi điện áp pack trôi dưới ngưỡng này (0 = tắt)
 }
 
 public sealed class TestFlow
 {
     public string Name { get; set; } = "";
     public List<TestStep> Steps { get; set; } = new();
+    /// <summary>Ô tích theo giai đoạn ngoài các bước: "before"/"after" -> nhóm số liệu; "hvOn"/"powerOff" -> có mặt (danh sách bất kỳ) = đưa vào báo cáo, danh sách rỗng = bỏ. Thiếu khoá = tất cả.</summary>
+    public Dictionary<string, List<string>>? Phases { get; set; }
 
     private static readonly JsonSerializerOptions Opt = new()
     { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true };

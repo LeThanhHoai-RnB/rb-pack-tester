@@ -52,11 +52,16 @@ public sealed class FlowEditor
             {
                 var name = Q(query, "name"); if (name == null) return (400, "application/json", "{\"error\":\"name?\"}");
                 var flow = TestFlow.Parse(reqBody);                 // validate parse được
+                if (StepOpt.Problem(flow) is { Length: > 0 } bad) return (400, "application/json", JsonSerializer.Serialize(new { error = bad }));
                 File.WriteAllText(Path.Combine(_dir, Safe(name) + ".json"), JsonSerializer.Serialize(flow, J));
                 return Json(new { ok = true, name, steps = flow.Steps.Count });
             }
             if (method == "POST" && path == "/api/validate")
-                return Json(DryRun(TestFlow.Parse(reqBody)));
+            {
+                var vf = TestFlow.Parse(reqBody);
+                if (StepOpt.Problem(vf) is { Length: > 0 } bad) return (400, "application/json", JsonSerializer.Serialize(new { error = bad }));
+                return Json(DryRun(vf));
+            }
             return (404, "application/json", "{\"error\":\"no route\"}");
         }
         catch (Exception e) { return (400, "application/json", JsonSerializer.Serialize(new { error = e.Message })); }

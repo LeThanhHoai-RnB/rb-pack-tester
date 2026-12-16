@@ -106,6 +106,22 @@ CellVMax >= 3.6 Stop    cell cao nhất từ 3,6 V thì dừng
 
 Dưới bảng bước có dòng **Mẫu điều kiện cắt**: bấm vào ô điều kiện của một bước, rồi bấm một mẫu để thêm, sau đó sửa con số. Các số trong mẫu chỉ là ví dụ, không phải giới hạn của pack.
 
+### Lựa chọn cho từng bước và từng giai đoạn (ô tích)
+
+Dưới mỗi bước có một hàng lựa chọn; phía trên bảng bước có hàng **Giai đoạn ngoài các bước**. Quy trình cũ không khai gì thì chạy như trước: đo tất cả, không tự dừng.
+
+| Lựa chọn | Áp dụng cho | Tác dụng |
+|---|---|---|
+| **Đo** (ô tích theo nhóm số liệu) | mọi bước | Nhóm nào tích thì có trong báo cáo và file log của bước đó. Bỏ tích không làm phần mềm ngừng ghi dữ liệu gốc. |
+| **Tự dừng khi vượt giới hạn** (ô tích theo mục) | mọi bước | Mục đã tích mà vượt giới hạn của hồ sơ model liên tục 2 giây thì phần mềm dừng lần chạy theo đúng trình tự dừng. Mục không tích chỉ ghi "Không đạt" trong báo cáo. Mục chưa có giới hạn trong hồ sơ thì không xét. |
+| **Giới hạn dòng theo mức BMS cho phép** | bước CC, CC-CV | Ngay trước khi nạp bước cho tủ, nếu dòng đặt cao hơn mức BMS cho phép thì hạ xuống mức đó (làm tròn xuống). Chỉ hạ, không tăng; chỉ làm một lần lúc bắt đầu, không bám theo trong lúc chạy. |
+| **Chu kỳ ghi (ms)** | mọi bước | Khoảng thời gian giữa hai lần ghi số liệu của bước (500–60000; 0 = mặc định 2000). |
+| **Kết thúc sớm khi áp pack trôi dưới … mV/phút** | bước nghỉ | Sau ít nhất 60 giây nghỉ, nếu điện áp pack thay đổi ít hơn ngưỡng trong 60 giây gần nhất thì kết thúc bước nghỉ (sang bước kế hoặc hết quy trình). Điều kiện thời gian của bước vẫn là giới hạn trên. |
+| **Đọc trước / Đọc sau** (ô tích theo nhóm) | giai đoạn | Chọn nhóm số liệu BMS đưa vào báo cáo trước và sau khi chạy. |
+| **Đóng HV / Tắt nguồn** | giai đoạn | Tích thì báo cáo có bảng thời điểm và trạng thái của giai đoạn đó. |
+
+Các mục tự dừng: áp cell (`cellVRun`), chênh áp cell (`cellVdiff`), nhiệt độ (`tempC`), chênh nhiệt (`tempDiff`), mức lỗi BMS (`errorLevel`), cách điện, lệch dòng tủ–BMS (`curDiff`). Giới hạn khai trong mục `limits` của hồ sơ model (file ngoài kho mã).
+
 ## 7. Model pack và Spec kiểm (trang Model pack)
 
 - **Model** gắn một hay nhiều mã PN với một quy trình. Khi scan pack, phần mềm dò PN để chọn model.
@@ -145,6 +161,10 @@ Thư mục mặc định: `D:\rb-console-data\bao-cao-tu-dong`. Đổi ở **Cà
 **Bằng tay:** trang **Lịch sử** → chọn lần chạy → *Báo cáo*.
 
 Báo cáo gồm: thông tin lần chạy và kết quả; quy trình áp dụng; diễn biến thực tế; **kiểm tra trước khi chạy**; **kiểm tra trong khi chạy** (giá trị nhỏ nhất – lớn nhất khi tủ ra dòng); **kiểm tra sau khi chạy**; đồ thị; nội trở DCIR; cảnh báo và sự kiện. Mỗi dòng kiểm ghi số đo thật, tiêu chí của spec và đánh giá Đạt/Không đạt. Thông số chưa khai spec hiện "chưa có trong hồ sơ" và không được đánh giá.
+
+Mục **Số liệu theo từng chu trình** của báo cáo có một bảng cho mỗi giai đoạn và mỗi bước (Đọc trước, Đóng HV, từng bước sạc / xả / nghỉ, Đọc sau, Tắt nguồn), chỉ gồm các nhóm đã tích trong quy trình. Số liệu mới gồm: lệch dòng tủ–BMS, độ tăng nhiệt, độ hồi áp lúc nghỉ, thời gian đóng HV, thời gian giữ nguồn BMS sau khi tắt KL15. Tín hiệu mà BMS không phát thì ghi "không có tín hiệu".
+
+Kèm theo còn có file `<tên báo cáo>_VF.csv` theo mẫu bảng của VinFast: `TestCaseNo, TestCaseName, TestCaseResult, TestItemNo, TestItemName, MeasuredValue, MinRange, MaxRange, UnitType, Result`.
 
 File CSV có cùng các dòng kiểm đó theo ba giai đoạn, kèm mã pack, model, kênh, giờ bắt đầu/kết thúc và kết quả.
 

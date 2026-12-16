@@ -148,6 +148,7 @@ def main():
     for r in tele:
         d = {k: num(v) for k, v in r.items()}
         d["phase"], d["cabStatus"], d["dcAlarm"] = r["phase"], r.get("cabStatus", ""), r.get("dcAlarm", "")
+        d["step_raw"] = r.get("step", "")
         if d["t"] is not None:
             rows.append(d)
     if not rows:
@@ -319,6 +320,250 @@ def main():
             out.append((name, span(a_, b_, d, unit) if a_ is not None else "—", crit(lo, hi, unit, d), jj(a_, b_, lo, hi)))
         return out
 
+    # ================= Số liệu theo từng chu trình (VinFast 16/12/2026) =================
+    # Ô tích nằm trong file quy trình: Steps[i].Measure (nhóm số liệu), Steps[i].StopOn (mục tự dừng), Phases (đọc trước / đóng HV / đọc sau / tắt nguồn).
+    # Không khai = tất cả. Giới hạn chỉ lấy từ hồ sơ model; mục chưa có giới hạn thì ghi số, không đánh giá.
+    e = html.escape
+    READ_G = ["state", "insulation", "voltage", "soc", "cellV", "temp", "error", "balance", "hvil", "ambient"]
+    phases_cfg = flow.get("Phases") or {}
+    def ph_groups(k):
+        v = phases_cfg.get(k)
+        return READ_G if v is None else [g for g in READ_G if g in v]
+    def ph_on(k):
+        v = phases_cfg.get(k)
+        return v is None or len(v) > 0
+    NOSIG = "không có tín hiệu"
+
+    def read_rows(r, which):
+        """(nhóm, hạng mục, số đo, tiêu chí, đánh giá) cho Đọc trước / Đọc sau, đã lọc theo ô tích."""
+        base = check_rows(r, "soc", "ocvBefore", True, "cellVBefore") if which == "before" else check_rows(r, "socAfter", "ocvAfter", True, "cellVAfter")
+        tags = ["insulation", "soc", "voltage", "cellV", "cellV", "cellV", "temp", "temp", "temp", "hvil", "hvil", "error", "hvil"]
+        out = [(g,) + tuple(row) for g, row in zip(tags, base)]
+        t = r["t"]
+        def sig(group, name, sfx, d=0, unit="", key=None):
+            v = bms_at(t, *sfx)
+            lo, hi = rng(key) if key else (None, None)
+            out.append((group, name, fmt(v, d, unit) if v is not None else NOSIG, crit(lo, hi, unit, d), judge(v, lo, hi) if v is not None else ""))
+        sig("state", "Trạng thái hệ thống (Sys_STS)", ("BMS_Sys_STS",))
+        sig("state", "Trạng thái HVIL (HVIL_STS)", ("BMS_HVIL_STS",))
+        sig("state", "Trạng thái HV (HV_Sts)", ("BMS_HV_Sts",))
+        sig("state", "Trạng thái IGN", ("BMS_IGN_Sts",))
+        sig("state", "Trạng thái va chạm (HWCrash)", ("BMS_HWCrash_Sts",))
+        sig("voltage", "Điện áp link HV", ("HVLinkVol_MEAS",), 1, "V")
+        sig("voltage", "Điện áp bus HV", ("HVBusVol_MEAS",), 1, "V")
+        sig("voltage", "Điện áp sau cầu chì", ("HVFuseVol_MEAS",), 1, "V")
+        sig("soc", "SOH", ("BMS_SOH",), 1, "%")
+        sig("soc", "SOE", ("BMS_SOE",), 1, "")
+        sig("soc", "SOC hiển thị", ("Display_SOC",), 1, "%")
+        v1, v2 = r.get("cellNoMax"), r.get("cellNoMin")
+        out.append(("cellV", "Số thứ tự cell cao nhất / thấp nhất", f"{fmt(v1, 0)} / {fmt(v2, 0)}" if v1 is not None else NOSIG, "—", ""))
+        sig("temp", "Đầu dò nhiệt cao nhất (số)", ("ProbeNumMaxCellTemp",))
+        sig("temp", "Đầu dò nhiệt thấp nhất (số)", ("ProbeNumMinCellTemp",))
+        out.append(("temp", "Nhiệt độ pack", fmt(r.get("Tpack"), 0, "°C") if r.get("Tpack") is not None else NOSIG, "—", ""))
+        out.append(("temp", "Nước làm mát vào / ra", f"{fmt(r.get('coolIn'), 0)} / {fmt(r.get('coolOut'), 0, '°C')}" if r.get("coolIn") is not None else NOSIG, "—", ""))
+        sig("temp", "Nhiệt độ BDU 1", ("BDUTemp1", "BDU_Temp1"), 0, "°C")
+        sig("temp", "Nhiệt độ BDU 2", ("BDUTemp2", "BDU_Temp2"), 0, "°C")
+        sig("error", "Rơ-le dương chính", ("MainPosRelay_STS",), 0, "", "relaySts")
+        sig("error", "Rơ-le âm tổng", ("TotalNegRelay_STS",), 0, "", "relaySts")
+        sig("error", "Rơ-le nạp trước", ("PreChgRelay_STS", "PrechargeRelay_STS"))
+        sig("balance", "Trạng thái cân bằng cell", ("BMS_Balance_STS",))
+        sig("balance", "Lỗi cân bằng", ("BatBalance_ERR",))
+        sig("ambient", "Nhiệt độ môi trường", ("AmbientTemp", "Ambient_Temp", "EnvTemp", "Env_Temp"), 0, "°C", "ambientTemp")
+        gs = ph_groups(which)
+        return [x for x in out if x[0] in gs]
+
+    # --- ghép bước của quy trình với số liệu: cột step của tele.csv có dạng "bước/tổng số bước đã nạp"
+    steps_all = [x for x in flow.get("Steps", []) if x.get("Enabled", True) is not False]
+    def _sn(r):
+        m = re.match(r"\s*(\d+)\s*/\s*(\d+)", str(r.get("step_raw", "")))
+        return (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    loaded = max([_sn(r)[1] or 0 for r in rows if r["phase"] == "Running"] or [0])
+    skipped = max(0, len(steps_all) - loaded) if loaded else 0
+    def step_rows_of(k):   # k = số bước tủ báo (1..loaded)
+        return [r for r in rows if r["phase"] == "Running" and _sn(r)[0] == k]
+    def _mm(act, key, f=1.0):
+        vs = [r.get(key) * f for r in act if r.get(key) is not None]
+        return (min(vs), max(vs)) if vs else (None, None)
+    def _span(lo, hi, d, unit):
+        if lo is None:
+            return "—"
+        return fmt(lo, d, unit) if abs(hi - lo) < 10 ** (-d) / 2 else f"{fmt(lo, d)} – {fmt(hi, d, unit)}"
+    def _jj(vlo, vhi, lo, hi):
+        if vlo is None or (lo is None and hi is None):
+            return ""
+        ok = (lo is None or vlo >= lo) and (hi is None or vhi <= hi)
+        return '<b class="ok">Đạt</b>' if ok else '<b class="ng">Không đạt</b>'
+    def _steady(act):
+        k = len(act) // 10
+        return act[k:len(act) - k] if len(act) >= 10 else act
+    def _ev_in(t0_, t1_, kind):
+        out = []
+        for x in events:
+            tt = num(x.get("t"))
+            if tt is not None and t0_ - 0.5 <= tt <= t1_ + 2.5 and x.get("kind") == kind:
+                out.append(x.get("text", ""))
+        return out
+
+    def cycle_rows(idx, st, act):
+        """(nhóm, hạng mục, số đo, tiêu chí, đánh giá) của một bước, đã lọc theo ô tích Measure."""
+        rest = st.get("Mode") == "Rest"
+        allg = ["ocv", "cellV", "residual"] if rest else ["current", "curDiff", "energy", "cellV", "temp", "allow", "error", "insulation"]
+        gs = st.get("Measure")
+        gs = allg if gs is None else [g for g in allg if g in gs]
+        r0, r1 = act[0], act[-1]
+        ta, tb = r0["t"], r1["t"]
+        out = []
+        A = lambda g, name, val, c="—", j="": out.append((g, name, val, c, j))
+        if rest:
+            dv = (r1["V"] - r0["V"]) * 1000 if r0.get("V") is not None and r1.get("V") is not None else None
+            A("ocv", "Điện áp pack đầu bước nghỉ", fmt(r0.get("V"), 1, "V"))
+            lo, hi = rng("ocvAfter") if idx == len(steps_all) else (None, None)
+            A("ocv", "Điện áp pack cuối bước nghỉ (OCV)", fmt(r1.get("V"), 1, "V"), crit(lo, hi, "V", 1), judge(r1.get("V"), lo, hi))
+            lo, hi = rng("voltRecovery")
+            A("ocv", "Độ hồi áp (cuối − đầu)", fmt(dv, 0, "mV"), crit(lo, hi, "mV", 0), judge(dv, lo, hi))
+            A("ocv", "Thời gian nghỉ thực tế", hms(tb - ta))
+            lo, hi = rng("cellVAfter") if idx == len(steps_all) else rng("cellV")
+            A("cellV", "Điện áp cell cao nhất (cuối nghỉ)", fmt(r1.get("cellVmax"), 3, "V"), crit(lo, hi, "V", 3), judge(r1.get("cellVmax"), lo, hi))
+            A("cellV", "Điện áp cell thấp nhất (cuối nghỉ)", fmt(r1.get("cellVmin"), 3, "V"), crit(lo, hi, "V", 3), judge(r1.get("cellVmin"), lo, hi))
+            d = r1.get("cellVdiff") * 1000 if r1.get("cellVdiff") is not None else None
+            lo, hi = rng("cellVdiff")
+            A("cellV", "Chênh áp cell (cuối nghỉ)", fmt(d, 0, "mV"), crit(lo, hi, "mV", 0), judge(d, lo, hi))
+            ia = [abs(r.get("I") or 0) for r in act[len(act) // 5:]] or [0]
+            lo, hi = rng("restCurrent")
+            A("residual", "Dòng còn lại lúc nghỉ (lớn nhất, bỏ 20 % đầu)", fmt(max(ia), 2, "A"), crit(lo, hi, "A", 2), judge(max(ia), lo, hi))
+            a_, b_ = bms_span(ta, tb, "BMS_Balance_STS")
+            A("residual", "Trạng thái cân bằng cell", _span(a_, b_, 0, "") if a_ is not None else NOSIG)
+            A("residual", "SOC cuối bước", fmt(r1.get("SOC"), 1, "%"))
+            A("residual", "Nhiệt độ cao nhất cuối bước", fmt(trange(r1)[1], 0, "°C"))
+            return [x for x in out if x[0] in gs]
+        sd = _steady(act)
+        cur_set = st.get("Current") or 0
+        chg = cur_set > 0
+        A("current", "Dòng đặt của bước", fmt(abs(cur_set), 1, "A") + (" (sạc)" if chg else " (xả)"))
+        a_, b_ = _mm(sd, "cabI"); a2, b2 = (min(abs(a_), abs(b_)), max(abs(a_), abs(b_))) if a_ is not None else (None, None)
+        A("current", "Dòng tủ đo (đoạn ổn định)", _span(a2, b2, 1, "A"))
+        a_, b_ = _mm(sd, "I"); a3, b3 = (min(abs(a_), abs(b_)), max(abs(a_), abs(b_))) if a_ is not None else (None, None)
+        lo, hi = rng("chargeCurrent" if chg else "dischargeCurrent")
+        A("current", "Dòng BMS đo (đoạn ổn định)", _span(a3, b3, 1, "A"), crit(lo, hi, "A", 1), _jj(a3, b3, lo, hi))
+        dd = [abs(abs(r["cabI"]) - abs(r["I"])) for r in sd if r.get("cabI") is not None and r.get("I") is not None]
+        lo, hi = rng("curDiff")
+        A("curDiff", "Lệch dòng tủ – BMS (lớn nhất, đoạn ổn định)", fmt(max(dd), 2, "A") if dd else "—", crit(lo, hi, "A", 2), judge(max(dd), lo, hi) if dd else "")
+        A("energy", "Điện áp pack đầu → cuối bước", f"{fmt(r0.get('V'), 1)} → {fmt(r1.get('V'), 1, 'V')}")
+        A("energy", "SOC đầu → cuối bước", f"{fmt(r0.get('SOC'), 1)} → {fmt(r1.get('SOC'), 1, '%')}")
+        ah = abs((r1.get("AhChg") or 0) - (r0.get("AhChg") or 0)) + abs((r1.get("AhDis") or 0) - (r0.get("AhDis") or 0))
+        A("energy", "Dung lượng của bước", fmt(ah, 3, "Ah"))
+        A("energy", "Năng lượng của bước", fmt(abs((r1.get("Wh") or 0) - (r0.get("Wh") or 0)), 1, "Wh"))
+        pk = [abs(r["P_kW"]) for r in act if r.get("P_kW") is not None]
+        A("energy", "Công suất lớn nhất", fmt(max(pk), 2, "kW") if pk else "—")
+        A("energy", "Thời gian bước", hms(tb - ta))
+        why = [x for x in _ev_in(ta, tb, "flow") + _ev_in(ta, tb, "stop") if "giới hạn theo BMS" not in x]
+        A("energy", "Lý do kết thúc bước (phần mềm ghi)", e(why[-1]) if why else "tủ tự kết thúc theo điều kiện cắt của bước (phần mềm không ghi sự kiện riêng)")
+        lo, hi = rng("cellVRun")
+        a_, b_ = _mm(act, "cellVmin")[0], _mm(act, "cellVmax")[1]
+        A("cellV", "Điện áp cell (thấp nhất – cao nhất)", _span(a_, b_, 3, "V"), crit(lo, hi, "V", 3), _jj(a_, b_, lo, hi))
+        a_, b_ = _mm(act, "cellVdiff", 1000); lo, hi = rng("cellVdiff")
+        A("cellV", "Chênh áp cell lớn nhất", fmt(b_, 0, "mV"), crit(lo, hi, "mV", 0), judge(b_, lo, hi))
+        ts = [tmap[k] for k in tmap if ta <= k <= tb]
+        tl_, th_ = (min(x[0] for x in ts), max(x[1] for x in ts)) if ts else (_mm(act, "Tmin")[0], _mm(act, "Tmax")[1])
+        lo, hi = rng("tempC")
+        A("temp", "Nhiệt độ đầu dò (thấp nhất – cao nhất)", _span(tl_, th_, 0, "°C"), crit(lo, hi, "°C", 0), _jj(tl_, th_, lo, hi))
+        h0, h1 = trange(r0)[1], trange(r1)[1]
+        rise = (h1 - h0) if h0 is not None and h1 is not None else None
+        lo, hi = rng("tempRise")
+        A("temp", "Độ tăng nhiệt trong bước (cao nhất cuối − đầu)", fmt(rise, 0, "°C"), crit(lo, hi, "°C", 0), judge(rise, lo, hi))
+        dts = [x[1] - x[0] for x in ts] or [((r.get("Tmax") or 0) - (r.get("Tmin") or 0)) for r in act if r.get("Tmax") is not None and r.get("Tmin") is not None]
+        lo, hi = rng("tempDiff")
+        A("temp", "Chênh nhiệt lớn nhất", fmt(max(dts), 0, "°C") if dts else "—", crit(lo, hi, "°C", 0), judge(max(dts), lo, hi) if dts else "")
+        a_, b_ = _mm(act, "allowChg" if chg else "allowDis")
+        A("allow", "Dòng sạc BMS cho phép" if chg else "Dòng xả BMS cho phép", _span(a_, b_, 1, "A"))
+        if a_ is not None and b3 is not None:
+            A("allow", "Dòng BMS đo so với mức cho phép", f"{fmt(b3, 1)} / {fmt(a_, 1, 'A')}", "không vượt mức BMS cho phép", '<b class="ok">Đạt</b>' if b3 <= a_ + 0.5 else '<b class="ng">Không đạt</b>')
+        for name, sfx, key in (("Mức lỗi BMS (ERR_LEV), cao nhất", ("ERR_LEV", "ErrorLevel"), "errorLevel"), ("Trạng thái HV (HV_Sts)", ("BMS_HV_Sts",), "hvSts"),
+                               ("Rơ-le dương chính", ("MainPosRelay_STS",), "relaySts"), ("Rơ-le âm tổng", ("TotalNegRelay_STS",), "relaySts")):
+            a_, b_ = bms_span(ta, tb, *sfx); lo, hi = rng(key)
+            A("error", name, _span(a_, b_, 0, "") if a_ is not None else NOSIG, crit(lo, hi, "", 0), _jj(a_, b_, lo, hi))
+        ins = [r["ins_kOhm"] for r in act if r.get("ins_kOhm") is not None and r["ins_kOhm"] >= 0]
+        lo = lim.get("insulationMinKohm")
+        A("insulation", "Điện trở cách điện thấp nhất (BMS đo)", fmt(min(ins), 0, "kΩ") if ins else "—", crit(lo, None, "kΩ", 0), judge(min(ins), lo, None) if ins else "")
+        return [x for x in out if x[0] in gs]
+
+    def _ph_t(*names):
+        for x in events:
+            if x.get("kind") == "phase" and x.get("text", "").split(":")[0] in names:
+                return num(x.get("t"))
+        return None
+    def hv_rows():
+        t_req, t_on = _ph_t("HvRequested", "HvOn"), _ph_t("OcvChecked")
+        out = [("Yêu cầu đóng HV (phần mềm gửi)", f"t = {fmt(t_req, 1, 's')}" if t_req is not None else "—", "—", "")]
+        out.append(("BMS báo HV ON", f"t = {fmt(t_on, 1, 's')}" if t_on is not None else "chưa thấy", "—", ""))
+        lo, hi = rng("prechargeTime")
+        dt = (t_on - t_req) if t_on is not None and t_req is not None else None
+        out.append(("Thời gian từ yêu cầu tới HV ON (gồm nạp trước)", fmt(dt, 1, "s"), crit(lo, hi, "s", 1), judge(dt, lo, hi)))
+        if t_on is not None:
+            a_, b_ = bms_span(t_req or 0, t_on + 1, "BMS_HV_Sts")
+            out.append(("Trạng thái HV (HV_Sts) trong lúc đóng", f"{fmt(a_, 0)} → {fmt(b_, 0)}" if a_ is not None else NOSIG, "—", ""))
+            vl, vp = bms_at(t_on + 1, "HVLinkVol_MEAS"), before.get("V")
+            lo, hi = rng("linkDiff")
+            dvl = abs(vl - vp) if vl is not None and vp is not None else None
+            out.append(("Điện áp link so với điện áp pack", f"{fmt(vl, 1)} / {fmt(vp, 1, 'V')} (lệch {fmt(dvl, 1, 'V')})" if vl is not None else NOSIG, crit(lo, hi, "V", 1), judge(dvl, lo, hi)))
+            for name, sfx in (("Rơ-le dương chính", ("MainPosRelay_STS",)), ("Rơ-le âm tổng", ("TotalNegRelay_STS",))):
+                v = bms_at(t_on + 1, *sfx); lo, hi = rng("relaySts")
+                out.append((name + " sau khi đóng", fmt(v, 0) if v is not None else NOSIG, crit(lo, hi, "", 0), judge(v, lo, hi) if v is not None else ""))
+        return out
+    def off_rows():
+        t_stop, t_kl, t_end = _ph_t("StopHvOff"), _ph_t("StopKl15Off"), _ph_t("Stopped")
+        out = [("Bắt đầu dừng (chờ HV tắt)", f"t = {fmt(t_stop, 1, 's')}" if t_stop is not None else "—", "—", "")]
+        out.append(("HV tắt, tắt KL15", f"t = {fmt(t_kl, 1, 's')}" if t_kl is not None else "chưa thấy", "—", ""))
+        out.append(("Cắt nguồn BMS", f"t = {fmt(t_end, 1, 's')}" if t_end is not None else "chưa thấy", "—", ""))
+        hold = (t_end - t_kl) if t_end is not None and t_kl is not None else None
+        out.append(("Thời gian giữ nguồn BMS sau khi tắt KL15", fmt(hold, 1, "s"), "≥ 10 s (yêu cầu VinFast: 10–15 s)", judge(hold, 10, None)))
+        if t_kl is not None:
+            v = bms_at((t_end or t_kl) , "BMS_HV_Sts")
+            out.append(("Trạng thái HV (HV_Sts) cuối cùng BMS báo", fmt(v, 0) if v is not None else NOSIG, "—", ""))
+            for name, sfx in (("Rơ-le dương chính", ("MainPosRelay_STS",)), ("Rơ-le âm tổng", ("TotalNegRelay_STS",))):
+                v = bms_at((t_end or t_kl), *sfx)
+                out.append((name + " cuối cùng BMS báo", fmt(v, 0) if v is not None else NOSIG, "—", ""))
+        endtxt = [x.get("text", "") for x in events if x.get("kind") == "end"]
+        if endtxt:
+            out.append(("Ghi nhận khi kết thúc", e(endtxt[-1].split(" · ")[0]), "—", ""))
+        return out
+
+    # danh sách khối theo đúng trình tự: (tên khối, ghi chú, [hàng 4 cột])
+    cyc = []
+    if ph_groups("before"):
+        cyc.append(("Đọc trước", f"số đo tại t = {hms(before['t'])}", [x[1:] for x in read_rows(before, "before")]))
+    if ph_on("hvOn"):
+        cyc.append(("Đóng HV", "", hv_rows()))
+    clamp_ev = [x.get("text", "") for x in events if "giới hạn theo BMS" in x.get("text", "")]
+    for k in range(1, loaded + 1):
+        fi = k - 1 + skipped
+        if fi >= len(steps_all):
+            break
+        st_, act_ = steps_all[fi], step_rows_of(k)
+        cur_ = st_.get("Current") or 0
+        kind_ = "Nghỉ" if st_.get("Mode") == "Rest" else ("Sạc" if cur_ > 0 else "Xả")
+        if len(act_) < 2:
+            cyc.append((f"Bước {fi + 1} – {kind_} '{st_.get('Name', '')}'", "", [("Bước này không có đủ số đo (tủ không chạy tới hoặc chạy dưới một chu kỳ ghi)", "—", "—", "")]))
+            continue
+        opt = []
+        if st_.get("StopOn"):
+            opt.append("mục tích tự dừng: " + ", ".join(st_["StopOn"]))
+        if st_.get("LimitByBms"):
+            opt.append("giới hạn dòng theo BMS" + (" — " + "; ".join(c.split(": ", 1)[-1] for c in clamp_ev if f"'{st_.get('Name', '')}'" in c) if any(f"'{st_.get('Name', '')}'" in c for c in clamp_ev) else " (không phải hạ)"))
+        if st_.get("LogMs"):
+            opt.append(f"chu kỳ ghi {st_['LogMs']} ms")
+        if st_.get("SettleMvPerMin"):
+            opt.append(f"kết thúc sớm khi áp trôi dưới {st_['SettleMvPerMin']} mV/phút")
+        body_ = [x[1:] for x in cycle_rows(fi + 1, st_, act_)]
+        if body_:
+            cyc.append((f"Bước {fi + 1} – {kind_} '{st_.get('Name', '')}'", f"từ {hms(act_[0]['t'])} đến {hms(act_[-1]['t'])}" + ("; " + "; ".join(opt) if opt else ""), body_))
+    if skipped:
+        cyc.insert(1 if ph_groups("before") else 0, ("Bước bỏ qua", "", [(f"{skipped} bước đầu không nạp xuống tủ vì SOC ban đầu đã thoả điều kiện cắt của chúng", "—", "—", "")]))
+    if ph_groups("after"):
+        cyc.append(("Đọc sau", f"số đo tại t = {hms(after['t'])}", [x[1:] for x in read_rows(after, "after")]))
+    if ph_on("powerOff"):
+        cyc.append(("Tắt nguồn", "", off_rows()))
+
     def table(head, body):
         h = "".join(f"<th>{x}</th>" for x in head)
         b = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in row) + "</tr>" for row in body)
@@ -487,15 +732,22 @@ def main():
     H.append(f"<div class='note'>Số đo tại t = {hms(after['t'])}, cuối bước nghỉ.</div>")
     H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", "ocvAfter", False, "cellVAfter")))
 
-    H.append("<h2 class='pb'>6. Đồ thị</h2>")
+    H.append("<h2 class='pb'>6. Số liệu theo từng chu trình</h2>")
+    H.append("<div class='note'>Mỗi khối là một giai đoạn hoặc một bước của quy trình, chỉ gồm các nhóm số liệu đã tích trong quy trình. Hạng mục chưa có giới hạn trong hồ sơ model thì chỉ ghi số đo, không đánh giá. "
+             "Các dòng Đạt / Không đạt ở đây không quyết định kết quả chung của lần chạy.</div>")
+    for name_, note_, body_ in cyc:
+        H.append(f"<h3 style='font-size:11pt;margin:9pt 0 2pt'>{e(name_)}</h3>" + (f"<div class='note'>{e(note_)}</div>" if note_ else ""))
+        H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], body_))
+
+    H.append("<h2 class='pb'>7. Đồ thị</h2>")
     for c in charts:
         H.append(f"<div class='chart'>{c}</div>")
 
-    H.append("<h2 class='pb'>7. Nội trở một chiều (DCIR) tại các lần đổi dòng</h2>")
+    H.append("<h2 class='pb'>8. Nội trở một chiều (DCIR) tại các lần đổi dòng</h2>")
     H.append(table(["Thời điểm", "Bước dòng", "Điện áp pack", "Nội trở pack", "Nội trở cell"], dcir_rows) if dcir_rows else "<div class='note'>Không có bước dòng đủ điều kiện tính.</div>")
     H.append("<div class='note'>Tính từ độ đổi điện áp 10 s sau khi đổi dòng; số liệu tham khảo, chưa có tiêu chí.</div>")
 
-    H.append("<h2>8. Cảnh báo và sự kiện</h2><ul>")
+    H.append("<h2>9. Cảnh báo và sự kiện</h2><ul>")
     H.append(f"<li>Mã cảnh báo DC của tủ trong lúc chạy: {e(', '.join(dc_bits)) if dc_bits else 'không có'}"
              + (" — bit 58 là “DBC offline”: tủ không tự đọc BMS; phần mềm RB đọc BMS trực tiếp qua bộ chuyển CAN nên không dừng vì cảnh báo này." if any("400000000000000" in x for x in dc_bits) else "") + "</li>")
     H.append(f"<li>Trạng thái tủ cuối lần chạy: {e(last.get('cabStatus', ''))}.</li></ul>")
@@ -503,13 +755,13 @@ def main():
 
     if a.img:
         import base64
-        H.append("<h2 class='pb'>9. Màn hình giao diện phần mềm trong lần chạy</h2><div class='shots'>")
+        H.append("<h2 class='pb'>10. Màn hình giao diện phần mềm trong lần chạy</h2><div class='shots'>")
         for it in a.img:
             f, _, cap = it.partition("=")
             b = base64.b64encode(open(f, "rb").read()).decode()
             H.append(f"<figure><img src='data:image/jpeg;base64,{b}'><figcaption>{e(cap)}</figcaption></figure>")
         H.append("</div>")
-    H.append(f"<h2>{10 if a.img else 9}. Dữ liệu gốc</h2>")
+    H.append(f"<h2>{11 if a.img else 10}. Dữ liệu gốc</h2>")
     H.append(f"<div class='note'>Thư mục lần chạy trên máy trạm: <code>{e(rd)}</code> — gồm số đo 5 s/lần (tele.csv), điện áp từng cell (cells.csv), 14 đầu dò nhiệt (temps.csv), toàn bộ tín hiệu BMS (bms.csv), "
              "khung CAN thô (can.csv), sự kiện (events.csv). Báo cáo này lập tự động từ các tệp đó, không chỉnh sửa số liệu.</div>")
     H.append("</body></html>")
@@ -536,6 +788,27 @@ def main():
                 for row in body:
                     w.writerow([stage] + [strip(c) for c in row])
         print("đã ghi", csv_path)
+        # File log theo mẫu bảng của VinFast (SPEC AUTO CHARGING STATION): mỗi hạng mục một dòng, có Min / Max / đơn vị / kết quả
+        vf_path = os.path.splitext(csv_path)[0] + "_VF.csv"
+        def _split(val):
+            m = re.match(r"^(-?\d+(?:,\d+)?)(?:\s+(\D+))?$", val.strip())
+            return (m.group(1).replace(",", "."), (m.group(2) or "").strip()) if m else (val, "")
+        def _mmx(c):
+            lo = re.search(r"(?:≥|từ)\s*(-?[\d.,]+)", c); hi = re.search(r"(?:≤|đến)\s*(-?[\d.,]+)", c); bt = re.match(r"^\s*(-?[\d.,]+)\s*–\s*(-?[\d.,]+)", c)
+            if bt:
+                return bt.group(1), bt.group(2)
+            return (lo.group(1) if lo else ""), (hi.group(1) if hi else "")
+        with open(vf_path, "w", encoding="utf-8-sig", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["TestCaseNo", "TestCaseName", "TestCaseResult", "TestItemNo", "TestItemName", "MeasuredValue", "MinRange", "MaxRange", "UnitType", "Result"])
+            for ci, (name_, note_, body_) in enumerate(cyc, 1):
+                res_ = [strip(r[3]) for r in body_]
+                case = "NG" if "Không đạt" in res_ else "OK" if "Đạt" in res_ else ""
+                for ii, r in enumerate(body_, 1):
+                    val, unit = _split(strip(r[1])); lo_, hi_ = _mmx(strip(r[2]))
+                    lo_, hi_ = lo_.replace(".", "").replace(",", "."), hi_.replace(".", "").replace(",", ".")
+                    w.writerow([ci, name_, case, ii, strip(r[0]), val, lo_, hi_, unit, {"Đạt": "OK", "Không đạt": "NG"}.get(strip(r[3]), "")])
+        print("đã ghi", vf_path)
 
 
 if __name__ == "__main__":

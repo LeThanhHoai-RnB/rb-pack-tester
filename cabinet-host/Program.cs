@@ -991,6 +991,60 @@ static int SelfTest(bool verbose = false)
             CHK(new RigFlowSupervisor(last).Tick(1, 40, 10, 0).act == RigFlowSupervisor.Act.Finish, "flow-sup: bước cuối đạt SOC -> kết thúc đạt");
             var keyed = new List<TestStep> { new TestStep { Mode = StepMode.CC, Current = 10, Cutoffs = { new Cutoff { Type = CutoffType.Soc, Cmp = Cmp.Ge, Value = 40, SignalKey = 135173 } } } };
             CHK(!RigFlowSupervisor.Needed(keyed) && new RigFlowSupervisor(keyed).Tick(1, 45, 10, 0).act == RigFlowSupervisor.Act.None, "flow-sup: điều kiện SOC có khoá tín hiệu -> để tủ tự cắt");
+            {   // lựa chọn theo bước (VinFast 16/12/2026): ô tích, tự dừng, giới hạn theo BMS, nghỉ tới khi áp ổn định
+                var so_lim0 = new Dictionary<string, (double? min, double? max)> { ["cellVRun"] = (2.5, 3.65), ["cellVdiff"] = (null, 50), ["tempC"] = (0, 45), ["tempDiff"] = (null, 8), ["errorLevel"] = (null, 0), ["insulation"] = (500, null), ["curDiff"] = (null, 3) };
+                var so_stp = new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 52, StopOn = new() { "cellVRun", "tempC", "curDiff" } };
+                var so_okM = StepGuardMeas.Empty; so_okM.CellVMax = 3.40; so_okM.CellVMin = 3.30; so_okM.TempMax = 30; so_okM.TempMin = 27; so_okM.CabI = 52; so_okM.BmsI = 51.6;
+                var sgd1 = new RigStepGuard(so_lim0);
+                CHK(sgd1.Check(1, so_stp, so_okM, 0) == null && sgd1.Check(1, so_stp, so_okM, 5000) == null, "tự dừng: số đo trong giới hạn -> không dừng");
+                var so_hot = so_okM; so_hot.TempMax = 46;
+                CHK(sgd1.Check(1, so_stp, so_hot, 6000) == null && sgd1.Check(1, so_stp, so_hot, 7900) == null, "tự dừng: vượt chưa đủ 2 s liên tục -> chưa dừng");
+                CHK(sgd1.Check(1, so_stp, so_hot, 8000) is { } so_w1 && so_w1.Contains("nhiệt độ cao nhất"), "tự dừng: nhiệt vượt liên tục 2 s -> dừng, nêu đúng mục");
+                var sgd2 = new RigStepGuard(so_lim0); sgd2.Check(1, so_stp, so_hot, 0); sgd2.Check(1, so_stp, so_okM, 1000);
+                CHK(sgd2.Check(1, so_stp, so_hot, 2500) == null, "tự dừng: về lại trong giới hạn thì đếm lại từ đầu (lọc mẫu đơn lẻ)");
+                var so_dv = so_okM; so_dv.CellVDiff = 0.080;
+                CHK(new RigStepGuard(so_lim0) is var sgd3 && sgd3.Check(1, so_stp, so_dv, 0) == null && sgd3.Check(1, so_stp, so_dv, 9000) == null, "tự dừng: mục KHÔNG tích (chênh áp cell) vượt giới hạn -> không dừng, chỉ ghi");
+                var so_stpDv = new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 52, StopOn = new() { "cellVdiff" } };
+                CHK(new RigStepGuard(so_lim0) is var sgd4 && sgd4.Check(1, so_stpDv, so_dv, 0) == null && sgd4.Check(1, so_stpDv, so_dv, 2000) != null, "tự dừng: chênh áp cell 80 mV so với giới hạn mV của hồ sơ -> dừng khi đã tích");
+                CHK(new RigStepGuard(new()) is var sgd5 && sgd5.Check(1, so_stp, so_hot, 0) == null && sgd5.Check(1, so_stp, so_hot, 9000) == null, "tự dừng: hồ sơ chưa có giới hạn -> không xét");
+                CHK(new RigStepGuard(so_lim0) is var sgd6 && sgd6.Check(1, so_stp, StepGuardMeas.Empty, 0) == null && sgd6.Check(1, so_stp, StepGuardMeas.Empty, 9000) == null, "tự dừng: không có số đo -> không xét");
+                var so_cd = so_okM; so_cd.BmsI = 45;
+                CHK(new RigStepGuard(so_lim0) is var sgd7 && sgd7.Check(1, so_stp, so_cd, 0) == null && sgd7.Check(1, so_stp, so_cd, 2000) is { } so_w7 && so_w7.Contains("lệch dòng"), "tự dừng: dòng tủ và dòng BMS lệch quá giới hạn -> dừng");
+                var sgd8 = new RigStepGuard(so_lim0); sgd8.Check(1, so_stp, so_hot, 0);
+                CHK(sgd8.Check(2, so_stp, so_hot, 1900) == null && sgd8.Check(2, so_stp, so_hot, 3800) == null && sgd8.Check(2, so_stp, so_hot, 3900) != null, "tự dừng: sang bước khác thì đếm lại");
+                List<TestStep> so_CS() => new() { new TestStep { Name = "XA", Mode = StepMode.CC, Current = -52, LimitByBms = true }, new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 52, LimitByBms = true }, new TestStep { Name = "SAC2", Mode = StepMode.CC, Current = 52 } };
+                var so_c1 = so_CS(); var so_n1 = RigStepGuard.ClampToBms(so_c1, 40.7, 100);
+                CHK(so_c1[0].Current == -52 && so_c1[1].Current == 40 && so_c1[2].Current == 52 && so_n1.Count == 1, "giới hạn theo BMS: sạc 52 A hạ còn 40 A (BMS cho 40,7 A); xả trong mức thì giữ; bước không tích thì giữ");
+                var so_c2 = so_CS(); RigStepGuard.ClampToBms(so_c2, 200, 30.2);
+                CHK(so_c2[0].Current == -30 && so_c2[1].Current == 52, "giới hạn theo BMS: xả 52 A hạ còn 30 A, giữ dấu âm; không bao giờ tăng dòng");
+                var so_c3 = so_CS(); var so_n3 = RigStepGuard.ClampToBms(so_c3, 0, double.NaN);
+                CHK(so_c3[0].Current == -52 && so_c3[1].Current == 52 && so_n3.Count == 2, "giới hạn theo BMS: mức cho phép 0 hoặc không đọc được -> giữ nguyên bước, có ghi chú");
+                var so_rs = new RestSettle(); bool so_st1 = false; for (long tq = 0; tq <= 59000; tq += 1000) so_st1 |= so_rs.Feed(tq, 370.000, 5);
+                CHK(!so_st1 && so_rs.Feed(60000, 370.001, 5), "nghỉ tới khi ổn định: chưa đủ một cửa sổ 60 s thì chưa kết thúc; đủ và áp gần như đứng yên -> kết thúc");
+                var so_rs2 = new RestSettle(); bool so_st2 = false; for (long tq = 0; tq <= 120000; tq += 1000) so_st2 |= so_rs2.Feed(tq, 370 + tq * 0.0000005, 5);
+                CHK(!so_st2, "nghỉ tới khi ổn định: áp còn hồi 30 mV/phút so với ngưỡng 5 -> chưa kết thúc");
+                List<TestStep> so_RF() => new() { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 20, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 600, Action = CutoffAction.Next } } },
+                    new TestStep { Name = "NGHI", Mode = StepMode.Rest, SettleMvPerMin = 5, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 1800, Action = CutoffAction.Next } } },
+                    new TestStep { Name = "NGHI2", Mode = StepMode.Rest, SettleMvPerMin = 5, Cutoffs = { new Cutoff { Type = CutoffType.Time, Value = 1800, Action = CutoffAction.Stop } } } };
+                var so_sp = new RigFlowSupervisor(so_RF()); var so_a0 = RigFlowSupervisor.Act.None; int so_to0 = 0;
+                for (long tq = 0; tq <= 60000 && so_a0 == RigFlowSupervisor.Act.None; tq += 1000) { var so_r0 = so_sp.Tick(2, 30, 0, tq, 370.0); so_a0 = so_r0.act; so_to0 = so_r0.toStep; }
+                CHK(so_a0 == RigFlowSupervisor.Act.Jump && so_to0 == 3, "nghỉ tới khi ổn định: bước nghỉ giữa quy trình -> gửi nhảy sang bước kế");
+                var so_sp2 = new RigFlowSupervisor(so_RF()); var so_a2 = RigFlowSupervisor.Act.None;
+                for (long tq = 0; tq <= 60000 && so_a2 == RigFlowSupervisor.Act.None; tq += 1000) so_a2 = so_sp2.Tick(3, 30, 0, tq, 370.0).act;
+                CHK(so_a2 == RigFlowSupervisor.Act.Finish, "nghỉ tới khi ổn định: bước nghỉ cuối -> hết quy trình");
+                var so_sp3 = new RigFlowSupervisor(so_RF()); var so_a3 = RigFlowSupervisor.Act.None;
+                for (long tq = 0; tq <= 120000 && so_a3 == RigFlowSupervisor.Act.None; tq += 1000) so_a3 = so_sp3.Tick(1, 30, 20, tq, 370.0).act;
+                CHK(so_a3 == RigFlowSupervisor.Act.None, "nghỉ tới khi ổn định: không áp dụng cho bước sạc dù áp đứng yên");
+                var so_bad1 = new TestFlow { Steps = { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, SettleMvPerMin = 5 } } };
+                var so_bad2 = new TestFlow { Steps = { new TestStep { Name = "NGHI", Mode = StepMode.Rest, Measure = new() { "curDiff" } } } };
+                var so_bad3 = new TestFlow { Steps = { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, StopOn = new() { "khongco" } } } };
+                var so_good = new TestFlow { Phases = new() { ["before"] = new() { "soc", "cellV" }, ["hvOn"] = new() }, Steps = { new TestStep { Name = "SAC", Mode = StepMode.CC, Current = 10, LimitByBms = true, LogMs = 1000, Measure = new() { "current", "temp" }, StopOn = new() { "tempC" } },
+                    new TestStep { Name = "NGHI", Mode = StepMode.Rest, SettleMvPerMin = 5, Measure = new() { "ocv" } } } };
+                CHK(StepOpt.Problem(so_bad1) != "" && StepOpt.Problem(so_bad2) != "" && StepOpt.Problem(so_bad3) != "" && StepOpt.Problem(so_good) == "", "lựa chọn theo bước: khai sai (ổn định áp ở bước sạc, nhóm lạ, mục tự dừng lạ) bị từ chối; khai đúng được nhận");
+                var so_rt2 = TestFlow.Parse(System.Text.Json.JsonSerializer.Serialize(so_good));
+                CHK(so_rt2.Steps[0].LimitByBms && so_rt2.Steps[0].LogMs == 1000 && so_rt2.Steps[0].StopOn![0] == "tempC" && so_rt2.Steps[1].SettleMvPerMin == 5 && so_rt2.Phases!["before"].Count == 2 && TestFlow.Parse("{\"Steps\":[{\"Name\":\"A\",\"Mode\":\"Rest\"}]}").Steps[0].Measure == null,
+                    "lựa chọn theo bước: lưu rồi đọc lại giữ nguyên; quy trình cũ không khai thì như trước (tất cả, không tự dừng)");
+            }
         }
         CHK(C(Rt(), Ok(), bmsAge: 2500) is { done: false }, "rig: BMS im lặng > 2 s -> dừng bảo vệ");
         var mf1 = Ok(); mf1.HvSts = 0; CHK(C(Rt(), mf1) is { done: false }, "rig: BMS báo HV tắt -> dừng bảo vệ");

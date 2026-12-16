@@ -9,6 +9,8 @@ namespace RbCabinetHost;
 /// đường in-process (nhiều kênh) truyền ctx riêng cho mỗi luồng để KHÔNG dùng chung static (tránh kênh này đè kênh kia).</summary>
 public sealed class ChargeCtx
 {
+    /// <summary>Giới hạn "limits" của hồ sơ pack (khoá -> min/max) cho mục tự dừng theo bước; null = không có.</summary>
+    public Dictionary<string, (double? min, double? max)>? SpecLim;
     public int Channel = 1; public string Stage = "charge"; public string Ip = "192.168.1.20";
     public RigProfile Prof = null!; public Dbc Dbc = null!; public StartConfig Cfg = null!; public RigLimits Lim = null!;
     public bool NoCrash; public long HoldMs = 10000; public string? VictorArg;
