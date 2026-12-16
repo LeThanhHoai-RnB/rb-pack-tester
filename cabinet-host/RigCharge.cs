@@ -713,13 +713,16 @@ public static partial class RigCharge
                 Add(SxCmd.Stop, chl, "Stop", 8000, true);
                 break;
         }
+        var script = new Dashboard.CmdScript { Ch = channel, Steps = steps, DenyStatus = _mode is "jump" or "reset" ? new() { "Disconnect", "Stop", "Complete", "ErrRestart" } : new() };
         using var http2 = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(180) };
         using var rq = new System.Net.Http.HttpRequestMessage(System.Net.Http.HttpMethod.Post, $"http://localhost:{port}/api/run");
         rq.Headers.Add("X-RB-Cmd", "1");
-        rq.Content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(new Dashboard.CmdScript { Ch = channel, Steps = steps, DenyStatus = _mode is "jump" or "reset" ? new() { "Disconnect", "Stop", "Complete", "ErrRestart" } : new() }), System.Text.Encoding.UTF8, "application/json");
+        rq.Content = new System.Net.Http.StringContent(System.Text.Json.JsonSerializer.Serialize(script), System.Text.Encoding.UTF8, "application/json");
         try
         {
-            using var rs = http2.Send(rq); string txt = new System.IO.StreamReader(rs.Content.ReadAsStream(), System.Text.Encoding.UTF8).ReadToEnd();
+            string txt;
+            if (Dashboard.InProcOp) txt = Dashboard.RunScriptInProc(script);   // thao tác của chính console: trao thẳng, không qua cổng HTTP đã khóa (lỗi từ d3a3f9c: Stop/xoá lỗi/Start không pack đều bị 403)
+            else { using var rs = http2.Send(rq); txt = new System.IO.StreamReader(rs.Content.ReadAsStream(), System.Text.Encoding.UTF8).ReadToEnd(); }
             Console.Write(txt);
             bool ok = txt.Contains("KẾT QUẢ: OK");
             if (ok && stage == "startstop" && _mode != "jump") { try { File.WriteAllText(FlowFile(channel), cfg.StepGuid + Environment.NewLine + his); } catch { } }

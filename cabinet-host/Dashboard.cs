@@ -82,11 +82,12 @@ public static class Dashboard
             else if (op is "start" or "reset") { args.Add("--rest-steps"); args.Add("3"); }       // 3 bước nghỉ để có đích cho Nhảy bước
             if (op == "start" && pauseAfter) args.Add("--pause-after");
             if (op == "jump") { args.Add("--step"); args.Add(Math.Clamp(step, 1, 99).ToString()); }
+            InProcOp = true;
             int rc = RigCharge.Run(args);
             sw.WriteLine($"  (mã kết thúc {rc})");
         }
         catch (Exception ex) { sw.WriteLine($"  lỗi: {ex.Message}"); }
-        finally { Console.SetOut(old); OpGate.Release(); }
+        finally { InProcOp = false; Console.SetOut(old); OpGate.Release(); }
         var txt = sw.ToString(); Console.Write(txt);
         // không đưa đường dẫn/giới hạn hồ sơ pack ra màn hình
         return string.Join("\n", txt.Split('\n').Where(l => !l.Contains("OCV") && !l.Contains("hồ sơ")));
@@ -96,6 +97,10 @@ public static class Dashboard
     { lock (Lock) return Rt.TryGetValue(ch, out var r) ? $"{r.StatusName} V={r.V:F2} I={r.I:F3} DC=0x{r.DcAlarm:X} AC=0x{r.AcAlarm:X} step={r.StepId}/{r.StepNum} event={r.EventLog}" : "(không có realtime)"; }
 
     /// <summary>Chạy chuỗi lệnh ghi trên kết nối của giao diện. Mọi lệnh qua SafetyGuard (E-STOP). Bước Always (Stop) luôn được gửi.</summary>
+    /// <summary>true trong lúc RunOp đang chạy trong CHÍNH tiến trình này (OpGate bảo đảm mỗi lúc một thao tác): chuỗi lệnh được
+    /// trao thẳng cho RunScript, không vòng qua HTTP /api/run — cổng đó bị khóa khi chạy trong console (HttpCmdOff).</summary>
+    internal static volatile bool InProcOp;
+    internal static string RunScriptInProc(CmdScript sc) => RunScript(sc);
     private static string RunScript(CmdScript sc)
     {
         var log = new StringBuilder(); void L(string x) => log.AppendLine(x);
