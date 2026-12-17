@@ -2647,6 +2647,7 @@ if (a.Contains("--spec-replay"))
     foreach (var r in sr.Rows(true)) Console.WriteLine($"{r.Stage,-7} {r.Status,-7} {r.Lo?.ToString() ?? "-",9} .. {r.Hi?.ToString() ?? "-",-9} {r.Unit,-3} {r.Name}");
     Console.WriteLine("-> " + (sr.Fails() is { Count: > 0 } sf ? $"FAIL ({sf.Count}): " + string.Join(", ", sf) : "PASS")); return 0;
 }
+if (a.Contains("--stress")) return StressTest.Run(a);
 if (a.Contains("--sim-charge2"))
 {
 #if RB_DAQNAVI && RB_SERIAL

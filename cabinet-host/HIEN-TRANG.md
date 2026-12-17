@@ -222,7 +222,7 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - `--sim-charge2` thêm tình huống `range`. Mô phỏng phát hiện và đã sửa: hai kênh bắt đầu cùng mili giây bị trùng mã lần chạy.
 - **Còn mở**: BMS M-Green / VF3 LC phát HVIL HS/LS = 0 V kèm cờ `_Inv` = 1 nên mục HVIL luôn NG; chờ VinFast xác nhận. Bảng kiểm chưa thử trên tủ thật.
 
-## Cấu hình linh hoạt, đợt 1 (17/12/2026) — mới thử trên mô phỏng, CHƯA cài vào trạm
+## Cấu hình linh hoạt, đợt 1 (17/12/2026) — đã cài vào trạm 17/12, xem mục cuối
 
 - `StepRules.cs`: danh sách tín hiệu chung (BMS theo DBC, tủ, tính toán), điều kiện của bước `TestStep.Rules` (so sánh, ghép VÀ, thời gian giữ, 6 hành động), phát hiện tín hiệu ngừng phát. PC xét, không gửi xuống tủ; gói lệnh gửi tủ (`SxWrite.cs`) không đổi.
 - `ConsoleFlow.cs`: `GET /api/flow/signals`, kiểm quy trình trước khi lưu và chạy thử. Trang Quy trình dùng bảng điều kiện thay ô gõ chữ.
@@ -230,4 +230,15 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Điều kiện cắt cũ theo công suất trước đây không được xét khi chạy thật; nay PC xét. Các loại áp / dòng / nhiệt / cell đã giao cho tủ thì PC xét dự phòng sau 4 s.
 - Thay đổi với quy trình cũ: bước cắt theo SOC mà SOC ngừng phát quá khoảng 7 s thì dừng. Soát 62 lần chạy thật có ghi CAN: chỉ một lần (10/12, vốn Fail) bị ảnh hưởng.
 - `--sim-charge2` thêm tình huống `rule`, `rulelost`; mô phỏng không còn bị chặn khi phần mềm gốc đang chạy (mọi thiết bị đều giả), chạy thật vẫn chặn.
-- **Còn mở**: chưa thử trên tủ thật; chế độ khác CC và nghỉ chưa thử trên tủ thật; chờ Hiếu R&B xác nhận giải pháp trước khi làm đợt 2–4.
+- **Còn mở**: chế độ khác CC và nghỉ chưa thử trên tủ thật; chờ Hiếu R&B xác nhận giải pháp trước khi làm đợt 2–4.
+
+## 17/12/2026 — bộ thử tải và chạy điều kiện theo tín hiệu trên tủ thật
+
+- **Bộ thử tải** `rb-cabinet-host.exe --stress [N] [--seed S]` (mặc định 10.000 ca, khoảng 5 giây, không cần tủ): 5 nhóm — điều kiện theo tín hiệu so với cách tính độc lập, chu trình sạc/xả/nghỉ ảo có chèn lỗi, kiểm quy trình trước khi lưu, ngoài khoảng, gói 0x0202 không đổi. Đã chạy 10 bộ × 10.000 ca, đạt hết. Chỉ thử phần xét điều kiện và chuyển bước trên PC, không thay cho thử trên tủ.
+- **Tủ thật, A9-1, pack M-Green** (chạy bằng dòng lệnh, có người ở E-STOP), 3 vòng đều đúng:
+  1. Đóng HV, hai bước nghỉ, 0 A: điều kiện SOC giữ 5 s → 0x0305 → tủ sang bước 2.
+  2. Xả 5 A → nghỉ → sạc 5 A: hai điều kiện "Và" (dòng BMS và dòng tủ) chuyển bước; dung lượng 0,03 Ah dừng. Dòng BMS về 0 sau 79 ms từ lúc gửi Stop.
+  3. Quy trình nghiệm thu 52 A (xả → sạc → nghỉ 300 s): Pass, không cảnh báo.
+- Mục HVIL HS/LS của bảng kiểm báo ngoài giới hạn trên M-Green (chờ VinFast xác nhận) nên tạm tắt trong hồ sơ của trạm; phần dừng khi HVIL hở lúc đang chạy giữ nguyên.
+- Đổi bảng kiểm làm mất duyệt của mọi model dùng chung hồ sơ: phải duyệt lại trước khi chạy.
+- **Chưa thử trên tủ thật:** Start có pack từ giao diện của bản này, hai kênh cùng lúc với bản này, nhấn E-STOP khi đang có dòng.
