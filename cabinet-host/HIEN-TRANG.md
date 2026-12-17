@@ -213,3 +213,21 @@ VF2 chưa có hồ sơ giới hạn nên chưa nạp.
 - Console: `POST /api/live/op` nhận thêm `WithPack` — quy trình toàn bước nghỉ vẫn chạy chuỗi có pack (đóng HV, dòng 0).
 - `PackRunChannels` trên trạm hiện là `1,2`.
 - **Còn mở**: A9-3 và A9-4 chưa chạy với phần mềm RB (CANET .6 và Victor thứ hai mới chỉ ping được); tiêu chí Đạt/Không đạt của M-Green đang sao từ VF3 CKD nghiệm thu, chưa phải tiêu chí VinFast cấp; BMS M-Green không báo trạng thái ngủ trong hạn chờ khi dừng (phần mềm cắt BMS+ theo hạn); một lần xả 52 A riêng A9-2 buổi chiều bị dừng bảo vệ do tủ ngừng gửi số đo khoảng 10 s, không lặp lại, chưa rõ nguyên nhân; trên trạm còn 6 model thử tạm (tên có "THU") dùng cho các bước thử ở trên, kết quả Đạt/Không đạt của chúng không có ý nghĩa nghiệm thu.
+
+## Đợt 1 yêu cầu VinFast (16/12/2026) — mới thử trên mô phỏng, CHƯA cài vào trạm
+
+- `SpecCheck.cs`, `ConsoleSpec.cs`: bảng kiểm trước / trong / sau khi sạc (mục có sẵn + mục tự thêm từ DBC), chấm ngay lúc chạy, ghi `his/<id>/checks.json`; mục NG hoặc không có số đo làm kết quả chung FAIL khi model bật "xét bảng kiểm".
+- Quy trình: `Tên nhỏ..lớn Fail` (`TestStep.Ranges`); DBC riêng từng model; xuất log tổng hợp theo ngày và kết quả; báo cáo lấy bảng từ `checks.json`.
+- `--spec-replay <thư mục lần chạy> --profile … --dbc … --spec …`: chấm thử lại một lần chạy đã lưu, chỉ đọc.
+- `--sim-charge2` thêm tình huống `range`. Mô phỏng phát hiện và đã sửa: hai kênh bắt đầu cùng mili giây bị trùng mã lần chạy.
+- **Còn mở**: BMS M-Green / VF3 LC phát HVIL HS/LS = 0 V kèm cờ `_Inv` = 1 nên mục HVIL luôn NG; chờ VinFast xác nhận. Bảng kiểm chưa thử trên tủ thật.
+
+## Cấu hình linh hoạt, đợt 1 (17/12/2026) — mới thử trên mô phỏng, CHƯA cài vào trạm
+
+- `StepRules.cs`: danh sách tín hiệu chung (BMS theo DBC, tủ, tính toán), điều kiện của bước `TestStep.Rules` (so sánh, ghép VÀ, thời gian giữ, 6 hành động), phát hiện tín hiệu ngừng phát. PC xét, không gửi xuống tủ; gói lệnh gửi tủ (`SxWrite.cs`) không đổi.
+- `ConsoleFlow.cs`: `GET /api/flow/signals`, kiểm quy trình trước khi lưu và chạy thử. Trang Quy trình dùng bảng điều kiện thay ô gõ chữ.
+- Khoá an toàn: không cho xoá `ocvBefore`; hồ sơ có `insulationMinKohm` ≤ 0 thì không chạy; bước thiếu thời gian tối đa hoặc cắt theo `Dcir` thì không chạy.
+- Điều kiện cắt cũ theo công suất trước đây không được xét khi chạy thật; nay PC xét. Các loại áp / dòng / nhiệt / cell đã giao cho tủ thì PC xét dự phòng sau 4 s.
+- Thay đổi với quy trình cũ: bước cắt theo SOC mà SOC ngừng phát quá khoảng 7 s thì dừng. Soát 62 lần chạy thật có ghi CAN: chỉ một lần (10/12, vốn Fail) bị ảnh hưởng.
+- `--sim-charge2` thêm tình huống `rule`, `rulelost`; mô phỏng không còn bị chặn khi phần mềm gốc đang chạy (mọi thiết bị đều giả), chạy thật vẫn chặn.
+- **Còn mở**: chưa thử trên tủ thật; chế độ khác CC và nghỉ chưa thử trên tủ thật; chờ Hiếu R&B xác nhận giải pháp trước khi làm đợt 2–4.

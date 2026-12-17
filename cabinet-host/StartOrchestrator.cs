@@ -142,6 +142,7 @@ public sealed class StartOrchestrator
                     }
                     if (fb.InsulationKohm >= _c.InsulationMinKohm)
                     {
+                        InsulationRead = fb.InsulationKohm;
                         foreach (var (mg, sg, _) in _c.InsulationReqSignals) _sim?.Set(mg, sg, 0);                                          // 0x217 Off
                         if (_c.RestBusAfterInsulation) { _pump.Reset(); _rbStartAt = nowMs; Note = $"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT — bắt đầu phát rest-bus"; break; }
                         Set($"cách điện {fb.InsulationKohm:F0}kΩ ≥ {_c.InsulationMinKohm:F0} ĐẠT", StartPhase.ResistorDischarge);
@@ -248,6 +249,8 @@ public sealed class StartOrchestrator
     /// <summary>Dừng ÊM CÓ TRÌNH TỰ (scheme VF3 bước 12–15): Stop tủ + HvReq=0 → chờ HV tắt → mở C1/R1 + KL15
     /// → chờ Sys_STS = SleepSysSts → cắt BMS+ và crash. Gọi Advance() tiếp cho tới Stopped. Mỗi bước có hạn chờ;
     /// quá hạn vẫn cắt tiếp. E-STOP/guard mất giữa chừng → Advance tự Abort (cắt hết ngay).</summary>
+    /// <summary>Giá trị cách điện (kΩ) BMS báo lúc bước đo cách điện đạt; -1 = chưa đo. Dùng cho bảng kiểm "trước khi sạc".</summary>
+    public double InsulationRead { get; private set; } = -1;
     public void BeginStop(long nowMs, string why = "dừng chủ động", bool sendStop = true)
     {
         if (Phase is StartPhase.Aborted or StartPhase.Stopped or StartPhase.StopHvOff or StartPhase.StopKl15Off) return;

@@ -11,6 +11,8 @@ public sealed class ChargeCtx
 {
     /// <summary>Giới hạn "limits" của hồ sơ pack (khoá -> min/max) cho mục tự dừng theo bước; null = không có.</summary>
     public Dictionary<string, (double? min, double? max)>? SpecLim;
+    /// <summary>Mục kiểm trước/trong/sau của model (hồ sơ --spec); null = không kiểm. SpecJudge = mục không đạt làm cả lần chạy FAIL.</summary>
+    public List<SpecItem>? Spec; public bool SpecJudge = true; public string DbcName = "";
     public int Channel = 1; public string Stage = "charge"; public string Ip = "192.168.1.20";
     public RigProfile Prof = null!; public Dbc Dbc = null!; public StartConfig Cfg = null!; public RigLimits Lim = null!;
     public bool NoCrash; public long HoldMs = 10000; public string? VictorArg;

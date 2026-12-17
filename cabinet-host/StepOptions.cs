@@ -25,8 +25,15 @@ public static class StepOpt
             if (s.LogMs != 0 && (s.LogMs < 500 || s.LogMs > 60000)) return at + "chu kỳ ghi phải từ 500 đến 60000 ms (0 = mặc định)";
             if (s.SettleMvPerMin < 0 || s.SettleMvPerMin > 1000) return at + "ngưỡng ổn định áp phải từ 0 đến 1000 mV/phút";
             if (s.SettleMvPerMin > 0 && s.Mode != StepMode.Rest) return at + "ổn định áp chỉ dùng cho bước nghỉ";
+            foreach (var r in s.Ranges ?? new())
+            {
+                if (!System.Text.RegularExpressions.Regex.IsMatch(r.Signal ?? "", @"^\w{1,80}$")) return at + "điều kiện ngoài khoảng thiếu tên tín hiệu";
+                if (double.IsNaN(r.Min) || double.IsNaN(r.Max) || r.Min > r.Max) return at + $"khoảng của '{r.Signal}' không hợp lệ (số nhỏ phải đứng trước)";
+                if (s.Mode == StepMode.Loop) return at + "bước lặp không dùng được điều kiện ngoài khoảng";
+            }
             if (s.LimitByBms && s.Mode is not (StepMode.CC or StepMode.CCCV)) return at + "giới hạn dòng theo BMS chỉ dùng cho bước CC / CC-CV";
         }
+        if (FlowCheck.RuleProblem(f) is { Length: > 0 } rp) return rp;
         if (f.Phases != null) foreach (var (k, v) in f.Phases)
         {
             if (!Phases.Contains(k)) return $"giai đoạn '{k}' không hợp lệ";

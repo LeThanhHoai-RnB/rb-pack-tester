@@ -33,6 +33,7 @@ public sealed class BmsTelemetry
     private readonly Dictionary<string, string> _byName = new();
     private readonly Seq? _cell, _temp;
     private readonly Regex? _faultMsg; private static readonly Regex NoiseSig = new("roll|count|cnt|check|crc|chk|alive|reserv", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+    public static bool IsNoise(string signal) => NoiseSig.IsMatch(signal);
     private readonly Dictionary<string, long> _flags = new();
 
     public readonly Dictionary<string, double> Val = new();
@@ -41,8 +42,15 @@ public sealed class BmsTelemetry
     public readonly Dictionary<string, double> All = new();
     public readonly List<(string key, string unit)> AllKeys = new();
     private readonly Dictionary<uint, (DbcSignal s, string key)[]> _allMap = new();
+    /// <summary>Đồng hồ của lần chạy (ms), nơi gọi đặt trước khi Feed; dùng để biết tín hiệu còn phát hay đã ngừng.</summary>
+    public long Clock; private readonly Dictionary<string, long> _seen = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Đã bao lâu không nhận tín hiệu này (long.MaxValue = chưa nhận lần nào).</summary>
+    public long AgeMs(string signal, long now) => _seen.TryGetValue(signal, out var t) ? now - t : long.MaxValue;
+    /// <summary>Tên tín hiệu DBC của một khoá số đo (vd CellVMax); null = DBC không có.</summary>
+    public string? NameOf(string key) { foreach (var kv in _byName) if (kv.Value == key) return kv.Key; return null; }
     private void FeedAll(DbcMessage m, byte[] data, Seq? sq)
     {
+        foreach (var s in m.Signals) _seen[s.Name] = Clock;
         if (!_allMap.TryGetValue(m.Id, out var map))
         {
             map = m.Signals.Where(s => !NoiseSig.IsMatch(s.Name) && (sq == null || (s != sq.No && !sq.Vals.Contains(s)))).Select(s => (s, m.Name + "." + s.Name)).ToArray();

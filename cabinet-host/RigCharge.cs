@@ -64,6 +64,7 @@ public sealed class RigLiveState
     public string CabStatus { get; set; } = ""; public double? CabV { get; set; } public double? CabI { get; set; } public string CabStep { get; set; } = "";
     public List<string> Log { get; set; } = new();
     // số đo mở rộng (cell, đầu dò nhiệt, Ah/Wh) + mã lần chạy trong Lịch sử để console mở đồ thị
+    public List<SpecRow> Checks { get; set; } = new();   // bảng kiểm trước / trong / sau khi sạc
     public string HisId { get; set; } = ""; public Dictionary<string, double?> Tele { get; set; } = new(); public double?[] Cells { get; set; } = Array.Empty<double?>(); public double?[] Temps { get; set; } = Array.Empty<double?>();
 }
 public static class RigLive
@@ -101,7 +102,7 @@ public static class RigLive
     public static List<RigLiveState> ReadAll() { var l = new List<RigLiveState>(); for (int ch = 1; ch <= 4; ch++) { var s = ReadFile(PathOf(ch)); if (s != null) l.Add(s); } return l; }
 }
 
-public sealed class RigFlowSupervisor
+public sealed partial class RigFlowSupervisor
 {
     public enum Act { None, Jump, Finish, Fault }
     public const int MaxTries = 3; public const long RetryMs = 5000; public const double Margin = 2;
@@ -110,7 +111,7 @@ public sealed class RigFlowSupervisor
     public RigFlowSupervisor(List<TestStep> steps) { _steps = steps; }
     private static bool PcSoc(Cutoff c) => c.Type == CutoffType.Soc && c.SignalKey == 0;
     /// <summary>Quy trình có điều kiện cắt SOC mà PC phải tự xét.</summary>
-    public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc) || (s.Mode == StepMode.Rest && s.SettleMvPerMin > 0));
+    public static bool Needed(List<TestStep> steps) => steps.Any(s => s.Cutoffs.Any(PcSoc) || s.Rules is { Count: > 0 } || (s.Mode == StepMode.Rest && s.SettleMvPerMin > 0));
     public double MaxAmps => _steps.Count == 0 ? 0 : _steps.Max(s => Math.Abs(s.Current));
     public int Pending => _pendTo;
     /// <summary>Số bước tủ báo chỉ dùng được khi kênh ĐANG chạy bước (Charge/Discharge/Shelve). Ngay sau Start, realtime còn mang trạng thái của lần chạy TRƯỚC
@@ -121,7 +122,7 @@ public sealed class RigFlowSupervisor
     /// Không bỏ bước cuối; quy trình có JumpTo thì không bỏ bước nào (số bước đích sẽ lệch).</summary>
     public static int SkipLeading(List<TestStep> steps, double soc)
     {
-        if (double.IsNaN(soc) || soc < 0 || steps.Any(s => s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo))) return 0;
+        if (double.IsNaN(soc) || soc < 0 || steps.Any(s => s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo) || (s.Rules?.Any(r => r.Action == RuleAction.JumpTo) ?? false))) return 0;
         int n = 0;
         while (n < steps.Count - 1 && steps[n].Cutoffs.Any(c => PcSoc(c) && c.Action == CutoffAction.Next && c.Met(new StepMeas { Soc = soc }))) n++;
         return n;
@@ -130,11 +131,11 @@ public sealed class RigFlowSupervisor
     /// <summary>cabStep = bước tủ đang báo (1-based); soc, cur = SOC và dòng BMS đo (dương = sạc).</summary>
     public (Act act, int toStep, string why) Tick(int cabStep, double soc, double cur, long now, double packV = double.NaN)
     {
-        if (double.IsNaN(soc) || soc < 0) return (Act.None, 0, "");
+        bool hasSoc = !double.IsNaN(soc) && soc >= 0;   // chưa có SOC: vẫn phải gửi lại lệnh nhảy bước đang chờ
         // trần an toàn: SOC đã vượt MỌI ngưỡng cắt của quy trình mà dòng vẫn chạy -> dừng bảo vệ (kể cả khi không đọc được bước của tủ)
         var all = _steps.SelectMany(s => s.Cutoffs).Where(PcSoc).ToList();
         var ge = all.Where(c => c.Cmp == Cmp.Ge).ToList(); var le = all.Where(c => c.Cmp == Cmp.Le).ToList();
-        if (!double.IsNaN(cur))
+        if (hasSoc && !double.IsNaN(cur))
         {
             if (cur > 1 && ge.Count > 0 && soc >= ge.Max(c => c.Value) + Margin) return (Act.Fault, 0, $"SOC {soc:F1}% vượt ngưỡng cắt sạc của quy trình mà vẫn còn dòng sạc");
             if (cur < -1 && le.Count > 0 && soc <= le.Min(c => c.Value) - Margin) return (Act.Fault, 0, $"SOC {soc:F1}% dưới ngưỡng cắt xả của quy trình mà vẫn còn dòng xả");
@@ -150,7 +151,7 @@ public sealed class RigFlowSupervisor
         var st = _steps[cabStep - 1];
         foreach (var c in st.Cutoffs)
         {
-            if (!PcSoc(c) || !c.Met(new StepMeas { Soc = soc })) continue;
+            if (!hasSoc || !PcSoc(c) || !c.Met(new StepMeas { Soc = soc })) continue;
             string why = $"bước {cabStep} '{st.Name}': SOC {soc:F1}% đạt điều kiện cắt";
             if (c.Action == CutoffAction.Stop || (c.Action == CutoffAction.Next && cabStep == _steps.Count)) return (Act.Finish, 0, why + " -> hết quy trình");
             int to = c.Action == CutoffAction.JumpTo ? c.JumpTo : cabStep + 1;
@@ -311,8 +312,9 @@ public sealed class RigHis
         if (run && !double.IsNaN(temp)) _tMax = Math.Max(_tMax, temp);
         try { _s.AddSample(Id, new SampleRecord { TimeIso = (at ?? DateTime.Now).ToString("o"), StepName = phase, V = v, I = double.IsNaN(i) ? 0 : i, Soc = Math.Max(soc, 0), T = double.IsNaN(temp) ? 0 : temp, CapacityAh = ah }); } catch { }
     }
-    public (string result, string reasons) End(bool completed, bool userStop, string stopWhy)
+    public (string result, string reasons) End(bool completed, bool userStop, string stopWhy, SpecRun? spec = null)
     {
+        if (spec != null) try { File.WriteAllText(Path.Combine(Dir, "checks.json"), spec.Json()); } catch { }
         string result, reasons;
         if (userStop) { result = "Stopped"; reasons = "người vận hành dừng trước khi hoàn tất"; }
         else
@@ -327,6 +329,8 @@ public sealed class RigHis
             if (pm?.TempMax != null && _tMax == double.MinValue) extra.Add("chưa đọc nhiệt độ từ BMS để xét");
             if (_judgeModel && _model != "" && pm == null) extra.Add("không tìm thấy model trong models.json");
             if (extra.Count > 0) { reasons = result == "Pass" ? string.Join("; ", extra) : reasons + "; " + string.Join("; ", extra); result = "Fail"; }
+            if (spec != null && spec.Fails() is { Count: > 0 } ng)   // bảng kiểm trước/trong/sau: chỉ ghi tên mục, số đo và giới hạn nằm trong checks.json
+            { string s = $"bảng kiểm có {ng.Count} mục không đạt: " + string.Join(", ", ng); reasons = result == "Pass" ? s : reasons + "; " + s; result = "Fail"; }
             if (!completed && stopWhy != "") reasons += " (" + stopWhy + ")";
         }
         try { var r = _s.GetRun(Id); if (r != null) { r.Reasons = reasons; _s.SaveRun(r); } _s.EndRun(Id, result, DateTime.Now.ToString("o")); } catch { }
@@ -345,7 +349,7 @@ public static partial class RigCharge
     {
         string? file = Arg(a, "--can-replay"); if (file == null || !File.Exists(file)) { Console.WriteLine("dùng: --can-replay <file ms,idHex,dataHex> [--profile f] [--dbc f]"); return 1; }
         RigProfile prof; Dbc dbc;
-        try { prof = RigProfile.Load(Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json"); dbc = Dbc.LoadFiles(Arg(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc"); }
+        try { prof = RigProfile.Load(Arg(a, "--profile") ?? DefaultProfile); dbc = Dbc.LoadFiles(Arg(a, "--dbc") ?? DefaultDbc); }
         catch (Exception ex) { Console.WriteLine($"LỖI đọc hồ sơ/DBC: {ex.Message}"); return 1; }
         var keys = new (string key, string suffix)[] { ("HvSts", "HVOnOff_STS"), ("SysSts", "Sys_STS"), ("Hvil", "HVIL_STS"), ("Insulation", "PackInsuRes"), ("PackVoltage", "HVPackVol_MEAS"),
             ("PackCurrent", "PackCur_MEAS"), ("Soc", "SocActual_EST"), ("AllowChgCurr", "AllowChgCurr"), ("CellTempMax", "MaxCellTemp") };
@@ -445,9 +449,9 @@ public static partial class RigCharge
         _pauseAfter = _noAutoStop && a.Contains("--pause-after");   // Start rồi Tạm dừng ngay, giữ ở Tạm dừng (để thử Nhảy bước/Reset)
         _withPause = stage == "pause"; if (_withPause) stage = "startstop";   // nấc pause = startstop + (Tạm dừng -> Tiếp tục) ngay sau Start
         string ip = Arg(a, "--ip") ?? "192.168.1.20";
-        string profPath = Arg(a, "--profile") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json";
+        string profPath = Arg(a, "--profile") ?? DefaultProfile;
         string limPath = Arg(a, "--limits") ?? @"D:\A9 Charger - Khảo Sát\pack-ho-so-LOCAL\vf3-ckd.json";
-        string dbcPath = Arg(a, "--dbc") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
+        string dbcPath = Arg(a, "--dbc") ?? DefaultDbc;
         _packCodeSig = Arg(a, "--pack-code") ?? "";   // tên tín hiệu mã pack BMS (yc #8) — "Msg.Sig" hoặc "Sig"
         bool go = a.Contains("--go");
 
@@ -455,6 +459,8 @@ public static partial class RigCharge
         try { prof = RigProfile.Load(profPath); pack = PackProfile.Load(limPath); dbc = Dbc.LoadFiles(dbcPath); }
         catch (Exception ex) { Console.WriteLine($"LỖI đọc hồ sơ/DBC: {ex.Message}"); return 1; }
         try { _specLim = StepOpt.LoadLimits(limPath); } catch { _specLim = null; }
+        _spec = null; _specJudge = !a.Contains("--no-spec-judge"); _dbcName = string.Join(" + ", dbcPath.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(Path.GetFileName));
+        if (stage is "hv" or "charge") try { _spec = SpecSet.Load(Arg(a, "--spec") ?? limPath); } catch (Exception e) { Console.WriteLine($"  Không đọc được bảng kiểm của hồ sơ model: {e.Message} -> không chạy."); return 1; }
         var L = pack.Limits;
         if (L?.OcvBefore?.Min == null || L.OcvBefore.Max == null) { Console.WriteLine($"Hồ sơ {limPath} thiếu ocvBefore -> không chạy."); return 1; }
         L.ProtV ??= L.PackV ?? (prof.VMin != null && prof.VMax != null ? new NumRange { Min = prof.VMin, Max = prof.VMax } : null);
@@ -483,6 +489,7 @@ public static partial class RigCharge
         pack.ApplyLimits(cfg); cfg.Limits = L;
         if (Arg(a, "--dbc-md5") is { } md5) cfg.DbcMd5 = md5;
         if (L.InsulationMinKohm is double ik) cfg.InsulationMinKohm = ik;
+        if (!(cfg.InsulationMinKohm > 0)) { Console.WriteLine($"Hồ sơ {limPath} đặt cách điện tối thiểu bằng 0 hoặc âm: không được tắt kiểm cách điện -> không chạy."); return 1; }
         if (stage != "hv")
         {
             if (stage == "startstop" && Arg(a, "--rest-flow") is { } rf)
@@ -502,6 +509,8 @@ public static partial class RigCharge
                 cfg.Steps = tf.Steps; _flowNote = $"quy trình '{tf.Name}' {tf.Steps.Count} bước ({string.Join(" → ", tf.Steps.Select(x => x.Mode == StepMode.Rest ? "nghỉ" : x.Current < 0 ? "xả" : "sạc"))})";
                 if (tf.Steps.Count is < 1 or > 10) { Console.WriteLine("Quy trình phải có 1–10 bước -> không chạy."); return 1; }
                 if (tf.Steps.Any(x => x.Mode == StepMode.Loop || x.Cutoffs.Count == 0)) { Console.WriteLine("Quy trình có bước lặp hoặc bước thiếu điều kiện cắt -> không chạy ở nấc charge."); return 1; }
+                if (FlowCheck.TimeProblem(tf) is { Length: > 0 } tBad) { Console.WriteLine($"  Quy trình KHÔNG chạy: {tBad}"); return 1; }
+                if (tf.Steps.FirstOrDefault(x => x.Cutoffs.Any(c => c.Type == CutoffType.Dcir)) is { } dStep) { Console.WriteLine($"  Quy trình KHÔNG chạy: bước '{dStep.Name}' cắt theo nội trở (Dcir) chưa dùng được với pack thật"); return 1; }
                 if (StepOpt.Problem(tf) is { Length: > 0 } optBad) { Console.WriteLine($"  Quy trình KHÔNG chạy: {optBad}"); return 1; }
                 foreach (var x in tf.Steps.Where(x => x.StopOn is { Count: > 0 }))
                     foreach (var k in x.StopOn!.Where(k => _specLim == null || !_specLim.ContainsKey(k)))
@@ -536,16 +545,21 @@ public static partial class RigCharge
         });
         if (stage is "hv" or "charge")
         {   // kiểm NGAY TRÊN GIẤY (không mở thiết bị): hồ sơ + DBC có đủ tên tín hiệu mà chuỗi HV cần không. Chỉ in khoá, không in tên tín hiệu.
-            var need = new (string key, string suffix, bool must)[] { ("HvSts", "HVOnOff_STS", true), ("SysSts", "Sys_STS", true), ("Hvil", "HVIL_STS", true), ("Insulation", "PackInsuRes", true), ("HvReq", "HVOnOff_REQ", true),
-                ("PackVoltage", "HVPackVol_MEAS", false), ("PackCurrent", "PackCur_MEAS", false), ("Soc", "SocActual_EST", false), ("AllowChgCurr", "AllowChgCurr", false), ("CellTempMax", "MaxCellTemp", false) };
+            var need = new (string key, string suffix, bool must)[] { ("PackVoltage", "HVPackVol_MEAS", false), ("PackCurrent", "PackCur_MEAS", false), ("Soc", "SocActual_EST", false), ("AllowChgCurr", "AllowChgCurr", false), ("CellTempMax", "MaxCellTemp", false) }.Concat(MustSignals.Select(m => (m.key, m.suffix, must: true))).ToArray();
             var miss = need.Where(n => prof.Name(dbc, n.key, n.suffix) is not { } nm || !dbc.Messages.Any(m => m.Sig(nm) != null)).ToList();
             Console.WriteLine($"  tín hiệu BMS cần đọc/ghi: {need.Length - miss.Count}/{need.Length} tìm thấy trong DBC" + (miss.Count > 0 ? " · THIẾU: " + string.Join(", ", miss.Select(n => n.key + (n.must ? " (bắt buộc)" : ""))) : ""));
             Console.WriteLine($"  rest-bus: {prof.Frames.Count} khung · CANET {(channel <= 2 ? "10.227.234.5" : "10.227.234.6")}:{(channel % 2 == 1 ? 4001 : 4003)} · dừng khi: BMS im > {lim.BmsSilentMs} ms, HV không còn ON, HVIL hở, quá dòng/áp, tủ báo lỗi, hết {lim.MaxSecs:F0}s, E-STOP, Ctrl+C");
             if (miss.Any(n => n.must)) { Console.WriteLine("  -> thiếu tín hiệu bắt buộc: không chạy."); return 1; }
+            if (SpecSet.MissingSignal(_spec ?? new(), cfg.Steps, dbc) is { Length: > 0 } noSig) { Console.WriteLine($"  KHÔNG chạy: {noSig}"); return 1; }
+            if (SignalCatalog.MissingCommon(cfg.Steps, prof, dbc) is { Length: > 0 } noCom) { Console.WriteLine($"  KHÔNG chạy: {noCom}"); return 1; }
+            if (_spec != null) Console.WriteLine($"  bảng kiểm: {_spec.Count(x => x.On && (x.Min != null || x.Max != null))} mục có giới hạn / {_spec.Count(x => x.On)} mục · {(_specJudge ? "mục không đạt làm cả lần chạy FAIL" : "chỉ ghi nhận, không xét vào kết quả")}");
             if (stage == "charge" && miss.Any(n => n.key is "Soc" or "PackCurrent")) Console.WriteLine("  !! thiếu SOC/dòng từ BMS: nấc charge sẽ không tự dừng theo SOC và không so được dòng BMS.");
         }
         var busy = System.Diagnostics.Process.GetProcesses().Select(p => { try { return p.ProcessName; } catch { return ""; } })
             .Where(n => n.Contains("HSBT", StringComparison.OrdinalIgnoreCase) || n.Contains("SystemPlatform", StringComparison.OrdinalIgnoreCase)).Distinct().ToList();
+#if RB_DAQNAVI && RB_SERIAL
+        if (inProcess && ChargeManager.SimShared != null) busy.Clear();   // mô phỏng (--sim-charge2): tủ, CANET, rơ-le, E-STOP đều giả, không tranh chấp tủ thật. Lần chạy thật vẫn bị chặn.
+#endif
         if (busy.Count > 0) { Console.WriteLine($"  ĐANG CHẠY phần mềm gốc ({string.Join(", ", busy)}) -> không chạy song song. Tắt nó trước."); return 2; }
         if (_hisDir != null && _hisModel == "" && _hisBar != "") _hisModel = RigHis.ModelOf(_hisDir, _hisBar);   // tự nhận model theo mẫu mã sản xuất của trang Model pack
         if (stage is "hv" or "charge") Console.WriteLine(_hisDir != null ? $"  ghi Lịch sử console: {_hisDir} · model \"{_hisModel}\" · mã sản xuất \"{_hisBar}\"" : "  KHÔNG ghi Lịch sử console (thêm --his <thư mục console> --model <tên> --barcode <mã> để ghi)");
@@ -556,7 +570,7 @@ public static partial class RigCharge
             if (stage is not ("hv" or "charge")) { Console.WriteLine("  in-process chỉ dùng cho nấc hv/charge."); return 1; }
             var ictx = new ChargeCtx { Channel = channel, Stage = stage, Ip = ip, Prof = prof, Dbc = dbc, Cfg = cfg, Lim = lim,
                 NoCrash = a.Contains("--no-crash"), HoldMs = (long)Num(a, "--hold", 10) * 1000, VictorArg = Arg(a, "--victor"),
-                InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, SpecLim = _specLim,
+                InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, SpecLim = _specLim, Spec = _spec, SpecJudge = _specJudge, DbcName = _dbcName,
                 HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
             var rr = ChargeManager.Start(ictx, cabWriter!, rtOf!, cabOk, onDone);
             Console.WriteLine(rr.ok ? $"  [in-process] đã khởi động {rr.msg}" : $"  [in-process] KHÔNG khởi động được: {rr.msg}");
@@ -589,6 +603,8 @@ public static partial class RigCharge
         {
             var st = f.Steps[i];
             if (st.Mode != StepMode.Rest) return $"bước {i + 1} '{st.Name}' là {st.Mode} (không phải NGHỈ)";
+            if (st.Rules is { Count: > 0 }) return $"bước {i + 1} có điều kiện theo tín hiệu — phải chạy có pack để đọc BMS";
+            if (st.Ranges is { Count: > 0 }) return $"bước {i + 1} có điều kiện ngoài khoảng — phải chạy có pack để đọc BMS";
             if (st.Cutoffs.Count != 1) return $"bước {i + 1} phải có đúng 1 điều kiện cắt theo thời gian";
             var c = st.Cutoffs[0];
             if (c.Type != CutoffType.Time || c.Cmp != Cmp.Ge) return $"bước {i + 1}: điều kiện cắt phải là Time >= giây";
@@ -622,6 +638,10 @@ public static partial class RigCharge
     /// <summary>Yêu cầu dừng có trình tự cho MỘT kênh (console/WMS đặt file; luồng kênh thấy thì tự dừng). Mỗi kênh một file.</summary>
     public static string StopReqPath(int ch) => Path.Combine(Path.GetTempPath(), $"rb-rig-stop-ch{ch}.req");
     private static bool _canLog;            // --can-log: ghi mọi khung BMS của lần chạy vào can.csv trong thư mục Lịch sử
+    public const string DefaultProfile = @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json", DefaultDbc = @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc";
+    /// <summary>Tín hiệu DBC phải có thì chuỗi đóng HV mới chạy được (khoá hồ sơ, hậu tố tên).</summary>
+    public static readonly (string key, string suffix)[] MustSignals = { ("HvSts", "HVOnOff_STS"), ("SysSts", "Sys_STS"), ("Hvil", "HVIL_STS"), ("Insulation", "PackInsuRes"), ("HvReq", "HVOnOff_REQ") };
+    private static List<SpecItem>? _spec; private static bool _specJudge = true; private static string _dbcName = "";
     private static string _packCodeSig = "";   // tên tín hiệu mã pack BMS (--pack-code); rỗng = không kiểm
     private static long _dcIgnore;          // bit cảnh báo DC của tủ được được cho qua (mặc định bit 58 DBC offline; --stop-on-dbc-offline để dừng)
     private static FileStream? _linkLock;   // giữ tới khi tiến trình thoát
@@ -887,7 +907,7 @@ public static partial class RigCharge
 
             // ---- nấc hv / charge ----
             // ctx == null (subprocess): tham số riêng của kênh lấy từ static (dòng lệnh). ctx != null (in-process nhiều kênh): từ ctx (không dùng chung static).
-            ctx ??= new ChargeCtx { InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, SpecLim = _specLim, HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
+            ctx ??= new ChargeCtx { InsReq = _insReq, MaxAh = _maxAh, CellCount = _cellCount, CanLog = _canLog, DcIgnore = _dcIgnore, Sup = _sup, SpecLim = _specLim, Spec = _spec, SpecJudge = _specJudge, DbcName = _dbcName, HisDir = _hisDir, HisId = _hisId, HisModel = _hisModel, HisBar = _hisBar };
             string canIp = channel <= 2 ? "10.227.234.5" : "10.227.234.6"; int port = channel % 2 == 1 ? 4001 : 4003;
             var (vicIpDef, vicSrc) = VictorCrashSignal.ForChannel(channel);
             IChannelDo dio; bool ownCard = shared == null;
@@ -951,6 +971,8 @@ public static partial class RigCharge
             bool userStop = false; Console.CancelKeyPress += (_, e) => { e.Cancel = true; userStop = true; };
             var rh = RigHis.Open(ctx.HisDir, channel, stage, ctx.HisModel, ctx.HisBar, id: ctx.HisId);
             var tele = new BmsTelemetry(prof, dbc) { CellCount = ctx.CellCount }; string stopWho = "người vận hành bấm Ctrl+C"; try { File.Delete(StopReqPath(channel)); } catch { } using var tl = rh != null ? new TeleLog(rh.Dir, ctx.CanLog) : null;
+            var spec = ctx.Spec == null ? null : new SpecRun(ctx.Spec, ctx.SpecJudge && stage == "charge") { Dbc = ctx.DbcName }; var specGet = SpecRun.Getter(fb, tele); long nextSpec = 0;
+            var meter = new StepMeter(fb, tele, new() { ["@soc"] = nSoc ?? "", ["@v"] = nV ?? "", ["@i"] = nI ?? "" }); StepRuleEngine? rules = null;   // điều kiện của bước theo tín hiệu (StepRules.cs)
             void Ev(string kind, string text) => tl?.Event(Now() / 1000.0, kind, text);
             string lastNote = ""; long fallMs = -1; double iAtStop = double.NaN; long nextRep = 0, runAt = -1, baseDc = 0, baseAc = 0; bool sawCharge = false; (string why, bool done)? res = null;
             Action<bool, string>? liveRef = null;   // để khối catch bên dưới báo "đã xong" cho giao diện (Live là hàm cục bộ trong try)
@@ -965,6 +987,7 @@ public static partial class RigCharge
                         Hv = fb.HvSts, Sys = fb.SysSts, HvilOk = fb.HvilOk, InsKohm = fb.InsulationKohm, BmsV = fb.BmsVolt < 0 ? null : RigLive.N(fb.BmsVolt), BmsI = RigLive.N(fb.PackCur), Soc = fb.Soc < 0 ? null : RigLive.N(fb.Soc), TempMax = RigLive.N(fb.CellTempMax), AllowChg = fb.AllowChg < 0 ? null : RigLive.N(fb.AllowChg),
                         CabStatus = rt?.StatusName ?? "", CabV = rt != null ? RigLive.N(rt.V) : null, CabI = rt != null ? RigLive.N(rt.I) : null, CabStep = rt != null ? $"{rt.StepId}/{rt.StepNum}" : "", Log = liveLog.TakeLast(14).ToList(),
                         HisId = rh?.Id ?? "", Cells = tele.Cells.Select(x => RigLive.N(x)).ToArray(), Temps = tele.Temps.Select(x => RigLive.N(x)).ToArray(), Tele = tele.Val.ToDictionary(kv => kv.Key, kv => RigLive.N(kv.Value)) };
+                    if (spec != null) ls.Checks = spec.Rows(done);
                     ls.Tele["AhChg"] = Math.Round(tele.AhChg, 3); ls.Tele["AhDis"] = Math.Round(tele.AhDis, 3); ls.Tele["WhChg"] = Math.Round(tele.WhChg, 1); ls.Tele["WhDis"] = Math.Round(tele.WhDis, 1);
                     if (tele.Dcir.Count > 0) ls.Tele["DcirPackMohm"] = tele.Dcir[^1].PackMohm;
                     RigLive.Write(ls, shared?.LivePathFn?.Invoke(channel));
@@ -975,7 +998,7 @@ public static partial class RigCharge
                     foreach (var (id, data) in bus.ReadFrames(2))
                     {
                         var m = dbc.ById(id); if (m == null || !m.Transmitter.Contains("BMS", StringComparison.OrdinalIgnoreCase)) continue;
-                        fb.BmsOnline = true; fb.LastBmsMs = now; tl?.Can(now, id, data); tele.Feed(m, data);
+                        fb.BmsOnline = true; fb.LastBmsMs = now; tl?.Can(now, id, data); tele.Clock = now; tele.Feed(m, data);
                         foreach (var s in m.Signals)
                         {
                             if (s.Name != nHv && s.Name != nSys && s.Name != nHvil && s.Name != nIns && s.Name != nV && s.Name != nI && s.Name != nSoc && s.Name != nAllow && s.Name != nT) continue;
@@ -1013,6 +1036,14 @@ public static partial class RigCharge
                     {   // E-STOP: Abort gửi 0x0302 Stop tới tủ rồi mở rơ-le NGAY, không chờ (anh Hoài quyết 07/12/2026)
                         orch.Abort("E-STOP/guard mất an toàn"); break;
                     }
+                    if (spec != null) spec.InsKohm = orch.InsulationRead;
+                    if (spec is { BeforeDone: false } && orch.Phase == StartPhase.OcvChecked)
+                    {   // bảng kiểm "trước khi sạc": chụp lúc HV vừa đóng, chưa có dòng, trước khi nạp quy trình
+                        string? sw = spec.Snap("before", now / 1000.0, specGet);
+                        foreach (var r in spec.Rows().Where(r => r.Stage == "before" && r.Status is "fail" or "nodata")) { string m = $"[kiểm trước khi sạc] {r.Name}: {(r.Status == "fail" ? "ngoài giới hạn" : "không có số đo")}"; Console.WriteLine("  " + m); liveLog.Add(m); Ev("check", m); }
+                        if (sw != null && res == null) { res = (sw, false); orch.BeginStop(now, sw); }
+                    }
+                    if (spec is { AfterDone: false } && orch.Phase == StartPhase.StopKl15Off) spec.Snap("after", now / 1000.0, specGet);   // "sau khi sạc": dòng đã về 0, số đo cuối BMS báo
                     if (ctx.Sup != null && !trimDone && orch.Phase == StartPhase.OcvChecked)
                     {   // SOC ban đầu đã thoả điều kiện cắt của các bước đầu (vd pack SOC thấp, bước 1 là xả tới SOC cao hơn) -> không nạp các bước đó, tránh tủ xả/sạc một nhịp rồi mới nhảy
                         trimDone = true; int skip = RigFlowSupervisor.SkipLeading(cfg.Steps, fb.Soc);
@@ -1035,7 +1066,15 @@ public static partial class RigCharge
                         if (ctx.Sup != null && res is { done: true } rto && rto.why.StartsWith("hết thời gian")) res = (rto.why + " — quy trình chưa chạy hết", false);   // quy trình nhiều bước: hết giờ KHÔNG phải hoàn tất
                         if (res == null && ctx.Sup != null && rt != null && rtAt >= 0 && now - rtAt < 3000 && RigFlowSupervisor.StepUsable((int)rt.Status))
                         {
+                            meter.Tick(now, rt.StepId, rt);
                             var fa = ctx.Sup.Tick(rt.StepId, fb.Soc, fb.PackCur, now, fb.BmsVolt);
+                            if (fa.act == RigFlowSupervisor.Act.None && ctx.Sup.Pending < 0)
+                            {   // điều kiện theo tín hiệu DBC / tủ / tính toán của bước đang chạy
+                                rules ??= new StepRuleEngine(cfg.Steps);
+                                if (rules.Check(now, rt.StepId, meter.Get) is { } rh2) fa = ctx.Sup.Apply(rh2.rule, rh2.why, rt.StepId, now);
+                                foreach (var n in rules.Notes) { Console.WriteLine($"  t={now / 1000.0:F1}s [quy trình] {n}"); liveLog.Add($"t={now / 1000.0:F1}s [quy trình] {n}"); Ev("flow", n); } rules.Notes.Clear();
+                                if (spec != null) spec.StepNg = rules.Ng;
+                            }
                             if (fa.act == RigFlowSupervisor.Act.Finish) res = (fa.why, true);
                             else if (fa.act == RigFlowSupervisor.Act.Fault) res = (fa.why, false);
                             else if (fa.act == RigFlowSupervisor.Act.Jump)
@@ -1053,7 +1092,13 @@ public static partial class RigCharge
                                 ErrorLevel = errLev, InsulationKohm = fb.InsulationKohm, CabI = rt.I, BmsI = fb.PackCur };
                             if (stepGuard.Check(rt.StepId, cfg.Steps[rt.StepId - 1], gm, now) is { } gwhy) res = (gwhy, false);
                         }
-                        if (res != null) orch.BeginStop(now, res.Value.why);
+                        if (res == null && spec != null && now >= nextSpec)
+                        {   // bảng kiểm "trong khi sạc" + điều kiện ngoài khoảng của bước, 10 lần/giây
+                            nextSpec = now + 100; bool live = rt != null && rtAt >= 0 && now - rtAt < 3000 && RigFlowSupervisor.StepUsable((int)rt.Status) && rt.StepId >= 1 && rt.StepId <= cfg.Steps.Count;
+                            if (spec.During(now, live ? rt!.StepId : 0, fb.PackCur, specGet) is { } dw) res = (dw, false);
+                            else if (live && (ctx.Sup == null || ctx.Sup.Pending < 0) && spec.CheckRanges(now, rt!.StepId, cfg.Steps[rt.StepId - 1], meter.Get) is { } rw) res = (rw, false);
+                        }
+                        if (res != null) { spec?.End(); orch.BeginStop(now, res.Value.why); }
                     }
                     else
                     {
@@ -1111,7 +1156,7 @@ public static partial class RigCharge
                 Console.WriteLine($"  !! LỖI bất ngờ kênh {channel} ở pha {orch.Phase}: {ex}");
                 try { orch.Abort("lỗi phần mềm: " + ex.Message); Console.WriteLine(orch.AbortStopSent ? "  đã gửi Stop 0x0302 xuống tủ trước khi cắt KL15. [fail-safe]" : "  (chưa tới pha gửi lệnh xuống tủ hoặc không gửi được Stop)"); } catch { }
                 try { Ev("end", $"Aborted — lỗi phần mềm: {ex.Message}"); liveRef?.Invoke(true, "Aborted — lỗi phần mềm: " + ex.Message); } catch { }
-                try { rh?.End(false, false, "lỗi phần mềm: " + ex.Message); } catch { }
+                try { rh?.End(false, false, "lỗi phần mềm: " + ex.Message, spec); } catch { }
                 throw;
             }
             finally
@@ -1127,7 +1172,7 @@ public static partial class RigCharge
             if (fallTrace.Count > 0) Console.WriteLine("  [đo BMS] dòng BMS sau Stop: " + string.Join(" · ", fallTrace));
             if (stopAt >= 0 && Math.Abs(iAtStop) >= 1 && fallMs < 0 && bmsFallMs < 0) Console.WriteLine($"  [đo] lúc Stop dòng tủ {iAtStop:F1} A; KHÔNG thấy dòng về dưới 1 A trước khi kết thúc chuỗi dừng");
             Console.WriteLine($"  KẾT QUẢ nấc {stage}: {orch.Phase} — {orch.Note}" + (res != null ? $" | lý do dừng: {res.Value.why} ({(res.Value.done ? "đạt điều kiện kết thúc" : "DỪNG BẢO VỆ")})" : ""));
-            if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
+            if (rh != null) { var (jr, jw) = rh.End(orch.Phase == StartPhase.Stopped && res is { done: true }, userStop, res?.why ?? orch.Note, spec); Console.WriteLine($"  Lịch sử console: {rh.Id} -> {jr} — {jw}"); }
             return orch.Phase == StartPhase.Stopped && res is { done: true } ? 0 : 4;
         }
         finally { cts.Cancel(); life?.Dispose(); ownWriter?.Dispose(); estop?.Dispose(); }

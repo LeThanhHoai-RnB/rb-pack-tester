@@ -60,6 +60,9 @@ public sealed class Cutoff
     }
 }
 
+/// <summary>Điều kiện "ngoài khoảng thì FAIL, dừng": Signal = Current/Voltage/Soc/Temp/CellVMax/CellVMin hoặc tên tín hiệu BMS trong DBC. Chỉ PC xét, không gửi xuống tủ.</summary>
+public sealed class RangeRule { public string Signal { get; set; } = ""; public double Min { get; set; } public double Max { get; set; } }
+
 public sealed class TestStep
 {
     public string Name { get; set; } = "";
@@ -77,6 +80,9 @@ public sealed class TestStep
     public List<string>? StopOn { get; set; }       // mục vượt giới hạn hồ sơ thì TỰ DỪNG (null/rỗng = chỉ ghi Không đạt)
     public bool LimitByBms { get; set; }            // hạ dòng bước xuống mức BMS cho phép lúc bắt đầu (chỉ hạ)
     public int LogMs { get; set; }                  // chu kỳ ghi số liệu của PC trong bước, ms (0 = mặc định 2000)
+    public List<RangeRule>? Ranges { get; set; }    // tín hiệu phải nằm trong khoảng suốt bước; ngoài khoảng thì FAIL và dừng (VinFast yc #4)
+    /// <summary>Điều kiện theo tín hiệu bất kỳ (xem StepRules.cs). PC xét, không gửi xuống tủ.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public List<StepRule>? Rules { get; set; }
     public double SettleMvPerMin { get; set; }      // bước nghỉ: kết thúc sớm khi điện áp pack trôi dưới ngưỡng này (0 = tắt)
 }
 
@@ -102,7 +108,7 @@ public sealed class TestFlow
         var f = Load(path);
         var off = f.Steps.Where(s => !s.Enabled).Select(s => s.Name).ToList();
         if (off.Count == 0) return f;
-        if (f.Steps.Any(s => s.Mode == StepMode.Loop || s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo)))
+        if (f.Steps.Any(s => s.Mode == StepMode.Loop || s.Cutoffs.Any(c => c.Action == CutoffAction.JumpTo) || (s.Rules?.Any(r => r.Action == RuleAction.JumpTo) ?? false)))
             throw new InvalidDataException("quy trình có bước đang TẮT cùng với bước lặp/JumpTo — số thứ tự bước sẽ lệch; bật lại bước hoặc bỏ lặp/JumpTo");
         f.Steps.RemoveAll(s => !s.Enabled);
         if (f.Steps.Count == 0) throw new InvalidDataException("mọi bước của quy trình đều đang TẮT");
@@ -123,6 +129,7 @@ public sealed class FlowRunner
     private long _stepStart, _runStart;
     private readonly double _maxStepSec, _maxTotalSec;   // C2: trần an toàn (0 = tắt)
     private readonly Dictionary<int, int> _loopLeft = new();
+    private StepRuleEngine? _rules;   // điều kiện theo tín hiệu: ở chạy thử nhanh chỉ xét được số đo chung, tín hiệu riêng của BMS thì bỏ qua
 
     public FlowState State { get; private set; } = FlowState.Idle;
     public int StepIndex => _cur;
@@ -165,8 +172,21 @@ public sealed class FlowRunner
                 default: Advance(nowMs); return State;
             }
         }
+        if (s.Rules is { Count: > 0 } && (_rules ??= new StepRuleEngine(_flow.Steps, ignoreLost: true)).Check(nowMs, _cur + 1, k => RuleGet(m, k)) is { rule: { } ru } hit)
+        {
+            if (ru.Action == RuleAction.Fail) { State = FlowState.Error; Note = hit.why + " → FAIL"; }
+            else if (ru.Action == RuleAction.Stop) { State = FlowState.Complete; Note = hit.why + " → hoàn tất"; }
+            else if (ru.Action == RuleAction.JumpTo) Goto(ru.JumpTo - 1, nowMs);
+            else Advance(nowMs);
+        }
         return State;
     }
+
+    private static double RuleGet(in StepMeas m, string src) => src switch
+    {
+        "@stepS" => m.StepMs / 1000.0, "@soc" => m.Soc, "@v" or "@cabV" => m.V, "@iabs" or "@cabI" => Math.Abs(m.I), "@cabP" => Math.Abs(m.V * m.I), "T:CellTMax" => m.T, "@stepAh" => m.CapacityAh,
+        _ => double.NaN,
+    };
 
     /// <summary>Setpoint tủ cần áp cho bước hiện tại (để nạp 0x0202 / hiển thị).</summary>
     public (StepMode mode, double value) Setpoint()

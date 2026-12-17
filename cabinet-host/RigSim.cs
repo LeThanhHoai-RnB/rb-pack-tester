@@ -66,7 +66,7 @@ public static class RigSim
     // ── Tủ giả ──
     private sealed class FakeCab : ISxWriter
     {
-        public sealed class Ch { public int Status = (int)ChannelStatus.Complete, StepId = 3, StepNum = 3; public double I; public long StepStart; public bool Running; }
+        public sealed class Ch { public int Status = (int)ChannelStatus.Complete, StepId = 3, StepNum = 3; public double I, Scale = 1; public long StepStart; public bool Running; }
         private readonly object _lk = new(); private byte _sn = 1;
         private readonly Dictionary<(ushort, byte), SxAck> _acks = new();
         private readonly Dictionary<int, ChannelRt> _rt = new();
@@ -108,7 +108,7 @@ public static class RigSim
                     if (c.Running && c.StepId >= 1 && c.StepId <= Steps.Count)
                     {
                         var s = Steps[c.StepId - 1];
-                        c.I = s.Mode == StepMode.Rest ? 0 : s.Current;
+                        c.I = s.Mode == StepMode.Rest ? 0 : s.Current * c.Scale;
                         c.Status = (int)(s.Mode == StepMode.Rest ? ChannelStatus.Shelve : s.Current >= 0 ? ChannelStatus.Charge : ChannelStatus.Discharge);
                         var tc = s.Cutoffs.FirstOrDefault(x => x.Type == CutoffType.Time);
                         if (tc != null && Ms - c.StepStart >= tc.Value * 1000)
@@ -130,7 +130,7 @@ public static class RigSim
         private readonly DbcMessage _reqMsg; private readonly DbcSignal _reqSig;
         private readonly List<(DbcMessage m, DbcSignal s, Func<double> val)> _sig = new();
         private volatile bool _hvReq; private long _hvSince = -1, _last = Ms; private int _hv;
-        public double Soc, Ocv, CapAh, Volt; public readonly List<string> Problems = new();
+        public double Soc, Ocv, CapAh, Volt, Temp = 28; public bool TempSilent; public string TempSig = ""; private uint _tempId; public readonly List<string> Problems = new();
         public BmsModel(int ch, RigProfile prof, Dbc dbc, SimChannelDo dio, FakeVictor vic, FakeCab cab, double ocv, double soc, double capAh)
         {
             _ch = ch; _dbc = dbc; _do = dio; _vic = vic; _cab = cab; Ocv = ocv; Volt = ocv; Soc = soc; CapAh = capAh;
@@ -144,7 +144,8 @@ public static class RigSim
             }
             Add("HvSts", "HVOnOff_STS", () => _hv); Add("SysSts", "Sys_STS", () => 1); Add("Hvil", "HVIL_STS", () => 0);
             Add("Insulation", "PackInsuRes", () => 3000); Add("PackVoltage", "HVPackVol_MEAS", () => Volt); Add("PackCurrent", "PackCur_MEAS", () => Cur);
-            Add("Soc", "SocActual_EST", () => Soc); Add("AllowChgCurr", "AllowChgCurr", () => 60); Add("CellTempMax", "MaxCellTemp", () => 28);
+            Add("Soc", "SocActual_EST", () => Soc); Add("AllowChgCurr", "AllowChgCurr", () => 60); Add("CellTempMax", "MaxCellTemp", () => Temp);
+            TempSig = prof.Name(dbc, "CellTempMax", "MaxCellTemp") ?? ""; _tempId = dbc.Messages.FirstOrDefault(x => x.Sig(TempSig) != null)?.Id ?? 0;
         }
         public double Cur { get; private set; }
         public bool Powered => _do.GetBit((_ch - 1) * 8 + (int)ChLine.BmsPower) && _do.GetBit((_ch - 1) * 8 + (int)ChLine.Kl15);
@@ -161,7 +162,7 @@ public static class RigSim
             Soc += Cur * dt / 3600.0 / CapAh * 100.0; Volt = Ocv + Cur * 0.05;
             var frames = new Dictionary<uint, byte[]>();
             foreach (var (m, s, v) in _sig) { if (!frames.TryGetValue(m.Id, out var d)) frames[m.Id] = d = new byte[8]; SignalCodec.PackPhys(s, v(), d); }
-            foreach (var kv in frames) outp.Add((kv.Key, kv.Value));
+            foreach (var kv in frames) if (!(TempSilent && kv.Key == _tempId)) outp.Add((kv.Key, kv.Value));
             return outp;
         }
     }
@@ -226,14 +227,14 @@ public static class RigSim
 
     private static string? A(List<string> a, string k) { int i = a.IndexOf(k); return i >= 0 && i + 1 < a.Count ? a[i + 1] : null; }
 
-    /// <summary>--sim-charge2 [--scenario ok|canloss|rtloss|estop|all] --profile1/--dbc1/--limits1 … --profile2/--dbc2/--limits2 …
+    /// <summary>--sim-charge2 [--scenario ok|canloss|rtloss|estop|range|all] --profile1/--dbc1/--limits1 … --profile2/--dbc2/--limits2 …
     /// (bỏ trống = mặc định của --rig-charge). Mã thoát 0 = mọi kiểm đạt.</summary>
     public static int Run(List<string> a)
     {
         string which = (A(a, "--scenario") ?? "all").ToLowerInvariant();
-        var all = new[] { "ok", "canloss", "rtloss", "estop" };
+        var all = new[] { "ok", "canloss", "rtloss", "estop", "range", "rule", "rulelost" };
         var list = which == "all" ? all : all.Where(x => x == which).ToArray();
-        if (list.Length == 0) { Console.WriteLine("--scenario phải là ok | canloss | rtloss | estop | all"); return 1; }
+        if (list.Length == 0) { Console.WriteLine("--scenario phải là ok | canloss | rtloss | estop | range | rule | rulelost | all"); return 1; }
         var tee = new Tee(Console.Out); Console.SetOut(tee);
         int fail = 0; var summary = new List<string>();
         foreach (var sc in list)
@@ -264,12 +265,25 @@ public static class RigSim
          {"Name":"Charge","Mode":"CC","Current":20,"Cutoffs":[{"Type":"Soc","Cmp":"Ge","Value":30.6,"Action":"Next","SignalKey":0},{"Type":"Time","Cmp":"Ge","Value":3000,"Action":"Stop","SignalKey":0}]},
          {"Name":"Rest","Mode":"Rest","Current":0,"Cutoffs":[{"Type":"Time","Cmp":"Ge","Value":4,"Action":"Stop","SignalKey":0}]}]}
         """);
+        // bảng kiểm giả (số của mô phỏng, không phải giới hạn pack) + Lịch sử riêng của mô phỏng
+        string hisDir = Path.Combine(tmp, "data"), specF = Path.Combine(tmp, "sim-spec.json"); try { Directory.Delete(hisDir, true); } catch { } Directory.CreateDirectory(hisDir);
+        File.WriteAllText(specF, "{\"limits\":{\"insulationMinKohm\":100,\"soc\":{\"min\":5,\"max\":95},\"socAfter\":{\"min\":5,\"max\":95},\"chargeCurrent\":{\"min\":19,\"max\":21},\"dischargeCurrent\":{\"min\":19,\"max\":21}}}");
+        if (sc == "range") File.WriteAllText(flow, "{\"Name\":\"sim-ngoai-khoang\",\"Steps\":[{\"Name\":\"Charge\",\"Mode\":\"CC\",\"Current\":20,\"Ranges\":[{\"Signal\":\"Current\",\"Min\":19,\"Max\":21}],\"Cutoffs\":[{\"Type\":\"Time\",\"Cmp\":\"Ge\",\"Value\":30,\"Action\":\"Next\"}]},{\"Name\":\"Rest\",\"Mode\":\"Rest\",\"Cutoffs\":[{\"Type\":\"Time\",\"Cmp\":\"Ge\",\"Value\":6,\"Action\":\"Stop\"}]}]}");
+        if (sc.StartsWith("rule"))
+        {   // điều kiện theo tín hiệu DBC: nhiệt độ lấy đúng tên tín hiệu trong DBC của từng kênh không biết trước -> quy trình dùng DBC kênh 1; hai kênh phải cùng DBC
+            string p1 = A(a, "--profile1") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json", d1 = A(a, "--dbc1") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc"; string ts = RigProfile.Load(p1).Name(Dbc.LoadFiles(d1), "CellTempMax", "MaxCellTemp")!;
+            string T(string op, double v, string act, string more = "") => "{\"When\":[{\"Signal\":\"" + ts + "\",\"Op\":\"" + op + "\",\"Value\":" + v.ToString(System.Globalization.CultureInfo.InvariantCulture) + "}" + more + "],\"HoldS\":1,\"Action\":" + act + "}";
+            File.WriteAllText(flow, "{\"Name\":\"sim-tin-hieu\",\"Steps\":[" +
+                "{\"Name\":\"Charge\",\"Mode\":\"CC\",\"Current\":20,\"Cutoffs\":[{\"Type\":\"Time\",\"Value\":60,\"Action\":\"Stop\"}],\"Rules\":[" + T("Ge", 45, "\"Fail\"") + "," + T("Ge", 31, "\"Ng\"") + "," + T("Ge", 31, "\"JumpTo\",\"JumpTo\":3", ",{\"Signal\":\"Time\",\"Op\":\"Ge\",\"Value\":12}") + "]}," +
+                "{\"Name\":\"KhongChay\",\"Mode\":\"CC\",\"Current\":-20,\"Cutoffs\":[{\"Type\":\"Time\",\"Value\":60,\"Action\":\"Next\"}]}," +
+                "{\"Name\":\"Rest\",\"Mode\":\"Rest\",\"Cutoffs\":[{\"Type\":\"Time\",\"Value\":4,\"Action\":\"Stop\"}]}]}");
+        }
         if (A(a, "--sim-flow") is { } userFlow) flow = userFlow;   // thử một quy trình có sẵn (vd toàn bước nghỉ, dòng 0)
         cab.Steps = TestFlow.LoadActive(flow).Steps;
         var args = new Dictionary<int, List<string>>();
         foreach (int ch in new[] { 1, 2 })
         {
-            var l = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", flow, "--victor", "127.0.0.1", "--ins-settle", "2", "--restbus-settle", "2", "--max-secs", "180", "--go" };
+            var l = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", flow, "--victor", "127.0.0.1", "--ins-settle", "2", "--restbus-settle", "2", "--max-secs", "180", "--his", hisDir, "--barcode", "SIM-A9-" + ch, "--spec", A(a, "--sim-spec") ?? specF, "--go" };
             foreach (var k in new[] { "profile", "dbc", "limits" }) if (A(a, $"--{k}{ch}") is { } v) { l.Add("--" + k); l.Add(v); }
             args[ch] = l;
             string profPath = A(a, $"--profile{ch}") ?? @"C:\RnB\rnbc-r059-hwtest\hwtest\profiles\vf3-ckd.json", dbcPath = A(a, $"--dbc{ch}") ?? @"D:\test\01-VF3_Power_CAN_Matrix_v4.1.1.1.dbc",
@@ -303,6 +317,9 @@ public static class RigSim
                         injected = true;
                         if (sc == "canloss") { Console.WriteLine("  >>> [sim] CHÈN LỖI: CANET cắt kết nối kênh 2"); canet.Drop(2); }
                         else if (sc == "rtloss") { Console.WriteLine("  >>> [sim] CHÈN LỖI: tủ ngừng gửi realtime (cả hai kênh)"); cab.Frozen = true; }
+                        else if (sc == "range") { if (Ms < injectAt + 6000) injected = false; else { Console.WriteLine("  >>> [sim] CHÈN LỖI: dòng kênh 2 tụt còn một nửa"); cab.Chs[2].Scale = 0.5; } }
+                        else if (sc == "rule") { if (Ms < injectAt + 5000) injected = false; else { Console.WriteLine("  >>> [sim] nhiệt độ BMS: kênh 1 lên 33, kênh 2 lên 50"); bms[1].Temp = 33; bms[2].Temp = 50; } }
+                        else if (sc == "rulelost") { Console.WriteLine("  >>> [sim] CHÈN LỖI: BMS kênh 2 ngừng phát khung nhiệt độ, các khung khác vẫn phát"); bms[2].TempSilent = true; }
                         else if (sc == "estop") { Console.WriteLine("  >>> [sim] CHÈN LỖI: nhấn E-STOP"); estop.EstopOk = false; }
                     }
                 }
@@ -333,9 +350,33 @@ public static class RigSim
         chk.Add((Cnt(SxCmd.FileStart, 1) == 1 && Cnt(SxCmd.FileStart, 2) == 1, "tủ nhận đúng một Start cho mỗi kênh"));
         chk.Add((!clog.Any(x => x.cmd is 0x0306 or 0x0106), "không gửi lệnh cấm 0x0306 / 0x0106"));
         chk.Add((StopBeforeRelay(1) && StopBeforeRelay(2), "mỗi kênh: Stop 0x0302 tới tủ TRƯỚC khi mở KL15/BMS+"));
+        JsonSpec(1, out var f1, out var r1); JsonSpec(2, out var f2, out var r2);
+        void JsonSpec(int ch, out List<SpecRow> rows, out string result)
+        {
+            rows = new(); result = ""; var st = new FileHisStore(Path.Combine(hisDir, "his")); var run = st.ListRuns().FirstOrDefault(x => x.Channel == ch); if (run == null) return; result = run.Result + " — " + run.Reasons;
+            string p = Path.Combine(hisDir, "his", run.Id, "checks.json"); if (!File.Exists(p)) return;
+            using var d = System.Text.Json.JsonDocument.Parse(File.ReadAllText(p)); rows = System.Text.Json.JsonSerializer.Deserialize<List<SpecRow>>(d.RootElement.GetProperty("rows").GetRawText())!;
+        }
+        string RS(List<SpecRow> l, string id) => l.FirstOrDefault(x => x.Id == id)?.Status ?? "";
+        chk.Add((f1.Count > 0 && f2.Count > 0, "mỗi kênh ghi bảng kiểm riêng (checks.json)"));
         switch (sc)
         {
+            case "range":
+                chk.Add((Rc(1) == 0 && r1.StartsWith("Pass"), "kênh 1 trong khoảng suốt (kể cả lúc chuyển bước sạc → nghỉ): chạy hết, PASS"));
+                chk.Add((Rc(2) != 0 && r2.StartsWith("Fail") && r2.Contains("ngoài khoảng"), "kênh 2 dòng ra ngoài khoảng: tự dừng, FAIL, ghi đúng lý do"));
+                chk.Add((RS(f2, "during.ichg") == "fail" && RS(f1, "during.ichg") == "pass", "bảng kiểm 'trong khi sạc': dòng sạc kênh 2 NG, kênh 1 OK"));
+                break;
+            case "rule":
+                chk.Add((Cnt(SxCmd.Jump, 1) == 1 && outp.Contains("nhảy bước 3"), "kênh 1: hai điều kiện ghép VÀ cùng đúng -> PC gửi đúng một lệnh nhảy thẳng tới bước 3"));
+                chk.Add((Rc(1) == 0 && r1.StartsWith("Fail") && r1.Contains("ngoài mức đặt"), "kênh 1: điều kiện 'ghi NG' không dừng quy trình, nhưng kết quả chung FAIL"));
+                chk.Add((Rc(2) != 0 && Cnt(SxCmd.Jump, 2) == 0 && r2.StartsWith("Fail") && r2.Contains("FAIL, dừng"), "kênh 2: điều kiện 'FAIL và dừng' theo tín hiệu DBC -> dừng có trình tự, ghi đúng lý do"));
+                break;
+            case "rulelost":
+                chk.Add((Rc(2) != 0 && r2.Contains("mất tín hiệu"), "kênh 2: tín hiệu đang dùng làm điều kiện ngừng phát -> trạm dừng, dù BMS vẫn phát khung khác"));
+                chk.Add((Rc(1) == 0 && Cnt(SxCmd.Jump, 1) == 0, "kênh 1: tín hiệu còn phát, không điều kiện nào đạt -> chạy tới hết thời gian của bước"));
+                break;
             case "ok":
+                if (A(a, "--sim-spec") == null) chk.Add((new[] { f1, f2 }.All(f => new[] { "before.ins", "before.soc", "after.soc", "during.ichg", "during.idis" }.All(k => RS(f, k) == "pass" || (k.StartsWith("during") && RS(f, k) == "skip"))) && (RS(f1, "during.ichg") == "pass" || RS(f2, "during.ichg") == "pass") && r1.StartsWith("Pass") && r2.StartsWith("Pass"), "bảng kiểm trước / trong / sau: đạt (đoạn dòng quá ngắn = không áp dụng), kết quả chung PASS"));
                 chk.Add((Rc(1) == 0 && Rc(2) == 0, "cả hai kênh chạy hết quy trình xả → sạc → nghỉ (mã 0)"));
                 chk.Add((End(1) > 0 && End(2) > End(1) + 3000, $"kênh 1 xong trước kênh 2 {(End(2) - End(1)) / 1000.0:F1} s mà kênh 2 vẫn chạy tiếp tới hết"));
                 {   // kết nối CANET chỉ được đóng SAU khi kênh cuối đã dừng (Stop cuối cùng đã tới tủ); đóng sớm hơn = kênh xong trước kéo sập kênh còn chạy

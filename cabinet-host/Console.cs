@@ -22,7 +22,7 @@ public sealed class SimChannel
     [JsonIgnore] public CancellationTokenSource? Cts;
 }
 
-public sealed class RbConsole
+public sealed partial class RbConsole
 {
     private static readonly JsonSerializerOptions J = new() { IncludeFields = true, PropertyNameCaseInsensitive = true };
     private readonly string _dir;
@@ -177,7 +177,9 @@ public sealed class RbConsole
         string id; try { id = _his.StartRun(new RunRecord { Model = pm.Name, Flow = "rig-charge", Channel = ch, BarCode = bc, Source = "live" }); } catch (Exception e) { return (false, "", "", "", "không tạo được lần chạy trong Lịch sử: " + e.Message); }
         var args = new List<string> { "--rig-charge", ch.ToString(), "--stage", "charge", "--flow", fpath, "--model", pm.Name, "--barcode", bc, "--his", _dir, "--his-id", id, "--can-log",
             "--max-secs", Math.Clamp(st.PackRunMaxSecs, 60, 36000).ToString() };
-        if (!string.IsNullOrWhiteSpace(st.DbcPath)) { args.Add("--dbc"); args.Add(st.DbcPath.Trim()); }              // đổi file DBC (yc #10)
+        if (EffDbc(pm, st) is { source: "model" or "station" } ed) { args.Add("--dbc"); args.Add(ed.path); }   // file DBC theo model (yc #10); "packrun" đã có sẵn trong extra
+        if (pm.Profile != "" && File.Exists(pm.Profile)) { args.Add("--spec"); args.Add(pm.Profile); }   // bảng kiểm trước/trong/sau (yc #1, #2)
+        if (!pm.SpecJudge) args.Add("--no-spec-judge");
         if (!string.IsNullOrWhiteSpace(st.PackCodeSignal)) { args.Add("--pack-code"); args.Add(st.PackCodeSignal.Trim()); }  // check mã pack BMS (yc #8)
         args.AddRange(SplitArgs(extra)); args.Add("--go");
         string plog = Path.Combine(_dir, "pack-test-log", $"console-{DateTime.Now:yyyyMMdd-HHmmss}-ch{ch}.txt");
@@ -230,6 +232,10 @@ public sealed class RbConsole
         public string ApprovedBy { get; set; } = ""; public string ApprovedAt { get; set; } = ""; public string FlowHash { get; set; } = "";
         // Đường dẫn file hồ sơ giới hạn pack (pack-ho-so-LOCAL\*.json) để sinh báo cáo đầy đủ bằng công cụ python. Để trống = không bật nút Báo cáo đầy đủ.
         public string Profile { get; set; } = "";
+        /// <summary>File DBC riêng của model (nhiều file cách nhau bằng ;). Trống = theo PackRun của model, rồi tới file chung của trạm.</summary>
+        public string Dbc { get; set; } = "";
+        /// <summary>true = mục không đạt trong bảng kiểm trước/trong/sau làm cả lần chạy FAIL. Model chỉ để thử hoặc sạc bù thì tắt.</summary>
+        public bool SpecJudge { get; set; } = true;
     }
     /// <summary>Một model có thể có nhiều mẫu mã sản xuất, cách nhau bằng ; , hoặc khoảng trắng.</summary>
     public static string[] PnList(string? s) => (s ?? "").Split(new[] { ';', ',', ' ', '\t', '\r', '\n', '/' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -483,13 +489,18 @@ public sealed class RbConsole
                 _audit.Record(who, "settings-save");
                 return Json(new { ok = true });
             }
+            if (path == "/api/models/checks") return ModelChecks(method, Q(query, "name") ?? "", reqBody, who);
+            if (path == "/api/models/dbc") return ModelDbc(method, Q(query, "name") ?? "", reqBody, who);
+            if (method == "GET" && path == "/api/models/signals") return ModelSignals(Q(query, "name") ?? "");
+            if (method == "GET" && path == "/api/runs/export") return RunsExport(query, who);
+            if (method == "GET" && path == "/api/run/checks") return RunChecks(Q(query, "id") ?? "");
             if (path == "/api/models/limits") return ModelLimits(method, Q(query, "name") ?? "", reqBody, who);
             if (path == "/api/models")
             {
-                if (method == "GET") return Json(LoadModels().Select(x => new { x.Name, x.PnPattern, x.Flow, x.Note, x.SocEndMin, x.SocEndMax, x.PackVMin, x.PackVMax, x.TempMax, x.ApprovedBy, x.ApprovedAt, Approval = ApprovalState(x) }));
+                if (method == "GET") return Json(LoadModels().Select(x => new { x.Name, x.PnPattern, x.Flow, x.Note, x.SocEndMin, x.SocEndMax, x.PackVMin, x.PackVMax, x.TempMax, x.SpecJudge, x.Dbc, x.ApprovedBy, x.ApprovedAt, Approval = ApprovalState(x) }));
                 var m = JsonSerializer.Deserialize<PackModel>(reqBody, J) ?? new();
                 m.ApprovedBy = ""; m.ApprovedAt = ""; m.FlowHash = "";     // lưu lại = phải duyệt lại
-                if (string.IsNullOrEmpty(m.Profile)) m.Profile = LoadModels().FirstOrDefault(x => string.Equals(x.Name, m.Name, StringComparison.OrdinalIgnoreCase))?.Profile ?? "";   // sửa model trên giao diện không được làm mất hồ sơ giới hạn
+                if (LoadModels().FirstOrDefault(x => string.Equals(x.Name, m.Name, StringComparison.OrdinalIgnoreCase)) is { } was) { if (string.IsNullOrEmpty(m.Profile)) m.Profile = was.Profile; m.Dbc = was.Dbc; m.SpecJudge = was.SpecJudge; } else m.Dbc = "";   // sửa model trên giao diện không được làm mất hồ sơ giới hạn
                 static double? Lim(double? v, double lo, double hi) => v is { } x && !double.IsNaN(x) ? Math.Clamp(x, lo, hi) : null;
                 m.SocEndMin = Lim(m.SocEndMin, 0, 100); m.SocEndMax = Lim(m.SocEndMax, 0, 100); m.PackVMin = Lim(m.PackVMin, 0, 2000); m.PackVMax = Lim(m.PackVMax, 0, 2000); m.TempMax = Lim(m.TempMax, -50, 200);
                 m.Name = Clip(m.Name, 40).Replace(",", ""); m.PnPattern = string.Join("; ", PnList(Clip(m.PnPattern, 300))); m.Flow = FlowSafe(m.Flow); m.Note = Clip(m.Note, 200);
@@ -560,7 +571,7 @@ public sealed class RbConsole
                 return Json(new { ok = c != null });
             }
             if (method == "GET" && path == "/api/runs")
-                return Json(_his.ListRuns().Take(200).Select(r => new { r.Id, r.Model, r.Flow, r.BarCode, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, samples = _his.SampleCount(r.Id) }));
+                return Json(_his.ListRuns().Where(r => InDays(r.StartIso, Day(Q(query, "from")), Day(Q(query, "to")))).Take(Day(Q(query, "from")) + Day(Q(query, "to")) == "" ? 200 : 2000).Select(r => new { r.Id, r.Model, r.Flow, r.BarCode, r.Channel, r.StartIso, r.EndIso, r.Result, r.Source, samples = _his.SampleCount(r.Id) }));
             if (method == "GET" && path == "/api/run") return RunDetail(Q(query, "id") ?? "");
             if (method == "POST" && path == "/api/rig/stop")
             {   // yêu cầu lần chạy dòng lệnh (hv/charge) dừng có trình tự: ghi file yêu cầu, tiến trình đang chạy tự đọc
@@ -600,9 +611,11 @@ public sealed class RbConsole
                 File.Delete(p); _audit.Record(who, "flow-delete", name);
                 return Json(new { ok = true });
             }
+            if (method == "GET" && path == "/api/flow/signals") return FlowSignals(query);
             if (path is "/api/flows" or "/api/flow" or "/api/validate")
             {
-                var res = _flows.Handle(method, path, query, reqBody);
+                List<string> fw = new(); if (method == "POST" && FlowGuard(path, query, reqBody, out fw) is { } stopIt) return stopIt;
+                var res = _flows.Handle(method, path, query, reqBody); if (res.status == 200 && fw.Count > 0) res.body = WithWarnings(res.body, fw);
                 if (method == "POST" && path == "/api/flow" && res.status == 200) _audit.Record(who, "flow-save", Q(query, "name") ?? "");
                 return res;
             }
@@ -689,6 +702,7 @@ public sealed class RbConsole
             if (mn != null && mx != null && mn > mx) return Err(400, $"bad_limits: {k} min > max");
             string? cur = Find(k); var old = cur != null ? lim[cur] as System.Text.Json.Nodes.JsonObject : null; double? omn = old == null ? null : Get(old, "min"), omx = old == null ? null : Get(old, "max");
             if (omn == mn && omx == mx) continue;
+            if (k == "ocvBefore" && (omn != null && mn == null || omx != null && mx == null)) return (400, "application/json", JsonSerializer.Serialize(new { error = "điện áp pack trước khi đóng HV là điều kiện an toàn: sửa được, không để trống được" }));
             if (cur != null) lim.Remove(cur);
             if (mn != null || mx != null) { var o = new System.Text.Json.Nodes.JsonObject(); if (mn != null) o["min"] = mn; if (mx != null) o["max"] = mx; lim[cur ?? k] = o; }
             changed.Add(k);   // KHÔNG ghi giá trị vào nhật ký (giới hạn pack là dữ liệu của khách)

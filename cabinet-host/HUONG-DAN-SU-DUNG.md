@@ -44,10 +44,10 @@ Dữ liệu của trạm (lịch sử lần chạy, quy trình, model, tài kho�
 | Trang | Nội dung |
 |---|---|
 | Tổng quan | Trạng thái 4 kênh, kết nối thiết bị, lần chạy đang diễn ra |
-| Kênh | Chọn model, nhập/scan mã pack, chạy và dừng từng kênh |
+| Kênh | Chọn model, nhập/scan mã pack, chạy và dừng từng kênh; **bảng kiểm trước / trong / sau khi sạc** của lần chạy hiện ngay trên thẻ kênh |
 | Quy trình | Soạn các bước sạc, xả, nghỉ và điều kiện cắt |
 | Model pack | Gắn mã PN với quy trình, tiêu chí Đạt/Không đạt, **Spec kiểm**, duyệt model |
-| Lịch sử | Danh sách lần chạy, đồ thị, xuất CSV, báo cáo |
+| Lịch sử | Danh sách lần chạy lọc theo ngày và kết quả, đồ thị, báo cáo, **xuất log tổng hợp** |
 | Thiết bị, Nghiệm thu, Trạng thái phần mềm | Kiểm thiết bị ngoại vi, nghiệm thu trạm, phiên bản |
 | Cài đặt | Thông tin trạm, file DBC, thư mục báo cáo tự động, WMS |
 | Tài khoản | Người dùng và quyền (Xem, Vận hành, Quản trị) |
@@ -67,44 +67,61 @@ Lệnh từ WMS (cổng 8090) chạy đúng trình tự trên, không cần thao
 
 ## 6. Soạn quy trình (trang Quy trình)
 
-Mỗi bước có: tên, chế độ (CC sạc/xả dòng không đổi, nghỉ…), dòng đặt, và các điều kiện cắt.
+Mỗi bước có: tên, chế độ (CC sạc/xả dòng không đổi, nghỉ…), dòng đặt, và một bảng điều kiện.
 
 **Bật/tắt từng bước:** mỗi bước có ô đánh dấu ở cột đầu. Bỏ dấu = bước đó **không được nạp xuống tủ** và không chạy. Dùng để bỏ qua bước sạc, bước xả hoặc bước test mà không phải xoá. Lưu ý:
 - Nếu bước cuối bị tắt, điều kiện "sang bước kế" của bước cuối còn lại tự đổi thành "dừng".
 - Phần mềm từ chối chạy nếu mọi bước đều tắt, hoặc quy trình vừa có bước tắt vừa có bước lặp/nhảy bước.
 - Sửa quy trình xong, model dùng quy trình đó phải được Quản trị duyệt lại.
 
-**Điều kiện cắt** — mỗi dòng một điều kiện, theo mẫu:
+**Bảng điều kiện của bước.** Mỗi dòng gồm: tín hiệu, cách so sánh, giá trị, thời gian giữ, hành động.
 
-```
-<Loại> <>= hoặc <=> <giá trị> <Hành động>
-```
+1. Chọn model ở ô **Tín hiệu theo model**. Phần mềm đọc file DBC của model đó và đưa mọi tín hiệu BMS vào danh sách.
+2. Ở bước cần sửa, bấm **Thêm điều kiện** hoặc bấm một **Mẫu**.
+3. Gõ vài chữ vào ô tín hiệu để tìm, rồi chọn. Bên cạnh hiện nguồn (BMS, Tủ, Tính toán) và đơn vị.
+4. Chọn cách so sánh: `≥`, `≤`, `=`, `trong khoảng`, `ngoài khoảng`. Nhập giá trị.
+5. **Giữ (giây)**: điều kiện phải đúng liên tục bấy lâu mới tác động. 0 = tác động ngay.
+6. Chọn hành động.
 
-| Loại | Ý nghĩa | Đơn vị |
+Các dòng là "hoặc": chỉ cần một dòng đạt. Muốn hai dòng phải **cùng đúng**, tích ô **Và** ở dòng dưới.
+
+| Hành động | Tác dụng |
+|---|---|
+| Sang bước kế | Kết thúc bước, chạy bước tiếp theo. Ở bước cuối là hết quy trình |
+| Nhảy tới bước | Nhảy tới số bước đã nhập |
+| Kết thúc (đạt) | Hết quy trình, dừng bình thường |
+| FAIL và dừng | Dừng theo trình tự bình thường, kết quả Không đạt |
+| Ghi NG, chạy tiếp | Không dừng, nhưng kết quả cuối là Không đạt |
+| Chỉ cảnh báo | Chỉ ghi vào nhật ký, không đổi kết quả |
+
+**Tín hiệu có sẵn cho mọi model:**
+
+| Tên | Ý nghĩa | Đơn vị |
 |---|---|---|
 | `Time` | Thời gian của bước | giây |
 | `Soc` | SOC do BMS báo | % |
-| `Voltage` | Điện áp pack | V |
-| `Current` | Dòng điện | A |
-| `Capacity` | Dung lượng đã nạp/xả trong bước | Ah |
-| `Energy` | Năng lượng trong bước | Wh |
-| `Power` | Công suất | kW |
-| `Temp` | Nhiệt độ cao nhất | °C |
-| `CellVMax` / `CellVMin` | Điện áp cell cao nhất / thấp nhất | V |
+| `Voltage`, `Current` | Điện áp, dòng điện (trị số) do BMS báo | V, A |
+| `Temp`, `TempMin` | Nhiệt độ cell cao nhất, thấp nhất | °C |
+| `CellVMax`, `CellVMin` | Điện áp cell cao nhất, thấp nhất | V |
+| `CabVoltage`, `CabCurrent` | Điện áp, dòng điện (trị số) do tủ đo | V, A |
+| `Power` | Công suất do tủ đo | W |
+| `Capacity`, `Energy` | Dung lượng, năng lượng trong bước | Ah, Wh |
+| `CellVDiff` | Chênh áp cell | mV |
+| `TempDiff` | Chênh nhiệt độ cell | °C |
+| `TempRise` | Độ tăng nhiệt từ đầu bước | °C |
+| `CurDiff` | Lệch dòng giữa tủ và BMS | A |
 
-Hành động: `Next` (sang bước kế), `Stop` (dừng quy trình), `JumpTo n` (nhảy tới bước n).
+**Cần biết:**
 
-Ví dụ:
+- Bước nào cũng phải có một dòng `Time ≥` (thời gian tối đa, 1 đến 36000 giây). Tủ tự đếm thời gian này, không phụ thuộc máy tính.
+- Điều kiện theo tín hiệu do máy tính xét, không xét 5 giây đầu của bước. Không dùng thay cho bảo vệ của tủ và BMS.
+- Tín hiệu đang dùng làm điều kiện mà ngừng phát quá khoảng 7 giây thì trạm dừng và ghi "mất tín hiệu". Áp dụng cả cho bước cắt theo SOC. Riêng dòng "Chỉ cảnh báo" thì chỉ ghi nhật ký.
+- **Chạy thử (dry-run)** chỉ xét được các tín hiệu có sẵn, không xét tín hiệu riêng trong DBC.
+- Các số trong mẫu chỉ là ví dụ, không phải giới hạn của pack.
 
-```
-Soc >= 31 Next          sạc tới SOC 31 % thì sang bước kế
-Soc <= 31 Next          xả về SOC 31 % thì sang bước kế
-Time >= 3000 Stop       quá 3000 giây thì dừng
-Temp >= 45 Stop         nhiệt độ từ 45 °C thì dừng
-CellVMax >= 3.6 Stop    cell cao nhất từ 3,6 V thì dừng
-```
+**Khi bấm Lưu**, phần mềm kiểm trước và từ chối nếu: bước thiếu thời gian tối đa; nhảy tới bước không có; khoảng bị ngược; quá 10 bước; tín hiệu không có trong DBC của model đang dùng quy trình; dòng đặt vượt trần dòng trong hồ sơ model. Quy trình lưu từ trước vẫn dùng được, không phải soạn lại.
 
-Dưới bảng bước có dòng **Mẫu điều kiện cắt**: bấm vào ô điều kiện của một bước, rồi bấm một mẫu để thêm, sau đó sửa con số. Các số trong mẫu chỉ là ví dụ, không phải giới hạn của pack.
+**Phần luôn bật, không tắt được trên giao diện:** trình tự đóng và cắt HV, E-STOP, kiểm cách điện và HVIL, giới hạn dòng/áp của tủ và của hồ sơ pack. Khoảng điện áp pack trước khi đóng HV sửa được nhưng không xoá trống được.
 
 ### Lựa chọn cho từng bước và từng giai đoạn (ô tích)
 
@@ -128,7 +145,19 @@ Các mục tự dừng: áp cell (`cellVRun`), chênh áp cell (`cellVdiff`), nh
 - **Tiêu chí Đạt/Không đạt** của model: SOC cuối, điện áp pack cuối, nhiệt độ cao nhất. Để trống = không xét.
 - **Duyệt:** Quản trị bấm *Duyệt* sau khi kiểm model. Sửa model, quy trình hoặc spec thì model trở về "chưa duyệt".
 
-**Sửa Spec kiểm** (chỉ Quản trị): bấm nút **Spec kiểm** ở model. Bảng hiện các thông số và hai ô Nhỏ nhất / Lớn nhất:
+Bấm nút **Spec kiểm** ở model (chỉ Quản trị). Trang có ba phần: file DBC của model, bảng kiểm trước / trong / sau, và giới hạn dùng chung.
+
+**Bảng kiểm trước / trong / sau khi sạc**
+
+- Mỗi giai đoạn là một danh sách mục. Bấm **xoá** để bỏ một mục; mục có sẵn đã xoá nằm ở dòng "Đã xóa", bấm để lấy lại.
+- **Thêm mục:** ở dòng cuối của giai đoạn, chọn tín hiệu trong DBC của model, đặt tên, nhập nhỏ nhất / lớn nhất / đơn vị rồi bấm *Thêm mục*. Cuối cùng bấm **Lưu**.
+- Ô để trống = lấy theo giới hạn dùng chung (số mờ). Nhập số = giới hạn riêng của mục đó. Mục không có giới hạn nào thì chỉ ghi số đo, không đánh giá.
+- **Dừng khi NG:** tích thì lần chạy tự dừng khi mục đó ngoài giới hạn (trong khi sạc: liên tục 2 giây).
+- **Mục không đạt làm cả lần chạy FAIL:** đang tích thì chỉ cần một mục NG hoặc không có số đo là kết quả chung FAIL. Bỏ tích với model chỉ dùng để thử, sạc bù hay sạc hồi.
+- Trong khi sạc, dòng điện chỉ đánh giá ở đoạn ổn định (bỏ 5 giây đầu và 2 giây cuối mỗi đoạn). Quy trình không có bước xả thì mục dòng xả ghi "không áp dụng".
+- Xoá một mục ở bảng này **không** bỏ điều kiện chặn đóng điện: cửa sổ SOC, điện áp pack, cách điện, HVIL ở giới hạn dùng chung vẫn chặn như cũ.
+
+**Giới hạn dùng chung của hồ sơ:** bảng các thông số và hai ô Nhỏ nhất / Lớn nhất:
 
 | Thông số | Dùng ở |
 |---|---|
@@ -138,14 +167,16 @@ Các mục tự dừng: áp cell (`cellVRun`), chênh áp cell (`cellVdiff`), nh
 | HVIL HS / LS, Pack ERROR Level, nhiệt độ shunt | Trước và sau; ERROR Level và shunt cả trong khi chạy |
 | Dòng sạc, dòng xả, điện áp cell khi có dòng, BMS_HV_Sts, trạng thái rơ-le chính | Bảng "trong khi chạy" |
 
-- Để trống cả hai ô = **bỏ** thông số đó khỏi danh sách kiểm. Nhập số = **thêm** vào danh sách kiểm.
+- Để trống cả hai ô = thông số đó không có giới hạn chung.
 - Nhiều model có thể dùng chung một hồ sơ spec; bảng ghi rõ các model bị ảnh hưởng.
 - Mỗi lần lưu, phần mềm giữ bản sao hồ sơ cũ (`.bak-ngày-giờ`) và ghi vào nhật ký ai đã đổi thông số nào.
-- Cửa sổ SOC, điện áp pack, cách điện và HVIL **trước khi chạy** còn được phần mềm dùng để chặn không cho đóng điện khi pack ngoài giới hạn. Các thông số còn lại dùng để đánh giá trong báo cáo.
+- Cửa sổ SOC, điện áp pack, cách điện và HVIL **trước khi chạy** còn được phần mềm dùng để chặn không cho đóng điện khi pack ngoài giới hạn. Các thông số còn lại dùng cho bảng kiểm và báo cáo.
 
-## 8. File DBC (trang Cài đặt)
+## 8. File DBC
 
-Ô **Đường dẫn file DBC**: ghi đường dẫn tới file DBC trên máy trạm (ví dụ `D:/dbc/ten-file.dbc`) rồi Lưu. Lần chạy kế tiếp dùng file này để giải mã BMS. Để trống = dùng file khai trong hồ sơ của model. Khi VinFast cập nhật DBC (ví dụ thêm nhiệt độ shunt cho pack LC), chỉ cần chép file mới vào máy và sửa ô này.
+Mỗi model dùng một file DBC riêng: **Model pack → Spec kiểm → File DBC của model**. Trang ghi rõ file đang dùng, khai ở đâu, số tín hiệu BMS và ngày của file. Khi VinFast cập nhật DBC, chép file mới vào máy, chọn file đó rồi bấm *Đổi file*; model phải được duyệt lại. File sai hoặc không đọc được thì phần mềm từ chối.
+
+Thứ tự áp dụng: file khai riêng cho model → file trong cấu hình chạy của model → file chung ở trang **Cài đặt** → file mặc định của phần mềm. File chung ở Cài đặt không còn đè lên model đã có file riêng.
 
 ## 9. Báo cáo và file log
 
@@ -160,7 +191,9 @@ Thư mục mặc định: `D:\rb-console-data\bao-cao-tu-dong`. Đổi ở **Cà
 
 **Bằng tay:** trang **Lịch sử** → chọn lần chạy → *Báo cáo*.
 
-Báo cáo gồm: thông tin lần chạy và kết quả; quy trình áp dụng; diễn biến thực tế; **kiểm tra trước khi chạy**; **kiểm tra trong khi chạy** (giá trị nhỏ nhất – lớn nhất khi tủ ra dòng); **kiểm tra sau khi chạy**; đồ thị; nội trở DCIR; cảnh báo và sự kiện. Mỗi dòng kiểm ghi số đo thật, tiêu chí của spec và đánh giá Đạt/Không đạt. Thông số chưa khai spec hiện "chưa có trong hồ sơ" và không được đánh giá.
+**Log tổng hợp:** trang **Lịch sử** → chọn *Từ ngày*, *đến ngày* và kết quả (Tất cả / Đạt / Không đạt) → *Xuất log tổng hợp*. File CSV có 5 cột: `S/N, SOC thực tế, Kênh sạc, Ngày giờ sạc xả, Program Result`. Lần chạy bị dừng giữa chừng tính là FAIL.
+
+Báo cáo gồm: thông tin lần chạy và kết quả; quy trình áp dụng; diễn biến thực tế; **kiểm tra trước khi chạy**; **kiểm tra trong khi chạy** (giá trị nhỏ nhất – lớn nhất khi tủ ra dòng); **kiểm tra sau khi chạy**; đồ thị; nội trở DCIR; cảnh báo và sự kiện. Mỗi dòng kiểm ghi số đo thật, tiêu chí của spec và đánh giá Đạt/Không đạt. Thông số chưa khai spec hiện "chưa có trong hồ sơ" và không được đánh giá. Ba bảng này là đúng bảng phần mềm đã chấm lúc chạy và quyết định kết quả PASS/FAIL (các lần chạy trước bản 16/12/2026 vẫn lập báo cáo theo cách cũ).
 
 Mục **Số liệu theo từng chu trình** của báo cáo có một bảng cho mỗi giai đoạn và mỗi bước (Đọc trước, Đóng HV, từng bước sạc / xả / nghỉ, Đọc sau, Tắt nguồn), chỉ gồm các nhóm đã tích trong quy trình. Số liệu mới gồm: lệch dòng tủ–BMS, độ tăng nhiệt, độ hồi áp lúc nghỉ, thời gian đóng HV, thời gian giữ nguồn BMS sau khi tắt KL15. Tín hiệu mà BMS không phát thì ghi "không có tín hiệu".
 
@@ -180,8 +213,7 @@ Trên đồ thị của kênh và của lần chạy, bấm vào tên một đư
 |---|---|
 | Đọc mã pack từ BMS để so với mã scan | Chưa dùng được: các file DBC hiện có không có tín hiệu mã pack. Cần VinFast cho biết tín hiệu hoặc lệnh chẩn đoán để đọc. Ô "Tín hiệu mã pack" ở Cài đặt để trống. |
 | Điện áp HVIL HS / LS | Phần mềm đọc và đánh giá khi BMS phát khung chứa hai tín hiệu này; có lần chạy BMS không phát, khi đó báo cáo để trống. |
-| Nhiệt độ shunt của pack LC | Chờ file DBC cập nhật từ VinFast; khi có chỉ cần đổi file DBC (mục 8). |
-| Kiểm Pack ERROR Level liên tục trong lúc chạy để tự dừng | Hiện mới đánh giá trong báo cáo (trước, trong, sau); chưa tự dừng lần chạy theo ERROR Level. |
+| Nhiệt độ shunt của pack LC | Chờ file DBC cập nhật từ VinFast; khi có chỉ cần đổi file DBC của model (mục 8). |
 | File log dạng .xlsx giống hệt trạm Phase I | Hiện xuất .csv (Excel mở được) và .html. |
 
 ## 12. Xử lý sự cố thường gặp

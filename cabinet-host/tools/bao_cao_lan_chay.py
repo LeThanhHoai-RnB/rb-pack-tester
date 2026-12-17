@@ -320,6 +320,25 @@ def main():
             out.append((name, span(a_, b_, d, unit) if a_ is not None else "—", crit(lo, hi, unit, d), jj(a_, b_, lo, hi)))
         return out
 
+    # ---- Bảng kiểm do phần mềm chấm lúc chạy (checks.json, từ 16/12/2026): báo cáo in đúng bảng đã quyết định Đạt/Không đạt, không tự chấm lại.
+    chk = None
+    try:
+        chk = json.load(open(os.path.join(rd, "checks.json"), encoding="utf-8"))
+    except Exception:
+        chk = None
+    CST = {"pass": '<b class="ok">Đạt</b>', "fail": '<b class="ng">Không đạt</b>', "nodata": '<b class="ng">Không đạt</b> (không có số đo)', "skip": "không áp dụng"}
+    def chk_rows(stage):
+        out = []
+        for r in chk["rows"]:
+            if r["Stage"] != stage:
+                continue
+            d, u = int(r["Digits"]), r["Unit"]
+            lo_, hi_ = r["Lo"], r["Hi"]
+            val = "—" if lo_ is None else fmt(lo_, d, u) if abs(hi_ - lo_) < 10 ** (-d) / 2 else f"{fmt(lo_, d)} – {fmt(hi_, d, u)}"
+            name_ = html.escape(r["Name"]) + (f" ({html.escape(r['Signal'])})" if r.get("Signal") else "")
+            out.append((name_, val, crit(r["Min"], r["Max"], u, d) if r["Min"] is not None or r["Max"] is not None else "chưa có trong hồ sơ", CST.get(r["Status"], "")))
+        return out
+
     # ================= Số liệu theo từng chu trình (VinFast 16/12/2026) =================
     # Ô tích nằm trong file quy trình: Steps[i].Measure (nhóm số liệu), Steps[i].StopOn (mục tự dừng), Phases (đọc trước / đóng HV / đọc sau / tắt nguồn).
     # Không khai = tất cả. Giới hạn chỉ lấy từ hồ sơ model; mục chưa có giới hạn thì ghi số, không đánh giá.
@@ -580,11 +599,21 @@ def main():
         if t == "Time":
             return f"đủ {fmt(v, 0)} s → {act}"
         return f"{t} {c.get('Cmp')} {v} → {act}"
+    def rule_txt(r):
+        ops = {"Ge": "≥", "Le": "≤", "Eq": "="}
+        one = lambda w: (f"{w.get('Signal')} {ops[w.get('Op')]} {w.get('Value'):g}" if w.get("Op") in ops else
+                         f"{w.get('Signal')} {'trong' if w.get('Op') == 'In' else 'ngoài'} {w.get('Value'):g}–{w.get('Value2') or 0:g}")
+        act = {"Next": "sang bước kế", "Stop": "kết thúc", "JumpTo": f"nhảy tới bước {r.get('JumpTo')}", "Fail": "FAIL và dừng", "Ng": "ghi NG, chạy tiếp", "Warn": "cảnh báo"}.get(r.get("Action"), r.get("Action"))
+        hold = f", giữ {r['HoldS']:g} s" if r.get("HoldS") else ""
+        return e(" và ".join(one(w) for w in r.get("When", [])) + hold + f" → {act}")
+    def conds_txt(s):
+        rg = [e(f"{r.get('Signal')} ngoài {r.get('Min'):g}–{r.get('Max'):g}, giữ 4 s → FAIL và dừng") for r in s.get("Ranges") or []]
+        return "; ".join([cut_txt(c) for c in s.get("Cutoffs", [])] + rg + [rule_txt(r) for r in s.get("Rules") or []])
     step_rows = []
     for i, s in enumerate(flow.get("Steps", []), 1):
         cur = s.get("Current") or 0
         kind = "Xả" if cur < 0 else "Sạc" if cur > 0 else "Nghỉ"
-        step_rows.append((i, kind, mode_vn.get(s.get("Mode"), s.get("Mode")), fmt(abs(cur), 0, "A") if cur else "—", "; ".join(cut_txt(c) for c in s.get("Cutoffs", []))))
+        step_rows.append((i, kind, mode_vn.get(s.get("Mode"), s.get("Mode")), fmt(abs(cur), 0, "A") if cur else "—", conds_txt(s)))
 
     # ---- diễn biến thực tế
     seg_rows, bands = [], []
@@ -653,7 +682,7 @@ def main():
             ("Model pack", e(run.get("Model", ""))), ("Mã sản xuất", e(run.get("BarCode", ""))),
             ("Quy trình", e(flow.get("Name", ""))), ("Mã lần chạy", e(a.run)),
             ("Bắt đầu – kết thúc", f"{e(run.get('StartIso', '')[:19].replace('T', ' '))} – {e((run.get('EndIso') or '')[:19].replace('T', ' '))}"),
-            ("Phiên bản phần mềm", e(a.ver or "—"))]) + "</table>")
+            ("File DBC", e((chk or {}).get("dbc") or "—")), ("Phiên bản phần mềm", e(a.ver or "—"))]) + "</table>")
     H.append(f"<div class='verdict {res_cls}'>KẾT QUẢ: {e(res_vn)}</div>")
     if run.get("Reasons"):
         H.append(f"<div class='note'>Ghi chú của phần mềm: {e(run['Reasons'])}</div>")
@@ -719,9 +748,11 @@ def main():
     H.append(f"<div class='note'>Tổng đếm theo dòng BMS: sạc {fmt(ah_c, 3, 'Ah')}, xả {fmt(ah_d, 3, 'Ah')}. Thời gian tính từ lúc phần mềm bắt đầu trình tự; toàn bộ lần chạy dài {hms(t1)} (phút:giây).</div>")
 
     H.append("<h2>3. Kiểm tra trước khi chạy</h2>")
-    H.append(f"<div class='note'>Số đo tại t = {hms(before['t'])}, ngay trước khi tủ bắt đầu bước đầu tiên.</div>")
-    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(before, "soc", "ocvBefore", True, "cellVBefore")))
-    _dur = during_rows()
+    H.append(f"<div class='note'>Số đo tại t = {hms(chk['tBefore'] if chk and chk.get('tBefore') is not None else before['t'])}, ngay trước khi tủ bắt đầu bước đầu tiên.</div>")
+    bf_ = chk_rows("before") if chk else check_rows(before, "soc", "ocvBefore", True, "cellVBefore")
+    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], bf_))
+    _dur = chk_rows("during") if chk else during_rows()
+    af_ = chk_rows("after") if chk else check_rows(after, "socAfter", "ocvAfter", False, "cellVAfter")
     H.append("<h2>4. Kiểm tra trong khi chạy</h2>")
     if _dur:
         H.append("<div class='note'>Giá trị nhỏ nhất – lớn nhất trong toàn bộ thời gian tủ ra dòng (|I| &gt; 1 A).</div>")
@@ -729,12 +760,12 @@ def main():
     else:
         H.append("<div class='note'>Lần chạy này tủ không ra dòng nên không có số đo trong khi chạy.</div>")
     H.append("<h2>5. Kiểm tra sau khi chạy</h2>")
-    H.append(f"<div class='note'>Số đo tại t = {hms(after['t'])}, cuối bước nghỉ.</div>")
-    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], check_rows(after, "socAfter", "ocvAfter", False, "cellVAfter")))
+    H.append(f"<div class='note'>Số đo tại t = {hms(chk['tAfter'] if chk and chk.get('tAfter') is not None else after['t'])}, {'khi dòng đã về 0, trước khi cắt nguồn BMS' if chk else 'cuối bước nghỉ'}.</div>")
+    H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], af_))
 
     H.append("<h2 class='pb'>6. Số liệu theo từng chu trình</h2>")
     H.append("<div class='note'>Mỗi khối là một giai đoạn hoặc một bước của quy trình, chỉ gồm các nhóm số liệu đã tích trong quy trình. Hạng mục chưa có giới hạn trong hồ sơ model thì chỉ ghi số đo, không đánh giá. "
-             "Các dòng Đạt / Không đạt ở đây không quyết định kết quả chung của lần chạy.</div>")
+             + ("Kết quả chung của lần chạy do các bảng ở mục 3, 4, 5 quyết định; các dòng Đạt / Không đạt ở mục này là số liệu tham khảo.</div>" if chk and chk.get("judge") else "Các dòng Đạt / Không đạt ở đây không quyết định kết quả chung của lần chạy.</div>"))
     for name_, note_, body_ in cyc:
         H.append(f"<h3 style='font-size:11pt;margin:9pt 0 2pt'>{e(name_)}</h3>" + (f"<div class='note'>{e(note_)}</div>" if note_ else ""))
         H.append(table(["Hạng mục", "Số đo", "Tiêu chí (hồ sơ model)", "Đánh giá"], body_))
@@ -784,7 +815,7 @@ def main():
             w.writerow(["Mã pack", run.get("BarCode", ""), "Model", run.get("Model", ""), "Kênh", f"A9-{run.get('Channel', '')}", "Kết quả", "PASS" if run.get("Result") == "Pass" else "FAIL"])
             w.writerow(["Bắt đầu", (run.get("StartIso") or "")[:19].replace("T", " "), "Kết thúc", (run.get("EndIso") or "")[:19].replace("T", " "), "Mã lần chạy", run.get("Id", "")])
             w.writerow(["Giai đoạn", "Hạng mục", "Số đo", "Tiêu chí", "Đánh giá"])
-            for stage, body in (("Trước khi chạy", check_rows(before, "soc", "ocvBefore", True, "cellVBefore")), ("Trong khi chạy", _dur), ("Sau khi chạy", check_rows(after, "socAfter", "ocvAfter", False, "cellVAfter"))):
+            for stage, body in (("Trước khi chạy", bf_), ("Trong khi chạy", _dur), ("Sau khi chạy", af_)):
                 for row in body:
                     w.writerow([stage] + [strip(c) for c in row])
         print("đã ghi", csv_path)
@@ -801,7 +832,17 @@ def main():
         with open(vf_path, "w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f)
             w.writerow(["TestCaseNo", "TestCaseName", "TestCaseResult", "TestItemNo", "TestItemName", "MeasuredValue", "MinRange", "MaxRange", "UnitType", "Result"])
-            for ci, (name_, note_, body_) in enumerate(cyc, 1):
+            ci0 = 0
+            if chk:   # bảng đã quyết định kết quả: giá trị, giới hạn, đơn vị lấy thẳng từ checks.json
+                g = lambda x, d: "" if x is None else f"{x:.{d}f}"
+                for ci0, (stg, cname) in enumerate((("before", "Before Charge"), ("during", "Charging"), ("after", "After Charge")), 1):
+                    rs = [r for r in chk["rows"] if r["Stage"] == stg and r["Status"] != "skip"]
+                    case = "NG" if any(r["Status"] in ("fail", "nodata") for r in rs) else "OK" if any(r["Status"] == "pass" for r in rs) else ""
+                    for ii, r in enumerate(rs, 1):
+                        d = int(r["Digits"]); a_, b_ = g(r["Lo"], d), g(r["Hi"], d)
+                        w.writerow([ci0, cname, case, ii, r["Vf"] or r["Name"], a_ if a_ == b_ else f"{a_} ~ {b_}", "" if r["Min"] is None else r["Min"], "" if r["Max"] is None else r["Max"], r["Unit"],
+                                    {"pass": "OK", "fail": "NG", "nodata": "NG"}.get(r["Status"], "")])
+            for ci, (name_, note_, body_) in enumerate([x for x in cyc if not (chk and x[0] in ("Đọc trước", "Đọc sau"))], ci0 + 1):
                 res_ = [strip(r[3]) for r in body_]
                 case = "NG" if "Không đạt" in res_ else "OK" if "Đạt" in res_ else ""
                 for ii, r in enumerate(body_, 1):

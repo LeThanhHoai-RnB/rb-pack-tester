@@ -51,10 +51,16 @@ public sealed class FileHisStore : IHisStore
     private string AlarmsCsvPath(string runId) => Path.Combine(Dir(runId), "alarms.csv");
     private string RunJsonPath(string runId) => Path.Combine(Dir(runId), "run.json");
 
+    private static readonly object _idLock = new();
     public string StartRun(RunRecord r)
     {
-        if (string.IsNullOrEmpty(r.Id)) r.Id = DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
         if (string.IsNullOrEmpty(r.StartIso)) r.StartIso = DateTime.Now.ToString("o");
+        if (string.IsNullOrEmpty(r.Id))
+            lock (_idLock)
+            {   // hai kênh bắt đầu cùng một mili giây không được trùng mã (mô phỏng 2 kênh 16/12/2026: kênh sau mất Lịch sử)
+                var t = DateTime.Now; while (Directory.Exists(Dir(t.ToString("yyyyMMdd-HHmmss-fff")))) t = t.AddMilliseconds(1);
+                r.Id = t.ToString("yyyyMMdd-HHmmss-fff"); Directory.CreateDirectory(Dir(r.Id));
+            }
         Directory.CreateDirectory(Dir(r.Id));
         File.WriteAllText(RunJsonPath(r.Id), JsonSerializer.Serialize(r, J));
         File.WriteAllText(SamplesCsvPath(r.Id), SampleHeader + "\n");
